@@ -1,4 +1,4 @@
-﻿grand_consort_total_salary_value = {
+grand_consort_total_salary_value = {
 	value = medium_court_position_salary # Update X_salary_tooltip if script_value is changed
 	# Set to 0 with Dynasty Perk Inner Circle
 	if = {
@@ -728,6 +728,877 @@ imperial_concubine_candidate_personal_score_value = {
 		add = {
 			value = "scope:liege.opinion(scope:employee)"
 			multiply = 0.4
+		}
+	}
+}
+
+########################################################
+# Shared Ranked Consort Status & Background Aptitude   #
+########################################################
+
+# Raw numeric helpers (NO desc inside so each tier can scale them in a single tooltip line)
+consort_dominant_house_raw_aptitude_value = {
+	value = 20
+	if = {
+		limit = {
+			any_close_family_member = {
+				this = root.house.house_head
+			}
+		}
+		add = 10
+	}
+}
+
+consort_powerful_family_raw_aptitude_value = {
+	value = 15
+	if = {
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_empire
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_kingdom
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			any_close_family_member = {
+				is_powerful_vassal_of = root.employer
+			}
+		}
+		add = 10
+	}
+}
+
+consort_duchy_family_raw_aptitude_value = {
+	value = 10
+	if = {
+		limit = {
+			any_close_family_member = {
+				is_vassal_of = root.employer
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			employer ?= {
+				government_has_mechanic = administrative
+			}
+			house ?= {
+				any_house_member = {
+					government_has_mechanic = administrative
+					top_liege ?= root.employer
+					this = root.house.house_head
+					is_close_family_of = root
+				}
+			}
+		}
+		add = 5
+	}
+}
+
+consort_county_family_raw_aptitude_value = {
+	value = 5
+	if = {
+		limit = {
+			any_close_family_member = {
+				is_vassal_of = root.employer
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			employer ?= {
+				government_has_mechanic = administrative
+			}
+			house ?= {
+				any_house_member = {
+					government_has_mechanic = administrative
+					top_liege ?= root.employer
+					this = root.house.house_head
+					is_close_family_of = root
+				}
+			}
+		}
+		add = 5
+	}
+}
+
+consort_children_raw_aptitude_value = {
+	value = 0
+	every_child = {
+		limit = {
+			even_if_dead = yes
+			is_child_of = root.employer
+		}
+		add = 5
+		if = {
+			limit = {
+				character_gender_can_inherit_from_trigger = { CHARACTER = root.employer }
+			}
+			add = 5
+		}
+	}
+}
+
+consort_favored_raw_aptitude_value = {
+	value = 10
+	if = {
+		limit = {
+			has_character_modifier = favor_boost_modifier
+		}
+		add = 10
+	}
+	if = {
+		limit = {
+			has_character_modifier = beloved_consort_modifier
+		}
+		add = 10
+	}
+}
+
+consort_unfavored_raw_aptitude_value = {
+	value = -10
+	if = {
+		limit = {
+			OR = {	
+				has_character_modifier = forgotten_consort_modifier
+				has_character_modifier = demoted_primary_spouse_modifier
+			}
+		}
+		add = -10
+	}
+}
+
+consort_shared_aptitude_footer_value = {
+	add = court_position_aptitude_traveling_friends_value
+	add = court_position_aptitude_family_business_value
+	add = court_position_aptitude_low_penalty_value
+	add = general_aptitude_bonus
+}
+
+# Tier 1: Grand / Noble Consort Status Aptitude
+grand_consort_status_aptitude_value = {
+	if = { #Related to liege
+		limit = {
+			exists = employer
+			exists = employer.top_liege
+			any_close_family_member = {
+				this = root.employer.top_liege
+				this != root.employer
+			}
+		}
+		add = { 
+			value = 40
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 1.5
+			}
+			desc = grand_consort_prominent_family_description
+		}
+	}
+	else_if = { #Related to dominant houses
+		limit = {
+			employer ?= {
+				government_has_mechanic = administrative
+				exists = house
+			}
+			house ?= {
+				this != root.employer.house
+				is_dominant_family = yes
+				any_house_member = {
+					top_liege ?= root.employer.top_liege
+					government_has_mechanic = administrative
+				}
+			}
+		}
+		add = { 
+			value = consort_dominant_house_raw_aptitude_value
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 1.5
+			}
+			desc = grand_consort_prominent_family_description
+		}
+	}
+	else_if = { # Powerful families
+		limit = {
+			exists = employer
+			any_close_family_member = {
+				OR = {
+					primary_title.tier >= tier_kingdom
+					is_councillor_of = root.employer
+					is_powerful_vassal_of = root.employer
+				}
+			}
+		}
+		add = { 
+			value = consort_powerful_family_raw_aptitude_value
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 1.5
+			}
+			desc = grand_consort_prominent_family_description
+		}
+	}
+	else_if = {
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_duchy
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_duchy_family_raw_aptitude_value
+			desc = grand_consort_good_family_description 
+		}
+	}
+	else_if = {
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_county
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_county_family_raw_aptitude_value
+			desc = grand_consort_decent_family_description 
+		}
+	}
+	else_if = {
+		limit = {
+			any_close_family_member = {
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = 5
+			desc = grand_consort_decent_family_description
+		}
+	}
+
+	# Respect the hierarchy - Imperial Concubines
+	if = {
+		limit = {
+			OR = {
+				has_imperial_concubine_position_trigger = yes
+				has_character_flag = imperial_concubine_flag
+			}
+		}
+		add = {
+			value = 20
+			desc = grand_consort_imperial_concubine_description
+		}
+	}
+	# The Noble Consort is expected to have noble roots
+	if = {
+		limit = {
+			employer = { can_have_four_consorts_trigger = yes }
+			is_lowborn = no
+			has_no_particular_noble_roots_trigger = yes
+		}
+		add = {
+			value = -10
+			desc = has_no_particular_noble_roots_trigger
+		}
+	}
+	if = {
+		limit = {
+			is_lowborn = yes
+		}
+		add = { 
+			value = -15
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 2
+			}
+			desc = grand_consort_lowborn_description
+		}
+	}
+
+	if = {
+		limit = {
+			exists = employer
+			any_child = {
+				even_if_dead = yes
+				is_child_of = root.employer
+				count >= 1
+			}
+		}
+		add = {
+			value = consort_children_raw_aptitude_value
+			if = {
+				limit = {
+					root.employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 2
+			}
+			max = 50
+			desc = grand_consort_fertile_description
+		}
+	}
+
+	# The primary heir
+	if = {
+		limit = {
+			employer ?= {
+				player_heir ?= {
+					is_child_of = root
+				}
+			}
+		}
+		add = {
+			value = 15
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 1.5
+			}
+			desc = grand_consort_primary_heir_description
+		}
+	}
+
+	if = { #Favored consort
+		limit = {
+			harem_politics_favored_consort_trigger = yes
+		}
+		add = {
+			value = consort_favored_raw_aptitude_value
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 1.5
+			}
+			desc = court_position_loved_consort
+		}
+	}
+
+	if = { #Unfavored consort
+		limit = {
+			OR = {
+				harem_politics_unfavored_consort_trigger = yes
+				is_demoted_consort_trigger = yes
+			}
+		}
+		add = {
+			value = consort_unfavored_raw_aptitude_value
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 2
+			}
+			desc = court_position_unfavored_consort
+		}
+	}
+
+	if = { #Low birth
+		limit = {
+			OR = {
+				has_trait = bastard
+				has_trait = wild_oat
+				has_trait = legitimized_bastard
+				has_trait = disputed_heritage
+				has_trait = bastard_founder
+			}
+		}
+		add = {
+			value = -20
+			desc = court_position_low_birth_consort
+		}
+	}
+
+	add = consort_shared_aptitude_footer_value
+	# Rites of Zhou
+	if = {
+		limit = {
+			employer ?= {
+				any_character_artifact = {
+					is_equipped = yes
+					has_variable = rites_of_zhou
+				}
+				culture = { has_cultural_tradition = tradition_cosmic_order }
+			}
+		}
+		add = {
+			value = 10
+			desc = rites_of_zhou_improve_court_aptitude_desc
+		}
+	}
+}
+
+# Tier 2: Other 3 High Consorts (Pure, Virtuous, Worthy) Status Aptitude
+other_high_consorts_status_aptitude_value = {
+	if = { #Related to liege
+		limit = {
+			exists = employer
+			exists = employer.top_liege
+			any_close_family_member = {
+				this = root.employer.top_liege
+				this != root.employer
+			}
+		}
+		add = { 
+			value = 50
+			desc = grand_consort_prominent_family_description
+		}
+	}
+	else_if = { #Related to dominant houses
+		limit = {
+			employer ?= {
+				government_has_mechanic = administrative
+				exists = house
+			}
+			house ?= {
+				this != root.employer.house
+				is_dominant_family = yes
+				any_house_member = {
+					top_liege ?= root.employer.top_liege
+					government_has_mechanic = administrative
+				}
+			}
+		}
+		add = { 
+			value = consort_dominant_house_raw_aptitude_value
+			add = 5
+			desc = grand_consort_prominent_family_description
+		}
+	}
+	else_if = { # Powerful families
+		limit = {
+			exists = employer
+			any_close_family_member = {
+				OR = {
+					primary_title.tier >= tier_kingdom
+					is_councillor_of = root.employer
+					is_powerful_vassal_of = root.employer
+				}
+			}
+		}
+		add = { 
+			value = consort_powerful_family_raw_aptitude_value
+			add = 5
+			desc = grand_consort_prominent_family_description
+		}
+	}
+	else_if = {
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_duchy
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_duchy_family_raw_aptitude_value
+			desc = grand_consort_good_family_description 
+		}
+	}
+	else_if = {
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_county
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_county_family_raw_aptitude_value
+			desc = grand_consort_decent_family_description 
+		}
+	}
+	else_if = {
+		limit = {
+			any_close_family_member = {
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = 5
+			desc = grand_consort_decent_family_description
+		}
+	}
+
+	# Respect the hierarchy - Imperial Concubines
+	if = {
+		limit = {
+			OR = {
+				has_imperial_concubine_position_trigger = yes
+				has_character_flag = imperial_concubine_flag
+			}
+		}
+		add = {
+			value = 20
+			desc = grand_consort_imperial_concubine_description
+		}
+	}
+	if = {
+		limit = {
+			is_lowborn = yes
+		}
+		add = { 
+			value = -15
+			desc = grand_consort_lowborn_description
+		}
+	}
+
+	if = {
+		limit = {
+			exists = employer
+			any_child = {
+				even_if_dead = yes
+				is_child_of = root.employer
+				count >= 1
+			}
+		}
+		add = {
+			value = consort_children_raw_aptitude_value
+			max = 25
+			desc = grand_consort_fertile_description
+		}
+	}
+
+	# The primary heir
+	if = {
+		limit = {
+			employer ?= {
+				player_heir ?= {
+					is_child_of = root
+				}
+			}
+		}
+		add = {
+			value = 15
+			desc = grand_consort_primary_heir_description
+		}
+	}
+
+	if = { #Favored consort
+		limit = {
+			harem_politics_favored_consort_trigger = yes
+		}
+		add = {
+			value = consort_favored_raw_aptitude_value
+			desc = court_position_loved_consort
+		}
+	}
+
+	if = { #Unfavored consort
+		limit = {
+			OR = {
+				harem_politics_unfavored_consort_trigger = yes
+				is_demoted_consort_trigger = yes
+			}
+		}
+		add = {
+			value = consort_unfavored_raw_aptitude_value
+			desc = court_position_unfavored_consort
+		}
+	}
+
+	if = { #Low birth
+		limit = {
+			OR = {
+				has_trait = bastard
+				has_trait = wild_oat
+				has_trait = legitimized_bastard
+				has_trait = disputed_heritage
+				has_trait = bastard_founder
+			}
+		}
+		add = {
+			value = -20
+			desc = court_position_low_birth_consort
+		}
+	}
+
+	add = consort_shared_aptitude_footer_value
+	# Rites of Zhou
+	if = {
+		limit = {
+			employer ?= {
+				any_character_artifact = {
+					is_equipped = yes
+					has_variable = rites_of_zhou
+				}
+				culture = { has_cultural_tradition = tradition_cosmic_order }
+			}
+		}
+		add = {
+			value = 10
+			desc = rites_of_zhou_improve_court_aptitude_desc
+		}
+	}
+}
+
+# Tier 3: Imperial Concubine Status Aptitude
+imperial_concubine_status_aptitude_value = {
+	if = { #Related to liege
+		limit = {
+			exists = employer
+			exists = employer.top_liege
+			any_close_family_member = {
+				this = root.employer.top_liege
+				this != root.employer
+			}
+		}
+		add = { 
+			value = 40
+			desc = grand_consort_prominent_family_description
+		}
+	}
+	else_if = { #Related to dominant houses
+		limit = {
+			employer ?= {
+				government_has_mechanic = administrative
+				exists = house
+			}
+			house ?= {
+				this != root.employer.house
+				is_dominant_family = yes
+				any_house_member = {
+					top_liege ?= root.employer.top_liege
+					government_has_mechanic = administrative
+				}
+			}
+		}
+		add = { 
+			value = 20
+			if = {
+				limit = {
+					any_close_family_member = {
+						this = root.house.house_head
+					}
+				}
+				add = 5
+			}
+			desc = grand_consort_prominent_family_description
+		}
+	}
+	else_if = { # Powerful families
+		limit = {
+			exists = employer
+			any_close_family_member = {
+				OR = {
+					primary_title.tier >= tier_kingdom
+					is_councillor_of = root.employer
+					is_powerful_vassal_of = root.employer
+				}
+			}
+		}
+		add = { 
+			value = 25
+			if = {
+				limit = {
+					any_close_family_member = {
+						primary_title.tier >= tier_empire
+					}
+				}
+				add = 5
+			}
+			if = {
+				limit = {
+					any_close_family_member = {
+						primary_title.tier >= tier_kingdom
+					}
+				}
+				add = 15
+			}
+			if = {
+				limit = {
+					any_close_family_member = {
+						is_powerful_vassal_of = root.employer
+					}
+				}
+				add = 15
+			}
+			desc = grand_consort_prominent_family_description
+		}
+	}
+	else_if = {
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_duchy
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_duchy_family_raw_aptitude_value
+			multiply = 2
+			if = {
+				limit = {
+					any_close_family_member = {
+						is_vassal_of = root.employer
+					}
+				}
+				add = 5
+			}
+			if = {
+				limit = {
+					employer ?= {
+						government_has_mechanic = administrative
+					}
+					house ?= {
+						any_house_member = {
+							government_has_mechanic = administrative
+							top_liege ?= root.employer
+							this = root.house.house_head
+							is_close_family_of = root
+						}
+					}
+				}
+				add = 5
+			}
+			desc = grand_consort_good_family_description 
+		}
+	}
+	else_if = {
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_county
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_county_family_raw_aptitude_value
+			multiply = 2
+			add = 5
+			desc = grand_consort_decent_family_description 
+		}
+	}
+	else_if = {
+		limit = {
+			any_close_family_member = {
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = 10
+			desc = grand_consort_decent_family_description
+		}
+	}
+
+	if = {
+		limit = {
+			is_lowborn = yes
+		}
+		add = { 
+			value = -5
+			desc = grand_consort_lowborn_description
+		}
+	}
+
+	if = {
+		limit = {
+			exists = employer
+			any_child = {
+				even_if_dead = yes
+				is_child_of = root.employer
+				count >= 1
+			}
+		}
+		add = {
+			value = consort_children_raw_aptitude_value
+			multiply = 2
+			max = 40
+			desc = grand_consort_fertile_description
+		}
+	}
+
+	# The primary heir
+	if = {
+		limit = {
+			employer ?= {
+				player_heir ?= {
+					is_child_of = root
+				}
+			}
+		}
+		add = {
+			value = 30
+			desc = grand_consort_primary_heir_description
+		}
+	}
+
+	if = { #Favored consort
+		limit = {
+			harem_politics_favored_consort_trigger = yes
+		}
+		add = {
+			value = consort_favored_raw_aptitude_value
+			add = 10
+			if = {
+				limit = {
+					has_character_modifier = favor_boost_modifier
+				}
+				add = 5
+			}
+			desc = court_position_loved_consort
+		}
+	}
+
+	if = { #Unfavored consort
+		limit = {
+			OR = {
+				harem_politics_unfavored_consort_trigger = yes
+				is_demoted_consort_trigger = yes
+			}
+		}
+		add = {
+			value = consort_unfavored_raw_aptitude_value
+			multiply = 1.5
+			desc = court_position_unfavored_consort
+		}
+	}
+
+	if = { #Low birth
+		limit = {
+			OR = {
+				has_trait = bastard
+				has_trait = wild_oat
+				has_trait = legitimized_bastard
+				has_trait = disputed_heritage
+				has_trait = bastard_founder
+			}
+		}
+		add = {
+			value = -10
+			desc = court_position_low_birth_consort
+		}
+	}
+
+	add = consort_shared_aptitude_footer_value
+	# Rites of Zhou
+	if = {
+		limit = {
+			employer ?= {
+				any_character_artifact = {
+					is_equipped = yes
+					has_variable = rites_of_zhou
+				}
+				culture = { has_cultural_tradition = tradition_cosmic_order }
+			}
+		}
+		add = {
+			value = 15
+			desc = rites_of_zhou_improve_court_aptitude_desc
 		}
 	}
 }
