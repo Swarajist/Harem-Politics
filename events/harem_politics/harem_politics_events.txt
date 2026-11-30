@@ -527,7 +527,7 @@ harem_politics.0001 = {
 				modifier = { #Children listen to their parents
 					AND = {
 						OR = {
-							root.faith = { has_doctrine = tenet_ancestor_worship }
+							root.rite = { rite_has_tenet = tenet_ancestor_worship }
 							root.culture = { has_cultural_tradition = tradition_mystical_ancestors }
 						}
 						is_parent_of = root
@@ -1372,23 +1372,23 @@ harem_politics.0001 = {
 												allowed_more_spouses = yes
 												AND = {
 													allowed_more_spouses = no
-													faith = {
-														# We are not required to seek approval of a spiritual HoF
-														NAND = {
-															has_doctrine = doctrine_divorce_approval
+													# We are not required to seek approval of a spiritual HoF
+													NAND = {
+														rite = { rite_has_doctrine = doctrine_divorce_approval }
+														faith = {
 															has_doctrine = doctrine_spiritual_head
 															exists = religious_head
 														}
-														# We are not required to seek approval of a house head
-														NAND = {
-															has_doctrine = doctrine_divorce_approval
-															exists = scope:actor.house
-															exists = scope:actor.house.house_head
-															scope:actor = { is_house_head = no }
-														}
-														NOT = { 
-															has_doctrine = doctrine_divorce_disallowed
-														}
+													}
+													# We are not required to seek approval of a house head
+													NAND = {
+														rite = { rite_has_doctrine = doctrine_divorce_approval }
+														exists = scope:actor.house
+														exists = scope:actor.house.house_head
+														scope:actor = { is_house_head = no }
+													}
+													rite = {
+														NOT = { rite_has_doctrine = doctrine_divorce_disallowed }
 													}
 													culture = {
 														NOT = {
@@ -1432,23 +1432,23 @@ harem_politics.0001 = {
 									allowed_more_spouses = yes
 									AND = {
 										allowed_more_spouses = no
-										faith = {
-											# We are not required to seek approval of a spiritual HoF
-											NAND = {
-												has_doctrine = doctrine_divorce_approval
+										# We are not required to seek approval of a spiritual HoF
+										NAND = {
+											rite = { rite_has_doctrine = doctrine_divorce_approval }
+											faith = {
 												has_doctrine = doctrine_spiritual_head
 												exists = religious_head
 											}
-											# We are not required to seek approval of a house head
-											NAND = {
-												has_doctrine = doctrine_divorce_approval
-												exists = scope:actor.house
-												exists = scope:actor.house.house_head
-												scope:actor = { is_house_head = no }
-											}
-											NOT = { 
-												has_doctrine = doctrine_divorce_disallowed
-											}
+										}
+										# We are not required to seek approval of a house head
+										NAND = {
+											rite = { rite_has_doctrine = doctrine_divorce_approval }
+											exists = scope:actor.house
+											exists = scope:actor.house.house_head
+											scope:actor = { is_house_head = no }
+										}
+										rite = {
+											NOT = { rite_has_doctrine = doctrine_divorce_disallowed }
 										}
 										culture = {
 											NOT = {
@@ -1799,7 +1799,7 @@ harem_politics.0001 = {
 						is_parent_of = root
 					}
 					OR = {
-						faith = { has_doctrine = tenet_ancestor_worship }
+						rite = { rite_has_tenet = tenet_ancestor_worship }
 						culture = { has_cultural_tradition = tradition_mystical_ancestors }
 					}
 				}
@@ -3584,7 +3584,7 @@ scripted_trigger harem_politics_valid_promotion_consort_trigger = {
 			count >= 1
 		}
 		AND = {
-			root.faith = { has_doctrine = tenet_reincarnation }
+			root.rite = { rite_has_tenet = tenet_reincarnation }
 			any_child = {
 				has_trait = reincarnation
 				is_child_of = root
@@ -3623,7 +3623,7 @@ scripted_trigger harem_politics_valid_promotion_consort_trigger = {
 				has_character_modifier = favored_consort_modifier
 				has_character_modifier = beloved_consort_modifier
 				AND = {
-					root.faith = { has_doctrine = tenet_reincarnation }
+					root.rite = { rite_has_tenet = tenet_reincarnation }
 					has_trait = reincarnation
 				}
 			}
@@ -4838,21 +4838,19 @@ harem_politics.0005 = {
 			culture = {
 				has_cultural_parameter = cannot_divorce
 			}
-			faith = {
-				OR = {	
-					has_doctrine = doctrine_divorce_disallowed
-					AND = {
-						has_doctrine = doctrine_divorce_approval
-						has_doctrine = doctrine_spiritual_head
-						exists = religious_head
-					}
-					AND = {
-						has_doctrine = doctrine_divorce_approval
-						exists = scope:actor.house
-						exists = scope:actor.house.house_head
-						is_house_head = no
-					}
+			rite = { rite_has_doctrine = doctrine_divorce_disallowed }
+			AND = {
+				rite = { rite_has_doctrine = doctrine_divorce_approval }
+				faith = {
+					has_doctrine = doctrine_spiritual_head
+					exists = religious_head
 				}
+			}
+			AND = {
+				rite = { rite_has_doctrine = doctrine_divorce_approval }
+				exists = scope:actor.house
+				exists = scope:actor.house.house_head
+				is_house_head = no
 			}
 
 			has_character_flag = flag_had_demote_consort_event
@@ -6520,7 +6518,7 @@ harem_politics.0006 = {
 			modifier = { #Filial
 				add = 250
 				OR = {
-					faith = { has_doctrine = tenet_ancestor_worship }
+					rite = { rite_has_tenet = tenet_ancestor_worship }
 					culture = { has_cultural_tradition = tradition_mystical_ancestors }
 				}
 			}
@@ -8864,7 +8862,7 @@ harem_politics.0007 = {
 							add = 250
 							scope:motherless_child = { 
 								OR = {
-									faith = { has_doctrine = tenet_ancestor_worship }
+									rite = { rite_has_tenet = tenet_ancestor_worship }
 									culture = { has_cultural_tradition = tradition_mystical_ancestors }
 								}
 							}
@@ -9387,11 +9385,11 @@ harem_politics.0008 = {
 						template = consort_relative_template
 						gender_female_chance = {
 							if = { # Higher chance for non-dominant gender
-								limit = { root.faith = { has_doctrine = doctrine_gender_male_dominated } }
+								limit = { root.rite = { rite_has_doctrine = doctrine_gender_male_dominated } }
 								add = 0
 							}
 							else_if = {
-								limit = { root.faith = { has_doctrine = doctrine_gender_female_dominated } }
+								limit = { root.rite = { rite_has_doctrine = doctrine_gender_female_dominated } }
 								add = 100
 							}
 							else = {
@@ -14589,7 +14587,7 @@ harem_politics.0014 = {
 						is_parent_of = root
 					}
 					OR = {
-						faith = { has_doctrine = tenet_ancestor_worship }
+						rite = { rite_has_tenet = tenet_ancestor_worship }
 						culture = { has_cultural_tradition = tradition_mystical_ancestors }
 					}
 				}
@@ -14922,7 +14920,7 @@ harem_politics.0014 = {
 						is_parent_of = root
 					}
 					OR = {
-						faith = { has_doctrine = tenet_ancestor_worship }
+						rite = { rite_has_tenet = tenet_ancestor_worship }
 						culture = { has_cultural_tradition = tradition_mystical_ancestors }
 					}
 				}
@@ -15249,7 +15247,7 @@ harem_politics.0014 = {
 						is_parent_of = root
 					}
 					OR = {
-						faith = { has_doctrine = tenet_ancestor_worship }
+						rite = { rite_has_tenet = tenet_ancestor_worship }
 						culture = { has_cultural_tradition = tradition_mystical_ancestors }
 					}
 				}
@@ -15626,7 +15624,7 @@ harem_politics.0014 = {
 						is_parent_of = root
 					}
 					OR = {
-						faith = { has_doctrine = tenet_ancestor_worship }
+						rite = { rite_has_tenet = tenet_ancestor_worship }
 						culture = { has_cultural_tradition = tradition_mystical_ancestors }
 					}
 				}
@@ -16139,7 +16137,7 @@ harem_politics.0015 = {
 					this = scope:dead_relation
 				}
 				OR = {
-					faith = { has_doctrine = tenet_ancestor_worship }
+					rite = { rite_has_tenet = tenet_ancestor_worship }
 					culture = { has_cultural_tradition = tradition_mystical_ancestors }
 				}
 			}
@@ -16173,7 +16171,7 @@ harem_politics.0015 = {
 						this = scope:dead_relation
 					}
 					OR = {
-						faith = { has_doctrine = tenet_ancestor_worship }
+						rite = { rite_has_tenet = tenet_ancestor_worship }
 						culture = { has_cultural_tradition = tradition_mystical_ancestors }
 					}
 				}
@@ -18605,27 +18603,27 @@ harem_politics.0019 = {
 			scope:yu_daying = {
 				is_spouse_of = root
 			}
-			faith = {
-				# We are not required to seek approval of a spiritual HoF
-				NAND = {
-					has_doctrine = doctrine_divorce_approval
+			# We are not required to seek approval of a spiritual HoF
+			NAND = {
+				rite = { rite_has_doctrine = doctrine_divorce_approval }
+				faith = {
 					has_doctrine = doctrine_spiritual_head
 					exists = religious_head
 				}
-				# We are not required to seek approval of a house head
-				NAND = {
-					has_doctrine = doctrine_divorce_approval
-					exists = root.house
-					exists = root.house.house_head
-					root = { is_house_head = no }
-				}
+			}
+			# We are not required to seek approval of a house head
+			NAND = {
+				rite = { rite_has_doctrine = doctrine_divorce_approval }
+				exists = root.house
+				exists = root.house.house_head
+				root = { is_house_head = no }
 			}
 			NOR = {
 				culture = {
 					has_cultural_parameter = cannot_divorce
 				}
-				faith = {
-					has_doctrine = doctrine_divorce_disallowed
+				rite = {
+					rite_has_doctrine = doctrine_divorce_disallowed
 				}
 			}
 		}
@@ -32639,7 +32637,7 @@ harem_politics.0036 = {
 
 			modifier = { #The ancestors
 				OR = {
-					faith = { has_doctrine = tenet_ancestor_worship }
+					rite = { rite_has_tenet = tenet_ancestor_worship }
 					culture = { has_cultural_tradition = tradition_mystical_ancestors }
 				}
 				add = 20

@@ -359,9 +359,9 @@ culture_tradition_events.0100 = {
 					first_valid = {
 						triggered_desc = { #The faith accepts concubinage
 							trigger = {
-								faith = {
-									has_doctrine_parameter = allows_polygamy
-									has_doctrine_parameter = allows_concubinage
+								faith.religious_head.rite = {
+									rite_has_parameter = allows_polygamy
+									rite_has_parameter = allows_concubinage
 								}
 							}
 							desc = culture_tradition_events.0100.tradition_polygamous_needs_concubines
@@ -384,9 +384,9 @@ culture_tradition_events.0100 = {
 					first_valid = {
 						triggered_desc = { #The faith accepts polygamy
 							trigger = {
-								faith = {
-									has_doctrine_parameter = allows_polygamy
-									has_doctrine_parameter = allows_concubinage
+								faith.religious_head.rite = {
+									rite_has_parameter = allows_polygamy
+									rite_has_parameter = allows_concubinage
 								}
 							}
 							desc = culture_tradition_events.0100.tradition_concubines_needs_polygamy
@@ -437,10 +437,10 @@ culture_tradition_events.0100 = {
 		# Harem Politics #
 		OR = {
 			AND = { #Only Polygamy allowed
-				faith = {
-					has_doctrine_parameter = allows_polygamy
+				faith.religious_head.rite = {
+					rite_has_parameter = allows_polygamy
 					NOT = {
-						has_doctrine_parameter = allows_concubinage
+						rite_has_parameter = allows_concubinage
 					}
 				}
 				culture = {
@@ -451,10 +451,10 @@ culture_tradition_events.0100 = {
 				}
 			}
 			AND = { #Only Monogamy allowed
-				faith = {
-					has_doctrine = doctrine_monogamy
+				faith.religious_head.rite = {
+					rite_has_doctrine = doctrine_monogamy
 					NOT = {
-						has_doctrine_parameter = allows_concubinage
+						rite_has_parameter = allows_concubinage
 					}
 				}
 				culture = {
@@ -465,10 +465,10 @@ culture_tradition_events.0100 = {
 				}
 			}
 			AND = { #Only concubinage allowed
-				faith = {
-					has_doctrine_parameter = allows_concubinage
+				faith.religious_head.rite = {
+					rite_has_parameter = allows_concubinage
 					NOT = {
-						has_doctrine_parameter = allows_polygamy
+						rite_has_parameter = allows_polygamy
 					}
 				}
 				culture = {
@@ -479,9 +479,9 @@ culture_tradition_events.0100 = {
 				}
 			}
 			AND = { #Only combined doctrines allowed
-				faith = {
-					has_doctrine_parameter = allows_concubinage
-					has_doctrine_parameter = allows_polygamy
+				faith.religious_head.rite = {
+					rite_has_parameter = allows_concubinage
+					rite_has_parameter = allows_polygamy
 				}
 				culture = {
 					OR = {
@@ -761,11 +761,9 @@ scripted_effect cultural_tradition_events_grab_or_make_mendicant_effect = {
 					limit = {
 						NOR = {
 							any_claim = {
-								exists = this
 								tier >= tier_duchy
 							}
 							any_heir_title = {
-								exists = this
 								tier >= tier_duchy
 							}
 						}
@@ -824,6 +822,7 @@ scripted_effect cultural_tradition_events_grab_or_make_mendicant_effect = {
 				if = {
 					limit = { exists = scope:appropriate_county }
 					set_character_faith = scope:appropriate_county.faith
+					set_character_rite = scope:appropriate_county.rite
 				}
 				else = { set_character_faith = scope:fallback_faith }
 			}
@@ -838,7 +837,7 @@ scripted_effect cultural_tradition_events_boot_mendicant_effect = {
 	# Stress is different depending on if they're of your faith or not.
 	if = {
 		limit = { scope:same_faith = yes }
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			base = medium_stress_loss
 			cynical = miniscule_stress_impact_loss
 			shy = miniscule_stress_impact_loss
@@ -847,7 +846,7 @@ scripted_effect cultural_tradition_events_boot_mendicant_effect = {
 		}
 	}
 	else = {
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			base = medium_stress_loss
 			cynical = miniscule_stress_impact_loss
 			shy = miniscule_stress_impact_loss
@@ -971,7 +970,7 @@ culture_tradition_events.0101 = {
 		# Boost the education chances of every child at court.
 		culture_tradition_events_0101_educate_them_childrens_effect = yes
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_loss
 			cynical = minor_stress_impact_gain
 			greedy = medium_stress_impact_gain
@@ -1032,7 +1031,7 @@ culture_tradition_events.0101 = {
 			}
 		}
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			greedy = miniscule_stress_impact_loss
 			zealous = minor_stress_impact_gain
 			generous = medium_stress_impact_gain
@@ -1116,7 +1115,7 @@ culture_tradition_events.0111 = {
 		# Take the free piety.
 		add_piety = medium_piety_gain
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_loss
 			cynical = medium_stress_impact_gain
 		}
@@ -1170,7 +1169,7 @@ culture_tradition_events.0111 = {
 			}
 		}
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			stubborn = miniscule_stress_impact_loss
 			shy = minor_stress_impact_gain
 		}
@@ -1261,7 +1260,7 @@ culture_tradition_events.0121 = {
 		# Get scope:mendicant_mystic as a courtier.
 		culture_tradition_events_0121_gain_free_mystic_effect = yes
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gregarious = miniscule_stress_impact_loss
 			shy = minor_stress_impact_gain
 			cynical = medium_stress_impact_gain
@@ -1304,7 +1303,7 @@ culture_tradition_events.0121 = {
 			target = scope:mendicant_mystic
 		}
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gregarious = miniscule_stress_impact_loss
 			shy = minor_stress_impact_gain
 		}
@@ -1347,7 +1346,7 @@ culture_tradition_events.0121 = {
 
 scripted_trigger culture_tradition_events_0131_sinful_personality_trait_trigger = {
 	has_trait = $TRAIT$
-	faith = { trait_is_sin = $TRAIT$ }
+	rite = { trait_is_sin_rite = $TRAIT$ }
 }
 
 #	A mendicant is repulsed by your sins, and invokes the wrath of HighGodName against you.
@@ -1438,7 +1437,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = chaste }
+					rite = { trait_is_virtue_rite = chaste }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1459,7 +1458,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = lustful }
+					rite = { trait_is_virtue_rite = lustful }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1480,7 +1479,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = temperate }
+					rite = { trait_is_virtue_rite = temperate }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1501,7 +1500,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = gluttonous }
+					rite = { trait_is_virtue_rite = gluttonous }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1522,7 +1521,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = generous }
+					rite = { trait_is_virtue_rite = generous }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1543,7 +1542,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = greedy }
+					rite = { trait_is_virtue_rite = greedy }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1564,7 +1563,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = diligent }
+					rite = { trait_is_virtue_rite = diligent }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1585,7 +1584,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = lazy }
+					rite = { trait_is_virtue_rite = lazy }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1606,7 +1605,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = calm }
+					rite = { trait_is_virtue_rite = calm }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1627,7 +1626,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = wrathful }
+					rite = { trait_is_virtue_rite = wrathful }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1648,7 +1647,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = impatient }
+					rite = { trait_is_virtue_rite = impatient }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1669,7 +1668,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = patient }
+					rite = { trait_is_virtue_rite = patient }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1690,7 +1689,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = humble }
+					rite = { trait_is_virtue_rite = humble }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1711,7 +1710,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = arrogant }
+					rite = { trait_is_virtue_rite = arrogant }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1732,7 +1731,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = honest }
+					rite = { trait_is_virtue_rite = honest }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1753,7 +1752,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = deceitful }
+					rite = { trait_is_virtue_rite = deceitful }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1774,7 +1773,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = brave }
+					rite = { trait_is_virtue_rite = brave }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1795,7 +1794,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = craven }
+					rite = { trait_is_virtue_rite = craven }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1816,7 +1815,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = gregarious }
+					rite = { trait_is_virtue_rite = gregarious }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1837,7 +1836,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = shy }
+					rite = { trait_is_virtue_rite = shy }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1858,7 +1857,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = content }
+					rite = { trait_is_virtue_rite = content }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1879,7 +1878,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = ambitious }
+					rite = { trait_is_virtue_rite = ambitious }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1900,7 +1899,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = just }
+					rite = { trait_is_virtue_rite = just }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1921,7 +1920,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = arbitrary }
+					rite = { trait_is_virtue_rite = arbitrary }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1942,7 +1941,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = zealous }
+					rite = { trait_is_virtue_rite = zealous }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1963,7 +1962,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = cynical }
+					rite = { trait_is_virtue_rite = cynical }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -1984,7 +1983,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = trusting }
+					rite = { trait_is_virtue_rite = trusting }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -2005,7 +2004,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = paranoid }
+					rite = { trait_is_virtue_rite = paranoid }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -2026,10 +2025,10 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = {
+					rite = {
 						OR = {
-							trait_is_virtue = callous
-							trait_is_virtue = sadistic
+							trait_is_virtue_rite = callous
+							trait_is_virtue_rite = sadistic
 						}
 					}
 				}
@@ -2052,7 +2051,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = compassionate }
+					rite = { trait_is_virtue_rite = compassionate }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -2073,7 +2072,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = compassionate }
+					rite = { trait_is_virtue_rite = compassionate }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -2094,7 +2093,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = fickle }
+					rite = { trait_is_virtue_rite = fickle }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -2115,7 +2114,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = stubborn }
+					rite = { trait_is_virtue_rite = stubborn }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -2136,7 +2135,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = forgiving }
+					rite = { trait_is_virtue_rite = forgiving }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -2157,7 +2156,7 @@ culture_tradition_events.0131 = {
 				# And weight up any traits where the *opposite* is definitely a virtue.
 				modifier = {
 					factor = 5
-					faith = { trait_is_virtue = vengeful }
+					rite = { trait_is_virtue_rite = vengeful }
 				}
 				save_scope_value_as = {
 					name = sinful_trait
@@ -2207,7 +2206,7 @@ culture_tradition_events.0131 = {
 			}
 		}
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			cynical = miniscule_stress_impact_loss
 			shy = minor_stress_impact_gain
 			zealous = major_stress_impact_gain
@@ -2409,14 +2408,14 @@ culture_tradition_events.0131 = {
 						# If callous is virtuous, go for that.
 						if = {
 							limit = {
-								faith = { trait_is_virtue = callous }
+								rite = { trait_is_virtue_rite = callous }
 							}
 							add_trait_force_tooltip = callous
 						}
 						# Otherwise, if sadistic is virtuous, we'll have that instead.
 						else_if = {
 							limit = {
-								faith = { trait_is_virtue = sadistic }
+								rite = { trait_is_virtue_rite = sadistic }
 							}
 							add_trait_force_tooltip = sadistic
 						}
@@ -2480,7 +2479,7 @@ culture_tradition_events.0131 = {
 
 		# Some extra stress gain handled in the stress_impact block.
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			base = massive_stress_gain
 			humble = miniscule_stress_impact_loss
 			fickle = miniscule_stress_impact_loss
@@ -2586,7 +2585,7 @@ culture_tradition_events.0141 = {
 		# Buuuuut you do gain a chunk of spending piety, sans experience.
 		add_piety_no_experience = major_piety_gain
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			greedy = miniscule_stress_impact_loss
 			lustful = minor_stress_impact_gain
 		}
@@ -2620,7 +2619,10 @@ culture_tradition_events.0141 = {
 					type = event_toast_effect_good
 					title = culture_tradition_events.0141.b.tt.success
 					left_icon = scope:mendicant_mystic
-					scope:mendicant_mystic = { set_character_faith = root.faith }
+					scope:mendicant_mystic = {
+						set_character_faith = root.faith
+						set_character_rite = root.rite
+					}
 					culture_tradition_events_0121_gain_free_mystic_effect = yes
 				}
 			}
@@ -2641,7 +2643,7 @@ culture_tradition_events.0141 = {
 			}
 		}
 
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_loss
 			cynical = major_stress_impact_gain
 		}
@@ -2704,31 +2706,29 @@ culture_tradition_events.2000 = {
 
 	trigger = {
 		# Standard checks.
-		is_available_at_peace_adult = yes
 		is_landed = yes
 		top_liege != this
 		NOR = {
 			has_trait = loyal
 			has_trait = disloyal
 		}
-		liege = {
-			tyranny < 25 #Only something for fair rulers
-			dread < 25 #Dread does not inspire loyalty even if it inspires obedience
-		}
 		#I am a friend of my liege or my culture values loyalty more and I am not an enemy of my liege
 		OR = {
 			has_relation_friend = liege
-			has_relation_best_friend = liege
 			AND = {
 				culture = {
 					has_cultural_parameter = loyal_trait_more_common
 				}
-				NOR = {
-					has_relation_nemesis = liege
+				NOT = {
 					has_relation_rival = liege
 				}
 			}
 		}
+		liege = {
+			tyranny < 25 #Only something for fair rulers
+			dread < 25 #Dread does not inspire loyalty even if it inspires obedience
+		}
+		is_available_at_peace_adult = yes
 		any_vassal = { #I must have vassals of my own
 			count >= 1
 			is_physically_able_ai_adult = yes
@@ -2770,7 +2770,7 @@ culture_tradition_events.2000 = {
 				opinion = 25
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			schemer = medium_stress_impact_gain
 			deceitful = medium_stress_impact_gain
 			greedy = medium_stress_impact_gain
@@ -2803,7 +2803,7 @@ culture_tradition_events.2000 = {
 				opinion = -25
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			honest = medium_stress_impact_gain
 		}
 		ai_chance = {
@@ -2848,13 +2848,11 @@ culture_tradition_events.2001 = {
 		#I am an enemy of my liege or my culture values loyalty less and I am not a friend of my liege
 		OR = {
 			has_relation_rival = liege
-			has_relation_nemesis = liege
 			AND = {
 				culture = {
 					has_cultural_parameter = disloyal_trait_more_common
 				}
-				NOR = {
-					has_relation_best_friend = liege
+				NOT = {
 					has_relation_friend = liege
 				}
 			}
@@ -2921,7 +2919,7 @@ culture_tradition_events.2001 = {
 				opinion = -25
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			honest = medium_stress_impact_gain
 		}
 		ai_chance = {
@@ -2946,7 +2944,7 @@ culture_tradition_events.2001 = {
 				opinion = 25
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			schemer = medium_stress_impact_gain
 			deceitful = medium_stress_impact_gain
 			greedy = medium_stress_impact_gain
@@ -3403,7 +3401,6 @@ culture_tradition_events.2100 = {
 				if = {
 					limit = {
 						any_memory_participant = {
-							exists = this
 							this != scope:guardian
 						}
 					}
@@ -3452,7 +3449,7 @@ culture_tradition_events.2100 = {
 			}
 		}
 		
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			lazy = major_stress_impact_gain
 		}
 		ai_chance = {
@@ -3473,7 +3470,7 @@ culture_tradition_events.2100 = {
 			OPINION = 0
 		}
 		
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			base = minor_stress_impact_loss
 			lazy = medium_stress_impact_loss
 			diligent = miniscule_stress_impact_gain
@@ -3515,7 +3512,7 @@ culture_tradition_events.3000 = {
 			is_ai = no
 			highest_held_title_tier >= tier_duchy
 		}
-		faith = { has_doctrine_parameter = frequent_bear_sightings }
+		rite = { rite_has_parameter = frequent_bear_sightings }
 		any_sub_realm_county = {
 			hunt_activity_recent_hunt_sighting_trigger = no
 			any_county_province = {

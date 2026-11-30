@@ -1196,8 +1196,8 @@ recruit_concubines_trigger = {
 		limit = {
 			is_clergy = yes
 		}
-		faith = {
-			has_doctrine_parameter = clergy_can_marry
+		rite = {
+			rite_has_parameter = clergy_can_marry
 		}
 	}
 }

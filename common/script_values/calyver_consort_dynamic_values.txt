@@ -3369,7 +3369,7 @@ favor_points_subtractions = {
 	if = {
 		limit = {
 			scope:harem_liege = {
-				NOT = { faith = { has_doctrine = tenet_polyamory } }
+				NOT = { rite = { rite_has_tenet = tenet_polyamory } }
 			}
 			root = {
 				OR = {
@@ -6713,7 +6713,7 @@ initial_favor_valuation = {
 	if = {
 		limit = {
 			scope:harem_liege = {
-				NOT = { faith = { has_doctrine = tenet_polyamory } }
+				NOT = { rite = { rite_has_tenet = tenet_polyamory } }
 			}
 			root = {
 				OR = {

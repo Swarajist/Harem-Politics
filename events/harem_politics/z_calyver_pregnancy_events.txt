@@ -183,8 +183,8 @@ pregnancy.0001 = {
 				#More likely if you have sacred childbirth
 				modifier = {
 					factor = 2 # Religious doctrine focusing on providing a sanitary birthing chamber and supplies should have a substantial impact on birth complications.
-					faith = {
-						has_doctrine_parameter = safer_childbirths_active
+					rite = {
+						rite_has_parameter = safer_childbirths_active
 					}
 				}
 				#More likely if the Dynasty has the Kin legacy
@@ -560,8 +560,8 @@ pregnancy.0001 = {
 				# Vanilla
 				modifier = {
 					factor = 0.5 # Religious doctrine focusing on providing a sanitary birthing chamber and supplies should have a substantial impact on birth complications.
-					faith = {
-						has_doctrine_parameter = healthier_children_active
+					rite = {
+						rite_has_parameter = healthier_children_active
 					}
 				}
 				add_character_flag = { #Flags blocks other birth events

@@ -3383,8 +3383,8 @@ harem_events.0012 = {
 				max = 25
 			}
 			modifier = {
-				faith = {
-					has_doctrine_parameter = parents_get_hooks_on_children
+				rite = {
+					rite_has_parameter = parents_get_hooks_on_children
 				}
 				add = 25
 			}
@@ -3555,8 +3555,8 @@ harem_events.0012 = {
 		add_piety = medium_piety_loss
 		if = {
 			limit = {
-				faith = {
-					has_doctrine_parameter = parents_get_hooks_on_children
+				rite = {
+					rite_has_parameter = parents_get_hooks_on_children
 				}
 			}
 			stress_impact = {
@@ -3623,8 +3623,8 @@ harem_events.0012 = {
 				add = -15
 			}
 			modifier = {
-				faith = {
-					has_doctrine_parameter = parents_get_hooks_on_children
+				rite = {
+					rite_has_parameter = parents_get_hooks_on_children
 				}
 				has_trait = zealous
 				add = -10
@@ -7344,7 +7344,7 @@ scripted_trigger is_valid_matriarch_relative_for_council_position_grant_trigger 
 		}
 		AND = {
 			can_be_court_chaplain_trigger = { COURT_OWNER = root }
-			root.faith = { has_doctrine = doctrine_clerical_succession_temporal_appointment }
+			root.rite = { rite_has_doctrine = doctrine_clerical_succession_temporal_appointment }
 			root.cp:councillor_court_chaplain ?= {
 				councillor_can_be_fired_by_matriarch_trigger = yes
 			}

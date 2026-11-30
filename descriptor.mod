@@ -5,5 +5,5 @@ tags={
 }
 name="Harem Politics"
 picture="Harem Politics.jpg"
-supported_version="1.19.*"
+supported_version="1.21.*"
 remote_file_id="2916241472"
