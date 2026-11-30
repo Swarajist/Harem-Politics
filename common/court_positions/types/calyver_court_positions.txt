@@ -595,154 +595,6 @@ grand_consort_court_position = {
 		value = 1
 		add = grand_consort_status_aptitude_value
 
-		if = { #Beauty
-			limit = {
-				has_trait = beauty_good_3
-			}
-			add = { 
-				value = 15
-				desc = court_position_beauty_good_3_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_2
-			}
-			add = { 
-				value = 10
-				desc = court_position_beauty_good_2_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_1
-			}
-			add = { 
-				value = 5
-				desc = court_position_beauty_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_good_3
-			}
-			add = { 
-				value = 30
-				desc = court_position_intellect_good_3_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_2
-			}
-			add = { 
-				value = 20
-				desc = court_position_intellect_good_2_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_1
-			}
-			add = {
-				value = 10
-				desc = court_position_intellect_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_3
-			}
-			add = { 
-				value = -30
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_2
-			}
-			add = { 
-				value = -20
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_1
-			}
-			add = {
-				value = -10
-				desc = court_position_intellect_bad_trait
-			}
-		}
-
-		if = {
-			limit = {
-				diplomacy >= decent_skill_rating
-			}
-			add = { #Diplomacy
-				value = diplomacy
-				multiply = 0.5
-				max = 50
-				desc = court_position_skill_diplomacy
-			}
-		}
-		else_if = {
-			limit = {
-				diplomacy <= mediocre_skill_rating
-			}
-			add = { #Diplomacy
-				value = diplomacy
-				subtract = decent_skill_rating
-				desc = court_position_skill_diplomacy
-			}
-		}
-		if = {
-			limit = {
-				learning >= decent_skill_rating
-			}
-			add = { #Learning
-				value = learning
-				multiply = 0.5
-				max = 50
-				desc = court_position_skill_learning
-			}
-		}
-		else_if = {
-			limit = {
-				learning <= mediocre_skill_rating
-			}
-			add = { #Learning
-				value = learning
-				subtract = decent_skill_rating
-				desc = court_position_skill_learning
-			}
-		}
-		if = {
-			limit = {
-				stewardship >= decent_skill_rating
-			}
-			add = { #Stewardship
-				value = stewardship
-				multiply = 0.5
-				max = 50
-				desc = court_position_skill_stewardship
-			}
-		}
-		else_if = {
-			limit = {
-				stewardship <= mediocre_skill_rating
-			}
-			add = { #Stewardship
-				value = stewardship
-				subtract = decent_skill_rating
-				desc = court_position_skill_stewardship
-			}
-		}
-		
 		if = {
 			limit = {
 				has_trait = patient
@@ -1039,31 +891,6 @@ grand_consort_court_position = {
 			add = {
 				value = -15
 				desc = court_position_dull_trait
-			}
-		}
-
-		if = { #Virtuous
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_virtuous_traits >= 1
-			}
-			add = {
-				add = root.num_virtuous_traits
-				multiply = 5
-				desc = court_position_virtuous_consort
-			}
-		}
-		if = { #Sinful
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_sinful_traits >= 1
-			}
-			add = {
-				add = root.num_sinful_traits
-				multiply = -5
-				desc = court_position_sinful_consort
 			}
 		}
 	}
@@ -1328,90 +1155,8 @@ pure_consort_court_position = {
 	aptitude = {
 		value = 1
 		add = other_high_consorts_status_aptitude_value
-
-		if = { #Beauty
-			limit = {
-				has_trait = beauty_good_3
-			}
-			add = { 
-				value = 15
-				desc = court_position_beauty_good_3_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_2
-			}
-			add = { 
-				value = 10
-				desc = court_position_beauty_good_2_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_1
-			}
-			add = { 
-				value = 5
-				desc = court_position_beauty_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_good_3
-			}
-			add = { 
-				value = 30
-				desc = court_position_intellect_good_3_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_2
-			}
-			add = { 
-				value = 20
-				desc = court_position_intellect_good_2_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_1
-			}
-			add = {
-				value = 10
-				desc = court_position_intellect_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_3
-			}
-			add = { 
-				value = -30
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_2
-			}
-			add = { 
-				value = -20
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_1
-			}
-			add = {
-				value = -10
-				desc = court_position_intellect_bad_trait
-			}
-		}
+		add = consort_standard_intellect_aptitude_value
+		add = consort_standard_virtues_and_sins_aptitude_value
 
 		if = {
 			limit = {
@@ -1419,8 +1164,8 @@ pure_consort_court_position = {
 			}
 			add = { #Diplomacy
 				value = diplomacy
-				multiply = 1.5
-				max = 50
+				multiply = 2
+				max = 40
 				desc = court_position_skill_diplomacy
 			}
 		}
@@ -1435,55 +1180,15 @@ pure_consort_court_position = {
 				desc = court_position_skill_diplomacy
 			}
 		}
-		if = {
-			limit = {
-				learning >= decent_skill_rating
-			}
-			add = { #Learning
-				value = learning
-				multiply = 0.5
-				max = 50
-				desc = court_position_skill_learning
-			}
-		}
-		else_if = {
-			limit = {
-				learning <= mediocre_skill_rating
-			}
-			add = { #Learning
-				value = learning
-				subtract = decent_skill_rating
-				desc = court_position_skill_learning
-			}
-		}
-		if = {
-			limit = {
-				stewardship >= decent_skill_rating
-			}
-			add = { #Stewardship
-				value = stewardship
-				multiply = 0.5
-				max = 50
-				desc = court_position_skill_stewardship
-			}
-		}
-		else_if = {
-			limit = {
-				stewardship <= mediocre_skill_rating
-			}
-			add = { #Stewardship
-				value = stewardship
-				subtract = decent_skill_rating
-				desc = court_position_skill_stewardship
-			}
-		}
-		
+		add = consort_secondary_learning_skill_aptitude_value
+		add = consort_secondary_stewardship_skill_aptitude_value
+
 		if = {
 			limit = {
 				has_trait = patient
 			}
 			add = { 
-				value = 20
+				value = 15
 				desc = court_position_patient_trait
 			}
 		}
@@ -1510,7 +1215,7 @@ pure_consort_court_position = {
 				has_trait = wrathful
 			}
 			add = { 
-				value = -25
+				value = -20
 				desc = court_position_wrathful_trait
 			}
 		}
@@ -1519,7 +1224,7 @@ pure_consort_court_position = {
 				has_trait = callous
 			}
 			add = { 
-				value = -25
+				value = -20
 				desc = court_position_callous_trait
 			}
 		}
@@ -1528,7 +1233,7 @@ pure_consort_court_position = {
 				has_trait = sadistic
 			}
 			add = { 
-				value = -25
+				value = -20
 				desc = court_position_sadistic_trait
 			}
 		}
@@ -1537,7 +1242,7 @@ pure_consort_court_position = {
 				has_trait = vengeful
 			}
 			add = { 
-				value = -25
+				value = -20
 				desc = court_position_vengeful_trait
 			}
 		}
@@ -1546,7 +1251,7 @@ pure_consort_court_position = {
 				has_trait = diligent
 			}
 			add = { 
-				value = 15
+				value = 10
 				desc = court_position_diligent_trait
 			}
 		}
@@ -1564,7 +1269,7 @@ pure_consort_court_position = {
 				has_trait = greedy
 			}
 			add = {
-				value = -25
+				value = -20
 				desc = court_position_greedy_trait
 			}
 		}
@@ -1573,7 +1278,7 @@ pure_consort_court_position = {
 				has_trait = generous
 			}
 			add = {
-				value = 20
+				value = 15
 				desc = court_position_generous_trait
 			}
 		}
@@ -1591,7 +1296,7 @@ pure_consort_court_position = {
 				has_trait = ambitious
 			}
 			add = {
-				value = -25
+				value = -20
 				desc = court_position_ambitious_trait
 			}
 		}
@@ -1600,7 +1305,7 @@ pure_consort_court_position = {
 				has_trait = content
 			}
 			add = {
-				value = 20
+				value = 15
 				desc = court_position_content_trait
 			}
 		}
@@ -1609,7 +1314,7 @@ pure_consort_court_position = {
 				has_trait = forgiving
 			}
 			add = {
-				value = 25
+				value = 15
 				desc = court_position_forgiving_trait
 			}
 		}
@@ -1618,7 +1323,7 @@ pure_consort_court_position = {
 				has_trait = compassionate
 			}
 			add = {
-				value = 25
+				value = 20
 				desc = court_position_compassionate_trait
 			}
 		}
@@ -1636,7 +1341,7 @@ pure_consort_court_position = {
 				has_trait = gregarious
 			}
 			add = { 
-				value = 15
+				value = 20
 				desc = court_position_gregarious_trait
 			}
 		}
@@ -1663,7 +1368,7 @@ pure_consort_court_position = {
 				has_trait = honest
 			}
 			add = {
-				value = 20
+				value = 10
 				desc = court_position_honest_trait
 			}
 		}
@@ -1672,7 +1377,7 @@ pure_consort_court_position = {
 				has_trait = deceitful
 			}
 			add = {
-				value = -25
+				value = -20
 				desc = court_position_deceitful_trait
 			}
 		}
@@ -1681,7 +1386,7 @@ pure_consort_court_position = {
 				has_trait = just
 			}
 			add = {
-				value = 20
+				value = 10
 				desc = court_position_just_trait
 			}
 		}
@@ -1690,7 +1395,7 @@ pure_consort_court_position = {
 				has_trait = arbitrary
 			}
 			add = {
-				value = -25
+				value = -20
 				desc = court_position_arbitrary_trait
 			}
 		}
@@ -1708,7 +1413,7 @@ pure_consort_court_position = {
 				has_trait = temperate
 			}
 			add = {
-				value = 20
+				value = 10
 				desc = court_position_temperate_trait
 			}
 		}
@@ -1763,7 +1468,7 @@ pure_consort_court_position = {
 				has_trait = lifestyle_poet
 			}
 			add = {
-				value = 20
+				value = 15
 				desc = court_position_poet_trait
 			}
 		}
@@ -1774,31 +1479,6 @@ pure_consort_court_position = {
 			add = {
 				value = -15
 				desc = court_position_dull_trait
-			}
-		}
-		
-		if = { #Virtuous
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_virtuous_traits >= 1
-			}
-			add = {
-				add = root.num_virtuous_traits
-				multiply = 5
-				desc = court_position_virtuous_consort
-			}
-		}
-		if = { #Sinful
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_sinful_traits >= 1
-			}
-			add = {
-				add = root.num_sinful_traits
-				multiply = -5
-				desc = court_position_sinful_consort
 			}
 		}
 	}
@@ -2012,120 +1692,18 @@ virtuous_consort_court_position = {
 	aptitude = {
 		value = 1
 		add = other_high_consorts_status_aptitude_value
+		add = consort_standard_intellect_aptitude_value
+		add = virtuous_consort_virtues_and_sins_aptitude_value
 
-		if = { #Beauty
-			limit = {
-				has_trait = beauty_good_3
-			}
-			add = { 
-				value = 15
-				desc = court_position_beauty_good_3_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_2
-			}
-			add = { 
-				value = 10
-				desc = court_position_beauty_good_2_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_1
-			}
-			add = { 
-				value = 5
-				desc = court_position_beauty_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_good_3
-			}
-			add = { 
-				value = 30
-				desc = court_position_intellect_good_3_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_2
-			}
-			add = { 
-				value = 20
-				desc = court_position_intellect_good_2_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_1
-			}
-			add = {
-				value = 10
-				desc = court_position_intellect_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_3
-			}
-			add = { 
-				value = -30
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_2
-			}
-			add = { 
-				value = -20
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_1
-			}
-			add = {
-				value = -10
-				desc = court_position_intellect_bad_trait
-			}
-		}
-
-		if = {
-			limit = {
-				diplomacy >= decent_skill_rating
-			}
-			add = { #Diplomacy
-				value = diplomacy
-				multiply = 0.5
-				max = 50
-				desc = court_position_skill_diplomacy
-			}
-		}
-		else_if = {
-			limit = {
-				diplomacy <= mediocre_skill_rating
-			}
-			add = { #Diplomacy
-				value = diplomacy
-				subtract = decent_skill_rating
-				desc = court_position_skill_diplomacy
-			}
-		}
+		add = consort_secondary_diplomacy_skill_aptitude_value
 		if = {
 			limit = {
 				learning >= decent_skill_rating
 			}
 			add = { #Learning
 				value = learning
-				multiply = 1.5
-				max = 50
+				multiply = 2
+				max = 40
 				desc = court_position_skill_learning
 			}
 		}
@@ -2140,27 +1718,7 @@ virtuous_consort_court_position = {
 				desc = court_position_skill_learning
 			}
 		}
-		if = {
-			limit = {
-				stewardship >= decent_skill_rating
-			}
-			add = { #Stewardship
-				value = stewardship
-				multiply = 0.5
-				max = 50
-				desc = court_position_skill_stewardship
-			}
-		}
-		else_if = {
-			limit = {
-				stewardship <= mediocre_skill_rating
-			}
-			add = { #Stewardship
-				value = stewardship
-				subtract = decent_skill_rating
-				desc = court_position_skill_stewardship
-			}
-		}
+		add = consort_secondary_stewardship_skill_aptitude_value
 		
 		if = {
 			limit = {
@@ -2365,7 +1923,7 @@ virtuous_consort_court_position = {
 				has_trait = just
 			}
 			add = {
-				value = 25
+				value = 20
 				desc = court_position_just_trait
 			}
 		}
@@ -2458,31 +2016,6 @@ virtuous_consort_court_position = {
 			add = {
 				value = -15
 				desc = court_position_dull_trait
-			}
-		}
-		
-		if = { #Virtuous
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_virtuous_traits >= 1
-			}
-			add = {
-				add = root.num_virtuous_traits
-				multiply = 10
-				desc = court_position_virtuous_consort
-			}
-		}
-		if = { #Sinful
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_sinful_traits >= 1
-			}
-			add = {
-				add = root.num_sinful_traits
-				multiply = -10
-				desc = court_position_sinful_consort
 			}
 		}
 	}
@@ -2696,141 +2229,19 @@ worthy_consort_court_position = {
 	aptitude = {
 		value = 1
 		add = other_high_consorts_status_aptitude_value
+		add = worthy_consort_intellect_aptitude_value
+		add = consort_standard_virtues_and_sins_aptitude_value
 
-		if = { #Beauty
-			limit = {
-				has_trait = beauty_good_3
-			}
-			add = { 
-				value = 15
-				desc = court_position_beauty_good_3_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_2
-			}
-			add = { 
-				value = 10
-				desc = court_position_beauty_good_2_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_1
-			}
-			add = { 
-				value = 5
-				desc = court_position_beauty_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_good_3
-			}
-			add = { 
-				value = 40
-				desc = court_position_intellect_good_3_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_2
-			}
-			add = { 
-				value = 30
-				desc = court_position_intellect_good_2_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_1
-			}
-			add = {
-				value = 20
-				desc = court_position_intellect_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_3
-			}
-			add = { 
-				value = -40
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_2
-			}
-			add = { 
-				value = -30
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_1
-			}
-			add = {
-				value = -20
-				desc = court_position_intellect_bad_trait
-			}
-		}
-
-		if = {
-			limit = {
-				diplomacy >= decent_skill_rating
-			}
-			add = { #Diplomacy
-				value = diplomacy
-				multiply = 0.5
-				max = 50
-				desc = court_position_skill_diplomacy
-			}
-		}
-		else_if = {
-			limit = {
-				diplomacy <= mediocre_skill_rating
-			}
-			add = { #Diplomacy
-				value = diplomacy
-				subtract = decent_skill_rating
-				desc = court_position_skill_diplomacy
-			}
-		}
-		if = {
-			limit = {
-				learning >= decent_skill_rating
-			}
-			add = { #Learning
-				value = learning
-				multiply = 0.5
-				max = 50
-				desc = court_position_skill_learning
-			}
-		}
-		else_if = {
-			limit = {
-				learning <= mediocre_skill_rating
-			}
-			add = { #Learning
-				value = learning
-				subtract = decent_skill_rating
-				desc = court_position_skill_learning
-			}
-		}
+		add = consort_secondary_diplomacy_skill_aptitude_value
+		add = consort_secondary_learning_skill_aptitude_value
 		if = {
 			limit = {
 				stewardship >= decent_skill_rating
 			}
 			add = { #Stewardship
 				value = stewardship
-				multiply = 1.5
-				max = 50
+				multiply = 2
+				max = 40
 				desc = court_position_skill_stewardship
 			}
 		}
@@ -2851,7 +2262,7 @@ worthy_consort_court_position = {
 				has_trait = patient
 			}
 			add = { 
-				value = 10
+				value = 15
 				desc = court_position_patient_trait
 			}
 		}
@@ -2914,7 +2325,7 @@ worthy_consort_court_position = {
 				has_trait = diligent
 			}
 			add = { 
-				value = 25
+				value = 20
 				desc = court_position_diligent_trait
 			}
 		}
@@ -2923,7 +2334,7 @@ worthy_consort_court_position = {
 				has_trait = lazy
 			}
 			add = { 
-				value = -25
+				value = -20
 				desc = court_position_lazy_trait
 			}
 		}
@@ -3076,7 +2487,7 @@ worthy_consort_court_position = {
 				has_trait = temperate
 			}
 			add = {
-				value = 10
+				value = 15
 				desc = court_position_temperate_trait
 			}
 		}
@@ -3140,33 +2551,8 @@ worthy_consort_court_position = {
 				has_trait = dull
 			}
 			add = {
-				value = -25
+				value = -20
 				desc = court_position_dull_trait
-			}
-		}
-		
-		if = { #Virtuous
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_virtuous_traits >= 1
-			}
-			add = {
-				add = root.num_virtuous_traits
-				multiply = 5
-				desc = court_position_virtuous_consort
-			}
-		}
-		if = { #Sinful
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_sinful_traits >= 1
-			}
-			add = {
-				add = root.num_sinful_traits
-				multiply = -5
-				desc = court_position_sinful_consort
 			}
 		}
 	}
@@ -3364,148 +2750,6 @@ imperial_concubine_court_position = {
 	aptitude = {
 		value = 1
 		add = imperial_concubine_status_aptitude_value
-
-		if = { #Beauty
-			limit = {
-				has_trait = beauty_good_3
-			}
-			add = { 
-				value = 25
-				desc = court_position_beauty_good_3_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_2
-			}
-			add = { 
-				value = 20
-				desc = court_position_beauty_good_2_trait
-			}
-		}
-		else_if = { #Beauty
-			limit = {
-				has_trait = beauty_good_1
-			}
-			add = { 
-				value = 15
-				desc = court_position_beauty_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_good_3
-			}
-			add = { 
-				value = 30
-				desc = court_position_intellect_good_3_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_2
-			}
-			add = { 
-				value = 25
-				desc = court_position_intellect_good_2_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_good_1
-			}
-			add = {
-				value = 20
-				desc = court_position_intellect_good_1_trait
-			}
-		}
-
-		if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_3
-			}
-			add = { 
-				value = -25
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_2
-			}
-			add = { 
-				value = -20
-				desc = court_position_intellect_bad_trait
-			}
-		}
-		else_if = { #Intellect
-			limit = {
-				has_trait = intellect_bad_1
-			}
-			add = {
-				value = -15
-				desc = court_position_intellect_bad_trait
-			}
-		}
-
-		if = {
-			limit = {
-				diplomacy >= decent_skill_rating
-			}
-			add = { #Diplomacy
-				value = diplomacy
-				desc = court_position_skill_diplomacy
-			}
-		}
-		else_if = {
-			limit = {
-				diplomacy <= mediocre_skill_rating
-			}
-			add = { #Diplomacy
-				value = diplomacy
-				subtract = decent_skill_rating
-				desc = court_position_skill_diplomacy
-			}
-		}
-		if = {
-			limit = {
-				learning >= decent_skill_rating
-			}
-			add = { #Learning
-				value = learning
-				desc = court_position_skill_learning
-			}
-		}
-		else_if = {
-			limit = {
-				learning <= mediocre_skill_rating
-			}
-			add = { #Learning
-				value = learning
-				subtract = decent_skill_rating
-				desc = court_position_skill_learning
-			}
-		}
-		if = {
-			limit = {
-				stewardship >= decent_skill_rating
-			}
-			add = { #Stewardship
-				value = stewardship
-				desc = court_position_skill_stewardship
-			}
-		}
-		else_if = {
-			limit = {
-				stewardship <= mediocre_skill_rating
-			}
-			add = { #Stewardship
-				value = stewardship
-				subtract = decent_skill_rating
-				desc = court_position_skill_stewardship
-			}
-		}
 		
 		if = {
 			limit = {
@@ -3521,7 +2765,7 @@ imperial_concubine_court_position = {
 				has_trait = humble
 			}
 			add = { 
-				value = 10
+				value = 20
 				desc = court_position_humble_trait
 			}
 		}
@@ -3530,7 +2774,7 @@ imperial_concubine_court_position = {
 				has_trait = calm
 			}
 			add = { 
-				value = 15
+				value = 20
 				desc = court_position_calm_trait
 			}
 		}
@@ -3575,7 +2819,7 @@ imperial_concubine_court_position = {
 				has_trait = diligent
 			}
 			add = { 
-				value = 25
+				value = 10
 				desc = court_position_diligent_trait
 			}
 		}
@@ -3602,7 +2846,7 @@ imperial_concubine_court_position = {
 				has_trait = generous
 			}
 			add = {
-				value = 15
+				value = 10
 				desc = court_position_generous_trait
 			}
 		}
@@ -3611,7 +2855,7 @@ imperial_concubine_court_position = {
 				has_trait = arrogant
 			}
 			add = {
-				value = -5
+				value = -20
 				desc = court_position_arrogant_trait
 			}
 		}
@@ -3629,7 +2873,7 @@ imperial_concubine_court_position = {
 				has_trait = content
 			}
 			add = {
-				value = 20
+				value = 15
 				desc = court_position_content_trait
 			}
 		}
@@ -3638,7 +2882,7 @@ imperial_concubine_court_position = {
 				has_trait = forgiving
 			}
 			add = {
-				value = 20
+				value = 10
 				desc = court_position_forgiving_trait
 			}
 		}
@@ -3647,7 +2891,7 @@ imperial_concubine_court_position = {
 				has_trait = compassionate
 			}
 			add = {
-				value = 20
+				value = 10
 				desc = court_position_compassionate_trait
 			}
 		}
@@ -3692,7 +2936,7 @@ imperial_concubine_court_position = {
 				has_trait = honest
 			}
 			add = {
-				value = 20
+				value = 10
 				desc = court_position_honest_trait
 			}
 		}
@@ -3710,7 +2954,7 @@ imperial_concubine_court_position = {
 				has_trait = just
 			}
 			add = {
-				value = 15
+				value = 10
 				desc = court_position_just_trait
 			}
 		}
@@ -3728,7 +2972,7 @@ imperial_concubine_court_position = {
 				has_trait = impatient
 			}
 			add = {
-				value = -10
+				value = -20
 				desc = court_position_impatient_trait
 			}
 		}
@@ -3746,7 +2990,7 @@ imperial_concubine_court_position = {
 				has_trait = gluttonous
 			}
 			add = {
-				value = -15
+				value = -20
 				desc = court_position_gluttonous_trait
 			}
 		}
@@ -3774,7 +3018,7 @@ imperial_concubine_court_position = {
 				has_trait = shrewd
 			}
 			add = {
-				value = 20
+				value = 10
 				desc = court_position_shrewd_trait
 			}
 		}
@@ -3803,31 +3047,6 @@ imperial_concubine_court_position = {
 			add = {
 				value = -15
 				desc = court_position_dull_trait
-			}
-		}
-		
-		if = { #Virtuous
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_virtuous_traits >= 1
-			}
-			add = {
-				add = root.num_virtuous_traits
-				multiply = 5
-				desc = court_position_virtuous_consort
-			}
-		}
-		if = { #Sinful
-			limit = {
-				exists = employer
-				rite = root.employer.rite
-				num_sinful_traits >= 1
-			}
-			add = {
-				add = root.num_sinful_traits
-				multiply = -3
-				desc = court_position_sinful_consort
 			}
 		}
 	}
