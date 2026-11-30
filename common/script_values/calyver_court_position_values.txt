@@ -1778,7 +1778,7 @@ imperial_concubine_status_aptitude_value = {
 		}
 	}
 
-	if = { # Children (Max 30)
+	if = { # Children (Max 20)
 		limit = {
 			exists = employer
 			any_child = {
