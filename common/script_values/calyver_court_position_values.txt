@@ -1470,7 +1470,7 @@ grand_consort_status_aptitude_value = {
 				limit = {
 					employer = { can_have_four_consorts_trigger = yes }
 				}
-				multiply = 1.5
+				multiply = 2
 				max = 40
 			}
 			desc = court_position_loved_consort
