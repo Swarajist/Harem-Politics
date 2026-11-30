@@ -833,45 +833,6 @@ consort_county_family_raw_aptitude_value = {
 	}
 }
 
-# Shared lower-tier family background (Duchy max 20, County max 15, Landed/Admin 5)
-consort_shared_lower_family_aptitude_value = {
-	if = {
-		limit = {
-			any_close_family_member = {
-				primary_title.tier >= tier_duchy
-				is_landed_or_landless_administrative = yes
-			}
-		}
-		add = { 
-			value = consort_duchy_family_raw_aptitude_value
-			desc = grand_consort_good_family_description 
-		}
-	}
-	else_if = {
-		limit = {
-			any_close_family_member = {
-				primary_title.tier >= tier_county
-				is_landed_or_landless_administrative = yes
-			}
-		}
-		add = { 
-			value = consort_county_family_raw_aptitude_value
-			desc = grand_consort_decent_family_description 
-		}
-	}
-	else_if = {
-		limit = {
-			any_close_family_member = {
-				is_landed_or_landless_administrative = yes
-			}
-		}
-		add = { 
-			value = 5
-			desc = grand_consort_decent_family_description
-		}
-	}
-}
-
 consort_children_raw_aptitude_value = {
 	value = 0
 	every_child = {
@@ -1387,8 +1348,58 @@ grand_consort_status_aptitude_value = {
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else = {
-		add = consort_shared_lower_family_aptitude_value
+	else_if = { # Duchy-tier families (10-20 GC / 15-30 NC)
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_duchy
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_duchy_family_raw_aptitude_value
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 1.5
+			}
+			desc = grand_consort_good_family_description 
+		}
+	}
+	else_if = { # County-tier families (5-15 GC / 7.5-22.5 NC)
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_county
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_county_family_raw_aptitude_value
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 1.5
+			}
+			desc = grand_consort_decent_family_description 
+		}
+	}
+	else_if = { # Other landed or administrative family (5 GC / 7.5 NC)
+		limit = {
+			any_close_family_member = {
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = 5
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 1.5
+			}
+			desc = grand_consort_decent_family_description
+		}
 	}
 
 	add = high_consort_hierarchy_aptitude_value
@@ -1580,8 +1591,42 @@ other_high_consorts_status_aptitude_value = {
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else = {
-		add = consort_shared_lower_family_aptitude_value
+	else_if = { # Duchy-tier families (15-25)
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_duchy
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_duchy_family_raw_aptitude_value
+			add = 5
+			desc = grand_consort_good_family_description 
+		}
+	}
+	else_if = { # County-tier families (10-20)
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_county
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_county_family_raw_aptitude_value
+			add = 5
+			desc = grand_consort_decent_family_description 
+		}
+	}
+	else_if = { # Other landed or administrative family (5)
+		limit = {
+			any_close_family_member = {
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = 5
+			desc = grand_consort_decent_family_description
+		}
 	}
 
 	add = high_consort_hierarchy_aptitude_value
@@ -1698,8 +1743,29 @@ imperial_concubine_status_aptitude_value = {
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else = {
-		add = consort_shared_lower_family_aptitude_value
+	else_if = { # Duchy-tier families (10-20)
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_duchy
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_duchy_family_raw_aptitude_value
+			desc = grand_consort_good_family_description 
+		}
+	}
+	else_if = { # County-tier families (5-15)
+		limit = {
+			any_close_family_member = {
+				primary_title.tier >= tier_county
+				is_landed_or_landless_administrative = yes
+			}
+		}
+		add = { 
+			value = consort_county_family_raw_aptitude_value
+			desc = grand_consort_decent_family_description 
+		}
 	}
 
 	if = {
@@ -1723,7 +1789,7 @@ imperial_concubine_status_aptitude_value = {
 		}
 		add = {
 			value = consort_children_raw_aptitude_value
-			max = 30
+			max = 20
 			desc = grand_consort_fertile_description
 		}
 	}
