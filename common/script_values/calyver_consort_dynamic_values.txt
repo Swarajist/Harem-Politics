@@ -5387,7 +5387,7 @@ favor_points_subtractions = {
 					has_trait = compassionate
 					has_trait = forgiving
 					has_trait = eccentric
-					has_trait = scholar
+					has_trait = erudite
 				}
 			}
 		}
@@ -7581,7 +7581,7 @@ initial_favor_valuation = {
 					has_trait = compassionate
 					has_trait = forgiving
 					has_trait = eccentric
-					has_trait = scholar
+					has_trait = erudite
 				}
 			}
 		}

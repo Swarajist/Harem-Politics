@@ -414,7 +414,7 @@ ancestor_blessing_modifier_stewardship = {
 
 	stewardship = 1
 	monthly_stewardship_lifestyle_xp_gain_mult = 0.05
-	tax_mult = 0.05
+	domain_tax_mult = 0.05
 	scale = {
 		value = {
 			if = {
@@ -511,10 +511,10 @@ filial_care_modifier = {
 }
 # Silk Worship #
 big_silk_worship_modifier = {
-	icon = county_modifier_development_positive
-	development_growth_factor = 0.1
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
 	monthly_income_mult = 0.1
-	county_opinion_add = 10
+	popular_opinion_add = 10
 }
 # Apothecary Sex Lessons #
 herbalist_sex_lessons_modifier = {

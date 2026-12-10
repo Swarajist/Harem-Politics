@@ -4753,47 +4753,47 @@ scripted_trigger harem_politics_valid_demotion_consort_trigger = {
 		}
 		AND = {
 			has_trait = witch
-			trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = scope:criminal_consort }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = root.rite GENDER_CHARACTER = scope:criminal_consort }
 		}
 		AND = {
 			has_trait = deviant
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:criminal_consort }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:criminal_consort }
 		}
 		AND = {
 			has_trait = sodomite
-			trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = scope:criminal_consort }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = root.rite GENDER_CHARACTER = scope:criminal_consort }
 		}
 		AND = {
 			has_trait = fornicator
-			trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = scope:criminal_consort }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = root.rite GENDER_CHARACTER = scope:criminal_consort }
 		}
 		AND = {
 			has_trait = adulterer
-			trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = scope:criminal_consort }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = root.rite GENDER_CHARACTER = scope:criminal_consort }
 		}
 		AND = {
 			has_trait = incestuous
-			trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = scope:criminal_consort }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = scope:criminal_consort }
 		}
 		AND = {
 			has_trait = kinslayer_1
-			trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_1 FAITH = root.faith GENDER_CHARACTER = scope:sinful_spouse }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = root.rite GENDER_CHARACTER = scope:sinful_spouse }
 		}
 		AND = {
 			has_trait = kinslayer_2
-			trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_2 FAITH = root.faith GENDER_CHARACTER = scope:sinful_spouse }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = root.rite GENDER_CHARACTER = scope:sinful_spouse }
 		}
 		AND = {
 			has_trait = kinslayer_3
-			trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_3 FAITH = root.faith GENDER_CHARACTER = scope:sinful_spouse }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = root.rite GENDER_CHARACTER = scope:sinful_spouse }
 		}
 		AND = {
 			has_trait = deviant
-			trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:criminal_consort }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:criminal_consort }
 		}
 		AND = {
 			has_trait = cannibal
-			trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = scope:criminal_consort }
+			trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = root.rite GENDER_CHARACTER = scope:criminal_consort }
 		}
 	}
 }
@@ -4975,47 +4975,47 @@ harem_politics.0005 = {
 					OR = {
 						AND = {
 							has_trait = witch
-							trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = deviant
-							trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = sodomite
-							trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = fornicator
-							trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = adulterer
-							trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = incestuous
-							trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = kinslayer_1
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_1 FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = kinslayer_2
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_2 FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = kinslayer_3
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_3 FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = deviant
-							trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = this }
 						}
 						AND = {
 							has_trait = cannibal
-							trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = this }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = root.rite GENDER_CHARACTER = this }
 						}
 					}
 					add = 20
@@ -7502,47 +7502,47 @@ harem_politics.0007 = {
 					OR = {
 						AND = {
 							has_trait = witch
-							trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = deviant
-							trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = sodomite
-							trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = fornicator
-							trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = adulterer
-							trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = incestuous
-							trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = kinslayer_1
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_1 FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = kinslayer_2
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_2 FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = kinslayer_3
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_3 FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = deviant
-							trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 						AND = {
 							has_trait = cannibal
-							trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 						}
 					}
 				}
@@ -7804,47 +7804,47 @@ harem_politics.0007 = {
 					OR = {
 						AND = {
 							has_trait = witch
-							trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = deviant
-							trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = sodomite
-							trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = fornicator
-							trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = adulterer
-							trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = incestuous
-							trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = kinslayer_1
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_1 FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = kinslayer_2
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_2 FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = kinslayer_3
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_3 FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = deviant
-							trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 						AND = {
 							has_trait = cannibal
-							trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 						}
 					}
 				}
@@ -8102,47 +8102,47 @@ harem_politics.0007 = {
 					OR = {
 						AND = {
 							has_trait = witch
-							trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = deviant
-							trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = sodomite
-							trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = fornicator
-							trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = adulterer
-							trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = incestuous
-							trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = kinslayer_1
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_1 FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = kinslayer_2
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_2 FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = kinslayer_3
-							trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_3 FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = deviant
-							trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 						AND = {
 							has_trait = cannibal
-							trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+							trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 						}
 					}
 				}
@@ -8420,47 +8420,47 @@ harem_politics.0007 = {
 								OR = {
 									AND = {
 										has_trait = witch
-										trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = deviant
-										trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = sodomite
-										trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = fornicator
-										trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = adulterer
-										trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = incestuous
-										trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = kinslayer_1
-										trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_1 FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = kinslayer_2
-										trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_2 FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = kinslayer_3
-										trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_3 FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = deviant
-										trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 									AND = {
 										has_trait = cannibal
-										trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = scope:mommy_1 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = root.rite GENDER_CHARACTER = scope:mommy_1 }
 									}
 								}
 							}
@@ -8610,47 +8610,47 @@ harem_politics.0007 = {
 								OR = {
 									AND = {
 										has_trait = witch
-										trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = deviant
-										trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = sodomite
-										trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = fornicator
-										trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = adulterer
-										trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = incestuous
-										trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = kinslayer_1
-										trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_1 FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = kinslayer_2
-										trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_2 FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = kinslayer_3
-										trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_3 FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = deviant
-										trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 									AND = {
 										has_trait = cannibal
-										trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = scope:mommy_2 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = root.rite GENDER_CHARACTER = scope:mommy_2 }
 									}
 								}
 							}
@@ -8800,47 +8800,47 @@ harem_politics.0007 = {
 								OR = {
 									AND = {
 										has_trait = witch
-										trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:witch RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = deviant
-										trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = sodomite
-										trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:sodomite RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = fornicator
-										trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:fornicator RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = adulterer
-										trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:adulterer RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = incestuous
-										trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = kinslayer_1
-										trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_1 FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_1 RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = kinslayer_2
-										trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_2 FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_2 RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = kinslayer_3
-										trait_is_criminal_in_faith_trigger = { TRAIT = kinslayer_3 FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:kinslayer_3 RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = deviant
-										trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:deviant RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 									AND = {
 										has_trait = cannibal
-										trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = scope:mommy_3 }
+										trait_is_criminal_in_rite_trigger = { TRAIT = trait:cannibal RITE = root.rite GENDER_CHARACTER = scope:mommy_3 }
 									}
 								}
 							}
@@ -28315,7 +28315,7 @@ harem_politics.0031 = {
 			modifier = { # Less likely if the title is a duchy with good buildings
 				add = -20
 				scope:gift_title = { 
-					any_county_province = { has_special_building = yes }
+					any_county_province = { has_special_district = yes }
 				}
 			}
             modifier = { # Weight up for family members.
@@ -35405,7 +35405,7 @@ scripted_trigger harem_politics_0042_trigger = {
 		}
 	}
 	# Fornication needs to be considered at least shunned
-	trait_is_shunned_or_criminal_in_faith_trigger = { FAITH = root.faith TRAIT = fornicator GENDER_CHARACTER = scope:valid_target_consort }
+	trait_is_shunned_or_criminal_in_rite_trigger = { RITE = root.rite TRAIT = trait:fornicator GENDER_CHARACTER = scope:valid_target_consort }
 	# You can't be in debt
 	gold >= tiny_gold_value
 	has_settled_harem_trigger = yes

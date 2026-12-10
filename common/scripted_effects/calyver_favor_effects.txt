@@ -300,7 +300,7 @@ add_favor_modifiers_effect = {
 					}
 			
 					has_trait = forgiving
-					has_trait = compassionage
+					has_trait = compassionate
 					has_trait = humble
 					has_trait = content
 				}
@@ -354,7 +354,7 @@ add_favor_modifiers_effect = {
 					}
 			
 					has_trait = forgiving
-					has_trait = compassionage
+					has_trait = compassionate
 					has_trait = humble
 					has_trait = content
 				}

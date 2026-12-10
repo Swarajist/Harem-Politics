@@ -1,0 +1,53 @@
+﻿## Vanilla ##
+# Rites can appear mid-game (heresies, new rites, rites splitting off into faiths) still carrying the
+# vanilla marriage doctrines; bring them onto the Harem Politics tiers.
+on_faith_created = {
+	on_actions = {
+		calyver_on_faith_created_on_action
+	}
+}
+
+on_rite_created = {
+	on_actions = {
+		calyver_on_rite_created_on_action
+	}
+}
+
+on_rite_yearly = {
+	on_actions = {
+		calyver_on_rite_yearly_on_action
+	}
+}
+
+## Harem Politics ##
+# Root is the new faith
+calyver_on_faith_created_on_action = {
+	effect = {
+		every_faith_rite = {
+			limit = { calyver_rite_needs_marriage_doctrine_setup_trigger = yes }
+			calyver_set_rite_marriage_doctrines_effect = yes
+		}
+	}
+}
+
+# Root is the creator of the new rite
+calyver_on_rite_created_on_action = {
+	effect = {
+		rite ?= {
+			if = {
+				limit = { calyver_rite_needs_marriage_doctrine_setup_trigger = yes }
+				calyver_set_rite_marriage_doctrines_effect = yes
+			}
+		}
+	}
+}
+
+# Root is the rite
+calyver_on_rite_yearly_on_action = {
+	trigger = {
+		calyver_rite_needs_marriage_doctrine_setup_trigger = yes
+	}
+	effect = {
+		calyver_set_rite_marriage_doctrines_effect = yes
+	}
+}

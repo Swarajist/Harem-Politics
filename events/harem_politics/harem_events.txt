@@ -3810,8 +3810,8 @@ harem_events.0013 = {
 							OR = {
 								faith = { trait_is_sin = lustful }
 								faith = { trait_is_sin = deviant }
-								trait_is_shunned_or_criminal_in_faith_trigger = {
-									FAITH = this.faith
+								trait_is_shunned_or_criminal_in_rite_trigger = {
+									RITE = this.rite
 									TRAIT = trait:deviant
 									GENDER_CHARACTER = this
 								}
@@ -3836,8 +3836,8 @@ harem_events.0013 = {
 								OR = {
 									faith = { trait_is_sin = lustful }
 									faith = { trait_is_sin = deviant }
-									trait_is_shunned_or_criminal_in_faith_trigger = {
-										FAITH = this.faith
+									trait_is_shunned_or_criminal_in_rite_trigger = {
+										RITE = this.rite
 										TRAIT = trait:deviant
 										GENDER_CHARACTER = this
 									}
@@ -3870,8 +3870,8 @@ harem_events.0013 = {
 				OR = {
 					faith = { trait_is_sin = lustful }
 					faith = { trait_is_sin = deviant }
-					trait_is_shunned_or_criminal_in_faith_trigger = {
-						FAITH = root.faith
+					trait_is_shunned_or_criminal_in_rite_trigger = {
+						RITE = root.rite
 						TRAIT = trait:deviant
 						GENDER_CHARACTER = root
 					}
@@ -3910,8 +3910,8 @@ harem_events.0013 = {
 				OR = {
 					faith = { trait_is_sin = lustful }
 					faith = { trait_is_sin = deviant }
-					trait_is_shunned_or_criminal_in_faith_trigger = {
-						FAITH = root.faith
+					trait_is_shunned_or_criminal_in_rite_trigger = {
+						RITE = root.rite
 						TRAIT = trait:deviant
 						GENDER_CHARACTER = root
 					}
@@ -3987,8 +3987,8 @@ harem_events.0013 = {
 						OR = {
 							faith = { trait_is_sin = lustful }
 							faith = { trait_is_sin = deviant }
-							trait_is_shunned_or_criminal_in_faith_trigger = {
-								FAITH = this.faith
+							trait_is_shunned_or_criminal_in_rite_trigger = {
+								RITE = this.rite
 								TRAIT = trait:deviant
 								GENDER_CHARACTER = this
 							}
@@ -4026,8 +4026,8 @@ harem_events.0013 = {
 				OR = {
 					faith = { trait_is_sin = lustful }
 					faith = { trait_is_sin = deviant }
-					trait_is_shunned_or_criminal_in_faith_trigger = {
-						FAITH = root.faith
+					trait_is_shunned_or_criminal_in_rite_trigger = {
+						RITE = root.rite
 						TRAIT = trait:deviant
 						GENDER_CHARACTER = root
 					}
@@ -4076,8 +4076,8 @@ harem_events.0013 = {
 						OR = {
 							faith = { trait_is_sin = lustful }
 							faith = { trait_is_sin = deviant }
-							trait_is_shunned_or_criminal_in_faith_trigger = {
-								FAITH = this.faith
+							trait_is_shunned_or_criminal_in_rite_trigger = {
+								RITE = this.rite
 								TRAIT = trait:deviant
 								GENDER_CHARACTER = this
 							}

@@ -338,6 +338,10 @@ marry_off_interaction = {
 							target = scope:recipient
 						}
 					}
+					scope:puppet_or_actor = {
+						suzerain ?= scope:recipient
+						subject_contract_has_flag = marriage_supported
+					}
 					scope:recipient = {
 						is_betrothed = yes
 						betrothed = {
@@ -966,8 +970,8 @@ ai_make_concubine_interaction = {
 			add = 200
 			scope:actor = {
 				NOR = { 
-					relation_with_character_is_incestuous_in_my_or_lieges_faith_trigger = { CHARACTER = scope:recipient } 
-					relation_with_character_is_sodomy_in_my_or_lieges_faith_trigger = { CHARACTER = scope:recipient }
+					relation_with_character_is_incestuous_in_my_or_lieges_rite_trigger = { CHARACTER = scope:recipient } 
+					relation_with_character_is_sodomy_in_my_or_lieges_rite_trigger = { CHARACTER = scope:recipient }
 				}
 			}
 			scope:recipient = {
