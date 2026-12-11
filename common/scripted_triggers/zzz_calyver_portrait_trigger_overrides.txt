@@ -538,3 +538,285 @@ portrait_imperial_trigger = {
 		}
 	}
 }
+
+# Headgear triggers with their own rank logic (a spouse took the ruler's rank here, whatever the favor).
+# A consort dressing by favor wears noble headgear by the same favor level as the clothes; others as in vanilla.
+
+portrait_high_nobles_headgear_trigger = {
+	trigger_if = {
+		limit = {
+			exists = this
+			calyver_dresses_by_favor_trigger = yes
+		}
+		portrait_can_use_noble_headgear_trigger = yes
+		calyver_favor_dress_tier >= 3
+	}
+	trigger_else = {
+		exists = this
+		portrait_can_use_noble_headgear_trigger = yes
+		OR = {
+			AND = { # Rulers
+				OR = {
+					# Most cultures do not have specific clothes for royalty and imperial tier, so we use the high nobility for anything from duke/duchess and up
+					trigger_if = {
+						limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
+						tgp_japanese_high_nobility_clothing_trigger = yes
+					}
+					trigger_else = { highest_held_title_tier = tier_duchy }
+					AND = {
+						government_has_flag = government_is_republic
+						primary_title.tier > tier_county
+					}
+					AND = {
+						is_ruler = yes
+						government_has_flag = government_is_theocracy
+					}
+					AND = {
+						highest_held_title_tier >= tier_kingdom
+						is_governor = yes
+					}
+					AND = { # Uncoronated kings and emperors can use high nobility headgear
+						OR = {
+							portrait_royalty_trigger = {
+								CULTURE_INPUT = $CULTURE_INPUT$
+							}
+							portrait_imperial_trigger = {
+								CULTURE_INPUT = $CULTURE_INPUT$
+							}
+						}
+						portrait_wear_no_crown_trigger = yes 
+					}
+				}
+				NOR = { # Blocked for mercenaries and adventurers
+					government_has_flag = government_is_mercenary
+					AND = {
+						government_has_flag = government_is_landless_adventurer
+						NOT = {
+							has_realm_law = camp_purpose_legitimists
+						}
+					}
+				}
+				portrait_$CULTURE_INPUT$_clothing_trigger = yes
+			}
+			AND = { # Spouses of rulers
+				exists = primary_spouse
+				OR = {
+					is_ruler = no
+					highest_held_title_tier <= tier_county
+				}
+				primary_spouse = {
+					OR = {
+						# Most cultures do not have specific clothes for royalty and imperial tier, so we use the high nobility for anything from duke/duchess and up
+						trigger_if = {
+							limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
+							tgp_japanese_high_nobility_clothing_trigger = yes
+						}
+						trigger_else = { highest_held_title_tier >= tier_duchy }
+						AND = {
+							government_has_flag = government_is_republic
+							primary_title.tier > tier_county
+						}
+						AND = {
+							is_ruler = yes
+							government_has_flag = government_is_theocracy
+						}
+						AND = {
+							highest_held_title_tier >= tier_kingdom
+							is_governor = yes
+						}
+					}
+					NOR = { # Blocked for mercenaries and adventurers
+						government_has_flag = government_is_mercenary
+						AND = {
+							government_has_flag = government_is_landless_adventurer
+							NOT = { has_realm_law = camp_purpose_legitimists }
+						}
+					}
+					portrait_$CULTURE_INPUT$_clothing_spouse_trigger = yes
+				}
+			}
+			AND = { # Viziers of rulers
+				exists = liege
+				is_diarch = yes
+				OR = {
+					is_ruler = no
+					highest_held_title_tier = tier_barony
+				}
+				liege = {
+					has_diarchy_active_parameter = diarchy_is_vizierate
+					highest_held_title_tier >= tier_duchy
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+			}
+			AND = { # Family members of rulers
+				highest_held_title_tier <= tier_duchy
+				trigger_if = {
+					limit = { government_is_japanese_trigger = yes }
+					OR = {
+						tgp_japanese_high_nobility_clothing_family_trigger = yes
+						tgp_is_in_ceremonial_house_trigger = yes
+					}
+				}
+				trigger_else = {
+					any_close_family_member = {
+						AND = {
+							is_ruler = yes
+							highest_held_title_tier > tier_duchy
+						}
+					}
+				}
+				portrait_$CULTURE_INPUT$_clothing_trigger = yes
+			}
+		}
+		NAND = { # Exclude high ranking Co-Rulers
+			exists = liege
+			is_diarch = yes
+			liege = {
+				has_diarchy_active_parameter = diarchy_is_co_rulership
+				highest_held_title_tier >= tier_kingdom
+				NOR = {
+					AND = {
+						government_has_flag = government_is_republic
+						primary_title.tier > tier_barony
+					}
+					AND = {
+						is_ruler = yes
+						government_has_flag = government_is_theocracy
+					}
+				}
+				portrait_$CULTURE_INPUT$_clothing_trigger = yes
+			}
+		}
+	}
+}
+
+portrait_imperial_nobles_headgear_trigger = {
+	trigger_if = {
+		limit = {
+			exists = this
+			calyver_dresses_by_favor_trigger = yes
+		}
+		portrait_can_use_noble_headgear_trigger = yes
+		calyver_favor_dress_tier >= 4
+	}
+	trigger_else = {
+		trigger_if = {
+			limit = { exists = this }
+			portrait_can_use_noble_headgear_trigger = yes
+			is_governor = no
+			NOR = {
+				AND = {
+					is_ruler = yes
+					government_has_flag = government_is_mercenary
+				}
+				AND = {
+					is_ruler = yes
+					government_has_flag = government_is_landless_adventurer
+				}
+				government_has_flag = government_is_republic
+				AND = {
+					is_ruler = yes
+					government_has_flag = government_is_theocracy
+				}
+			}
+		}
+		tgp_portrait_liege_or_ceremonial_liege_emperor_trigger = yes
+		portrait_$CULTURE_INPUT$_clothing_trigger = yes
+	}
+}
+
+portrait_royalty_african_headgear_trigger = {
+	trigger_if = {
+		limit = {
+			exists = this
+			calyver_dresses_by_favor_trigger = yes
+		}
+		portrait_can_use_noble_headgear_trigger = yes
+		calyver_favor_dress_tier >= 4
+	}
+	trigger_else = {
+		trigger_if = {
+			limit = { exists = this }
+			portrait_can_use_noble_headgear_trigger = yes
+			OR = {
+				AND = {
+					OR = {
+						highest_held_title_tier = tier_kingdom
+						AND = {
+							is_ruler = yes
+							government_has_flag = government_is_theocracy
+						}
+					}
+					NAND = { # Blocked for mercenaries and adventurers
+						is_ruler = yes
+						OR = {
+							government_has_flag = government_is_mercenary
+							AND = {
+								government_has_flag = government_is_landless_adventurer
+								NOR = {
+									has_realm_law = camp_purpose_legitimists
+									liege ?= {  has_realm_law = camp_purpose_legitimists }
+								}
+							}
+						}
+					}
+					NOT = { government_has_flag = government_is_republic }
+					OR = {
+						portrait_african_clothing_trigger = yes
+						AND = {
+							culture = {
+								has_cultural_pillar = heritage_east_african
+							}
+							NOT = {
+								religion = religion:islam_religion
+							}
+						}
+					}
+				}
+				AND = {
+					exists = primary_spouse
+					OR = {
+						is_ruler = no
+						highest_held_title_tier = tier_barony
+					}
+					primary_spouse = {
+						OR = {
+							highest_held_title_tier = tier_kingdom
+							AND = {
+								is_ruler = yes
+								government_has_flag = government_is_theocracy
+							}
+						}
+						NAND = { # Blocked for mercenaries
+							is_ruler = yes
+							government_has_flag = government_is_mercenary
+						}
+						NAND = { # Blocked for adventurers
+							is_ruler = yes
+							AND = {
+								government_has_flag = government_is_landless_adventurer
+								has_realm_law = camp_purpose_legitimists
+							}
+						}
+						NOT = { government_has_flag = government_is_republic }
+						OR = {
+							portrait_african_clothing_spouse_trigger = yes
+							AND = {
+								culture = {
+									has_cultural_pillar = heritage_east_african
+								}
+								NOT = {
+									religion = religion:islam_religion
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		trigger_else = {
+			scope:highest_held_title_tier = tier_kingdom
+			portrait_african_clothing_trigger = yes
+		}
+	}
+}
