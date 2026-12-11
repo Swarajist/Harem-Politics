@@ -1,0 +1,281 @@
+﻿## Harem Politics: concubines and the standing of their children ##
+# Traits are kept in sync by calyver_update_concubine_standing_effect (common/scripted_effects/calyver_concubine_standing_effects.txt).
+
+# Given to a character when they become someone's concubine; removed when the concubinage ends.
+hp_concubine = {
+	category = fame
+	opposites = {
+		hp_concubine_elevated
+	}
+	same_opinion = 10
+	general_opinion = -5
+
+	shown_in_ruler_designer = no
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_concubine
+			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { religion = religion:islam_religion } }
+				desc = trait_hp_concubine_jariya
+			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { religion = religion:judaism_religion } }
+				desc = trait_hp_concubine_pilegesh
+			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { religion = religion:germanic_religion } }
+				desc = trait_hp_concubine_frilla
+			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { culture = { has_cultural_parameter = dishu_system } } }
+				desc = trait_hp_concubine_qie
+			}
+			desc = trait_hp_concubine
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_concubine_desc
+			}
+			desc = trait_hp_concubine_character_desc
+		}
+	}
+	icon = hp_concubine.dds
+
+	ai_energy = 0
+}
+
+# A concubine who has borne her keeper a recognized child, under the Mothers of Children: Elevated doctrine.
+# She cannot be given away; the trait goes when the concubinage ends (an umm walad was freed at her master's death).
+hp_concubine_elevated = {
+	category = fame
+	opposites = {
+		hp_concubine
+	}
+	same_opinion = 5
+	close_relative_opinion = 5
+	monthly_prestige = 0.1
+
+	shown_in_ruler_designer = no
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_concubine_elevated
+			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { religion = religion:islam_religion } }
+				desc = trait_hp_concubine_umm_walad
+			}
+			desc = trait_hp_concubine_elevated
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_concubine_elevated_desc
+			}
+			desc = trait_hp_concubine_elevated_character_desc
+		}
+	}
+	icon = hp_concubine_elevated.dds
+
+	ai_energy = 0
+}
+
+# Children of concubines. Levels 1 and 2 are vanilla's child_of_concubine_female/male (calyver_traits.txt).
+# _female: the mother was the concubine (the father kept her). _male: the father was the concubine (the mother kept him).
+hp_child_of_concubine_legitimized_female = {
+	category = fame
+	group = child_of_concubine
+	level = 7
+	opposites = {
+		bastard
+		legitimized_bastard
+		wild_oat
+	}
+	legitimacy_gain_mult = -0.05
+
+	shown_in_ruler_designer = no
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_child_of_concubine_legitimized
+			}
+			triggered_desc = {
+				trigger = { exists = this any_parent = { culture = { has_cultural_parameter = dishu_system } } }
+				desc = trait_hp_shu_child_legitimized
+			}
+			desc = trait_hp_child_of_concubine_legitimized
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_child_of_concubine_legitimized_desc
+			}
+			desc = trait_hp_child_of_concubine_legitimized_character_desc
+		}
+	}
+	icon = hp_child_of_concubine_legitimized.dds
+
+	ai_energy = 15
+}
+
+hp_child_of_concubine_legitimized_male = {
+	category = fame
+	group = child_of_concubine
+	level = 8
+	opposites = {
+		bastard
+		legitimized_bastard
+		wild_oat
+	}
+	legitimacy_gain_mult = -0.05
+
+	shown_in_ruler_designer = no
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_child_of_concubine_legitimized
+			}
+			triggered_desc = {
+				trigger = { exists = this any_parent = { culture = { has_cultural_parameter = dishu_system } } }
+				desc = trait_hp_shu_child_legitimized
+			}
+			desc = trait_hp_child_of_concubine_legitimized
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_child_of_concubine_legitimized_desc
+			}
+			desc = trait_hp_child_of_concubine_legitimized_character_desc
+		}
+	}
+	icon = hp_child_of_concubine_legitimized.dds
+
+	ai_energy = 15
+}
+
+hp_child_of_concubine_disinherited_female = {
+	category = fame
+	group = child_of_concubine
+	level = 9
+	opposites = {
+		bastard
+		legitimized_bastard
+		wild_oat
+	}
+	diplomacy = -1
+	inheritance_blocker = all
+	claim_inheritance_blocker = all
+
+	shown_in_ruler_designer = no
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_child_of_concubine_disinherited
+			}
+			triggered_desc = {
+				trigger = { exists = this father ?= { rite ?= { rite_has_parameter = concubine_children_junior } } }
+				desc = trait_hp_child_of_concubine_junior
+			}
+			desc = trait_hp_child_of_concubine_disinherited
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_child_of_concubine_disinherited_desc
+			}
+			desc = trait_hp_child_of_concubine_disinherited_character_desc
+		}
+	}
+	icon = hp_child_of_concubine_disinherited.dds
+
+	ai_energy = 15
+}
+
+hp_child_of_concubine_disinherited_male = {
+	category = fame
+	group = child_of_concubine
+	level = 10
+	opposites = {
+		bastard
+		legitimized_bastard
+		wild_oat
+	}
+	diplomacy = -1
+	inheritance_blocker = all
+	claim_inheritance_blocker = all
+
+	shown_in_ruler_designer = no
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_child_of_concubine_disinherited
+			}
+			triggered_desc = {
+				trigger = { exists = this mother ?= { rite ?= { rite_has_parameter = concubine_children_junior } } }
+				desc = trait_hp_child_of_concubine_junior
+			}
+			desc = trait_hp_child_of_concubine_disinherited
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_child_of_concubine_disinherited_desc
+			}
+			desc = trait_hp_child_of_concubine_disinherited_character_desc
+		}
+	}
+	icon = hp_child_of_concubine_disinherited.dds
+
+	ai_energy = 15
+}
+
+# Concubines' Children: Favored Heirs. A wife's child, passed over while a child of the household's concubines lives.
+hp_passed_over_heir = {
+	category = fame
+	inheritance_blocker = all
+	claim_inheritance_blocker = all
+
+	shown_in_ruler_designer = no
+
+	name = trait_hp_passed_over_heir
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_passed_over_heir_desc
+			}
+			desc = trait_hp_passed_over_heir_character_desc
+		}
+	}
+	icon = disinherited.dds
+
+	ai_energy = 0
+}

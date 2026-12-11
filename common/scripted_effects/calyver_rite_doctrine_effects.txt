@@ -158,4 +158,5 @@ calyver_set_rite_marriage_doctrines_effect = {
 			add_rite_doctrine = doctrine_marriage_realm_celebration_disallowed
 		}
 	}
+	calyver_set_rite_concubine_standing_doctrines_effect = yes
 }

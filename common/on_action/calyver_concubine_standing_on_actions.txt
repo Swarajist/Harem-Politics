@@ -1,0 +1,125 @@
+## Vanilla ##
+# root = the concubinist, scope:concubine = the concubine
+on_concubinage = {
+	on_actions = {
+		calyver_concubine_standing_on_concubinage
+	}
+}
+
+# root = the concubinist, scope:concubine = the concubine, scope:reason = flag:death, flag:faith or flag:script
+on_concubinage_end = {
+	on_actions = {
+		calyver_concubine_standing_on_concubinage_end
+	}
+}
+
+# root = major partner, scope:spouse = minor partner
+on_marriage = {
+	on_actions = {
+		calyver_concubine_standing_on_marriage
+	}
+}
+
+# root = the child. Vanilla adds the child of concubine trait in on_birth_child's own effect, so wait a day for it.
+on_birth_child = {
+	on_actions = {
+		delay = { days = 1 }
+		calyver_concubine_standing_on_birth
+	}
+}
+
+# on_death fires while the character still counts as a living heir, so wait a day
+on_death = {
+	on_actions = {
+		delay = { days = 1 }
+		calyver_concubine_standing_on_death
+	}
+}
+
+# root = the character changing faith or rite
+on_rite_change = {
+	on_actions = {
+		calyver_concubine_standing_on_rite_change
+	}
+}
+
+# Catches doctrine changes made to a rite (reform, councils)
+yearly_playable_pulse = {
+	on_actions = {
+		calyver_concubine_standing_yearly
+	}
+}
+
+# Saves from before this feature: set it up once
+quarterly_playable_pulse = {
+	on_actions = {
+		calyver_concubine_standing_mid_game_setup
+	}
+}
+
+## Harem Politics ##
+calyver_concubine_standing_on_concubinage = {
+	effect = {
+		calyver_on_concubinage_standing_effect = yes
+	}
+}
+
+calyver_concubine_standing_on_concubinage_end = {
+	effect = {
+		scope:concubine ?= {
+			calyver_remove_concubine_traits_effect = yes
+		}
+	}
+}
+
+calyver_concubine_standing_on_marriage = {
+	effect = {
+		calyver_on_marriage_standing_effect = yes
+	}
+}
+
+calyver_concubine_standing_on_birth = {
+	effect = {
+		every_parent = {
+			calyver_update_concubine_standing_effect = yes
+		}
+	}
+}
+
+calyver_concubine_standing_on_death = {
+	effect = {
+		every_parent = {
+			limit = { is_alive = yes }
+			calyver_update_concubine_standing_effect = yes
+		}
+	}
+}
+
+calyver_concubine_standing_on_rite_change = {
+	effect = {
+		calyver_update_concubine_standing_effect = yes
+	}
+}
+
+calyver_concubine_standing_yearly = {
+	effect = {
+		calyver_update_concubine_standing_effect = yes
+	}
+}
+
+calyver_concubine_standing_mid_game_setup = {
+	trigger = {
+		NOT = { has_global_variable = calyver_concubine_standing_setup_done }
+	}
+	effect = {
+		every_religion_global = {
+			every_faith = {
+				every_faith_rite = {
+					limit = { calyver_rite_needs_marriage_doctrine_setup_trigger = yes }
+					calyver_set_rite_marriage_doctrines_effect = yes
+				}
+			}
+		}
+		calyver_concubine_standing_setup_effect = yes
+	}
+}

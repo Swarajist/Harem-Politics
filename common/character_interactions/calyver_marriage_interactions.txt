@@ -3227,8 +3227,8 @@ demote_spouse_interaction = {
 			}
 		}
 		custom_tooltip = {
-			scope:puppet_or_actor.religion != religion:islam_religion
-			text = demote_spouse_islam_forbidden
+			scope:puppet_or_actor.rite ?= { rite_has_parameter = marriage_bond_revocable }
+			text = demote_spouse_marriage_inviolable
 		}
 		scope:puppet_or_actor = {			
 			# Independent kings and emperors can take ex-spouses as concubines

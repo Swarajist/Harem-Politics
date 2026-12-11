@@ -1,0 +1,374 @@
+﻿## Harem Politics: standing of concubines and their children ##
+# The rite that decides is the rite of the parent who kept the concubine.
+# Doctrines (calyver_concubine_standing_doctrines.txt):
+#	Concubines' Children: equal / junior / legitimization / favored
+#	Bond of Marriage: inviolable / revocable (sending a wife to the side chambers)
+#	Mothers of Children: not_elevated / elevated (a concubine with a recognized child becomes hp_concubine_elevated)
+
+# Root = child of a concubine. Excluded from inheritance (still a child of a concubine)
+calyver_set_concubine_child_excluded_effect = {
+	if = {
+		limit = { has_trait = child_of_concubine_female }
+		remove_trait = child_of_concubine_female
+		add_trait = hp_child_of_concubine_disinherited_female
+	}
+	else_if = {
+		limit = { has_trait = child_of_concubine_male }
+		remove_trait = child_of_concubine_male
+		add_trait = hp_child_of_concubine_disinherited_male
+	}
+}
+
+# Root = child of a concubine. Back in the line of succession
+calyver_set_concubine_child_eligible_effect = {
+	if = {
+		limit = { has_trait = hp_child_of_concubine_disinherited_female }
+		remove_trait = hp_child_of_concubine_disinherited_female
+		add_trait = child_of_concubine_female
+	}
+	else_if = {
+		limit = { has_trait = hp_child_of_concubine_disinherited_male }
+		remove_trait = hp_child_of_concubine_disinherited_male
+		add_trait = child_of_concubine_male
+	}
+}
+
+# Root = child of a concubine. Legitimized: inherits as a spouse's child would
+calyver_legitimize_concubine_child_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_trait = child_of_concubine_female
+				has_trait = hp_child_of_concubine_disinherited_female
+			}
+		}
+		if = {
+			limit = { has_trait = child_of_concubine_female }
+			remove_trait = child_of_concubine_female
+		}
+		if = {
+			limit = { has_trait = hp_child_of_concubine_disinherited_female }
+			remove_trait = hp_child_of_concubine_disinherited_female
+		}
+		add_trait = hp_child_of_concubine_legitimized_female
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_trait = child_of_concubine_male
+				has_trait = hp_child_of_concubine_disinherited_male
+			}
+		}
+		if = {
+			limit = { has_trait = child_of_concubine_male }
+			remove_trait = child_of_concubine_male
+		}
+		if = {
+			limit = { has_trait = hp_child_of_concubine_disinherited_male }
+			remove_trait = hp_child_of_concubine_disinherited_male
+		}
+		add_trait = hp_child_of_concubine_legitimized_male
+	}
+}
+
+# Root = character
+calyver_remove_concubine_traits_effect = {
+	if = {
+		limit = { has_trait = hp_concubine }
+		remove_trait = hp_concubine
+	}
+	if = {
+		limit = { has_trait = hp_concubine_elevated }
+		remove_trait = hp_concubine_elevated
+	}
+}
+
+# Root = a parent. Brings the standing of everything this parent's rite decides up to date:
+#	their children by concubines, their spouses' children under Favored Heirs, and the elevation of their concubines.
+calyver_update_concubine_standing_effect = {
+	save_scope_as = cs_parent
+
+	# Children this parent had by their concubines
+	every_child = {
+		limit = {
+			is_alive = yes
+			calyver_is_unlegitimized_concubine_child_trigger = yes
+			calyver_is_concubine_child_of_trigger = { PARENT = scope:cs_parent }
+		}
+		save_scope_as = cs_child
+		if = {
+			limit = {
+				scope:cs_parent.rite ?= {
+					OR = {
+						rite_has_parameter = concubine_children_equal
+						rite_has_parameter = concubine_children_favored
+					}
+				}
+			}
+			calyver_set_concubine_child_eligible_effect = yes
+		}
+		else_if = {
+			limit = {
+				scope:cs_parent.rite ?= { rite_has_parameter = concubine_children_legitimization }
+			}
+			calyver_set_concubine_child_excluded_effect = yes
+		}
+		else_if = {
+			limit = {
+				scope:cs_parent.rite ?= { rite_has_parameter = concubine_children_junior }
+			}
+			if = {
+				limit = {
+					calyver_concubine_child_has_senior_heir_trigger = {
+						PARENT = scope:cs_parent
+						CHILD = scope:cs_child
+					}
+				}
+				calyver_set_concubine_child_excluded_effect = yes
+			}
+			else = {
+				calyver_set_concubine_child_eligible_effect = yes
+			}
+		}
+	}
+
+	# Favored Heirs: this parent's spouses' children are passed over while a child by a concubine lives
+	if = {
+		limit = {
+			scope:cs_parent.rite ?= { rite_has_parameter = concubine_children_favored }
+			any_child = {
+				is_alive = yes
+				calyver_is_concubine_child_of_trigger = { PARENT = scope:cs_parent }
+			}
+		}
+		every_child = {
+			limit = {
+				is_alive = yes
+				calyver_is_unlegitimized_concubine_child_trigger = no
+				calyver_is_legitimized_concubine_child_trigger = no
+				NOT = { has_trait = hp_passed_over_heir }
+			}
+			add_trait = hp_passed_over_heir
+			set_variable = {
+				name = hp_passed_over_by
+				value = scope:cs_parent
+			}
+		}
+	}
+	else = {
+		every_child = {
+			limit = {
+				has_trait = hp_passed_over_heir
+				exists = var:hp_passed_over_by
+				var:hp_passed_over_by = scope:cs_parent
+			}
+			remove_trait = hp_passed_over_heir
+			remove_variable = hp_passed_over_by
+		}
+	}
+
+	# Mothers of Children: a concubine who has a recognized child by this parent is elevated
+	if = {
+		limit = {
+			scope:cs_parent.rite ?= { rite_has_parameter = concubine_mothers_elevated }
+		}
+		every_concubine = {
+			limit = {
+				has_trait = hp_concubine
+				any_child = {
+					even_if_dead = yes
+					is_child_of = scope:cs_parent
+					calyver_is_recognized_child_of_trigger = { PARENT = scope:cs_parent }
+				}
+			}
+			save_scope_as = cs_concubine
+			remove_trait = hp_concubine
+			add_trait = hp_concubine_elevated
+			scope:cs_parent = {
+				if = {
+					limit = { is_ai = no }
+					send_interface_message = {
+						type = event_generic_neutral
+						title = hp_concubine_elevated_message
+						right_icon = scope:cs_concubine
+						custom_tooltip = hp_concubine_elevated_message_desc
+					}
+				}
+			}
+		}
+	}
+}
+
+# Root = the concubinist, scope:concubine = the new concubine
+calyver_on_concubinage_standing_effect = {
+	scope:concubine = {
+		if = {
+			limit = {
+				NOR = {
+					has_trait = hp_concubine
+					has_trait = hp_concubine_elevated
+				}
+			}
+			add_trait = hp_concubine
+		}
+	}
+	calyver_update_concubine_standing_effect = yes
+}
+
+# Root = major partner of a marriage, scope:spouse = minor partner.
+# A concubine who marries leaves concubinage. Children the couple already had become legitimized:
+# canon law legitimized children by the parents' later marriage, and in China a concubine raised to wife made her sons di sons.
+calyver_on_marriage_standing_effect = {
+	calyver_remove_concubine_traits_effect = yes
+	scope:spouse = { calyver_remove_concubine_traits_effect = yes }
+	every_child = {
+		limit = {
+			is_child_of = scope:spouse
+			calyver_is_unlegitimized_concubine_child_trigger = yes
+		}
+		calyver_legitimize_concubine_child_effect = yes
+	}
+	calyver_update_concubine_standing_effect = yes
+	scope:spouse = { calyver_update_concubine_standing_effect = yes }
+}
+
+# Root = rite. Gives a rite its default concubine-standing doctrines, for any group it lacks.
+calyver_set_rite_concubine_standing_doctrines_effect = {
+	# Concubines' Children
+	if = {
+		limit = {
+			NOR = {
+				rite_has_doctrine = doctrine_concubine_children_equal
+				rite_has_doctrine = doctrine_concubine_children_junior
+				rite_has_doctrine = doctrine_concubine_children_legitimization
+				rite_has_doctrine = doctrine_concubine_children_favored
+			}
+		}
+		if = {
+			# Islam: a master's child by his concubine was free and legitimate. Judaism: a pilegesh's children had full rights.
+			# Norse: frillusynir could claim the Norwegian crown until the 1163 succession law.
+			limit = {
+				OR = {
+					rite_faith.religion = religion:islam_religion
+					rite_faith.religion = religion:judaism_religion
+					rite_faith.religion = religion:germanic_religion
+				}
+			}
+			add_rite_doctrine = doctrine_concubine_children_equal
+		}
+		else_if = {
+			# Christianity: children outside marriage needed legitimization (by later marriage, or by pope or king)
+			limit = {
+				rite_faith.religion = religion:christianity_religion
+			}
+			add_rite_doctrine = doctrine_concubine_children_legitimization
+		}
+		else = {
+			# China's di/shu distinction, Japan's chakushi and shoshi, steppe junior wives and the rest
+			add_rite_doctrine = doctrine_concubine_children_junior
+		}
+	}
+	# Bond of Marriage
+	if = {
+		limit = {
+			NOR = {
+				rite_has_doctrine = doctrine_marriage_bond_inviolable
+				rite_has_doctrine = doctrine_marriage_bond_revocable
+			}
+		}
+		if = {
+			# Islam: a free wife could not be reduced to a concubine. Judaism and Christianity: marriage ends only by divorce or annulment.
+			limit = {
+				OR = {
+					rite_faith.religion = religion:islam_religion
+					rite_faith.religion = religion:judaism_religion
+					rite_faith.religion = religion:christianity_religion
+				}
+			}
+			add_rite_doctrine = doctrine_marriage_bond_inviolable
+		}
+		else = {
+			add_rite_doctrine = doctrine_marriage_bond_revocable
+		}
+	}
+	# Mothers of Children
+	if = {
+		limit = {
+			NOR = {
+				rite_has_doctrine = doctrine_concubine_mothers_not_elevated
+				rite_has_doctrine = doctrine_concubine_mothers_elevated
+			}
+		}
+		if = {
+			# Islam: the umm walad. East Asia: a mother was honoured through her child.
+			limit = {
+				OR = {
+					rite_faith.religion = religion:islam_religion
+					rite_faith.religion = religion:confucianism_religion
+					rite_faith.religion = religion:taoism_religion
+					rite_faith.religion = religion:shintoism_religion
+					rite_faith.religion = religion:muism_religion
+				}
+			}
+			add_rite_doctrine = doctrine_concubine_mothers_elevated
+		}
+		else = {
+			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
+		}
+	}
+}
+
+# Gives existing concubines their trait and brings every household up to date. Runs once, at game start or on the first
+# quarterly pulse of a save that predates this feature.
+calyver_concubine_standing_setup_effect = {
+	set_global_variable = {
+		name = calyver_concubine_standing_setup_done
+		value = yes
+	}
+	every_living_character = {
+		limit = {
+			is_concubine = yes
+			NOR = {
+				has_trait = hp_concubine
+				has_trait = hp_concubine_elevated
+			}
+		}
+		add_trait = hp_concubine
+	}
+	# Children of concubines from history keep their place in succession where their rite would otherwise exclude them
+	every_living_character = {
+		limit = {
+			calyver_is_unlegitimized_concubine_child_trigger = yes
+			OR = {
+				AND = {
+					OR = {
+						has_trait = child_of_concubine_female
+						has_trait = hp_child_of_concubine_disinherited_female
+					}
+					father ?= {
+						rite ?= { rite_has_parameter = concubine_children_legitimization }
+					}
+				}
+				AND = {
+					OR = {
+						has_trait = child_of_concubine_male
+						has_trait = hp_child_of_concubine_disinherited_male
+					}
+					mother ?= {
+						rite ?= { rite_has_parameter = concubine_children_legitimization }
+					}
+				}
+			}
+		}
+		calyver_legitimize_concubine_child_effect = yes
+	}
+	every_living_character = {
+		limit = {
+			OR = {
+				any_concubine = { is_alive = yes }
+				any_child = { calyver_is_concubine_child_of_trigger = { PARENT = prev } }
+			}
+		}
+		calyver_update_concubine_standing_effect = yes
+	}
+}

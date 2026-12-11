@@ -6,7 +6,6 @@
  # Consort demotion
  demote_spouse_interaction: "Send to Side Chambers"
  demote_spouse_interaction_desc: "Relegate [recipient.GetShortUINameNoTooltip] to serve as [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
- demote_spouse_islam_forbidden: "#N Islamic law#! does not allow a [recipient.GetWifeHusband] to be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]: marriage is a bond between free people."
 
  RECENTLY_MARRIED_SPOUSE: "You recently married [recipient.GetShortUINameNoTooltip]"
  

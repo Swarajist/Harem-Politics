@@ -24,7 +24,8 @@ calyver_set_doctrines = {
 					calyver_set_rite_marriage_doctrines_effect = yes
 				}
 			}
-		}		
+		}
+		calyver_concubine_standing_setup_effect = yes
 	}
 }
 

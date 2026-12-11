@@ -492,24 +492,16 @@ can_be_taken_as_muslim_concubine_trigger = {
 			}
 			NOT = { pregnancy_assumed_father = $CHARACTER$ }
 		}
-		trigger_if = { # After having a child, a concubine can't be given away
-			limit = {
-				$CHARACTER$.religion = religion:islam_religion
-			}
-			NOT = {
-				any_child = {
-					even_if_dead = yes
-					is_child_of = $CHARACTER$
-					count > 0
-				}
-			}
+		custom_tooltip = { # An elevated concubine (e.g. an umm walad) can't be given away
+			text = hp_elevated_concubine_cannot_be_given_away
+			NOT = { has_trait = hp_concubine_elevated }
 		}
 	}
 	custom_tooltip = {
 		text = take_concubine_ex_spouse_faith
-		trigger_if = { # You can't take a freed person as a concubine
+		trigger_if = { # Where marriage is inviolable, a former spouse can't be taken as a concubine
 			limit = {
-				$CHARACTER$.religion = religion:islam_religion
+				$CHARACTER$.rite ?= { rite_has_parameter = marriage_bond_inviolable }
 			}
 			NOR = {
 				is_spouse_of = $CHARACTER$

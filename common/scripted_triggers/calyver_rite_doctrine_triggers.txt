@@ -2,6 +2,7 @@
 # Root is a rite. True when calyver_set_rite_marriage_doctrines_effect still has work to do on it.
 calyver_rite_needs_marriage_doctrine_setup_trigger = {
 	OR = {
+		calyver_rite_needs_concubine_standing_setup_trigger = yes
 		rite_has_doctrine = doctrine_concubines
 		rite_has_doctrine = doctrine_polygamy
 		AND = {

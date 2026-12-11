@@ -1,0 +1,159 @@
+## Harem Politics: standing of concubines and their children ##
+
+# Root = character. A child of a concubine who has not been legitimized
+calyver_is_unlegitimized_concubine_child_trigger = {
+	OR = {
+		has_trait = child_of_concubine_female
+		has_trait = child_of_concubine_male
+		has_trait = hp_child_of_concubine_disinherited_female
+		has_trait = hp_child_of_concubine_disinherited_male
+	}
+}
+
+# Root = character. A child of a concubine who has been legitimized
+calyver_is_legitimized_concubine_child_trigger = {
+	OR = {
+		has_trait = hp_child_of_concubine_legitimized_female
+		has_trait = hp_child_of_concubine_legitimized_male
+	}
+}
+
+# Root = child. PARENT kept the child's other parent as concubine
+calyver_is_concubine_child_of_trigger = {
+	OR = {
+		AND = {
+			OR = {
+				has_trait = child_of_concubine_female
+				has_trait = hp_child_of_concubine_disinherited_female
+				has_trait = hp_child_of_concubine_legitimized_female
+			}
+			father ?= $PARENT$
+		}
+		AND = {
+			OR = {
+				has_trait = child_of_concubine_male
+				has_trait = hp_child_of_concubine_disinherited_male
+				has_trait = hp_child_of_concubine_legitimized_male
+			}
+			mother ?= $PARENT$
+		}
+	}
+}
+
+# Root = child of PARENT. Inherits as a full heir of PARENT: a spouse's child, or a legitimized child of a concubine
+calyver_is_full_standing_child_of_trigger = {
+	OR = {
+		AND = {
+			calyver_is_unlegitimized_concubine_child_trigger = no
+			calyver_is_legitimized_concubine_child_trigger = no
+		}
+		calyver_is_legitimized_concubine_child_trigger = yes
+	}
+	NOT = { has_trait = hp_passed_over_heir }
+	has_unelectable_trait_trigger = no
+	NOT = { has_trait = bastard }
+}
+
+# Root = character. Inheritance in their realm favours men
+calyver_male_dominated_succession_trigger = {
+	NOT = {
+		culture = {
+			OR = {
+				has_cultural_parameter = gender_equal_inheritance
+				has_cultural_parameter = female_only_inheritance
+				has_cultural_parameter = female_preference_inheritance
+			}
+		}
+	}
+	OR = {
+		culture = {
+			OR = {
+				has_cultural_parameter = male_only_inheritance
+				has_cultural_parameter = male_preference_inheritance
+			}
+		}
+		rite ?= { rite_has_doctrine = doctrine_gender_male_dominated }
+	}
+}
+
+# Root = character. Inheritance in their realm favours women
+calyver_female_dominated_succession_trigger = {
+	NOT = {
+		culture = {
+			OR = {
+				has_cultural_parameter = gender_equal_inheritance
+				has_cultural_parameter = male_only_inheritance
+				has_cultural_parameter = male_preference_inheritance
+			}
+		}
+	}
+	OR = {
+		culture = {
+			OR = {
+				has_cultural_parameter = female_only_inheritance
+				has_cultural_parameter = female_preference_inheritance
+			}
+		}
+		rite ?= { rite_has_doctrine = doctrine_gender_female_dominated }
+	}
+}
+
+# Root = anything. PARENT has a living full-standing child who inherits ahead of CHILD (a junior child of a concubine).
+# A full-standing daughter does not displace a junior son where succession favours men, and the reverse.
+calyver_concubine_child_has_senior_heir_trigger = {
+	$PARENT$ = {
+		any_child = {
+			is_alive = yes
+			this != $CHILD$
+			calyver_is_full_standing_child_of_trigger = yes
+			trigger_if = {
+				limit = {
+					$CHILD$ = { is_male = yes }
+					$PARENT$ = { calyver_male_dominated_succession_trigger = yes }
+				}
+				is_male = yes
+			}
+			trigger_else_if = {
+				limit = {
+					$CHILD$ = { is_female = yes }
+					$PARENT$ = { calyver_female_dominated_succession_trigger = yes }
+				}
+				is_female = yes
+			}
+		}
+	}
+}
+
+# Root = child of PARENT. The child gives their concubine parent full recognition: a spouse's child,
+# a legitimized child, or any child where the rite treats concubines' children as equal or favored heirs
+calyver_is_recognized_child_of_trigger = {
+	OR = {
+		calyver_is_unlegitimized_concubine_child_trigger = no
+		$PARENT$.rite ?= {
+			OR = {
+				rite_has_parameter = concubine_children_equal
+				rite_has_parameter = concubine_children_favored
+			}
+		}
+	}
+}
+
+# Root = rite. Lacks a doctrine from one of the concubine-standing groups
+calyver_rite_needs_concubine_standing_setup_trigger = {
+	OR = {
+		NOR = {
+			rite_has_doctrine = doctrine_concubine_children_equal
+			rite_has_doctrine = doctrine_concubine_children_junior
+			rite_has_doctrine = doctrine_concubine_children_legitimization
+			rite_has_doctrine = doctrine_concubine_children_favored
+		}
+		NOR = {
+			rite_has_doctrine = doctrine_marriage_bond_inviolable
+			rite_has_doctrine = doctrine_marriage_bond_revocable
+		}
+		NOR = {
+			rite_has_doctrine = doctrine_concubine_mothers_not_elevated
+			rite_has_doctrine = doctrine_concubine_mothers_elevated
+		}
+	}
+}

@@ -1,0 +1,119 @@
+﻿## Harem Politics: standing of concubines and their children ##
+
+# Legitimize a child of a concubine where the rite does not already treat them as a full heir
+# (Concubines' Children: Junior Heirs or Legitimization Required).
+calyver_legitimize_concubine_child_interaction = {
+	category = interaction_category_diplomacy
+	icon = hp_legitimize_concubine_child
+	desc = calyver_legitimize_concubine_child_interaction_desc
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:actor.rite ?= {
+			OR = {
+				rite_has_parameter = concubine_children_junior
+				rite_has_parameter = concubine_children_legitimization
+			}
+		}
+		scope:recipient = {
+			calyver_is_unlegitimized_concubine_child_trigger = yes
+			OR = {
+				father ?= scope:actor
+				mother ?= scope:actor
+				house.house_head ?= scope:actor
+				dynasty.dynast ?= scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = { is_imprisoned = no }
+	}
+
+	auto_accept = yes
+
+	cost = {
+		prestige = {
+			value = bastard_legitimization_prestige_cost
+			if = { # Junior Heirs only lifts a junior child to full standing
+				limit = {
+					scope:actor.rite ?= { rite_has_parameter = concubine_children_junior }
+				}
+				multiply = 0.5
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			stress_impact = {
+				arrogant = minor_stress_impact_gain
+			}
+		}
+		scope:recipient = {
+			calyver_legitimize_concubine_child_effect = yes
+			add_opinion = {
+				target = scope:actor
+				modifier = legitimized_me_opinion
+			}
+			every_parent = {
+				limit = {
+					is_alive = yes
+					NOT = { this = scope:actor }
+				}
+				add_opinion = {
+					target = scope:actor
+					modifier = pleased_opinion
+					opinion = 15
+				}
+			}
+		}
+		hidden_effect = {
+			# Siblings, Favored Heirs and the mother's elevation follow from the new standing
+			scope:recipient = {
+				every_parent = {
+					limit = { is_alive = yes }
+					calyver_update_concubine_standing_effect = yes
+				}
+			}
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = family
+	}
+	ai_frequency = 24
+
+	ai_potential = {
+		is_ruler = yes
+	}
+
+	ai_will_do = {
+		base = -50
+		modifier = { # No full heir of their own: a child of a concubine is the best they have
+			add = 150
+			scope:actor = {
+				NOT = {
+					any_child = {
+						is_alive = yes
+						calyver_is_full_standing_child_of_trigger = yes
+					}
+				}
+			}
+		}
+		modifier = {
+			add = 50
+			scope:actor = {
+				OR = {
+					has_relation_friend = scope:recipient
+					has_relation_best_friend = scope:recipient
+				}
+			}
+		}
+		opinion_modifier = {
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = 0.5
+		}
+	}
+}

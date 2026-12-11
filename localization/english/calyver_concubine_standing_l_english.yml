@@ -1,0 +1,82 @@
+﻿l_english:
+ ### Doctrine groups ###
+ doctrine_concubine_children_type_name: "Concubines' Children"
+ doctrine_marriage_bond_type_name: "Bond of Marriage"
+ doctrine_concubine_mothers_type_name: "Mothers of Children"
+
+ ### Concubines' Children ###
+ doctrine_concubine_children_equal_name: "Equal Heirs"
+ doctrine_concubine_children_equal_desc: "A child is their father's child, whoever the mother. The children of a [concubine|E] inherit just as the children of a [spouse|E] do."
+ doctrine_parameter_concubine_children_equal: "Children of [concubines|E] inherit like the children of a [spouse|E]"
+
+ doctrine_concubine_children_junior_name: "Junior Heirs"
+ doctrine_concubine_children_junior_desc: "The line of the principal household comes first. The children of a [concubine|E] inherit only when no child of a [spouse|E] can."
+ doctrine_parameter_concubine_children_junior: "Children of [concubines|E] are passed over while a child of a [spouse|E] lives who can inherit in their place, unless [legitimized|E]"
+
+ doctrine_concubine_children_legitimization_name: "Legitimization Required"
+ doctrine_concubine_children_legitimization_desc: "Only children born within marriage are heirs. The children of a [concubine|E] must be [legitimized|E], or their parents must marry, before they can inherit."
+ doctrine_parameter_concubine_children_legitimization: "Children of [concubines|E] cannot inherit unless [legitimized|E]"
+
+ doctrine_concubine_children_favored_name: "Favored Heirs"
+ doctrine_concubine_children_favored_desc: "Marriages make alliances; heirs come from the harem. A mother without a powerful family cannot raise a rival faction around her son, so the children of [concubines|E] are preferred over those of a [spouse|E]. The early Ottoman sultans married for alliances but had their heirs by concubines."
+ doctrine_parameter_concubine_children_favored: "The children of a [spouse|E] are passed over while a child of a [concubine|E] lives"
+
+ ### Bond of Marriage ###
+ doctrine_marriage_bond_inviolable_name: "Inviolable"
+ doctrine_marriage_bond_inviolable_desc: "Marriage binds two people until it is lawfully dissolved. A [spouse|E] cannot be reduced to a [concubine|E], nor can a former spouse be taken back as one."
+ doctrine_parameter_marriage_bond_inviolable: "A [spouse|E] cannot be sent to the Side Chambers, and a former spouse cannot be taken as a [concubine|E]"
+
+ doctrine_marriage_bond_revocable_name: "Revocable"
+ doctrine_marriage_bond_revocable_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. A [spouse|E] who falls from favor may be set aside as a [concubine|E]."
+ doctrine_parameter_marriage_bond_revocable: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E]"
+
+ ### Mothers of Children ###
+ doctrine_concubine_mothers_not_elevated_name: "No Elevation"
+ doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station."
+ doctrine_parameter_concubine_mothers_not_elevated: ""
+
+ doctrine_concubine_mothers_elevated_name: "Elevated Mothers"
+ doctrine_concubine_mothers_elevated_desc: "A [concubine|E] who bears her keeper a recognized child is raised above the others, like the [Glossary('Umm Walad', 'UMM_WALAD_GLOSS')] of Islamic law, or the mother honored through her son at the Chinese court."
+ doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper who stands as a full heir. Elevated concubines cannot be given away"
+
+ UMM_WALAD_GLOSS: "#bold Umm walad#! ('mother of the child') was the status Islamic law gave to an enslaved concubine who bore her master a child he acknowledged. The child was born free and legitimate, with the same rights as a wife's children. The mother could no longer be sold or given away, and became free when her master died."
+
+ ### Traits ###
+ trait_hp_concubine: "Concubine"
+ trait_hp_concubine_jariya: "Jāriya"
+ trait_hp_concubine_pilegesh: "Pilegesh"
+ trait_hp_concubine_frilla: "Frilla"
+ trait_hp_concubine_qie: "Qiè"
+ trait_hp_concubine_desc: "This character is a [concubine|E]."
+ trait_hp_concubine_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] is a [concubine|E]."
+
+ trait_hp_concubine_elevated: "Elevated Concubine"
+ trait_hp_concubine_umm_walad: "Umm Walad"
+ trait_hp_concubine_elevated_desc: "This [concubine|E] has borne a recognized child, and is raised above the others. She cannot be given away, and her concubinage ends with her keeper's life."
+ trait_hp_concubine_elevated_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] has borne a recognized child, and is raised above the other [concubines|E]. She cannot be given away, and her concubinage ends with her keeper's life."
+
+ trait_hp_child_of_concubine_legitimized: "Child of Concubine ([legitimized|E])"
+ trait_hp_shu_child_legitimized: "Shu Child ([legitimized|E])"
+ trait_hp_child_of_concubine_legitimized_desc: "This character was born of a [concubine|E], and has since been [legitimized|E]. They inherit as a [spouse|E]'s child would."
+ trait_hp_child_of_concubine_legitimized_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was born of a [concubine|E], and has since been [legitimized|E]. [ROOT.GetCharacter.GetSheHe|U] inherits as a [spouse|E]'s child would."
+
+ trait_hp_child_of_concubine_disinherited: "Child of Concubine (Unrecognized)"
+ trait_hp_child_of_concubine_junior: "Child of Concubine (Junior)"
+ trait_hp_child_of_concubine_disinherited_desc: "This character was born of a [concubine|E], and cannot inherit: either a [spouse|E]'s child stands ahead of them, or their parent's [rite|E] does not recognize them as an heir without being [legitimized|E]."
+ trait_hp_child_of_concubine_disinherited_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was born of a [concubine|E], and cannot inherit: either a [spouse|E]'s child stands ahead of [ROOT.GetCharacter.GetHerHim], or [ROOT.GetCharacter.GetHerHis] parent's [rite|E] does not recognize [ROOT.GetCharacter.GetHerHim] as an heir without being [legitimized|E]."
+
+ trait_hp_passed_over_heir: "Passed-over Heir"
+ trait_hp_passed_over_heir_desc: "This character is the child of a [spouse|E] in a household whose [rite|E] favors the children of [concubines|E], and cannot inherit while one of them lives."
+ trait_hp_passed_over_heir_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] is the child of a [spouse|E] in a household whose [rite|E] favors the children of [concubines|E], and cannot inherit while one of them lives."
+
+ trait_hp_frillubarn: "Frillubarn"
+
+ ### Interaction ###
+ calyver_legitimize_concubine_child_interaction: "Legitimize Child of Concubine"
+ calyver_legitimize_concubine_child_interaction_desc: "Legitimize [recipient.GetShortUINameNoTooltip], so that [recipient.GetSheHe] inherits as a [spouse|E]'s child would"
+
+ ### Messages and tooltips ###
+ hp_concubine_elevated_message: "Concubine Elevated"
+ hp_concubine_elevated_message_desc: "[cs_concubine.GetShortUIName] has borne you a recognized child, and is raised above your other [concubines|E]."
+ hp_elevated_concubine_cannot_be_given_away: "Is not an #V Elevated#! [concubine|E]: a concubine who has borne her keeper a recognized child cannot be given away"
+ demote_spouse_marriage_inviolable: "Your [rite|E] holds the bond of marriage #N Inviolable#!: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"

@@ -1,0 +1,170 @@
+﻿## Harem Politics: standing of concubines and their children ##
+# Which rite applies: the rite of the parent who kept the concubine (see calyver_update_concubine_standing_effect).
+
+### Concubines' Children ###
+doctrine_concubine_children_equal = {
+	doctrine_group_type = doctrine_concubine_children_type
+	index = 0
+	divergence = 5
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_concubine_children_equal }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_concubine_children_favored }
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+	}
+
+	parameters = {
+		concubine_children_equal
+	}
+}
+
+doctrine_concubine_children_junior = {
+	doctrine_group_type = doctrine_concubine_children_type
+	index = 1
+	divergence = 5
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_concubine_children_junior }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_concubine_children_favored }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+
+	parameters = {
+		concubine_children_junior
+	}
+}
+
+doctrine_concubine_children_legitimization = {
+	doctrine_group_type = doctrine_concubine_children_type
+	index = 2
+	divergence = 5
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_concubine_children_legitimization }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_concubine_children_favored }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+
+	parameters = {
+		concubine_children_legitimization
+	}
+}
+
+doctrine_concubine_children_favored = {
+	doctrine_group_type = doctrine_concubine_children_type
+	index = 3
+	divergence = 10
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_concubine_children_favored }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_concubine_children_legitimization }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_concubine_children_junior }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+
+	parameters = {
+		concubine_children_favored
+	}
+}
+
+### Bond of Marriage ###
+doctrine_marriage_bond_inviolable = {
+	doctrine_group_type = doctrine_marriage_bond_type
+	index = 0
+	divergence = 0
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_marriage_bond_inviolable }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		marriage_bond_inviolable
+	}
+}
+
+doctrine_marriage_bond_revocable = {
+	doctrine_group_type = doctrine_marriage_bond_type
+	index = 1
+	divergence = 10
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_marriage_bond_revocable }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		marriage_bond_revocable
+	}
+}
+
+### Mothers of Children ###
+doctrine_concubine_mothers_not_elevated = {
+	doctrine_group_type = doctrine_concubine_mothers_type
+	index = 0
+	divergence = 0
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_concubine_mothers_not_elevated }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		concubine_mothers_not_elevated
+	}
+}
+
+doctrine_concubine_mothers_elevated = {
+	doctrine_group_type = doctrine_concubine_mothers_type
+	index = 1
+	divergence = 5
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_concubine_mothers_elevated }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		concubine_mothers_elevated
+	}
+}
+
