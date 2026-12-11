@@ -62,8 +62,6 @@
  HP_HAREM_STAT_CONCUBINES_VALUE: "[GetPlayer.MakeScope.Var('hp_harem_num_concubines').GetValue|0] / [GetPlayer.GetMaxConsorts]"
  HP_HAREM_STAT_CHILDREN: "Children"
  HP_HAREM_STAT_CHILDREN_VALUE: "[GetPlayer.MakeScope.Var('hp_harem_num_children').GetValue|0]"
- HP_HAREM_STAT_FAVOR: "[consort_favor|E] reassessed"
- HP_HAREM_STAT_FAVOR_VALUE: "Every [GetPlayer.MakeScope.Var('hp_harem_favor_months').GetValue|0] mo."
  HP_HAREM_STAT_VISIT: "Visit"
  HP_HAREM_STAT_VISIT_VALUE: "[SelectLocalization( GetPlayer.MakeScope.Var('cant_visit_harem').IsSet, 'HP_HAREM_VISIT_NOT_NOW', 'HP_HAREM_VISIT_READY' )]"
  HP_HAREM_VISIT_READY: "#P Ready#!"
