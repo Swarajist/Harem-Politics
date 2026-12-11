@@ -336,8 +336,9 @@ could_marry_character_trigger = {
 	NOT = {
 		scope:can_marry_check = { is_spouse_of = $CHARACTER$ }
 	}
-	# Harem Politics: the partners of parents, grandparents, children and grandchildren, where religion forbids it
-	calyver_affinity_allows_trigger = { CHARACTER = $CHARACTER$ }
+	# Harem Politics: Honored Mothers charges piety for marrying a parent's partner or a former Elevated concubine, either way round
+	calyver_kin_partner_piety_trigger = { CHARACTER = $CHARACTER$ }
+	$CHARACTER$ = { calyver_kin_partner_piety_trigger = { CHARACTER = scope:can_marry_check } }
 }
 # Same as above, switching out could_marry_character_trigger for can_take_as_concubine_character_trigger, in order to better inform the player that they cannot take their ex-spouse as a concubine
 can_become_concubine_of_character_valid_trigger = {

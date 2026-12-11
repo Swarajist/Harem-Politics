@@ -3,7 +3,8 @@
 # Doctrines (calyver_concubine_standing_doctrines.txt):
 #	Concubines' Children: equal / junior / legitimization / favored
 #	Divorce (vanilla group) gains a fourth option, doctrine_divorce_side_chambers: the only one that allows sending a spouse to the Side Chambers
-#	Mothers of Children: not_elevated / elevated (a concubine with a recognized child becomes hp_concubine_elevated)
+#	Honored Mothers: not_elevated / elevated (a concubine with a recognized child becomes hp_concubine_elevated,
+#	and taking a parent's partner or a former Elevated concubine costs piety)
 
 # Root = child of a concubine. Excluded from inheritance (still a child of a concubine)
 calyver_set_concubine_child_excluded_effect = {
@@ -169,7 +170,7 @@ calyver_update_concubine_standing_effect = {
 		}
 	}
 
-	# Mothers of Children: a concubine who has a recognized child by this parent is elevated
+	# Honored Mothers: a concubine who has a recognized child by this parent is elevated
 	if = {
 		limit = {
 			scope:cs_parent.rite ?= { rite_has_parameter = concubine_mothers_elevated }
@@ -222,6 +223,8 @@ calyver_update_concubine_standing_effect = {
 # Root = the concubinist, scope:concubine = the new concubine.
 # She starts as a plain concubine of her new keeper; the update below elevates her again if she has his recognized child.
 calyver_on_concubinage_standing_effect = {
+	scope:concubine = { save_scope_as = hp_kin_partner }
+	calyver_kin_partner_piety_charge_effect = { CONCUBINAGE = yes }
 	scope:concubine = {
 		if = {
 			limit = { has_trait = hp_concubine_elevated }
@@ -247,6 +250,12 @@ calyver_on_concubinage_standing_effect = {
 # A concubine who marries leaves concubinage and becomes a former concubine. Children the couple already had become legitimized:
 # canon law legitimized children by the parents' later marriage, and in China a concubine raised to wife made her sons di sons.
 calyver_on_marriage_standing_effect = {
+	# Honored Mothers: whichever partner married a parent's partner or a former Elevated concubine pays
+	save_scope_as = hp_kin_partner_major
+	scope:spouse = { save_scope_as = hp_kin_partner }
+	calyver_kin_partner_piety_charge_effect = { CONCUBINAGE = no }
+	scope:hp_kin_partner_major = { save_scope_as = hp_kin_partner }
+	scope:spouse = { calyver_kin_partner_piety_charge_effect = { CONCUBINAGE = no } }
 	if = {
 		limit = { is_concubine = no }
 		calyver_end_concubinage_traits_effect = yes
@@ -304,7 +313,8 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			add_rite_doctrine = doctrine_concubine_children_junior
 		}
 	}
-	# Mothers of Children
+	# Honored Mothers: every rite that allows concubines (its concubine doctrine is set earlier in
+	# calyver_set_rite_marriage_doctrines_effect). Rites without concubines keep things as they were.
 	if = {
 		limit = {
 			NOR = {
@@ -313,15 +323,8 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			}
 		}
 		if = {
-			# Islam: the umm walad. East Asia: a mother was honoured through her child.
 			limit = {
-				OR = {
-					rite_faith.religion = religion:islam_religion
-					rite_faith.religion = religion:confucianism_religion
-					rite_faith.religion = religion:taoism_religion
-					rite_faith.religion = religion:shintoism_religion
-					rite_faith.religion = religion:muism_religion
-				}
+				NOT = { rite_has_doctrine = doctrine_concubines_0 }
 			}
 			add_rite_doctrine = doctrine_concubine_mothers_elevated
 		}
@@ -448,5 +451,71 @@ calyver_event_make_concubine_effect = {
 			}
 		}
 		$TAKER$ = { make_concubine = $CONCUBINE$ }
+	}
+}
+
+# Root = who has just married or taken scope:hp_kin_partner as a concubine. Takes the Honored Mothers piety.
+# $CONCUBINAGE$ = yes when root has just taken them as a concubine: root is then already their keeper,
+# so an Elevated concubine counts unless root kept her before.
+calyver_kin_partner_piety_charge_effect = {
+	if = {
+		limit = {
+			rite ?= { rite_has_parameter = honored_mothers_piety_cost }
+		}
+		save_temporary_scope_as = hp_kin_partner_taker
+		if = {
+			limit = {
+				scope:hp_kin_partner = {
+					NOT = { is_parent_of = scope:hp_kin_partner_taker }
+					OR = {
+						calyver_is_honored_mother_for_trigger = { CHARACTER = scope:hp_kin_partner_taker }
+						AND = {
+							always = $CONCUBINAGE$
+							OR = {
+								has_trait = hp_concubine_elevated
+								has_trait = hp_former_concubine_elevated
+							}
+							NOT = {
+								any_former_concubinist = {
+									even_if_dead = yes
+									this = scope:hp_kin_partner_taker
+								}
+							}
+						}
+					}
+				}
+			}
+			calyver_kin_partner_pay_piety_effect = { COST = calyver_honored_mother_piety_major }
+		}
+		else_if = {
+			limit = {
+				scope:hp_kin_partner = {
+					calyver_is_parents_concubine_for_trigger = { CHARACTER = scope:hp_kin_partner_taker }
+				}
+			}
+			calyver_kin_partner_pay_piety_effect = { COST = calyver_honored_mother_piety_minor }
+		}
+	}
+}
+
+# Root = who pays. A player sees the loss in a message.
+calyver_kin_partner_pay_piety_effect = {
+	if = {
+		limit = { is_ai = no }
+		send_interface_message = {
+			type = event_generic_bad
+			title = hp_honored_mother_piety_message
+			right_icon = scope:hp_kin_partner
+			add_piety = {
+				value = $COST$
+				multiply = -1
+			}
+		}
+	}
+	else = {
+		add_piety = {
+			value = $COST$
+			multiply = -1
+		}
 	}
 }

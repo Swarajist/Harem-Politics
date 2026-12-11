@@ -64,7 +64,4 @@
 	NOT = {
 		relation_with_character_is_incestuous_in_my_rite_trigger = { CHARACTER = scope:widow }
 	}
-	# Harem Politics: Islamized nomads no longer take a father's widow (Quran 4:22); another candidate does instead
-	save_temporary_scope_as = hp_widow_marrier
-	scope:widow = { calyver_affinity_allows_trigger = { CHARACTER = scope:hp_widow_marrier } }
 }

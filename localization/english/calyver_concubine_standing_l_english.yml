@@ -1,7 +1,7 @@
 ﻿l_english:
  ### Doctrine groups ###
  doctrine_concubine_children_type_name: "Concubines' Children"
- doctrine_concubine_mothers_type_name: "Mothers of Children"
+ doctrine_concubine_mothers_type_name: "Honored Mothers"
 
  ### Concubines' Children ###
  doctrine_concubine_children_equal_name: "Equal Heirs"
@@ -25,14 +25,15 @@
  doctrine_divorce_side_chambers_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. Divorce is always allowed, and a [spouse|E] who falls from favor may instead be set aside as a [concubine|E]."
  doctrine_parameter_divorce_side_chambers: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E], and a former spouse can be taken as one"
 
- ### Mothers of Children ###
- doctrine_concubine_mothers_not_elevated_name: "No Elevation"
- doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station."
+ ### Honored Mothers ###
+ doctrine_concubine_mothers_not_elevated_name: "No Special Honor"
+ doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station, and the partners of one's parents are like anyone else."
  doctrine_parameter_concubine_mothers_not_elevated: ""
 
- doctrine_concubine_mothers_elevated_name: "Elevated Mothers"
- doctrine_concubine_mothers_elevated_desc: "A [concubine|E] who bears her keeper a recognized child is raised above the others, like the [Glossary('Umm Walad', 'UMM_WALAD_GLOSS')] of Islamic law, or the mother honored through her son at the Chinese court."
- doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper who stands as a full heir. An Elevated concubine cannot be given away, and neither she nor a former one can be taken as someone else's [concubine|E]"
+ doctrine_concubine_mothers_elevated_name: "Honored Mothers"
+ doctrine_concubine_mothers_elevated_desc: "A [concubine|E] who bears her keeper a recognized child is raised above the others, like the [Glossary('Umm Walad', 'UMM_WALAD_GLOSS')] of Islamic law, or the mother honored through her son at the Chinese court. A father's wives and the mothers of his house are owed respect: whoever takes one for themselves answers for it."
+ doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper who stands as a full heir. An Elevated concubine cannot be given away"
+ doctrine_parameter_honored_mothers_piety_cost: "Marrying or taking as a [concubine|E] a parent's [spouse|E] or a former #V Elevated#! concubine costs #N 400#! [piety|E]; a parent's concubine costs #N 100#! [piety|E]"
 
  UMM_WALAD_GLOSS: "#bold Umm walad#! ('mother of the child') was the status Islamic law gave to an enslaved concubine who bore her master a child he acknowledged. The child was born free and legitimate, with the same rights as a wife's children. The mother could no longer be sold or given away, and became free when her master died."
 
@@ -71,8 +72,8 @@
 
  trait_hp_former_concubine_elevated: "Former Elevated Concubine"
  trait_hp_former_concubine_umm_walad: "Freed Umm Walad"
- trait_hp_former_concubine_elevated_desc: "This character was an Elevated [concubine|E], who bore her keeper a recognized child, as his concubine or later as his [spouse|E]. Where the [rite|E] elevates such mothers she is free, and cannot be taken as anyone's concubine again."
- trait_hp_former_concubine_elevated_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was an Elevated [concubine|E], who bore her keeper a recognized child, as his concubine or later as his [spouse|E]. Where the [rite|E] elevates such mothers she is free, and cannot be taken as anyone's concubine again."
+ trait_hp_former_concubine_elevated_desc: "This character was an Elevated [concubine|E], who bore her keeper a recognized child, as his concubine or later as his [spouse|E]. Where the [rite|E] honors mothers, anyone else who marries her or takes her as a concubine pays [piety|E] for it."
+ trait_hp_former_concubine_elevated_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was an Elevated [concubine|E], who bore her keeper a recognized child, as his concubine or later as his [spouse|E]. Where the [rite|E] honors mothers, anyone else who marries her or takes her as a concubine pays [piety|E] for it."
 
  trait_hp_frillubarn: "Frillubarn"
 
@@ -85,6 +86,7 @@
  hp_concubine_elevated_message_desc: "[cs_concubine.GetShortUIName] has borne you a recognized child, and is raised above your other [concubines|E]."
  hp_elevated_concubine_cannot_be_given_away: "Is not an #V Elevated#! [concubine|E]: a concubine who has borne her keeper a recognized child cannot be given away"
  demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Side Chambers#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
- hp_elevated_concubine_cannot_be_taken: "Is not an #V Elevated#! [concubine|E], current or former: where the [rite|E] elevates mothers, she cannot become anyone else's concubine"
  hp_event_concubine_taker_mourning: "Is not in mourning"
- hp_affinity_forbids: "Was never the [spouse|E] or [concubine|E] of a parent, grandparent, child or grandchild of their new partner: Islam, Judaism, Hinduism and the Chinese faiths forbid it"
+ hp_honored_mother_piety_major: "Has at least #V 400#! [piety|E] to pay: Honored Mothers charges it for taking a parent's [spouse|E] or a former #V Elevated#! [concubine|E]"
+ hp_honored_mother_piety_minor: "Has at least #V 100#! [piety|E] to pay: Honored Mothers charges it for taking a parent's [concubine|E]"
+ hp_honored_mother_piety_message: "Honored Mothers"

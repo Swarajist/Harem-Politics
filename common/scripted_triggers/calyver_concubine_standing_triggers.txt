@@ -154,92 +154,76 @@ calyver_rite_needs_concubine_standing_setup_trigger = {
 	}
 }
 
-# Root = a potential concubine. $TAKER$ = who would keep her.
-# Where the taker's rite elevates mothers, an elevated concubine stays with her keeper and a former one is free:
-# neither can be taken, given, demanded or captured as someone else's concubine. In Islamic law an umm walad could not be sold
-# or given away and was freed at her master's death; enslaving a free Muslim woman was forbidden.
-calyver_elevated_concubine_can_be_taken_trigger = {
-	trigger_if = {
-		limit = {
+# Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
+# The 400 piety case under Honored Mothers: a spouse or former spouse of $CHARACTER$'s parent (a stepmother),
+# or a current or former Elevated concubine whom $CHARACTER$ did not keep.
+calyver_is_honored_mother_for_trigger = {
+	NOT = { is_parent_of = $CHARACTER$ }
+	OR = {
+		any_spouse = { is_parent_of = $CHARACTER$ }
+		any_former_spouse = {
+			even_if_dead = yes
+			is_parent_of = $CHARACTER$
+		}
+		AND = {
 			OR = {
 				has_trait = hp_concubine_elevated
 				has_trait = hp_former_concubine_elevated
 			}
-			$TAKER$.rite ?= { rite_has_parameter = concubine_mothers_elevated }
-		}
-		custom_tooltip = {
-			text = hp_elevated_concubine_cannot_be_taken
-			is_concubine_of = $TAKER$
-		}
-	}
-}
-
-# Root = a character. Their religion forbids marrying or keeping the partners of one's parents, grandparents, children or grandchildren:
-# Quran 4:22-23, Leviticus 18:8 and 18:15, the Tang Code, and Manu's ban on the father's wife.
-# Christianity is left out: the Church condemned it, yet kings did marry their stepmothers (Eadbald of Kent c. 616,
-# Aethelbald of Wessex and Judith in 858).
-# Elsewhere a widow could pass to her late husband's heir, as in the steppe levirate (mpo_valid_widow_marrier_trigger);
-# there the mod's mourning rules still keep a parent's widow off-limits while she mourns.
-calyver_forbids_kins_partners_trigger = {
-	OR = {
-		religion = religion:islam_religion
-		religion = religion:judaism_religion
-		religion = religion:hinduism_religion
-		religion = religion:confucianism_religion
-		religion = religion:taoism_religion
-	}
-}
-
-# Root = a character. True if root is a parent, grandparent, child or grandchild of $CHARACTER$.
-calyver_is_lineal_kin_of_trigger = {
-	OR = {
-		is_parent_of = $CHARACTER$
-		is_grandparent_of = $CHARACTER$
-		is_child_of = $CHARACTER$
-		is_grandchild_of = $CHARACTER$
-	}
-}
-
-# Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
-# True if root is or was the spouse, concubine or keeper of a parent, grandparent, child or grandchild of $CHARACTER$.
-calyver_is_partner_of_lineal_kin_trigger = {
-	OR = {
-		any_spouse = { calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ } }
-		any_former_spouse = {
-			even_if_dead = yes
-			calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ }
-		}
-		concubinist ?= { calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ } }
-		any_former_concubinist = {
-			even_if_dead = yes
-			calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ }
-		}
-		any_concubine = { calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ } }
-		any_former_concubine = { calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ } }
-	}
-}
-
-# Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
-# Either party's religion can forbid it, as with vanilla's consanguinity checks.
-calyver_affinity_allows_trigger = {
-	trigger_if = {
-		limit = {
-			OR = {
-				calyver_forbids_kins_partners_trigger = yes
-				$CHARACTER$ = { calyver_forbids_kins_partners_trigger = yes }
+			NOT = { concubinist ?= $CHARACTER$ }
+			NOT = {
+				any_former_concubinist = {
+					even_if_dead = yes
+					this = $CHARACTER$
+				}
 			}
 		}
+	}
+}
+
+# Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
+# The 100 piety case under Honored Mothers: a current or former concubine of $CHARACTER$'s parent, not covered by the 400 case.
+calyver_is_parents_concubine_for_trigger = {
+	NOT = { is_parent_of = $CHARACTER$ }
+	NOT = { calyver_is_honored_mother_for_trigger = { CHARACTER = $CHARACTER$ } }
+	OR = {
+		concubinist ?= { is_parent_of = $CHARACTER$ }
+		any_former_concubinist = {
+			even_if_dead = yes
+			is_parent_of = $CHARACTER$
+		}
+	}
+}
+
+# Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
+# Under Honored Mothers (the taker's rite), they must be able to pay the piety it charges. The piety is taken on
+# marriage or concubinage (calyver_kin_partner_piety_charge_effect), so every route pays it.
+calyver_kin_partner_piety_trigger = {
+	trigger_if = {
+		limit = {
+			$CHARACTER$.rite ?= { rite_has_parameter = honored_mothers_piety_cost }
+			calyver_is_honored_mother_for_trigger = { CHARACTER = $CHARACTER$ }
+		}
 		custom_tooltip = {
-			text = hp_affinity_forbids
-			NOT = { calyver_is_partner_of_lineal_kin_trigger = { CHARACTER = $CHARACTER$ } }
+			text = hp_honored_mother_piety_major
+			$CHARACTER$ = { piety >= calyver_honored_mother_piety_major }
+		}
+	}
+	trigger_if = {
+		limit = {
+			$CHARACTER$.rite ?= { rite_has_parameter = honored_mothers_piety_cost }
+			calyver_is_parents_concubine_for_trigger = { CHARACTER = $CHARACTER$ }
+		}
+		custom_tooltip = {
+			text = hp_honored_mother_piety_minor
+			$CHARACTER$ = { piety >= calyver_honored_mother_piety_minor }
 		}
 	}
 }
 
 # Root = a potential concubine. $TAKER$ = who would keep her. The concubine-standing rules for taking someone as a concubine.
 calyver_concubine_standing_allows_taking_trigger = {
-	calyver_elevated_concubine_can_be_taken_trigger = { TAKER = $TAKER$ }
-	calyver_affinity_allows_trigger = { CHARACTER = $TAKER$ }
+	calyver_kin_partner_piety_trigger = { CHARACTER = $TAKER$ }
 }
 
 # Root = the potential concubine, for event options. The rules of make_concubine_interaction that an event does not already check.
