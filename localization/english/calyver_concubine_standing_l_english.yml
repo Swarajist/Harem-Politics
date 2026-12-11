@@ -87,4 +87,4 @@
  demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Side Chambers#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
  hp_elevated_concubine_cannot_be_taken: "Is not an #V Elevated#! [concubine|E], current or former: where the [rite|E] elevates mothers, she cannot become anyone else's concubine"
  hp_event_concubine_taker_mourning: "Is not in mourning"
- hp_affinity_forbids: "Was never the [spouse|E] or [concubine|E] of a parent, grandparent, child or grandchild of their new partner: Islam, Judaism, Christianity, Hinduism and the Chinese faiths forbid it"
+ hp_affinity_forbids: "Was never the [spouse|E] or [concubine|E] of a parent, grandparent, child or grandchild of their new partner: Islam, Judaism, Hinduism and the Chinese faiths forbid it"

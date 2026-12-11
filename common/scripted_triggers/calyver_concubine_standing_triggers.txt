@@ -175,14 +175,15 @@ calyver_elevated_concubine_can_be_taken_trigger = {
 }
 
 # Root = a character. Their religion forbids marrying or keeping the partners of one's parents, grandparents, children or grandchildren:
-# Quran 4:22-23, Leviticus 18:8 and 18:15, canon law affinity, the Tang Code, and Manu's ban on the father's wife.
+# Quran 4:22-23, Leviticus 18:8 and 18:15, the Tang Code, and Manu's ban on the father's wife.
+# Christianity is left out: the Church condemned it, yet kings did marry their stepmothers (Eadbald of Kent c. 616,
+# Aethelbald of Wessex and Judith in 858).
 # Elsewhere a widow could pass to her late husband's heir, as in the steppe levirate (mpo_valid_widow_marrier_trigger);
 # there the mod's mourning rules still keep a parent's widow off-limits while she mourns.
 calyver_forbids_kins_partners_trigger = {
 	OR = {
 		religion = religion:islam_religion
 		religion = religion:judaism_religion
-		religion = religion:christianity_religion
 		religion = religion:hinduism_religion
 		religion = religion:confucianism_religion
 		religion = religion:taoism_religion
