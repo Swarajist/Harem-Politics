@@ -553,6 +553,22 @@ widget = {
 					}
 				}
 
+				# Harem Politics: Harem window
+				widget_hud_main_tab = {
+					name = "hp_tab_harem"
+					visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetScriptedGui( 'hp_hud_harem_button' )]"
+
+					blockoverride "maintab_button"
+					{
+						texture = "gfx/interface/icons/hud_maintab/hp_maintab_harem.dds"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						down = "[GetPlayer.MakeScope.Var( 'show_harem_window' ).IsSet]"
+						tooltip = "[SelectLocalization( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_BUTTON_TT', 'HP_HAREM_BUTTON_LOCKED_TT' )]"
+					}
+				}
+
 				widget_hud_main_tab = {
 					name = "tab_my_realm_tutorial_uses_this"
 
@@ -964,22 +980,6 @@ widget = {
 								}
 							}
 						}
-					}
-				}
-
-				# Harem Politics: Harem window
-				widget_hud_main_tab = {
-					name = "hp_tab_harem"
-					visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					datacontext = "[GetScriptedGui( 'hp_hud_harem_button' )]"
-
-					blockoverride "maintab_button"
-					{
-						texture = "gfx/interface/icons/hud_maintab/hp_maintab_harem.dds"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						down = "[GetPlayer.MakeScope.Var( 'show_harem_window' ).IsSet]"
-						tooltip = "[SelectLocalization( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_BUTTON_TT', 'HP_HAREM_BUTTON_LOCKED_TT' )]"
 					}
 				}
 			}
