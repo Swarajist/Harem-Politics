@@ -243,3 +243,25 @@ calyver_is_favored_gender_child_of_trigger = {
 		is_female = yes
 	}
 }
+
+# Root = child of PARENT. A living child by a concubine whom Favored Standing can make PARENT's designated heir.
+calyver_is_favored_heir_candidate_of_trigger = {
+	is_alive = yes
+	calyver_is_concubine_child_of_trigger = { PARENT = $PARENT$ }
+	NOR = {
+		has_trait = hp_child_of_concubine_disinherited_female
+		has_trait = hp_child_of_concubine_disinherited_male
+	}
+}
+
+# Root = child of PARENT. Of the gender PARENT's succession favors (either, where it favors neither).
+calyver_is_succession_gender_child_of_trigger = {
+	trigger_if = {
+		limit = { $PARENT$ = { calyver_male_dominated_succession_trigger = yes } }
+		is_male = yes
+	}
+	trigger_if = {
+		limit = { $PARENT$ = { calyver_female_dominated_succession_trigger = yes } }
+		is_female = yes
+	}
+}

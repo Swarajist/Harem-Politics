@@ -1,0 +1,7 @@
+﻿# Harem Politics: kept apart from the delayed on_death hook in calyver_concubine_standing_on_actions.txt,
+# because this one must run before the keeper's concubinages end.
+on_death = {
+	on_actions = {
+		calyver_concubine_standing_on_keeper_death
+	}
+}

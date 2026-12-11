@@ -6,7 +6,7 @@
  doctrine_bastardry_favored_name: "Favored Standing"
  doctrine_bastardry_favored_descriptive_name: "Favored Standing for Non-Marital Children"
  doctrine_bastardry_favored_desc: "Marriages make alliances; heirs come from the harem. A mother without a powerful family cannot raise a rival faction around her son, so the children of [concubines|E] are preferred over those of a [spouse|E]. The early Ottoman sultans married for alliances but had their heirs by concubines."
- doctrine_parameter_concubine_children_favored: "The children of a [spouse|E] are passed over while a child of a [concubine|E] lives"
+ doctrine_parameter_concubine_children_favored: "The eldest child of a [concubine|E] becomes [designated_heir|E], ahead of the children of a [spouse|E]"
  doctrine_parameter_concubine_children_equal: "Children of [concubines|E] inherit like the children of a [spouse|E]"
  doctrine_parameter_concubine_children_legitimization: "Children of [concubines|E] cannot inherit unless [legitimized|E], or their parents marry"
  doctrine_parameter_concubine_children_junior: "Children of [concubines|E] are passed over while a child of a [spouse|E] lives who can inherit in their place"

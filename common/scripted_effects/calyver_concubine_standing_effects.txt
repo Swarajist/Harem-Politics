@@ -135,39 +135,46 @@ calyver_update_concubine_standing_effect = {
 		}
 	}
 
-	# Favored Standing: this parent's spouses' children are passed over while a child by a concubine lives
+	# Favored Standing: the eldest child by a concubine (of the gender the succession favors, if there is one) is made
+	# designated heir, so the spouse's children come after them but keep their place in the line and any partition.
+	# A designated heir already chosen is respected while they live.
 	if = {
 		limit = {
 			scope:cs_parent.rite ?= { rite_has_parameter = concubine_children_favored }
-			any_child = {
-				is_alive = yes
-				calyver_is_concubine_child_of_trigger = { PARENT = scope:cs_parent }
-			}
+			is_ruler = yes
+			NOT = { designated_heir ?= { is_alive = yes } }
+			any_child = { calyver_is_favored_heir_candidate_of_trigger = { PARENT = scope:cs_parent } }
 		}
-		every_child = {
+		if = {
 			limit = {
-				is_alive = yes
-				calyver_is_unlegitimized_concubine_child_trigger = no
-				calyver_is_legitimized_concubine_child_trigger = no
-				NOT = { has_trait = hp_passed_over_heir }
+				any_child = {
+					calyver_is_favored_heir_candidate_of_trigger = { PARENT = scope:cs_parent }
+					calyver_is_succession_gender_child_of_trigger = { PARENT = scope:cs_parent }
+				}
 			}
-			add_trait = hp_passed_over_heir
-			set_variable = {
-				name = hp_passed_over_by
-				value = scope:cs_parent
+			ordered_child = {
+				limit = {
+					calyver_is_favored_heir_candidate_of_trigger = { PARENT = scope:cs_parent }
+					calyver_is_succession_gender_child_of_trigger = { PARENT = scope:cs_parent }
+				}
+				order_by = age
+				save_scope_as = cs_favored_heir
 			}
 		}
+		else = {
+			ordered_child = {
+				limit = { calyver_is_favored_heir_candidate_of_trigger = { PARENT = scope:cs_parent } }
+				order_by = age
+				save_scope_as = cs_favored_heir
+			}
+		}
+		set_designated_heir = scope:cs_favored_heir
 	}
-	else = {
-		every_child = {
-			limit = {
-				has_trait = hp_passed_over_heir
-				exists = var:hp_passed_over_by
-				var:hp_passed_over_by = scope:cs_parent
-			}
-			remove_trait = hp_passed_over_heir
-			remove_variable = hp_passed_over_by
-		}
+	# Saves from before this change: the Passed-over Heir trait no longer exists in the rules
+	every_child = {
+		limit = { has_trait = hp_passed_over_heir }
+		remove_trait = hp_passed_over_heir
+		remove_variable = hp_passed_over_by
 	}
 
 	# Elevated Mothers: a concubine who has a recognized child by this parent is elevated.
@@ -507,5 +514,21 @@ calyver_kin_partner_pay_piety_effect = {
 			value = $COST$
 			multiply = -1
 		}
+	}
+}
+
+# Root = a keeper. Their former concubines who still carry a concubine trait get its former version.
+# on_concubinage_end fires before the concubine is actually released, so this runs a day later and from on_death.
+calyver_update_former_concubines_effect = {
+	every_former_concubine = {
+		limit = {
+			is_alive = yes
+			is_concubine = no
+			OR = {
+				has_trait = hp_concubine
+				has_trait = hp_concubine_elevated
+			}
+		}
+		calyver_end_concubinage_traits_effect = yes
 	}
 }
