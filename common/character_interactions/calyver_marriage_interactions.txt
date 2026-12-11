@@ -3227,7 +3227,7 @@ demote_spouse_interaction = {
 			}
 		}
 		custom_tooltip = {
-			scope:puppet_or_actor.rite ?= { rite_has_parameter = marriage_bond_revocable }
+			scope:puppet_or_actor.rite ?= { rite_has_parameter = divorce_side_chambers }
 			text = demote_spouse_marriage_inviolable
 		}
 		scope:puppet_or_actor = {			

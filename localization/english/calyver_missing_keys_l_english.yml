@@ -1,7 +1,5 @@
 ﻿l_english:
  # Keys referenced by the mod that had no text
- take_concubine_mourning_actor: "Is not in mourning"
- take_concubine_mourning_recipient: "Is not in mourning"
  take_concubine_mourning_target: "Is not observing a mourning that forbids becoming a concubine"
  court_position_dull_trait: "[GetTrait('dull').GetName( ROOT.Char )]"
  imperial_concubine_promotion_toast_desc_hp: "[employee.GetShortUINameNoTooltip] was raised to [liege.GetTitledFirstNamePossessive] [GetCourtPositionType('imperial_concubine_court_position').CalcTriggeredNameNoTooltip( employee )]."

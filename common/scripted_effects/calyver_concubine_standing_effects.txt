@@ -2,7 +2,7 @@
 # The rite that decides is the rite of the parent who kept the concubine.
 # Doctrines (calyver_concubine_standing_doctrines.txt):
 #	Concubines' Children: equal / junior / legitimization / favored
-#	Bond of Marriage: inviolable / revocable (sending a wife to the side chambers)
+#	Divorce (vanilla group) gains a fourth option, doctrine_divorce_side_chambers: the only one that allows sending a spouse to the Side Chambers
 #	Mothers of Children: not_elevated / elevated (a concubine with a recognized child becomes hp_concubine_elevated)
 
 # Root = child of a concubine. Excluded from inheritance (still a child of a concubine)
@@ -71,15 +71,17 @@ calyver_legitimize_concubine_child_effect = {
 	}
 }
 
-# Root = character
-calyver_remove_concubine_traits_effect = {
-	if = {
-		limit = { has_trait = hp_concubine }
-		remove_trait = hp_concubine
-	}
+# Root = character whose concubinage ended. The concubine trait becomes its former version.
+calyver_end_concubinage_traits_effect = {
 	if = {
 		limit = { has_trait = hp_concubine_elevated }
 		remove_trait = hp_concubine_elevated
+		add_trait = hp_former_concubine_elevated
+	}
+	else_if = {
+		limit = { has_trait = hp_concubine }
+		remove_trait = hp_concubine
+		add_trait = hp_former_concubine
 	}
 }
 
@@ -199,16 +201,24 @@ calyver_update_concubine_standing_effect = {
 	}
 }
 
-# Root = the concubinist, scope:concubine = the new concubine
+# Root = the concubinist, scope:concubine = the new concubine.
+# She starts as a plain concubine of her new keeper; the update below elevates her again if she has his recognized child.
 calyver_on_concubinage_standing_effect = {
 	scope:concubine = {
 		if = {
-			limit = {
-				NOR = {
-					has_trait = hp_concubine
-					has_trait = hp_concubine_elevated
-				}
-			}
+			limit = { has_trait = hp_concubine_elevated }
+			remove_trait = hp_concubine_elevated
+		}
+		if = {
+			limit = { has_trait = hp_former_concubine }
+			remove_trait = hp_former_concubine
+		}
+		if = {
+			limit = { has_trait = hp_former_concubine_elevated }
+			remove_trait = hp_former_concubine_elevated
+		}
+		if = {
+			limit = { NOT = { has_trait = hp_concubine } }
 			add_trait = hp_concubine
 		}
 	}
@@ -216,11 +226,19 @@ calyver_on_concubinage_standing_effect = {
 }
 
 # Root = major partner of a marriage, scope:spouse = minor partner.
-# A concubine who marries leaves concubinage. Children the couple already had become legitimized:
+# A concubine who marries leaves concubinage and becomes a former concubine. Children the couple already had become legitimized:
 # canon law legitimized children by the parents' later marriage, and in China a concubine raised to wife made her sons di sons.
 calyver_on_marriage_standing_effect = {
-	calyver_remove_concubine_traits_effect = yes
-	scope:spouse = { calyver_remove_concubine_traits_effect = yes }
+	if = {
+		limit = { is_concubine = no }
+		calyver_end_concubinage_traits_effect = yes
+	}
+	scope:spouse = {
+		if = {
+			limit = { is_concubine = no }
+			calyver_end_concubinage_traits_effect = yes
+		}
+	}
 	every_child = {
 		limit = {
 			is_child_of = scope:spouse
@@ -268,29 +286,6 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			add_rite_doctrine = doctrine_concubine_children_junior
 		}
 	}
-	# Bond of Marriage
-	if = {
-		limit = {
-			NOR = {
-				rite_has_doctrine = doctrine_marriage_bond_inviolable
-				rite_has_doctrine = doctrine_marriage_bond_revocable
-			}
-		}
-		if = {
-			# Islam: a free wife could not be reduced to a concubine. Judaism and Christianity: marriage ends only by divorce or annulment.
-			limit = {
-				OR = {
-					rite_faith.religion = religion:islam_religion
-					rite_faith.religion = religion:judaism_religion
-					rite_faith.religion = religion:christianity_religion
-				}
-			}
-			add_rite_doctrine = doctrine_marriage_bond_inviolable
-		}
-		else = {
-			add_rite_doctrine = doctrine_marriage_bond_revocable
-		}
-	}
 	# Mothers of Children
 	if = {
 		limit = {
@@ -318,12 +313,40 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 	}
 }
 
+# Root = rite. Game start only, so a faith that reforms away from it is never switched back.
+# Rites that would let a spouse be set aside as a concubine get the Side Chambers divorce doctrine in place of Always Allowed.
+# Not given to:
+#	Islam: a free wife could not be reduced to a concubine. Judaism: marriage ended only by a bill of divorce.
+#	Christianity: no divorce to begin with. Confucianism and Taoism: the Tang Code punished making a wife a concubine with two years' penal servitude.
+calyver_set_rite_default_divorce_effect = {
+	if = {
+		limit = {
+			rite_has_doctrine = doctrine_divorce_allowed
+			NOR = {
+				rite_faith.religion = religion:islam_religion
+				rite_faith.religion = religion:judaism_religion
+				rite_faith.religion = religion:christianity_religion
+				rite_faith.religion = religion:confucianism_religion
+				rite_faith.religion = religion:taoism_religion
+			}
+		}
+		change_rite_doctrine = doctrine_divorce_side_chambers
+	}
+}
+
 # Gives existing concubines their trait and brings every household up to date. Runs once, at game start or on the first
 # quarterly pulse of a save that predates this feature.
 calyver_concubine_standing_setup_effect = {
 	set_global_variable = {
 		name = calyver_concubine_standing_setup_done
 		value = yes
+	}
+	every_religion_global = {
+		every_faith = {
+			every_faith_rite = {
+				calyver_set_rite_default_divorce_effect = yes
+			}
+		}
 	}
 	every_living_character = {
 		limit = {
@@ -334,6 +357,18 @@ calyver_concubine_standing_setup_effect = {
 			}
 		}
 		add_trait = hp_concubine
+	}
+	# Concubines from history whose concubinage has ended
+	every_living_character = {
+		limit = {
+			is_concubine = no
+			any_former_concubinist = { even_if_dead = yes }
+			NOR = {
+				has_trait = hp_former_concubine
+				has_trait = hp_former_concubine_elevated
+			}
+		}
+		add_trait = hp_former_concubine
 	}
 	# Children of concubines from history keep their place in succession where their rite would otherwise exclude them
 	every_living_character = {
@@ -370,5 +405,30 @@ calyver_concubine_standing_setup_effect = {
 			}
 		}
 		calyver_update_concubine_standing_effect = yes
+	}
+}
+
+# For event options that make someone a concubine. Runs the make concubine interaction (for its opinions and side effects),
+# then makes the concubine directly if the interaction refused: its is_shown also checks things the event has already settled,
+# such as disease or looks, and a refusal would leave the character at court without being a concubine.
+# The option's trigger must check the real rules (calyver_event_can_take_concubine_trigger).
+calyver_event_make_concubine_effect = {
+	run_interaction = {
+		interaction = make_concubine_interaction
+		actor = $TAKER$
+		secondary_actor = $TAKER$
+		recipient = $CONCUBINE$
+		secondary_recipient = $CONCUBINE$
+		execute_threshold = accept
+	}
+	if = {
+		limit = {
+			$CONCUBINE$ = {
+				is_alive = yes
+				is_concubine = no
+				is_married = no
+			}
+		}
+		$TAKER$ = { make_concubine = $CONCUBINE$ }
 	}
 }

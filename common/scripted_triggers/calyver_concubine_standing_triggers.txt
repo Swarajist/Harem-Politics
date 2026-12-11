@@ -148,12 +148,40 @@ calyver_rite_needs_concubine_standing_setup_trigger = {
 			rite_has_doctrine = doctrine_concubine_children_favored
 		}
 		NOR = {
-			rite_has_doctrine = doctrine_marriage_bond_inviolable
-			rite_has_doctrine = doctrine_marriage_bond_revocable
-		}
-		NOR = {
 			rite_has_doctrine = doctrine_concubine_mothers_not_elevated
 			rite_has_doctrine = doctrine_concubine_mothers_elevated
 		}
 	}
+}
+
+# Root = a potential concubine. $TAKER$ = who would keep her.
+# Where the taker's rite elevates mothers, an elevated concubine stays with her keeper and a former one is free:
+# neither can be taken, given, demanded or captured as someone else's concubine. In Islamic law an umm walad could not be sold
+# or given away and was freed at her master's death; enslaving a free Muslim woman was forbidden.
+calyver_elevated_concubine_can_be_taken_trigger = {
+	trigger_if = {
+		limit = {
+			OR = {
+				has_trait = hp_concubine_elevated
+				has_trait = hp_former_concubine_elevated
+			}
+			$TAKER$.rite ?= { rite_has_parameter = concubine_mothers_elevated }
+		}
+		custom_tooltip = {
+			text = hp_elevated_concubine_cannot_be_taken
+			is_concubine_of = $TAKER$
+		}
+	}
+}
+
+# Root = the potential concubine, for event options. The rules of make_concubine_interaction that an event does not already check.
+calyver_event_can_take_concubine_trigger = {
+	$TAKER$ = {
+		custom_tooltip = {
+			text = hp_event_concubine_taker_mourning
+			NOT = { has_character_modifier = mourner_modifier }
+		}
+	}
+	is_married = no
+	calyver_elevated_concubine_can_be_taken_trigger = { TAKER = $TAKER$ }
 }

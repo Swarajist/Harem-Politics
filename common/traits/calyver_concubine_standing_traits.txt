@@ -6,6 +6,8 @@ hp_concubine = {
 	category = fame
 	opposites = {
 		hp_concubine_elevated
+		hp_former_concubine
+		hp_former_concubine_elevated
 	}
 	same_opinion = 10
 	general_opinion = -5
@@ -52,11 +54,13 @@ hp_concubine = {
 }
 
 # A concubine who has borne her keeper a recognized child, under the Mothers of Children: Elevated doctrine.
-# She cannot be given away; the trait goes when the concubinage ends (an umm walad was freed at her master's death).
+# She cannot be given away. When the concubinage ends she becomes hp_former_concubine_elevated (an umm walad was freed at her master's death).
 hp_concubine_elevated = {
 	category = fame
 	opposites = {
 		hp_concubine
+		hp_former_concubine
+		hp_former_concubine_elevated
 	}
 	same_opinion = 5
 	close_relative_opinion = 5
@@ -87,6 +91,87 @@ hp_concubine_elevated = {
 		}
 	}
 	icon = hp_concubine_elevated.dds
+
+	ai_energy = 0
+}
+
+# Given when a concubinage ends (the keeper dies, releases her, or she marries). Removed if she becomes a concubine again.
+hp_former_concubine = {
+	category = fame
+	opposites = {
+		hp_concubine
+		hp_concubine_elevated
+		hp_former_concubine_elevated
+	}
+	same_opinion = 5
+
+	shown_in_ruler_designer = no
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_former_concubine
+			}
+			triggered_desc = {
+				trigger = { is_female = yes any_former_concubinist = { even_if_dead = yes culture = { has_cultural_parameter = dishu_system } } }
+				desc = trait_hp_former_concubine_qie
+			}
+			desc = trait_hp_former_concubine
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_former_concubine_desc
+			}
+			desc = trait_hp_former_concubine_character_desc
+		}
+	}
+	icon = hp_former_concubine.dds
+
+	ai_energy = 0
+}
+
+# An elevated concubine whose concubinage has ended. Under Mothers of Children: Elevated she is free:
+# no one whose rite holds that doctrine can take her as a concubine (calyver_elevated_concubine_can_be_taken_trigger).
+hp_former_concubine_elevated = {
+	category = fame
+	opposites = {
+		hp_concubine
+		hp_concubine_elevated
+		hp_former_concubine
+	}
+	same_opinion = 5
+	close_relative_opinion = 5
+	monthly_prestige = 0.05
+
+	shown_in_ruler_designer = no
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_former_concubine_elevated
+			}
+			triggered_desc = {
+				trigger = { is_female = yes any_former_concubinist = { even_if_dead = yes religion = religion:islam_religion } }
+				desc = trait_hp_former_concubine_umm_walad
+			}
+			desc = trait_hp_former_concubine_elevated
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hp_former_concubine_elevated_desc
+			}
+			desc = trait_hp_former_concubine_elevated_character_desc
+		}
+	}
+	icon = hp_former_concubine_elevated.dds
 
 	ai_energy = 0
 }

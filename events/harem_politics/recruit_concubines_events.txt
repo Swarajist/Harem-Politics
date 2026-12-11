@@ -1575,6 +1575,7 @@ bride_show.3003 = {
 			scope:potential_candidate ?= {
 				NOT = { is_courtier_of = root }
 				bride_show_viable_consort_trigger = { OVERLORD = root }
+				calyver_event_can_take_concubine_trigger = { TAKER = root }
 			}
 			exists = scope:gold_to_pay
 		}
@@ -1602,13 +1603,9 @@ bride_show.3003 = {
 						execute_threshold = accept
 					}
 				}
-				run_interaction = {
-					interaction = make_concubine_interaction
-					actor = root
-					secondary_actor = root
-					recipient = scope:concubine
-					secondary_recipient = scope:concubine
-					execute_threshold = accept
+				calyver_event_make_concubine_effect = {
+					TAKER = root
+					CONCUBINE = scope:concubine
 				}
 			}
 		}
@@ -2522,6 +2519,7 @@ bride_show.3005 = {
 			allowed_more_concubines = yes
 			scope:potential_candidate = {
 				is_valid_candidate_for_recruitment_trigger = { OVERLORD = scope:liege }
+				calyver_event_can_take_concubine_trigger = { TAKER = scope:liege }
 			}
 		}
 
@@ -2602,13 +2600,9 @@ bride_show.3005 = {
 				limit = {
 					allowed_more_concubines = yes
 				}
-				run_interaction = {
-					interaction = make_concubine_interaction
-					actor = scope:liege
-					secondary_actor = scope:liege
-					recipient = scope:potential_candidate
-					secondary_recipient = scope:potential_candidate
-					execute_threshold = accept
+				calyver_event_make_concubine_effect = {
+					TAKER = scope:liege
+					CONCUBINE = scope:potential_candidate
 				}
 			}
 		}

@@ -1,0 +1,72 @@
+﻿## Vanilla overrides for the Side Chambers divorce doctrine ##
+# Copied from 00_scheme_scripted_effects.txt (1.21.1). Only change: doctrine_divorce_allowed is checked by its parameter,
+# which doctrine_divorce_side_chambers also has.
+
+elope_success_personal_consequences_effect = {
+	$CHARACTER$ = {
+
+		#Divorce
+		if = {
+			limit = {
+				is_married = yes
+			}
+			every_spouse = {
+				save_temporary_scope_as = eloper_divorcee
+
+				divorce_effect = {
+					DIVORCER = $CHARACTER$
+					DIVORCEE = scope:eloper_divorcee
+				}
+				if = {
+					limit = { has_relation_lover = $CHARACTER$ }
+					remove_relation_lover = $CHARACTER$
+				}
+			}
+
+			#Divorce consequences
+			if = {
+				limit = { rite = { NOT = { rite_has_parameter = divorce_allowed } } }
+				add_prestige_level = -1
+				add_piety_level = -1
+
+				if = {
+					limit = {
+						faith = { faith_has_sacraments_trigger = yes }
+						NOT = { has_trait = excommunicated }
+					}
+					add_trait = excommunicated
+				}
+			}
+		}
+
+		#Break betrothal
+		if = {
+			limit = { is_betrothed = yes }
+			reverse_add_opinion = {
+				modifier = broke_betrothal_opinion
+				target = betrothed
+			}
+			break_betrothal = betrothed
+			if = {
+				limit = {
+					has_been_promised_grand_wedding = yes
+				}
+				break_grand_wedding_betrothal_effect = yes
+			}
+		}
+
+		#End concubinage
+		if = {
+			limit = { is_concubine = yes }
+			liege = {
+				remove_concubine = $CHARACTER$
+
+				if = {
+					limit = { has_relation_lover = $CHARACTER$ }
+					remove_relation_lover = $CHARACTER$
+				}
+			}
+			add_prestige_level = -1
+		}
+	}
+}

@@ -94,40 +94,34 @@ doctrine_concubine_children_favored = {
 	}
 }
 
-### Bond of Marriage ###
-doctrine_marriage_bond_inviolable = {
-	doctrine_group_type = doctrine_marriage_bond_type
-	index = 0
-	divergence = 0
+### Divorce: a fourth option in vanilla's divorce group ###
+# Divorce is always allowed (it keeps vanilla's divorce_allowed parameter), and a spouse can also be sent to the Side Chambers.
+# The three vanilla options do not allow the Side Chambers.
+doctrine_divorce_side_chambers = {
+	doctrine_group_type = doctrine_divorce
+	index = 3
+	divergence = 20
 
 	piety_cost = {
-		value = faith_doctrine_cost_mid
+		value = faith_doctrine_cost_low
 		if = {
-			limit = { rite_has_doctrine = doctrine_marriage_bond_inviolable }
+			limit = { rite_has_doctrine = doctrine_divorce_side_chambers }
 			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = {
+				OR = {
+					rite_has_doctrine = doctrine_divorce_disallowed
+					rite_has_doctrine = doctrine_divorce_approval
+				}
+			}
+			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
 
 	parameters = {
-		marriage_bond_inviolable
-	}
-}
-
-doctrine_marriage_bond_revocable = {
-	doctrine_group_type = doctrine_marriage_bond_type
-	index = 1
-	divergence = 10
-
-	piety_cost = {
-		value = faith_doctrine_cost_mid
-		if = {
-			limit = { rite_has_doctrine = doctrine_marriage_bond_revocable }
-			multiply = faith_unchanged_doctrine_cost_mult
-		}
-	}
-
-	parameters = {
-		marriage_bond_revocable
+		divorce_allowed
+		divorce_side_chambers
 	}
 }
 

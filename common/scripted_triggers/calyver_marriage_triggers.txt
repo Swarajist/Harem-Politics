@@ -149,6 +149,7 @@ make_concubine_is_valid_trigger = {
 			CHARACTER = scope:puppet_or_actor 
 			RECEIVER = scope:puppet_or_actor
 		}
+		calyver_elevated_concubine_can_be_taken_trigger = { TAKER = scope:puppet_or_actor }
 	}
 }
 
@@ -205,6 +206,7 @@ can_become_concubine_of_character_trigger = {
 		CHARACTER = $CHARACTER$
 		RECEIVER = $CHARACTER$
 	}
+	calyver_elevated_concubine_can_be_taken_trigger = { TAKER = $CHARACTER$ }
 }
 
 can_be_offered_as_concubine_to_character_trigger = {
@@ -282,6 +284,7 @@ can_be_offered_as_concubine_to_character_trigger = {
 		CHARACTER = $GIVER$
 		RECEIVER = $CHARACTER$
 	}
+	calyver_elevated_concubine_can_be_taken_trigger = { TAKER = $CHARACTER$ }
 }
 
 could_marry_character_trigger = {
@@ -499,9 +502,9 @@ can_be_taken_as_muslim_concubine_trigger = {
 	}
 	custom_tooltip = {
 		text = take_concubine_ex_spouse_faith
-		trigger_if = { # Where marriage is inviolable, a former spouse can't be taken as a concubine
+		trigger_if = { # Unless the rite allows sending a spouse to the Side Chambers, a former spouse can't be taken as a concubine
 			limit = {
-				$CHARACTER$.rite ?= { rite_has_parameter = marriage_bond_inviolable }
+				$CHARACTER$.rite ?= { NOT = { rite_has_parameter = divorce_side_chambers } }
 			}
 			NOR = {
 				is_spouse_of = $CHARACTER$

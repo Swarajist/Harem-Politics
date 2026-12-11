@@ -1,6 +1,6 @@
 ﻿# Harem Politics: copy of vanilla 1.21 common/activities/activity_types/ecumenical_council.txt.
-# Only change: the third debate dispatches Harem Politics marriage/concubinage tiers to their proposal events.
-# Re-copy from vanilla on game updates and re-apply that one block.
+# Changes: the third debate dispatches Harem Politics marriage/concubinage tiers and the Side Chambers divorce doctrine to their debate events.
+# Re-copy from vanilla on game updates and re-apply those blocks (search for Harem Politics).
 activity_ecumenical_council = {
 
 	notify_player_can_join_activity = yes
@@ -603,6 +603,7 @@ activity_ecumenical_council = {
 								scope:ec_debate_topic_3 = doctrine:doctrine_divorce_disallowed
 								scope:ec_debate_topic_3 = doctrine:doctrine_divorce_approval
 								scope:ec_debate_topic_3 = doctrine:doctrine_divorce_allowed
+								scope:ec_debate_topic_3 = doctrine:doctrine_divorce_side_chambers # Harem Politics
 							}
 						}
 						trigger_event = ecumenical_council_events.0051

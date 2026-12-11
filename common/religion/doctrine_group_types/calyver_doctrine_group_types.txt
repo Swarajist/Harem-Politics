@@ -13,10 +13,6 @@ doctrine_concubine_children_type = {
 	category = marriage
 	divergence = category
 }
-doctrine_marriage_bond_type = {
-	category = marriage
-	divergence = sequence
-}
 doctrine_concubine_mothers_type = {
 	category = marriage
 	divergence = sequence

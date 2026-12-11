@@ -74,7 +74,13 @@ calyver_concubine_standing_on_concubinage_end = {
 	}
 	effect = {
 		scope:concubine ?= {
-			calyver_remove_concubine_traits_effect = yes
+			if = {
+				limit = {
+					is_alive = yes
+					is_concubine = no
+				}
+				calyver_end_concubinage_traits_effect = yes
+			}
 		}
 	}
 }

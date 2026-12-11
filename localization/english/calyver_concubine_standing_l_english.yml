@@ -1,7 +1,6 @@
 ﻿l_english:
  ### Doctrine groups ###
  doctrine_concubine_children_type_name: "Concubines' Children"
- doctrine_marriage_bond_type_name: "Bond of Marriage"
  doctrine_concubine_mothers_type_name: "Mothers of Children"
 
  ### Concubines' Children ###
@@ -21,14 +20,10 @@
  doctrine_concubine_children_favored_desc: "Marriages make alliances; heirs come from the harem. A mother without a powerful family cannot raise a rival faction around her son, so the children of [concubines|E] are preferred over those of a [spouse|E]. The early Ottoman sultans married for alliances but had their heirs by concubines."
  doctrine_parameter_concubine_children_favored: "The children of a [spouse|E] are passed over while a child of a [concubine|E] lives"
 
- ### Bond of Marriage ###
- doctrine_marriage_bond_inviolable_name: "Inviolable"
- doctrine_marriage_bond_inviolable_desc: "Marriage binds two people until it is lawfully dissolved. A [spouse|E] cannot be reduced to a [concubine|E], nor can a former spouse be taken back as one."
- doctrine_parameter_marriage_bond_inviolable: "A [spouse|E] cannot be sent to the Side Chambers, and a former spouse cannot be taken as a [concubine|E]"
-
- doctrine_marriage_bond_revocable_name: "Revocable"
- doctrine_marriage_bond_revocable_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. A [spouse|E] who falls from favor may be set aside as a [concubine|E]."
- doctrine_parameter_marriage_bond_revocable: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E]"
+ ### Divorce: fourth option ###
+ doctrine_divorce_side_chambers_name: "Side Chambers"
+ doctrine_divorce_side_chambers_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. Divorce is always allowed, and a [spouse|E] who falls from favor may instead be set aside as a [concubine|E]."
+ doctrine_parameter_divorce_side_chambers: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E], and a former spouse can be taken as one"
 
  ### Mothers of Children ###
  doctrine_concubine_mothers_not_elevated_name: "No Elevation"
@@ -37,7 +32,7 @@
 
  doctrine_concubine_mothers_elevated_name: "Elevated Mothers"
  doctrine_concubine_mothers_elevated_desc: "A [concubine|E] who bears her keeper a recognized child is raised above the others, like the [Glossary('Umm Walad', 'UMM_WALAD_GLOSS')] of Islamic law, or the mother honored through her son at the Chinese court."
- doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper who stands as a full heir. Elevated concubines cannot be given away"
+ doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper who stands as a full heir. An Elevated concubine cannot be given away, and neither she nor a former one can be taken as someone else's [concubine|E]"
 
  UMM_WALAD_GLOSS: "#bold Umm walad#! ('mother of the child') was the status Islamic law gave to an enslaved concubine who bore her master a child he acknowledged. The child was born free and legitimate, with the same rights as a wife's children. The mother could no longer be sold or given away, and became free when her master died."
 
@@ -69,6 +64,16 @@
  trait_hp_passed_over_heir_desc: "This character is the child of a [spouse|E] in a household whose [rite|E] favors the children of [concubines|E], and cannot inherit while one of them lives."
  trait_hp_passed_over_heir_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] is the child of a [spouse|E] in a household whose [rite|E] favors the children of [concubines|E], and cannot inherit while one of them lives."
 
+ trait_hp_former_concubine: "Former Concubine"
+ trait_hp_former_concubine_qie: "Former Qiè"
+ trait_hp_former_concubine_desc: "This character was once a [concubine|E]."
+ trait_hp_former_concubine_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was once a [concubine|E]."
+
+ trait_hp_former_concubine_elevated: "Former Elevated Concubine"
+ trait_hp_former_concubine_umm_walad: "Freed Umm Walad"
+ trait_hp_former_concubine_elevated_desc: "This character was an Elevated [concubine|E], who bore her keeper a recognized child. Where the [rite|E] elevates such mothers she is free, and cannot be taken as anyone's concubine again."
+ trait_hp_former_concubine_elevated_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was an Elevated [concubine|E], who bore her keeper a recognized child. Where the [rite|E] elevates such mothers she is free, and cannot be taken as anyone's concubine again."
+
  trait_hp_frillubarn: "Frillubarn"
 
  ### Interaction ###
@@ -79,4 +84,6 @@
  hp_concubine_elevated_message: "Concubine Elevated"
  hp_concubine_elevated_message_desc: "[cs_concubine.GetShortUIName] has borne you a recognized child, and is raised above your other [concubines|E]."
  hp_elevated_concubine_cannot_be_given_away: "Is not an #V Elevated#! [concubine|E]: a concubine who has borne her keeper a recognized child cannot be given away"
- demote_spouse_marriage_inviolable: "Your [rite|E] holds the bond of marriage #N Inviolable#!: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
+ demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Side Chambers#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
+ hp_elevated_concubine_cannot_be_taken: "Is not an #V Elevated#! [concubine|E], current or former: where the [rite|E] elevates mothers, she cannot become anyone else's concubine"
+ hp_event_concubine_taker_mourning: "Is not in mourning"
