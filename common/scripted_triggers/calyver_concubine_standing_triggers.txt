@@ -174,6 +174,73 @@ calyver_elevated_concubine_can_be_taken_trigger = {
 	}
 }
 
+# Root = a character. Their religion forbids marrying or keeping the partners of one's parents, grandparents, children or grandchildren:
+# Quran 4:22-23, Leviticus 18:8 and 18:15, canon law affinity, the Tang Code, and Manu's ban on the father's wife.
+# Elsewhere a widow could pass to her late husband's heir, as in the steppe levirate (mpo_valid_widow_marrier_trigger);
+# there the mod's mourning rules still keep a parent's widow off-limits while she mourns.
+calyver_forbids_kins_partners_trigger = {
+	OR = {
+		religion = religion:islam_religion
+		religion = religion:judaism_religion
+		religion = religion:christianity_religion
+		religion = religion:hinduism_religion
+		religion = religion:confucianism_religion
+		religion = religion:taoism_religion
+	}
+}
+
+# Root = a character. True if root is a parent, grandparent, child or grandchild of $CHARACTER$.
+calyver_is_lineal_kin_of_trigger = {
+	OR = {
+		is_parent_of = $CHARACTER$
+		is_grandparent_of = $CHARACTER$
+		is_child_of = $CHARACTER$
+		is_grandchild_of = $CHARACTER$
+	}
+}
+
+# Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
+# True if root is or was the spouse, concubine or keeper of a parent, grandparent, child or grandchild of $CHARACTER$.
+calyver_is_partner_of_lineal_kin_trigger = {
+	OR = {
+		any_spouse = { calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ } }
+		any_former_spouse = {
+			even_if_dead = yes
+			calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ }
+		}
+		concubinist ?= { calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ } }
+		any_former_concubinist = {
+			even_if_dead = yes
+			calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ }
+		}
+		any_concubine = { calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ } }
+		any_former_concubine = { calyver_is_lineal_kin_of_trigger = { CHARACTER = $CHARACTER$ } }
+	}
+}
+
+# Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
+# Either party's religion can forbid it, as with vanilla's consanguinity checks.
+calyver_affinity_allows_trigger = {
+	trigger_if = {
+		limit = {
+			OR = {
+				calyver_forbids_kins_partners_trigger = yes
+				$CHARACTER$ = { calyver_forbids_kins_partners_trigger = yes }
+			}
+		}
+		custom_tooltip = {
+			text = hp_affinity_forbids
+			NOT = { calyver_is_partner_of_lineal_kin_trigger = { CHARACTER = $CHARACTER$ } }
+		}
+	}
+}
+
+# Root = a potential concubine. $TAKER$ = who would keep her. The concubine-standing rules for taking someone as a concubine.
+calyver_concubine_standing_allows_taking_trigger = {
+	calyver_elevated_concubine_can_be_taken_trigger = { TAKER = $TAKER$ }
+	calyver_affinity_allows_trigger = { CHARACTER = $TAKER$ }
+}
+
 # Root = the potential concubine, for event options. The rules of make_concubine_interaction that an event does not already check.
 calyver_event_can_take_concubine_trigger = {
 	$TAKER$ = {
@@ -183,5 +250,5 @@ calyver_event_can_take_concubine_trigger = {
 		}
 	}
 	is_married = no
-	calyver_elevated_concubine_can_be_taken_trigger = { TAKER = $TAKER$ }
+	calyver_concubine_standing_allows_taking_trigger = { TAKER = $TAKER$ }
 }

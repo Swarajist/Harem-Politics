@@ -198,6 +198,24 @@ calyver_update_concubine_standing_effect = {
 				}
 			}
 		}
+		# A concubine who married her keeper before bearing him a child ends up where she would have as his concubine,
+		# so it does not matter whether the child or the marriage came first.
+		every_spouse = {
+			limit = {
+				has_trait = hp_former_concubine
+				any_former_concubinist = {
+					even_if_dead = yes
+					this = scope:cs_parent
+				}
+				any_child = {
+					even_if_dead = yes
+					is_child_of = scope:cs_parent
+					calyver_is_recognized_child_of_trigger = { PARENT = scope:cs_parent }
+				}
+			}
+			remove_trait = hp_former_concubine
+			add_trait = hp_former_concubine_elevated
+		}
 	}
 }
 
