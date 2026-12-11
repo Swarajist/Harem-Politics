@@ -1501,6 +1501,51 @@ calyver_update_harem_panel_effect = {
 		}
 	}
 
+	# Hierarchy rows: the spouses, the concubines (Elevated first) and the rest of the household
+	clear_variable_list = hp_harem_spouse_list
+	clear_variable_list = hp_harem_concubine_list
+	clear_variable_list = hp_harem_family_list
+	ordered_spouse = {
+		limit = { calyver_harem_row_member_trigger = yes }
+		order_by = hp_harem_spouse_order_key
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_spouse_list
+				target = prev
+			}
+		}
+	}
+	ordered_concubine = {
+		limit = { calyver_harem_row_member_trigger = yes }
+		order_by = hp_harem_type_key
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_concubine_list
+				target = prev
+			}
+		}
+	}
+	ordered_courtier = {
+		limit = {
+			calyver_harem_row_member_trigger = yes
+			NOT = { is_consort_of = scope:harem_liege }
+		}
+		order_by = age
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_family_list
+				target = prev
+			}
+		}
+	}
+
+	calyver_harem_head_pose_effect = yes
 	calyver_harem_assign_poses_effect = yes
 
 	# Consorts tab: each sort, highest first and reversed
@@ -2374,15 +2419,15 @@ calyver_harem_panel_children_by_parent_effect = {
 	}
 }
 
-# Root = the harem's keeper (scope:harem_liege). Gives each figure on the Hierarchy stage (the first two ranks and
-# the Four Consorts) a pose: no two alike, kept for two or three years, then chosen again.
+# Root = the harem's keeper (scope:harem_liege). Gives each figure on the Hierarchy stage (the spouses, the
+# concubines and the Four Consorts) a pose: no two alike while poses last, kept for two or three years, then chosen again.
 calyver_harem_assign_poses_effect = {
 	every_in_list = {
-		variable = harem_top_two_consort_list
+		variable = hp_harem_spouse_list
 		add_to_temporary_list = hp_harem_staged
 	}
 	every_in_list = {
-		variable = harem_top_three_consort_list
+		variable = hp_harem_concubine_list
 		add_to_temporary_list = hp_harem_staged
 	}
 	var:grand_consort_char ?= { add_to_temporary_list = hp_harem_staged }
@@ -2413,6 +2458,13 @@ calyver_harem_assign_poses_effect = {
 		if = {
 			limit = { NOT = { has_variable = hp_harem_pose } }
 			calyver_harem_pick_pose_effect = yes
+			if = { # More figures than poses: repeat one
+				limit = { NOT = { has_variable = hp_harem_pose } }
+				set_variable = {
+					name = hp_harem_pose
+					value = { integer_range = { min = 1 max = 20 } }
+				}
+			}
 			random_list = {
 				50 = {
 					set_variable = {
@@ -2791,4 +2843,93 @@ calyver_harem_dress_effect = {
 		}
 	}
 	clear_variable_list = hp_harem_undressed_list
+}
+
+# Root = the harem's keeper. The Head of the Harem stands in a steady pose of their character: honorable, rational,
+# content, deliberating, bold, or lost in thought.
+calyver_harem_head_pose_effect = {
+	every_in_list = {
+		variable = harem_head_list
+		if = {
+			limit = {
+				OR = {
+					has_trait = honest
+					has_trait = just
+					has_trait = education_diplomacy
+				}
+			}
+			set_variable = {
+				name = hp_harem_head_pose
+				value = 1
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_trait = education_learning
+					has_trait = education_stewardship
+					has_trait = diligent
+				}
+			}
+			set_variable = {
+				name = hp_harem_head_pose
+				value = 2
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_trait = content
+					has_trait = calm
+					has_trait = patient
+				}
+			}
+			set_variable = {
+				name = hp_harem_head_pose
+				value = 3
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_trait = education_intrigue
+					has_trait = ambitious
+					has_trait = deceitful
+				}
+			}
+			set_variable = {
+				name = hp_harem_head_pose
+				value = 4
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_trait = education_martial
+					has_trait = brave
+				}
+			}
+			set_variable = {
+				name = hp_harem_head_pose
+				value = 5
+			}
+		}
+		else = {
+			set_variable = {
+				name = hp_harem_head_pose
+				value = 6
+			}
+		}
+	}
+}
+
+# Root = a character. Rebuilds their Harem window's lists if they have it open (a marriage, a new concubine and so on).
+calyver_refresh_open_harem_window_effect = {
+	if = {
+		limit = {
+			is_ai = no
+			has_variable = show_harem_window
+		}
+		calyver_update_harem_list_effect = yes
+	}
 }

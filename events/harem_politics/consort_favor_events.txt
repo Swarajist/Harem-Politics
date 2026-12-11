@@ -135,6 +135,11 @@ consort_favor_valuation.0002 = {
 			id = calyver_primary_spouse.0001
 			days = 1
 		}
+		# Harem Politics: an open Harem window shows the new favor
+		trigger_event = {
+			on_action = calyver_harem_window_refresh_root
+			days = 1
+		}
 	}
 }
 

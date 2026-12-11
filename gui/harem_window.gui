@@ -145,7 +145,7 @@ window = {
 					}
 				}
 
-				### Hierarchy: a stage. The first two ranks as live figures, posed by their favor; everyone else as portraits.
+				### Hierarchy: a stage. The spouses, then the concubines, as live figures; the rest of the household as portraits.
 				# Only the favor icon is shown; hovering a figure gives the usual character tooltip.
 				scrollbox = {
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
@@ -164,7 +164,6 @@ window = {
 							# The Four Consorts (Chinese harems): figures, or empty seats
 							hp_harem_stage = {
 								visible = "[GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet]"
-								size = { 0 244 }
 
 								blockoverride "stage_content"
 								{
@@ -218,69 +217,100 @@ window = {
 								}
 							}
 
+							# First rank: the spouses (large while there are one or two)
 							hp_harem_section = {
-								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_two_consort_list') ) )]"
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) )]"
 								blockoverride "section_text" { text = "HP_HAREM_SECTION_FIRST_RANK" }
 							}
-
-							# First rank: two large figures
 							hp_harem_stage = {
-								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_two_consort_list') ) )]"
-								size = { 0 344 }
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) )]"
 
 								blockoverride "stage_content"
 								{
-									hbox = {
-										spacing = 24
-										datamodel = "[GetPlayer.MakeScope.GetList('harem_top_two_consort_list')]"
+									vbox = {
+										dynamicgridbox = {
+											visible = "[Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), '(int32)2' ) )]"
+											datamodel_wrap = 2
+											flipdirection = yes
+											datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_spouse_list')]"
 
-										item = {
-											hp_harem_sprite = {
-												datacontext = "[Scope.GetCharacter]"
-												blockoverride "sprite_size" { size = { 218 300 } }
+											item = {
+												widget = {
+													size = { 232 312 }
+
+													hp_harem_sprite = {
+														datacontext = "[Scope.GetCharacter]"
+														parentanchor = top|hcenter
+														blockoverride "sprite_size" { size = { 200 275 } }
+													}
+												}
+											}
+										}
+
+										dynamicgridbox = {
+											visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), '(int32)2' )]"
+											datamodel_wrap = 4
+											flipdirection = yes
+											datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_spouse_list')]"
+
+											item = {
+												widget = {
+													size = { 132 206 }
+
+													hp_harem_sprite = {
+														datacontext = "[Scope.GetCharacter]"
+														parentanchor = top|hcenter
+														blockoverride "sprite_size" { size = { 125 172 } }
+													}
+												}
 											}
 										}
 									}
 								}
 							}
 
+							# Second rank: the concubines
 							hp_harem_section = {
-								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_three_consort_list') ) )]"
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) )]"
 								blockoverride "section_text" { text = "HP_HAREM_SECTION_SECOND_RANK" }
 							}
-
-							# Second rank: three smaller figures
 							hp_harem_stage = {
-								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_three_consort_list') ) )]"
-								size = { 0 244 }
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) )]"
 
 								blockoverride "stage_content"
 								{
-									hbox = {
-										spacing = 18
-										datamodel = "[GetPlayer.MakeScope.GetList('harem_top_three_consort_list')]"
+									dynamicgridbox = {
+										visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) )]"
+										datamodel_wrap = 4
+										flipdirection = yes
+										datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_concubine_list')]"
 
 										item = {
-											hp_harem_sprite = {
-												datacontext = "[Scope.GetCharacter]"
-												blockoverride "sprite_size" { size = { 146 200 } }
+											widget = {
+												size = { 132 206 }
+
+												hp_harem_sprite = {
+													datacontext = "[Scope.GetCharacter]"
+													parentanchor = top|hcenter
+													blockoverride "sprite_size" { size = { 125 172 } }
+												}
 											}
 										}
 									}
 								}
 							}
 
-							# Everyone else: portraits
+							# The rest of the household (relatives in the harem): portraits
 							hp_harem_section = {
-								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_consort_list') ) )]"
-								blockoverride "section_text" { text = "HP_HAREM_SECTION_MEMBERS" }
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_family_list') ) )]"
+								blockoverride "section_text" { text = "HP_HAREM_SECTION_FAMILY" }
 							}
 
 							dynamicgridbox = {
-								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_consort_list') ) )]"
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_family_list') ) )]"
 								datamodel_wrap = 5
 								flipdirection = yes
-								datamodel = "[GetPlayer.MakeScope.GetList('harem_consort_list')]"
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_family_list')]"
 
 								item = {
 									widget = {
@@ -293,6 +323,7 @@ window = {
 									}
 								}
 							}
+
 						}
 					}
 				}
@@ -660,7 +691,7 @@ types harem_types {
 	### Banner: the private chambers, the Head of the Harem and the harem at a glance
 	type hp_harem_banner = widget {
 		layoutpolicy_horizontal = expanding
-		size = { 0 186 }
+		size = { 0 226 }
 		datacontext = "[GetIllustration( 'character_private' )]"
 
 		background = {
@@ -701,8 +732,13 @@ types harem_types {
 						layoutpolicy_vertical = expanding
 						spacing = 10
 
-						portrait_head = {
-							blockoverride "opinion_box" {}
+						hp_harem_sprite = {
+							blockoverride "sprite_size" { size = { 150 206 } }
+							blockoverride "sprite_texture"
+							{
+								portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+							}
+							blockoverride "sprite_label" {}
 						}
 
 						vbox = {
@@ -1034,8 +1070,9 @@ types harem_types {
 	}
 
 	### A lit floor for a rank of figures
-	type hp_harem_stage = widget {
+	type hp_harem_stage = vbox {
 		layoutpolicy_horizontal = expanding
+		margin = { 0 8 }
 
 		# A rose light from above, and a darker floor
 		background = {
@@ -1058,7 +1095,7 @@ types harem_types {
 		}
 
 		hbox = {
-			size = { 100% 100% }
+			layoutpolicy_horizontal = expanding
 
 			expand = {}
 			block "stage_content" {}
@@ -1110,15 +1147,19 @@ types harem_types {
 			using = portrait_base
 			effectname = "NoHighlight"
 			mask = "gfx/portraits/portrait_mask_body.dds"
-			portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)1' ), 'page_flipping', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)2' ), 'writing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)3' ), 'fanning_coyly', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)4' ), 'flirtation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)5' ), 'eavesdrop', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)6' ), 'scheme', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)7' ), 'lute_active', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)8' ), 'singing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)9' ), 'drink_goblet', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)10' ), 'eating', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)11' ), 'prayer_standing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)12' ), 'holding_scrolls', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)13' ), 'dancing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)14' ), 'toast_goblet', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)15' ), 'chess_cocky', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)16' ), 'contemplating', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)17' ), 'laugh', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)18' ), 'pondering', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)19' ), 'inspect_weapon', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)20' ), 'royal_wave', 'idle' ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+			block "sprite_texture" {
+				portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)1' ), 'page_flipping', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)2' ), 'writing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)3' ), 'fanning_coyly', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)4' ), 'flirtation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)5' ), 'eavesdrop', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)6' ), 'scheme', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)7' ), 'lute_active', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)8' ), 'singing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)9' ), 'drink_goblet', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)10' ), 'eating', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)11' ), 'prayer_standing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)12' ), 'holding_scrolls', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)13' ), 'dancing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)14' ), 'toast_goblet', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)15' ), 'chess_cocky', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)16' ), 'contemplating', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)17' ), 'laugh', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)18' ), 'pondering', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)19' ), 'inspect_weapon', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)20' ), 'royal_wave', 'idle' ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+			}
 		}
 
-		text_single = {
-			parentanchor = bottom|hcenter
-			position = { 0 24 }
-			text = "HP_HAREM_FIGURE_LABEL"
-			using = Font_Size_Medium
-			alwaystransparent = yes
+		block "sprite_label" {
+			text_single = {
+				parentanchor = bottom|hcenter
+				position = { 0 24 }
+				text = "HP_HAREM_FIGURE_LABEL"
+				using = Font_Size_Medium
+				alwaystransparent = yes
+			}
 		}
 	}
 

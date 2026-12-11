@@ -348,3 +348,27 @@ calyver_harem_pose_free_trigger = {
 		}
 	}
 }
+
+# Root = a member of scope:harem_liege's harem. Shown in a row of the Harem window's Hierarchy stage: not the Head
+# of the Harem (in the banner), nor, in a Four Consorts court, one of the Four Consorts or Nine Concubines (their seats).
+calyver_harem_row_member_trigger = {
+	is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+	NOT = {
+		scope:harem_liege = {
+			is_target_in_variable_list = {
+				name = harem_head_list
+				target = prev
+			}
+		}
+	}
+	trigger_if = {
+		limit = { scope:harem_liege = { can_have_four_consorts_trigger = yes } }
+		NOR = {
+			has_court_position = grand_consort_court_position
+			has_court_position = pure_consort_court_position
+			has_court_position = virtuous_consort_court_position
+			has_court_position = worthy_consort_court_position
+			has_court_position = imperial_concubine_court_position
+		}
+	}
+}

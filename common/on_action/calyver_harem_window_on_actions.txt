@@ -1,0 +1,76 @@
+﻿## Harem Politics: keep an open Harem window current ##
+
+on_marriage = {
+	on_actions = {
+		calyver_harem_window_refresh_both_spouses
+	}
+}
+
+on_divorce = {
+	on_actions = {
+		calyver_harem_window_refresh_both_spouses
+	}
+}
+
+on_concubinage = {
+	on_actions = {
+		calyver_harem_window_refresh_root
+	}
+}
+
+on_concubinage_end = {
+	on_actions = {
+		calyver_harem_window_refresh_root
+		# Fires before the concubine is released
+		delay = { days = 1 }
+		calyver_harem_window_refresh_root
+	}
+}
+
+on_death = {
+	on_actions = {
+		calyver_harem_window_refresh_keepers
+	}
+}
+
+# Root and scope:spouse
+calyver_harem_window_refresh_both_spouses = {
+	effect = {
+		calyver_refresh_open_harem_window_effect = yes
+		scope:spouse ?= { calyver_refresh_open_harem_window_effect = yes }
+	}
+}
+
+calyver_harem_window_refresh_root = {
+	effect = {
+		calyver_refresh_open_harem_window_effect = yes
+	}
+}
+
+# Root = someone who died: their spouses and keeper see them leave the harem (a day later, once they are gone)
+calyver_harem_window_refresh_keepers = {
+	effect = {
+		every_spouse = {
+			limit = {
+				is_ai = no
+				has_variable = show_harem_window
+			}
+			trigger_event = {
+				on_action = calyver_harem_window_refresh_root
+				days = 1
+			}
+		}
+		concubinist ?= {
+			if = {
+				limit = {
+					is_ai = no
+					has_variable = show_harem_window
+				}
+				trigger_event = {
+					on_action = calyver_harem_window_refresh_root
+					days = 1
+				}
+			}
+		}
+	}
+}

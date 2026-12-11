@@ -133,3 +133,12 @@ hp_harem_child_opinion_key_neg = {
 	value = hp_harem_child_opinion_key
 	multiply = -1
 }
+
+# Root = a spouse. The primary spouse first, then by favor.
+hp_harem_spouse_order_key = {
+	value = hp_harem_favor_value
+	if = {
+		limit = { scope:harem_liege.primary_spouse ?= this }
+		add = 5000
+	}
+}
