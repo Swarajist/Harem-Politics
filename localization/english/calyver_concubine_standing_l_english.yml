@@ -13,7 +13,7 @@
  hp_doctrine_requires_concubines: "[concubines|E] must not be disallowed"
 
  ### Divorce: fourth option ###
- doctrine_divorce_side_chambers_name: "Set Aside"
+ doctrine_divorce_side_chambers_name: "Always Allowed (Revocable)"
  doctrine_divorce_side_chambers_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. Divorce is always allowed, and a [spouse|E] who falls from favor may instead be set aside as a [concubine|E]."
  doctrine_parameter_divorce_side_chambers: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E], and a former spouse can be taken as one"
 
@@ -77,7 +77,7 @@
  hp_concubine_elevated_message: "Concubine Elevated"
  hp_concubine_elevated_message_desc: "[cs_concubine.GetShortUIName] has borne you a recognized child, and is raised above your other [concubines|E]."
  hp_elevated_concubine_cannot_be_given_away: "Is not an #V Elevated#! [concubine|E]: a concubine who has borne her keeper a recognized child cannot be given away"
- demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Set Aside#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
+ demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Always Allowed (Revocable)#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
  hp_event_concubine_taker_mourning: "Is not in mourning"
  hp_honored_mother_piety_major: "Has at least #V 400#! [piety|E] to pay: Elevated Mothers charges it for taking a parent's [spouse|E] or a former #V Elevated#! [concubine|E]"
  hp_honored_mother_piety_minor: "Has at least #V 100#! [piety|E] to pay: Elevated Mothers charges it for taking a parent's [concubine|E]"
