@@ -138,7 +138,7 @@ calyver_is_recognized_child_of_trigger = {
 	}
 }
 
-# Root = rite. Lacks a doctrine from the Concubines' Mothers group
+# Root = rite. Lacks a doctrine from the Concubine Mothers group
 calyver_rite_needs_concubine_standing_setup_trigger = {
 	NOR = {
 		rite_has_doctrine = doctrine_concubine_mothers_not_elevated
