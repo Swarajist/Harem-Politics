@@ -91,3 +91,4 @@
  HP_CANNOT_HAVE_REVOCABLE_DIVORCE_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_divorce_side_chambers').GetBaseName] Divorce and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
  HP_CANNOT_HAVE_ELEVATED_MOTHERS_GENDER_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_concubine_mothers_elevated_gender').GetBaseName] Concubine Mothers and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
  HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_concubine_mothers_elevated').GetBaseName] Concubine Mothers and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
+ hp_concubine_cannot_hold_land: "Is not a [concubine|E]: a concubine cannot hold land"

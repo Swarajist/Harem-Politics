@@ -265,3 +265,10 @@ calyver_is_succession_gender_child_of_trigger = {
 		is_female = yes
 	}
 }
+
+# Root = a potential concubine. Landed Concubines game rule: a landed ruler held prisoner by $CHARACTER$.
+calyver_is_captured_ruler_of_trigger = {
+	has_game_rule = calyver_landed_concubines_prisoners
+	is_ruler = yes
+	is_imprisoned_by = $CHARACTER$
+}

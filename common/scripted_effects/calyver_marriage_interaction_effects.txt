@@ -1102,6 +1102,13 @@ calyver_marriage_harem_politics_effect = {
 
 ## Vanilla ##
 concubine_on_accept_effect = {
+	# Harem Politics: Landed Concubines game rule. A ruler made a concubine is deposed; their titles pass to their heir.
+	scope:recipient = {
+		if = {
+			limit = { is_ruler = yes }
+			depose = yes
+		}
+	}
 	scope:recipient = {
 		# Harem Politics
 		if = {

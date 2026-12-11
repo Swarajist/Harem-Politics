@@ -84,3 +84,16 @@ calyver_pregnancy_customization = {
 	calyver_dangerous_pregnancy = {
 	}
 }
+
+# Concubine standing: can a captured landed ruler be made a concubine? They are deposed and their titles pass to their heir.
+calyver_landed_concubines = {
+	categories = {
+		harem_politics
+	}
+
+	default = calyver_landed_concubines_off
+	calyver_landed_concubines_off = {
+	}
+	calyver_landed_concubines_prisoners = {
+	}
+}

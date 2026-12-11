@@ -154,11 +154,20 @@ make_concubine_is_valid_trigger = {
 }
 
 can_become_concubine_of_character_trigger = {
-	is_available_quick = {
-		adult = yes
-		ruler = no
-		advanced_ruler = no
-		hostage = no
+	trigger_if = { # Harem Politics: Landed Concubines game rule
+		limit = { calyver_is_captured_ruler_of_trigger = { CHARACTER = $CHARACTER$ } }
+		is_available_quick = {
+			adult = yes
+			hostage = no
+		}
+	}
+	trigger_else = {
+		is_available_quick = {
+			adult = yes
+			ruler = no
+			advanced_ruler = no
+			hostage = no
+		}
 	}
 	trigger_if = {
 		limit = {
@@ -342,10 +351,18 @@ could_marry_character_trigger = {
 }
 # Same as above, switching out could_marry_character_trigger for can_take_as_concubine_character_trigger, in order to better inform the player that they cannot take their ex-spouse as a concubine
 can_become_concubine_of_character_valid_trigger = {
-	is_available_quick = {
-		adult = yes
-		ruler = no
-		advanced_ruler = no
+	trigger_if = { # Harem Politics: Landed Concubines game rule
+		limit = { calyver_is_captured_ruler_of_trigger = { CHARACTER = $CHARACTER$ } }
+		is_available_quick = {
+			adult = yes
+		}
+	}
+	trigger_else = {
+		is_available_quick = {
+			adult = yes
+			ruler = no
+			advanced_ruler = no
+		}
 	}
 	trigger_if = {
 		limit = {

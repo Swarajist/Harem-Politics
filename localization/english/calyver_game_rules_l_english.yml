@@ -48,3 +48,9 @@
 
  setting_calyver_dangerous_pregnancy: "#high Dangerous Pregnancies #!"
  setting_calyver_dangerous_pregnancy_desc: "Parental age, maternal condition, and birth history will impact pregnancy outcomes."
+
+ rule_calyver_landed_concubines: "#V Harem Politics:#! Landed Concubines"
+ setting_calyver_landed_concubines_off: "#high Rulers Cannot Be Concubines"
+ setting_calyver_landed_concubines_off_desc: "As in the base game, a character who holds land cannot be made a [concubine|E]"
+ setting_calyver_landed_concubines_prisoners: "#high Captured Rulers"
+ setting_calyver_landed_concubines_prisoners_desc: "A landed ruler you hold [prisoner|E] can be made your [concubine|E]. They are deposed, and their [titles|E] pass to their heir"

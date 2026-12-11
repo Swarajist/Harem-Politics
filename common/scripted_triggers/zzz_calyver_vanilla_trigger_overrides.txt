@@ -1,0 +1,83 @@
+﻿# Harem Politics: vanilla scripted trigger overrides (by key). Copied from 1.21.1; changes are marked "Harem Politics".
+
+# 00_scripted_triggers.txt: concubines cannot be granted titles
+can_be_granted_titles_by = { #This is set up with trigger-ifs to allow for nice tooltip printouts in grant title interaction
+	save_temporary_scope_as = title_grantee
+	# Harem Politics: a concubine holds no land
+	custom_tooltip = {
+		text = hp_concubine_cannot_hold_land
+		NOR = {
+			has_trait = hp_concubine
+			has_trait = hp_concubine_elevated
+		}
+	}
+	#Gender check
+	trigger_if = {
+		limit = {
+			is_ruler = no #Rulers can always get additional titles
+			is_theocratic_lessee = no #Theocratic lessees use other gender checks
+			NOT = { $RULER$ = { government_has_mechanic = administrative } }
+			NOT = {
+				trigger_if = {
+					limit = {
+						$RULER$ = { government_allows = state_faith }
+					}
+					$RULER$.primary_title.state_rite = {
+						rite_has_dominant_ruling_gender = scope:title_grantee
+					}
+				}
+				trigger_else = {
+					$RULER$.rite = {
+						rite_has_dominant_ruling_gender = scope:title_grantee
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				$RULER$ = { government_allows = state_faith }
+			}
+			$RULER$.primary_title.state_rite = {
+				rite_has_dominant_ruling_gender = scope:title_grantee
+			}
+		}
+		trigger_else = {
+			$RULER$.rite = {
+				rite_has_dominant_ruling_gender = scope:title_grantee
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			is_ruler = no #Rulers can always get additional titles
+			is_theocratic_lessee = no #Theocratic lessees use other gender checks
+			$RULER$ = {
+				government_has_mechanic = administrative
+				NOT = { has_realm_law = equal_law }
+			}
+		}
+		trigger_if = {
+			limit = {
+				$RULER$ = { has_realm_law = male_only_law }
+			}
+			scope:title_grantee = { is_female = no }
+		}
+		trigger_if = {
+			limit = {
+				$RULER$ = { has_realm_law = female_only_law }
+			}
+			scope:title_grantee = { is_female = yes }
+		}
+		#trigger_else = { always = yes }
+	}
+	trigger_else_if = {
+		limit = {
+			is_theocratic_lessee = yes
+		}
+		liege = $RULER$
+		#If this is ever visible anywhere, we need to write a custom desc "Theocratic lessees cannot only be given titles by their ruler"
+	}
+	trigger_else = {
+		always = yes
+	}
+}

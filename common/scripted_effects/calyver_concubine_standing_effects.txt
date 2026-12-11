@@ -137,12 +137,12 @@ calyver_update_concubine_standing_effect = {
 
 	# Favored Standing: the eldest child by a concubine (of the gender the succession favors, if there is one) is made
 	# designated heir, so the spouse's children come after them but keep their place in the line and any partition.
-	# A designated heir already chosen is respected while they live.
+	# The pick is re-made whenever it changes: the heir dies or is disinherited, or a child of the favored gender
+	# is born when only the other gender had been available. A designated heir the ruler chose themselves is left alone.
 	if = {
 		limit = {
 			scope:cs_parent.rite ?= { rite_has_parameter = concubine_children_favored }
 			is_ruler = yes
-			NOT = { designated_heir ?= { is_alive = yes } }
 			any_child = { calyver_is_favored_heir_candidate_of_trigger = { PARENT = scope:cs_parent } }
 		}
 		if = {
@@ -168,7 +168,23 @@ calyver_update_concubine_standing_effect = {
 				save_scope_as = cs_favored_heir
 			}
 		}
-		set_designated_heir = scope:cs_favored_heir
+		if = {
+			limit = {
+				NOT = { designated_heir ?= scope:cs_favored_heir }
+				OR = {
+					NOT = { designated_heir ?= { is_alive = yes } }
+					AND = {
+						exists = var:hp_favored_designated_heir
+						designated_heir ?= var:hp_favored_designated_heir
+					}
+				}
+			}
+			set_designated_heir = scope:cs_favored_heir
+			set_variable = {
+				name = hp_favored_designated_heir
+				value = scope:cs_favored_heir
+			}
+		}
 	}
 	# Saves from before this change: the Passed-over Heir trait no longer exists in the rules
 	every_child = {
@@ -242,6 +258,13 @@ calyver_update_concubine_standing_effect = {
 # Root = the concubinist, scope:concubine = the new concubine.
 # She starts as a plain concubine of her new keeper; the update below elevates her again if she has his recognized child.
 calyver_on_concubinage_standing_effect = {
+	# A concubine cannot hold land: a ruler taken by any route (Landed Concubines game rule) is deposed
+	scope:concubine = {
+		if = {
+			limit = { is_ruler = yes }
+			depose = yes
+		}
+	}
 	scope:concubine = { save_scope_as = hp_kin_partner }
 	calyver_kin_partner_piety_charge_effect = { CONCUBINAGE = yes }
 	scope:concubine = {
