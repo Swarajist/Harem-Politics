@@ -54,3 +54,15 @@
  setting_calyver_landed_concubines_off_desc: "As in the base game, a character who holds land cannot be made a [concubine|E]"
  setting_calyver_landed_concubines_prisoners: "#high Captured Rulers"
  setting_calyver_landed_concubines_prisoners_desc: "A landed ruler you hold [prisoner|E] can be made your [concubine|E]. They are deposed, and their [titles|E] pass to their heir"
+
+ rule_calyver_dress_by_favor: "#V Harem Politics:#! Dress by Favor"
+ setting_calyver_dress_by_favor_on: "#high On"
+ setting_calyver_dress_by_favor_on_desc: "The consorts of a ruler with a harem dress by the ruler's favor: the beloved at the ruler's own rank, the forgotten as commoners. A [spouse|E] never dresses below the lesser nobility. Needs the Favor System"
+ setting_calyver_dress_by_favor_off: "#high Off"
+ setting_calyver_dress_by_favor_off_desc: "Consorts dress as in the base game"
+
+ rule_calyver_primary_spouse_choice: "#V Harem Politics:#! Choose Primary Spouse"
+ setting_calyver_primary_spouse_choice_on: "#high On"
+ setting_calyver_primary_spouse_choice_on_desc: "Rulers choose their [primary_spouse|E] with Change Primary Spouse"
+ setting_calyver_primary_spouse_choice_off: "#high Off"
+ setting_calyver_primary_spouse_choice_off_desc: "The [spouse|E] with the most favor is always the [primary_spouse|E]; on a tie, the one who held the place first keeps it. Change Primary Spouse is removed. Needs the Favor System"

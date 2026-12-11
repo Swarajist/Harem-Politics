@@ -30,6 +30,11 @@ set_primary_spouse_interaction = {
 			is_spouse_of = scope:recipient
 		}
 		scope:actor.primary_spouse != scope:recipient
+		# Choose Primary Spouse game rule off: favor decides
+		OR = {
+			NOT = { has_game_rule = calyver_primary_spouse_choice_off }
+			has_game_rule = consort_favor_off
+		}
 	}
 	is_valid_showing_failures_only = {
 		scope:recipient = {

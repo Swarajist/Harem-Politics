@@ -1,0 +1,57 @@
+﻿## Harem Politics: Dress by Favor ##
+# Outfit levels: 1 commoner, 2 lesser nobility, 3 high nobility, 4 royalty, 5 imperial.
+
+# Root = a consort dressing by favor. The keeper's own level: 5 emperor, 4 king, 3 duke, 2 below.
+calyver_favor_dress_top_tier = {
+	value = 2
+	if = {
+		limit = { court_owner ?= { highest_held_title_tier >= tier_empire } }
+		value = 5
+	}
+	else_if = {
+		limit = { court_owner ?= { highest_held_title_tier >= tier_kingdom } }
+		value = 4
+	}
+	else_if = {
+		limit = { court_owner ?= { highest_held_title_tier >= tier_duchy } }
+		value = 3
+	}
+}
+
+# Root = a consort dressing by favor. Beloved dress at the keeper's level and each lower favor one step down
+# (emperor: imperial, royalty, high, lesser, commoner; a king's lowest two share lesser nobility, and so on).
+# Forgotten is always commoner, except that a spouse never goes below lesser nobility.
+calyver_favor_dress_tier = {
+	value = calyver_favor_dress_top_tier
+	if = {
+		limit = {
+			OR = {
+				has_character_modifier = favored_consort_modifier
+				has_character_modifier = favor_boost_modifier
+			}
+			NOT = { has_character_modifier = beloved_consort_modifier }
+		}
+		subtract = 1
+	}
+	else_if = {
+		limit = { has_character_modifier = unfavored_consort_modifier }
+		subtract = 3
+	}
+	else_if = {
+		limit = { has_character_modifier = forgotten_consort_modifier }
+		value = 1
+	}
+	else_if = {
+		limit = { NOT = { has_character_modifier = beloved_consort_modifier } }
+		subtract = 2 # Neutral
+	}
+	if = { # Lesser nobility is the floor, except for a forgotten concubine
+		limit = {
+			NAND = {
+				has_character_modifier = forgotten_consort_modifier
+				NOT = { is_spouse_of = court_owner }
+			}
+		}
+		min = 2
+	}
+}

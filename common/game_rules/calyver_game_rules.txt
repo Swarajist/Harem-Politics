@@ -97,3 +97,29 @@ calyver_landed_concubines = {
 	calyver_landed_concubines_prisoners = {
 	}
 }
+
+# Consorts in a ruler's harem dress by the ruler's favor (needs the Favor System)
+calyver_dress_by_favor = {
+	categories = {
+		harem_politics
+	}
+
+	default = calyver_dress_by_favor_on
+	calyver_dress_by_favor_on = {
+	}
+	calyver_dress_by_favor_off = {
+	}
+}
+
+# Off: the spouse with the most favor is always the primary spouse, and Change Primary Spouse is removed (needs the Favor System)
+calyver_primary_spouse_choice = {
+	categories = {
+		harem_politics
+	}
+
+	default = calyver_primary_spouse_choice_on
+	calyver_primary_spouse_choice_on = {
+	}
+	calyver_primary_spouse_choice_off = {
+	}
+}

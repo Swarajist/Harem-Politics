@@ -555,3 +555,73 @@ calyver_update_former_concubines_effect = {
 		calyver_end_concubinage_traits_effect = yes
 	}
 }
+
+# Root = a ruler. Choose Primary Spouse game rule off: the spouse with the most favor becomes primary spouse.
+# Only a spouse with strictly more favor replaces the current one, so on a tie the one who held the place first keeps it.
+calyver_auto_primary_spouse_effect = {
+	if = {
+		limit = {
+			has_game_rule = calyver_primary_spouse_choice_off
+			NOT = { has_game_rule = consort_favor_off }
+			any_spouse = {
+				is_alive = yes
+				has_variable = favor
+			}
+		}
+		save_scope_as = hp_auto_ps_ruler
+		ordered_spouse = {
+			limit = {
+				is_alive = yes
+				has_variable = favor
+			}
+			order_by = var:favor
+			save_scope_as = hp_top_spouse
+		}
+		if = {
+			limit = {
+				NOT = { primary_spouse ?= scope:hp_top_spouse }
+				OR = {
+					NOT = { exists = primary_spouse }
+					primary_spouse = { NOT = { has_variable = favor } }
+					scope:hp_top_spouse = { var:favor > scope:hp_auto_ps_ruler.primary_spouse.var:favor }
+				}
+			}
+			primary_spouse ?= { save_scope_as = hp_previous_primary_spouse }
+			if = { # The Grand Consort post follows the primary spouse
+				limit = {
+					employs_court_position = grand_consort_court_position
+					scope:hp_previous_primary_spouse ?= { has_court_position = grand_consort_court_position }
+				}
+				revoke_court_position = {
+					recipient = scope:hp_previous_primary_spouse
+					court_position = grand_consort_court_position
+				}
+				set_primary_spouse = scope:hp_top_spouse
+				if = {
+					limit = {
+						can_appoint_char_to_court_position = {
+							CHAR = scope:hp_top_spouse
+							COURT_POS = grand_consort_court_position
+						}
+					}
+					appoint_court_position = {
+						recipient = scope:hp_top_spouse
+						court_position = grand_consort_court_position
+					}
+				}
+			}
+			else = {
+				set_primary_spouse = scope:hp_top_spouse
+			}
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_generic_neutral
+					title = hp_auto_primary_spouse_message
+					right_icon = scope:hp_top_spouse
+					custom_tooltip = hp_auto_primary_spouse_message_desc
+				}
+			}
+		}
+	}
+}

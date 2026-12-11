@@ -130,6 +130,11 @@ consort_favor_valuation.0002 = {
 			}
 			trigger_event = consort_favor_valuation.0003
 		}
+		# Harem Politics: Choose Primary Spouse game rule off, once the new favor is in
+		trigger_event = {
+			id = calyver_primary_spouse.0001
+			days = 1
+		}
 	}
 }
 

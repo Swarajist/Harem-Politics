@@ -1,0 +1,14 @@
+﻿namespace = calyver_primary_spouse
+
+# Root = a ruler whose consorts' favor was just valued (consort_favor_valuation.0002, a day later)
+calyver_primary_spouse.0001 = {
+	hidden = yes
+
+	trigger = {
+		has_game_rule = calyver_primary_spouse_choice_off
+	}
+
+	immediate = {
+		calyver_auto_primary_spouse_effect = yes
+	}
+}
