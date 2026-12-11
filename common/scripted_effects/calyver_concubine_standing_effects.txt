@@ -1,9 +1,9 @@
 ﻿## Harem Politics: standing of concubines and their children ##
 # The rite that decides is the rite of the parent who kept the concubine.
 # Doctrines (calyver_concubine_standing_doctrines.txt):
-#	Concubines' Children: equal / junior / legitimization / favored
+#	Bastardry (vanilla group): Favored Standing / Equal Standing / Legitimization / No Legitimization give concubine_children_favored / equal / legitimization / junior
 #	Divorce (vanilla group) gains a fourth option, doctrine_divorce_side_chambers: the only one that allows sending a spouse to the Side Chambers
-#	Honored Mothers: not_elevated / elevated (a concubine with a recognized child becomes hp_concubine_elevated,
+#	Mothers of Children: not_elevated / elevated (a concubine with a recognized child becomes hp_concubine_elevated,
 #	and taking a parent's partner or a former Elevated concubine costs piety)
 
 # Root = child of a concubine. Excluded from inheritance (still a child of a concubine)
@@ -87,7 +87,7 @@ calyver_end_concubinage_traits_effect = {
 }
 
 # Root = a parent. Brings the standing of everything this parent's rite decides up to date:
-#	their children by concubines, their spouses' children under Favored Heirs, and the elevation of their concubines.
+#	their children by concubines, their spouses' children under Favored Standing, and the elevation of their concubines.
 calyver_update_concubine_standing_effect = {
 	save_scope_as = cs_parent
 
@@ -135,7 +135,7 @@ calyver_update_concubine_standing_effect = {
 		}
 	}
 
-	# Favored Heirs: this parent's spouses' children are passed over while a child by a concubine lives
+	# Favored Standing: this parent's spouses' children are passed over while a child by a concubine lives
 	if = {
 		limit = {
 			scope:cs_parent.rite ?= { rite_has_parameter = concubine_children_favored }
@@ -170,7 +170,7 @@ calyver_update_concubine_standing_effect = {
 		}
 	}
 
-	# Honored Mothers: a concubine who has a recognized child by this parent is elevated
+	# Elevated Mothers: a concubine who has a recognized child by this parent is elevated
 	if = {
 		limit = {
 			scope:cs_parent.rite ?= { rite_has_parameter = concubine_mothers_elevated }
@@ -250,7 +250,7 @@ calyver_on_concubinage_standing_effect = {
 # A concubine who marries leaves concubinage and becomes a former concubine. Children the couple already had become legitimized:
 # canon law legitimized children by the parents' later marriage, and in China a concubine raised to wife made her sons di sons.
 calyver_on_marriage_standing_effect = {
-	# Honored Mothers: whichever partner married a parent's partner or a former Elevated concubine pays
+	# Elevated Mothers: whichever partner married a parent's partner or a former Elevated concubine pays
 	save_scope_as = hp_kin_partner_major
 	scope:spouse = { save_scope_as = hp_kin_partner }
 	calyver_kin_partner_piety_charge_effect = { CONCUBINAGE = no }
@@ -278,42 +278,9 @@ calyver_on_marriage_standing_effect = {
 }
 
 # Root = rite. Gives a rite its default concubine-standing doctrines, for any group it lacks.
+# Concubines' children follow the rite's Bastardry doctrine (zzz_calyver_bastardry_doctrines.txt), so it needs no default.
 calyver_set_rite_concubine_standing_doctrines_effect = {
-	# Concubines' Children
-	if = {
-		limit = {
-			NOR = {
-				rite_has_doctrine = doctrine_concubine_children_equal
-				rite_has_doctrine = doctrine_concubine_children_junior
-				rite_has_doctrine = doctrine_concubine_children_legitimization
-				rite_has_doctrine = doctrine_concubine_children_favored
-			}
-		}
-		if = {
-			# Islam: a master's child by his concubine was free and legitimate. Judaism: a pilegesh's children had full rights.
-			# Norse: frillusynir could claim the Norwegian crown until the 1163 succession law.
-			limit = {
-				OR = {
-					rite_faith.religion = religion:islam_religion
-					rite_faith.religion = religion:judaism_religion
-					rite_faith.religion = religion:germanic_religion
-				}
-			}
-			add_rite_doctrine = doctrine_concubine_children_equal
-		}
-		else_if = {
-			# Christianity: children outside marriage needed legitimization (by later marriage, or by pope or king)
-			limit = {
-				rite_faith.religion = religion:christianity_religion
-			}
-			add_rite_doctrine = doctrine_concubine_children_legitimization
-		}
-		else = {
-			# China's di/shu distinction, Japan's chakushi and shoshi, steppe junior wives and the rest
-			add_rite_doctrine = doctrine_concubine_children_junior
-		}
-	}
-	# Honored Mothers: every rite that allows concubines (its concubine doctrine is set earlier in
+	# Elevated Mothers: every rite that allows concubines (its concubine doctrine is set earlier in
 	# calyver_set_rite_marriage_doctrines_effect). Rites without concubines keep things as they were.
 	if = {
 		limit = {
@@ -454,7 +421,7 @@ calyver_event_make_concubine_effect = {
 	}
 }
 
-# Root = who has just married or taken scope:hp_kin_partner as a concubine. Takes the Honored Mothers piety.
+# Root = who has just married or taken scope:hp_kin_partner as a concubine. Takes the Elevated Mothers piety.
 # $CONCUBINAGE$ = yes when root has just taken them as a concubine: root is then already their keeper,
 # so an Elevated concubine counts unless root kept her before.
 calyver_kin_partner_piety_charge_effect = {

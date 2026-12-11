@@ -1,7 +1,7 @@
 ﻿## Harem Politics: standing of concubines and their children ##
 
-# Legitimize a child of a concubine where the rite does not already treat them as a full heir
-# (Concubines' Children: Junior Heirs or Legitimization Required).
+# Legitimize a child of a concubine where the rite requires it (Bastardry: Legitimization).
+# Under No Legitimization a concubine's child is a junior heir and cannot be legitimized.
 calyver_legitimize_concubine_child_interaction = {
 	category = interaction_category_diplomacy
 	icon = hp_legitimize_concubine_child
@@ -9,12 +9,7 @@ calyver_legitimize_concubine_child_interaction = {
 
 	is_shown = {
 		scope:actor != scope:recipient
-		scope:actor.rite ?= {
-			OR = {
-				rite_has_parameter = concubine_children_junior
-				rite_has_parameter = concubine_children_legitimization
-			}
-		}
+		scope:actor.rite ?= { rite_has_parameter = concubine_children_legitimization }
 		scope:recipient = {
 			calyver_is_unlegitimized_concubine_child_trigger = yes
 			OR = {
@@ -35,12 +30,6 @@ calyver_legitimize_concubine_child_interaction = {
 	cost = {
 		prestige = {
 			value = bastard_legitimization_prestige_cost
-			if = { # Junior Heirs only lifts a junior child to full standing
-				limit = {
-					scope:actor.rite ?= { rite_has_parameter = concubine_children_junior }
-				}
-				multiply = 0.5
-			}
 		}
 	}
 
@@ -69,7 +58,7 @@ calyver_legitimize_concubine_child_interaction = {
 			}
 		}
 		hidden_effect = {
-			# Siblings, Favored Heirs and the mother's elevation follow from the new standing
+			# Siblings, Favored Standing and the mother's elevation follow from the new standing
 			scope:recipient = {
 				every_parent = {
 					limit = { is_alive = yes }

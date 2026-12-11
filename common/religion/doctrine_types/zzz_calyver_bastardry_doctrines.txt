@@ -1,0 +1,110 @@
+﻿## Harem Politics: vanilla Bastardry, merged with the standing of concubines' children ##
+# Overrides the three vanilla doctrines (20_doctrines.txt, 1.21.1) by key and adds Favored Standing in front of them.
+# Each keeps its vanilla parameter and gains the concubine-children parameter that
+# calyver_update_concubine_standing_effect reads (the rite of the parent who kept the concubine decides):
+#	Favored Standing  = no bastards + concubine_children_favored
+#	Equal Standing    = no bastards + concubine_children_equal (vanilla No Bastards, renamed)
+#	Legitimization    = vanilla + concubine_children_legitimization
+#	No Legitimization = vanilla + concubine_children_junior
+# Indexes and divergence are shifted by one step to fit Favored Standing; the gaps between the vanilla three are unchanged.
+
+doctrine_bastardry_favored = {
+	doctrine_group_type = doctrine_bastardry
+	index = 0
+	divergence = 0
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_bastardry_favored }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_bastardry_none }
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_bastardry_all }
+			multiply = faith_changed_doctrine_cost_mult_three_step
+		}
+	}
+	can_pick = {
+		custom_description = {
+			text = hp_doctrine_requires_concubines
+			NOT = { doctrine:doctrine_concubines_0 = { is_in_list = selected_doctrines } }
+		}
+	}
+
+	parameters = {
+		bastards_none
+		concubine_children_favored
+	}
+}
+
+doctrine_bastardry_none = {
+	doctrine_group_type = doctrine_bastardry
+	index = 1
+	divergence = 5
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_bastardry_none }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_bastardry_all }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+	parameters = {
+		bastards_none
+		concubine_children_equal
+	}
+}
+
+doctrine_bastardry_legitimization = {
+	doctrine_group_type = doctrine_bastardry
+	index = 2
+	divergence = 10
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_bastardry_legitimization }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		bastards_legitimize
+		concubine_children_legitimization
+	}
+}
+
+doctrine_bastardry_all = {
+	doctrine_group_type = doctrine_bastardry
+	index = 3
+	divergence = 15
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_bastardry_all }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_bastardry_none }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_bastardry_favored }
+			multiply = faith_changed_doctrine_cost_mult_three_step
+		}
+	}
+
+	parameters = {
+		bastards_always
+		concubine_children_junior
+	}
+}

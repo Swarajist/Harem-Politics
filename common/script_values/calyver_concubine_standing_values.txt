@@ -1,4 +1,4 @@
-﻿## Harem Politics: Honored Mothers piety costs ##
+﻿## Harem Politics: Elevated Mothers piety costs ##
 # Marrying or taking as a concubine a parent's spouse (a stepmother) or a former Elevated concubine
 calyver_honored_mother_piety_major = 400
 # Marrying or taking as a concubine a parent's concubine

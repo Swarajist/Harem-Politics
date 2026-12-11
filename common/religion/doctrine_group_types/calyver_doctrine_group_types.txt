@@ -9,10 +9,6 @@ doctrine_marriage_realm_celebration = {
 }
 
 # Standing of concubines and their children
-doctrine_concubine_children_type = {
-	category = marriage
-	divergence = category
-}
 doctrine_concubine_mothers_type = {
 	category = marriage
 	divergence = sequence

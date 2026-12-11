@@ -1,36 +1,28 @@
 ﻿l_english:
  ### Doctrine groups ###
- doctrine_concubine_children_type_name: "Concubines' Children"
- doctrine_concubine_mothers_type_name: "Honored Mothers"
+ doctrine_concubine_mothers_type_name: "Mothers of Children"
 
- ### Concubines' Children ###
- doctrine_concubine_children_equal_name: "Equal Heirs"
- doctrine_concubine_children_equal_desc: "A child is their father's child, whoever the mother. The children of a [concubine|E] inherit just as the children of a [spouse|E] do."
- doctrine_parameter_concubine_children_equal: "Children of [concubines|E] inherit like the children of a [spouse|E]"
-
- doctrine_concubine_children_junior_name: "Junior Heirs"
- doctrine_concubine_children_junior_desc: "The line of the principal household comes first. The children of a [concubine|E] inherit only when no child of a [spouse|E] can."
- doctrine_parameter_concubine_children_junior: "Children of [concubines|E] are passed over while a child of a [spouse|E] lives who can inherit in their place, unless [legitimized|E]"
-
- doctrine_concubine_children_legitimization_name: "Legitimization Required"
- doctrine_concubine_children_legitimization_desc: "Only children born within marriage are heirs. The children of a [concubine|E] must be [legitimized|E], or their parents must marry, before they can inherit."
- doctrine_parameter_concubine_children_legitimization: "Children of [concubines|E] cannot inherit unless [legitimized|E]"
-
- doctrine_concubine_children_favored_name: "Favored Heirs"
- doctrine_concubine_children_favored_desc: "Marriages make alliances; heirs come from the harem. A mother without a powerful family cannot raise a rival faction around her son, so the children of [concubines|E] are preferred over those of a [spouse|E]. The early Ottoman sultans married for alliances but had their heirs by concubines."
+ ### Bastardry: concubines' children (vanilla group, zzz_calyver_bastardry_doctrines.txt) ###
+ doctrine_bastardry_favored_name: "Favored Standing"
+ doctrine_bastardry_favored_descriptive_name: "Favored Standing Bastardry"
+ doctrine_bastardry_favored_desc: "Marriages make alliances; heirs come from the harem. A mother without a powerful family cannot raise a rival faction around her son, so the children of [concubines|E] are preferred over those of a [spouse|E]. The early Ottoman sultans married for alliances but had their heirs by concubines."
  doctrine_parameter_concubine_children_favored: "The children of a [spouse|E] are passed over while a child of a [concubine|E] lives"
+ doctrine_parameter_concubine_children_equal: "Children of [concubines|E] inherit like the children of a [spouse|E]"
+ doctrine_parameter_concubine_children_legitimization: "Children of [concubines|E] cannot inherit unless [legitimized|E], or their parents marry"
+ doctrine_parameter_concubine_children_junior: "Children of [concubines|E] are passed over while a child of a [spouse|E] lives who can inherit in their place"
+ hp_doctrine_requires_concubines: "[concubines|E] must not be disallowed"
 
  ### Divorce: fourth option ###
  doctrine_divorce_side_chambers_name: "Side Chambers"
  doctrine_divorce_side_chambers_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. Divorce is always allowed, and a [spouse|E] who falls from favor may instead be set aside as a [concubine|E]."
  doctrine_parameter_divorce_side_chambers: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E], and a former spouse can be taken as one"
 
- ### Honored Mothers ###
- doctrine_concubine_mothers_not_elevated_name: "No Special Honor"
- doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station, and the partners of one's parents are like anyone else."
+ ### Mothers of Children ###
+ doctrine_concubine_mothers_not_elevated_name: "No Elevation"
+ doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station, and the partners of one's parents are like anyone else's."
  doctrine_parameter_concubine_mothers_not_elevated: ""
 
- doctrine_concubine_mothers_elevated_name: "Honored Mothers"
+ doctrine_concubine_mothers_elevated_name: "Elevated Mothers"
  doctrine_concubine_mothers_elevated_desc: "A [concubine|E] who bears her keeper a recognized child is raised above the others, like the [Glossary('Umm Walad', 'UMM_WALAD_GLOSS')] of Islamic law, or the mother honored through her son at the Chinese court. A father's wives and the mothers of his house are owed respect: whoever takes one for themselves answers for it."
  doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper who stands as a full heir. An Elevated concubine cannot be given away"
  doctrine_parameter_honored_mothers_piety_cost: "Marrying or taking as a [concubine|E] a parent's [spouse|E] or a former #V Elevated#! concubine costs #N 400#! [piety|E]; a parent's concubine costs #N 100#! [piety|E]"
@@ -87,6 +79,6 @@
  hp_elevated_concubine_cannot_be_given_away: "Is not an #V Elevated#! [concubine|E]: a concubine who has borne her keeper a recognized child cannot be given away"
  demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Side Chambers#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
  hp_event_concubine_taker_mourning: "Is not in mourning"
- hp_honored_mother_piety_major: "Has at least #V 400#! [piety|E] to pay: Honored Mothers charges it for taking a parent's [spouse|E] or a former #V Elevated#! [concubine|E]"
- hp_honored_mother_piety_minor: "Has at least #V 100#! [piety|E] to pay: Honored Mothers charges it for taking a parent's [concubine|E]"
- hp_honored_mother_piety_message: "Honored Mothers"
+ hp_honored_mother_piety_major: "Has at least #V 400#! [piety|E] to pay: Elevated Mothers charges it for taking a parent's [spouse|E] or a former #V Elevated#! [concubine|E]"
+ hp_honored_mother_piety_minor: "Has at least #V 100#! [piety|E] to pay: Elevated Mothers charges it for taking a parent's [concubine|E]"
+ hp_honored_mother_piety_message: "Elevated Mothers"

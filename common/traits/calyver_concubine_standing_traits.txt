@@ -53,7 +53,7 @@ hp_concubine = {
 	ai_energy = 0
 }
 
-# A concubine who has borne her keeper a recognized child, under the Honored Mothers doctrine.
+# A concubine who has borne her keeper a recognized child, under the Elevated Mothers doctrine.
 # She cannot be given away. When the concubinage ends she becomes hp_former_concubine_elevated (an umm walad was freed at her master's death).
 hp_concubine_elevated = {
 	category = fame
@@ -134,7 +134,7 @@ hp_former_concubine = {
 	ai_energy = 0
 }
 
-# An elevated concubine whose concubinage has ended. Under Honored Mothers, anyone else who marries her or takes her
+# An elevated concubine whose concubinage has ended. Under Elevated Mothers, anyone else who marries her or takes her
 # as a concubine pays piety (calyver_kin_partner_piety_trigger).
 hp_former_concubine_elevated = {
 	category = fame
@@ -342,7 +342,7 @@ hp_child_of_concubine_disinherited_male = {
 	ai_energy = 15
 }
 
-# Concubines' Children: Favored Heirs. A wife's child, passed over while a child of the household's concubines lives.
+# Bastardry: Favored Standing. A wife's child, passed over while a child of the household's concubines lives.
 hp_passed_over_heir = {
 	category = fame
 	inheritance_blocker = all

@@ -122,11 +122,11 @@ child_of_concubine_female = {
 		diplomacy = -1
 		legitimacy_gain_mult = -0.1
 	}
-	rite_modifier = { # Concubines' Children: Junior Heirs
+	rite_modifier = { # Bastardry: No Legitimization (junior heirs)
 		parameter = concubine_children_junior
 		dynasty_house_opinion = -5
 	}
-	rite_modifier = { # Concubines' Children: Favored Heirs
+	rite_modifier = { # Bastardry: Favored Standing
 		parameter = concubine_children_favored
 		dynasty_house_opinion = 5
 		monthly_prestige = 0.1
@@ -196,11 +196,11 @@ child_of_concubine_male = {
 		diplomacy = -1
 		legitimacy_gain_mult = -0.05
 	}
-	rite_modifier = { # Concubines' Children: Junior Heirs
+	rite_modifier = { # Bastardry: No Legitimization (junior heirs)
 		parameter = concubine_children_junior
 		dynasty_house_opinion = -5
 	}
-	rite_modifier = { # Concubines' Children: Favored Heirs
+	rite_modifier = { # Bastardry: Favored Standing
 		parameter = concubine_children_favored
 		dynasty_house_opinion = 5
 		monthly_prestige = 0.1

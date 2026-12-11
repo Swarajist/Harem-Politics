@@ -138,24 +138,16 @@ calyver_is_recognized_child_of_trigger = {
 	}
 }
 
-# Root = rite. Lacks a doctrine from one of the concubine-standing groups
+# Root = rite. Lacks a doctrine from the Mothers of Children group
 calyver_rite_needs_concubine_standing_setup_trigger = {
-	OR = {
-		NOR = {
-			rite_has_doctrine = doctrine_concubine_children_equal
-			rite_has_doctrine = doctrine_concubine_children_junior
-			rite_has_doctrine = doctrine_concubine_children_legitimization
-			rite_has_doctrine = doctrine_concubine_children_favored
-		}
-		NOR = {
-			rite_has_doctrine = doctrine_concubine_mothers_not_elevated
-			rite_has_doctrine = doctrine_concubine_mothers_elevated
-		}
+	NOR = {
+		rite_has_doctrine = doctrine_concubine_mothers_not_elevated
+		rite_has_doctrine = doctrine_concubine_mothers_elevated
 	}
 }
 
 # Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
-# The 400 piety case under Honored Mothers: a spouse or former spouse of $CHARACTER$'s parent (a stepmother),
+# The 400 piety case under Elevated Mothers: a spouse or former spouse of $CHARACTER$'s parent (a stepmother),
 # or a current or former Elevated concubine whom $CHARACTER$ did not keep.
 calyver_is_honored_mother_for_trigger = {
 	NOT = { is_parent_of = $CHARACTER$ }
@@ -182,7 +174,7 @@ calyver_is_honored_mother_for_trigger = {
 }
 
 # Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
-# The 100 piety case under Honored Mothers: a current or former concubine of $CHARACTER$'s parent, not covered by the 400 case.
+# The 100 piety case under Elevated Mothers: a current or former concubine of $CHARACTER$'s parent, not covered by the 400 case.
 calyver_is_parents_concubine_for_trigger = {
 	NOT = { is_parent_of = $CHARACTER$ }
 	NOT = { calyver_is_honored_mother_for_trigger = { CHARACTER = $CHARACTER$ } }
@@ -196,7 +188,7 @@ calyver_is_parents_concubine_for_trigger = {
 }
 
 # Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them.
-# Under Honored Mothers (the taker's rite), they must be able to pay the piety it charges. The piety is taken on
+# Under Elevated Mothers (the taker's rite), they must be able to pay the piety it charges. The piety is taken on
 # marriage or concubinage (calyver_kin_partner_piety_charge_effect), so every route pays it.
 calyver_kin_partner_piety_trigger = {
 	trigger_if = {

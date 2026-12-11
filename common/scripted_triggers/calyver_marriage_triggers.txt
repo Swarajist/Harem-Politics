@@ -336,7 +336,7 @@ could_marry_character_trigger = {
 	NOT = {
 		scope:can_marry_check = { is_spouse_of = $CHARACTER$ }
 	}
-	# Harem Politics: Honored Mothers charges piety for marrying a parent's partner or a former Elevated concubine, either way round
+	# Harem Politics: Elevated Mothers charges piety for marrying a parent's partner or a former Elevated concubine, either way round
 	calyver_kin_partner_piety_trigger = { CHARACTER = $CHARACTER$ }
 	$CHARACTER$ = { calyver_kin_partner_piety_trigger = { CHARACTER = scope:can_marry_check } }
 }
