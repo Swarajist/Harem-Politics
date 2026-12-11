@@ -149,3 +149,16 @@ calyver_restrictive_divorce = {
 	calyver_restrictive_divorce_on = {
 	}
 }
+
+# Harem window: the Undress checkbox on the Hierarchy stage
+calyver_harem_undress = {
+	categories = {
+		harem_politics
+	}
+
+	default = calyver_harem_undress_on
+	calyver_harem_undress_on = {
+	}
+	calyver_harem_undress_off = {
+	}
+}

@@ -88,6 +88,9 @@ hp_harem_divorce_locked = {
 # The Hierarchy tab's Undress checkbox
 hp_harem_toggle_undress = {
 	scope = character
+	is_shown = {
+		NOT = { has_game_rule = calyver_harem_undress_off }
+	}
 	effect = {
 		if = {
 			limit = { has_variable = hp_harem_undressed }

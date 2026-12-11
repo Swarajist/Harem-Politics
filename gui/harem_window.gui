@@ -60,7 +60,9 @@ window = {
 
 			vbox = {
 				using = Window_Margins
+				margin_top = 0
 				margin_right = 0
+				spacing = 4
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
 
@@ -70,6 +72,18 @@ window = {
 					blockoverride "header_text"
 					{
 						text = "check_harem_decision"
+					}
+
+					# Undress the consorts on the Hierarchy stage (vanilla's is_naked, which follows the game's
+					# nudity setting); they dress again on leaving the tab or the window. Off with the Undress game rule.
+					button_checkbox = {
+						visible = "[And( GetScriptedGui('hp_harem_toggle_undress').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ) )]"
+						parentanchor = left|vcenter
+						position = { 14 0 }
+						size = { 26 26 }
+						checked = "[GetPlayer.MakeScope.Var('hp_harem_undressed').IsSet]"
+						onclick = "[GetScriptedGui('hp_harem_toggle_undress').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						tooltip = "HP_HAREM_UNDRESS_TT"
 					}
 
 					blockoverride "button_close"
@@ -146,30 +160,6 @@ window = {
 						vbox = {
 							layoutpolicy_horizontal = expanding
 							spacing = 4
-
-							# Undress the consorts (vanilla's is_naked, which follows the game's nudity setting); they dress
-							# again when the Hierarchy tab or the window closes
-							hbox = {
-								layoutpolicy_horizontal = expanding
-								margin = { 2 2 }
-
-								button_checkbox_label = {
-									onclick = "[GetScriptedGui('hp_harem_toggle_undress').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-
-									blockoverride "checkbox"
-									{
-										checked = "[GetPlayer.MakeScope.Var('hp_harem_undressed').IsSet]"
-									}
-
-									blockoverride "text"
-									{
-										text = "HP_HAREM_UNDRESS"
-										max_width = 200
-									}
-								}
-
-								expand = {}
-							}
 
 							# The Four Consorts (Chinese harems): figures, or empty seats
 							hp_harem_stage = {
