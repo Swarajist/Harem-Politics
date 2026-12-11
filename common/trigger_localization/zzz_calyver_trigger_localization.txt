@@ -5,3 +5,21 @@ take_concubine_available_character_opp = {
 	first_not = take_concubine_available_character_opp
 	third_not = take_concubine_available_character_opp
 }
+
+# Harem Politics: doctrines that cannot go with Disallowed concubinage (both directions use the same text)
+calyver_incompatible_bastardry_favored_concubines_0_trigger = {
+	global_not = HP_CANNOT_HAVE_FAVORED_STANDING_AND_NO_CONCUBINES
+	third_not = HP_CANNOT_HAVE_FAVORED_STANDING_AND_NO_CONCUBINES
+}
+calyver_incompatible_divorce_revocable_concubines_0_trigger = {
+	global_not = HP_CANNOT_HAVE_REVOCABLE_DIVORCE_AND_NO_CONCUBINES
+	third_not = HP_CANNOT_HAVE_REVOCABLE_DIVORCE_AND_NO_CONCUBINES
+}
+calyver_incompatible_mothers_elevated_gender_concubines_0_trigger = {
+	global_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_GENDER_AND_NO_CONCUBINES
+	third_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_GENDER_AND_NO_CONCUBINES
+}
+calyver_incompatible_mothers_elevated_concubines_0_trigger = {
+	global_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_CONCUBINES
+	third_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_CONCUBINES
+}

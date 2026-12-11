@@ -1,11 +1,11 @@
 ﻿# Harem Politics
-doctrine_concubinage_type = {
-	category = marriage
-	divergence = sequence
-}
 doctrine_marriage_realm_celebration = {
 	category = marriage
 	divergence = category
+}
+doctrine_concubinage_type = {
+	category = marriage
+	divergence = sequence
 }
 
 # Standing of concubines and their children

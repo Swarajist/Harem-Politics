@@ -601,6 +601,26 @@ doctrine_concubines_0 = {
 			multiply = faith_changed_doctrine_cost_mult_three_step 
 		}
 	}
+	# Harem Politics: doctrines that need concubines
+	can_pick = {
+		custom_description = {
+			text = calyver_incompatible_bastardry_favored_concubines_0_trigger
+			NOT = { doctrine:doctrine_bastardry_favored = { is_in_list = selected_doctrines } }
+		}
+		custom_description = {
+			text = calyver_incompatible_divorce_revocable_concubines_0_trigger
+			NOT = { doctrine:doctrine_divorce_side_chambers = { is_in_list = selected_doctrines } }
+		}
+		custom_description = {
+			text = calyver_incompatible_mothers_elevated_gender_concubines_0_trigger
+			NOT = { doctrine:doctrine_concubine_mothers_elevated_gender = { is_in_list = selected_doctrines } }
+		}
+		custom_description = {
+			text = calyver_incompatible_mothers_elevated_concubines_0_trigger
+			NOT = { doctrine:doctrine_concubine_mothers_elevated = { is_in_list = selected_doctrines } }
+		}
+	}
+
 	parameters = {
 		doctrine_concubines_0
 		number_of_consorts_zero_loc

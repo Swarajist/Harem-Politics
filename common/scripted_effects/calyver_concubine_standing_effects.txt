@@ -170,10 +170,16 @@ calyver_update_concubine_standing_effect = {
 		}
 	}
 
-	# Elevated Mothers: a concubine who has a recognized child by this parent is elevated
+	# Elevated Mothers: a concubine who has a recognized child by this parent is elevated.
+	# Under Favored Gender the child must be of the gender this parent's faith favors (either, where it holds them equal).
 	if = {
 		limit = {
-			scope:cs_parent.rite ?= { rite_has_parameter = concubine_mothers_elevated }
+			scope:cs_parent.rite ?= {
+				OR = {
+					rite_has_parameter = concubine_mothers_elevated
+					rite_has_parameter = concubine_mothers_elevated_gender
+				}
+			}
 		}
 		every_concubine = {
 			limit = {
@@ -182,6 +188,12 @@ calyver_update_concubine_standing_effect = {
 					even_if_dead = yes
 					is_child_of = scope:cs_parent
 					calyver_is_recognized_child_of_trigger = { PARENT = scope:cs_parent }
+					trigger_if = {
+						limit = {
+							scope:cs_parent.rite ?= { rite_has_parameter = concubine_mothers_elevated_gender }
+						}
+						calyver_is_favored_gender_child_of_trigger = { PARENT = scope:cs_parent }
+					}
 				}
 			}
 			save_scope_as = cs_concubine
@@ -280,20 +292,30 @@ calyver_on_marriage_standing_effect = {
 # Root = rite. Gives a rite its default concubine-standing doctrines, for any group it lacks.
 # Concubines' children follow the rite's Bastardry doctrine (zzz_calyver_bastardry_doctrines.txt), so it needs no default.
 calyver_set_rite_concubine_standing_doctrines_effect = {
-	# Elevated Mothers: every rite that allows concubines (its concubine doctrine is set earlier in
+	# Concubine Mothers, for every rite that allows concubines (its concubine doctrine is set earlier in
 	# calyver_set_rite_marriage_doctrines_effect). Rites without concubines keep things as they were.
 	if = {
 		limit = {
 			NOR = {
 				rite_has_doctrine = doctrine_concubine_mothers_not_elevated
+				rite_has_doctrine = doctrine_concubine_mothers_elevated_gender
 				rite_has_doctrine = doctrine_concubine_mothers_elevated
 			}
 		}
 		if = {
+			# Islam: any child the master acknowledged made his concubine an umm walad, a daughter as much as a son
+			limit = {
+				NOT = { rite_has_doctrine = doctrine_concubines_0 }
+				rite_faith.religion = religion:islam_religion
+			}
+			add_rite_doctrine = doctrine_concubine_mothers_elevated
+		}
+		else_if = {
+			# Elsewhere a concubine rose through a son (China: "the mother is honored through her son")
 			limit = {
 				NOT = { rite_has_doctrine = doctrine_concubines_0 }
 			}
-			add_rite_doctrine = doctrine_concubine_mothers_elevated
+			add_rite_doctrine = doctrine_concubine_mothers_elevated_gender
 		}
 		else = {
 			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
@@ -310,6 +332,7 @@ calyver_set_rite_default_divorce_effect = {
 	if = {
 		limit = {
 			rite_has_doctrine = doctrine_divorce_allowed
+			NOT = { rite_has_doctrine = doctrine_concubines_0 } # Revocable needs concubines
 			NOR = {
 				rite_faith.religion = religion:islam_religion
 				rite_faith.religion = religion:judaism_religion

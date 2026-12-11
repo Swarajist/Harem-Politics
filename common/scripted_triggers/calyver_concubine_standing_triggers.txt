@@ -142,6 +142,7 @@ calyver_is_recognized_child_of_trigger = {
 calyver_rite_needs_concubine_standing_setup_trigger = {
 	NOR = {
 		rite_has_doctrine = doctrine_concubine_mothers_not_elevated
+		rite_has_doctrine = doctrine_concubine_mothers_elevated_gender
 		rite_has_doctrine = doctrine_concubine_mothers_elevated
 	}
 }
@@ -228,4 +229,17 @@ calyver_event_can_take_concubine_trigger = {
 	}
 	is_married = no
 	calyver_concubine_standing_allows_taking_trigger = { TAKER = $TAKER$ }
+}
+
+# Root = child of PARENT. Of the gender PARENT's faith favors: sons under male dominance, daughters under female dominance,
+# either under equality.
+calyver_is_favored_gender_child_of_trigger = {
+	trigger_if = {
+		limit = { $PARENT$.rite ?= { rite_has_doctrine = doctrine_gender_male_dominated } }
+		is_male = yes
+	}
+	trigger_if = {
+		limit = { $PARENT$.rite ?= { rite_has_doctrine = doctrine_gender_female_dominated } }
+		is_female = yes
+	}
 }

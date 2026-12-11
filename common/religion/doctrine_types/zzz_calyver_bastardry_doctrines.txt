@@ -30,7 +30,7 @@ doctrine_bastardry_favored = {
 	}
 	can_pick = {
 		custom_description = {
-			text = hp_doctrine_requires_concubines
+			text = calyver_incompatible_bastardry_favored_concubines_0_trigger
 			NOT = { doctrine:doctrine_concubines_0 = { is_in_list = selected_doctrines } }
 		}
 	}

@@ -10,7 +10,6 @@
  doctrine_parameter_concubine_children_equal: "Children of [concubines|E] inherit like the children of a [spouse|E]"
  doctrine_parameter_concubine_children_legitimization: "Children of [concubines|E] cannot inherit unless [legitimized|E], or their parents marry"
  doctrine_parameter_concubine_children_junior: "Children of [concubines|E] are passed over while a child of a [spouse|E] lives who can inherit in their place"
- hp_doctrine_requires_concubines: "[concubines|E] must not be disallowed"
 
  ### Divorce: fourth option ###
  doctrine_divorce_side_chambers_name: "Always Allowed (Revocable)"
@@ -22,9 +21,13 @@
  doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station, and the partners of one's parents are like anyone else's."
  doctrine_parameter_concubine_mothers_not_elevated: ""
 
- doctrine_concubine_mothers_elevated_name: "Elevated Mothers"
+ doctrine_concubine_mothers_elevated_gender_name: "Elevated Mothers (Favored Gender)"
+ doctrine_concubine_mothers_elevated_gender_desc: "A [concubine|E] who bears her keeper a child of the favored gender is raised above the others, as the mother of a prince rose at the Ottoman and Chinese courts, where 'the mother is honored through her son'. A father's wives and the mothers of his house are owed respect: whoever takes one for themselves answers for it."
+ doctrine_parameter_concubine_mothers_elevated_gender: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper who stands as a full heir and is of the gender the keeper's [faith|E] favors (either, if it holds them equal). An Elevated concubine cannot be given away"
+
+ doctrine_concubine_mothers_elevated_name: "Elevated Mothers (Any Child)"
  doctrine_concubine_mothers_elevated_desc: "A [concubine|E] who bears her keeper a recognized child is raised above the others, like the [Glossary('Umm Walad', 'UMM_WALAD_GLOSS')] of Islamic law, or the mother honored through her son at the Chinese court. A father's wives and the mothers of his house are owed respect: whoever takes one for themselves answers for it."
- doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper who stands as a full heir. An Elevated concubine cannot be given away"
+ doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper, son or daughter, who stands as a full heir. An Elevated concubine cannot be given away"
  doctrine_parameter_honored_mothers_piety_cost: "Marrying or taking as a [concubine|E] a parent's [spouse|E] or a former #V Elevated#! concubine costs #N 400#! [piety|E]; a parent's concubine costs #N 100#! [piety|E]"
 
  UMM_WALAD_GLOSS: "#bold Umm walad#! ('mother of the child') was the status Islamic law gave to an enslaved concubine who bore her master a child he acknowledged. The child was born free and legitimate, with the same rights as a wife's children. The mother could no longer be sold or given away, and became free when her master died."
@@ -82,3 +85,9 @@
  hp_honored_mother_piety_major: "Has at least #V 400#! [piety|E] to pay: Elevated Mothers charges it for taking a parent's [spouse|E] or a former #V Elevated#! [concubine|E]"
  hp_honored_mother_piety_minor: "Has at least #V 100#! [piety|E] to pay: Elevated Mothers charges it for taking a parent's [concubine|E]"
  hp_honored_mother_piety_message: "Elevated Mothers"
+
+ ### Doctrines that need concubines ###
+ HP_CANNOT_HAVE_FAVORED_STANDING_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_bastardry_favored').GetBaseName] Non-Marital Children and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
+ HP_CANNOT_HAVE_REVOCABLE_DIVORCE_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_divorce_side_chambers').GetBaseName] Divorce and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
+ HP_CANNOT_HAVE_ELEVATED_MOTHERS_GENDER_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_concubine_mothers_elevated_gender').GetBaseName] Concubine Mothers and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
+ HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_concubine_mothers_elevated').GetBaseName] Concubine Mothers and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
