@@ -1998,3 +1998,38 @@ hp_consort_favor_named = {
 		fallback = yes
 	}
 }
+
+# Favor level as a bare icon, without the glossary tooltip (the Hierarchy stage)
+hp_consort_favor_icon = {
+	type = character
+
+	text = {
+		trigger = { has_character_modifier = beloved_consort_modifier }
+		localization_key = HP_FAVOR_ICON_5
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_character_modifier = favored_consort_modifier
+				has_character_modifier = favor_boost_modifier
+			}
+		}
+		localization_key = HP_FAVOR_ICON_4
+	}
+	text = {
+		trigger = { has_character_modifier = unfavored_consort_modifier }
+		localization_key = HP_FAVOR_ICON_2
+	}
+	text = {
+		trigger = { has_character_modifier = forgotten_consort_modifier }
+		localization_key = HP_FAVOR_ICON_1
+	}
+	text = {
+		trigger = { has_variable = favor }
+		localization_key = HP_FAVOR_ICON_3
+	}
+	text = {
+		localization_key = ""
+		fallback = yes
+	}
+}

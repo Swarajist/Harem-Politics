@@ -338,3 +338,13 @@ calyver_can_open_harem_window_trigger = {
 		}
 	}
 }
+
+# Root = a figure on the Harem window's stage. No figure placed before them holds pose POSE.
+calyver_harem_pose_free_trigger = {
+	NOT = {
+		any_in_list = {
+			list = hp_harem_posed
+			var:hp_harem_pose = $POSE$
+		}
+	}
+}

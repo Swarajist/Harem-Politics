@@ -4,6 +4,7 @@
 			has_variable = show_harem_window
 		}
 		remove_variable = show_harem_window
+		calyver_harem_dress_effect = yes
 		#Clear the lists
 		clear_variable_list = harem_head_list
 		clear_variable_list = harem_primary_spouse_list
@@ -1500,6 +1501,8 @@ calyver_update_harem_panel_effect = {
 		}
 	}
 
+	calyver_harem_assign_poses_effect = yes
+
 	# Consorts tab: each sort, highest first and reversed
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_type_list KEY = hp_harem_type_key KEY_NEG = hp_harem_type_key_neg }
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_favor_list KEY = hp_harem_favor_value KEY_NEG = hp_harem_favor_value_neg }
@@ -2369,4 +2372,423 @@ calyver_harem_panel_children_by_parent_effect = {
 			}
 		}
 	}
+}
+
+# Root = the harem's keeper (scope:harem_liege). Gives each figure on the Hierarchy stage (the first two ranks and
+# the Four Consorts) a pose: no two alike, kept for two or three years, then chosen again.
+calyver_harem_assign_poses_effect = {
+	every_in_list = {
+		variable = harem_top_two_consort_list
+		add_to_temporary_list = hp_harem_staged
+	}
+	every_in_list = {
+		variable = harem_top_three_consort_list
+		add_to_temporary_list = hp_harem_staged
+	}
+	var:grand_consort_char ?= { add_to_temporary_list = hp_harem_staged }
+	var:pure_consort_char ?= { add_to_temporary_list = hp_harem_staged }
+	var:virtuous_consort_char ?= { add_to_temporary_list = hp_harem_staged }
+	var:worthy_consort_char ?= { add_to_temporary_list = hp_harem_staged }
+
+	every_in_list = {
+		list = hp_harem_staged
+		save_scope_as = hp_poser
+		if = { # Time for a new pose
+			limit = {
+				has_variable = hp_harem_pose
+				NOT = { has_variable = hp_harem_pose_timer }
+			}
+			remove_variable = hp_harem_pose
+		}
+		if = { # Already taken by a figure placed before them
+			limit = {
+				has_variable = hp_harem_pose
+				any_in_list = {
+					list = hp_harem_posed
+					var:hp_harem_pose = scope:hp_poser.var:hp_harem_pose
+				}
+			}
+			remove_variable = hp_harem_pose
+		}
+		if = {
+			limit = { NOT = { has_variable = hp_harem_pose } }
+			calyver_harem_pick_pose_effect = yes
+			random_list = {
+				50 = {
+					set_variable = {
+						name = hp_harem_pose_timer
+						years = 2
+					}
+				}
+				50 = {
+					set_variable = {
+						name = hp_harem_pose_timer
+						years = 3
+					}
+				}
+			}
+		}
+		add_to_temporary_list = hp_harem_posed
+	}
+}
+
+# Root = a figure. Any pose no other figure already holds; their traits and education make some likelier.
+calyver_harem_pick_pose_effect = {
+	random_list = {
+	10 = { # page_flipping
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 1 } }
+		modifier = {
+			add = 40
+			has_trait = education_learning
+		}
+		modifier = {
+			add = 40
+			has_trait = lifestyle_scholar
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 1
+		}
+	}
+	10 = { # writing
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 2 } }
+		modifier = {
+			add = 40
+			has_trait = education_stewardship
+		}
+		modifier = {
+			add = 40
+			has_trait = lifestyle_poet
+		}
+		modifier = {
+			add = 40
+			has_trait = violet_poet
+		}
+		modifier = {
+			add = 40
+			has_trait = diligent
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 2
+		}
+	}
+	10 = { # fanning_coyly
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 3 } }
+		modifier = {
+			add = 40
+			has_trait = education_diplomacy
+		}
+		modifier = {
+			add = 40
+			has_trait = beauty_good
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 3
+		}
+	}
+	10 = { # flirtation
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 4 } }
+		modifier = {
+			add = 40
+			has_trait = lustful
+		}
+		modifier = {
+			add = 40
+			has_trait = seducer
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 4
+		}
+	}
+	10 = { # eavesdrop
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 5 } }
+		modifier = {
+			add = 40
+			has_trait = education_intrigue
+		}
+		modifier = {
+			add = 40
+			has_trait = paranoid
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 5
+		}
+	}
+	10 = { # scheme
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 6 } }
+		modifier = {
+			add = 40
+			has_trait = deceitful
+		}
+		modifier = {
+			add = 40
+			has_trait = schemer
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 6
+		}
+	}
+	10 = { # lute_active
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 7 } }
+		modifier = {
+			add = 40
+			has_trait = lifestyle_reveler
+		}
+		modifier = {
+			add = 40
+			has_trait = lifestyle_poet
+		}
+		modifier = {
+			add = 40
+			has_trait = violet_poet
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 7
+		}
+	}
+	10 = { # singing
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 8 } }
+		modifier = {
+			add = 40
+			has_trait = gregarious
+		}
+		modifier = {
+			add = 40
+			has_trait = lifestyle_poet
+		}
+		modifier = {
+			add = 40
+			has_trait = violet_poet
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 8
+		}
+	}
+	10 = { # drink_goblet
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 9 } }
+		modifier = {
+			add = 40
+			has_trait = drunkard
+		}
+		modifier = {
+			add = 40
+			has_trait = lifestyle_reveler
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 9
+		}
+	}
+	10 = { # eating
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 10 } }
+		modifier = {
+			add = 40
+			has_trait = gluttonous
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 10
+		}
+	}
+	10 = { # prayer_standing
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 11 } }
+		modifier = {
+			add = 40
+			has_trait = zealous
+		}
+		modifier = {
+			add = 40
+			has_trait = theologian
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 11
+		}
+	}
+	10 = { # holding_scrolls
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 12 } }
+		modifier = {
+			add = 40
+			has_trait = education_stewardship
+		}
+		modifier = {
+			add = 40
+			has_trait = lifestyle_scholar
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 12
+		}
+	}
+	10 = { # dancing
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 13 } }
+		modifier = {
+			add = 40
+			has_trait = gregarious
+		}
+		modifier = {
+			add = 40
+			has_trait = lustful
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 13
+		}
+	}
+	10 = { # toast_goblet
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 14 } }
+		modifier = {
+			add = 40
+			has_trait = education_diplomacy
+		}
+		modifier = {
+			add = 40
+			has_trait = gregarious
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 14
+		}
+	}
+	10 = { # chess_cocky
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 15 } }
+		modifier = {
+			add = 40
+			has_trait = education_martial
+		}
+		modifier = {
+			add = 40
+			has_trait = strategist
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 15
+		}
+	}
+	10 = { # contemplating
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 16 } }
+		modifier = {
+			add = 40
+			has_trait = shy
+		}
+		modifier = {
+			add = 40
+			has_trait = content
+		}
+		modifier = {
+			add = 40
+			has_trait = calm
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 16
+		}
+	}
+	10 = { # laugh
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 17 } }
+		modifier = {
+			add = 40
+			has_trait = gregarious
+		}
+		modifier = {
+			add = 40
+			has_trait = trusting
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 17
+		}
+	}
+	10 = { # pondering
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 18 } }
+		modifier = {
+			add = 40
+			has_trait = education_learning
+		}
+		modifier = {
+			add = 40
+			has_trait = patient
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 18
+		}
+	}
+	10 = { # inspect_weapon
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 19 } }
+		modifier = {
+			add = 40
+			has_trait = education_martial
+		}
+		modifier = {
+			add = 40
+			has_trait = brave
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 19
+		}
+	}
+	10 = { # royal_wave
+		trigger = { calyver_harem_pose_free_trigger = { POSE = 20 } }
+		modifier = {
+			add = 40
+			has_trait = arrogant
+		}
+		modifier = {
+			add = 40
+			has_trait = ambitious
+		}
+		set_variable = {
+			name = hp_harem_pose
+			value = 20
+		}
+	}
+	}
+}
+
+# Root = the harem's keeper. Undresses their consorts (vanilla's is_naked flag, which follows the game's nudity
+# setting). Only those not already naked are marked, so dressing never undoes a vanilla event's flag.
+calyver_harem_undress_effect = {
+	set_variable = hp_harem_undressed
+	save_scope_as = hp_harem_undresser
+	every_consort = {
+		limit = {
+			is_active_harem_member_trigger = { LIEGE = scope:hp_harem_undresser }
+			is_adult = yes
+			NOT = { has_character_flag = is_naked }
+		}
+		add_character_flag = is_naked
+		add_character_flag = hp_harem_undressed
+		scope:hp_harem_undresser = {
+			add_to_variable_list = {
+				name = hp_harem_undressed_list
+				target = prev
+			}
+		}
+	}
+}
+
+# Root = the harem's keeper. Dresses again everyone calyver_harem_undress_effect undressed.
+calyver_harem_dress_effect = {
+	if = {
+		limit = { has_variable = hp_harem_undressed }
+		remove_variable = hp_harem_undressed
+	}
+	every_in_list = {
+		variable = hp_harem_undressed_list
+		if = {
+			limit = { has_character_flag = hp_harem_undressed }
+			remove_character_flag = hp_harem_undressed
+			remove_character_flag = is_naked
+		}
+	}
+	clear_variable_list = hp_harem_undressed_list
 }

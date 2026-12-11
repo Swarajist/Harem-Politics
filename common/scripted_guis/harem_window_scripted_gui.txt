@@ -84,3 +84,25 @@ hp_harem_divorce_locked = {
 		NOT = { calyver_out_of_favor_to_part_trigger = { LIEGE = scope:liege } }
 	}
 }
+
+# The Hierarchy tab's Undress checkbox
+hp_harem_toggle_undress = {
+	scope = character
+	effect = {
+		if = {
+			limit = { has_variable = hp_harem_undressed }
+			calyver_harem_dress_effect = yes
+		}
+		else = {
+			calyver_harem_undress_effect = yes
+		}
+	}
+}
+
+# Leaving the Hierarchy tab
+hp_harem_dress = {
+	scope = character
+	effect = {
+		calyver_harem_dress_effect = yes
+	}
+}

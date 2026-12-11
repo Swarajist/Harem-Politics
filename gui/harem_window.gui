@@ -11,12 +11,12 @@
 window = {
 	name = "harem_window"
 	parentanchor = top|right
+	position = { -53 48 }
+	size = { 602 100% }
 	layer = hud_layer
 	movable = no
 	allow_outside = yes
 	datacontext = "[GetPlayer]"
-
-	using = Window_Size_MainTab
 
 	visible = "[And( GetPlayer.MakeScope.Var('show_harem_window').IsSet, IsGameViewOpen( 'factions_window' ) )]"
 
@@ -24,48 +24,43 @@ window = {
 		name = _show
 		using = Animation_FadeIn_Quick
 		using = Sound_WindowShow_Standard
-		using = Window_Position_MainTab
+		position = { -53 48 }
 	}
 
 	state = {
 		name = _hide
 		using = Animation_FadeOut_Quick
 		using = Sound_WindowHide_Standard
-		using = Window_Position_MainTab_Hide
+		position = { -13 48 }
 		on_start = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 	}
 
-	# Covers the Factions window underneath. Exact edges: below the resource bar, and short of the sidebar,
-	# which the game draws itself (the window is 655 wide; the sidebar takes the last 57)
-	widget = {
-		position = { 0 44 }
-		size = { 598 100% }
+	# Covers the Factions window underneath
+	background = {
+		texture = "gfx/interface/skinned/tile_window_background.dds"
+		spriteType = Corneredtiled
+		spriteborder = { 18 0 }
+		texture_density = 2
+		margin_left = -23
 
-		background = {
-			texture = "gfx/interface/skinned/tile_window_background.dds"
-			spriteType = Corneredtiled
-			spriteborder = { 18 0 }
-			texture_density = 2
-			margin_left = -23
-
-			modify_texture = {
-				texture = "gfx/interface/component_overlay/overlay_effect.dds"
-				blend_mode = overlay
-			}
+		modify_texture = {
+			texture = "gfx/interface/component_overlay/overlay_effect.dds"
+			blend_mode = overlay
 		}
 	}
 
 	margin_widget = {
 		size = { 100% 100% }
-		margin_top = 44
-		margin_bottom = 25
-		margin_right = 20
+		margin_top = 0
+		margin_bottom = 73
+		margin_right = 0
 
 		widget = {
 			size = { 100% 100% }
 
 			vbox = {
 				using = Window_Margins
+				margin_right = 0
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
 
@@ -107,6 +102,7 @@ window = {
 
 					button_tab = {
 						onclick = "[GetVariableSystem.Set( 'hp_harem_tab', 'consorts' )]"
+						onclick = "[GetScriptedGui('hp_harem_dress').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						down = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
 						alwaystransparent = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
@@ -121,6 +117,7 @@ window = {
 
 					button_tab = {
 						onclick = "[GetVariableSystem.Set( 'hp_harem_tab', 'children' )]"
+						onclick = "[GetScriptedGui('hp_harem_dress').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						down = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
 						alwaystransparent = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
@@ -150,10 +147,34 @@ window = {
 							layoutpolicy_horizontal = expanding
 							spacing = 4
 
+							# Undress the consorts (vanilla's is_naked, which follows the game's nudity setting); they dress
+							# again when the Hierarchy tab or the window closes
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								margin = { 2 2 }
+
+								button_checkbox_label = {
+									onclick = "[GetScriptedGui('hp_harem_toggle_undress').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+									blockoverride "checkbox"
+									{
+										checked = "[GetPlayer.MakeScope.Var('hp_harem_undressed').IsSet]"
+									}
+
+									blockoverride "text"
+									{
+										text = "HP_HAREM_UNDRESS"
+										max_width = 200
+									}
+								}
+
+								expand = {}
+							}
+
 							# The Four Consorts (Chinese harems): figures, or empty seats
 							hp_harem_stage = {
 								visible = "[GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet]"
-								size = { 0 232 }
+								size = { 0 244 }
 
 								blockoverride "stage_content"
 								{
@@ -207,10 +228,15 @@ window = {
 								}
 							}
 
+							hp_harem_section = {
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_two_consort_list') ) )]"
+								blockoverride "section_text" { text = "HP_HAREM_SECTION_FIRST_RANK" }
+							}
+
 							# First rank: two large figures
 							hp_harem_stage = {
 								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_two_consort_list') ) )]"
-								size = { 0 336 }
+								size = { 0 344 }
 
 								blockoverride "stage_content"
 								{
@@ -228,10 +254,15 @@ window = {
 								}
 							}
 
+							hp_harem_section = {
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_three_consort_list') ) )]"
+								blockoverride "section_text" { text = "HP_HAREM_SECTION_SECOND_RANK" }
+							}
+
 							# Second rank: three smaller figures
 							hp_harem_stage = {
 								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_three_consort_list') ) )]"
-								size = { 0 236 }
+								size = { 0 244 }
 
 								blockoverride "stage_content"
 								{
@@ -250,8 +281,9 @@ window = {
 							}
 
 							# Everyone else: portraits
-							hp_harem_divider = {
+							hp_harem_section = {
 								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_consort_list') ) )]"
+								blockoverride "section_text" { text = "HP_HAREM_SECTION_MEMBERS" }
 							}
 
 							dynamicgridbox = {
@@ -632,12 +664,6 @@ template hp_harem_card_frame {
 	background = {
 		using = Background_Frame
 	}
-	# A rose glow for the beloved
-	background = {
-		visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)867' )]"
-		texture = "gfx/interface/colors/white.dds"
-		color = { 0.82 0.38 0.56 0.16 }
-	}
 }
 
 types harem_types {
@@ -850,9 +876,31 @@ types harem_types {
 		datacontext = "[Scope.GetCharacter]"
 
 		using = hp_harem_card_frame
-		background = {
+		# Colored by favor level
+		background = { # Beloved
+			visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)867' )]"
 			texture = "gfx/interface/colors/white.dds"
-			color = { 0.82 0.38 0.56 0.08 }
+			color = { 0.95 0.55 0.75 0.20 }
+		}
+		background = { # Favorite
+			visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)674' ), Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)867' ) ) )]"
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.80 0.36 0.56 0.16 }
+		}
+		background = { # Neutral
+			visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)289' ), Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)674' ) ) )]"
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.66 0.55 0.32 0.13 }
+		}
+		background = { # Unfavored
+			visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)96' ), Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)289' ) ) )]"
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.62 0.24 0.20 0.15 }
+		}
+		background = { # Forgotten
+			visible = "[And( Character.MakeScope.Var('favor').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)96' ) ) )]"
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.40 0.40 0.42 0.16 }
 		}
 
 		hbox = {
@@ -1045,8 +1093,8 @@ types harem_types {
 		}
 	}
 
-	### A live, full-body figure posed by favor: Beloved flirting, Favorite fanning herself, Neutral leafing
-	### through a book, Unfavored bored, Forgotten in sorrow. Below it, only the favor icon.
+	### A live, full-body figure, each in a pose of their own (chosen by their traits and education, and changed
+	### every two or three years: calyver_harem_assign_poses_effect). Below it, the first name and the favor icon.
 	type hp_harem_sprite = widget {
 		block "sprite_size" {
 			size = { 218 300 }
@@ -1061,13 +1109,10 @@ types harem_types {
 			color = { 0 0 0 0.75 }
 		}
 
-		# A rose glow behind the beloved
-		icon = {
-			visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)867' )]"
-			parentanchor = center
-			size = { 110% 100% }
-			texture = "gfx/interface/component_masks/mask_fade_circle.dds"
-			color = { 0.9 0.45 0.65 0.35 }
+		# The usual portrait glows, lighting up on hover
+		widget = {
+			size = { 100% 100% }
+			using = Portrait_Background_Glows
 		}
 
 		portrait_button = {
@@ -1075,20 +1120,21 @@ types harem_types {
 			using = portrait_base
 			effectname = "NoHighlight"
 			mask = "gfx/portraits/portrait_mask_body.dds"
-			portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( Not( Character.MakeScope.Var('favor').IsSet ), 'idle', Select_CString( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)867' ), 'flirtation', Select_CString( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)674' ), 'fanning_coyly', Select_CString( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)289' ), 'page_flipping', Select_CString( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)96' ), 'boredom', 'sadness' ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+			portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)1' ), 'page_flipping', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)2' ), 'writing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)3' ), 'fanning_coyly', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)4' ), 'flirtation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)5' ), 'eavesdrop', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)6' ), 'scheme', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)7' ), 'lute_active', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)8' ), 'singing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)9' ), 'drink_goblet', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)10' ), 'eating', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)11' ), 'prayer_standing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)12' ), 'holding_scrolls', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)13' ), 'dancing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)14' ), 'toast_goblet', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)15' ), 'chess_cocky', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)16' ), 'contemplating', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)17' ), 'laugh', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)18' ), 'pondering', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)19' ), 'inspect_weapon', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)20' ), 'royal_wave', 'idle' ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
 		}
 
 		text_single = {
 			parentanchor = bottom|hcenter
-			position = { 0 22 }
-			text = "[Character.Custom('consort_favor_level')]"
-			using = Font_Size_Big
+			position = { 0 24 }
+			text = "HP_HAREM_FIGURE_LABEL"
+			using = Font_Size_Medium
+			alwaystransparent = yes
 		}
 	}
 
-	### A small portrait with only its favor icon
+	### A small portrait with the first name and favor icon
 	type hp_harem_mini = widget {
-		size = { 90 120 }
+		size = { 100 120 }
 
 		portrait_head_small = {
 			parentanchor = top|hcenter
@@ -1097,8 +1143,9 @@ types harem_types {
 
 		text_single = {
 			parentanchor = bottom|hcenter
-			text = "[Character.Custom('consort_favor_level')]"
-			using = Font_Size_Medium
+			text = "HP_HAREM_FIGURE_LABEL"
+			max_width = 100
+			alwaystransparent = yes
 		}
 	}
 
