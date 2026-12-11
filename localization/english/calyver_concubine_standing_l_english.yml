@@ -1,6 +1,6 @@
 ﻿l_english:
  ### Doctrine groups ###
- doctrine_concubine_mothers_type_name: "Mothers of Children"
+ doctrine_concubine_mothers_type_name: "Concubines' Mothers"
 
  ### Bastardry: concubines' children (vanilla group, zzz_calyver_bastardry_doctrines.txt) ###
  doctrine_bastardry_favored_name: "Favored Standing"
@@ -17,7 +17,7 @@
  doctrine_divorce_side_chambers_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. Divorce is always allowed, and a [spouse|E] who falls from favor may instead be set aside as a [concubine|E]."
  doctrine_parameter_divorce_side_chambers: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E], and a former spouse can be taken as one"
 
- ### Mothers of Children ###
+ ### Concubines' Mothers ###
  doctrine_concubine_mothers_not_elevated_name: "No Elevation"
  doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station, and the partners of one's parents are like anyone else's."
  doctrine_parameter_concubine_mothers_not_elevated: ""

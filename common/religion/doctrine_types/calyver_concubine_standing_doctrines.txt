@@ -41,7 +41,7 @@ doctrine_divorce_side_chambers = {
 	}
 }
 
-### Mothers of Children ###
+### Concubines' Mothers ###
 doctrine_concubine_mothers_not_elevated = {
 	doctrine_group_type = doctrine_concubine_mothers_type
 	index = 0

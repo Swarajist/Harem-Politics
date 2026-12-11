@@ -3,7 +3,7 @@
 # Doctrines (calyver_concubine_standing_doctrines.txt):
 #	Bastardry (vanilla group): Favored Standing / Equal Standing / Legitimization / No Legitimization give concubine_children_favored / equal / legitimization / junior
 #	Divorce (vanilla group) gains a fourth option, doctrine_divorce_side_chambers: the only one that allows sending a spouse to the Side Chambers
-#	Mothers of Children: not_elevated / elevated (a concubine with a recognized child becomes hp_concubine_elevated,
+#	Concubines' Mothers: not_elevated / elevated (a concubine with a recognized child becomes hp_concubine_elevated,
 #	and taking a parent's partner or a former Elevated concubine costs piety)
 
 # Root = child of a concubine. Excluded from inheritance (still a child of a concubine)
