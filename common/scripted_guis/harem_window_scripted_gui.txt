@@ -44,7 +44,13 @@ hp_hud_harem_button = {
 		calyver_can_open_harem_window_trigger = yes
 	}
 	effect = {
-		calyver_toggle_harem_window_effect = yes
+		if = {
+			limit = { has_variable = show_harem_window }
+			calyver_update_harem_list_effect = yes
+		}
+		else = {
+			calyver_toggle_harem_window_effect = yes
+		}
 	}
 }
 

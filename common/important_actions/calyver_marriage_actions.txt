@@ -72,7 +72,11 @@ can_visit_harem_notification = {
 		}
 	}
 	effect = {
-		if = { # Opens the Harem window
+		# Opens the Harem window, which is drawn over the Factions window
+		open_view = {
+			view = factions_window
+		}
+		if = {
 			limit = { NOT = { has_variable = show_harem_window } }
 			calyver_toggle_harem_window_effect = yes
 		}

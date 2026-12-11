@@ -2,20 +2,23 @@
 ####################### HAREM ########################
 ######################################################
 # A main tab window, opened from the Harem tab in the right-hand sidebar (gui/hud.gui).
-# Shown while the player has the show_harem_window variable. It hides when any other main tab
-# window opens, and closes itself then (the _hide state), so it behaves like the vanilla tabs.
+#
+# The Harem tab also opens the vanilla Factions window, and this window is drawn over it (hud_layer is above
+# windows_layer, below popups). The game then treats a main tab as open: other tabs replace it, a click on the
+# map or Escape closes it, and the sidebar, outliner and other mods' buttons react as they do for vanilla tabs.
+# When the Factions window closes, this one hides and clears show_harem_window (the _hide state).
 
 window = {
 	name = "harem_window"
 	parentanchor = top|right
-	layer = windows_layer
+	layer = hud_layer
 	movable = no
 	allow_outside = yes
 	datacontext = "[GetPlayer]"
 
 	using = Window_Size_MainTab
 
-	visible = "[And( GetPlayer.MakeScope.Var('show_harem_window').IsSet, Not( IsRightWindowOpen ) )]"
+	visible = "[And( GetPlayer.MakeScope.Var('show_harem_window').IsSet, IsGameViewOpen( 'factions_window' ) )]"
 
 	state = {
 		name = _show
@@ -32,8 +35,19 @@ window = {
 		on_start = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 	}
 
-	# Background and the dark strip behind the sidebar, as hud_sidebars.gui draws for the vanilla tabs
-	hp_harem_window_background = {}
+	# Covers the Factions window underneath; stops short of the sidebar, which the game draws itself
+	margin_widget = {
+		size = { 100% 100% }
+		margin_right = 48
+
+		using = Window_Background
+
+		blockoverride "bg_margins"
+		{
+			margin = { -23 -17 }
+			margin_right = 0
+		}
+	}
 
 	margin_widget = {
 		size = { 100% 100% }
@@ -41,423 +55,403 @@ window = {
 		margin_bottom = 25
 		margin_right = 13
 
-		vbox = {
-			using = Window_Margins
-			layoutpolicy_horizontal = expanding
-			layoutpolicy_vertical = expanding
+		widget = {
+			size = { 100% 100% }
 
-			header_pattern = {
-				layoutpolicy_horizontal = expanding
-
-				blockoverride "header_text"
-				{
-					text = "check_harem_decision"
-				}
-
-				blockoverride "button_close"
-				{
-					onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-				}
-			}
-
-			hp_harem_banner = {}
-
-			### Tabs
-			hbox = {
-				layoutpolicy_horizontal = expanding
-				margin_top = 6
-
-				button_tab = {
-					onclick = "[GetVariableSystem.Clear( 'hp_harem_tab' )]"
-					onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					down = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
-					alwaystransparent = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
-					shortcut = "tab_1"
-
-					blockoverride "tab_label"
-					{
-						text = "HP_HAREM_TAB_HIERARCHY"
-						max_width = 150
-					}
-				}
-
-				button_tab = {
-					onclick = "[GetVariableSystem.Set( 'hp_harem_tab', 'consorts' )]"
-					onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					down = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
-					alwaystransparent = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
-					shortcut = "tab_2"
-
-					blockoverride "tab_label"
-					{
-						text = "HP_HAREM_TAB_CONSORTS"
-						max_width = 150
-					}
-				}
-
-				button_tab = {
-					onclick = "[GetVariableSystem.Set( 'hp_harem_tab', 'children' )]"
-					onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					down = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
-					alwaystransparent = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
-					shortcut = "tab_3"
-
-					blockoverride "tab_label"
-					{
-						text = "HP_HAREM_TAB_CHILDREN"
-						max_width = 150
-					}
-				}
-			}
-
-			### Hierarchy
-			scrollbox = {
-				visible = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
+			vbox = {
+				using = Window_Margins
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
-				using = Animation_Tab_Switch
 
-				blockoverride "scrollbox_content"
-				{
-					vbox = {
-						layoutpolicy_horizontal = expanding
-						spacing = 6
+				header_pattern = {
+					layoutpolicy_horizontal = expanding
 
-						# The Four Consorts and the Nine Concubines (Chinese harems)
+					blockoverride "header_text"
+					{
+						text = "check_harem_decision"
+					}
+
+					blockoverride "button_close"
+					{
+						onclick = "[CloseGameView( 'factions_window' )]"
+						onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					}
+				}
+
+				hp_harem_banner = {}
+
+				### Tabs
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					margin_top = 6
+
+					button_tab = {
+						onclick = "[GetVariableSystem.Clear( 'hp_harem_tab' )]"
+						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						down = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
+						alwaystransparent = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
+						shortcut = "tab_1"
+
+						blockoverride "tab_label"
+						{
+							text = "HP_HAREM_TAB_HIERARCHY"
+							max_width = 130
+						}
+					}
+
+					button_tab = {
+						onclick = "[GetVariableSystem.Set( 'hp_harem_tab', 'consorts' )]"
+						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						down = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
+						alwaystransparent = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
+						shortcut = "tab_2"
+
+						blockoverride "tab_label"
+						{
+							text = "HP_HAREM_TAB_CONSORTS"
+							max_width = 130
+						}
+					}
+
+					button_tab = {
+						onclick = "[GetVariableSystem.Set( 'hp_harem_tab', 'children' )]"
+						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						down = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
+						alwaystransparent = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
+						shortcut = "tab_3"
+
+						blockoverride "tab_label"
+						{
+							text = "HP_HAREM_TAB_CHILDREN"
+							max_width = 130
+						}
+					}
+				}
+
+				### Hierarchy
+				scrollbox = {
+					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					using = Animation_Tab_Switch
+
+					blockoverride "scrollbox_content"
+					{
 						vbox = {
 							layoutpolicy_horizontal = expanding
 							spacing = 6
-							visible = "[GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet]"
 
-							hp_harem_section = {
-								blockoverride "section_text" { text = "HP_HAREM_SECTION_FOUR_CONSORTS" }
-							}
+							# The Four Consorts and the Nine Concubines (Chinese harems)
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 6
+								visible = "[GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet]"
 
-							dynamicgridbox = {
-								datamodel_wrap = 4
-								flipdirection = yes
-								datamodel = "[GetPlayer.MakeScope.GetList('harem_sifei_slots_list')]"
+								hp_harem_section = {
+									blockoverride "section_text" { text = "HP_HAREM_SECTION_FOUR_CONSORTS" }
+								}
 
-								item = {
-									widget = {
-										size = { 126 200 }
+								dynamicgridbox = {
+									datamodel_wrap = 4
+									flipdirection = yes
+									datamodel = "[GetPlayer.MakeScope.GetList('harem_sifei_slots_list')]"
 
-										harem_sifei_pedestal = {
-											visible = "[ObjectsEqual( Scope.GetFlagName, 'grand_consort' )]"
-											datacontext = "[GetPlayer.MakeScope.Var('grand_consort_char').GetCharacter]"
-											datacontext = "[GetCourtPositionType( 'grand_consort_court_position' )]"
+									item = {
+										widget = {
+											size = { 126 200 }
+
+											harem_sifei_pedestal = {
+												visible = "[ObjectsEqual( Scope.GetFlagName, 'grand_consort' )]"
+												datacontext = "[GetPlayer.MakeScope.Var('grand_consort_char').GetCharacter]"
+												datacontext = "[GetCourtPositionType( 'grand_consort_court_position' )]"
+											}
+											harem_sifei_pedestal = {
+												visible = "[ObjectsEqual( Scope.GetFlagName, 'pure_consort' )]"
+												datacontext = "[GetPlayer.MakeScope.Var('pure_consort_char').GetCharacter]"
+												datacontext = "[GetCourtPositionType( 'pure_consort_court_position' )]"
+											}
+											harem_sifei_pedestal = {
+												visible = "[ObjectsEqual( Scope.GetFlagName, 'virtuous_consort' )]"
+												datacontext = "[GetPlayer.MakeScope.Var('virtuous_consort_char').GetCharacter]"
+												datacontext = "[GetCourtPositionType( 'virtuous_consort_court_position' )]"
+											}
+											harem_sifei_pedestal = {
+												visible = "[ObjectsEqual( Scope.GetFlagName, 'worthy_consort' )]"
+												datacontext = "[GetPlayer.MakeScope.Var('worthy_consort_char').GetCharacter]"
+												datacontext = "[GetCourtPositionType( 'worthy_consort_court_position' )]"
+											}
 										}
-										harem_sifei_pedestal = {
-											visible = "[ObjectsEqual( Scope.GetFlagName, 'pure_consort' )]"
-											datacontext = "[GetPlayer.MakeScope.Var('pure_consort_char').GetCharacter]"
-											datacontext = "[GetCourtPositionType( 'pure_consort_court_position' )]"
-										}
-										harem_sifei_pedestal = {
-											visible = "[ObjectsEqual( Scope.GetFlagName, 'virtuous_consort' )]"
-											datacontext = "[GetPlayer.MakeScope.Var('virtuous_consort_char').GetCharacter]"
-											datacontext = "[GetCourtPositionType( 'virtuous_consort_court_position' )]"
-										}
-										harem_sifei_pedestal = {
-											visible = "[ObjectsEqual( Scope.GetFlagName, 'worthy_consort' )]"
-											datacontext = "[GetPlayer.MakeScope.Var('worthy_consort_char').GetCharacter]"
-											datacontext = "[GetCourtPositionType( 'worthy_consort_court_position' )]"
+									}
+								}
+
+								hp_harem_section = {
+									visible = "[GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet]"
+									blockoverride "section_text" { text = "HP_HAREM_SECTION_NINE_CONCUBINES" }
+								}
+
+								dynamicgridbox = {
+									visible = "[GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet]"
+									datamodel_wrap = 5
+									flipdirection = yes
+									datamodel = "[GetPlayer.MakeScope.GetList('harem_nine_concubines_slots_list')]"
+
+									item = {
+										widget = {
+											size = { 102 200 }
+
+											harem_imperial_concubine_pedestal = {}
 										}
 									}
 								}
 							}
 
+							# First rank: the two highest-standing members
 							hp_harem_section = {
-								visible = "[GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet]"
-								blockoverride "section_text" { text = "HP_HAREM_SECTION_NINE_CONCUBINES" }
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_two_consort_list') ) )]"
+								blockoverride "section_text" { text = "HP_HAREM_SECTION_FIRST_RANK" }
 							}
 
 							dynamicgridbox = {
-								visible = "[GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet]"
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_two_consort_list') ) )]"
+								datamodel_wrap = 2
+								flipdirection = yes
+								datamodel = "[GetPlayer.MakeScope.GetList('harem_top_two_consort_list')]"
+
+								item = {
+									widget = {
+										size = { 256 140 }
+
+										hp_harem_card_large = {}
+									}
+								}
+							}
+
+							# Second rank: the next three
+							hp_harem_section = {
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_three_consort_list') ) )]"
+								blockoverride "section_text" { text = "HP_HAREM_SECTION_SECOND_RANK" }
+							}
+
+							dynamicgridbox = {
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_three_consort_list') ) )]"
+								datamodel_wrap = 3
+								flipdirection = yes
+								datamodel = "[GetPlayer.MakeScope.GetList('harem_top_three_consort_list')]"
+
+								item = {
+									widget = {
+										size = { 170 200 }
+
+										hp_harem_card = {
+											parentanchor = hcenter
+											blockoverride "card_size" { size = { 164 194 } }
+											blockoverride "card_text" { max_width = 156 }
+										}
+									}
+								}
+							}
+
+							# Everyone else
+							hp_harem_section = {
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_consort_list') ) )]"
+								blockoverride "section_text" { text = "HP_HAREM_SECTION_MEMBERS" }
+							}
+
+							dynamicgridbox = {
+								visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_consort_list') ) )]"
 								datamodel_wrap = 5
 								flipdirection = yes
-								datamodel = "[GetPlayer.MakeScope.GetList('harem_nine_concubines_slots_list')]"
+								datamodel = "[GetPlayer.MakeScope.GetList('harem_consort_list')]"
 
 								item = {
 									widget = {
 										size = { 102 200 }
 
-										harem_imperial_concubine_pedestal = {}
-								
+										hp_harem_card = {}
 									}
-								}
-							}
-						}
-
-						# First rank: the two highest-standing members
-						hp_harem_section = {
-							visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_two_consort_list') ) )]"
-							blockoverride "section_text" { text = "HP_HAREM_SECTION_FIRST_RANK" }
-						}
-
-						dynamicgridbox = {
-							visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_two_consort_list') ) )]"
-							datamodel_wrap = 2
-							flipdirection = yes
-							datamodel = "[GetPlayer.MakeScope.GetList('harem_top_two_consort_list')]"
-
-							item = {
-								widget = {
-									size = { 256 140 }
-
-									hp_harem_card_large = {}
-							
-								}
-							}
-						}
-
-						# Second rank: the next three
-						hp_harem_section = {
-							visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_three_consort_list') ) )]"
-							blockoverride "section_text" { text = "HP_HAREM_SECTION_SECOND_RANK" }
-						}
-
-						dynamicgridbox = {
-							visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_top_three_consort_list') ) )]"
-							datamodel_wrap = 3
-							flipdirection = yes
-							datamodel = "[GetPlayer.MakeScope.GetList('harem_top_three_consort_list')]"
-
-							item = {
-								widget = {
-									size = { 170 200 }
-
-									hp_harem_card = {
-										parentanchor = hcenter
-									}
-								}
-							}
-						}
-
-						# Everyone else
-						hp_harem_section = {
-							visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_consort_list') ) )]"
-							blockoverride "section_text" { text = "HP_HAREM_SECTION_MEMBERS" }
-						}
-
-						dynamicgridbox = {
-							visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_consort_list') ) )]"
-							datamodel_wrap = 5
-							flipdirection = yes
-							datamodel = "[GetPlayer.MakeScope.GetList('harem_consort_list')]"
-
-							item = {
-								widget = {
-									size = { 102 200 }
-
-									hp_harem_card = {}
-							
 								}
 							}
 						}
 					}
 				}
-			}
 
-			### Consorts
-			vbox = {
-				visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
-				layoutpolicy_horizontal = expanding
-				layoutpolicy_vertical = expanding
-				using = Animation_Tab_Switch
-
-				hbox = {
-					layoutpolicy_horizontal = expanding
-					margin = { 0 4 }
-					spacing = 4
-
-					text_single = {
-						text = "HP_HAREM_SORT_BY"
-						default_format = "#low"
-						align = nobaseline
-						margin_right = 6
-					}
-
-					hp_harem_sort_button = {
-						onclick = "[GetVariableSystem.Clear( 'hp_harem_sort' )]"
-						down = "[Not( GetVariableSystem.Exists( 'hp_harem_sort' ) )]"
-						blockoverride "tab_label" { text = "HP_HAREM_SORT_FAVOR" }
-					}
-					hp_harem_sort_button = {
-						onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'age' )]"
-						down = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'age' )]"
-						blockoverride "tab_label" { text = "HP_HAREM_SORT_AGE" }
-					}
-					hp_harem_sort_button = {
-						onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'children' )]"
-						down = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'children' )]"
-						blockoverride "tab_label" { text = "HP_HAREM_SORT_CHILDREN" }
-					}
-
-					expand = {}
-				}
-
-				scrollbox = {
+				### Consorts
+				vbox = {
+					visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
+					using = Animation_Tab_Switch
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						margin = { 6 6 }
+						spacing = 4
+
+						text_single = {
+							text = "HP_HAREM_SORT_BY"
+							default_format = "#low"
+							align = nobaseline
+							margin_right = 6
+						}
+
+						button_tab = {
+							size = { -1 32 }
+							onclick = "[GetVariableSystem.Clear( 'hp_harem_sort' )]"
+							down = "[Not( GetVariableSystem.Exists( 'hp_harem_sort' ) )]"
+
+							blockoverride "tab_label"
+							{
+								text = "HP_HAREM_SORT_FAVOR"
+								max_width = 110
+							}
+						}
+						button_tab = {
+							size = { -1 32 }
+							onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'age' )]"
+							down = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'age' )]"
+
+							blockoverride "tab_label"
+							{
+								text = "HP_HAREM_SORT_AGE"
+								max_width = 110
+							}
+						}
+						button_tab = {
+							size = { -1 32 }
+							onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'children' )]"
+							down = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'children' )]"
+
+							blockoverride "tab_label"
+							{
+								text = "HP_HAREM_SORT_CHILDREN"
+								max_width = 110
+							}
+						}
+					}
+
+					scrollbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						blockoverride "scrollbox_content"
+						{
+							vbox = {
+								visible = "[Not( GetVariableSystem.Exists( 'hp_harem_sort' ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_favor_list')]"
+								item = { hp_harem_row = {} }
+							}
+							vbox = {
+								visible = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'age' )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_age_list')]"
+								item = { hp_harem_row = {} }
+							}
+							vbox = {
+								visible = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'children' )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_children_list')]"
+								item = { hp_harem_row = {} }
+							}
+						}
+
+						blockoverride "scrollbox_empty"
+						{
+							visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_favor_list') )]"
+							text = "HP_HAREM_NO_CONSORTS"
+						}
+					}
+				}
+
+				### Children
+				scrollbox = {
+					visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					using = Animation_Tab_Switch
 
 					blockoverride "scrollbox_content"
 					{
 						vbox = {
-							visible = "[Not( GetVariableSystem.Exists( 'hp_harem_sort' ) )]"
 							layoutpolicy_horizontal = expanding
-							datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_favor_list')]"
-							item = { hp_harem_row = {} }
-						}
-						vbox = {
-							visible = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'age' )]"
-							layoutpolicy_horizontal = expanding
-							datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_age_list')]"
-							item = { hp_harem_row = {} }
-						}
-						vbox = {
-							visible = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'children' )]"
-							layoutpolicy_horizontal = expanding
-							datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_children_list')]"
-							item = { hp_harem_row = {} }
+							spacing = 3
+							datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_children_list')]"
+							item = { hp_harem_child_row = {} }
 						}
 					}
 
 					blockoverride "scrollbox_empty"
 					{
-						visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_favor_list') )]"
-						text = "HP_HAREM_NO_CONSORTS"
-					}
-				}
-			}
-
-			### Children
-			scrollbox = {
-				visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
-				layoutpolicy_horizontal = expanding
-				layoutpolicy_vertical = expanding
-				using = Animation_Tab_Switch
-
-				blockoverride "scrollbox_content"
-				{
-					vbox = {
-						layoutpolicy_horizontal = expanding
-						datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_children_list')]"
-						item = { hp_harem_child_row = {} }
+						visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_children_list') )]"
+						text = "HP_HAREM_NO_CHILDREN"
 					}
 				}
 
-				blockoverride "scrollbox_empty"
-				{
-					visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_children_list') )]"
-					text = "HP_HAREM_NO_CHILDREN"
-				}
-			}
+				### Footer: notification toggle and Visit
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					margin_top = 8
+					spacing = 10
 
-			### Footer: notification toggle and Visit
-			hbox = {
-				layoutpolicy_horizontal = expanding
-				margin_top = 8
-				spacing = 10
+					button_checkbox_label = {
+						onclick = "[GetScriptedGui('toggle_visit_harem_notification').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 
-				button_checkbox_label = {
-					onclick = "[GetScriptedGui('toggle_visit_harem_notification').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						blockoverride "checkbox"
+						{
+							checked = "[GetPlayer.MakeScope.Var('visit_harem_decision_notification').IsSet]"
+						}
 
-					blockoverride "checkbox"
-					{
-						checked = "[GetPlayer.MakeScope.Var('visit_harem_decision_notification').IsSet]"
+						blockoverride "text"
+						{
+							text = "HP_HAREM_NOTIFY_VISIT"
+							max_width = 220
+						}
 					}
 
-					blockoverride "text"
-					{
-						text = "HP_HAREM_NOTIFY_VISIT"
-						max_width = 230
+					expand = {}
+
+					button_primary = {
+						name = "harem_visit_button"
+						size = { 220 42 }
+						text = "IM_TT_HAREM_WINDOW"
+						onclick = "[CloseGameView( 'factions_window' )]"
+						onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						enabled = "[Not( GetPlayer.MakeScope.Var('cant_visit_harem').IsSet )]"
+						tooltip = "cant_visit_harem_tooltip"
+						tooltip_visible = "[GetPlayer.MakeScope.Var('cant_visit_harem').IsSet]"
 					}
-				}
-
-				expand = {}
-
-				button_primary = {
-					name = "harem_visit_button"
-					size = { 230 42 }
-					text = "IM_TT_HAREM_WINDOW"
-					onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					enabled = "[Not( GetPlayer.MakeScope.Var('cant_visit_harem').IsSet )]"
-					tooltip = "cant_visit_harem_tooltip"
-					tooltip_visible = "[GetPlayer.MakeScope.Var('cant_visit_harem').IsSet]"
 				}
 			}
 		}
 	}
 }
 
-types harem_types {
-	### Window background: copied from sidebar_background_right in hud_sidebars.gui
-	type hp_harem_window_background = widget {
-		size = { 100% 100% }
-
-		widget = {
-			parentanchor = right
-			position = { 10 0 }
-			size = { 60 100% }
-
-			background = {
-				using = Background_Area_Dark
-				margin = { 0 5 }
-				margin_right = 5
-
-				using = Mask_Rough_Edges
-			}
-
-			icon = {
-				parentanchor = right
-				size = { 60 100% }
-				position = { 12 0 }
-				scale = 1.04
-
-				texture = "gfx/interface/colors/white.dds"
-				color = { 0.2 0.2 0.21 0.5 }
-
-				modify_texture = {
-					texture = "gfx/interface/component_masks/patterns/mask_pattern_01_vertical.dds"
-					spriteType = corneredtiled
-					blend_mode = alphamultiply
-					texture_density = 0.7
-				}
-
-				modify_texture = {
-					texture = "gfx/interface/component_masks/mask_clouds.dds"
-					blend_mode = alphamultiply
-					spriteType = corneredTiled
-					alpha = 0.5
-				}
-
-				modify_texture = {
-					texture = "gfx/interface/component_masks/mask_scratches.dds"
-					blend_mode = alphamultiply
-					spriteType = corneredTiled
-				}
-			}
-		}
-
-		margin_widget = {
-			size = { 100% 100% }
-			margin_right = 40
-
-			using = Window_Background
-
-			blockoverride "bg_margins"
-			{
-				margin_right = -35
-				margin_left = -23
-			}
-		}
+### Card frame shared by the cards and rows
+template hp_harem_card_frame {
+	background = {
+		using = Background_Area_Dark
+		alpha = 0.75
 	}
+	background = {
+		using = Background_Frame
+	}
+	# A rose glow for the beloved
+	background = {
+		visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)867' )]"
+		texture = "gfx/interface/colors/white.dds"
+		color = { 0.82 0.38 0.56 0.16 }
+	}
+}
 
+types harem_types {
 	### Banner: the private chambers, the Head of the Harem and the harem at a glance
 	type hp_harem_banner = widget {
 		layoutpolicy_horizontal = expanding
-		size = { 0 190 }
+		size = { 0 186 }
 		datacontext = "[GetIllustration( 'character_private' )]"
 
 		background = {
@@ -466,158 +460,155 @@ types harem_types {
 			using = Mask_Rough_Edges
 		}
 
-		# Darken toward the left, where the Head of the Harem stands
 		icon = {
 			size = { 100% 100% }
 			texture = "gfx/interface/colors/black.dds"
-			alpha = 0.45
+			alpha = 0.4
 		}
+
+		hbox = {
+			size = { 100% 100% }
+			margin = { 12 10 }
+			spacing = 10
+
+			# Head of the Harem
+			hbox = {
+				layoutpolicy_vertical = expanding
+				datamodel = "[GetPlayer.MakeScope.GetList('harem_head_list')]"
+
+				item = {
+					hbox = {
+						datacontext = "[Scope.GetCharacter]"
+						layoutpolicy_vertical = expanding
+						spacing = 10
+
+						portrait_head = {
+							blockoverride "opinion_box" {}
+						}
+
+						vbox = {
+							layoutpolicy_vertical = expanding
+							spacing = 1
+
+							expand = {}
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "HP_HAREM_HEAD_LABEL"
+								default_format = "#T"
+								using = Font_Size_Small
+							}
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "[Character.GetFirstNameNoTooltip]"
+								using = Font_Size_Big
+								max_width = 170
+							}
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "[Character.Custom('consort_rank_localization')]"
+								default_format = "#low"
+								max_width = 170
+							}
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "HP_HAREM_FAVOR_AND_TEMPERAMENT"
+								max_width = 170
+							}
+							expand = {}
+						}
+					}
+				}
+			}
+
+			text_single = {
+				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_head_list') )]"
+				text = "HP_HAREM_NO_HEAD"
+				default_format = "#low"
+			}
+
+			expand = {}
+
+			# The harem at a glance
+			widget = {
+				size = { 196 160 }
+
+				vbox = {
+					size = { 100% 100% }
+					spacing = 3
+
+					expand = {}
+					hp_harem_stat = {
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_SPOUSES" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_SPOUSES_VALUE" }
+					}
+					hp_harem_stat = {
+						visible = "[GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' )]"
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_CONCUBINES" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_CONCUBINES_VALUE" }
+					}
+					hp_harem_stat = {
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_CHILDREN" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_CHILDREN_VALUE" }
+					}
+					hp_harem_stat = {
+						visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hp_harem_favor_months').GetValue, '(CFixedPoint)0' )]"
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_FAVOR" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_FAVOR_VALUE" }
+					}
+					hp_harem_stat = {
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_VISIT" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_VISIT_VALUE" }
+					}
+					expand = {}
+				}
+			}
+		}
+	}
+
+	type hp_harem_stat = hbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 8 3 }
+
+		background = {
+			using = Background_Area_Dark
+			alpha = 0.85
+		}
+
+		text_single = {
+			block "stat_label" {}
+			align = nobaseline
+		}
+		expand = {}
+		text_single = {
+			block "stat_value" {}
+			align = nobaseline
+			default_format = "#high"
+		}
+	}
+
+	### Section title: gold text and a fading rule
+	type hp_harem_section = hbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 4 6 }
+		spacing = 10
+
+		text_single = {
+			block "section_text" {}
+			using = Font_Size_Medium
+			default_format = "#T"
+			align = nobaseline
+		}
+
 		icon = {
-			size = { 70% 100% }
-			texture = "gfx/interface/colors/black.dds"
-			alpha = 0.55
+			layoutpolicy_horizontal = expanding
+			size = { 0 2 }
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.79 0.65 0.36 0.5 }
 
 			modify_texture = {
 				texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
 				blend_mode = alphamultiply
 			}
-		}
-
-		# Head of the Harem
-		hbox = {
-			position = { 12 12 }
-			datamodel = "[GetPlayer.MakeScope.GetList('harem_head_list')]"
-
-			item = {
-				hbox = {
-					datacontext = "[Scope.GetCharacter]"
-					spacing = 10
-
-					portrait_head = {
-						blockoverride "opinion_box" {}
-					}
-
-					vbox = {
-						layoutpolicy_vertical = expanding
-						spacing = 2
-
-						text_single = {
-							layoutpolicy_horizontal = expanding
-							text = "HP_HAREM_HEAD_LABEL"
-							default_format = "#low"
-							using = Font_Size_Small
-						}
-						text_single = {
-							layoutpolicy_horizontal = expanding
-							text = "[Character.GetFirstNameNoTooltip]"
-							using = Font_Size_Big
-							max_width = 220
-						}
-						text_single = {
-							layoutpolicy_horizontal = expanding
-							text = "[Character.Custom('consort_rank_localization')]"
-							max_width = 220
-						}
-						hbox = {
-							layoutpolicy_horizontal = expanding
-							spacing = 6
-
-							text_single = {
-								text = "[Character.Custom('consort_favor_level')]"
-							}
-							text_single = {
-								text = "consort_temperament"
-								tooltip = "consort_temperament_tooltip"
-							}
-							expand = {}
-						}
-
-						expand = {}
-					}
-				}
-			}
-		}
-
-		text_single = {
-			visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_head_list') )]"
-			position = { 16 16 }
-			text = "HP_HAREM_NO_HEAD"
-			default_format = "#low"
-		}
-
-		# The harem at a glance
-		vbox = {
-			parentanchor = top|right
-			position = { -10 14 }
-			spacing = 4
-
-			hp_harem_stat = {
-				blockoverride "stat_label" { text = "HP_HAREM_STAT_SPOUSES" }
-				blockoverride "stat_value" { text = "HP_HAREM_STAT_SPOUSES_VALUE" }
-			}
-			hp_harem_stat = {
-				visible = "[GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' )]"
-				blockoverride "stat_label" { text = "HP_HAREM_STAT_CONCUBINES" }
-				blockoverride "stat_value" { text = "HP_HAREM_STAT_CONCUBINES_VALUE" }
-			}
-			hp_harem_stat = {
-				blockoverride "stat_label" { text = "HP_HAREM_STAT_CHILDREN" }
-				blockoverride "stat_value" { text = "HP_HAREM_STAT_CHILDREN_VALUE" }
-			}
-			hp_harem_stat = {
-				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hp_harem_favor_months').GetValue, '(CFixedPoint)0' )]"
-				blockoverride "stat_label" { text = "HP_HAREM_STAT_FAVOR" }
-				blockoverride "stat_value" { text = "HP_HAREM_STAT_FAVOR_VALUE" }
-			}
-			hp_harem_stat = {
-				blockoverride "stat_label" { text = "HP_HAREM_STAT_VISIT" }
-				blockoverride "stat_value" { text = "HP_HAREM_STAT_VISIT_VALUE" }
-			}
-		}
-	}
-
-	type hp_harem_stat = widget {
-		size = { 220 28 }
-
-		background = {
-			using = Background_Area_Dark
-			alpha = 0.8
-		}
-
-		hbox = {
-			size = { 100% 100% }
-			margin = { 10 0 }
-
-			text_single = {
-				block "stat_label" {}
-				align = nobaseline
-			}
-			expand = {}
-			text_single = {
-				block "stat_value" {}
-				align = nobaseline
-				default_format = "#high"
-			}
-		}
-	}
-
-	type hp_harem_section = text_label_center {
-		layoutpolicy_horizontal = expanding
-		margin = { 10 4 }
-		using = Background_Area_Dark
-		using = Font_Size_Medium
-		align = nobaseline
-		default_format = "#T"
-		block "section_text" {}
-	}
-
-	type hp_harem_sort_button = button_tab {
-		layoutpolicy_horizontal = fixed
-		size = { 110 30 }
-
-		blockoverride "tab_label"
-		{
-			max_width = 100
 		}
 	}
 
@@ -656,19 +647,12 @@ types harem_types {
 
 	### Card: portrait, rank, name, favor
 	type hp_harem_card = widget {
-		size = { 98 194 }
+		block "card_size" {
+			size = { 98 194 }
+		}
 		datacontext = "[Scope.GetCharacter]"
 
-		background = {
-			using = Background_Area
-		}
-
-		# A rose glow for the beloved
-		background = {
-			visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)867' )]"
-			texture = "gfx/interface/colors/white.dds"
-			color = { 0.82 0.38 0.56 0.16 }
-		}
+		using = hp_harem_card_frame
 
 		vbox = {
 			size = { 100% 100% }
@@ -680,25 +664,17 @@ types harem_types {
 			text_single = {
 				text = "[Character.Custom('consort_rank_localization')]"
 				using = Font_Size_Small
-				max_width = 92
-				default_format = "#low"
+				default_format = "#T"
+				block "card_text" { max_width = 92 }
 			}
 			text_single = {
 				text = "[Character.GetFirstNameNoTooltip]"
 				using = Font_Size_Medium
-				max_width = 92
+				block "card_text" { max_width = 92 }
 			}
-			hbox = {
-				spacing = 4
-				text_single = {
-					text = "[Character.Custom('consort_favor_level')]"
-					using = Font_Size_Small
-				}
-				text_single = {
-					text = "consort_temperament"
-					tooltip = "consort_temperament_tooltip"
-					using = Font_Size_Small
-				}
+			text_single = {
+				text = "HP_HAREM_FAVOR_AND_TEMPERAMENT_SHORT"
+				using = Font_Size_Small
 			}
 			hp_harem_favor_bar = {}
 
@@ -711,17 +687,10 @@ types harem_types {
 		size = { 250 134 }
 		datacontext = "[Scope.GetCharacter]"
 
-		background = {
-			using = Background_Area
-		}
+		using = hp_harem_card_frame
 		background = {
 			texture = "gfx/interface/colors/white.dds"
-			color = { 0.82 0.38 0.56 0.10 }
-
-			modify_texture = {
-				texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
-				blend_mode = alphamultiply
-			}
+			color = { 0.82 0.38 0.56 0.08 }
 		}
 
 		hbox = {
@@ -739,12 +708,11 @@ types harem_types {
 				spacing = 3
 
 				expand = {}
-
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					text = "[Character.Custom('consort_rank_localization')]"
 					using = Font_Size_Small
-					default_format = "#low"
+					default_format = "#T"
 					max_width = 118
 				}
 				text_single = {
@@ -753,22 +721,14 @@ types harem_types {
 					using = Font_Size_Big
 					max_width = 118
 				}
-				hbox = {
+				text_single = {
 					layoutpolicy_horizontal = expanding
-					spacing = 5
-					text_single = {
-						text = "[Character.Custom('consort_favor_level')]"
-					}
-					text_single = {
-						text = "consort_temperament"
-						tooltip = "consort_temperament_tooltip"
-					}
-					expand = {}
+					text = "HP_HAREM_FAVOR_AND_TEMPERAMENT"
+					max_width = 118
 				}
 				hp_harem_favor_bar = {
 					size = { 116 8 }
 				}
-
 				expand = {}
 			}
 		}
@@ -780,10 +740,7 @@ types harem_types {
 		size = { 0 100 }
 		datacontext = "[Scope.GetCharacter]"
 
-		background = {
-			using = Background_Area
-			alpha = 0.6
-		}
+		using = hp_harem_card_frame
 
 		hbox = {
 			size = { 100% 100% }
@@ -800,20 +757,21 @@ types harem_types {
 				expand = {}
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					text = "[Character.GetShortUIName]"
+					text = "[Character.GetFirstNameNoTooltip]"
 					using = Font_Size_Medium
-					max_width = 190
+					max_width = 180
 				}
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					text = "[Character.Custom('consort_rank_localization')]"
-					max_width = 190
+					default_format = "#T"
+					max_width = 180
 				}
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					text = "HP_HAREM_ROW_DETAILS"
 					default_format = "#low"
-					max_width = 190
+					max_width = 180
 				}
 				expand = {}
 			}
@@ -826,7 +784,7 @@ types harem_types {
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					text_single = {
-						text = "[Character.Custom('consort_favor_level')]"
+						text = "[Character.Custom('hp_consort_favor_named')]"
 					}
 					expand = {}
 					text_single = {
@@ -836,19 +794,19 @@ types harem_types {
 					}
 				}
 				hp_harem_favor_bar = {
-					size = { 160 8 }
+					size = { 150 8 }
 				}
 				text_single = {
 					visible = "[GetScriptedGui('hp_harem_dismissal_locked').IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End )]"
 					text = "HP_HAREM_DISMISSAL_LOCKED"
 					using = Font_Size_Small
-					max_width = 160
+					max_width = 150
 				}
 				text_single = {
 					visible = "[GetScriptedGui('hp_harem_divorce_locked').IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End )]"
 					text = "HP_HAREM_DIVORCE_LOCKED"
 					using = Font_Size_Small
-					max_width = 160
+					max_width = 150
 				}
 				expand = {}
 			}
@@ -874,10 +832,7 @@ types harem_types {
 		size = { 0 100 }
 		datacontext = "[Scope.GetCharacter]"
 
-		background = {
-			using = Background_Area
-			alpha = 0.6
-		}
+		using = hp_harem_card_frame
 
 		hbox = {
 			size = { 100% 100% }
@@ -896,18 +851,18 @@ types harem_types {
 					layoutpolicy_horizontal = expanding
 					text = "[Character.GetShortUIName]"
 					using = Font_Size_Medium
-					max_width = 380
+					max_width = 300
 				}
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					text = "HP_HAREM_CHILD_AGE"
-					max_width = 380
+					max_width = 300
 				}
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					text = "HP_HAREM_CHILD_PARENT"
 					default_format = "#low"
-					max_width = 380
+					max_width = 300
 				}
 				expand = {}
 			}
@@ -934,7 +889,11 @@ types harem_types {
 		parentanchor = hcenter
 
 		background = {
-			using = Background_Area
+			using = Background_Area_Dark
+			alpha = 0.75
+		}
+		background = {
+			using = Background_Frame
 		}
 
 		vbox = {
@@ -949,24 +908,16 @@ types harem_types {
 				text = "[Character.Custom('consort_rank_localization')]"
 				using = Font_Size_Small
 				max_width = 112
-				default_format = "#low"
+				default_format = "#T"
 			}
 			text_single = {
 				text = "[Character.GetFirstNameNoTooltip]"
 				using = Font_Size_Medium
 				max_width = 112
 			}
-			hbox = {
-				spacing = 4
-				text_single = {
-					text = "[Character.Custom('consort_favor_level')]"
-					using = Font_Size_Small
-				}
-				text_single = {
-					text = "consort_temperament"
-					tooltip = "consort_temperament_tooltip"
-					using = Font_Size_Small
-				}
+			text_single = {
+				text = "HP_HAREM_FAVOR_AND_TEMPERAMENT_SHORT"
+				using = Font_Size_Small
 			}
 			hp_harem_favor_bar = {
 				size = { 104 8 }
@@ -987,7 +938,7 @@ types harem_types {
 				tooltip = "[CourtPositionType.CalcTriggeredDescription( GetPlayer )]"
 				using = Font_Size_Small
 				max_width = 112
-				default_format = "#low"
+				default_format = "#T"
 			}
 			text_single = {
 				text = "NOT_HIRED"
@@ -1005,7 +956,11 @@ types harem_types {
 		datacontext = "[GetCourtPositionType( 'imperial_concubine_court_position' )]"
 
 		background = {
-			using = Background_Area
+			using = Background_Area_Dark
+			alpha = 0.75
+		}
+		background = {
+			using = Background_Frame
 		}
 
 		vbox = {
@@ -1020,24 +975,16 @@ types harem_types {
 				text = "[Character.Custom('consort_rank_localization')]"
 				using = Font_Size_Small
 				max_width = 92
-				default_format = "#low"
+				default_format = "#T"
 			}
 			text_single = {
 				text = "[Character.GetFirstNameNoTooltip]"
 				using = Font_Size_Medium
 				max_width = 92
 			}
-			hbox = {
-				spacing = 4
-				text_single = {
-					text = "[Character.Custom('consort_favor_level')]"
-					using = Font_Size_Small
-				}
-				text_single = {
-					text = "consort_temperament"
-					tooltip = "consort_temperament_tooltip"
-					using = Font_Size_Small
-				}
+			text_single = {
+				text = "HP_HAREM_FAVOR_AND_TEMPERAMENT_SHORT"
+				using = Font_Size_Small
 			}
 			hp_harem_favor_bar = {}
 			expand = {}
@@ -1056,7 +1003,7 @@ types harem_types {
 				tooltip = "[CourtPositionType.CalcTriggeredDescription( GetPlayer )]"
 				using = Font_Size_Small
 				max_width = 92
-				default_format = "#low"
+				default_format = "#T"
 			}
 			text_single = {
 				text = "NOT_HIRED"

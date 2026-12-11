@@ -278,7 +278,7 @@ widget = {
 
 	### Outliner Button
 	flowcontainer = {
-		visible = "[And(Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hide_ui_outliner').GetValue, '(CFixedPoint)0' ) ), And( Not( IsGameViewOpen('barbershop') ), And( Not( IsPauseMenuShown ), And(Not(Or(IsRightWindowOpen, GetPlayer.MakeScope.Var('show_harem_window').IsSet)), IsDefaultGUIMode))))]"
+		visible = "[And(Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hide_ui_outliner').GetValue, '(CFixedPoint)0' ) ), And( Not( IsGameViewOpen('barbershop') ), And( Not( IsPauseMenuShown ), And(Not(IsRightWindowOpen), IsDefaultGUIMode))))]"
 		parentanchor = top|right
 		position = { -5 55 }
 		direction = vertical
@@ -388,7 +388,7 @@ widget = {
 			margin = { 5 10 }
 
 			background = {
-				visible = "[And(Not(Or(IsRightWindowOpen, GetPlayer.MakeScope.Var('show_harem_window').IsSet)) , Not(IsGameViewOpen('barbershop')) )]"
+				visible = "[And(Not(IsRightWindowOpen) , Not(IsGameViewOpen('barbershop')) )]"
 				texture = "gfx/interface/skinned/hud_maintab_bg_middle.dds"
 				spriteType = CorneredTiled
 				texture_density =  2
@@ -396,7 +396,7 @@ widget = {
 			}
 
 			background = {
-				visible = "[And(Not(Or(IsRightWindowOpen, GetPlayer.MakeScope.Var('show_harem_window').IsSet)) , Not(IsGameViewOpen('barbershop')) )]"
+				visible = "[And(Not(IsRightWindowOpen) , Not(IsGameViewOpen('barbershop')) )]"
 				spriteType = CorneredStretched
 				spriteborder_top = 100
 				parentanchor = top|right
@@ -406,7 +406,7 @@ widget = {
 			}
 
 			background = {
-				visible = "[And(Not(Or(IsRightWindowOpen, GetPlayer.MakeScope.Var('show_harem_window').IsSet)) , Not(IsGameViewOpen('barbershop')) )]"
+				visible = "[And(Not(IsRightWindowOpen) , Not(IsGameViewOpen('barbershop')) )]"
 				spriteType = CorneredStretched
 				spriteborder_bottom = 100
 				parentanchor = top|right
@@ -553,32 +553,34 @@ widget = {
 					}
 				}
 
-				# Harem Politics: Harem window
+				# Harem Politics: Harem window. It is drawn over the Factions window, which it opens and closes with it,
+				# so the game treats it as an open main tab (see gui/harem_window.gui).
 				widget_hud_main_tab = {
 					name = "hp_tab_harem"
-					visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					visible = "[And( ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( And( GetPlayer.MakeScope.Var( 'show_harem_window' ).IsSet, IsGameViewOpen( 'factions_window' ) ) ) )]"
 					datacontext = "[GetScriptedGui( 'hp_hud_harem_button' )]"
 
 					blockoverride "maintab_button"
 					{
 						texture = "gfx/interface/icons/hud_maintab/hp_maintab_harem.dds"
 						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						onclick = "[CloseGameView( 'my_realm' )]"
-						onclick = "[CloseGameView( 'military' )]"
-						onclick = "[CloseGameView( 'council_window' )]"
-						onclick = "[CloseGameView( 'trade_window' )]"
-						onclick = "[CloseGameView( 'court_window' )]"
-						onclick = "[CloseGameView( 'intrigue_window' )]"
-						onclick = "[CloseGameView( 'factions_window' )]"
-						onclick = "[CloseGameView( 'decisions' )]"
-						onclick = "[CloseGameView( 'activity_list_window' )]"
-						onclick = "[CloseGameView( 'situations' )]"
-						onclick = "[CloseGameView( 'manage_tax_slots' )]"
-						onclick = "[CloseGameView( 'government_administration' )]"
-						onclick = "[CloseGameView( 'cardinals_window' )]"
+						onclick = "[OpenGameView( 'factions_window' )]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						down = "[GetPlayer.MakeScope.Var( 'show_harem_window' ).IsSet]"
 						tooltip = "[SelectLocalization( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_BUTTON_TT', 'HP_HAREM_BUTTON_LOCKED_TT' )]"
+					}
+				}
+
+				widget_hud_main_tab = {
+					name = "hp_tab_harem_open"
+					visible = "[And( GetPlayer.MakeScope.Var( 'show_harem_window' ).IsSet, IsGameViewOpen( 'factions_window' ) )]"
+
+					blockoverride "maintab_button"
+					{
+						texture = "gfx/interface/icons/hud_maintab/hp_maintab_harem.dds"
+						down = yes
+						onclick = "[CloseGameView( 'factions_window' )]"
+						onclick = "[GetScriptedGui( 'hp_close_harem_window' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						tooltip = "HP_HAREM_BUTTON_TT"
 					}
 				}
 
