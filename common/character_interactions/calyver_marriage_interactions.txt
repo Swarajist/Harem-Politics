@@ -1292,6 +1292,11 @@ dismiss_concubine_interaction = {
 				text = BOUND_TO_FAMILY_WIDOW
 			}
 		}
+		# Harem Politics: Restrictive Dismissal game rule
+		trigger_if = {
+			limit = { has_game_rule = calyver_restrictive_dismissal_on }
+			scope:recipient = { calyver_out_of_favor_to_part_trigger = { LIEGE = scope:puppet_or_actor } }
+		}
 	}
 
 	auto_accept = yes
@@ -1673,6 +1678,11 @@ divorce_character_interaction = {
 			scope:puppet_or_actor = {
 				piety >= divorce_cost
 			}
+		}
+		# Harem Politics: Restrictive Divorce game rule
+		trigger_if = {
+			limit = { has_game_rule = calyver_restrictive_divorce_on }
+			scope:recipient = { calyver_out_of_favor_to_part_trigger = { LIEGE = scope:puppet_or_actor } }
 		}
 	}
 

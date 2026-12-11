@@ -33,3 +33,17 @@ toggle_visit_harem_notification = {
 		}
 	}
 }
+
+# The Harem button in the right-hand sidebar (gui/hud.gui)
+hp_hud_harem_button = {
+	scope = character
+	is_shown = {
+		calyver_can_see_harem_window_trigger = yes
+	}
+	is_valid = {
+		calyver_can_open_harem_window_trigger = yes
+	}
+	effect = {
+		calyver_toggle_harem_window_effect = yes
+	}
+}

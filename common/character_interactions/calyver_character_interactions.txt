@@ -1733,62 +1733,6 @@ summon_to_chambers_interaction = {
 	}
 }
 
-# Harem Window
-check_harem_window_interaction = {
-	category = interaction_category_friendly
-	desc = check_harem_window_interaction_desc
-	icon = icon_dynasty
-
-	interface_priority = 90
-	common_interaction = yes
-
-	needs_confirmation = { always = no }  # Skip confirmation popup, open decision directly
-
-	is_available = {
-		is_ai = no
-	}
-
-	is_shown = {
-		scope:actor = {	
-			can_execute_decision = check_harem_decision
-		}
-		scope:recipient = {
-			OR = {
-				is_active_harem_member_trigger = {
-					LIEGE = scope:actor
-				}
-				this = scope:actor
-			}
-		}
-	}
-	is_valid_showing_failures_only = {
-		custom_tooltip = {
-			text = grand_consort_tasks_consort_limit_tooltip
-			scope:actor = {
-				any_consort = {
-					is_courtier_of = scope:actor
-					count >= 3
-				}
-			}
-		}
-	}
-
-	on_send = {
-		open_view_data = {
-			view = decision_detail
-			data = decision:check_harem_decision
-			player = scope:actor
-		}
-	}
-	
-	# No on_accept needed since we're opening the decision window in on_send
-	# The decision window will handle the actual execution
-	
-	ai_will_do = {
-		base = 0
-	}
-}
-
 # Bestow Name
 # bestow_name_interaction = {
 # 	category = interaction_category_diplomacy

@@ -61,7 +61,7 @@ can_visit_harem_notification = {
 		if = {
 			limit = {
 				has_variable = visit_harem_decision_notification
-				can_execute_decision = check_harem_decision
+				calyver_can_open_harem_window_trigger = yes
 				can_visit_harem_trigger = {
 					HAREM_LIEGE = root
 				}
@@ -72,6 +72,9 @@ can_visit_harem_notification = {
 		}
 	}
 	effect = {
-		decision:check_harem_decision = { open_view_data = decision_detail }
+		if = { # Opens the Harem window
+			limit = { NOT = { has_variable = show_harem_window } }
+			calyver_toggle_harem_window_effect = yes
+		}
 	}
 }

@@ -123,3 +123,29 @@ calyver_primary_spouse_choice = {
 	calyver_primary_spouse_choice_off = {
 	}
 }
+
+# On: a concubine can only be dismissed once out of favor (needs the Favor System)
+calyver_restrictive_dismissal = {
+	categories = {
+		harem_politics
+	}
+
+	default = calyver_restrictive_dismissal_off
+	calyver_restrictive_dismissal_off = {
+	}
+	calyver_restrictive_dismissal_on = {
+	}
+}
+
+# On: a spouse can only be divorced once out of favor (needs the Favor System)
+calyver_restrictive_divorce = {
+	categories = {
+		harem_politics
+	}
+
+	default = calyver_restrictive_divorce_off
+	calyver_restrictive_divorce_off = {
+	}
+	calyver_restrictive_divorce_on = {
+	}
+}

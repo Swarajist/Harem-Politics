@@ -282,3 +282,59 @@ calyver_dresses_by_favor_trigger = {
 	exists = court_owner
 	is_consort_of = court_owner
 }
+
+# Root = a ruler. Their harem is under the Favor System (as consort_favor_valuation.0001 picks it).
+calyver_has_favor_harem_trigger = {
+	NOT = { has_game_rule = consort_favor_off }
+	hp_accepts_harems = yes
+	is_landed_or_landless_administrative = yes
+	save_temporary_scope_as = hp_favor_harem_liege
+	OR = {
+		is_ai = no
+		highest_held_title_tier >= tier_kingdom
+		any_consort = {
+			is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:hp_favor_harem_liege }
+			count >= 7
+		}
+	}
+	any_consort = {
+		is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:hp_favor_harem_liege }
+		count >= 4
+	}
+}
+
+# Root = a consort of LIEGE. Restrictive Dismissal / Divorce game rules: in a harem under the Favor System,
+# a consort can only be sent away once unfavored or forgotten.
+calyver_out_of_favor_to_part_trigger = {
+	trigger_if = {
+		limit = {
+			has_variable = favor
+			$LIEGE$ = { calyver_has_favor_harem_trigger = yes }
+		}
+		custom_tooltip = {
+			text = hp_must_be_out_of_favor_to_part
+			OR = {
+				has_character_modifier = unfavored_consort_modifier
+				has_character_modifier = forgotten_consort_modifier
+			}
+		}
+	}
+}
+
+# Root = a ruler. Can open their Harem window (the sidebar button; formerly the Harem decision).
+calyver_can_see_harem_window_trigger = {
+	is_ai = no
+	is_ruler = yes
+	is_landed_or_landless_administrative_or_theocratic = yes
+	hp_accepts_harems = yes
+}
+calyver_can_open_harem_window_trigger = {
+	calyver_can_see_harem_window_trigger = yes
+	custom_tooltip = {
+		text = grand_consort_tasks_consort_limit_tooltip
+		any_consort = {
+			is_courtier_of = root
+			count >= 3
+		}
+	}
+}
