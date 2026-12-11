@@ -81,6 +81,11 @@ keeper_of_the_harem_court_position_task_select_palace_beauties = {
 				random_concubine = {
 					limit = {
 						is_childless_aged_concubine_trigger = yes
+						NOR = {
+							any_child = { even_if_dead = yes }
+							has_relation_friend = scope:liege
+							has_relation_lover = scope:liege
+						}
 					}
 					weight = {
 						base = 10
@@ -145,11 +150,6 @@ keeper_of_the_harem_court_position_task_select_palace_beauties = {
 						}
 						modifier = {
 							add = age
-						}
-						NOR = {
-							any_child = {}
-							has_relation_friend = scope:liege
-							has_relation_lover = scope:liege
 						}
 					}
 					save_scope_as = aging_concubine

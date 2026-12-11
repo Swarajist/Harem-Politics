@@ -1,4 +1,5 @@
 ﻿namespace = calyver_ecumenical_council
+namespace = ecumenical_council_events
 
 # Harem Politics: ecumenical council third-debate events for the HP marriage and concubinage groups.
 # ecumenical_council_events.0050 overrides the vanilla marriage debate (id_override_priority).

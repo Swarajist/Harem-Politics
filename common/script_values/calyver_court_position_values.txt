@@ -836,8 +836,8 @@ consort_county_family_raw_aptitude_value = {
 consort_children_raw_aptitude_value = {
 	value = 0
 	every_child = {
+		even_if_dead = yes
 		limit = {
-			even_if_dead = yes
 			is_child_of = root.employer
 		}
 		add = 5

@@ -1,4 +1,4 @@
-action_too_few_spouses = {
+﻿action_too_few_spouses = {
 	priority = 900
 	check_create_action = {
 		if = {

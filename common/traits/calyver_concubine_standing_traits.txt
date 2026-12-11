@@ -91,12 +91,12 @@ hp_concubine_elevated = {
 	ai_energy = 0
 }
 
-# Children of concubines. Levels 1 and 2 are vanilla's child_of_concubine_female/male (calyver_traits.txt).
+# Children of concubines. Levels 1 and 2 are vanilla (levels must stay contiguous)'s child_of_concubine_female/male (calyver_traits.txt).
 # _female: the mother was the concubine (the father kept her). _male: the father was the concubine (the mother kept him).
 hp_child_of_concubine_legitimized_female = {
 	category = fame
 	group = child_of_concubine
-	level = 7
+	level = 3
 	opposites = {
 		bastard
 		legitimized_bastard
@@ -136,7 +136,7 @@ hp_child_of_concubine_legitimized_female = {
 hp_child_of_concubine_legitimized_male = {
 	category = fame
 	group = child_of_concubine
-	level = 8
+	level = 4
 	opposites = {
 		bastard
 		legitimized_bastard
@@ -176,7 +176,7 @@ hp_child_of_concubine_legitimized_male = {
 hp_child_of_concubine_disinherited_female = {
 	category = fame
 	group = child_of_concubine
-	level = 9
+	level = 5
 	opposites = {
 		bastard
 		legitimized_bastard
@@ -218,7 +218,7 @@ hp_child_of_concubine_disinherited_female = {
 hp_child_of_concubine_disinherited_male = {
 	category = fame
 	group = child_of_concubine
-	level = 10
+	level = 6
 	opposites = {
 		bastard
 		legitimized_bastard

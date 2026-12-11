@@ -1,4 +1,4 @@
-## Harem Politics: standing of concubines and their children ##
+﻿## Harem Politics: standing of concubines and their children ##
 
 # Root = character. A child of a concubine who has not been legitimized
 calyver_is_unlegitimized_concubine_child_trigger = {
@@ -106,19 +106,19 @@ calyver_concubine_child_has_senior_heir_trigger = {
 			is_alive = yes
 			this != $CHILD$
 			calyver_is_full_standing_child_of_trigger = yes
-			trigger_if = {
-				limit = {
+			OR = {
+				is_male = yes
+				NAND = {
 					$CHILD$ = { is_male = yes }
 					$PARENT$ = { calyver_male_dominated_succession_trigger = yes }
 				}
-				is_male = yes
 			}
-			trigger_else_if = {
-				limit = {
+			OR = {
+				is_female = yes
+				NAND = {
 					$CHILD$ = { is_female = yes }
 					$PARENT$ = { calyver_female_dominated_succession_trigger = yes }
 				}
-				is_female = yes
 			}
 		}
 	}

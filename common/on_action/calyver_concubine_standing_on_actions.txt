@@ -1,4 +1,4 @@
-## Vanilla ##
+﻿## Vanilla ##
 # root = the concubinist, scope:concubine = the concubine
 on_concubinage = {
 	on_actions = {
@@ -58,13 +58,20 @@ quarterly_playable_pulse = {
 }
 
 ## Harem Politics ##
+# Hooks wait for calyver_concubine_standing_setup_effect (game start), so nothing runs while history is applied.
 calyver_concubine_standing_on_concubinage = {
+	trigger = {
+		has_global_variable = calyver_concubine_standing_setup_done
+	}
 	effect = {
 		calyver_on_concubinage_standing_effect = yes
 	}
 }
 
 calyver_concubine_standing_on_concubinage_end = {
+	trigger = {
+		has_global_variable = calyver_concubine_standing_setup_done
+	}
 	effect = {
 		scope:concubine ?= {
 			calyver_remove_concubine_traits_effect = yes
@@ -73,12 +80,18 @@ calyver_concubine_standing_on_concubinage_end = {
 }
 
 calyver_concubine_standing_on_marriage = {
+	trigger = {
+		has_global_variable = calyver_concubine_standing_setup_done
+	}
 	effect = {
 		calyver_on_marriage_standing_effect = yes
 	}
 }
 
 calyver_concubine_standing_on_birth = {
+	trigger = {
+		has_global_variable = calyver_concubine_standing_setup_done
+	}
 	effect = {
 		every_parent = {
 			calyver_update_concubine_standing_effect = yes
@@ -87,6 +100,9 @@ calyver_concubine_standing_on_birth = {
 }
 
 calyver_concubine_standing_on_death = {
+	trigger = {
+		has_global_variable = calyver_concubine_standing_setup_done
+	}
 	effect = {
 		every_parent = {
 			limit = { is_alive = yes }
@@ -96,12 +112,18 @@ calyver_concubine_standing_on_death = {
 }
 
 calyver_concubine_standing_on_rite_change = {
+	trigger = {
+		has_global_variable = calyver_concubine_standing_setup_done
+	}
 	effect = {
 		calyver_update_concubine_standing_effect = yes
 	}
 }
 
 calyver_concubine_standing_yearly = {
+	trigger = {
+		has_global_variable = calyver_concubine_standing_setup_done
+	}
 	effect = {
 		calyver_update_concubine_standing_effect = yes
 	}

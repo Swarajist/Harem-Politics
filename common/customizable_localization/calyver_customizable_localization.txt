@@ -1,4 +1,4 @@
-### Harem Window text ###
+﻿### Harem Window text ###
 # Favor
 # Rank
 # Head of the Harem
