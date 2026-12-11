@@ -1490,11 +1490,6 @@ calyver_update_harem_list_effect = {
 
 # Root = the harem's keeper, scope:harem_liege saved. The Consorts and Children tabs and the banner.
 calyver_update_harem_panel_effect = {
-	clear_variable_list = hp_harem_by_favor_list
-	clear_variable_list = hp_harem_by_age_list
-	clear_variable_list = hp_harem_by_children_list
-	clear_variable_list = hp_harem_children_list
-
 	every_consort = {
 		limit = {
 			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
@@ -1504,60 +1499,20 @@ calyver_update_harem_panel_effect = {
 			value = hp_harem_children_with_liege_value
 		}
 	}
-	ordered_consort = {
-		limit = {
-			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
-		}
-		order_by = hp_harem_favor_value
-		max = 100
-		check_range_bounds = no
-		scope:harem_liege = {
-			add_to_variable_list = {
-				name = hp_harem_by_favor_list
-				target = prev
-			}
-		}
-	}
-	ordered_consort = {
-		limit = {
-			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
-		}
-		order_by = age
-		max = 100
-		check_range_bounds = no
-		scope:harem_liege = {
-			add_to_variable_list = {
-				name = hp_harem_by_age_list
-				target = prev
-			}
-		}
-	}
-	ordered_consort = {
-		limit = {
-			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
-		}
-		order_by = var:hp_harem_children
-		max = 100
-		check_range_bounds = no
-		scope:harem_liege = {
-			add_to_variable_list = {
-				name = hp_harem_by_children_list
-				target = prev
-			}
-		}
-	}
-	ordered_child = {
-		limit = { is_alive = yes }
-		order_by = age
-		max = 100
-		check_range_bounds = no
-		scope:harem_liege = {
-			add_to_variable_list = {
-				name = hp_harem_children_list
-				target = prev
-			}
-		}
-	}
+
+	# Consorts tab: each sort, highest first and reversed
+	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_type_list KEY = hp_harem_type_key KEY_NEG = hp_harem_type_key_neg }
+	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_favor_list KEY = hp_harem_favor_value KEY_NEG = hp_harem_favor_value_neg }
+	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_age_list KEY = age KEY_NEG = hp_harem_age_neg }
+	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_children_list KEY = hp_harem_children_key KEY_NEG = hp_harem_children_key_neg }
+
+	# Children tab
+	clear_variable_list = hp_harem_children_list
+	calyver_harem_panel_child_list_effect = { LIST = hp_harem_kids_by_age_list KEY = hp_harem_child_age_key KEY_NEG = hp_harem_child_age_key_neg }
+	calyver_harem_panel_child_list_effect = { LIST = hp_harem_kids_by_gender_list KEY = hp_harem_child_gender_key KEY_NEG = hp_harem_child_gender_key_neg }
+	calyver_harem_panel_child_list_effect = { LIST = hp_harem_kids_by_opinion_list KEY = hp_harem_child_opinion_key KEY_NEG = hp_harem_child_opinion_key_neg }
+	calyver_harem_panel_children_by_parent_effect = { LIST = hp_harem_kids_by_parent_list PARENT_KEY = age CHILD_KEY = hp_harem_child_gender_key }
+	calyver_harem_panel_children_by_parent_effect = { LIST = hp_harem_kids_by_parent_list_asc PARENT_KEY = hp_harem_age_neg CHILD_KEY = hp_harem_child_gender_key_neg }
 
 	set_variable = {
 		name = hp_harem_num_spouses
@@ -2284,5 +2239,134 @@ on_trigger_fail_visit_harem_fallback_effect = {
 	set_variable = {
 		name = flag_visited_harem
 		years = 1
+	}
+}
+
+# Root = the harem's keeper (scope:harem_liege). Fills LIST with the active consorts by KEY, highest first, and LIST_asc reversed.
+calyver_harem_panel_consort_list_effect = {
+	clear_variable_list = $LIST$
+	clear_variable_list = $LIST$_asc
+	ordered_consort = {
+		limit = {
+			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+		}
+		order_by = $KEY$
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = $LIST$
+				target = prev
+			}
+		}
+	}
+	ordered_consort = {
+		limit = {
+			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+		}
+		order_by = $KEY_NEG$
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = $LIST$_asc
+				target = prev
+			}
+		}
+	}
+}
+
+# Root = the harem's keeper (scope:harem_liege). Fills LIST with their living children by KEY, highest first, and LIST_asc reversed.
+calyver_harem_panel_child_list_effect = {
+	clear_variable_list = $LIST$
+	clear_variable_list = $LIST$_asc
+	ordered_child = {
+		limit = { is_alive = yes }
+		order_by = $KEY$
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = $LIST$
+				target = prev
+			}
+		}
+	}
+	ordered_child = {
+		limit = { is_alive = yes }
+		order_by = $KEY_NEG$
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = $LIST$_asc
+				target = prev
+			}
+		}
+	}
+}
+
+# Root = the harem's keeper (scope:harem_liege). Fills LIST with their living children grouped by their other parent
+# (the mother, or the father for a female keeper), the parents by PARENT_KEY and each one's children by CHILD_KEY.
+# Children whose other parent is unknown come last.
+calyver_harem_panel_children_by_parent_effect = {
+	clear_variable_list = $LIST$
+	every_child = {
+		limit = { is_alive = yes }
+		if = {
+			limit = { scope:harem_liege = { is_female = yes } }
+			father ?= { add_to_temporary_list = hp_harem_other_parents }
+		}
+		else = {
+			mother ?= { add_to_temporary_list = hp_harem_other_parents }
+		}
+	}
+	ordered_in_list = {
+		list = hp_harem_other_parents
+		order_by = $PARENT_KEY$
+		max = 100
+		check_range_bounds = no
+		save_scope_as = hp_harem_other_parent
+		scope:harem_liege = {
+			ordered_child = {
+				limit = {
+					is_alive = yes
+					OR = {
+						mother ?= scope:hp_harem_other_parent
+						father ?= scope:hp_harem_other_parent
+					}
+				}
+				order_by = $CHILD_KEY$
+				max = 100
+				check_range_bounds = no
+				scope:harem_liege = {
+					add_to_variable_list = {
+						name = $LIST$
+						target = prev
+					}
+				}
+			}
+		}
+	}
+	ordered_child = {
+		limit = {
+			is_alive = yes
+			trigger_if = {
+				limit = { scope:harem_liege = { is_female = yes } }
+				NOT = { exists = father }
+			}
+			trigger_else = {
+				NOT = { exists = mother }
+			}
+		}
+		order_by = $CHILD_KEY$
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = $LIST$
+				target = prev
+			}
+		}
 	}
 }

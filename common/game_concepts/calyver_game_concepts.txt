@@ -55,3 +55,9 @@ harem_authorities = {
 sovereign = {
 	alias = { sovereigns }
 }
+
+hp_elevated_concubine = {
+	alias = { hp_elevated_concubines }
+	parent = harem
+	texture = "gfx/interface/icons/traits/hp_concubine_elevated.dds"
+}

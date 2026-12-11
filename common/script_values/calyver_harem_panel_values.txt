@@ -20,3 +20,116 @@ hp_harem_children_with_liege_value = {
 		add = 1
 	}
 }
+
+### Sort keys. Each is one number whose order is the sort and its tie-breaks. The lists are built highest first;
+### the _neg twins build the reversed lists for the sort order button.
+
+# Root = a consort. Spouse 3, Elevated concubine 2, concubine 1.
+hp_harem_type_rank_value = {
+	value = 1
+	if = {
+		limit = { is_spouse_of = scope:harem_liege }
+		value = 3
+	}
+	else_if = {
+		limit = { has_trait = hp_concubine_elevated }
+		value = 2
+	}
+}
+# Type, then favor
+hp_harem_type_key = {
+	value = hp_harem_type_rank_value
+	multiply = 2000
+	add = hp_harem_favor_value
+}
+hp_harem_type_key_neg = {
+	value = hp_harem_type_key
+	multiply = -1
+}
+hp_harem_favor_value_neg = {
+	value = hp_harem_favor_value
+	multiply = -1
+}
+hp_harem_age_neg = {
+	value = age
+	multiply = -1
+}
+# Children together, then favor
+hp_harem_children_key = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_harem_children }
+		value = var:hp_harem_children
+	}
+	multiply = 2000
+	add = hp_harem_favor_value
+}
+hp_harem_children_key_neg = {
+	value = hp_harem_children_key
+	multiply = -1
+}
+
+# Root = a child of scope:harem_liege. 1 for the gender their succession favors (sons, when it favors neither).
+hp_harem_child_gender_rank = {
+	value = 0
+	if = {
+		limit = { scope:harem_liege = { calyver_female_dominated_succession_trigger = yes } }
+		if = {
+			limit = { is_female = yes }
+			value = 1
+		}
+	}
+	else_if = {
+		limit = { is_male = yes }
+		value = 1
+	}
+}
+# Their opinion of their parent, 0 to 200
+hp_harem_child_opinion_rank = {
+	value = "opinion(scope:harem_liege)"
+	add = 100
+	min = 0
+	max = 200
+}
+# Age, then gender, then opinion
+hp_harem_child_age_key = {
+	value = age
+	multiply = 1000
+	add = {
+		value = hp_harem_child_gender_rank
+		multiply = 300
+	}
+	add = hp_harem_child_opinion_rank
+}
+hp_harem_child_age_key_neg = {
+	value = hp_harem_child_age_key
+	multiply = -1
+}
+# Gender, then age, then opinion (also the order among one parent's children)
+hp_harem_child_gender_key = {
+	value = hp_harem_child_gender_rank
+	multiply = 200000
+	add = {
+		value = age
+		multiply = 1000
+	}
+	add = hp_harem_child_opinion_rank
+}
+hp_harem_child_gender_key_neg = {
+	value = hp_harem_child_gender_key
+	multiply = -1
+}
+# Opinion, then gender, then age
+hp_harem_child_opinion_key = {
+	value = hp_harem_child_opinion_rank
+	multiply = 5000
+	add = {
+		value = hp_harem_child_gender_rank
+		multiply = 200
+	}
+	add = age
+}
+hp_harem_child_opinion_key_neg = {
+	value = hp_harem_child_opinion_key
+	multiply = -1
+}

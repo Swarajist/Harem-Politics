@@ -35,17 +35,23 @@ window = {
 		on_start = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 	}
 
-	# Covers the Factions window underneath; stops short of the sidebar, which the game draws itself
-	margin_widget = {
-		size = { 100% 100% }
-		margin_right = 48
+	# Covers the Factions window underneath. Exact edges: below the resource bar, and short of the sidebar,
+	# which the game draws itself (the window is 655 wide; the sidebar takes the last 48)
+	widget = {
+		position = { 0 26 }
+		size = { 607 100% }
 
-		using = Window_Background
+		background = {
+			texture = "gfx/interface/skinned/tile_window_background.dds"
+			spriteType = Corneredtiled
+			spriteborder = { 18 0 }
+			texture_density = 2
+			margin_left = -23
 
-		blockoverride "bg_margins"
-		{
-			margin = { -23 -17 }
-			margin_right = 0
+			modify_texture = {
+				texture = "gfx/interface/component_overlay/overlay_effect.dds"
+				blend_mode = overlay
+			}
 		}
 	}
 
@@ -284,14 +290,14 @@ window = {
 
 					hbox = {
 						layoutpolicy_horizontal = expanding
-						margin = { 6 6 }
+						margin = { 4 6 }
 						spacing = 4
 
 						text_single = {
 							text = "HP_HAREM_SORT_BY"
 							default_format = "#low"
 							align = nobaseline
-							margin_right = 6
+							margin_right = 4
 						}
 
 						button_tab = {
@@ -301,10 +307,23 @@ window = {
 
 							blockoverride "tab_label"
 							{
-								text = "HP_HAREM_SORT_FAVOR"
-								max_width = 110
+								text = "HP_HAREM_SORT_TYPE"
+								max_width = 90
 							}
 						}
+
+						button_tab = {
+							size = { -1 32 }
+							onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'favor' )]"
+							down = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'favor' )]"
+
+							blockoverride "tab_label"
+							{
+								text = "HP_HAREM_SORT_FAVOR"
+								max_width = 90
+							}
+						}
+
 						button_tab = {
 							size = { -1 32 }
 							onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'age' )]"
@@ -313,9 +332,10 @@ window = {
 							blockoverride "tab_label"
 							{
 								text = "HP_HAREM_SORT_AGE"
-								max_width = 110
+								max_width = 90
 							}
 						}
+
 						button_tab = {
 							size = { -1 32 }
 							onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'children' )]"
@@ -324,7 +344,27 @@ window = {
 							blockoverride "tab_label"
 							{
 								text = "HP_HAREM_SORT_CHILDREN"
-								max_width = 110
+								max_width = 90
+							}
+						}
+
+						button_standard = {
+							size = { 32 32 }
+							onclick = "[GetVariableSystem.Toggle( 'hp_harem_sort_asc' )]"
+							tooltip = "HP_HAREM_SORT_ORDER_TT"
+
+							button_icon = {
+								alwaystransparent = yes
+								parentanchor = center
+								size = { 26 26 }
+								texture = "gfx/interface/icons/flat_icons/sort_icon.dds"
+								framesize = { 66 66 }
+								frame = "[BoolTo1And2( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
+
+								blockoverride "button_frames"
+								{
+									effectname = "NoHighlight"
+								}
 							}
 						}
 					}
@@ -336,57 +376,228 @@ window = {
 						blockoverride "scrollbox_content"
 						{
 							vbox = {
-								visible = "[Not( GetVariableSystem.Exists( 'hp_harem_sort' ) )]"
+								visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_sort' ) ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_type_list')]"
+								item = { hp_harem_row = {} }
+							}
+							vbox = {
+								visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_sort' ) ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_type_list_asc')]"
+								item = { hp_harem_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'favor' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_favor_list')]"
 								item = { hp_harem_row = {} }
 							}
 							vbox = {
-								visible = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'age' )]"
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'favor' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_favor_list_asc')]"
+								item = { hp_harem_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'age' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_age_list')]"
 								item = { hp_harem_row = {} }
 							}
 							vbox = {
-								visible = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'children' )]"
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'age' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_age_list_asc')]"
+								item = { hp_harem_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'children' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_children_list')]"
+								item = { hp_harem_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'children' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_children_list_asc')]"
 								item = { hp_harem_row = {} }
 							}
 						}
 
 						blockoverride "scrollbox_empty"
 						{
-							visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_favor_list') )]"
+							visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_type_list') )]"
 							text = "HP_HAREM_NO_CONSORTS"
 						}
 					}
 				}
 
 				### Children
-				scrollbox = {
+				vbox = {
 					visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
 					using = Animation_Tab_Switch
 
-					blockoverride "scrollbox_content"
-					{
-						vbox = {
-							layoutpolicy_horizontal = expanding
-							spacing = 3
-							datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_children_list')]"
-							item = { hp_harem_child_row = {} }
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						margin = { 4 6 }
+						spacing = 4
+
+						text_single = {
+							text = "HP_HAREM_SORT_BY"
+							default_format = "#low"
+							align = nobaseline
+							margin_right = 4
+						}
+
+						button_tab = {
+							size = { -1 32 }
+							onclick = "[GetVariableSystem.Clear( 'hp_harem_kid_sort' )]"
+							down = "[Not( GetVariableSystem.Exists( 'hp_harem_kid_sort' ) )]"
+
+							blockoverride "tab_label"
+							{
+								text = "HP_HAREM_SORT_AGE"
+								max_width = 90
+							}
+						}
+
+						button_tab = {
+							size = { -1 32 }
+							onclick = "[GetVariableSystem.Set( 'hp_harem_kid_sort', 'mother' )]"
+							down = "[GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'mother' )]"
+
+							blockoverride "tab_label"
+							{
+								text = "HP_HAREM_SORT_OTHER_PARENT"
+								max_width = 90
+							}
+						}
+
+						button_tab = {
+							size = { -1 32 }
+							onclick = "[GetVariableSystem.Set( 'hp_harem_kid_sort', 'gender' )]"
+							down = "[GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'gender' )]"
+
+							blockoverride "tab_label"
+							{
+								text = "HP_HAREM_SORT_GENDER"
+								max_width = 90
+							}
+						}
+
+						button_tab = {
+							size = { -1 32 }
+							onclick = "[GetVariableSystem.Set( 'hp_harem_kid_sort', 'opinion' )]"
+							down = "[GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'opinion' )]"
+
+							blockoverride "tab_label"
+							{
+								text = "HP_HAREM_SORT_OPINION"
+								max_width = 90
+							}
+						}
+
+						button_standard = {
+							size = { 32 32 }
+							onclick = "[GetVariableSystem.Toggle( 'hp_harem_kid_sort_asc' )]"
+							tooltip = "HP_HAREM_SORT_ORDER_TT"
+
+							button_icon = {
+								alwaystransparent = yes
+								parentanchor = center
+								size = { 26 26 }
+								texture = "gfx/interface/icons/flat_icons/sort_icon.dds"
+								framesize = { 66 66 }
+								frame = "[BoolTo1And2( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
+
+								blockoverride "button_frames"
+								{
+									effectname = "NoHighlight"
+								}
+							}
 						}
 					}
 
-					blockoverride "scrollbox_empty"
-					{
-						visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_children_list') )]"
-						text = "HP_HAREM_NO_CHILDREN"
+					scrollbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						blockoverride "scrollbox_content"
+						{
+							vbox = {
+								visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_kid_sort' ) ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list')]"
+								item = { hp_harem_child_row = {} }
+							}
+							vbox = {
+								visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_kid_sort' ) ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list_asc')]"
+								item = { hp_harem_child_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'mother' ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_parent_list')]"
+								item = { hp_harem_child_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'mother' ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_parent_list_asc')]"
+								item = { hp_harem_child_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'gender' ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_gender_list')]"
+								item = { hp_harem_child_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'gender' ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_gender_list_asc')]"
+								item = { hp_harem_child_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'opinion' ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_opinion_list')]"
+								item = { hp_harem_child_row = {} }
+							}
+							vbox = {
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'opinion' ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_opinion_list_asc')]"
+								item = { hp_harem_child_row = {} }
+							}
+						}
+
+						blockoverride "scrollbox_empty"
+						{
+							visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list') )]"
+							text = "HP_HAREM_NO_CHILDREN"
+						}
 					}
 				}
 
@@ -463,7 +674,17 @@ types harem_types {
 		icon = {
 			size = { 100% 100% }
 			texture = "gfx/interface/colors/black.dds"
-			alpha = 0.4
+			alpha = 0.35
+		}
+		icon = {
+			size = { 70% 100% }
+			texture = "gfx/interface/colors/black.dds"
+			alpha = 0.75
+
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_fade_horizontal_right.dds"
+				blend_mode = alphamultiply
+			}
 		}
 
 		hbox = {
@@ -606,7 +827,7 @@ types harem_types {
 			color = { 0.79 0.65 0.36 0.5 }
 
 			modify_texture = {
-				texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
+				texture = "gfx/interface/component_masks/mask_fade_horizontal_right.dds"
 				blend_mode = alphamultiply
 			}
 		}
@@ -664,7 +885,7 @@ types harem_types {
 			text_single = {
 				text = "[Character.Custom('consort_rank_localization')]"
 				using = Font_Size_Small
-				default_format = "#T"
+				default_format = "#low"
 				block "card_text" { max_width = 92 }
 			}
 			text_single = {
@@ -712,7 +933,7 @@ types harem_types {
 					layoutpolicy_horizontal = expanding
 					text = "[Character.Custom('consort_rank_localization')]"
 					using = Font_Size_Small
-					default_format = "#T"
+					default_format = "#low"
 					max_width = 118
 				}
 				text_single = {
@@ -764,7 +985,7 @@ types harem_types {
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					text = "[Character.Custom('consort_rank_localization')]"
-					default_format = "#T"
+					default_format = "#low"
 					max_width = 180
 				}
 				text_single = {
@@ -908,7 +1129,7 @@ types harem_types {
 				text = "[Character.Custom('consort_rank_localization')]"
 				using = Font_Size_Small
 				max_width = 112
-				default_format = "#T"
+				default_format = "#low"
 			}
 			text_single = {
 				text = "[Character.GetFirstNameNoTooltip]"
@@ -938,7 +1159,7 @@ types harem_types {
 				tooltip = "[CourtPositionType.CalcTriggeredDescription( GetPlayer )]"
 				using = Font_Size_Small
 				max_width = 112
-				default_format = "#T"
+				default_format = "#low"
 			}
 			text_single = {
 				text = "NOT_HIRED"
@@ -975,7 +1196,7 @@ types harem_types {
 				text = "[Character.Custom('consort_rank_localization')]"
 				using = Font_Size_Small
 				max_width = 92
-				default_format = "#T"
+				default_format = "#low"
 			}
 			text_single = {
 				text = "[Character.GetFirstNameNoTooltip]"
@@ -1003,7 +1224,7 @@ types harem_types {
 				tooltip = "[CourtPositionType.CalcTriggeredDescription( GetPlayer )]"
 				using = Font_Size_Small
 				max_width = 92
-				default_format = "#T"
+				default_format = "#low"
 			}
 			text_single = {
 				text = "NOT_HIRED"

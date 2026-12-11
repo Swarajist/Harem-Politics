@@ -162,6 +162,17 @@ consort_rank_localization = {
 		}
 		localization_key = SECONDARY_SPOUSE_HAREM_WINDOW
 	}
+	text = { # Elevated concubines
+		trigger = {
+			has_trait = hp_concubine_elevated
+			court_owner ?= {
+				root = {
+					is_concubine_of = prev
+				}
+			}
+		}
+		localization_key = ELEVATED_CONCUBINE_HAREM_WINDOW
+	}
 	text = { # Concubines
 		trigger = {
 			court_owner ?= {
