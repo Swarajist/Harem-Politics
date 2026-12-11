@@ -1,0 +1,28 @@
+﻿# Harem Politics: vanilla special doctrine overridden by key (40_doctrines_special.txt, 1.21.1).
+# Only change: a display parameter for the Muslim concubine rule.
+
+special_doctrine_is_islamic_faith = {
+	doctrine_group_type = is_islamic_faith
+	icon = "special_doctrine_teachings_of_the_prophet"
+
+	parameters = {
+		islamic_syncretic_recipient
+		amber_prayer_beads
+		hp_muslim_concubinage # Harem Politics: shows the rule in can_be_taken_as_muslim_concubine_trigger
+	}
+
+	special_parameters = {
+		# Since doctrines cannot modify other faith's views of us, only our view of others, all Islamic faiths are given this special doctrine which makes them friendlier to Faiths with the Islamic Syncretism tenet.
+		hostility_level_override = {
+			tenet_islamic_syncretism = astray
+		}
+
+		parameter_opinion_override = {
+			islamic_syncretic_actor = 30
+		}
+	}
+
+	character_modifier = {
+		trade_good_spices_buy_price_mult = -0.0075
+	}
+}

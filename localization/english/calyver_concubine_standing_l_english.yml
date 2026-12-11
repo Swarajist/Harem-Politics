@@ -94,3 +94,4 @@
  hp_concubine_cannot_hold_land: "Is not a [concubine|E]: a concubine cannot hold land"
  hp_auto_primary_spouse_message: "New Primary Spouse"
  hp_auto_primary_spouse_message_desc: "[hp_top_spouse.GetShortUIName] now holds the most favor, and becomes your [primary_spouse|E]."
+ doctrine_parameter_hp_muslim_concubinage: "A free Muslim cannot be taken as a [concubine|E] by a Muslim: only a [prisoner|E], an abducted non-believer, or a concubine passed on by a fellow Muslim. [GetTrait('cynical').GetName( GetPlayer )] Muslims ignore this"
