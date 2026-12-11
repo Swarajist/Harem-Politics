@@ -4,7 +4,7 @@
 
  ### Bastardry: concubines' children (vanilla group, zzz_calyver_bastardry_doctrines.txt) ###
  doctrine_bastardry_favored_name: "Favored Standing"
- doctrine_bastardry_favored_descriptive_name: "Favored Standing Bastardry"
+ doctrine_bastardry_favored_descriptive_name: "Favored Standing for Non-Marital Children"
  doctrine_bastardry_favored_desc: "Marriages make alliances; heirs come from the harem. A mother without a powerful family cannot raise a rival faction around her son, so the children of [concubines|E] are preferred over those of a [spouse|E]. The early Ottoman sultans married for alliances but had their heirs by concubines."
  doctrine_parameter_concubine_children_favored: "The children of a [spouse|E] are passed over while a child of a [concubine|E] lives"
  doctrine_parameter_concubine_children_equal: "Children of [concubines|E] inherit like the children of a [spouse|E]"
@@ -13,7 +13,7 @@
  hp_doctrine_requires_concubines: "[concubines|E] must not be disallowed"
 
  ### Divorce: fourth option ###
- doctrine_divorce_side_chambers_name: "Side Chambers"
+ doctrine_divorce_side_chambers_name: "Set Aside"
  doctrine_divorce_side_chambers_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. Divorce is always allowed, and a [spouse|E] who falls from favor may instead be set aside as a [concubine|E]."
  doctrine_parameter_divorce_side_chambers: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E], and a former spouse can be taken as one"
 
@@ -77,7 +77,7 @@
  hp_concubine_elevated_message: "Concubine Elevated"
  hp_concubine_elevated_message_desc: "[cs_concubine.GetShortUIName] has borne you a recognized child, and is raised above your other [concubines|E]."
  hp_elevated_concubine_cannot_be_given_away: "Is not an #V Elevated#! [concubine|E]: a concubine who has borne her keeper a recognized child cannot be given away"
- demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Side Chambers#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
+ demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Set Aside#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
  hp_event_concubine_taker_mourning: "Is not in mourning"
  hp_honored_mother_piety_major: "Has at least #V 400#! [piety|E] to pay: Elevated Mothers charges it for taking a parent's [spouse|E] or a former #V Elevated#! [concubine|E]"
  hp_honored_mother_piety_minor: "Has at least #V 100#! [piety|E] to pay: Elevated Mothers charges it for taking a parent's [concubine|E]"

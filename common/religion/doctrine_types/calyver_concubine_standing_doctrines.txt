@@ -4,7 +4,7 @@
 # Concubines' children: merged into vanilla's Bastardry group (zzz_calyver_bastardry_doctrines.txt).
 
 ### Divorce: a fourth option in vanilla's divorce group ###
-# Divorce is always allowed (it keeps vanilla's divorce_allowed parameter), and a spouse can also be sent to the Side Chambers.
+# Set Aside: divorce is always allowed (it keeps vanilla's divorce_allowed parameter), and a spouse can also be sent to the Side Chambers.
 # The three vanilla options do not allow the Side Chambers.
 doctrine_divorce_side_chambers = {
 	doctrine_group_type = doctrine_divorce
@@ -25,6 +25,13 @@ doctrine_divorce_side_chambers = {
 				}
 			}
 			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+
+	can_pick = {
+		custom_description = {
+			text = hp_doctrine_requires_concubines
+			NOT = { doctrine:doctrine_concubines_0 = { is_in_list = selected_doctrines } }
 		}
 	}
 
@@ -74,8 +81,8 @@ doctrine_concubine_mothers_elevated = {
 	}
 
 	parameters = {
-		concubine_mothers_elevated
 		honored_mothers_piety_cost
+		concubine_mothers_elevated
 	}
 }
 

@@ -1,4 +1,5 @@
 ﻿l_english:
- # Harem Politics: vanilla No Bastards is Equal Standing, between Favored Standing and Legitimization
+ # Harem Politics: Bastardry also rules concubines' children; vanilla No Bastards is Equal Standing, between Favored Standing and Legitimization
+ doctrine_bastardry_name: "Non-Marital Children"
  doctrine_bastardry_none_name: "Equal Standing"
- doctrine_bastardry_none_descriptive_name: "Equal Standing Bastardry"
+ doctrine_bastardry_none_descriptive_name: "Equal Standing for Non-Marital Children"

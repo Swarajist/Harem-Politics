@@ -1,0 +1,7 @@
+﻿# Harem Politics: vanilla key override (01_character_interaction_triggers.txt, 1.21.1).
+# Vanilla only has third_not, so Find Concubine's "no one available" line showed a BUG text when shown without a subject.
+take_concubine_available_character_opp = {
+	global_not = take_concubine_available_character_opp
+	first_not = take_concubine_available_character_opp
+	third_not = take_concubine_available_character_opp
+}
