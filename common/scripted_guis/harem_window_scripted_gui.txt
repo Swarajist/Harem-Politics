@@ -47,3 +47,34 @@ hp_hud_harem_button = {
 		calyver_toggle_harem_window_effect = yes
 	}
 }
+
+# Closes the Harem window, if open (its close button, and when another main tab opens)
+hp_close_harem_window = {
+	scope = character
+	effect = {
+		if = {
+			limit = { has_variable = show_harem_window }
+			calyver_toggle_harem_window_effect = yes
+		}
+	}
+}
+
+# Root = a consort, scope:liege = the player. The Consorts tab marks who cannot be sent away yet.
+hp_harem_dismissal_locked = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		has_game_rule = calyver_restrictive_dismissal_on
+		is_concubine_of = scope:liege
+		NOT = { calyver_out_of_favor_to_part_trigger = { LIEGE = scope:liege } }
+	}
+}
+hp_harem_divorce_locked = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		has_game_rule = calyver_restrictive_divorce_on
+		is_spouse_of = scope:liege
+		NOT = { calyver_out_of_favor_to_part_trigger = { LIEGE = scope:liege } }
+	}
+}

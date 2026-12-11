@@ -1,0 +1,22 @@
+﻿## Harem Politics: Harem window ##
+
+# Root = a consort
+hp_harem_favor_value = {
+	value = 0
+	if = {
+		limit = { has_variable = favor }
+		value = var:favor
+	}
+}
+
+# Root = a consort, scope:harem_liege = their keeper. Their living children together.
+hp_harem_children_with_liege_value = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_child_of = scope:harem_liege
+		}
+		add = 1
+	}
+}

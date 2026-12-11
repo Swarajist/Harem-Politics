@@ -1484,6 +1484,140 @@ calyver_update_harem_list_effect = {
 		list = harem_members_list
 		remove_from_list = harem_members_list
 	}
+
+	calyver_update_harem_panel_effect = yes
+}
+
+# Root = the harem's keeper, scope:harem_liege saved. The Consorts and Children tabs and the banner.
+calyver_update_harem_panel_effect = {
+	clear_variable_list = hp_harem_by_favor_list
+	clear_variable_list = hp_harem_by_age_list
+	clear_variable_list = hp_harem_by_children_list
+	clear_variable_list = hp_harem_children_list
+
+	every_consort = {
+		limit = {
+			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+		}
+		set_variable = {
+			name = hp_harem_children
+			value = hp_harem_children_with_liege_value
+		}
+	}
+	ordered_consort = {
+		limit = {
+			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+		}
+		order_by = hp_harem_favor_value
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_by_favor_list
+				target = prev
+			}
+		}
+	}
+	ordered_consort = {
+		limit = {
+			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+		}
+		order_by = age
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_by_age_list
+				target = prev
+			}
+		}
+	}
+	ordered_consort = {
+		limit = {
+			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+		}
+		order_by = var:hp_harem_children
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_by_children_list
+				target = prev
+			}
+		}
+	}
+	ordered_child = {
+		limit = { is_alive = yes }
+		order_by = age
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_children_list
+				target = prev
+			}
+		}
+	}
+
+	set_variable = {
+		name = hp_harem_num_spouses
+		value = 0
+	}
+	every_spouse = {
+		scope:harem_liege = {
+			change_variable = {
+				name = hp_harem_num_spouses
+				add = 1
+			}
+		}
+	}
+	set_variable = {
+		name = hp_harem_num_concubines
+		value = 0
+	}
+	every_concubine = {
+		scope:harem_liege = {
+			change_variable = {
+				name = hp_harem_num_concubines
+				add = 1
+			}
+		}
+	}
+	set_variable = {
+		name = hp_harem_num_children
+		value = 0
+	}
+	every_child = {
+		limit = { is_alive = yes }
+		scope:harem_liege = {
+			change_variable = {
+				name = hp_harem_num_children
+				add = 1
+			}
+		}
+	}
+
+	# How often the Favor System reviews favor (0: off)
+	set_variable = {
+		name = hp_harem_favor_months
+		value = 0
+	}
+	if = {
+		limit = { has_game_rule = consort_favor_monthly_on }
+		set_variable = { name = hp_harem_favor_months value = 1 }
+	}
+	else_if = {
+		limit = { has_game_rule = consort_favor_bimonthly_on }
+		set_variable = { name = hp_harem_favor_months value = 2 }
+	}
+	else_if = {
+		limit = { has_game_rule = consort_favor_quarterly_on }
+		set_variable = { name = hp_harem_favor_months value = 3 }
+	}
+	else_if = {
+		limit = { has_game_rule = consort_favor_quadrimestral_on }
+		set_variable = { name = hp_harem_favor_months value = 4 }
+	}
 }
 
 calyver_filled_high_consort_position_effect = {
