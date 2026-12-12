@@ -69,6 +69,11 @@ window = {
 				header_pattern = {
 					layoutpolicy_horizontal = expanding
 
+					blockoverride "size"
+					{
+						size = { 100 46 }
+					}
+
 					blockoverride "header_text"
 					{
 						text = "HP_HAREM_WINDOW_TITLE"
@@ -322,12 +327,12 @@ window = {
 
 												item = {
 													widget = {
-														size = { 140 190 }
+														size = { 172 264 }
 
 														hp_harem_sprite = {
 															datacontext = "[Scope.GetCharacter]"
 															parentanchor = top|hcenter
-															blockoverride "sprite_size" { size = { 112 154 } }
+															blockoverride "sprite_size" { size = { 168 232 } }
 														}
 													}
 												}
@@ -340,11 +345,12 @@ window = {
 
 												item = {
 													widget = {
-														size = { 140 190 }
+														size = { 172 264 }
 
 														hp_harem_find_slot = {
 															parentanchor = top|hcenter
-															blockoverride "slot_size" { size = { 112 154 } }
+															position = { 0 50 }
+															blockoverride "slot_size" { size = { 132 182 } }
 															blockoverride "slot_click"
 															{
 																onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
@@ -368,12 +374,12 @@ window = {
 
 											item = {
 												widget = {
-													size = { 140 190 }
+													size = { 172 264 }
 
 													hp_harem_sprite = {
 														datacontext = "[Scope.GetCharacter]"
 														parentanchor = top|hcenter
-														blockoverride "sprite_size" { size = { 112 154 } }
+														blockoverride "sprite_size" { size = { 168 232 } }
 													}
 												}
 											}
@@ -773,7 +779,7 @@ types harem_types {
 	### Banner: the private chambers, the Head of the Harem and the harem at a glance
 	type hp_harem_banner = widget {
 		layoutpolicy_horizontal = expanding
-		size = { 0 262 }
+		size = { 0 300 }
 		datacontext = "[GetIllustration( 'character_private' )]"
 
 		background = {
@@ -800,22 +806,22 @@ types harem_types {
 
 		hbox = {
 			size = { 100% 100% }
-			margin = { 12 10 }
+			margin_right = 28
 			spacing = 10
 
-			# Head of the Harem
-			hbox = {
+			# Head of the Harem: the figure standing on the floor, their title over it
+			vbox = {
 				layoutpolicy_vertical = expanding
 				datamodel = "[GetPlayer.MakeScope.GetList('harem_head_list')]"
 
 				item = {
-					hbox = {
+					widget = {
 						datacontext = "[Scope.GetCharacter]"
-						layoutpolicy_vertical = expanding
-						spacing = 10
+						size = { 224 300 }
 
 						hp_harem_sprite = {
-							blockoverride "sprite_size" { size = { 176 242 } }
+							parentanchor = bottom|left
+							blockoverride "sprite_size" { size = { 212 292 } }
 							blockoverride "sprite_texture"
 							{
 								portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
@@ -824,34 +830,25 @@ types harem_types {
 						}
 
 						vbox = {
-							layoutpolicy_vertical = expanding
-							spacing = 1
+							parentanchor = top|left
+							position = { 12 6 }
 
-							expand = {}
 							text_single = {
-								layoutpolicy_horizontal = expanding
 								text = "HP_HAREM_HEAD_LABEL"
 								default_format = "#T"
 								using = Font_Size_Small
 							}
 							text_single = {
-								layoutpolicy_horizontal = expanding
-								text = "[Character.GetFirstNameNoTooltip]"
+								text = "HP_HAREM_FIGURE_LABEL"
 								using = Font_Size_Big
-								max_width = 145
+								max_width = 210
 							}
 							text_single = {
-								layoutpolicy_horizontal = expanding
 								text = "[Character.Custom('consort_rank_localization')]"
 								default_format = "#low"
-								max_width = 145
+								using = Font_Size_Small
+								max_width = 210
 							}
-							text_single = {
-								layoutpolicy_horizontal = expanding
-								text = "HP_HAREM_FAVOR_AND_TEMPERAMENT"
-								max_width = 145
-							}
-							expand = {}
 						}
 					}
 				}
