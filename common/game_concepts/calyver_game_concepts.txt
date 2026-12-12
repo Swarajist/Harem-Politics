@@ -61,3 +61,8 @@ hp_elevated_concubine = {
 	parent = harem
 	texture = "gfx/interface/icons/traits/hp_concubine_elevated.dds"
 }
+
+hp_household = {
+	parent = harem
+	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+}

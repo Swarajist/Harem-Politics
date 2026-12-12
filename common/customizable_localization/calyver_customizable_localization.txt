@@ -2047,3 +2047,17 @@ hp_harem_window_title = {
 		fallback = yes
 	}
 }
+
+# Root = the keeper. Who lives in their household (the Harem window's Household tab)
+hp_household_members = {
+	type = character
+
+	text = {
+		trigger = { is_female = yes }
+		localization_key = HP_HOUSEHOLD_MEMBERS_MEN
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_HOUSEHOLD_MEMBERS_WOMEN
+	}
+}

@@ -383,11 +383,20 @@ calyver_harem_not_leaving_trigger = {
 	}
 }
 
-# Root = a courtier of scope:harem_liege. Family living in the harem: their mother, an aunt, a sister or a grown
-# daughter, unmarried and not anyone's concubine. One who marries leaves the household (a consort of the keeper
-# is listed as a consort instead).
+# Root = a courtier of scope:harem_liege. Family living in the harem: a parent, an aunt or uncle, a sibling or a
+# child, of the harem's sex (the sex opposite the keeper's: women for a man's harem, men for a woman's), past
+# puberty (10 for women, 12 for men), unmarried and no one's concubine. One who marries leaves the household (a
+# consort of the keeper is listed as a consort instead).
 calyver_harem_household_relative_trigger = {
-	is_female = yes
+	trigger_if = {
+		limit = { scope:harem_liege = { is_female = no } }
+		is_female = yes
+		age >= 10
+	}
+	trigger_else = {
+		is_female = no
+		age >= 12
+	}
 	is_married = no
 	is_concubine = no
 	NOT = { this = scope:harem_liege }
@@ -396,9 +405,6 @@ calyver_harem_household_relative_trigger = {
 		is_parent_of = scope:harem_liege
 		is_uncle_or_aunt_of = scope:harem_liege
 		is_sibling_of = scope:harem_liege
-		AND = {
-			is_child_of = scope:harem_liege
-			age >= 16
-		}
+		is_child_of = scope:harem_liege
 	}
 }

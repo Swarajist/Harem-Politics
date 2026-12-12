@@ -158,7 +158,10 @@ window = {
 					blockoverride "scrollbox_scrollbar_vertical" {}
 					blockoverride "scrollbox_margins"
 					{
-						margin = { 4 6 }
+						margin_left = 6
+						margin_right = 22
+						margin_top = 6
+						margin_bottom = 6
 					}
 
 					blockoverride "scrollbox_content"
@@ -228,8 +231,7 @@ window = {
 								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)0' ) )]"
 								blockoverride "section_text"
 								{
-									visible = "[Not( GetPlayer.MakeScope.Var('hp_harem_islamic').IsSet )]"
-									text = "HP_HAREM_SECTION_FIRST_RANK"
+									text = "[SelectLocalization( GetPlayer.MakeScope.Var('hp_harem_islamic').IsSet, 'HP_HAREM_SECTION_SPOUSES', 'HP_HAREM_SECTION_FIRST_RANK' )]"
 								}
 								blockoverride "section_end"
 								{
@@ -253,7 +255,7 @@ window = {
 										# No one yet: one empty figure, which offers to fill the rank
 										widget = {
 											visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') )]"
-											size = { 132 300 }
+											size = { 130 300 }
 
 											hp_harem_find_slot = {
 												parentanchor = top|hcenter
@@ -277,7 +279,7 @@ window = {
 
 											item = {
 												widget = {
-													size = { 132 300 }
+													size = { 130 300 }
 
 													hp_harem_sprite = {
 														datacontext = "[Scope.GetCharacter]"
@@ -296,8 +298,7 @@ window = {
 								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) )]"
 								blockoverride "section_text"
 								{
-									visible = "[Not( GetPlayer.MakeScope.Var('hp_harem_islamic').IsSet )]"
-									text = "HP_HAREM_SECTION_SECOND_RANK"
+									text = "[SelectLocalization( GetPlayer.MakeScope.Var('hp_harem_islamic').IsSet, 'HP_HAREM_SECTION_CONCUBINES', 'HP_HAREM_SECTION_SECOND_RANK' )]"
 								}
 								blockoverride "section_end"
 								{
@@ -321,7 +322,7 @@ window = {
 										# No one yet: one empty figure, which offers to fill the rank
 										widget = {
 											visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') )]"
-											size = { 132 300 }
+											size = { 130 300 }
 
 											hp_harem_find_slot = {
 												parentanchor = top|hcenter
@@ -345,7 +346,7 @@ window = {
 
 											item = {
 												widget = {
-													size = { 132 300 }
+													size = { 130 300 }
 
 													hp_harem_sprite = {
 														datacontext = "[Scope.GetCharacter]"
@@ -770,7 +771,7 @@ types harem_types {
 							# The body camera leaves about a fifth of the frame above the head: that part is lifted
 							# out of the banner, so the head sits near the top and the figure shows from the knees up
 							parentanchor = top|left
-							position = { -8 -66 }
+							position = { -44 -50 }
 							blockoverride "sprite_size" { size = { 262 360 } }
 							blockoverride "sprite_texture"
 							{
@@ -795,14 +796,14 @@ types harem_types {
 
 						text_single = {
 							parentanchor = bottom|hcenter
-							position = { -26 -34 }
+							position = { -62 -34 }
 							text = "HP_HAREM_FIGURE_LABEL"
 							using = Font_Size_Big
 							max_width = 280
 						}
 						text_single = {
 							parentanchor = bottom|hcenter
-							position = { -26 -10 }
+							position = { -62 -10 }
 							text = "[Character.Custom('consort_rank_localization')]"
 							using = Font_Size_Medium
 							max_width = 280
@@ -1066,41 +1067,51 @@ types harem_types {
 				spacing = 2
 
 				expand = {}
-				text_single = {
+				hbox = {
 					layoutpolicy_horizontal = expanding
-					text = "[Character.GetFirstNameNoTooltip]"
-					using = Font_Size_Medium
-					max_width = 180
+					text_single = {
+						text = "[Character.GetFirstNameNoTooltip]"
+						using = Font_Size_Medium
+						max_width = 200
+					}
+					expand = {}
 				}
-				text_single = {
-					visible = "[Not( Character.MakeScope.Var('hp_harem_relative').IsSet )]"
+				hbox = {
 					layoutpolicy_horizontal = expanding
-					text = "[Character.Custom('consort_rank_localization')]"
-					default_format = "#low"
-					max_width = 180
+					text_single = {
+						visible = "[Not( Character.MakeScope.Var('hp_harem_relative').IsSet )]"
+						text = "[Character.Custom('consort_rank_localization')]"
+						default_format = "#low"
+						max_width = 200
+					}
+					text_single = {
+						visible = "[Character.MakeScope.Var('hp_harem_relative').IsSet]"
+						text = "[Character.GetRelationToString( GetPlayer )]"
+						default_format = "#low"
+						max_width = 200
+					}
+					expand = {}
 				}
-				text_single = {
-					visible = "[Character.MakeScope.Var('hp_harem_relative').IsSet]"
+				hbox = {
 					layoutpolicy_horizontal = expanding
-					text = "[Character.GetRelationToString( GetPlayer )]"
-					default_format = "#low"
-					max_width = 180
-				}
-				text_single = {
-					layoutpolicy_horizontal = expanding
-					text = "HP_HAREM_ROW_DETAILS"
-					default_format = "#low"
-					max_width = 180
+					text_single = {
+						text = "HP_HAREM_ROW_DETAILS"
+						default_format = "#low"
+						max_width = 200
+					}
+					expand = {}
 				}
 				expand = {}
 			}
 
 			vbox = {
-				visible = "[Not( Character.MakeScope.Var('hp_harem_relative').IsSet )]"
 				layoutpolicy_vertical = expanding
 				spacing = 3
 
 				expand = {}
+				widget = {
+					size = { 150 0 }
+				}
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					text_single = {
@@ -1114,6 +1125,7 @@ types harem_types {
 					}
 				}
 				hp_harem_favor_bar = {
+					visible = "[Character.MakeScope.Var('favor').IsSet]"
 					size = { 150 8 }
 				}
 				text_single = {

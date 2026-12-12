@@ -80,3 +80,5 @@
  game_concept_hp_elevated_concubine: "Elevated Concubine"
  game_concept_hp_elevated_concubines: "Elevated Concubines"
  game_concept_hp_elevated_concubine_desc: "A [concubine|E] who has borne her keeper a recognized child, under a [faith|E] whose Concubine Mothers doctrine raises such mothers. She stands above the other concubines, cannot be given away, and her concubinage ends with her keeper's life.\n\nIn Islam she is the #bold Umm Walad#!, 'mother of the child'."
+ game_concept_hp_household: "Household"
+ game_concept_hp_household_desc: "Everyone who lives in [GetPlayer.Custom('the_harem_lowercase_localization')]'s quarters:\n[GetPlayer.Custom('hp_household_members')]"
