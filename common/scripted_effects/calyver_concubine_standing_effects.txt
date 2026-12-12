@@ -554,8 +554,8 @@ calyver_update_former_concubines_effect = {
 	}
 }
 
-# Root = a ruler. Choose Primary Spouse game rule off: the spouse with the most favor becomes primary spouse.
-# Only a spouse with strictly more favor replaces the current one, so on a tie the one who held the place first keeps it.
+# Root = a ruler. Primary Spouse game rule By Favor: the spouse with the most favor becomes primary spouse.
+# The primary spouse holds the place until another spouse has calyver_primary_spouse_favor_margin more favor than her.
 calyver_auto_primary_spouse_effect = {
 	if = {
 		limit = {
@@ -581,7 +581,7 @@ calyver_auto_primary_spouse_effect = {
 				OR = {
 					NOT = { exists = primary_spouse }
 					primary_spouse = { NOT = { has_variable = favor } }
-					scope:hp_top_spouse = { var:favor > scope:hp_auto_ps_ruler.primary_spouse.var:favor }
+					scope:hp_top_spouse = { var:favor > calyver_primary_spouse_favor_to_beat }
 				}
 			}
 			primary_spouse ?= { save_scope_as = hp_previous_primary_spouse }

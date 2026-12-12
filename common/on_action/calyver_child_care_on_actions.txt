@@ -1,0 +1,53 @@
+﻿## Harem Politics: the upbringing of a player's children ##
+
+on_birthday = {
+	on_actions = {
+		calyver_child_care_birthday
+	}
+}
+
+# The education trait is settled two days after the 16th birthday
+on_16th_birthday = {
+	on_actions = {
+		delay = { days = 3 }
+		calyver_child_care_coming_of_age
+	}
+}
+
+calyver_child_care_birthday = {
+	trigger = {
+		is_adult = no
+		any_parent = {
+			is_alive = yes
+			is_ai = no
+			is_ruler = yes
+		}
+	}
+	effect = {
+		random_parent = {
+			limit = {
+				is_alive = yes
+				is_ai = no
+				is_ruler = yes
+			}
+			save_scope_as = hp_care_keeper
+		}
+		if = {
+			limit = { is_courtier_of = scope:hp_care_keeper }
+			calyver_child_care_year_effect = yes
+		}
+	}
+}
+
+calyver_child_care_coming_of_age = {
+	trigger = {
+		is_alive = yes
+		OR = {
+			has_variable = hp_care_pampered_years
+			has_variable = hp_care_hard_years
+		}
+	}
+	effect = {
+		calyver_child_care_coming_of_age_effect = yes
+	}
+}

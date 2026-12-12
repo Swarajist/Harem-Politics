@@ -61,11 +61,11 @@
  setting_calyver_dress_by_favor_off: "#high Off"
  setting_calyver_dress_by_favor_off_desc: "Consorts dress as in the base game"
 
- rule_calyver_primary_spouse_choice: "#V Harem Politics:#! Choose Primary Spouse"
- setting_calyver_primary_spouse_choice_on: "#high On"
+ rule_calyver_primary_spouse_choice: "#V Harem Politics:#! Primary Spouse"
+ setting_calyver_primary_spouse_choice_on: "#high Chosen"
  setting_calyver_primary_spouse_choice_on_desc: "Rulers choose their [primary_spouse|E] with Change Primary Spouse"
- setting_calyver_primary_spouse_choice_off: "#high Off"
- setting_calyver_primary_spouse_choice_off_desc: "The [spouse|E] with the most favor is always the [primary_spouse|E]; on a tie, the one who held the place first keeps it. Change Primary Spouse is removed. Needs the Favor System"
+ setting_calyver_primary_spouse_choice_off: "#high By Favor"
+ setting_calyver_primary_spouse_choice_off_desc: "The [spouse|E] with the most favor becomes the [primary_spouse|E]. The one in the place is hard to unseat: another spouse must hold clearly more favor to take it. Change Primary Spouse is removed. Needs the Favor System"
 
  rule_calyver_restrictive_dismissal: "#V Harem Politics:#! Restrictive Dismissal"
  setting_calyver_restrictive_dismissal_off: "#high Off"

@@ -117,7 +117,8 @@ calyver_primary_spouse_choice = {
 		harem_politics
 	}
 
-	default = calyver_primary_spouse_choice_on
+	# Harem Politics: by favor (choice off) unless the player picks it themselves
+	default = calyver_primary_spouse_choice_off
 	calyver_primary_spouse_choice_on = {
 	}
 	calyver_primary_spouse_choice_off = {

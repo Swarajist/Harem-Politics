@@ -1,0 +1,87 @@
+﻿## Harem Politics: the upbringing of a player's children (calyver_child_care_effects.txt) ##
+
+# Root = a child of scope:hp_care_keeper (a player ruler) at their court; scope:hp_care_mother = the child's other parent,
+# if one of the keeper's consorts with favor. How well the child is cared for this year, 0 to 100:
+# the other parent's favor sets it, and the household spending raises or lowers it.
+calyver_child_care_value = {
+	value = 40 # a parent outside the harem, or none
+	if = {
+		limit = {
+			exists = scope:hp_care_mother
+			scope:hp_care_mother = { has_variable = favor }
+		}
+		if = {
+			limit = { scope:hp_care_mother.var:favor >= beloved_consort_lower_limit }
+			value = 85
+		}
+		else_if = {
+			limit = { scope:hp_care_mother.var:favor >= favorite_consort_lower_limit }
+			value = 70
+		}
+		else_if = {
+			limit = { scope:hp_care_mother.var:favor >= neutral_consort_lower_limit }
+			value = 50
+		}
+		else_if = {
+			limit = { scope:hp_care_mother.var:favor >= unfavored_consort_lower_limit }
+			value = 30
+		}
+		else = {
+			value = 15
+		}
+	}
+	if = {
+		limit = { scope:hp_care_keeper = { calyver_harem_spending_level = 0 } }
+		add = -10
+	}
+	else_if = {
+		limit = { scope:hp_care_keeper = { calyver_harem_spending_level = 1 } }
+		add = -5
+	}
+	else_if = {
+		limit = { scope:hp_care_keeper = { calyver_harem_spending_level = 2 } }
+		add = 5
+	}
+	else_if = {
+		limit = { scope:hp_care_keeper = { calyver_harem_spending_level = 3 } }
+		add = 15
+	}
+	min = 0
+	max = 100
+}
+
+# Care at or above this is a pampered year; at or above the second, an over-pampered one (a Beloved mother and money)
+calyver_child_care_pampered = 70
+calyver_child_care_spoiled = 90
+# Care at or below this is a year of hardship; at or below the second, a harsh one
+calyver_child_care_hardship = 35
+calyver_child_care_harsh = 20
+
+# Years of a kind it takes to mark the child for life
+calyver_child_care_years_to_mark = 4
+
+# Root = a young child (under 6), with var:hp_care_this_year set. Chance in percent of dying this year.
+calyver_child_care_death_chance = {
+	value = 1
+	if = {
+		limit = { var:hp_care_this_year >= calyver_child_care_pampered }
+		value = 0.25
+	}
+	else_if = {
+		limit = { var:hp_care_this_year <= calyver_child_care_harsh }
+		value = 5
+	}
+	else_if = {
+		limit = { var:hp_care_this_year <= calyver_child_care_hardship }
+		value = 3
+	}
+}
+
+# Root = a child in hardship, with var:hp_care_this_year set. Chance in percent of growing Weak this year.
+calyver_child_care_weak_chance = {
+	value = 4
+	if = {
+		limit = { var:hp_care_this_year <= calyver_child_care_harsh }
+		value = 8
+	}
+}

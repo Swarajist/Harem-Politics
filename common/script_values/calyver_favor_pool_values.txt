@@ -78,27 +78,22 @@ calyver_harem_upkeep_value = {
 # claims above the floor, so the consorts who would gain most still gain most.
 
 # Root = a ruler. Favor guaranteed to each consort's claim before the rest is shared: about the decline at Neutral.
-calyver_favor_pool_floor_value = {
-	value = 8
-	if = {
-		limit = { calyver_harem_spending_level = 0 }
-		value = 0
-	}
-}
-# Root = a ruler. Pool per consort, a month, at each spending level
+calyver_favor_pool_floor_value = 8
+# Root = a ruler. Pool per consort, a month, at each spending level. Even None lets a good deal through; each level
+# above it adds less while costing more (upkeep x1, x2, x4), so lavish spending has diminishing returns.
 calyver_favor_pool_allowance = {
-	value = 0
+	value = 10
 	if = {
 		limit = { calyver_harem_spending_level = 1 }
-		value = 10
+		value = 14
 	}
 	else_if = {
 		limit = { calyver_harem_spending_level = 2 }
-		value = 16
+		value = 17
 	}
 	else_if = {
 		limit = { calyver_harem_spending_level = 3 }
-		value = 26
+		value = 19
 	}
 }
 # Root = a ruler. The whole pool
@@ -145,10 +140,6 @@ calyver_favor_pool_excess_claims = {
 calyver_favor_pool_share_value = {
 	value = 1
 	if = {
-		limit = { calyver_harem_spending_level = 0 }
-		value = 0
-	}
-	else_if = {
 		limit = { calyver_favor_pool_excess_claims > 0 }
 		value = calyver_favor_pool_size
 		subtract = calyver_favor_pool_guaranteed
@@ -168,4 +159,13 @@ calyver_favor_pooled_additions = {
 		min = 0
 		multiply = scope:harem_liege.var:hp_favor_pool_share
 	}
+}
+
+### Primary spouse by favor ###
+# Favor another spouse needs above the primary spouse's to take her place (about half a year of normal change)
+calyver_primary_spouse_favor_margin = 50
+# Scope:hp_auto_ps_ruler = the ruler. The favor a spouse must exceed to become primary spouse.
+calyver_primary_spouse_favor_to_beat = {
+	value = scope:hp_auto_ps_ruler.primary_spouse.var:favor
+	add = calyver_primary_spouse_favor_margin
 }
