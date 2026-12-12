@@ -171,3 +171,74 @@ hp_harem_relative_key_neg = {
 	value = hp_harem_relative_key
 	multiply = -1
 }
+
+# Live counts for the Harem window (Scope.ScriptValue), always current. Root = the keeper.
+hp_harem_live_spouses = {
+	value = 0
+	every_spouse = { add = 1 }
+}
+hp_harem_live_concubines = {
+	value = 0
+	every_concubine = {
+		limit = { NOT = { has_character_flag = hp_harem_leaving } }
+		add = 1
+	}
+}
+hp_harem_live_children = {
+	value = 0
+	every_child = {
+		limit = { is_alive = yes }
+		add = 1
+	}
+}
+# The spouses a ruler's faith expects of their rank (vanilla's Too Few Spouses: an empire 4, a kingdom 3, a duchy
+# 2, else 1), where the faith takes piety for too few
+hp_harem_expected_spouses = {
+	value = 0
+	if = {
+		limit = { faith = { has_doctrine_parameter = spouse_piety_loss } }
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			value = 4
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_kingdom }
+			value = 3
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_duchy }
+			value = 2
+		}
+		else = {
+			value = 1
+		}
+	}
+}
+
+# Root = a member of the household. Their living children: a consort's with their keeper, anyone else's all.
+hp_harem_row_children = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			trigger_if = {
+				limit = {
+					root = {
+						OR = {
+							is_married = yes
+							is_concubine = yes
+						}
+					}
+				}
+				any_parent = {
+					NOT = { this = root }
+					OR = {
+						is_spouse_of = root
+						root = { is_concubine_of = prev }
+					}
+				}
+			}
+		}
+		add = 1
+	}
+}

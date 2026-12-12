@@ -62,6 +62,18 @@
 	else = {
 		calyver_update_harem_list_effect = yes
 		set_variable = show_harem_window
+		# A monthly refresh while the window stays open (calyver_harem_window.0002)
+		if = {
+			limit = { NOT = { has_variable = hp_harem_tick } }
+			set_variable = {
+				name = hp_harem_tick
+				days = 31
+			}
+			trigger_event = {
+				id = calyver_harem_window.0002
+				days = 30
+			}
+		}
 	}
 }
 
@@ -3000,5 +3012,21 @@ calyver_refresh_open_harem_window_effect = {
 			has_variable = show_harem_window
 		}
 		calyver_update_harem_list_effect = yes
+	}
+}
+
+# Root = any character. Refreshes every open Harem window that shows them: their own, their court's, their
+# spouses' and their keeper's.
+calyver_refresh_harem_windows_around_effect = {
+	calyver_refresh_open_harem_window_effect = yes
+	court_owner ?= { calyver_refresh_open_harem_window_effect = yes }
+	every_spouse = {
+		limit = { is_ai = no }
+		calyver_refresh_open_harem_window_effect = yes
+	}
+	concubinist ?= { calyver_refresh_open_harem_window_effect = yes }
+	every_parent = {
+		limit = { is_ai = no }
+		calyver_refresh_open_harem_window_effect = yes
 	}
 }

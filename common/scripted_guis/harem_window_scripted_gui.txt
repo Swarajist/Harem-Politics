@@ -110,17 +110,11 @@ hp_harem_dress = {
 	}
 }
 
-# The sidebar button's warning: a harem, but too few consorts at court to visit it
-hp_harem_understaffed = {
+# The sidebar button's warning, and the spouses count in red: fewer spouses than the faith expects
+hp_harem_too_few_spouses = {
 	scope = character
 	is_shown = {
 		calyver_can_see_harem_window_trigger = yes
-		is_adult = yes
-		NOT = {
-			any_consort = {
-				is_courtier_of = root
-				count >= 3
-			}
-		}
+		calyver_harem_too_few_spouses_trigger = yes
 	}
 }

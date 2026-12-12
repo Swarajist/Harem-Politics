@@ -26,3 +26,28 @@ calyver_harem_window.0001 = {
 		scope:harem_liege = { calyver_refresh_open_harem_window_effect = yes }
 	}
 }
+
+# Root = a player who opened the Harem window: refreshed every month while it stays open, in case anything
+# changed that no event reported
+calyver_harem_window.0002 = {
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = hp_harem_tick }
+			remove_variable = hp_harem_tick
+		}
+		if = {
+			limit = { has_variable = show_harem_window }
+			calyver_refresh_open_harem_window_effect = yes
+			set_variable = {
+				name = hp_harem_tick
+				days = 31
+			}
+			trigger_event = {
+				id = calyver_harem_window.0002
+				days = 30
+			}
+		}
+	}
+}

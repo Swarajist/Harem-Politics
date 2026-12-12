@@ -132,3 +132,71 @@ calyver_harem_window_value_new_concubine = {
 		scope:concubine ?= { trigger_event = calyver_harem_window.0001 }
 	}
 }
+
+# A birth: the parents' windows count the child
+on_birth_child = {
+	on_actions = {
+		calyver_harem_window_birth
+	}
+}
+calyver_harem_window_birth = {
+	effect = {
+		scope:mother ?= { calyver_refresh_harem_windows_around_effect = yes }
+		scope:father ?= { calyver_refresh_harem_windows_around_effect = yes }
+		scope:real_father ?= { calyver_refresh_harem_windows_around_effect = yes }
+	}
+}
+
+# Someone joins or leaves a court (relatives in the household)
+on_join_court = {
+	on_actions = {
+		calyver_harem_window_court_change
+	}
+}
+on_leave_court = {
+	on_actions = {
+		calyver_harem_window_court_change
+	}
+}
+calyver_harem_window_court_change = {
+	effect = {
+		scope:new_employer ?= { calyver_refresh_open_harem_window_effect = yes }
+		scope:old_employer ?= { calyver_refresh_open_harem_window_effect = yes }
+	}
+}
+
+# Puberty (10 and 12) and adulthood (16) move characters into, within or out of the household
+on_birthday = {
+	on_actions = {
+		calyver_harem_window_birthday
+	}
+}
+calyver_harem_window_birthday = {
+	trigger = {
+		OR = {
+			age = 10
+			age = 12
+			age = 16
+		}
+	}
+	effect = {
+		calyver_refresh_harem_windows_around_effect = yes
+	}
+}
+
+# Prison changes who can be valued for favor
+on_imprison = {
+	on_actions = {
+		calyver_harem_window_refresh_around_root
+	}
+}
+on_release_from_prison = {
+	on_actions = {
+		calyver_harem_window_refresh_around_root
+	}
+}
+calyver_harem_window_refresh_around_root = {
+	effect = {
+		calyver_refresh_harem_windows_around_effect = yes
+	}
+}

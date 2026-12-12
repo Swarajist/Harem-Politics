@@ -886,6 +886,8 @@ types harem_types {
 						blockoverride "stat_value" { text = "HP_HAREM_STAT_GENDER_LAW_VALUE" }
 					}
 					hp_harem_stat = {
+						tooltip = "HP_HAREM_TOO_FEW_SPOUSES_TT"
+						tooltip_visible = "[GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						blockoverride "stat_label" { text = "HP_HAREM_STAT_SPOUSES" }
 						blockoverride "stat_value" { text = "HP_HAREM_STAT_SPOUSES_VALUE" }
 					}
@@ -919,9 +921,9 @@ types harem_types {
 						onclick = "[CloseGameView( 'factions_window' )]"
 						onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						enabled = "[Not( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet ) )]"
-						tooltip = "[SelectLocalization( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, 'HP_HAREM_VISIT_COOLDOWN_TT', 'HP_HAREM_VISIT_BLOCKED_TT' )]"
-						tooltip_visible = "[Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet )]"
+						enabled = "[Not( Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet ) )]"
+						tooltip = "[SelectLocalization( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), 'HP_HAREM_VISIT_COOLDOWN_TT', 'HP_HAREM_VISIT_BLOCKED_TT' )]"
+						tooltip_visible = "[Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet )]"
 					}
 
 					button_checkbox = {
