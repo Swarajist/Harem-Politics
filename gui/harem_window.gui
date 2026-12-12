@@ -718,6 +718,27 @@ window = {
 						}
 					}
 				}
+
+				### Footer (Consorts tab): bring new brides and concubines into the harem
+				hbox = {
+					visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
+					layoutpolicy_horizontal = expanding
+					margin_top = 6
+					spacing = 8
+
+					hp_harem_recruit_button = {
+						datacontext = "[GetDecisionWithKey('bride_show_decision')]"
+						blockoverride "recruit_picture" { texture = "gfx/interface/illustrations/event_scenes/ep2_wedding_ceremony_mena.dds" }
+					}
+					hp_harem_recruit_button = {
+						datacontext = "[GetDecisionWithKey('recruit_royal_concubines_decision')]"
+						blockoverride "recruit_picture" { texture = "gfx/interface/illustrations/event_scenes/bp1_garden_mena_day.dds" }
+					}
+					hp_harem_recruit_button = {
+						datacontext = "[GetDecisionWithKey('basic_recruit_concubines_decision')]"
+						blockoverride "recruit_picture" { texture = "gfx/interface/illustrations/event_scenes/bp1_garden_mena_day.dds" }
+					}
+				}
 			}
 		}
 	}
@@ -738,7 +759,7 @@ types harem_types {
 	### Banner: the private chambers, the Head of the Harem and the harem at a glance
 	type hp_harem_banner = widget {
 		layoutpolicy_horizontal = expanding
-		size = { 0 316 }
+		size = { 0 280 }
 		scissor = yes
 		datacontext = "[GetIllustration( 'character_private' )]"
 
@@ -778,14 +799,14 @@ types harem_types {
 				item = {
 					widget = {
 						datacontext = "[Scope.GetCharacter]"
-						size = { 300 316 }
+						size = { 300 280 }
 
 						hp_harem_sprite = {
 							# The body camera leaves about a fifth of the frame above the head: that part is lifted
 							# out of the banner, so the head sits near the top and the figure shows from the knees up
 							parentanchor = top|left
-							position = { -20 -86 }
-							blockoverride "sprite_size" { size = { 330 453 } }
+							position = { -12 -84 }
+							blockoverride "sprite_size" { size = { 290 398 } }
 							blockoverride "sprite_texture"
 							{
 								portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
@@ -836,8 +857,8 @@ types harem_types {
 			# Right: the title, the harem at a glance, and Visit
 			vbox = {
 				layoutpolicy_vertical = expanding
-				margin_top = 14
-				margin_bottom = 14
+				margin_top = 12
+				margin_bottom = 10
 				spacing = 6
 
 				text_single = {
@@ -935,6 +956,28 @@ types harem_types {
 			block "stat_value" {}
 			align = nobaseline
 			default_format = "#high"
+		}
+	}
+
+	### A recruitment decision as a button, in the vanilla style (like Recruit for a Court Position), with its own picture
+	type hp_harem_recruit_button = button_decision_entry {
+		visible = "[Decision.IsShownForPlayer]"
+		layoutpolicy_horizontal = expanding
+		onclick = "[CloseGameView( 'factions_window' )]"
+		onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
+
+		blockoverride "button_size"
+		{
+			size = { 0 45 }
+		}
+		blockoverride "decision_texture_icon"
+		{
+			block "recruit_picture" {}
+		}
+		blockoverride "decision_texture_highlight"
+		{
+			block "recruit_picture" {}
 		}
 	}
 
