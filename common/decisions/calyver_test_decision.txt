@@ -249,3 +249,299 @@ test_rite_doctrine_decision = {
 
 	ai_check_interval = 0
 }
+
+# Debug: pick a spouse and drop their favor one level (calyver_favor_huge_loss_effect)
+test_reduce_spouse_favor_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_spouse = { has_variable = favor }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_spouse = {
+					limit = { has_variable = favor }
+					add_to_list = item_list
+				}
+			}
+		}
+
+		default_item = {
+			scope:actor = {
+				ordered_spouse = {
+					limit = { has_variable = favor }
+					order_by = var:favor
+					save_scope_as = selected_item
+				}
+			}
+		}
+
+		ai_select_item = {
+			scope:actor = {
+				random_spouse = {
+					limit = { has_variable = favor }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:selected_item ?= {
+			calyver_favor_huge_loss_effect = yes
+			if = {
+				limit = { var:favor < 0 }
+				set_variable = {
+					name = favor
+					value = 0
+				}
+			}
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Debug: pick a concubine and drop their favor one level (calyver_favor_huge_loss_effect)
+test_reduce_concubine_favor_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_concubine = { has_variable = favor }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_concubine = {
+					limit = { has_variable = favor }
+					add_to_list = item_list
+				}
+			}
+		}
+
+		default_item = {
+			scope:actor = {
+				ordered_concubine = {
+					limit = { has_variable = favor }
+					order_by = var:favor
+					save_scope_as = selected_item
+				}
+			}
+		}
+
+		ai_select_item = {
+			scope:actor = {
+				random_concubine = {
+					limit = { has_variable = favor }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:selected_item ?= {
+			calyver_favor_huge_loss_effect = yes
+			if = {
+				limit = { var:favor < 0 }
+				set_variable = {
+					name = favor
+					value = 0
+				}
+			}
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Debug: male-dominated, female-dominated or equal: the realm's gender law and the rite's gender doctrine together
+test_gender_dominance_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		is_landed = yes
+	}
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		item = {
+			value = test_gender_male
+			is_shown = {
+				NAND = {
+					has_realm_law = male_preference_law
+					rite = { rite_has_doctrine = doctrine_gender_male_dominated }
+				}
+			}
+			current_description = test_gender_male_decision_desc
+			localization = test_gender_male_decision
+			icon = "gfx/interface/icons/marriage.dds"
+			ai_chance = { value = 0 }
+		}
+		item = {
+			value = test_gender_female
+			is_shown = {
+				NAND = {
+					has_realm_law = female_preference_law
+					rite = { rite_has_doctrine = doctrine_gender_female_dominated }
+				}
+			}
+			current_description = test_gender_female_decision_desc
+			localization = test_gender_female_decision
+			icon = "gfx/interface/icons/marriage.dds"
+			ai_chance = { value = 0 }
+		}
+		item = {
+			value = test_gender_equal
+			is_shown = {
+				NAND = {
+					has_realm_law = equal_law
+					rite = { rite_has_doctrine = doctrine_gender_equal }
+				}
+			}
+			current_description = test_gender_equal_decision_desc
+			localization = test_gender_equal_decision
+			icon = "gfx/interface/icons/marriage.dds"
+			ai_chance = { value = 0 }
+		}
+	}
+
+	effect = {
+		switch = {
+			trigger = yes
+			scope:test_gender_male = {
+				add_realm_law_skip_effects = male_preference_law
+				rite = { change_rite_doctrine = doctrine_gender_male_dominated }
+			}
+			scope:test_gender_female = {
+				add_realm_law_skip_effects = female_preference_law
+				rite = { change_rite_doctrine = doctrine_gender_female_dominated }
+			}
+			scope:test_gender_equal = {
+				add_realm_law_skip_effects = equal_law
+				rite = { change_rite_doctrine = doctrine_gender_equal }
+			}
+			fallback = {
+				error_log = "No valid gender dominance selected!"
+			}
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Debug: concubine and spouse limits, the most and the Islamic usual (three concubines, four wives)
+test_concubines_max_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		NOT = { rite = { rite_has_doctrine = doctrine_concubines_130 } }
+	}
+
+	effect = {
+		rite = { change_rite_doctrine = doctrine_concubines_130 }
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+test_concubines_three_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		NOT = { rite = { rite_has_doctrine = doctrine_concubines_3 } }
+	}
+
+	effect = {
+		rite = { change_rite_doctrine = doctrine_concubines_3 }
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+test_spouses_max_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		NOT = { rite = { rite_has_doctrine = doctrine_polygamy_100 } }
+	}
+
+	effect = {
+		rite = { change_rite_doctrine = doctrine_polygamy_100 }
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+test_spouses_four_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		NOT = { rite = { rite_has_doctrine = doctrine_polygamy_4 } }
+	}
+
+	effect = {
+		rite = { change_rite_doctrine = doctrine_polygamy_4 }
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
