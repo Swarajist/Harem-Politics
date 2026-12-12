@@ -143,10 +143,15 @@ hp_harem_spouse_order_key = {
 	}
 }
 
-# Root = a relative in the household of scope:harem_liege. Mother, then aunts, sisters and daughters; eldest first.
+# Root = a relative in the household of scope:harem_liege. A parent, then aunts or uncles, siblings, grown
+# children, and the children before puberty last; eldest first.
 hp_harem_relative_key = {
 	value = age
 	if = {
+		limit = { calyver_harem_before_puberty_trigger = yes }
+		add = 0
+	}
+	else_if = {
 		limit = { is_parent_of = scope:harem_liege }
 		add = 4000
 	}

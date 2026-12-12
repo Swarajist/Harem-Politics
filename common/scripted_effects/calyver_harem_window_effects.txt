@@ -1536,6 +1536,28 @@ calyver_update_harem_panel_effect = {
 			}
 		}
 	}
+	# A keeper under age lives in the household too
+	if = {
+		limit = { is_adult = no }
+		set_variable = {
+			name = hp_harem_relative
+			value = scope:harem_liege
+		}
+		add_to_variable_list = {
+			name = hp_harem_relative_list
+			target = this
+		}
+	}
+
+	# Visiting: blocked by anything but the cooldown (the window counts the cooldown down itself)
+	if = {
+		limit = { calyver_harem_visit_blocked_trigger = yes }
+		set_variable = hp_visit_blocked
+	}
+	else_if = {
+		limit = { has_variable = hp_visit_blocked }
+		remove_variable = hp_visit_blocked
+	}
 
 	# Hierarchy rows: the four most favored spouses (the Head of the Harem aside), then the four most favored concubines
 	clear_variable_list = hp_harem_spouse_list

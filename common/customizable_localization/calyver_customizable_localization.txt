@@ -2103,3 +2103,33 @@ hp_harem_concubines_heading = {
 		localization_key = HP_HAREM_CONCUBINES_PLAIN
 	}
 }
+
+# Root = a ruler. Their realm's gender law
+hp_gender_law = {
+	type = character
+
+	text = {
+		trigger = { has_realm_law = male_only_law }
+		localization_key = male_only_law
+	}
+	text = {
+		trigger = { has_realm_law = male_preference_law }
+		localization_key = male_preference_law
+	}
+	text = {
+		trigger = { has_realm_law = female_only_law }
+		localization_key = female_only_law
+	}
+	text = {
+		trigger = { has_realm_law = female_preference_law }
+		localization_key = female_preference_law
+	}
+	text = {
+		trigger = { has_realm_law = equal_law }
+		localization_key = equal_law
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_HAREM_NO_GENDER_LAW
+	}
+}

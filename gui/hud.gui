@@ -567,6 +567,15 @@ widget = {
 						onclick = "[OpenGameView( 'factions_window' )]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "[SelectLocalization( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_BUTTON_TT', 'HP_HAREM_BUTTON_LOCKED_TT' )]"
+
+						# Too few consorts at court to visit the harem
+						icon = {
+							position = { -5 0 }
+							size = { 25 25 }
+							visible = "[GetScriptedGui( 'hp_harem_understaffed' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							texture = "gfx/interface/icons/symbols/icon_warning.dds"
+							tooltip = "HP_HAREM_UNDERSTAFFED_TT"
+						}
 					}
 				}
 
@@ -581,6 +590,15 @@ widget = {
 						onclick = "[CloseGameView( 'factions_window' )]"
 						onclick = "[GetScriptedGui( 'hp_close_harem_window' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_HAREM_BUTTON_TT"
+
+						# Too few consorts at court to visit the harem
+						icon = {
+							position = { -5 0 }
+							size = { 25 25 }
+							visible = "[GetScriptedGui( 'hp_harem_understaffed' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							texture = "gfx/interface/icons/symbols/icon_warning.dds"
+							tooltip = "HP_HAREM_UNDERSTAFFED_TT"
+						}
 					}
 				}
 

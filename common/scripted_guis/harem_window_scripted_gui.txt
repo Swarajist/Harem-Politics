@@ -109,3 +109,18 @@ hp_harem_dress = {
 		calyver_harem_dress_effect = yes
 	}
 }
+
+# The sidebar button's warning: a harem, but too few consorts at court to visit it
+hp_harem_understaffed = {
+	scope = character
+	is_shown = {
+		calyver_can_see_harem_window_trigger = yes
+		is_adult = yes
+		NOT = {
+			any_consort = {
+				is_courtier_of = root
+				count >= 3
+			}
+		}
+	}
+}

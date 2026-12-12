@@ -330,13 +330,6 @@ calyver_can_see_harem_window_trigger = {
 }
 calyver_can_open_harem_window_trigger = {
 	calyver_can_see_harem_window_trigger = yes
-	custom_tooltip = {
-		text = grand_consort_tasks_consort_limit_tooltip
-		any_consort = {
-			is_courtier_of = root
-			count >= 3
-		}
-	}
 }
 
 # Root = a figure on the Harem window's stage. No figure placed before them holds pose POSE.
@@ -383,28 +376,74 @@ calyver_harem_not_leaving_trigger = {
 	}
 }
 
-# Root = a courtier of scope:harem_liege. Family living in the harem: a parent, an aunt or uncle, a sibling or a
-# child, of the harem's sex (the sex opposite the keeper's: women for a man's harem, men for a woman's), past
-# puberty (10 for women, 12 for men), unmarried and no one's concubine. One who marries leaves the household (a
-# consort of the keeper is listed as a consort instead).
+# Root = a courtier of scope:harem_liege. Family living in the harem, unmarried and no one's concubine: the keeper's
+# children and siblings before puberty (10 for girls, 12 for boys), and, past it, a parent, an aunt or uncle, a
+# sibling or a child of the harem's sex (the sex opposite the keeper's: women for a man's harem, men for a woman's).
+# One who marries leaves the household (a consort of the keeper is listed as a consort instead).
 calyver_harem_household_relative_trigger = {
-	trigger_if = {
-		limit = { scope:harem_liege = { is_female = no } }
-		is_female = yes
-		age >= 10
-	}
-	trigger_else = {
-		is_female = no
-		age >= 12
-	}
 	is_married = no
 	is_concubine = no
 	NOT = { this = scope:harem_liege }
 	NOT = { is_consort_of = scope:harem_liege }
 	OR = {
-		is_parent_of = scope:harem_liege
-		is_uncle_or_aunt_of = scope:harem_liege
-		is_sibling_of = scope:harem_liege
-		is_child_of = scope:harem_liege
+		AND = {
+			calyver_harem_before_puberty_trigger = yes
+			OR = {
+				is_child_of = scope:harem_liege
+				is_sibling_of = scope:harem_liege
+			}
+		}
+		AND = {
+			trigger_if = {
+				limit = { scope:harem_liege = { is_female = no } }
+				is_female = yes
+			}
+			trigger_else = {
+				is_female = no
+			}
+			calyver_harem_before_puberty_trigger = no
+			OR = {
+				is_parent_of = scope:harem_liege
+				is_uncle_or_aunt_of = scope:harem_liege
+				is_sibling_of = scope:harem_liege
+				is_child_of = scope:harem_liege
+			}
+		}
+	}
+}
+
+# Root = a character. Not yet of age to join a harem: under 10 for girls, 12 for boys.
+calyver_harem_before_puberty_trigger = {
+	trigger_if = {
+		limit = { is_female = yes }
+		age < 10
+	}
+	trigger_else = {
+		age < 12
+	}
+}
+
+# Root = scope:harem_liege, the keeper. Everything that keeps them from visiting their harem, the cooldown aside.
+calyver_harem_visit_blocked_trigger = {
+	OR = {
+		has_trait_with_flag = illness
+		has_variable = flag_is_visiting_harem
+		is_available = no
+		has_character_modifier = isolating_modifier
+		NOT = {
+			any_consort = {
+				is_courtier_of = scope:harem_liege
+				is_available_healthy_adult = yes
+				trigger_if = {
+					limit = { is_travelling = yes }
+					current_travel_plan = { travel_plan_owner = scope:harem_liege }
+				}
+				trigger_else = {
+					scope:harem_liege = { exists = location }
+					location ?= scope:harem_liege.location
+				}
+				count >= 3
+			}
+		}
 	}
 }

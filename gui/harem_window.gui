@@ -76,7 +76,7 @@ window = {
 					# Undress the consorts on the Hierarchy stage (vanilla's is_naked, which follows the game's
 					# nudity setting); they dress again on leaving the tab or the window. Off with the Undress game rule.
 					button_checkbox = {
-						visible = "[And( GetScriptedGui('hp_harem_toggle_undress').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ) )]"
+						visible = "[And( GetScriptedGui('hp_harem_toggle_undress').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), GetPlayer.IsAdult ) )]"
 						parentanchor = left|vcenter
 						position = { 14 0 }
 						size = { 26 26 }
@@ -103,8 +103,11 @@ window = {
 					button_tab = {
 						onclick = "[GetVariableSystem.Clear( 'hp_harem_tab' )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						down = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
-						alwaystransparent = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
+						down = "[And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), GetPlayer.IsAdult )]"
+						alwaystransparent = "[And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), GetPlayer.IsAdult )]"
+						enabled = "[GetPlayer.IsAdult]"
+						tooltip = "HP_HAREM_HIERARCHY_UNDERAGE_TT"
+						tooltip_visible = "[Not( GetPlayer.IsAdult )]"
 						shortcut = "tab_1"
 
 						blockoverride "tab_label"
@@ -118,8 +121,8 @@ window = {
 						onclick = "[GetVariableSystem.Set( 'hp_harem_tab', 'consorts' )]"
 						onclick = "[GetScriptedGui('hp_harem_dress').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						down = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
-						alwaystransparent = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
+						down = "[Or( GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' ), And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), Not( GetPlayer.IsAdult ) ) )]"
+						alwaystransparent = "[Or( GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' ), And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), Not( GetPlayer.IsAdult ) ) )]"
 						shortcut = "tab_2"
 
 						blockoverride "tab_label"
@@ -148,7 +151,7 @@ window = {
 				### Hierarchy: a stage. The spouses, then the concubines, as live figures; the rest of the household as portraits.
 				# Only the favor icon is shown; hovering a figure gives the usual character tooltip.
 				scrollbox = {
-					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_tab' ) )]"
+					visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), GetPlayer.IsAdult )]"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
 					using = Animation_Tab_Switch
@@ -383,7 +386,7 @@ window = {
 
 				### Consorts
 				vbox = {
-					visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
+					visible = "[Or( GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' ), And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), Not( GetPlayer.IsAdult ) ) )]"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
 					using = Animation_Tab_Switch
@@ -692,7 +695,7 @@ window = {
 				### Footer (Consorts tab): bring new brides and concubines into the harem. A decision not open to the
 				### player stays, greyed out, its tooltip saying what it needs.
 				hbox = {
-					visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
+					visible = "[Or( GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' ), And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), Not( GetPlayer.IsAdult ) ) )]"
 					layoutpolicy_horizontal = expanding
 					margin_top = 6
 					spacing = 8
@@ -798,16 +801,17 @@ types harem_types {
 							blockoverride "sprite_label" {}
 						}
 
-						# Shade under the name plate
+						# A soft shade behind the name and rank only
 						icon = {
-							parentanchor = bottom|left
-							size = { 100% 96 }
+							parentanchor = bottom|hcenter
+							position = { -62 4 }
+							size = { 230 70 }
 							texture = "gfx/interface/colors/black.dds"
-							alpha = 0.7
+							alpha = 0.75
 							alwaystransparent = yes
 
 							modify_texture = {
-								texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
+								texture = "gfx/interface/component_masks/mask_fade_circle.dds"
 								blend_mode = alphamultiply
 							}
 						}
@@ -878,6 +882,10 @@ types harem_types {
 						size = { 186 0 }
 					}
 					hp_harem_stat = {
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_GENDER_LAW" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_GENDER_LAW_VALUE" }
+					}
+					hp_harem_stat = {
 						blockoverride "stat_label" { text = "HP_HAREM_STAT_SPOUSES" }
 						blockoverride "stat_value" { text = "HP_HAREM_STAT_SPOUSES_VALUE" }
 					}
@@ -911,9 +919,9 @@ types harem_types {
 						onclick = "[CloseGameView( 'factions_window' )]"
 						onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						enabled = "[Not( GetPlayer.MakeScope.Var('cant_visit_harem').IsSet )]"
-						tooltip = "cant_visit_harem_tooltip"
-						tooltip_visible = "[GetPlayer.MakeScope.Var('cant_visit_harem').IsSet]"
+						enabled = "[Not( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet ) )]"
+						tooltip = "[SelectLocalization( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, 'HP_HAREM_VISIT_COOLDOWN_TT', 'HP_HAREM_VISIT_BLOCKED_TT' )]"
+						tooltip_visible = "[Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet )]"
 					}
 
 					button_checkbox = {
@@ -1066,10 +1074,15 @@ types harem_types {
 			texture = "gfx/interface/colors/white.dds"
 			color = { 0.40 0.40 0.42 0.16 }
 		}
-		background = { # Family: mother, aunts, sisters, daughters
-			visible = "[Character.MakeScope.Var('hp_harem_relative').IsSet]"
+		background = { # Family, women and girls
+			visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Character.IsFemale )]"
 			texture = "gfx/interface/colors/white.dds"
 			color = { 0.92 0.76 0.22 0.22 }
+		}
+		background = { # Family, men and boys
+			visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsFemale ) )]"
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.30 0.55 0.92 0.22 }
 		}
 
 		hbox = {
@@ -1103,7 +1116,12 @@ types harem_types {
 						max_width = 200
 					}
 					text_single = {
-						visible = "[Character.MakeScope.Var('hp_harem_relative').IsSet]"
+						visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Character.IsLocalPlayer )]"
+						text = "HP_HAREM_YOU"
+						default_format = "#low"
+					}
+					text_single = {
+						visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsLocalPlayer ) )]"
 						text = "[Character.GetRelationToString( GetPlayer )]"
 						default_format = "#low"
 						max_width = 200
