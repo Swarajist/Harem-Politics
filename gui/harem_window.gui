@@ -739,6 +739,7 @@ types harem_types {
 	type hp_harem_banner = widget {
 		layoutpolicy_horizontal = expanding
 		size = { 0 316 }
+		scissor = yes
 		datacontext = "[GetIllustration( 'character_private' )]"
 
 		background = {
@@ -768,7 +769,8 @@ types harem_types {
 			margin_right = 16
 			spacing = 8
 
-			# Head of the Harem: the figure standing on the floor, their rank across it
+			# Head of the Harem: a large figure framed from the knees up (the banner clips the rest),
+			# their name, favor and rank across the lower part
 			vbox = {
 				layoutpolicy_vertical = expanding
 				datamodel = "[GetPlayer.MakeScope.GetList('harem_head_list')]"
@@ -776,11 +778,12 @@ types harem_types {
 				item = {
 					widget = {
 						datacontext = "[Scope.GetCharacter]"
-						size = { 244 316 }
+						size = { 300 316 }
 
 						hp_harem_sprite = {
-							parentanchor = bottom|left
-							blockoverride "sprite_size" { size = { 230 316 } }
+							parentanchor = top|left
+							position = { -12 4 }
+							blockoverride "sprite_size" { size = { 290 398 } }
 							blockoverride "sprite_texture"
 							{
 								portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
@@ -788,12 +791,38 @@ types harem_types {
 							blockoverride "sprite_label" {}
 						}
 
-						text_single = {
-							parentanchor = bottom|hcenter
-							position = { -7 -18 }
-							text = "[Character.Custom('consort_rank_localization')]"
-							using = Font_Size_Medium
-							max_width = 220
+						# Shade under the name plate
+						icon = {
+							parentanchor = bottom|left
+							size = { 100% 118 }
+							texture = "gfx/interface/colors/black.dds"
+							alpha = 0.8
+							alwaystransparent = yes
+
+							modify_texture = {
+								texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
+								blend_mode = alphamultiply
+							}
+						}
+
+						vbox = {
+							parentanchor = bottom|left
+							position = { 16 -12 }
+							spacing = 1
+
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "HP_HAREM_FIGURE_LABEL"
+								using = Font_Size_Big
+								max_width = 270
+							}
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "[Character.Custom('consort_rank_localization')]"
+								default_format = "#T"
+								using = Font_Size_Medium
+								max_width = 270
+							}
 						}
 					}
 				}
@@ -812,7 +841,7 @@ types harem_types {
 				layoutpolicy_vertical = expanding
 				margin_top = 14
 				margin_bottom = 14
-				spacing = 3
+				spacing = 6
 
 				text_single = {
 					visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_head_list') ) )]"
@@ -820,28 +849,49 @@ types harem_types {
 					default_format = "#T"
 					using = Font_Size_Big
 				}
+				icon = {
+					size = { 206 2 }
+					texture = "gfx/interface/colors/white.dds"
+					color = { 0.79 0.65 0.36 0.6 }
+
+					modify_texture = {
+						texture = "gfx/interface/component_masks/mask_fade_horizontal_middle.dds"
+						blend_mode = alphamultiply
+					}
+				}
 
 				expand = {}
 
-				widget = {
-					size = { 206 0 }
-				}
-				hp_harem_stat = {
-					blockoverride "stat_label" { text = "HP_HAREM_STAT_SPOUSES" }
-					blockoverride "stat_value" { text = "HP_HAREM_STAT_SPOUSES_VALUE" }
-				}
-				hp_harem_stat = {
-					visible = "[GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' )]"
-					blockoverride "stat_label" { text = "HP_HAREM_STAT_CONCUBINES" }
-					blockoverride "stat_value" { text = "HP_HAREM_STAT_CONCUBINES_VALUE" }
-				}
-				hp_harem_stat = {
-					blockoverride "stat_label" { text = "HP_HAREM_STAT_CHILDREN" }
-					blockoverride "stat_value" { text = "HP_HAREM_STAT_CHILDREN_VALUE" }
-				}
-				hp_harem_stat = {
-					blockoverride "stat_label" { text = "HP_HAREM_STAT_VISIT" }
-					blockoverride "stat_value" { text = "HP_HAREM_STAT_VISIT_VALUE" }
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 10 6 }
+					spacing = 2
+
+					background = {
+						using = Background_Area_Dark
+						alpha = 0.85
+					}
+
+					widget = {
+						size = { 186 0 }
+					}
+					hp_harem_stat = {
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_SPOUSES" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_SPOUSES_VALUE" }
+					}
+					hp_harem_stat = {
+						visible = "[GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' )]"
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_CONCUBINES" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_CONCUBINES_VALUE" }
+					}
+					hp_harem_stat = {
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_CHILDREN" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_CHILDREN_VALUE" }
+					}
+					hp_harem_stat = {
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_VISIT" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_VISIT_VALUE" }
+					}
 				}
 
 				expand = {}
@@ -853,7 +903,8 @@ types harem_types {
 
 					button_primary = {
 						name = "harem_visit_button"
-						size = { 160 36 }
+						layoutpolicy_horizontal = expanding
+						size = { 0 36 }
 						text = "HP_HAREM_VISIT_BUTTON"
 						onclick = "[CloseGameView( 'factions_window' )]"
 						onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -862,8 +913,6 @@ types harem_types {
 						tooltip = "cant_visit_harem_tooltip"
 						tooltip_visible = "[GetPlayer.MakeScope.Var('cant_visit_harem').IsSet]"
 					}
-
-					expand = {}
 
 					button_checkbox = {
 						size = { 28 28 }
@@ -878,12 +927,7 @@ types harem_types {
 
 	type hp_harem_stat = hbox {
 		layoutpolicy_horizontal = expanding
-		margin = { 8 3 }
-
-		background = {
-			using = Background_Area_Dark
-			alpha = 0.85
-		}
+		margin = { 2 3 }
 
 		text_single = {
 			block "stat_label" {}
