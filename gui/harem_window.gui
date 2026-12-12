@@ -781,9 +781,11 @@ types harem_types {
 						size = { 300 316 }
 
 						hp_harem_sprite = {
+							# The body camera leaves about a fifth of the frame above the head: that part is lifted
+							# out of the banner, so the head sits near the top and the figure shows from the knees up
 							parentanchor = top|left
-							position = { -12 4 }
-							blockoverride "sprite_size" { size = { 290 398 } }
+							position = { -20 -86 }
+							blockoverride "sprite_size" { size = { 330 453 } }
 							blockoverride "sprite_texture"
 							{
 								portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
@@ -794,9 +796,9 @@ types harem_types {
 						# Shade under the name plate
 						icon = {
 							parentanchor = bottom|left
-							size = { 100% 118 }
+							size = { 100% 96 }
 							texture = "gfx/interface/colors/black.dds"
-							alpha = 0.8
+							alpha = 0.7
 							alwaystransparent = yes
 
 							modify_texture = {
@@ -805,24 +807,19 @@ types harem_types {
 							}
 						}
 
-						vbox = {
-							parentanchor = bottom|left
-							position = { 16 -12 }
-							spacing = 1
-
-							text_single = {
-								layoutpolicy_horizontal = expanding
-								text = "HP_HAREM_FIGURE_LABEL"
-								using = Font_Size_Big
-								max_width = 270
-							}
-							text_single = {
-								layoutpolicy_horizontal = expanding
-								text = "[Character.Custom('consort_rank_localization')]"
-								default_format = "#T"
-								using = Font_Size_Medium
-								max_width = 270
-							}
+						text_single = {
+							parentanchor = bottom|hcenter
+							position = { -6 -40 }
+							text = "HP_HAREM_FIGURE_LABEL"
+							using = Font_Size_Big
+							max_width = 280
+						}
+						text_single = {
+							parentanchor = bottom|hcenter
+							position = { -6 -16 }
+							text = "[Character.Custom('consort_rank_localization')]"
+							using = Font_Size_Medium
+							max_width = 280
 						}
 					}
 				}
