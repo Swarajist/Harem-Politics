@@ -115,3 +115,5 @@
  HP_ISLAMIC_HAREM: "Islamic Harem"
  HP_FIND_CONCUBINE: "Find [concubine|E]"
  HP_HAREM_VISIT_BUTTON: "Visit"
+ HP_HAREM_RECRUIT_BRIDES_UNAVAILABLE: "#T [GetDecisionWithKey('bride_show_decision').GetTitleForPlayer]#!\nNot open to you. A bride show needs:\n• a [faith|E] other than Islam (a Muslim ruler takes wives by marriage)\n• a duchy or higher title\n• a [faith|E] or [culture|E] that keeps harems\n• a gender law that favors your sex"
+ HP_HAREM_RECRUIT_CONCUBINES_UNAVAILABLE: "#T [GetDecisionWithKey('basic_recruit_concubines_decision').GetTitleForPlayer]#!\nNot open to you. Recruiting [concubines|E] needs:\n• a [faith|E] that allows [concubines|E]\n• a county or higher title\n• a gender law that favors your sex\n• as a Muslim: a province of another [faith|E] in or beside your realm\n• otherwise: to be an administrative vassal, or a ceremonial regent"

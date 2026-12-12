@@ -217,20 +217,40 @@ window = {
 								}
 							}
 
-							# First rank: the spouses, four large figures to a row, drawn wider than their seats so they stand close
+							# First rank: the spouses, four large figures to a row, drawn wider than their seats so they stand close; empty, a single silhouette; filled, a + at the end of the row
 							hp_harem_section = {
-								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GreaterThan_int32( Max_int32( '(int32)0', Min_int32( Subtract_int32( '(int32)4', GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_spouses').GetValue ) ) ) ), '(int32)0' ) )]"
+								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)0' ) )]"
 								blockoverride "section_text" { text = "HP_HAREM_SECTION_FIRST_RANK" }
 							}
 							hp_harem_stage = {
-								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GreaterThan_int32( Max_int32( '(int32)0', Min_int32( Subtract_int32( '(int32)4', GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_spouses').GetValue ) ) ) ), '(int32)0' ) )]"
+								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)0' ) )]"
 
 								blockoverride "stage_content"
 								{
 									vbox = {
-										# Up to 4: one centered row, empty seats offering to fill them
+										# No one yet: one empty figure, which offers to fill the rank
+										widget = {
+											visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') )]"
+											size = { 126 304 }
+
+											hp_harem_find_slot = {
+												parentanchor = top|hcenter
+												position = { 0 64 }
+												blockoverride "slot_size" { size = { 150 206 } }
+												blockoverride "slot_click"
+												{
+													onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
+													enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' ) )]"
+													tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
+												}
+												blockoverride "slot_icon" { visible = no }
+												blockoverride "slot_text" { visible = no }
+											}
+										}
+
+										# Up to 4: one centered row
 										hbox = {
-											visible = "[Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), '(int32)4' ) )]"
+											visible = "[And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), '(int32)4' ) ) )]"
 											spacing = 2
 
 											hbox = {
@@ -239,7 +259,7 @@ window = {
 
 												item = {
 													widget = {
-														size = { 132 304 }
+														size = { 126 304 }
 
 														hp_harem_sprite = {
 															datacontext = "[Scope.GetCharacter]"
@@ -250,70 +270,88 @@ window = {
 												}
 											}
 
-											hbox = {
-												visible = "[GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' )]"
-												spacing = 2
-												datamodel = "[GetNullCharacterDataModel( Max_int32( '(int32)0', Min_int32( Subtract_int32( '(int32)4', GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_spouses').GetValue ) ) ) ) )]"
+											hp_harem_add_button = {
+													visible = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_spouses').GetValue ) ), '(int32)0' ) )]"
+													blockoverride "add_click"
+													{
+														onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
+														enabled = "[GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' )]"
+														tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
+													}
+												}
+										}
+
+										# More than 4 (some game rules allow it): rows of 4, the + after them
+										hbox = {
+											visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), '(int32)4' )]"
+											spacing = 2
+
+											dynamicgridbox = {
+												datamodel_wrap = 4
+												flipdirection = yes
+												datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_spouse_list')]"
 
 												item = {
 													widget = {
-														size = { 132 304 }
+														size = { 126 304 }
 
-														hp_harem_find_slot = {
+														hp_harem_sprite = {
+															datacontext = "[Scope.GetCharacter]"
 															parentanchor = top|hcenter
-															position = { 0 64 }
-															blockoverride "slot_size" { size = { 150 206 } }
-															blockoverride "slot_click"
-															{
-																onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
-																enabled = "[GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' )]"
-																tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
-															}
-															blockoverride "slot_icon" { texture = "gfx/interface/icons/character_interactions/icon_marriage.dds" }
-															blockoverride "slot_text" { text = "FIND_SPOUSE" }
+															blockoverride "sprite_size" { size = { 196 270 } }
 														}
 													}
 												}
 											}
-										}
 
-										# More than 4 (some game rules allow it): rows of 4
-										dynamicgridbox = {
-											visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), '(int32)4' )]"
-											datamodel_wrap = 4
-											flipdirection = yes
-											datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_spouse_list')]"
-
-											item = {
-												widget = {
-													size = { 132 304 }
-
-													hp_harem_sprite = {
-														datacontext = "[Scope.GetCharacter]"
-														parentanchor = top|hcenter
-														blockoverride "sprite_size" { size = { 196 270 } }
+											hp_harem_add_button = {
+													visible = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_spouses').GetValue ) ), '(int32)0' ) )]"
+													blockoverride "add_click"
+													{
+														onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
+														enabled = "[GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' )]"
+														tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
 													}
 												}
-											}
 										}
 									}
 								}
 							}
 
-							# Second rank: the concubines, three to a row
+							# Second rank: the concubines, three to a row; empty, a single silhouette; filled, a + at the end of the row
 							hp_harem_section = {
-								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GreaterThan_int32( Max_int32( '(int32)0', Min_int32( Subtract_int32( '(int32)3', GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_concubines').GetValue ) ) ) ), '(int32)0' ) )]"
+								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) )]"
 								blockoverride "section_text" { text = "HP_HAREM_SECTION_SECOND_RANK" }
 							}
 							hp_harem_stage = {
-								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GreaterThan_int32( Max_int32( '(int32)0', Min_int32( Subtract_int32( '(int32)3', GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_concubines').GetValue ) ) ) ), '(int32)0' ) )]"
+								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) )]"
 
 								blockoverride "stage_content"
 								{
 									vbox = {
-										# Up to 3: one centered row, empty seats offering to fill them
+										# No one yet: one empty figure, which offers to fill the rank
+										widget = {
+											visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') )]"
+											size = { 166 264 }
+
+											hp_harem_find_slot = {
+												parentanchor = top|hcenter
+												position = { 0 50 }
+												blockoverride "slot_size" { size = { 132 182 } }
+												blockoverride "slot_click"
+												{
+													onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
+													enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'find_concubine' ), GetPlayer.IsPlayerInteractionValid( 'find_concubine' ) )]"
+													tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'find_concubine' )]"
+												}
+												blockoverride "slot_icon" { visible = no }
+												blockoverride "slot_text" { visible = no }
+											}
+										}
+
+										# Up to 3: one centered row
 										hbox = {
-											visible = "[Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ), '(int32)3' ) )]"
+											visible = "[And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), Not( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ), '(int32)3' ) ) )]"
 											spacing = 2
 
 											hbox = {
@@ -322,7 +360,7 @@ window = {
 
 												item = {
 													widget = {
-														size = { 172 264 }
+														size = { 166 264 }
 
 														hp_harem_sprite = {
 															datacontext = "[Scope.GetCharacter]"
@@ -333,51 +371,49 @@ window = {
 												}
 											}
 
-											hbox = {
-												visible = "[GetPlayer.IsPlayerInteractionShown( 'find_concubine' )]"
-												spacing = 2
-												datamodel = "[GetNullCharacterDataModel( Max_int32( '(int32)0', Min_int32( Subtract_int32( '(int32)3', GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_concubines').GetValue ) ) ) ) )]"
+											hp_harem_add_button = {
+													visible = "[And( GetPlayer.IsPlayerInteractionShown( 'find_concubine' ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_concubines').GetValue ) ), '(int32)0' ) )]"
+													blockoverride "add_click"
+													{
+														onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
+														enabled = "[GetPlayer.IsPlayerInteractionValid( 'find_concubine' )]"
+														tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'find_concubine' )]"
+													}
+												}
+										}
+
+										# More than 3 (some game rules allow it): rows of 3, the + after them
+										hbox = {
+											visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ), '(int32)3' )]"
+											spacing = 2
+
+											dynamicgridbox = {
+												datamodel_wrap = 3
+												flipdirection = yes
+												datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_concubine_list')]"
 
 												item = {
 													widget = {
-														size = { 172 264 }
+														size = { 166 264 }
 
-														hp_harem_find_slot = {
+														hp_harem_sprite = {
+															datacontext = "[Scope.GetCharacter]"
 															parentanchor = top|hcenter
-															position = { 0 50 }
-															blockoverride "slot_size" { size = { 132 182 } }
-															blockoverride "slot_click"
-															{
-																onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
-																enabled = "[GetPlayer.IsPlayerInteractionValid( 'find_concubine' )]"
-																tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'find_concubine' )]"
-															}
-															blockoverride "slot_icon" { texture = "gfx/interface/icons/memory_types/concubine_icon.dds" }
-															blockoverride "slot_text" { text = "HP_FIND_CONCUBINE" }
+															blockoverride "sprite_size" { size = { 168 232 } }
 														}
 													}
 												}
 											}
-										}
 
-										# More than 3 (some game rules allow it): rows of 3
-										dynamicgridbox = {
-											visible = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ), '(int32)3' )]"
-											datamodel_wrap = 3
-											flipdirection = yes
-											datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_concubine_list')]"
-
-											item = {
-												widget = {
-													size = { 172 264 }
-
-													hp_harem_sprite = {
-														datacontext = "[Scope.GetCharacter]"
-														parentanchor = top|hcenter
-														blockoverride "sprite_size" { size = { 168 232 } }
+											hp_harem_add_button = {
+													visible = "[And( GetPlayer.IsPlayerInteractionShown( 'find_concubine' ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_concubines').GetValue ) ), '(int32)0' ) )]"
+													blockoverride "add_click"
+													{
+														onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
+														enabled = "[GetPlayer.IsPlayerInteractionValid( 'find_concubine' )]"
+														tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'find_concubine' )]"
 													}
 												}
-											}
 										}
 									}
 								}
@@ -719,7 +755,8 @@ window = {
 					}
 				}
 
-				### Footer (Consorts tab): bring new brides and concubines into the harem
+				### Footer (Consorts tab): bring new brides and concubines into the harem. A decision not open to the
+				### player stays, greyed out, its tooltip saying what it needs.
 				hbox = {
 					visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' )]"
 					layoutpolicy_horizontal = expanding
@@ -730,12 +767,25 @@ window = {
 						datacontext = "[GetDecisionWithKey('bride_show_decision')]"
 						blockoverride "recruit_picture" { texture = "gfx/interface/illustrations/event_scenes/ep2_wedding_ceremony_mena.dds" }
 					}
+					hp_harem_recruit_unavailable = {
+						datacontext = "[GetDecisionWithKey('bride_show_decision')]"
+						visible = "[Not( Decision.IsShownForPlayer )]"
+						tooltip = "HP_HAREM_RECRUIT_BRIDES_UNAVAILABLE"
+						blockoverride "recruit_picture" { texture = "gfx/interface/illustrations/event_scenes/ep2_wedding_ceremony_mena.dds" }
+					}
+
 					hp_harem_recruit_button = {
 						datacontext = "[GetDecisionWithKey('recruit_royal_concubines_decision')]"
 						blockoverride "recruit_picture" { texture = "gfx/interface/illustrations/event_scenes/bp1_garden_mena_day.dds" }
 					}
 					hp_harem_recruit_button = {
 						datacontext = "[GetDecisionWithKey('basic_recruit_concubines_decision')]"
+						blockoverride "recruit_picture" { texture = "gfx/interface/illustrations/event_scenes/bp1_garden_mena_day.dds" }
+					}
+					hp_harem_recruit_unavailable = {
+						datacontext = "[GetDecisionWithKey('basic_recruit_concubines_decision')]"
+						visible = "[Not( Or( Decision.IsShownForPlayer, GetDecisionWithKey('recruit_royal_concubines_decision').IsShownForPlayer ) )]"
+						tooltip = "HP_HAREM_RECRUIT_CONCUBINES_UNAVAILABLE"
 						blockoverride "recruit_picture" { texture = "gfx/interface/illustrations/event_scenes/bp1_garden_mena_day.dds" }
 					}
 				}
@@ -805,8 +855,8 @@ types harem_types {
 							# The body camera leaves about a fifth of the frame above the head: that part is lifted
 							# out of the banner, so the head sits near the top and the figure shows from the knees up
 							parentanchor = top|left
-							position = { -12 -84 }
-							blockoverride "sprite_size" { size = { 290 398 } }
+							position = { 6 -76 }
+							blockoverride "sprite_size" { size = { 262 360 } }
 							blockoverride "sprite_texture"
 							{
 								portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
@@ -830,14 +880,14 @@ types harem_types {
 
 						text_single = {
 							parentanchor = bottom|hcenter
-							position = { -6 -40 }
+							position = { -12 -40 }
 							text = "HP_HAREM_FIGURE_LABEL"
 							using = Font_Size_Big
 							max_width = 280
 						}
 						text_single = {
 							parentanchor = bottom|hcenter
-							position = { -6 -16 }
+							position = { -12 -16 }
 							text = "[Character.Custom('consort_rank_localization')]"
 							using = Font_Size_Medium
 							max_width = 280
@@ -979,6 +1029,13 @@ types harem_types {
 		{
 			block "recruit_picture" {}
 		}
+	}
+
+	### The same, greyed out, for a decision the player is not offered
+	type hp_harem_recruit_unavailable = hp_harem_recruit_button {
+		enabled = no
+
+		blockoverride "tooltip_widget" {}
 	}
 
 	### Section title: gold text and a fading rule
@@ -1304,6 +1361,23 @@ types harem_types {
 				text = "HP_HAREM_FIGURE_LABEL"
 				using = Font_Size_Medium
 				}
+		}
+	}
+
+	### A square + at the end of a rank, offering to add to it
+	type hp_harem_add_button = widget {
+		size = { 34 220 }
+
+		button_standard = {
+			parentanchor = center
+			size = { 34 34 }
+			block "add_click" {}
+
+			button_plus = {
+				parentanchor = center
+				size = { 26 26 }
+				alwaystransparent = yes
+			}
 		}
 	}
 
