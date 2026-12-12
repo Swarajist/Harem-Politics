@@ -87,7 +87,7 @@
  HP_HAREM_CHILD_PARENT: "[SelectLocalization( GetPlayer.IsFemale, 'HP_HAREM_CHILD_FATHER', 'HP_HAREM_CHILD_MOTHER' )]"
  HP_HAREM_CHILD_MOTHER: "Mother: [Character.GetMother.GetShortUIName]"
  HP_HAREM_CHILD_FATHER: "Father: [Character.GetFather.GetShortUIName]"
- HP_HAREM_NOTIFY_VISIT: "Notify me when I can visit"
+ HP_HAREM_NOTIFY_VISIT: "Notify me when I can visit [GetPlayer.Custom('the_harem_lowercase_localization')]"
  HP_HAREM_FAVOR_AND_TEMPERAMENT: "[Character.Custom('hp_consort_favor_named')] $consort_temperament$"
  HP_HAREM_FAVOR_AND_TEMPERAMENT_SHORT: "[Character.Custom('consort_favor_level')] $consort_temperament$"
  HP_FAVOR_NAMED_1: "@forgotten_icon! [forgotten|E]"
@@ -114,3 +114,4 @@
  HP_HAREM_WINDOW_TITLE: "[GetPlayer.Custom('hp_harem_window_title')]"
  HP_ISLAMIC_HAREM: "Islamic Harem"
  HP_FIND_CONCUBINE: "Find [concubine|E]"
+ HP_HAREM_VISIT_BUTTON: "Visit"
