@@ -566,7 +566,7 @@ widget = {
 						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[OpenGameView( 'factions_window' )]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						tooltip = "[SelectLocalization( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_BUTTON_TT', 'HP_HAREM_BUTTON_LOCKED_TT' )]"
+						tooltip = "[SelectLocalization( GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_BUTTON_WARNING_TT', 'HP_HAREM_BUTTON_TT' )]"
 
 						# Too few spouses for the faith (the vanilla piety penalty)
 						icon = {
@@ -574,7 +574,7 @@ widget = {
 							size = { 25 25 }
 							visible = "[GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							texture = "gfx/interface/icons/symbols/icon_warning.dds"
-							tooltip = "HP_HAREM_TOO_FEW_SPOUSES_TT"
+							alwaystransparent = yes
 						}
 					}
 				}
@@ -589,7 +589,7 @@ widget = {
 						down = yes
 						onclick = "[CloseGameView( 'factions_window' )]"
 						onclick = "[GetScriptedGui( 'hp_close_harem_window' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						tooltip = "HP_HAREM_BUTTON_TT"
+						tooltip = "[SelectLocalization( GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_BUTTON_WARNING_TT', 'HP_HAREM_BUTTON_TT' )]"
 
 						# Too few spouses for the faith (the vanilla piety penalty)
 						icon = {
@@ -597,7 +597,7 @@ widget = {
 							size = { 25 25 }
 							visible = "[GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							texture = "gfx/interface/icons/symbols/icon_warning.dds"
-							tooltip = "HP_HAREM_TOO_FEW_SPOUSES_TT"
+							alwaystransparent = yes
 						}
 					}
 				}

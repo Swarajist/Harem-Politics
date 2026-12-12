@@ -1102,11 +1102,17 @@ types harem_types {
 				expand = {}
 				hbox = {
 					layoutpolicy_horizontal = expanding
+					spacing = 4
 					text_single = {
 						text = "[Character.GetFirstNameNoTooltip]"
 						using = Font_Size_Medium
-						max_width = 200
+						max_width = 150
 					}
+					hp_harem_childhood_trait = { datacontext = "[GetTrait( 'rowdy' )]" }
+					hp_harem_childhood_trait = { datacontext = "[GetTrait( 'charming' )]" }
+					hp_harem_childhood_trait = { datacontext = "[GetTrait( 'curious' )]" }
+					hp_harem_childhood_trait = { datacontext = "[GetTrait( 'pensive' )]" }
+					hp_harem_childhood_trait = { datacontext = "[GetTrait( 'bossy' )]" }
 					expand = {}
 				}
 				hbox = {
@@ -1115,7 +1121,7 @@ types harem_types {
 						visible = "[Not( Character.MakeScope.Var('hp_harem_relative').IsSet )]"
 						text = "[Character.Custom('consort_rank_localization')]"
 						default_format = "#low"
-						max_width = 200
+						max_width = 170
 					}
 					text_single = {
 						visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Character.IsLocalPlayer )]"
@@ -1126,7 +1132,7 @@ types harem_types {
 						visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsLocalPlayer ) )]"
 						text = "[Character.GetRelationToString( GetPlayer )]"
 						default_format = "#low"
-						max_width = 200
+						max_width = 170
 					}
 					expand = {}
 				}
@@ -1135,7 +1141,7 @@ types harem_types {
 					text_single = {
 						text = "HP_HAREM_ROW_DETAILS"
 						default_format = "#low"
-						max_width = 200
+						max_width = 170
 					}
 					expand = {}
 				}
@@ -1144,54 +1150,294 @@ types harem_types {
 
 			vbox = {
 				layoutpolicy_vertical = expanding
+				margin_top = 4
 				spacing = 3
 
-				expand = {}
 				widget = {
-					size = { 150 0 }
+					size = { 226 0 }
 				}
 				hbox = {
 					layoutpolicy_horizontal = expanding
+					expand = {}
 					text_single = {
 						text = "[Character.Custom('hp_consort_favor_named')]"
 					}
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding
 					expand = {}
-					text_single = {
+					hp_harem_favor_bar = {
 						visible = "[Character.MakeScope.Var('favor').IsSet]"
-						text = "HP_HAREM_FAVOR_NUMBER"
-						default_format = "#low"
+						size = { 150 8 }
 					}
 				}
-				hp_harem_favor_bar = {
-					visible = "[Character.MakeScope.Var('favor').IsSet]"
-					size = { 150 8 }
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					expand = {}
+					text_single = {
+						visible = "[GetScriptedGui('hp_harem_dismissal_locked').IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End )]"
+						text = "HP_HAREM_DISMISSAL_LOCKED"
+						using = Font_Size_Small
+						max_width = 200
+					}
+					text_single = {
+						visible = "[GetScriptedGui('hp_harem_divorce_locked').IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End )]"
+						text = "HP_HAREM_DIVORCE_LOCKED"
+						using = Font_Size_Small
+						max_width = 200
+					}
 				}
-				text_single = {
-					visible = "[GetScriptedGui('hp_harem_dismissal_locked').IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End )]"
-					text = "HP_HAREM_DISMISSAL_LOCKED"
-					using = Font_Size_Small
-					max_width = 150
-				}
-				text_single = {
-					visible = "[GetScriptedGui('hp_harem_divorce_locked').IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End )]"
-					text = "HP_HAREM_DIVORCE_LOCKED"
-					using = Font_Size_Small
-					max_width = 150
-				}
+
 				expand = {}
-			}
 
-			button_round = {
-				size = { 30 30 }
-				tooltip = "HP_HAREM_INTERACTIONS_TT"
-				onclick = "[DefaultOnCharacterRightClick( Character.GetID )]"
+				# What you can do with them
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 3
 
-				button_icon = {
-					parentanchor = center
-					size = { 22 22 }
-					alwaystransparent = yes
-					texture = "gfx/interface/icons/flat_icons/character_interactions.dds"
+					expand = {}
+					# Summon to Chambers (its cooldown greys it out)
+					hp_harem_action = {
+						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), Character.IsPlayerInteractionShown( 'summon_to_chambers_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'summon_to_chambers_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'summon_to_chambers_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'summon_to_chambers_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/seducer.dds" }
+					}
+					# Boost Favor: one consort at a time; the boosted one glows, and clicking stops the boost
+					hp_harem_action = {
+						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_boosted' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
+						blockoverride "action_halo" { visible = yes }
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'stop_favor_boost_consort_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'stop_favor_boost_consort_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'stop_favor_boost_consort_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/designate_favorite.dds" }
+					}
+					hp_harem_action = {
+						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), Not( GetScriptedGui( 'hp_harem_boosted' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) ), Character.IsPlayerInteractionShown( 'boost_favor_consort_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'boost_favor_consort_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'boost_favor_consort_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'boost_favor_consort_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/designate_favorite.dds" }
+					}
+					widget = { size = { 4 0 } }
+					# Promote (concubines): marry them yourself; greyed out at your spouse limit
+					hp_harem_action = {
+						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_concubine' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'arrange_marriage_interaction' )]"
+							enabled = "[And( Character.IsPlayerInteractionShown( 'arrange_marriage_interaction' ), Character.IsPlayerInteractionValid( 'arrange_marriage_interaction' ) )]"
+							tooltip = "HP_HAREM_PROMOTE_TT"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_scheme_promote.dds" }
+					}
+					hp_harem_action = {
+						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_concubine' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
+						blockoverride "action_click"
+						{
+							enabled = no
+							tooltip = "HP_HAREM_PROMOTE_FULL_TT"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_scheme_promote.dds" }
+					}
+					# Divorce (spouses)
+					hp_harem_action = {
+						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_spouse' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), Character.IsPlayerInteractionShown( 'divorce_character_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'divorce_character_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'divorce_character_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'divorce_character_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_marriage.dds" }
+					}
+					# Send to Side Chambers (spouses); when the faith or the spouse rules it out, greyed out with the reason
+					hp_harem_action = {
+						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_spouse' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), Character.IsPlayerInteractionShown( 'demote_spouse_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'demote_spouse_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'demote_spouse_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'demote_spouse_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/concubine_icon.dds" }
+					}
+					hp_harem_action = {
+						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_spouse' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), Not( Character.IsPlayerInteractionShown( 'demote_spouse_interaction' ) ) )]"
+						blockoverride "action_click"
+						{
+							enabled = no
+							tooltip = "HP_HAREM_SIDE_CHAMBERS_BLOCKED_TT"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/concubine_icon.dds" }
+					}
+					# Set Aside (concubines)
+					hp_harem_action = {
+						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_concubine' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), Character.IsPlayerInteractionShown( 'dismiss_concubine_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'dismiss_concubine_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'dismiss_concubine_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'dismiss_concubine_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/concubine_interaction.dds" }
+					}
+					widget = { size = { 4 0 } }
+					# Seduce: greyed out once already lovers (or more)
+					hp_harem_action = {
+						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), Not( GetScriptedGui( 'hp_harem_is_lover' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'seduce_interaction' )]"
+							enabled = "[And( Character.IsPlayerInteractionShown( 'seduce_interaction' ), Character.IsPlayerInteractionValid( 'seduce_interaction' ) )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'seduce_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_scheme_seduce.dds" }
+					}
+					hp_harem_action = {
+						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_lover' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
+						blockoverride "action_click"
+						{
+							enabled = no
+							tooltip = "HP_HAREM_ALREADY_LOVERS_TT"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_scheme_seduce.dds" }
+					}
+					# Romance: greyed out once already lovers (or more)
+					hp_harem_action = {
+						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), Not( GetScriptedGui( 'hp_harem_is_lover' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'court_interaction' )]"
+							enabled = "[And( Character.IsPlayerInteractionShown( 'court_interaction' ), Character.IsPlayerInteractionValid( 'court_interaction' ) )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'court_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_scheme_romance.dds" }
+					}
+					hp_harem_action = {
+						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_lover' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
+						blockoverride "action_click"
+						{
+							enabled = no
+							tooltip = "HP_HAREM_ALREADY_LOVERS_TT"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_scheme_romance.dds" }
+					}
+					widget = { size = { 4 0 } }
+					# Imprison
+					hp_harem_action = {
+						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), Character.IsPlayerInteractionShown( 'imprison_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'imprison_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'imprison_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'imprison_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/prison.dds" }
+					}
+					# Find a spouse for them (children and unmarried women; not the Head of the Harem)
+					hp_harem_action = {
+						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( GetScriptedGui( 'hp_harem_is_head' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) ), Character.IsPlayerInteractionShown( 'marry_off_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'marry_off_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'marry_off_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_marriage.dds" }
+					}
+					# Before adulthood: their education focus (its icon, once set), and a guardian
+					hp_harem_action = {
+						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), Character.GetFocus.IsValid )]"
+						blockoverride "action_click"
+						{
+							onclick = "[OpenGameViewData( 'character_focus', Character.GetID )]"
+							enabled = "[Character.PlayerCanManageFocus]"
+							tooltip = "HP_HAREM_FOCUS_SET_TT"
+						}
+						blockoverride "action_icon" { texture = "[Character.GetFocus.GetIcon]" }
+					}
+					hp_harem_action = {
+						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), Not( Character.GetFocus.IsValid ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[OpenGameViewData( 'character_focus', Character.GetID )]"
+							enabled = "[Character.PlayerCanManageFocus]"
+							tooltip = "HP_HAREM_FOCUS_NONE_TT"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
+					}
+					hp_harem_action = {
+						visible = "[And( And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), Not( GetScriptedGui( 'hp_harem_has_guardian' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) ), Character.IsPlayerInteractionShown( 'educate_child_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'educate_child_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'educate_child_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'educate_child_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
+					}
+					hp_harem_action = {
+						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), GetScriptedGui( 'hp_harem_has_guardian' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
+						blockoverride "action_click"
+						{
+							enabled = no
+							tooltip = "HP_HAREM_HAS_GUARDIAN_TT"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
+					}
 				}
+			}
+		}
+	}
+
+	### A round action button in a Household row; the halo marks an active one (as an active court position task)
+	type hp_harem_action = widget {
+		size = { 28 28 }
+
+		icon = {
+			parentanchor = center
+			size = { 38 38 }
+			texture = "gfx/particles/halo.dds"
+			color = { 1 0.85 0.6 1 }
+			alwaystransparent = yes
+			visible = no
+			block "action_halo" {}
+		}
+
+		button_round = {
+			parentanchor = center
+			size = { 28 28 }
+			block "action_click" {}
+
+			icon = {
+				parentanchor = center
+				size = { 22 22 }
+				alwaystransparent = yes
+				block "action_icon" {}
+			}
+		}
+	}
+
+	### A child's childhood trait (Trait in context), shown if they have it
+	type hp_harem_childhood_trait = widget {
+		visible = "[Character.HasTrait( Trait.Self )]"
+		size = { 26 26 }
+
+		icon_trait = {
+			blockoverride "icon_size"
+			{
+				size = { 26 26 }
 			}
 		}
 	}

@@ -2133,3 +2133,52 @@ hp_gender_law = {
 		localization_key = HP_HAREM_NO_GENDER_LAW
 	}
 }
+
+# Why Send to Side Chambers is not offered. Root = the player (their faith and house), then the spouse.
+hp_side_chambers_actor_block = {
+	type = character
+
+	text = {
+		trigger = { hp_accepts_concubinage = no }
+		localization_key = HP_SIDE_CHAMBERS_NO_CONCUBINAGE
+	}
+	text = {
+		trigger = {
+			pam_grants_own_divorce_trigger = no
+			rite ?= { rite_has_doctrine = doctrine_divorce_approval }
+			faith ?= {
+				has_doctrine = doctrine_spiritual_head
+				exists = religious_head
+			}
+		}
+		localization_key = HP_SIDE_CHAMBERS_HEAD_OF_FAITH
+	}
+	text = {
+		trigger = {
+			rite ?= { rite_has_doctrine = doctrine_divorce_approval }
+			exists = house.house_head
+			is_house_head = no
+		}
+		localization_key = HP_SIDE_CHAMBERS_HOUSE_HEAD
+	}
+	text = {
+		fallback = yes
+		localization_key = ""
+	}
+}
+hp_side_chambers_recipient_block = {
+	type = character
+
+	text = {
+		trigger = { is_ruler = yes }
+		localization_key = HP_SIDE_CHAMBERS_RULER
+	}
+	text = {
+		trigger = { is_imprisoned = yes }
+		localization_key = HP_SIDE_CHAMBERS_IMPRISONED
+	}
+	text = {
+		fallback = yes
+		localization_key = ""
+	}
+}

@@ -118,3 +118,47 @@ hp_harem_too_few_spouses = {
 		calyver_harem_too_few_spouses_trigger = yes
 	}
 }
+
+# Root = a character in the Harem window's Household, scope:liege = the player. Checks for their action buttons.
+hp_harem_is_spouse = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = { is_spouse_of = scope:liege }
+}
+hp_harem_is_concubine = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = { is_concubine_of = scope:liege }
+}
+hp_harem_is_lover = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		OR = {
+			has_relation_lover = scope:liege
+			has_relation_soulmate = scope:liege
+		}
+	}
+}
+hp_harem_boosted = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = { has_character_modifier = favor_boost_modifier }
+}
+hp_harem_is_head = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		scope:liege = {
+			is_target_in_variable_list = {
+				name = harem_head_list
+				target = root
+			}
+		}
+	}
+}
+hp_harem_has_guardian = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = { num_of_relation_guardian > 0 }
+}
