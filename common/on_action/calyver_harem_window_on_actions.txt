@@ -14,6 +14,7 @@ on_divorce = {
 
 on_concubinage = {
 	on_actions = {
+		calyver_harem_window_value_new_concubine
 		calyver_harem_window_refresh_root
 	}
 }
@@ -33,9 +34,19 @@ on_death = {
 	}
 }
 
-# Root and scope:spouse; and the household a relative leaves (or rejoins) by it
+# Root and scope:spouse; and the household a relative leaves (or rejoins) by it. Whichever of them keeps a harem
+# values the other at once (calyver_harem_window.0001).
 calyver_harem_window_refresh_both_spouses = {
 	effect = {
+		save_scope_as = hp_new_spouse_a
+		scope:spouse ?= {
+			save_scope_as = hp_new_spouse_b
+			save_scope_as = harem_liege
+			scope:hp_new_spouse_a = { trigger_event = calyver_harem_window.0001 }
+		}
+		scope:hp_new_spouse_a = { save_scope_as = harem_liege }
+		scope:hp_new_spouse_b ?= { trigger_event = calyver_harem_window.0001 }
+
 		calyver_refresh_open_harem_window_effect = yes
 		scope:spouse ?= { calyver_refresh_open_harem_window_effect = yes }
 		if = {
@@ -111,5 +122,13 @@ calyver_harem_window_concubine_left = {
 			}
 		}
 		calyver_refresh_open_harem_window_effect = yes
+	}
+}
+
+# Root = the keeper, scope:concubine = the new concubine: valued at once (calyver_harem_window.0001)
+calyver_harem_window_value_new_concubine = {
+	effect = {
+		save_scope_as = harem_liege
+		scope:concubine ?= { trigger_event = calyver_harem_window.0001 }
 	}
 }

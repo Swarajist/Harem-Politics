@@ -2061,3 +2061,45 @@ hp_household_members = {
 		localization_key = HP_HOUSEHOLD_MEMBERS_WOMEN
 	}
 }
+
+# Root = the keeper. The Harem window's headings: the faith's own word for a man's wives and concubines
+hp_harem_spouses_heading = {
+	type = character
+
+	text = {
+		trigger = { is_female = no religion = religion:islam_religion }
+		localization_key = HP_HAREM_SPOUSES_ISLAM
+	}
+	text = {
+		trigger = { is_female = no religion = religion:judaism_religion }
+		localization_key = HP_HAREM_SPOUSES_JUDAISM
+	}
+	text = {
+		trigger = { is_female = no religion = religion:germanic_religion }
+		localization_key = HP_HAREM_SPOUSES_GERMANIC
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_HAREM_SPOUSES_PLAIN
+	}
+}
+hp_harem_concubines_heading = {
+	type = character
+
+	text = {
+		trigger = { is_female = no religion = religion:islam_religion }
+		localization_key = HP_HAREM_CONCUBINES_ISLAM
+	}
+	text = {
+		trigger = { is_female = no religion = religion:judaism_religion }
+		localization_key = HP_HAREM_CONCUBINES_JUDAISM
+	}
+	text = {
+		trigger = { is_female = no religion = religion:germanic_religion }
+		localization_key = HP_HAREM_CONCUBINES_GERMANIC
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_HAREM_CONCUBINES_PLAIN
+	}
+}

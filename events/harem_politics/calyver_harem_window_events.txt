@@ -1,0 +1,28 @@
+﻿namespace = calyver_harem_window
+
+# Root = someone who just became a consort of scope:harem_liege. If the keeper's harem already runs on favor
+# (their other consorts have it), the newcomer is valued now rather than at the next review, and an open Harem
+# window shows it.
+calyver_harem_window.0001 = {
+	hidden = yes
+
+	trigger = {
+		is_consort_of = scope:harem_liege
+		NOT = { has_variable = favor }
+		is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege }
+		scope:harem_liege = {
+			NOT = { has_game_rule = consort_favor_off }
+			any_consort = { has_variable = favor }
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = favor
+			value = initial_favor_valuation
+		}
+		clear_favor_modifiers_effect = yes
+		add_favor_modifiers_effect = yes
+		scope:harem_liege = { calyver_refresh_open_harem_window_effect = yes }
+	}
+}

@@ -1491,6 +1491,11 @@ calyver_update_harem_list_effect = {
 
 # Root = the harem's keeper, scope:harem_liege saved. The Consorts and Children tabs and the banner.
 calyver_update_harem_panel_effect = {
+	# A consort who joined without being valued (before the harem ran on favor, or before this window existed)
+	every_consort = {
+		limit = { NOT = { has_variable = favor } }
+		trigger_event = calyver_harem_window.0001
+	}
 	every_consort = {
 		limit = {
 			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }

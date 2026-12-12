@@ -231,7 +231,7 @@ window = {
 								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)0' ) )]"
 								blockoverride "section_text"
 								{
-									text = "[SelectLocalization( GetPlayer.MakeScope.Var('hp_harem_islamic').IsSet, 'HP_HAREM_SECTION_SPOUSES', 'HP_HAREM_SECTION_FIRST_RANK' )]"
+									text = "[SelectLocalization( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet, 'HP_HAREM_SECTION_FIRST_RANK', 'HP_HAREM_SECTION_SPOUSES' )]"
 								}
 								blockoverride "section_end"
 								{
@@ -242,6 +242,15 @@ window = {
 											onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
 											enabled = "[GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' )]"
 											tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
+										}
+									}
+									# At the limit: greyed out, saying so
+									hp_harem_add_button = {
+										visible = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_spouses').GetValue ) ), '(int32)0' ) ) )]"
+										blockoverride "add_click"
+										{
+											enabled = no
+											tooltip = "HP_HAREM_SPOUSES_FULL"
 										}
 									}
 								}
@@ -255,7 +264,7 @@ window = {
 										# No one yet: one empty figure, which offers to fill the rank
 										widget = {
 											visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') )]"
-											size = { 130 300 }
+											size = { 130 296 }
 
 											hp_harem_find_slot = {
 												parentanchor = top|hcenter
@@ -279,7 +288,7 @@ window = {
 
 											item = {
 												widget = {
-													size = { 130 300 }
+													size = { 130 296 }
 
 													hp_harem_sprite = {
 														datacontext = "[Scope.GetCharacter]"
@@ -298,7 +307,7 @@ window = {
 								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) )]"
 								blockoverride "section_text"
 								{
-									text = "[SelectLocalization( GetPlayer.MakeScope.Var('hp_harem_islamic').IsSet, 'HP_HAREM_SECTION_CONCUBINES', 'HP_HAREM_SECTION_SECOND_RANK' )]"
+									text = "[SelectLocalization( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet, 'HP_HAREM_SECTION_SECOND_RANK', 'HP_HAREM_SECTION_CONCUBINES' )]"
 								}
 								blockoverride "section_end"
 								{
@@ -309,6 +318,15 @@ window = {
 											onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
 											enabled = "[GetPlayer.IsPlayerInteractionValid( 'find_concubine' )]"
 											tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'find_concubine' )]"
+										}
+									}
+									# At the limit: greyed out, saying so
+									hp_harem_add_button = {
+										visible = "[And( GetPlayer.IsPlayerInteractionShown( 'find_concubine' ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_concubines').GetValue ) ), '(int32)0' ) ) )]"
+										blockoverride "add_click"
+										{
+											enabled = no
+											tooltip = "HP_HAREM_CONCUBINES_FULL"
 										}
 									}
 								}
@@ -322,7 +340,7 @@ window = {
 										# No one yet: one empty figure, which offers to fill the rank
 										widget = {
 											visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') )]"
-											size = { 130 300 }
+											size = { 130 296 }
 
 											hp_harem_find_slot = {
 												parentanchor = top|hcenter
@@ -346,7 +364,7 @@ window = {
 
 											item = {
 												widget = {
-													size = { 130 300 }
+													size = { 130 296 }
 
 													hp_harem_sprite = {
 														datacontext = "[Scope.GetCharacter]"
@@ -957,7 +975,7 @@ types harem_types {
 	### Section title: gold text and a fading rule
 	type hp_harem_section = hbox {
 		layoutpolicy_horizontal = expanding
-		margin = { 4 6 }
+		margin = { 4 2 }
 		spacing = 10
 
 		text_single = {
@@ -1217,7 +1235,7 @@ types harem_types {
 	### A lit floor for a rank of figures
 	type hp_harem_stage = vbox {
 		layoutpolicy_horizontal = expanding
-		margin = { 0 8 }
+		margin = { 0 2 }
 
 		# A rose light from above, and a darker floor
 		background = {
