@@ -1,24 +1,21 @@
 ﻿## Harem Politics: household spending, upkeep and the favor pool ##
 
-# Root = a player ruler. Gives them the Harem Upkeep modifier while their household costs anything (it scales itself
-# to the cost), and sets the Harem Splendor modifier.
+# Root = a player ruler. Gives them the Harem Upkeep modifier while their household costs anything (it scales itself to
+# the cost). Re-applied each time, so the game measures it afresh.
 calyver_harem_upkeep_update_effect = {
-	calyver_harem_splendor_update_effect = yes
 	set_variable = {
 		name = hp_harem_upkeep_amount
 		value = calyver_harem_upkeep_value
 	}
 	if = {
-		limit = { var:hp_harem_upkeep_amount > 0 }
-		if = {
-			limit = { NOT = { has_character_modifier = hp_harem_upkeep_modifier } }
-			add_character_modifier = hp_harem_upkeep_modifier
-		}
-	}
-	else_if = {
 		limit = { has_character_modifier = hp_harem_upkeep_modifier }
 		remove_character_modifier = hp_harem_upkeep_modifier
 	}
+	if = {
+		limit = { var:hp_harem_upkeep_amount > 0 }
+		add_character_modifier = hp_harem_upkeep_modifier
+	}
+	calyver_harem_splendor_update_effect = yes
 }
 
 # Root = a player ruler whose harem is under the favor system, at its favor update. Fixes this update's pool from the
@@ -49,103 +46,102 @@ calyver_favor_pool_clear_effect = {
 	remove_variable = hp_harem_splendor_difference
 }
 
-# Root = a ruler. Sets household spending to $LEVEL$ (0 None, 1 Low, 2 Medium, 3 High).
+# Root = a ruler. Sets household spending to $LEVEL$ (0 None, 1 Low, 2 Medium, 3 High). It takes effect at once: the
+# upkeep, this update's favor pool, and the consorts' reaction (gratitude for a raise, resentment for a cut, each
+# replacing the other). It can be changed again until the next household tick, which then locks it for a year.
 calyver_harem_set_spending_effect = {
-	save_temporary_scope_value_as = {
-		name = hp_old_spending
-		value = calyver_harem_spending_level
-	}
-	set_variable = {
-		name = hp_harem_spending
-		value = $LEVEL$
-	}
-	calyver_harem_upkeep_update_effect = yes
-	if = { # This update's favor pool, at the new spending
-		limit = { has_variable = hp_favor_pool_share }
-		calyver_favor_pool_setup_effect = yes
-	}
-	# The consorts notice at once: a raise earns gratitude, a cut resentment (each replaces the other)
-	if = {
-		limit = { scope:hp_old_spending < $LEVEL$ }
-		every_consort = {
-			limit = { is_courtier_of = root }
-			if = {
-				limit = {
-					has_opinion_modifier = {
-						target = root
-						modifier = hp_household_spending_cut_opinion
-					}
-				}
-				remove_opinion = {
-					target = root
-					modifier = hp_household_spending_cut_opinion
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
-						has_opinion_modifier = {
-							target = root
-							modifier = hp_household_spending_raised_opinion
-						}
-					}
-				}
-				add_opinion = {
-					target = root
-					modifier = hp_household_spending_raised_opinion
-				}
-			}
+	if = { # Picking the level already set changes nothing
+		limit = { NOT = { calyver_harem_spending_level = $LEVEL$ } }
+		save_temporary_scope_value_as = {
+			name = hp_old_spending
+			value = calyver_harem_spending_level
 		}
-		send_interface_message = {
-			type = event_generic_good
-			title = hp_household_spending_raised_message
-			desc = hp_household_spending_message_desc
+		set_variable = {
+			name = hp_harem_spending
+			value = $LEVEL$
 		}
-	}
-	else_if = {
-		limit = { scope:hp_old_spending > $LEVEL$ }
-		every_consort = {
-			limit = { is_courtier_of = root }
-			if = {
-				limit = {
-					has_opinion_modifier = {
-						target = root
-						modifier = hp_household_spending_raised_opinion
-					}
-				}
-				remove_opinion = {
-					target = root
-					modifier = hp_household_spending_raised_opinion
-				}
-			}
-			if = {
-				limit = {
-					NOT = {
+		set_variable = hp_harem_spending_pending
+		calyver_harem_upkeep_update_effect = yes
+		if = {
+			limit = { has_variable = hp_favor_pool_share }
+			calyver_favor_pool_setup_effect = yes
+		}
+		if = {
+			limit = { scope:hp_old_spending < $LEVEL$ }
+			every_consort = {
+				limit = { is_courtier_of = root }
+				if = {
+					limit = {
 						has_opinion_modifier = {
 							target = root
 							modifier = hp_household_spending_cut_opinion
 						}
 					}
+					remove_opinion = {
+						target = root
+						modifier = hp_household_spending_cut_opinion
+					}
 				}
-				add_opinion = {
-					target = root
-					modifier = hp_household_spending_cut_opinion
+				if = {
+					limit = {
+						NOT = {
+							has_opinion_modifier = {
+								target = root
+								modifier = hp_household_spending_raised_opinion
+							}
+						}
+					}
+					add_opinion = {
+						target = root
+						modifier = hp_household_spending_raised_opinion
+					}
 				}
 			}
 		}
-		send_interface_message = {
-			type = event_generic_bad
-			title = hp_household_spending_cut_message
-			desc = hp_household_spending_message_desc
+		else_if = {
+			limit = { scope:hp_old_spending > $LEVEL$ }
+			every_consort = {
+				limit = { is_courtier_of = root }
+				if = {
+					limit = {
+						has_opinion_modifier = {
+							target = root
+							modifier = hp_household_spending_raised_opinion
+						}
+					}
+					remove_opinion = {
+						target = root
+						modifier = hp_household_spending_raised_opinion
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_opinion_modifier = {
+								target = root
+								modifier = hp_household_spending_cut_opinion
+							}
+						}
+					}
+					add_opinion = {
+						target = root
+						modifier = hp_household_spending_cut_opinion
+					}
+				}
+			}
 		}
+		calyver_household_ensure_tick_effect = yes
 	}
 }
 
-# Root = a player ruler. Measures their Harem Splendor against what is expected and sets its modifier.
+# Root = a player ruler. Sets the Harem Splendor modifier from splendor as it stands against what is expected.
 calyver_harem_splendor_update_effect = {
-	set_variable = {
-		name = hp_harem_splendor
-		value = calyver_harem_splendor_value
+	if = {
+		limit = { NOT = { has_variable = hp_harem_splendor } }
+		set_variable = {
+			name = hp_harem_splendor
+			value = calyver_harem_splendor_target
+		}
 	}
 	set_variable = {
 		name = hp_harem_splendor_expected
@@ -239,5 +235,81 @@ calyver_harem_splendor_clear_modifiers_effect = {
 	if = {
 		limit = { has_character_modifier = hp_harem_splendor_above_5 }
 		remove_character_modifier = hp_harem_splendor_above_5
+	}
+}
+
+### The household tick: once a month for a player ruler (calyver_household.0001) ###
+
+# Root = a player ruler. Starts the monthly household tick if it is not running.
+calyver_household_ensure_tick_effect = {
+	if = {
+		limit = { NOT = { has_variable = hp_household_tick_scheduled } }
+		set_variable = {
+			name = hp_household_tick_scheduled
+			days = 45
+		}
+		trigger_event = {
+			id = calyver_household.0001
+			months = 1
+		}
+	}
+}
+
+# Root = a player ruler, on their monthly household tick.
+calyver_household_monthly_effect = {
+	set_variable = {
+		name = hp_household_tick_scheduled
+		days = 45
+	}
+	trigger_event = {
+		id = calyver_household.0001
+		months = 1
+	}
+	# A spending change made since the last tick is now locked in for a year
+	if = {
+		limit = { has_variable = hp_harem_spending_pending }
+		remove_variable = hp_harem_spending_pending
+		set_variable = {
+			name = hp_harem_spending_lock_months
+			value = 12
+		}
+	}
+	else_if = {
+		limit = { has_variable = hp_harem_spending_lock_months }
+		change_variable = {
+			name = hp_harem_spending_lock_months
+			add = -1
+		}
+		if = {
+			limit = { var:hp_harem_spending_lock_months <= 0 }
+			remove_variable = hp_harem_spending_lock_months
+		}
+	}
+	calyver_harem_splendor_drift_effect = yes
+	calyver_harem_upkeep_update_effect = yes
+}
+
+# Root = a player ruler. Splendor moves a point a month toward its target.
+calyver_harem_splendor_drift_effect = {
+	if = {
+		limit = { NOT = { has_variable = hp_harem_splendor } }
+		set_variable = {
+			name = hp_harem_splendor
+			value = calyver_harem_splendor_target
+		}
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor < calyver_harem_splendor_target }
+		change_variable = {
+			name = hp_harem_splendor
+			add = 1
+		}
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor > calyver_harem_splendor_target }
+		change_variable = {
+			name = hp_harem_splendor
+			add = -1
+		}
 	}
 }

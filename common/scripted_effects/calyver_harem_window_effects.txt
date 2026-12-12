@@ -63,6 +63,7 @@
 		calyver_update_harem_list_effect = yes
 		set_variable = show_harem_window
 		calyver_harem_upkeep_update_effect = yes # Harem Politics: the household's cost, at once
+		calyver_household_ensure_tick_effect = yes
 		# A monthly refresh while the window stays open (calyver_harem_window.0002)
 		if = {
 			limit = { NOT = { has_variable = hp_harem_tick } }

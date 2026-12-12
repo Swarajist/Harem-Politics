@@ -108,12 +108,27 @@ window = {
 						align = nobaseline
 					}
 
+					# A change can be revised until the next household tick, then holds for a year
+					text_single = {
+						visible = "[GetPlayer.MakeScope.Var('hp_harem_spending_pending').IsSet]"
+						text = "HP_HAREM_SPENDING_PENDING"
+						tooltip = "HP_HAREM_SPENDING_PENDING_TT"
+						align = nobaseline
+					}
+					text_single = {
+						visible = "[GetPlayer.MakeScope.Var('hp_harem_spending_lock_months').IsSet]"
+						text = "HP_HAREM_SPENDING_LOCKED"
+						tooltip = "HP_HAREM_SPENDING_LOCKED_TT"
+						align = nobaseline
+					}
+
 					expand = {}
 
 					button_standard_small = {
 						size = { 78 25 }
 						text = "HP_HAREM_SPENDING_NONE"
 						down = "[GetScriptedGui('hp_harem_spending_none').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						enabled = "[Or( GetScriptedGui('hp_harem_spending_none').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_harem_spending_none').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 						onclick = "[GetScriptedGui('hp_harem_spending_none').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_HAREM_SPENDING_NONE_TT"
@@ -122,6 +137,7 @@ window = {
 						size = { 78 25 }
 						text = "HP_HAREM_SPENDING_LOW"
 						down = "[GetScriptedGui('hp_harem_spending_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						enabled = "[Or( GetScriptedGui('hp_harem_spending_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_harem_spending_low').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 						onclick = "[GetScriptedGui('hp_harem_spending_low').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_HAREM_SPENDING_LOW_TT"
@@ -130,6 +146,7 @@ window = {
 						size = { 78 25 }
 						text = "HP_HAREM_SPENDING_MEDIUM"
 						down = "[GetScriptedGui('hp_harem_spending_medium').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						enabled = "[Or( GetScriptedGui('hp_harem_spending_medium').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_harem_spending_medium').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 						onclick = "[GetScriptedGui('hp_harem_spending_medium').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_HAREM_SPENDING_MEDIUM_TT"
@@ -138,6 +155,7 @@ window = {
 						size = { 78 25 }
 						text = "HP_HAREM_SPENDING_HIGH"
 						down = "[GetScriptedGui('hp_harem_spending_high').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						enabled = "[Or( GetScriptedGui('hp_harem_spending_high').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_harem_spending_high').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 						onclick = "[GetScriptedGui('hp_harem_spending_high').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_HAREM_SPENDING_HIGH_TT"

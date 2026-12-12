@@ -265,47 +265,64 @@ calyver_harem_splendor_quality = {
 	min = 0
 	max = 30
 }
-# Root = a ruler. Condition, up to 30: spending, a Keeper of the Harem, and how few consorts are out of favor
+# Root = a ruler. Condition, up to 30: a Keeper of the Harem (10), and harmony (20) less 3 for each Forgotten and 1.5
+# for each Unfavored consort.
 calyver_harem_splendor_condition = {
-	value = 0
-	if = {
-		limit = { calyver_harem_spending_level = 1 }
-		add = 8
-	}
-	else_if = {
-		limit = { calyver_harem_spending_level = 2 }
-		add = 16
-	}
-	else_if = {
-		limit = { calyver_harem_spending_level = 3 }
-		add = 24
-	}
+	value = 20
 	if = {
 		limit = { employs_court_position = keeper_of_the_harem_court_position }
-		add = 6
+		add = 10
 	}
 	every_consort = {
 		limit = {
 			is_courtier_of = root
 			has_character_modifier = forgotten_consort_modifier
 		}
-		add = -2
+		add = -3
 	}
 	every_consort = {
 		limit = {
 			is_courtier_of = root
 			has_character_modifier = unfavored_consort_modifier
 		}
-		add = -1
+		add = -1.5
 	}
 	min = 0
 	max = 30
 }
-# Root = a ruler. Harem Splendor
-calyver_harem_splendor_value = {
+# Root = a ruler. Household spending does not change splendor at once: it raises or lowers the level it drifts toward.
+calyver_harem_splendor_spending_push = {
+	value = -10
+	if = {
+		limit = { calyver_harem_spending_level = 1 }
+		value = 0
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level = 2 }
+		value = 10
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level = 3 }
+		value = 20
+	}
+}
+# Root = a ruler. The splendor their harem drifts toward, a point a month (calyver_harem_splendor_drift_effect)
+calyver_harem_splendor_target = {
 	value = calyver_harem_splendor_size
 	add = calyver_harem_splendor_quality
 	add = calyver_harem_splendor_condition
+	add = calyver_harem_splendor_spending_push
+	min = 0
+	max = 100
+	round = yes
+}
+# Root = a ruler. Harem Splendor as it stands (the target, until it has been measured once)
+calyver_harem_splendor_value = {
+	value = calyver_harem_splendor_target
+	if = {
+		limit = { has_variable = hp_harem_splendor }
+		value = var:hp_harem_splendor
+	}
 	round = yes
 }
 # Root = a ruler. The splendor their rank and realm lead people to expect, as for court grandeur

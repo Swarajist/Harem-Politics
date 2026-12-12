@@ -1,7 +1,7 @@
 ﻿l_english:
  ### Household spending ###
  HP_HAREM_SPENDING_LABEL: "Household: #N -[GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_value')|1]#! [gold_i]/month"
- HP_HAREM_SPENDING_LABEL_TT: "What your household costs each month, and how much [Concept('consort_favor','favor')|E] your [consorts|E] share.\n\nEach update, your consorts' favor gains come out of one pool. Every consort is kept up to the usual decline first; what is left is shared in proportion to what each would gain, so the favored still rise fastest. Losses are not pooled. Each level shares out more favor, but each costs more for less.\n\nSpouses cost more than concubines; children at court and the other members of the household cost the same as each other."
+ HP_HAREM_SPENDING_LABEL_TT: "What your household costs each month, and how much [Concept('consort_favor','favor')|E] your [consorts|E] share.\n\nEach update, your consorts' favor gains come out of one pool. Every consort is kept up to the usual decline first; what is left is shared in proportion to what each would gain, so the favored still rise fastest. Losses are not pooled. Each level shares out more favor, but each costs more for less. Spending also slowly raises your harem's splendor.\n\nA change can be revised until next month; then it holds for a year.\n\nSpouses cost more than concubines; children at court and the other members of the household cost the same as each other."
  HP_HAREM_SPENDING_NONE: "None"
  HP_HAREM_SPENDING_LOW: "Low"
  HP_HAREM_SPENDING_MEDIUM: "Medium"
@@ -13,7 +13,7 @@
  ### Harem Splendor ###
  HP_HAREM_STAT_SPLENDOR: "Splendor"
  HP_HAREM_STAT_SPLENDOR_VALUE: "[GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|0] / [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0]"
- HP_HAREM_STAT_SPLENDOR_TT: "#T Harem Splendor#!\nHow grand your [harem|E] appears, against what your rank and realm lead people to expect (as for [court_grandeur|E]). Each full ten of splendor above the expected gives [prestige|E] and [court_grandeur|E]; each ten below takes them.\n\n$EFFECT_LIST_BULLET$Size: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_size')|0]#! / 40 (spouses, concubines and children)\n$EFFECT_LIST_BULLET$Quality: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_quality')|0]#! / 30 (the consorts' beauty, birth and education)\n$EFFECT_LIST_BULLET$Condition: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_condition')|0]#! / 30 (spending, a Keeper of the Harem, few consorts out of favor)\n\nExpected: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0]#!"
+ HP_HAREM_STAT_SPLENDOR_TT: "#T Harem Splendor#!\nHow grand your [harem|E] appears, against what your rank and realm lead people to expect (as for [court_grandeur|E]). Each full ten of splendor above the expected gives [prestige|E] and [court_grandeur|E]; each ten below takes them.\n\nSplendor moves a point a month toward #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target')|0]#!:\n$EFFECT_LIST_BULLET$Size: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_size')|0]#! / 40 (spouses, concubines and children)\n$EFFECT_LIST_BULLET$Quality: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_quality')|0]#! / 30 (the consorts' beauty, birth and education)\n$EFFECT_LIST_BULLET$Condition: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_condition')|0]#! / 30 (a Keeper of the Harem, and few consorts out of favor)\n$EFFECT_LIST_BULLET$Household spending: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_spending_push')|0]#! (None -10, Low 0, Medium +10, High +20)\n\nExpected: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0]#!"
  hp_harem_splendor_below_5: "Harem Splendor: 5 Below Expected"
  hp_harem_splendor_below_5_desc: "The harem of this ruler falls short of what their rank and realm lead people to expect"
  hp_harem_splendor_below_4: "Harem Splendor: 4 Below Expected"
@@ -37,8 +37,9 @@
  hp_harem_upkeep_modifier: "Harem Upkeep"
  hp_harem_upkeep_modifier_desc: "The monthly cost of the household, at the spending set in the Harem window"
  hp_harem_upkeep_scale_desc: "The household's monthly cost"
- hp_household_spending_raised_message: "Household Spending Raised"
- hp_household_spending_cut_message: "Household Spending Cut"
- hp_household_spending_message_desc: "Your household now costs #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_value')|1]#! [gold_i] a month. Your [consorts|E] have noticed, and the favor they share changes from this update."
  hp_household_spending_raised_opinion: "Raised the household's keep"
  hp_household_spending_cut_opinion: "Cut the household's keep"
+ HP_HAREM_SPENDING_PENDING: "#V (until next month)#!"
+ HP_HAREM_SPENDING_PENDING_TT: "You can still change household spending; at the next month it holds for a year"
+ HP_HAREM_SPENDING_LOCKED: "#weak (locked [GetPlayer.MakeScope.Var('hp_harem_spending_lock_months').GetValue|0] mo.)#!"
+ HP_HAREM_SPENDING_LOCKED_TT: "Household spending was changed and holds for a year: #V [GetPlayer.MakeScope.Var('hp_harem_spending_lock_months').GetValue|0]#! more months"

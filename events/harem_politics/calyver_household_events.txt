@@ -1,0 +1,17 @@
+﻿namespace = calyver_household
+
+# Harem Politics: a player ruler's monthly household tick (calyver_household_monthly_effect): splendor drifts, a
+# spending change is locked in, and the upkeep is measured afresh. A ruler no longer played lets it lapse.
+calyver_household.0001 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_ai = no
+	}
+
+	immediate = {
+		calyver_household_monthly_effect = yes
+	}
+}
