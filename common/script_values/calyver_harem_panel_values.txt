@@ -175,7 +175,10 @@ hp_harem_relative_key_neg = {
 # Live counts for the Harem window (Scope.ScriptValue), always current. Root = the keeper.
 hp_harem_live_spouses = {
 	value = 0
-	every_spouse = { add = 1 }
+	every_spouse = {
+		limit = { NOT = { has_character_flag = hp_harem_divorced } }
+		add = 1
+	}
 }
 hp_harem_live_concubines = {
 	value = 0

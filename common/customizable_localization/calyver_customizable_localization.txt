@@ -2182,3 +2182,155 @@ hp_side_chambers_recipient_block = {
 		localization_key = ""
 	}
 }
+
+# Root = a member of the harem. The primary spouse, by their keeper's faith
+hp_primary_spouse_word = {
+	type = character
+
+	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:islam_religion }
+		}
+		localization_key = HP_WORD_PRIMARY_ISLAM
+	}
+	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:judaism_religion }
+		}
+		localization_key = HP_WORD_PRIMARY_JUDAISM
+	}
+	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:germanic_religion }
+		}
+		localization_key = HP_WORD_PRIMARY_GERMANIC
+	}
+	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:zoroastrian_religion }
+		}
+		localization_key = HP_WORD_PRIMARY_ZOROASTRIAN
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WORD_PRIMARY
+	}
+}
+
+# Root = a member of the harem. A secondary spouse, by their keeper's faith
+hp_secondary_spouse_word = {
+	type = character
+
+	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:islam_religion }
+		}
+		localization_key = HP_WORD_SECONDARY_ISLAM
+	}
+	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:judaism_religion }
+		}
+		localization_key = HP_WORD_SECONDARY_JUDAISM
+	}
+	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:germanic_religion }
+		}
+		localization_key = HP_WORD_SECONDARY_GERMANIC
+	}
+	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:zoroastrian_religion }
+		}
+		localization_key = HP_WORD_SECONDARY_ZOROASTRIAN
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WORD_SECONDARY
+	}
+}
+
+# Root = a member of the harem. The keeper's mother or father, by the keeper's faith
+hp_parent_authority_word = {
+	type = character
+
+	text = {
+		trigger = {
+			is_female = yes
+			court_owner ?= { religion = religion:islam_religion }
+		}
+		localization_key = HP_WORD_MOTHER_ISLAM
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			court_owner ?= { religion = religion:judaism_religion }
+		}
+		localization_key = HP_WORD_MOTHER_JUDAISM
+	}
+	text = {
+		trigger = {
+			is_female = yes
+		}
+		localization_key = HP_WORD_MOTHER
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WORD_FATHER
+	}
+}
+
+# Root = a member of the harem. The keeper's grandmother or grandfather, by the keeper's faith
+hp_grandparent_authority_word = {
+	type = character
+
+	text = {
+		trigger = {
+			is_female = yes
+			court_owner ?= { religion = religion:islam_religion }
+		}
+		localization_key = HP_WORD_GRANDMOTHER_ISLAM
+	}
+	text = {
+		trigger = {
+			is_female = yes
+		}
+		localization_key = HP_WORD_GRANDMOTHER
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WORD_GRANDFATHER
+	}
+}
+
+# Root = a member of the harem. Another relative with authority in the harem (an aunt, an elder sister), by the keeper's faith
+hp_matron_authority_word = {
+	type = character
+
+	text = {
+		trigger = {
+			is_female = yes
+			court_owner ?= { religion = religion:islam_religion }
+		}
+		localization_key = HP_WORD_MATRON_ISLAM
+	}
+	text = {
+		trigger = {
+			is_female = yes
+		}
+		localization_key = HP_WORD_MATRON
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WORD_PATRON
+	}
+}

@@ -374,6 +374,11 @@ calyver_harem_not_leaving_trigger = {
 		has_character_flag = hp_harem_leaving
 		NOT = { is_spouse_of = scope:harem_liege }
 	}
+	# Just divorced (a spouse sent to the side chambers stays, as a concubine)
+	NAND = {
+		has_character_flag = hp_harem_divorced
+		NOT = { is_concubine_of = scope:harem_liege }
+	}
 }
 
 # Root = a courtier of scope:harem_liege. Family living in the harem, unmarried and no one's concubine: the keeper's

@@ -8,6 +8,10 @@ on_marriage = {
 
 on_divorce = {
 	on_actions = {
+		calyver_harem_window_divorced
+		calyver_harem_window_refresh_both_spouses
+		# Fires before the divorce completes
+		delay = { days = 1 }
 		calyver_harem_window_refresh_both_spouses
 	}
 }
@@ -198,5 +202,21 @@ on_release_from_prison = {
 calyver_harem_window_refresh_around_root = {
 	effect = {
 		calyver_refresh_harem_windows_around_effect = yes
+	}
+}
+
+# Root and scope:spouse, divorcing: each is marked for a day, so an open window drops them at once, even paused
+calyver_harem_window_divorced = {
+	effect = {
+		add_character_flag = {
+			flag = hp_harem_divorced
+			days = 1
+		}
+		scope:spouse ?= {
+			add_character_flag = {
+				flag = hp_harem_divorced
+				days = 1
+			}
+		}
 	}
 }

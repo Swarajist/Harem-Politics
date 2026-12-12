@@ -1118,7 +1118,7 @@ types harem_types {
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					text_single = {
-						visible = "[Not( Character.MakeScope.Var('hp_harem_relative').IsSet )]"
+						visible = "[Or( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_head' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
 						text = "[Character.Custom('consort_rank_localization')]"
 						default_format = "#low"
 						max_width = 170
@@ -1129,7 +1129,7 @@ types harem_types {
 						default_format = "#low"
 					}
 					text_single = {
-						visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsLocalPlayer ) )]"
+						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsLocalPlayer ) ), Not( GetScriptedGui( 'hp_harem_is_head' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) )]"
 						text = "[Character.GetRelationToString( GetPlayer )]"
 						default_format = "#low"
 						max_width = 170
@@ -1154,7 +1154,7 @@ types harem_types {
 				spacing = 3
 
 				widget = {
-					size = { 226 0 }
+					size = { 254 0 }
 				}
 				hbox = {
 					layoutpolicy_horizontal = expanding
@@ -1193,7 +1193,7 @@ types harem_types {
 				# What you can do with them
 				hbox = {
 					layoutpolicy_horizontal = expanding
-					spacing = 3
+					spacing = 2
 
 					expand = {}
 					# Summon to Chambers (its cooldown greys it out)
@@ -1239,7 +1239,7 @@ types harem_types {
 							enabled = "[And( Character.IsPlayerInteractionShown( 'arrange_marriage_interaction' ), Character.IsPlayerInteractionValid( 'arrange_marriage_interaction' ) )]"
 							tooltip = "HP_HAREM_PROMOTE_TT"
 						}
-						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_scheme_promote.dds" }
+						blockoverride "action_icon" { texture = "gfx/interface/icons/flat_icons/arrow_up.dds" }
 					}
 					hp_harem_action = {
 						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_concubine' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
@@ -1248,7 +1248,7 @@ types harem_types {
 							enabled = no
 							tooltip = "HP_HAREM_PROMOTE_FULL_TT"
 						}
-						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_scheme_promote.dds" }
+						blockoverride "action_icon" { texture = "gfx/interface/icons/flat_icons/arrow_up.dds" }
 					}
 					# Divorce (spouses)
 					hp_harem_action = {
@@ -1345,37 +1345,9 @@ types harem_types {
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/prison.dds" }
 					}
-					# Find a spouse for them (children and unmarried women; not the Head of the Harem)
-					hp_harem_action = {
-						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( GetScriptedGui( 'hp_harem_is_head' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) ), Character.IsPlayerInteractionShown( 'marry_off_interaction' ) )]"
-						blockoverride "action_click"
-						{
-							onclick = "[Character.OpenPlayerInteraction( 'marry_off_interaction' )]"
-							enabled = "[Character.IsPlayerInteractionValid( 'marry_off_interaction' )]"
-							tooltip = "[Character.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
-						}
-						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_marriage.dds" }
-					}
-					# Before adulthood: their education focus (its icon, once set), and a guardian
-					hp_harem_action = {
-						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), Character.GetFocus.IsValid )]"
-						blockoverride "action_click"
-						{
-							onclick = "[OpenGameViewData( 'character_focus', Character.GetID )]"
-							enabled = "[Character.PlayerCanManageFocus]"
-							tooltip = "HP_HAREM_FOCUS_SET_TT"
-						}
-						blockoverride "action_icon" { texture = "[Character.GetFocus.GetIcon]" }
-					}
-					hp_harem_action = {
-						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), Not( Character.GetFocus.IsValid ) )]"
-						blockoverride "action_click"
-						{
-							onclick = "[OpenGameViewData( 'character_focus', Character.GetID )]"
-							enabled = "[Character.PlayerCanManageFocus]"
-							tooltip = "HP_HAREM_FOCUS_NONE_TT"
-						}
-						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
+					# Before adulthood: their education focus (as the character window draws it), and a guardian
+					hp_harem_focus_action = {
+						visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) )]"
 					}
 					hp_harem_action = {
 						visible = "[And( And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), Not( GetScriptedGui( 'hp_harem_has_guardian' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) ), Character.IsPlayerInteractionShown( 'educate_child_interaction' ) )]"
@@ -1396,6 +1368,17 @@ types harem_types {
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
 					}
+					# Find a spouse for them (children and unmarried women; not the Head of the Harem)
+					hp_harem_action = {
+						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( GetScriptedGui( 'hp_harem_is_head' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) ), Character.IsPlayerInteractionShown( 'marry_off_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'marry_off_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'marry_off_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_marriage.dds" }
+					}
 				}
 			}
 		}
@@ -1403,11 +1386,11 @@ types harem_types {
 
 	### A round action button in a Household row; the halo marks an active one (as an active court position task)
 	type hp_harem_action = widget {
-		size = { 28 28 }
+		size = { 32 32 }
 
 		icon = {
 			parentanchor = center
-			size = { 38 38 }
+			size = { 44 44 }
 			texture = "gfx/particles/halo.dds"
 			color = { 1 0.85 0.6 1 }
 			alwaystransparent = yes
@@ -1417,14 +1400,53 @@ types harem_types {
 
 		button_round = {
 			parentanchor = center
-			size = { 28 28 }
+			size = { 32 32 }
 			block "action_click" {}
 
 			icon = {
 				parentanchor = center
-				size = { 22 22 }
+				size = { 28 28 }
 				alwaystransparent = yes
 				block "action_icon" {}
+			}
+		}
+	}
+
+	### A child's education focus, drawn as vanilla's focus button: the lifestyle disc, the focus's line art masked
+	### round over it (_invalid when none is set); opens the focus picker
+	type hp_harem_focus_action = widget {
+		size = { 32 32 }
+
+		button_normal = {
+			parentanchor = center
+			size = { 32 32 }
+			onclick = "[OpenGameViewData( 'character_focus', Character.GetID )]"
+			enabled = "[Character.PlayerCanManageFocus]"
+			tooltip = "[SelectLocalization( Character.GetFocus.IsValid, 'HP_HAREM_FOCUS_SET_TT', 'HP_HAREM_FOCUS_NONE_TT' )]"
+
+			icon_round_button_base = {}
+
+			icon = {
+				visible = "[Character.GetFocus.IsValid]"
+				size = { 100% 100% }
+				alwaystransparent = yes
+				texture = "[Character.GetFocus.GetIcon]"
+
+				modify_texture = {
+					texture = "gfx/interface/icons/focuses/hud_icon_mask.dds"
+					blend_mode = alphamultiply
+				}
+			}
+			icon = {
+				visible = "[Not( Character.GetFocus.IsValid )]"
+				size = { 100% 100% }
+				alwaystransparent = yes
+				texture = "gfx/interface/icons/focuses/_invalid.dds"
+
+				modify_texture = {
+					texture = "gfx/interface/icons/focuses/hud_icon_mask.dds"
+					blend_mode = alphamultiply
+				}
 			}
 		}
 	}
