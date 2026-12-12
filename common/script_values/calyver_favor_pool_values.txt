@@ -15,7 +15,8 @@ calyver_harem_upkeep_concubine = 0.15
 calyver_harem_upkeep_child = 0.1
 calyver_harem_upkeep_relative = 0.1
 
-# Root = a ruler. The household at Low spending: spouses, concubines, children at court and the other harem members.
+# Root = a ruler. The household at Low spending: spouses and concubines at court, every child under 16 and grown ones
+# still at court, and the other harem members.
 calyver_harem_upkeep_base = {
 	value = 0
 	every_spouse = {
@@ -29,7 +30,10 @@ calyver_harem_upkeep_base = {
 	every_child = {
 		limit = {
 			is_alive = yes
-			is_courtier_of = root
+			OR = {
+				is_adult = no
+				is_courtier_of = root
+			}
 		}
 		add = calyver_harem_upkeep_child
 	}
@@ -168,4 +172,176 @@ calyver_primary_spouse_favor_margin = 50
 calyver_primary_spouse_favor_to_beat = {
 	value = scope:hp_auto_ps_ruler.primary_spouse.var:favor
 	add = calyver_primary_spouse_favor_margin
+}
+
+### Harem Splendor (0 to 100): size, quality and condition of a player's harem ###
+# Root = a ruler. Size, up to 40: spouses 4 each, concubines 1.5, children (as for upkeep) 1.
+calyver_harem_splendor_size = {
+	value = 0
+	every_spouse = {
+		limit = { is_courtier_of = root }
+		add = 4
+	}
+	every_concubine = {
+		limit = { is_courtier_of = root }
+		add = 1.5
+	}
+	every_child = {
+		limit = {
+			is_alive = yes
+			OR = {
+				is_adult = no
+				is_courtier_of = root
+			}
+		}
+		add = 1
+	}
+	max = 40
+}
+# Root = a consort. Her worth to the harem's splendor: beauty, birth and education.
+calyver_harem_splendor_consort_quality = {
+	value = 5
+	if = {
+		limit = { has_trait = beauty_good_3 }
+		add = 10
+	}
+	else_if = {
+		limit = { has_trait = beauty_good_2 }
+		add = 7
+	}
+	else_if = {
+		limit = { has_trait = beauty_good_1 }
+		add = 4
+	}
+	else_if = {
+		limit = { has_trait = beauty_bad_3 }
+		add = -9
+	}
+	else_if = {
+		limit = { has_trait = beauty_bad_2 }
+		add = -6
+	}
+	else_if = {
+		limit = { has_trait = beauty_bad_1 }
+		add = -3
+	}
+	if = {
+		limit = { is_lowborn = no }
+		add = 4
+	}
+	if = {
+		limit = { has_education_rank_5_trigger = yes }
+		add = 7
+	}
+	else_if = {
+		limit = { has_education_rank_4_trigger = yes }
+		add = 5
+	}
+	else_if = {
+		limit = { has_education_rank_3_trigger = yes }
+		add = 3
+	}
+}
+# Root = a ruler. Number of consorts at court
+calyver_harem_splendor_consort_count = {
+	value = 0
+	every_consort = {
+		limit = { is_courtier_of = root }
+		add = 1
+	}
+}
+# Root = a ruler. Quality, up to 30: the consorts' average worth
+calyver_harem_splendor_quality = {
+	value = 0
+	if = {
+		limit = { calyver_harem_splendor_consort_count > 0 }
+		every_consort = {
+			limit = { is_courtier_of = root }
+			add = calyver_harem_splendor_consort_quality
+		}
+		divide = calyver_harem_splendor_consort_count
+		multiply = 1.15
+	}
+	min = 0
+	max = 30
+}
+# Root = a ruler. Condition, up to 30: spending, a Keeper of the Harem, and how few consorts are out of favor
+calyver_harem_splendor_condition = {
+	value = 0
+	if = {
+		limit = { calyver_harem_spending_level = 1 }
+		add = 8
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level = 2 }
+		add = 16
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level = 3 }
+		add = 24
+	}
+	if = {
+		limit = { employs_court_position = keeper_of_the_harem_court_position }
+		add = 6
+	}
+	every_consort = {
+		limit = {
+			is_courtier_of = root
+			has_character_modifier = forgotten_consort_modifier
+		}
+		add = -2
+	}
+	every_consort = {
+		limit = {
+			is_courtier_of = root
+			has_character_modifier = unfavored_consort_modifier
+		}
+		add = -1
+	}
+	min = 0
+	max = 30
+}
+# Root = a ruler. Harem Splendor
+calyver_harem_splendor_value = {
+	value = calyver_harem_splendor_size
+	add = calyver_harem_splendor_quality
+	add = calyver_harem_splendor_condition
+	round = yes
+}
+# Root = a ruler. The splendor their rank and realm lead people to expect, as for court grandeur
+# (court_grandeur_minimum_expected_value): a quarter of the realm's size, plus a baseline by rank.
+calyver_harem_splendor_expected = {
+	value = sub_realm_size
+	divide = 4
+	if = {
+		limit = { highest_held_title_tier >= tier_hegemony }
+		add = 50
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		add = 20
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		add = 10
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		add = 5
+	}
+	max = 100
+	round = yes
+}
+# Root = a ruler. Levels of splendor (tens) above (positive) or below the expected, from -5 to 5
+calyver_harem_splendor_level_difference = {
+	value = calyver_harem_splendor_value
+	divide = 10
+	floor = yes
+	subtract = {
+		value = calyver_harem_splendor_expected
+		divide = 10
+		floor = yes
+	}
+	min = -5
+	max = 5
 }

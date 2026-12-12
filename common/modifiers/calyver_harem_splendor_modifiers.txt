@@ -1,0 +1,61 @@
+﻿## Harem Politics: Harem Splendor against what is expected (calyver_harem_splendor_update_effect) ##
+
+hp_harem_splendor_below_5 = {
+	icon = prestige_negative
+	monthly_prestige = -1
+	court_grandeur_baseline_add = -10
+}
+
+hp_harem_splendor_below_4 = {
+	icon = prestige_negative
+	monthly_prestige = -0.8
+	court_grandeur_baseline_add = -8
+}
+
+hp_harem_splendor_below_3 = {
+	icon = prestige_negative
+	monthly_prestige = -0.6
+	court_grandeur_baseline_add = -6
+}
+
+hp_harem_splendor_below_2 = {
+	icon = prestige_negative
+	monthly_prestige = -0.4
+	court_grandeur_baseline_add = -4
+}
+
+hp_harem_splendor_below_1 = {
+	icon = prestige_negative
+	monthly_prestige = -0.2
+	court_grandeur_baseline_add = -2
+}
+
+hp_harem_splendor_above_1 = {
+	icon = prestige_positive
+	monthly_prestige = 0.2
+	court_grandeur_baseline_add = 2
+}
+
+hp_harem_splendor_above_2 = {
+	icon = prestige_positive
+	monthly_prestige = 0.4
+	court_grandeur_baseline_add = 4
+}
+
+hp_harem_splendor_above_3 = {
+	icon = prestige_positive
+	monthly_prestige = 0.6
+	court_grandeur_baseline_add = 6
+}
+
+hp_harem_splendor_above_4 = {
+	icon = prestige_positive
+	monthly_prestige = 0.8
+	court_grandeur_baseline_add = 8
+}
+
+hp_harem_splendor_above_5 = {
+	icon = prestige_positive
+	monthly_prestige = 1
+	court_grandeur_baseline_add = 10
+}

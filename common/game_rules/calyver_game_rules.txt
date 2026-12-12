@@ -163,3 +163,22 @@ calyver_harem_undress = {
 	calyver_harem_undress_off = {
 	}
 }
+
+# Harem Politics: how often young children of a player's harem die of illness (calyver_child_care_death_chance)
+calyver_child_mortality = {
+	categories = {
+		harem_politics
+	}
+
+	default = calyver_child_mortality_normal
+	calyver_child_mortality_off = {
+	}
+	calyver_child_mortality_low = {
+	}
+	calyver_child_mortality_normal = {
+	}
+	calyver_child_mortality_high = {
+	}
+	calyver_child_mortality_very_high = {
+	}
+}

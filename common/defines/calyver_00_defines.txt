@@ -26,3 +26,8 @@
 # 	#EXTRA_FERTILITY_FOR_FIRST_CHILD = 0.0 # Extra fertility if the couple are primary spouses and have no children together
 # 	#EXTRA_FERTILITY_FOR_FIRST_RULER_CHILD = 0.3 # Extra fertility if the couple are primary spouses and have no children together, and at least one of them is a ruler
 # }
+
+NCharacter = {
+	# Harem Politics: Harem Splendor replaces the prestige lost for too few concubines (calyver_harem_splendor_expected)
+	PRESTIGE_LOSS_PER_MISSING_CONCUBINE = 0
+}

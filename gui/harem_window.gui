@@ -983,6 +983,11 @@ types harem_types {
 						size = { 230 0 }
 					}
 					hp_harem_stat = {
+						tooltip = "HP_HAREM_STAT_SPLENDOR_TT"
+						blockoverride "stat_label" { text = "HP_HAREM_STAT_SPLENDOR" }
+						blockoverride "stat_value" { text = "HP_HAREM_STAT_SPLENDOR_VALUE" }
+					}
+					hp_harem_stat = {
 						blockoverride "stat_label" { text = "HP_HAREM_STAT_GENDER_LAW" }
 						blockoverride "stat_value" { text = "HP_HAREM_STAT_GENDER_LAW_VALUE" }
 					}

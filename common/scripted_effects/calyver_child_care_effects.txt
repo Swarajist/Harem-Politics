@@ -1,5 +1,5 @@
 ﻿## Harem Politics: the upbringing of a player's children ##
-# Every birthday, a child at a player ruler's court is cared for according to the favor of their other parent (if one of the
+# Every birthday, each living child of a player ruler (the Harem window's Children tab) is cared for according to the favor of their other parent (if one of the
 # ruler's consorts) and the household spending. Pampered children (a favored mother) are protected and do best at
 # diplomacy and stewardship, though a child pampered too much is spoiled. Children of hardship (a neglected mother, a poor
 # household) die more often and may grow Weak, but do best at martial and intrigue, and those who rise above it shine.
@@ -104,7 +104,7 @@ calyver_child_care_year_effect = {
 
 	# Early childhood is when most children are lost
 	if = {
-		limit = { age < 6 }
+		limit = { age < 10 }
 		random = {
 			chance = calyver_child_care_death_chance
 			scope:hp_care_keeper = {
@@ -213,4 +213,80 @@ calyver_child_care_coming_of_age_effect = {
 	remove_variable = hp_care_spoiled_years
 	remove_variable = hp_care_hard_years
 	remove_variable = hp_care_this_year
+}
+
+# Root = an adult marked by their upbringing, on their birthday. No flat skills: each year brings a chance to grow in
+# the skills the upbringing favored (or, spoiled, to slip in one).
+calyver_child_care_adult_growth_effect = {
+	if = {
+		limit = {
+			has_character_modifier = hp_care_forged_in_adversity_modifier
+			age <= calyver_child_care_forged_growth_until_age
+		}
+		random = {
+			chance = calyver_child_care_forged_growth
+			add_martial_skill = 1
+		}
+		random = {
+			chance = calyver_child_care_forged_growth
+			add_intrigue_skill = 1
+		}
+		random = {
+			chance = calyver_child_care_forged_prowess_growth
+			add_prowess_skill = 1
+		}
+	}
+	else_if = {
+		limit = { age <= calyver_child_care_growth_until_age }
+		if = {
+			limit = { has_character_modifier = hp_care_pampered_upbringing_modifier }
+			random = {
+				chance = calyver_child_care_pampered_growth
+				add_diplomacy_skill = 1
+			}
+			random = {
+				chance = calyver_child_care_pampered_growth
+				add_stewardship_skill = 1
+			}
+		}
+		else_if = {
+			limit = { has_character_modifier = hp_care_hard_upbringing_modifier }
+			random = {
+				chance = calyver_child_care_hard_growth
+				add_martial_skill = 1
+			}
+			random = {
+				chance = calyver_child_care_hard_growth
+				add_intrigue_skill = 1
+			}
+		}
+		else_if = {
+			limit = { has_character_modifier = hp_care_spoiled_upbringing_modifier }
+			random = {
+				chance = calyver_child_care_spoiled_decline
+				random_list = {
+					1 = {
+						trigger = { diplomacy > 0 }
+						add_diplomacy_skill = -1
+					}
+					1 = {
+						trigger = { martial > 0 }
+						add_martial_skill = -1
+					}
+					1 = {
+						trigger = { stewardship > 0 }
+						add_stewardship_skill = -1
+					}
+					1 = {
+						trigger = { intrigue > 0 }
+						add_intrigue_skill = -1
+					}
+					1 = {
+						trigger = { learning > 0 }
+						add_learning_skill = -1
+					}
+				}
+			}
+		}
+	}
 }

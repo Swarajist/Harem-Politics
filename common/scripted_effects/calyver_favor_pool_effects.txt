@@ -1,7 +1,9 @@
 ﻿## Harem Politics: household spending, upkeep and the favor pool ##
 
-# Root = a player ruler. Sets the Harem Upkeep modifier to the household's monthly cost at their spending.
+# Root = a player ruler. Sets the Harem Upkeep modifier to the household's monthly cost at their spending, and the
+# Harem Splendor modifier.
 calyver_harem_upkeep_update_effect = {
+	calyver_harem_splendor_update_effect = yes
 	set_variable = {
 		name = hp_harem_upkeep_amount
 		value = calyver_harem_upkeep_value
@@ -2530,6 +2532,10 @@ calyver_favor_pool_clear_effect = {
 		remove_variable = hp_harem_upkeep_step
 	}
 	remove_variable = hp_harem_upkeep_amount
+	calyver_harem_splendor_clear_modifiers_effect = yes
+	remove_variable = hp_harem_splendor
+	remove_variable = hp_harem_splendor_expected
+	remove_variable = hp_harem_splendor_difference
 }
 
 # Root = a ruler. Sets household spending to $LEVEL$ (0 None, 1 Low, 2 Medium, 3 High).
@@ -2539,4 +2545,105 @@ calyver_harem_set_spending_effect = {
 		value = $LEVEL$
 	}
 	calyver_harem_upkeep_update_effect = yes
+}
+
+# Root = a player ruler. Measures their Harem Splendor against what is expected and sets its modifier.
+calyver_harem_splendor_update_effect = {
+	set_variable = {
+		name = hp_harem_splendor
+		value = calyver_harem_splendor_value
+	}
+	set_variable = {
+		name = hp_harem_splendor_expected
+		value = calyver_harem_splendor_expected
+	}
+	set_variable = {
+		name = hp_harem_splendor_difference
+		value = calyver_harem_splendor_level_difference
+	}
+	calyver_harem_splendor_clear_modifiers_effect = yes
+	if = {
+		limit = { var:hp_harem_splendor_difference = -5 }
+		add_character_modifier = hp_harem_splendor_below_5
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = -4 }
+		add_character_modifier = hp_harem_splendor_below_4
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = -3 }
+		add_character_modifier = hp_harem_splendor_below_3
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = -2 }
+		add_character_modifier = hp_harem_splendor_below_2
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = -1 }
+		add_character_modifier = hp_harem_splendor_below_1
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 1 }
+		add_character_modifier = hp_harem_splendor_above_1
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 2 }
+		add_character_modifier = hp_harem_splendor_above_2
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 3 }
+		add_character_modifier = hp_harem_splendor_above_3
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 4 }
+		add_character_modifier = hp_harem_splendor_above_4
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 5 }
+		add_character_modifier = hp_harem_splendor_above_5
+	}
+}
+
+# Root = a ruler. Drops the Harem Splendor modifier.
+calyver_harem_splendor_clear_modifiers_effect = {
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_below_5 }
+		remove_character_modifier = hp_harem_splendor_below_5
+	}
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_below_4 }
+		remove_character_modifier = hp_harem_splendor_below_4
+	}
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_below_3 }
+		remove_character_modifier = hp_harem_splendor_below_3
+	}
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_below_2 }
+		remove_character_modifier = hp_harem_splendor_below_2
+	}
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_below_1 }
+		remove_character_modifier = hp_harem_splendor_below_1
+	}
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_above_1 }
+		remove_character_modifier = hp_harem_splendor_above_1
+	}
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_above_2 }
+		remove_character_modifier = hp_harem_splendor_above_2
+	}
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_above_3 }
+		remove_character_modifier = hp_harem_splendor_above_3
+	}
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_above_4 }
+		remove_character_modifier = hp_harem_splendor_above_4
+	}
+	if = {
+		limit = { has_character_modifier = hp_harem_splendor_above_5 }
+		remove_character_modifier = hp_harem_splendor_above_5
+	}
 }

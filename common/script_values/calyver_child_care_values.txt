@@ -60,20 +60,41 @@ calyver_child_care_harsh = 20
 # Years of a kind it takes to mark the child for life
 calyver_child_care_years_to_mark = 4
 
-# Root = a young child (under 6), with var:hp_care_this_year set. Chance in percent of dying this year.
+# Root = a child under 10, with var:hp_care_this_year set. Chance in percent of dying this year: highest before 6,
+# half that from 6 to 9, scaled by the Child Mortality game rule.
 calyver_child_care_death_chance = {
-	value = 1
+	value = 3
 	if = {
 		limit = { var:hp_care_this_year >= calyver_child_care_pampered }
-		value = 0.25
+		value = 1
 	}
 	else_if = {
 		limit = { var:hp_care_this_year <= calyver_child_care_harsh }
-		value = 5
+		value = 10
 	}
 	else_if = {
 		limit = { var:hp_care_this_year <= calyver_child_care_hardship }
-		value = 3
+		value = 6
+	}
+	if = {
+		limit = { age >= 6 }
+		multiply = 0.5
+	}
+	if = {
+		limit = { has_game_rule = calyver_child_mortality_off }
+		multiply = 0
+	}
+	else_if = {
+		limit = { has_game_rule = calyver_child_mortality_low }
+		multiply = 0.5
+	}
+	else_if = {
+		limit = { has_game_rule = calyver_child_mortality_high }
+		multiply = 1.5
+	}
+	else_if = {
+		limit = { has_game_rule = calyver_child_mortality_very_high }
+		multiply = 2
 	}
 }
 
@@ -85,3 +106,12 @@ calyver_child_care_weak_chance = {
 		value = 8
 	}
 }
+
+# Yearly chance in percent that an upbringing improves (or, spoiled, worsens) a skill, until the age given
+calyver_child_care_pampered_growth = 25
+calyver_child_care_hard_growth = 20
+calyver_child_care_forged_growth = 30
+calyver_child_care_forged_prowess_growth = 20
+calyver_child_care_spoiled_decline = 20
+calyver_child_care_growth_until_age = 40
+calyver_child_care_forged_growth_until_age = 50

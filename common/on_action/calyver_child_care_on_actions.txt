@@ -3,6 +3,7 @@
 on_birthday = {
 	on_actions = {
 		calyver_child_care_birthday
+		calyver_child_care_adult_birthday
 	}
 }
 
@@ -32,10 +33,7 @@ calyver_child_care_birthday = {
 			}
 			save_scope_as = hp_care_keeper
 		}
-		if = {
-			limit = { is_courtier_of = scope:hp_care_keeper }
-			calyver_child_care_year_effect = yes
-		}
+		calyver_child_care_year_effect = yes
 	}
 }
 
@@ -49,5 +47,21 @@ calyver_child_care_coming_of_age = {
 	}
 	effect = {
 		calyver_child_care_coming_of_age_effect = yes
+	}
+}
+
+# An upbringing keeps shaping them: a yearly chance to improve (or, spoiled, to slip) in its skills
+calyver_child_care_adult_birthday = {
+	trigger = {
+		is_adult = yes
+		OR = {
+			has_character_modifier = hp_care_pampered_upbringing_modifier
+			has_character_modifier = hp_care_spoiled_upbringing_modifier
+			has_character_modifier = hp_care_hard_upbringing_modifier
+			has_character_modifier = hp_care_forged_in_adversity_modifier
+		}
+	}
+	effect = {
+		calyver_child_care_adult_growth_effect = yes
 	}
 }

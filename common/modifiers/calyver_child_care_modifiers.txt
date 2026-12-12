@@ -11,32 +11,17 @@ hp_care_hardship_childhood_modifier = {
 	stress_gain_mult = 0.1
 }
 
-# For life, from 16
+# For life, from 16: no flat skills; each birthday brings a chance to grow (calyver_child_care_adult_growth_effect)
 hp_care_pampered_upbringing_modifier = {
 	icon = family_positive
-	diplomacy = 1
-	stewardship = 1
 }
 hp_care_spoiled_upbringing_modifier = {
 	icon = family_negative
-	diplomacy = -1
-	martial = -1
-	stewardship = -1
-	intrigue = -1
-	learning = -1
-	stress_gain_mult = 0.1
 }
 hp_care_hard_upbringing_modifier = {
 	icon = family_mixed
-	martial = 1
-	intrigue = 1
-	health = -0.1
 }
 hp_care_forged_in_adversity_modifier = {
 	icon = family_positive
-	martial = 2
-	intrigue = 2
-	prowess = 2
 	monthly_prestige = 0.3
-	stress_gain_mult = -0.1
 }
