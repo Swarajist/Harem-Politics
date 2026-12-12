@@ -142,3 +142,27 @@ hp_harem_spouse_order_key = {
 		add = 5000
 	}
 }
+
+# Root = a relative in the household of scope:harem_liege. Mother, then aunts, sisters and daughters; eldest first.
+hp_harem_relative_key = {
+	value = age
+	if = {
+		limit = { is_parent_of = scope:harem_liege }
+		add = 4000
+	}
+	else_if = {
+		limit = { is_uncle_or_aunt_of = scope:harem_liege }
+		add = 3000
+	}
+	else_if = {
+		limit = { is_sibling_of = scope:harem_liege }
+		add = 2000
+	}
+	else = {
+		add = 1000
+	}
+}
+hp_harem_relative_key_neg = {
+	value = hp_harem_relative_key
+	multiply = -1
+}

@@ -33,11 +33,21 @@ on_death = {
 	}
 }
 
-# Root and scope:spouse
+# Root and scope:spouse; and the household a relative leaves (or rejoins) by it
 calyver_harem_window_refresh_both_spouses = {
 	effect = {
 		calyver_refresh_open_harem_window_effect = yes
 		scope:spouse ?= { calyver_refresh_open_harem_window_effect = yes }
+		if = {
+			limit = { has_variable = hp_harem_relative }
+			var:hp_harem_relative ?= { calyver_refresh_open_harem_window_effect = yes }
+		}
+		scope:spouse ?= {
+			if = {
+				limit = { has_variable = hp_harem_relative }
+				var:hp_harem_relative ?= { calyver_refresh_open_harem_window_effect = yes }
+			}
+		}
 	}
 }
 
@@ -69,6 +79,21 @@ calyver_harem_window_refresh_keepers = {
 				trigger_event = {
 					on_action = calyver_harem_window_refresh_root
 					days = 1
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = hp_harem_relative }
+			var:hp_harem_relative ?= {
+				if = {
+					limit = {
+						is_ai = no
+						has_variable = show_harem_window
+					}
+					trigger_event = {
+						on_action = calyver_harem_window_refresh_root
+						days = 1
+					}
 				}
 			}
 		}

@@ -53,6 +53,7 @@
  # Harem window
  HP_HAREM_TAB_HIERARCHY: "Hierarchy"
  HP_HAREM_TAB_CONSORTS: "[consorts|E]"
+ HP_HAREM_TAB_HOUSEHOLD: "Household"
  HP_HAREM_TAB_CHILDREN: "Children"
  HP_HAREM_HEAD_LABEL: "[harem_head|E]"
  HP_HAREM_NO_HEAD: "No one heads [GetPlayer.Custom('your_harem_lowercase_localization')] yet"
