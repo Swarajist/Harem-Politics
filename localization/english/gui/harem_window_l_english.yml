@@ -111,3 +111,6 @@
  HP_HAREM_UNDRESS: "Undress"
  HP_HAREM_UNDRESS_TT: "Undress the [consorts|E] on show. They dress again when you leave this tab"
  HP_HAREM_SECTION_FAMILY: "The Household"
+ HP_HAREM_WINDOW_TITLE: "[GetPlayer.Custom('hp_harem_window_title')]"
+ HP_ISLAMIC_HAREM: "Islamic Harem"
+ HP_FIND_CONCUBINE: "Find [concubine|E]"

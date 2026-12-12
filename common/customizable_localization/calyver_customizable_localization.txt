@@ -2033,3 +2033,17 @@ hp_consort_favor_icon = {
 		fallback = yes
 	}
 }
+
+# The Harem window's title
+hp_harem_window_title = {
+	type = character
+
+	text = {
+		trigger = { religion = religion:islam_religion }
+		localization_key = HP_ISLAMIC_HAREM
+	}
+	text = {
+		localization_key = check_harem_decision
+		fallback = yes
+	}
+}
