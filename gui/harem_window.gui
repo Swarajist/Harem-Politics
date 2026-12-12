@@ -217,7 +217,7 @@ window = {
 								}
 							}
 
-							# First rank: the spouses, four to a row, large
+							# First rank: the spouses, four large figures to a row, drawn wider than their seats so they stand close
 							hp_harem_section = {
 								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GreaterThan_int32( Max_int32( '(int32)0', Min_int32( Subtract_int32( '(int32)4', GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.Var('hp_harem_num_spouses').GetValue ) ) ) ), '(int32)0' ) )]"
 								blockoverride "section_text" { text = "HP_HAREM_SECTION_FIRST_RANK" }
@@ -239,12 +239,12 @@ window = {
 
 												item = {
 													widget = {
-														size = { 130 212 }
+														size = { 132 304 }
 
 														hp_harem_sprite = {
 															datacontext = "[Scope.GetCharacter]"
 															parentanchor = top|hcenter
-															blockoverride "sprite_size" { size = { 128 176 } }
+															blockoverride "sprite_size" { size = { 196 270 } }
 														}
 													}
 												}
@@ -257,11 +257,12 @@ window = {
 
 												item = {
 													widget = {
-														size = { 130 212 }
+														size = { 132 304 }
 
 														hp_harem_find_slot = {
 															parentanchor = top|hcenter
-															blockoverride "slot_size" { size = { 128 176 } }
+															position = { 0 64 }
+															blockoverride "slot_size" { size = { 150 206 } }
 															blockoverride "slot_click"
 															{
 																onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
@@ -285,12 +286,12 @@ window = {
 
 											item = {
 												widget = {
-													size = { 130 212 }
+													size = { 132 304 }
 
 													hp_harem_sprite = {
 														datacontext = "[Scope.GetCharacter]"
 														parentanchor = top|hcenter
-														blockoverride "sprite_size" { size = { 128 176 } }
+														blockoverride "sprite_size" { size = { 196 270 } }
 													}
 												}
 											}
@@ -772,7 +773,7 @@ types harem_types {
 	### Banner: the private chambers, the Head of the Harem and the harem at a glance
 	type hp_harem_banner = widget {
 		layoutpolicy_horizontal = expanding
-		size = { 0 284 }
+		size = { 0 262 }
 		datacontext = "[GetIllustration( 'character_private' )]"
 
 		background = {
@@ -814,7 +815,7 @@ types harem_types {
 						spacing = 10
 
 						hp_harem_sprite = {
-							blockoverride "sprite_size" { size = { 192 264 } }
+							blockoverride "sprite_size" { size = { 176 242 } }
 							blockoverride "sprite_texture"
 							{
 								portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
@@ -837,18 +838,18 @@ types harem_types {
 								layoutpolicy_horizontal = expanding
 								text = "[Character.GetFirstNameNoTooltip]"
 								using = Font_Size_Big
-								max_width = 170
+								max_width = 145
 							}
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								text = "[Character.Custom('consort_rank_localization')]"
 								default_format = "#low"
-								max_width = 170
+								max_width = 145
 							}
 							text_single = {
 								layoutpolicy_horizontal = expanding
 								text = "HP_HAREM_FAVOR_AND_TEMPERAMENT"
-								max_width = 170
+								max_width = 145
 							}
 							expand = {}
 						}
@@ -866,7 +867,7 @@ types harem_types {
 
 			# The harem at a glance
 			widget = {
-				size = { 196 160 }
+				size = { 176 160 }
 
 				vbox = {
 					size = { 100% 100% }
@@ -1239,8 +1240,7 @@ types harem_types {
 				position = { 0 24 }
 				text = "HP_HAREM_FIGURE_LABEL"
 				using = Font_Size_Medium
-				alwaystransparent = yes
-			}
+				}
 		}
 	}
 
@@ -1292,7 +1292,6 @@ types harem_types {
 			parentanchor = bottom|hcenter
 			text = "HP_HAREM_FIGURE_LABEL"
 			max_width = 100
-			alwaystransparent = yes
 		}
 	}
 

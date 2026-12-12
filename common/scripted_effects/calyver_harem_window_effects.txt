@@ -1579,6 +1579,7 @@ calyver_update_harem_panel_effect = {
 		value = 0
 	}
 	every_concubine = {
+		limit = { calyver_harem_not_leaving_trigger = yes }
 		scope:harem_liege = {
 			change_variable = {
 				name = hp_harem_num_concubines
@@ -2297,6 +2298,7 @@ calyver_harem_panel_consort_list_effect = {
 	ordered_consort = {
 		limit = {
 			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+			calyver_harem_not_leaving_trigger = yes
 		}
 		order_by = $KEY$
 		max = 100
@@ -2311,6 +2313,7 @@ calyver_harem_panel_consort_list_effect = {
 	ordered_consort = {
 		limit = {
 			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+			calyver_harem_not_leaving_trigger = yes
 		}
 		order_by = $KEY_NEG$
 		max = 100

@@ -102,7 +102,7 @@
  HP_HAREM_MOTHER: "Mother"
  HP_HAREM_FATHER: "Father"
  HP_HAREM_SORT_ORDER_TT: "Reverse the order"
- HP_HAREM_FIGURE_LABEL: "[Character.GetFirstNameNoTooltip] [Character.Custom('hp_consort_favor_icon')]"
+ HP_HAREM_FIGURE_LABEL: "[Character.GetFirstNameNoTooltip] [Character.Custom('consort_favor_level')]"
  HP_FAVOR_ICON_1: "@forgotten_icon!"
  HP_FAVOR_ICON_2: "@unfavored_icon!"
  HP_FAVOR_ICON_3: "@neutral_favor_icon!"

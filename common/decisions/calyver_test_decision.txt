@@ -250,8 +250,11 @@ test_rite_doctrine_decision = {
 	ai_check_interval = 0
 }
 
-# Debug: pick a spouse and drop their favor one level (calyver_favor_huge_loss_effect)
-test_reduce_spouse_favor_decision = {
+
+
+
+# Debug: pick a spouse or concubine and drop their favor one level
+test_reduce_consort_favor_decision = {
 	decision_group_type = debug
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
@@ -260,7 +263,7 @@ test_reduce_spouse_favor_decision = {
 	is_shown = {
 		is_ai = no
 		debug_only = yes
-		any_spouse = { has_variable = favor }
+		any_consort = { has_variable = favor }
 	}
 
 	widget = {
@@ -271,7 +274,7 @@ test_reduce_spouse_favor_decision = {
 
 		setup_items = {
 			scope:actor = {
-				every_spouse = {
+				every_consort = {
 					limit = { has_variable = favor }
 					add_to_list = item_list
 				}
@@ -280,7 +283,7 @@ test_reduce_spouse_favor_decision = {
 
 		default_item = {
 			scope:actor = {
-				ordered_spouse = {
+				ordered_consort = {
 					limit = { has_variable = favor }
 					order_by = var:favor
 					save_scope_as = selected_item
@@ -290,7 +293,7 @@ test_reduce_spouse_favor_decision = {
 
 		ai_select_item = {
 			scope:actor = {
-				random_spouse = {
+				random_consort = {
 					limit = { has_variable = favor }
 					save_scope_as = selected_item
 				}
@@ -315,8 +318,8 @@ test_reduce_spouse_favor_decision = {
 	ai_check_interval = 0
 }
 
-# Debug: pick a concubine and drop their favor one level (calyver_favor_huge_loss_effect)
-test_reduce_concubine_favor_decision = {
+# Debug: pick a spouse or concubine and raise their favor one level
+test_increase_consort_favor_decision = {
 	decision_group_type = debug
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
@@ -325,7 +328,7 @@ test_reduce_concubine_favor_decision = {
 	is_shown = {
 		is_ai = no
 		debug_only = yes
-		any_concubine = { has_variable = favor }
+		any_consort = { has_variable = favor }
 	}
 
 	widget = {
@@ -336,7 +339,7 @@ test_reduce_concubine_favor_decision = {
 
 		setup_items = {
 			scope:actor = {
-				every_concubine = {
+				every_consort = {
 					limit = { has_variable = favor }
 					add_to_list = item_list
 				}
@@ -345,7 +348,7 @@ test_reduce_concubine_favor_decision = {
 
 		default_item = {
 			scope:actor = {
-				ordered_concubine = {
+				ordered_consort = {
 					limit = { has_variable = favor }
 					order_by = var:favor
 					save_scope_as = selected_item
@@ -355,7 +358,7 @@ test_reduce_concubine_favor_decision = {
 
 		ai_select_item = {
 			scope:actor = {
-				random_concubine = {
+				random_consort = {
 					limit = { has_variable = favor }
 					save_scope_as = selected_item
 				}
@@ -365,12 +368,12 @@ test_reduce_concubine_favor_decision = {
 
 	effect = {
 		scope:selected_item ?= {
-			calyver_favor_huge_loss_effect = yes
+			calyver_favor_huge_gain_effect = yes
 			if = {
-				limit = { var:favor < 0 }
+				limit = { var:favor > beloved_consort_upper_limit }
 				set_variable = {
 					name = favor
-					value = 0
+					value = beloved_consort_upper_limit
 				}
 			}
 		}
