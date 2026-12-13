@@ -19,3 +19,17 @@ hp_harem_spending_level_localization = {
 		fallback = yes
 	}
 }
+
+## Harem Politics: the household's monthly cost, red only when there is one ##
+hp_harem_upkeep_cost_localization = {
+	type = character
+
+	text = {
+		trigger = { calyver_harem_upkeep_value > 0 }
+		localization_key = HP_HAREM_UPKEEP_COST
+	}
+	text = {
+		localization_key = HP_HAREM_UPKEEP_FREE
+		fallback = yes
+	}
+}
