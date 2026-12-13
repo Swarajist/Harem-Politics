@@ -1106,7 +1106,7 @@ consort_standard_favor_aptitude_value = {
 			desc = court_position_loved_consort
 		}
 	}
-	if = { #Unfavored consort
+	else_if = { #Unfavored consort
 		limit = {
 			OR = {
 				harem_politics_unfavored_consort_trigger = yes
@@ -1685,7 +1685,6 @@ grand_consort_status_aptitude_value = {
 			any_child = {
 				even_if_dead = yes
 				is_child_of = root.employer
-				count >= 1
 			}
 		}
 		add = {
@@ -1721,8 +1720,7 @@ grand_consort_status_aptitude_value = {
 			desc = court_position_loved_consort
 		}
 	}
-
-	if = { #Unfavored consort
+	else_if = { #Unfavored consort
 		limit = {
 			OR = {
 				harem_politics_unfavored_consort_trigger = yes
@@ -1930,7 +1928,6 @@ other_high_consorts_status_aptitude_value = {
 			any_child = {
 				even_if_dead = yes
 				is_child_of = root.employer
-				count >= 1
 			}
 		}
 		add = {
@@ -2068,7 +2065,6 @@ imperial_concubine_status_aptitude_value = {
 			any_child = {
 				even_if_dead = yes
 				is_child_of = root.employer
-				count >= 1
 			}
 		}
 		add = {
