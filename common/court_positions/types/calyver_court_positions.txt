@@ -379,6 +379,7 @@ keeper_of_the_harem_court_position = {
 			add = 50
 		}
 		add = court_position_debt_considerations_value
+		# Harem Politics #
 		# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
 		if = {
 			limit = {
@@ -1031,6 +1032,7 @@ grand_consort_court_position = {
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
+		# Checked til here. Continue below
 		value = grand_consort_ai_position_score_value
 	}
 
