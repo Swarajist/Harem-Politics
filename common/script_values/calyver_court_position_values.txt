@@ -715,7 +715,7 @@ high_consort_candidate_personal_score_value = {
 		# Opinion
 		add = {
 			value = "scope:liege.opinion(scope:employee)"
-			multiply = 0.25
+			multiply = 0.2
 		}
 	}
 }
