@@ -429,3 +429,20 @@ calyver_harem_splendor_level_difference = {
 	min = -5
 	max = 5
 }
+
+### The Harem window's tabs ###
+# Root = a player ruler. The people on the Household and Children tabs (their lists are built as the window refreshes).
+hp_harem_household_count = {
+	value = 0
+	every_in_list = {
+		variable = hp_harem_by_type_list
+		add = 1
+	}
+}
+hp_harem_children_count = {
+	value = 0
+	every_in_list = {
+		variable = hp_harem_kids_by_age_list
+		add = 1
+	}
+}
