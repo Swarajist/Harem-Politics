@@ -669,7 +669,6 @@ other_four_consorts_ai_position_score_value = {
 }
 
 imperial_concubine_ai_position_score_value = {
-	# Checked til here. Continue below
 	value = -100
 	scope:liege = {
 		if = { # 50-50 Moderate Pyramid gate: Ranked <= Unranked after hiring (and at least 1 HC crowned first)
@@ -710,7 +709,7 @@ imperial_concubine_ai_position_score_value = {
 				NOT = { employs_court_position = court_physician_court_position }
 			}
 		}
-		max = 125
+		max = 100
 	}
 }
 
