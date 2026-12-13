@@ -387,7 +387,7 @@ keeper_of_the_harem_court_position = {
 					NOT = { employs_court_position = court_physician_court_position }
 				}
 			}
-			max = 125
+			max = 115
 		}
 	}
 	ai_candidate_score = {
