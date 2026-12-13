@@ -16,8 +16,8 @@ calyver_household.0001 = {
 	}
 }
 
-# Harem Politics: the day after a Harem Steward's spending task ends. Without another in its place, spending returns to
-# Low (calyver_harem_spending_revert_check_effect).
+# Harem Politics: the day after a Harem Steward's spending task ends, or a Steward is appointed or leaves. Without a
+# spending task, spending returns to Low with a Steward and None without (calyver_harem_spending_revert_check_effect).
 calyver_household.0002 = {
 	type = character_event
 	hidden = yes

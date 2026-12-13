@@ -97,7 +97,7 @@ window = {
 				### Household spending: what the household costs, and the Harem Steward's tasks that set it
 				hbox = {
 					layoutpolicy_horizontal = expanding
-					margin_top = 4
+					margin_top = 6
 					margin_left = 14
 					margin_right = 14
 					spacing = 4
@@ -105,21 +105,50 @@ window = {
 					datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
 
 					text_single = {
+						visible = "[Not( Or( GetScriptedGui('hp_harem_spending_appoint_hint').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_harem_spending_rank_too_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
 						text = "HP_HAREM_SPENDING_LABEL"
 						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
 						align = nobaseline
-						max_width = 380
+						max_width = 230
+					}
+					text_single = {
+						visible = "[GetScriptedGui('hp_harem_spending_appoint_hint').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						text = "HP_HAREM_SPENDING_APPOINT_HINT"
+						tooltip = "HP_HAREM_STEWARD_VACANT_TT"
+						using = Font_Size_Small
+						align = nobaseline
+						max_width = 534
+					}
+					text_single = {
+						visible = "[GetScriptedGui('hp_harem_spending_rank_too_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						text = "HP_HAREM_SPENDING_RANK_TOO_LOW"
+						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
+						using = Font_Size_Small
+						align = nobaseline
+						max_width = 534
 					}
 
 					expand = {}
 
+					# The Harem Steward's tasks, as the spending buttons
 					hbox = {
 						visible = "[CourtPosition.IsValid]"
 						datamodel = "[CourtPositionType.GetTasks]"
 						spacing = 4
 
 						item = {
-							hp_harem_task_button = {}
+							button_standard_small = {
+								size = { 78 25 }
+								text = "[CourtPositionTaskType.GetName]"
+								down = "[CourtPosition.IsActiveTask( CourtPositionTaskType.Self )]"
+								enabled = "[IsValidCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+								onclick = "[PostCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+
+								using = tooltip_sw
+								tooltipwidget = {
+									court_position_task_icon_tooltip_widget = {}
+								}
+							}
 						}
 					}
 				}
@@ -867,13 +896,13 @@ types harem_types {
 				item = {
 					widget = {
 						datacontext = "[Scope.GetCharacter]"
-						size = { 200 280 }
+						size = { 256 280 }
 
 						hp_harem_sprite = {
 							# The body camera leaves about a fifth of the frame above the head: that part is lifted
 							# out of the banner, so the head sits near the top and the figure shows from the knees up
 							parentanchor = top|left
-							position = { -44 -50 }
+							position = { 12 -50 }
 							blockoverride "sprite_size" { size = { 262 360 } }
 							blockoverride "sprite_texture"
 							{
@@ -882,10 +911,120 @@ types harem_types {
 							blockoverride "sprite_label" {}
 						}
 
+						# Five options to the left of the figure, as the Diwan's Grand Vizier has (placeholders for now)
+						flowcontainer = {
+							parentanchor = left|vcenter
+							position = { 4 0 }
+							direction = vertical
+
+							background = {
+								margin = { 3 6 }
+								using = Background_Area_Dark
+								using = Mask_Rough_Edges
+								alpha = 0.85
+							}
+
+							widget = {
+								size = { 50 50 }
+
+								button_round = {
+									parentanchor = center
+									size = { 44 44 }
+									tooltip = "HP_HAREM_DUMMY_TT"
+
+									button_normal = {
+										alwaystransparent = yes
+										parentanchor = center
+										size = { 84% 84% }
+										texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_maintain_decorum.dds"
+										effectname = "NoHighlight"
+										gfxtype = togglepushbuttongfx
+										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+									}
+								}
+							}
+							widget = {
+								size = { 50 50 }
+
+								button_round = {
+									parentanchor = center
+									size = { 44 44 }
+									tooltip = "HP_HAREM_DUMMY_TT"
+
+									button_normal = {
+										alwaystransparent = yes
+										parentanchor = center
+										size = { 84% 84% }
+										texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_attend_to_wellness.dds"
+										effectname = "NoHighlight"
+										gfxtype = togglepushbuttongfx
+										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+									}
+								}
+							}
+							widget = {
+								size = { 50 50 }
+
+								button_round = {
+									parentanchor = center
+									size = { 44 44 }
+									tooltip = "HP_HAREM_DUMMY_TT"
+
+									button_normal = {
+										alwaystransparent = yes
+										parentanchor = center
+										size = { 84% 84% }
+										texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_select_palace_beauties.dds"
+										effectname = "NoHighlight"
+										gfxtype = togglepushbuttongfx
+										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+									}
+								}
+							}
+							widget = {
+								size = { 50 50 }
+
+								button_round = {
+									parentanchor = center
+									size = { 44 44 }
+									tooltip = "HP_HAREM_DUMMY_TT"
+
+									button_normal = {
+										alwaystransparent = yes
+										parentanchor = center
+										size = { 84% 84% }
+										texture = "gfx/interface/icons/court_position_task_types/wet_nurse_instill_virtue.dds"
+										effectname = "NoHighlight"
+										gfxtype = togglepushbuttongfx
+										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+									}
+								}
+							}
+							widget = {
+								size = { 50 50 }
+
+								button_round = {
+									parentanchor = center
+									size = { 44 44 }
+									tooltip = "HP_HAREM_DUMMY_TT"
+
+									button_normal = {
+										alwaystransparent = yes
+										parentanchor = center
+										size = { 84% 84% }
+										texture = "gfx/interface/icons/court_position_task_types/court_tutor_teach_kids.dds"
+										effectname = "NoHighlight"
+										gfxtype = togglepushbuttongfx
+										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+									}
+								}
+							}
+						}
+
 						# A soft shade behind the name and rank only
 						icon = {
 							parentanchor = bottom|hcenter
-							position = { -12 4 }
+							position = { 16 4 }
 							size = { 230 70 }
 							texture = "gfx/interface/colors/black.dds"
 							alpha = 0.75
@@ -899,14 +1038,14 @@ types harem_types {
 
 						text_single = {
 							parentanchor = bottom|hcenter
-							position = { -12 -34 }
+							position = { 16 -34 }
 							text = "HP_HAREM_FIGURE_LABEL"
 							using = Font_Size_Big
 							max_width = 200
 						}
 						text_single = {
 							parentanchor = bottom|hcenter
-							position = { -12 -10 }
+							position = { 16 -10 }
 							text = "[Character.Custom('consort_rank_localization')]"
 							using = Font_Size_Medium
 							max_width = 200
@@ -1093,49 +1232,6 @@ types harem_types {
 					alwaystransparent = yes
 					texture = "gfx/interface/icons/flat_icons/plus.dds"
 				}
-			}
-		}
-	}
-
-	### A court position task as a small round button (vanilla's widget_court_position_task, smaller)
-	type hp_harem_task_button = widget {
-		size = { 32 32 }
-
-		icon = {
-			visible = "[CourtPosition.IsActiveTask( CourtPositionTaskType.Self )]"
-			size = { 38 38 }
-			parentanchor = center
-			texture = "gfx/particles/halo.dds"
-			color = { 1 0.85 0.6 1 }
-		}
-
-		button_round = {
-			size = { 30 30 }
-			parentanchor = center
-
-			upframe = 1
-			downframe = 1
-			uphoverframe = 2
-			disableframe = 6
-			gfxtype = togglepushbuttongfx
-			effectname = "NoHighlight"
-
-			enabled = "[IsValidCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
-			onclick = "[PostCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
-
-			using = tooltip_sw
-			tooltipwidget = {
-				court_position_task_icon_tooltip_widget = {}
-			}
-
-			button_normal = {
-				alwaystransparent = yes
-				size = { 84% 84% }
-				parentanchor = center
-				texture = "[CourtPositionTaskType.GetIcon]"
-				effectname = "NoHighlight"
-				gfxtype = togglepushbuttongfx
-				shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
 			}
 		}
 	}

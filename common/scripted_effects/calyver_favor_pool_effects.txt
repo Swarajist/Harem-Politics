@@ -162,7 +162,7 @@ calyver_harem_steward_task_start_effect = {
 }
 
 # Root = the Harem Steward, scope:liege = their employer. A spending task ends. If no other has started in its place,
-# spending goes back to Low the next day (calyver_household.0002).
+# spending goes back to its default the next day (calyver_household.0002).
 calyver_harem_steward_task_end_effect = {
 	scope:liege = {
 		if = {
@@ -179,8 +179,9 @@ calyver_harem_steward_task_end_effect = {
 	}
 }
 
-# Root = a player ruler. Without a Steward's spending task, spending is Low: once any lock has run out, it returns there
-# (a change not yet locked in is simply undone). Until then Harem Upkeep charges the level that holds.
+# Root = a player ruler. Without a Steward's spending task, spending is Low with a Steward and None without one: once any
+# lock has run out, it returns there (a change not yet locked in is simply undone). Until then Harem Upkeep charges the
+# level that holds.
 calyver_harem_spending_revert_check_effect = {
 	if = {
 		limit = {
@@ -193,9 +194,21 @@ calyver_harem_spending_revert_check_effect = {
 		limit = {
 			NOT = { has_variable = hp_harem_spending_task }
 			NOT = { has_variable = hp_harem_spending_lock_months }
-			NOT = { calyver_harem_spending_level = 1 }
 		}
-		calyver_harem_apply_spending_effect = { LEVEL = 1 }
+		if = {
+			limit = {
+				employs_court_position = hp_harem_steward_court_position
+				NOT = { calyver_harem_spending_level = 1 }
+			}
+			calyver_harem_apply_spending_effect = { LEVEL = 1 }
+		}
+		else_if = {
+			limit = {
+				NOT = { employs_court_position = hp_harem_steward_court_position }
+				NOT = { calyver_harem_spending_level = 0 }
+			}
+			calyver_harem_apply_spending_effect = { LEVEL = 0 }
+		}
 		remove_variable = hp_harem_spending_pending
 	}
 	calyver_harem_upkeep_update_effect = yes

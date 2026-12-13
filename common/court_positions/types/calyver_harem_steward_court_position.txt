@@ -1,7 +1,7 @@
 ﻿## Harem Politics: the Harem Steward, who keeps the household's purse ##
 # A duplicate of the Keeper of the Harem for a player's household spending. Its four tasks are the spending levels
 # (common/court_positions/tasks/calyver_harem_steward_tasks.txt): each sets the level and carries the household's
-# cost as its own monthly cost. Without a Steward, or with no task, spending is Low (calyver_household events).
+# cost as its own monthly cost. Without a Steward spending is None; with one but no task, Low (calyver_household events).
 # Only players have one: the AI's harems are abstracted.
 hp_harem_steward_court_position = {
 	sort_order = 371
@@ -283,7 +283,30 @@ hp_harem_steward_court_position = {
 	# The household's cost follows the Steward's aptitude (calyver_harem_steward_cost_factor)
 	custom_employer_modifier_description = hp_harem_steward_employer_desc
 
+	# Spending follows the next day: Low with a Steward and no task, None without one
+	on_court_position_received = {
+		scope:liege = {
+			trigger_event = {
+				id = calyver_household.0002
+				days = 1
+			}
+		}
+	}
+	on_court_position_revoked = {
+		scope:liege = {
+			trigger_event = {
+				id = calyver_household.0002
+				days = 1
+			}
+		}
+	}
 	on_court_position_vacated = {
+		scope:liege = {
+			trigger_event = {
+				id = calyver_household.0002
+				days = 1
+			}
+		}
 		court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = hp_harem_steward_court_position
 		}
