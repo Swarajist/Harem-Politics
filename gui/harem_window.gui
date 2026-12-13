@@ -898,21 +898,65 @@ types harem_types {
 						datacontext = "[Scope.GetCharacter]"
 						size = { 256 280 }
 
-						hp_harem_sprite = {
-							# The body camera leaves about a fifth of the frame above the head: that part is lifted
-							# out of the banner, so the head sits near the top and the figure shows from the knees up
-							parentanchor = top|left
-							position = { 12 -50 }
-							blockoverride "sprite_size" { size = { 262 360 } }
-							blockoverride "sprite_texture"
-							{
-								portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+						# The figure, its name and rank in a 200-wide frame: 56 to the right while the options are open
+						margin_widget = {
+							size = { 100% 100% }
+							margin_left = "[Select_int32( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ), '(int32)0', '(int32)56' )]"
+							margin_right = "[Select_int32( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ), '(int32)56', '(int32)0' )]"
+
+							hp_harem_sprite = {
+								# The body camera leaves about a fifth of the frame above the head: that part is lifted
+								# out of the banner, so the head sits near the top and the figure shows from the knees up
+								parentanchor = top|left
+								position = { -44 -50 }
+								blockoverride "sprite_size" { size = { 262 360 } }
+								blockoverride "sprite_texture"
+								{
+									portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+								}
+								blockoverride "sprite_label" {}
 							}
-							blockoverride "sprite_label" {}
+
+							# A soft shade behind the name and rank only
+							icon = {
+								parentanchor = bottom|hcenter
+								position = { -12 4 }
+								size = { 230 70 }
+								texture = "gfx/interface/colors/black.dds"
+								alpha = 0.75
+								alwaystransparent = yes
+
+								modify_texture = {
+									texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+									blend_mode = alphamultiply
+								}
+							}
+
+							text_single = {
+								parentanchor = bottom|hcenter
+								position = { -12 -34 }
+								text = "HP_HAREM_FIGURE_LABEL"
+								using = Font_Size_Big
+								max_width = 200
+							}
+							text_single = {
+								parentanchor = bottom|hcenter
+								position = { -12 -10 }
+								text = "[Character.Custom('consort_rank_localization')]"
+								using = Font_Size_Medium
+								max_width = 200
+							}
+
+							# The Harem Steward's seat, just past the Head's name
+							hp_harem_steward_seat = {
+								parentanchor = bottom|right
+								position = { 32 -8 }
+							}
 						}
 
 						# Five options to the left of the figure, as the Diwan's Grand Vizier has (placeholders for now)
 						flowcontainer = {
+							visible = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
 							parentanchor = left|vcenter
 							position = { 4 0 }
 							direction = vertical
@@ -1019,42 +1063,43 @@ types harem_types {
 									}
 								}
 							}
-						}
 
-						# A soft shade behind the name and rank only
-						icon = {
-							parentanchor = bottom|hcenter
-							position = { 16 4 }
-							size = { 230 70 }
-							texture = "gfx/interface/colors/black.dds"
-							alpha = 0.75
-							alwaystransparent = yes
+							# Collapse: the figure slides back to the left
+							widget = {
+								size = { 50 30 }
 
-							modify_texture = {
-								texture = "gfx/interface/component_masks/mask_fade_circle.dds"
-								blend_mode = alphamultiply
+								button_round = {
+									parentanchor = center
+									size = { 26 26 }
+									onclick = "[GetVariableSystem.Set( 'hp_harem_options_collapsed', 'true' )]"
+									tooltip = "HP_HAREM_OPTIONS_COLLAPSE_TT"
+
+									button_icon = {
+										parentanchor = center
+										size = { 12 20 }
+										alwaystransparent = yes
+										texture = "gfx/interface/icons/flat_icons/arrow.dds"
+										mirror = horizontal
+									}
+								}
 							}
 						}
 
-						text_single = {
-							parentanchor = bottom|hcenter
-							position = { 16 -34 }
-							text = "HP_HAREM_FIGURE_LABEL"
-							using = Font_Size_Big
-							max_width = 200
-						}
-						text_single = {
-							parentanchor = bottom|hcenter
-							position = { 16 -10 }
-							text = "[Character.Custom('consort_rank_localization')]"
-							using = Font_Size_Medium
-							max_width = 200
-						}
+						# Expand: the options open again and the figure slides right
+						button_round = {
+							visible = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
+							parentanchor = left|vcenter
+							position = { 6 0 }
+							size = { 26 26 }
+							onclick = "[GetVariableSystem.Clear( 'hp_harem_options_collapsed' )]"
+							tooltip = "HP_HAREM_OPTIONS_EXPAND_TT"
 
-						# The Harem Steward's seat, just past the Head's name
-						hp_harem_steward_seat = {
-							parentanchor = bottom|right
-							position = { 32 -8 }
+							button_icon = {
+								parentanchor = center
+								size = { 12 20 }
+								alwaystransparent = yes
+								texture = "gfx/interface/icons/flat_icons/arrow.dds"
+							}
 						}
 					}
 				}
