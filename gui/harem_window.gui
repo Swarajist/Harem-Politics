@@ -97,7 +97,7 @@ window = {
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
 				}
 
-				### Household spending: what the household costs, and the Harem Steward's tasks that set it
+				### Household spending: what the household costs, and the Harem Keeper's tasks that set it
 				hbox = {
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
 					layoutpolicy_horizontal = expanding
@@ -105,7 +105,7 @@ window = {
 					margin_left = 14
 					margin_right = 14
 					spacing = 4
-					datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
+					datacontext = "[GetCourtPositionType( 'keeper_of_the_harem_court_position' )]"
 					datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
 
 					text_single = {
@@ -134,7 +134,7 @@ window = {
 
 					expand = {}
 
-					# The Harem Steward's tasks, shown only (they are set from the Steward's spending button in the banner)
+					# The Harem Keeper's tasks, shown only (they are set from the Steward's spending button in the banner)
 					hbox = {
 						visible = "[CourtPosition.IsValid]"
 						datamodel = "[CourtPositionType.GetTasks]"
@@ -1916,7 +1916,7 @@ types harem_types {
 
 			expand = {}
 
-			# Right: the Harem Steward or, at the switch in the corner, the overview of the harem
+			# Right: the Harem Keeper or, at the switch in the corner, the overview of the harem
 			widget = {
 				size = { 256 280 }
 
@@ -1939,10 +1939,10 @@ types harem_types {
 					}
 				}
 
-				# The Harem Steward, framed as the Head is and turned toward her, with five options on their right
+				# The Harem Keeper, framed as the Head is and turned toward her, with five options on their right
 				widget = {
 					size = { 256 280 }
-					datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
+					datacontext = "[GetCourtPositionType( 'keeper_of_the_harem_court_position' )]"
 					datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
 
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_overview' ) )]"
@@ -2564,7 +2564,7 @@ types harem_types {
 						parentanchor = center
 						size = { 20 20 }
 						alwaystransparent = yes
-						texture = "gfx/interface/icons/court_position_types/hp_harem_steward_court_position.dds"
+						texture = "gfx/interface/icons/court_position_types/keeper_of_the_harem_court_position.dds"
 					}
 				}
 			}

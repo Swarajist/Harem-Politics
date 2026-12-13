@@ -1,0 +1,11 @@
+﻿## Harem Politics: vanilla's Keeper of the Harem tasks (00_harem_manager_tasks.txt), hidden. The Harem Keeper
+## (calyver_harem_keeper_court_position.txt) has only the spending tasks; Medium and High keep the harem's decorum.
+keeper_of_the_harem_court_position_task_maintain_decorum = {
+	court_position_types = { keeper_of_the_harem_court_position }
+	is_shown = { always = no }
+}
+
+keeper_of_the_harem_court_position_task_attend_to_wellness = {
+	court_position_types = { keeper_of_the_harem_court_position }
+	is_shown = { always = no }
+}

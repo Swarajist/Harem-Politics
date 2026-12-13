@@ -1,10 +1,10 @@
-﻿## Harem Politics: the Harem Steward's tasks, one for each household spending level ##
+﻿## Harem Politics: the Harem Keeper's tasks, one for each household spending level ##
 # Each sets household spending while it runs (calyver_harem_steward_task_start_effect) and costs what the household does
 # at that level, from the ruler's own gold. A change holds for a year from the next month, so the other levels are
 # locked until then (calyver_harem_spending_unlocked_trigger).
 
 hp_harem_steward_task_spending_none = {
-	court_position_types = { hp_harem_steward_court_position }
+	court_position_types = { keeper_of_the_harem_court_position }
 
 	is_valid_showing_failures_only = {
 		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 0 } }
@@ -28,7 +28,7 @@ hp_harem_steward_task_spending_none = {
 }
 
 hp_harem_steward_task_spending_low = {
-	court_position_types = { hp_harem_steward_court_position }
+	court_position_types = { keeper_of_the_harem_court_position }
 
 	# Monthly cost for the task: the household, at this spending level
 	cost = {
@@ -65,7 +65,7 @@ hp_harem_steward_task_spending_low = {
 }
 
 hp_harem_steward_task_spending_medium = {
-	court_position_types = { hp_harem_steward_court_position }
+	court_position_types = { keeper_of_the_harem_court_position }
 
 	# Monthly cost for the task: the household, at this spending level
 	cost = {
@@ -88,11 +88,14 @@ hp_harem_steward_task_spending_medium = {
 		custom_tooltip = hp_harem_steward_task_spending_medium.tt
 		hidden_effect = {
 			calyver_harem_steward_task_start_effect = { LEVEL = 2 }
+			# The harem's decorum kept, as vanilla's Maintain Harem Decorum did (this mod's events look for it)
+			add_character_flag = keeper_of_the_harem_maintaining_decorum
 		}
 	}
 	on_end = {
 		hidden_effect = {
 			calyver_harem_steward_task_end_effect = { LEVEL = 2 }
+			remove_character_flag = keeper_of_the_harem_maintaining_decorum
 		}
 	}
 
@@ -102,7 +105,7 @@ hp_harem_steward_task_spending_medium = {
 }
 
 hp_harem_steward_task_spending_high = {
-	court_position_types = { hp_harem_steward_court_position }
+	court_position_types = { keeper_of_the_harem_court_position }
 
 	# Monthly cost for the task: the household, at this spending level
 	cost = {
@@ -125,11 +128,14 @@ hp_harem_steward_task_spending_high = {
 		custom_tooltip = hp_harem_steward_task_spending_high.tt
 		hidden_effect = {
 			calyver_harem_steward_task_start_effect = { LEVEL = 3 }
+			# The harem's decorum kept, as vanilla's Maintain Harem Decorum did (this mod's events look for it)
+			add_character_flag = keeper_of_the_harem_maintaining_decorum
 		}
 	}
 	on_end = {
 		hidden_effect = {
 			calyver_harem_steward_task_end_effect = { LEVEL = 3 }
+			remove_character_flag = keeper_of_the_harem_maintaining_decorum
 		}
 	}
 

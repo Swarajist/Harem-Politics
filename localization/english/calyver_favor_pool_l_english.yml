@@ -25,7 +25,7 @@
  hp_harem_splendor_above_5: "Harem Splendor: 5 Above Expected"
  hp_harem_splendor_above_5_desc: "The splendor of this ruler's harem exceeds what their rank and realm lead people to expect"
  hp_harem_upkeep_modifier: "Harem Upkeep"
- hp_harem_upkeep_modifier_desc: "The monthly cost of the household, while no Harem Steward's task pays for it"
+ hp_harem_upkeep_modifier_desc: "The monthly cost of the household, while no $keeper_of_the_harem_court_position$'s task pays for it"
  hp_harem_upkeep_scale_desc: "The household's monthly cost"
  hp_household_spending_raised_opinion: "Raised the household's keep"
  hp_household_spending_cut_opinion: "Cut the household's keep"

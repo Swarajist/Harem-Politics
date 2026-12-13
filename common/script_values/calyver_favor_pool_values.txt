@@ -1,6 +1,6 @@
 ﻿## Harem Politics: household spending, upkeep and the favor pool (player harems) ##
 
-# Root = a ruler. Household spending: 0 None, 1 Low, 2 Medium, 3 High (set by the Harem Steward's tasks). Without a
+# Root = a ruler. Household spending: 0 None, 1 Low, 2 Medium, 3 High (set by the Harem Keeper's tasks). Without a
 # Steward it is None; with one but none of their tasks, Low.
 calyver_harem_spending_level = {
 	value = 0
@@ -9,7 +9,7 @@ calyver_harem_spending_level = {
 		value = var:hp_harem_spending
 	}
 	else_if = {
-		limit = { employs_court_position = hp_harem_steward_court_position }
+		limit = { employs_court_position = keeper_of_the_harem_court_position }
 		value = 1
 	}
 }
@@ -114,21 +114,21 @@ calyver_harem_upkeep_high = {
 	multiply = calyver_harem_steward_cost_factor
 }
 
-### The Harem Steward ###
-# Root = a ruler. What a Harem Steward makes of the household's cost: x1.2 at terrible aptitude down to x0.8 at
+### The Harem Keeper ###
+# Root = a ruler. What a Harem Keeper makes of the household's cost: x1.2 at terrible aptitude down to x0.8 at
 # excellent; x1 without one.
 calyver_harem_steward_cost_factor = {
 	value = 1
 	if = {
-		limit = { exists = court_position:hp_harem_steward_court_position }
-		value = court_position:hp_harem_steward_court_position.calyver_harem_steward_own_cost_factor
+		limit = { exists = court_position:keeper_of_the_harem_court_position }
+		value = court_position:keeper_of_the_harem_court_position.calyver_harem_steward_own_cost_factor
 	}
 }
-# Root = a Harem Steward
+# Root = a Harem Keeper
 calyver_harem_steward_own_cost_factor = {
 	value = 1.2
 	subtract = {
-		value = "aptitude(hp_harem_steward_court_position)"
+		value = "aptitude(keeper_of_the_harem_court_position)"
 		multiply = 0.1
 	}
 }

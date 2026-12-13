@@ -1,16 +1,16 @@
 ﻿## Harem Politics: the Harem window's household spending row ##
 
-# No Harem Steward and nothing spent: the row asks for one
+# No Harem Keeper and nothing spent: the row asks for one
 hp_harem_spending_appoint_hint = {
 	scope = character
 	is_shown = {
 		highest_held_title_tier >= tier_duchy
-		NOT = { employs_court_position = hp_harem_steward_court_position }
+		NOT = { employs_court_position = keeper_of_the_harem_court_position }
 		calyver_harem_spending_level = 0
 	}
 }
 
-# Too low a rank for a Harem Steward
+# Too low a rank for a Harem Keeper
 hp_harem_spending_rank_too_low = {
 	scope = character
 	is_shown = { highest_held_title_tier < tier_duchy }

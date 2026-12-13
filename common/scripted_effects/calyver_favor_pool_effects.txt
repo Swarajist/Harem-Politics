@@ -1,7 +1,7 @@
 ﻿## Harem Politics: household spending, upkeep and the favor pool ##
 
 # Root = a player ruler. Gives them the Harem Upkeep modifier while their household costs anything (it scales itself to
-# the cost), unless their Harem Steward's task pays for it. Re-applied each time, so the game measures it afresh.
+# the cost), unless their Harem Keeper's task pays for it. Re-applied each time, so the game measures it afresh.
 calyver_harem_upkeep_update_effect = {
 	set_variable = {
 		name = hp_harem_upkeep_amount
@@ -146,9 +146,9 @@ calyver_harem_set_spending_effect = {
 	}
 }
 
-### The Harem Steward's tasks ###
+### The Harem Keeper's tasks ###
 
-# Root = the Harem Steward, scope:liege = their employer. A spending task starts: it sets spending to $LEVEL$ and from
+# Root = the Harem Keeper, scope:liege = their employer. A spending task starts: it sets spending to $LEVEL$ and from
 # now carries the household's cost.
 calyver_harem_steward_task_start_effect = {
 	scope:liege = {
@@ -161,7 +161,7 @@ calyver_harem_steward_task_start_effect = {
 	}
 }
 
-# Root = the Harem Steward, scope:liege = their employer. A spending task ends. If no other has started in its place,
+# Root = the Harem Keeper, scope:liege = their employer. A spending task ends. If no other has started in its place,
 # spending goes back to its default the next day (calyver_household.0002).
 calyver_harem_steward_task_end_effect = {
 	scope:liege = {
@@ -186,7 +186,7 @@ calyver_harem_spending_revert_check_effect = {
 	if = {
 		limit = {
 			has_variable = hp_harem_spending_task
-			NOT = { employs_court_position = hp_harem_steward_court_position }
+			NOT = { employs_court_position = keeper_of_the_harem_court_position }
 		}
 		remove_variable = hp_harem_spending_task
 	}
@@ -197,14 +197,14 @@ calyver_harem_spending_revert_check_effect = {
 		}
 		if = {
 			limit = {
-				employs_court_position = hp_harem_steward_court_position
+				employs_court_position = keeper_of_the_harem_court_position
 				NOT = { calyver_harem_spending_level = 1 }
 			}
 			calyver_harem_apply_spending_effect = { LEVEL = 1 }
 		}
 		else_if = {
 			limit = {
-				NOT = { employs_court_position = hp_harem_steward_court_position }
+				NOT = { employs_court_position = keeper_of_the_harem_court_position }
 				NOT = { calyver_harem_spending_level = 0 }
 			}
 			calyver_harem_apply_spending_effect = { LEVEL = 0 }

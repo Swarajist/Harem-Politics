@@ -1,5 +1,5 @@
 ﻿# Harem Politics: body cameras for the Harem window's banner, turned a little so the Head of the Harem (left) and the
-# Harem Steward (right) face each other. As vanilla's camera_body, at an angle (negative turns the figure to the left).
+# Harem Keeper (right) face each other. As vanilla's camera_body, at an angle (negative turns the figure to the left).
 hp_camera_body_face_right = {
 	camera = {
 		position = cylindrical{ 335 -22 20 } # Radius, height, angle
