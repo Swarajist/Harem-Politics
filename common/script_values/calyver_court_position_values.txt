@@ -561,6 +561,10 @@ high_consort_ai_position_score_value = {
 			}
 			add = 50
 		}
+		if = {
+			limit = { highest_held_title_tier > tier_empire }
+			add = 25
+		}
 	}
 	add = court_position_debt_considerations_value
 	# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
@@ -617,25 +621,12 @@ grand_consort_ai_position_score_value = {
 			limit = { highest_held_title_tier >= tier_empire }
 			add = 25
 		}
-		if = {
-			limit = { highest_held_title_tier > tier_empire }
-			add = 25
-		}
 	}
-	add = court_position_debt_considerations_value
-	# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
-	if = {
-		limit = {
-			scope:liege = {
-				NOT = { employs_court_position = court_physician_court_position }
-			}
-		}
-		max = 125
-	}
+	add = high_consort_ai_position_score_value
 }
 
 other_four_consorts_ai_position_score_value = {
-	value = -100
+	value = -75
 	scope:liege = {
 		if = { # Fallback when HC = 0 (strictly below NC's 750, so NC is always tried first)
 			limit = {
@@ -666,7 +657,7 @@ other_four_consorts_ai_position_score_value = {
 		}
 	}
 	# Checked til here. Continue below
-	
+	add = high_consort_ai_position_score_value
 }
 
 imperial_concubine_ai_position_score_value = {
