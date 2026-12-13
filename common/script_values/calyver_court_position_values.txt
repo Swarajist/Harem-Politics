@@ -598,7 +598,7 @@ grand_consort_ai_position_score_value = {
 						liege_harem_unranked_margin_value >= 2
 					}
 				}
-				value = 750
+				value = 650
 				if = {
 					limit = { highest_held_title_tier >= tier_empire }
 					add = 25
@@ -656,18 +656,18 @@ other_four_consorts_ai_position_score_value = {
 					liege_harem_unranked_margin_value >= 2
 				}
 			}
-			value = 700
-			if = { # Steps down gently (700 -> 650 -> 600) while staying above Celestial 500 positions
+			value = 550
+			if = { # Straddles Celestial 500 positions (550 -> 350 -> 250, yielding HC #3-#4 below Celestial 500 positions)
 				limit = { liege_high_consorts_count_value >= 2 }
-				subtract = 50
+				subtract = 325
 				if = {
 					limit = { liege_high_consorts_count_value >= 3 }
-					subtract = 50
+					subtract = 25
 				}
 			}
 			if = {
 				limit = { liege_unranked_consorts_count_value >= 10 }
-				add = 50
+				add = 25
 			}
 			add = high_consort_ai_position_score_value
 			if = {
@@ -686,27 +686,23 @@ imperial_concubine_ai_position_score_value = {
 				liege_high_consorts_count_value >= 1
 				liege_harem_unranked_margin_value >= 2
 			}
-			value = 600
-			# Diminishing priority per filled IC (600 -> 590 -> ... -> 520, always above Celestial 500 positions)
+			value = 525
+			# Straddles Celestial 500 & standard 80-200 roles (475 -> 410 -> 345 -> ... -> -45; +50 refill boosts IC #1-#2 to 625-560)
 			every_court_position_holder = {
 				type = imperial_concubine_court_position
-				subtract = 10
+				subtract = 65
 			}
 			# Refill boost when IC <= HC (HC >= 1 is already guaranteed by the outer if)
 			if = {
 				limit = {
 					liege_ic_over_hc_margin_value <= 0
 				}
-				add = 50
+				add = 150
 			}
-			# Large unranked harem surplus nudges (nested so >= 16 only runs if >= 12 passes)
+			# Gentle nudge only for very large harems without pushing IC #3-#4 above 500
 			if = {
-				limit = { liege_unranked_consorts_count_value >= 12 }
-				add = 50
-				if = {
-					limit = { liege_unranked_consorts_count_value >= 16 }
-					add = 50
-				}
+				limit = { liege_unranked_consorts_count_value >= 18 }
+				add = 200
 			}
 			add = court_position_debt_considerations_value
 			# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
@@ -717,7 +713,7 @@ imperial_concubine_ai_position_score_value = {
 		}
 	}
 }
-# Checked til here. Continue below
+
 # 1. Replaces court_position_candidate_score_base_value (exempts Imperial Concubines from the -150 penalty)
 high_consort_candidate_score_base_value = {
 	value = 0
