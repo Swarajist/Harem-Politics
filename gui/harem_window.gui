@@ -61,7 +61,7 @@ window = {
 			vbox = {
 				using = Window_Margins
 				margin_top = 0
-				margin_right = 0
+				margin_right = 14
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
 
@@ -109,7 +109,7 @@ window = {
 						text = "HP_HAREM_SPENDING_LABEL"
 						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
 						align = nobaseline
-						max_width = 230
+						max_width = 220
 					}
 					text_single = {
 						visible = "[GetScriptedGui('hp_harem_spending_appoint_hint').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -117,7 +117,7 @@ window = {
 						tooltip = "HP_HAREM_STEWARD_VACANT_TT"
 						using = Font_Size_Small
 						align = nobaseline
-						max_width = 534
+						max_width = 520
 					}
 					text_single = {
 						visible = "[GetScriptedGui('hp_harem_spending_rank_too_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -125,7 +125,7 @@ window = {
 						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
 						using = Font_Size_Small
 						align = nobaseline
-						max_width = 534
+						max_width = 520
 					}
 
 					expand = {}
@@ -138,7 +138,7 @@ window = {
 
 						item = {
 							button_standard_small = {
-								size = { 78 25 }
+								size = { 68 25 }
 								text = "[CourtPositionTaskType.GetName]"
 								down = "[CourtPosition.IsActiveTask( CourtPositionTaskType.Self )]"
 								enabled = "[IsValidCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
@@ -898,7 +898,7 @@ types harem_types {
 						datacontext = "[Scope.GetCharacter]"
 						size = { 256 280 }
 
-						# The figure, its name and rank: 56 to the right while the options are open, sliding with them
+						# The figure, its name and rank: 56 to the right while the options are open, 34 (clear of the toggle) while closed
 						widget = {
 							size = { 200 280 }
 							position = { 56 0 }
@@ -915,7 +915,7 @@ types harem_types {
 								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
 								duration = 0.3
 								using = Animation_Curve_Default
-								position_x = 0
+								position_x = 34
 							}
 
 							hp_harem_sprite = {
@@ -926,7 +926,7 @@ types harem_types {
 								blockoverride "sprite_size" { size = { 262 360 } }
 								blockoverride "sprite_texture"
 								{
-									portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+									portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_right', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
 								}
 								blockoverride "sprite_label" {}
 							}
@@ -1102,6 +1102,21 @@ types harem_types {
 							position = { 15 -6 }
 							size = { 30 30 }
 							onclick = "[GetVariableSystem.Toggle( 'hp_harem_options_collapsed' )]"
+
+							state = {
+								name = hp_options_open
+								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
+								duration = 0.3
+								using = Animation_Curve_Default
+								alpha = 1
+							}
+							state = {
+								name = hp_options_closed
+								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
+								duration = 0.3
+								using = Animation_Curve_Default
+								alpha = 0.5
+							}
 							tooltip = "[SelectLocalization( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ), 'HP_HAREM_OPTIONS_EXPAND_TT', 'HP_HAREM_OPTIONS_COLLAPSE_TT' )]"
 
 							icon = {
@@ -1182,6 +1197,10 @@ types harem_types {
 						parentanchor = top|hcenter
 						position = { 0 -46 }
 						blockoverride "sprite_size" { size = { 240 330 } }
+						blockoverride "sprite_texture"
+						{
+							portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_left', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+						}
 						blockoverride "sprite_label" {}
 					}
 
