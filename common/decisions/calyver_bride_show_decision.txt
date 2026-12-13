@@ -1154,7 +1154,7 @@ bride_show_decision = {
 			factor = 0
 		}
 		modifier = {
-			gold < root.medium_gold_value
+			gold <= root.medium_gold_value
 			factor = 0
 		}
 	}

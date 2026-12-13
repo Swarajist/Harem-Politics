@@ -22,6 +22,7 @@ silkworm_goddess_ceremony_decision = {
 				primary_spouse ?= {
 					is_available_healthy_adult = yes
 					is_female = yes
+					is_courtier_of = root
 				}
 			}
 			custom_description = {
@@ -29,6 +30,7 @@ silkworm_goddess_ceremony_decision = {
 				mother ?= {
 					is_available_healthy_adult = yes
 					is_female = yes
+					is_courtier_of = root
 				}
 			}
 		}
@@ -66,7 +68,6 @@ silkworm_goddess_ceremony_decision = {
 			}
 		}
 	}
-
 	cost = {
 		gold = {
 			value = 0
@@ -92,7 +93,6 @@ silkworm_goddess_ceremony_decision = {
 					any_courtier = {
 						is_head_of_the_harem_trigger = { LIEGE = root }
 						is_available_healthy_adult = yes
-						is_courtier_of = root
 						is_female = yes
 						OR = {
 							is_parent_of = scope:ruler_scope
@@ -103,6 +103,12 @@ silkworm_goddess_ceremony_decision = {
 				random_courtier = {
 					limit = {
 						is_head_of_the_harem_trigger = { LIEGE = root }
+						is_available_healthy_adult = yes
+						is_female = yes
+						OR = {
+							is_parent_of = scope:ruler_scope
+							scope:ruler_scope.primary_spouse ?= this
+						}
 					}
 					save_scope_as = ritual_leader
 				}
@@ -134,7 +140,7 @@ silkworm_goddess_ceremony_decision = {
 			days = { 20 35 }
 		}
 	}
-	
+
 	ai_potential = { always = yes }
 
 	ai_check_interval = 36
@@ -186,6 +192,7 @@ silkworm_goddess_ceremony_decision = {
 		}
 	}
 }
+# Checked til here. Continue below
 # Visit matriarch
 visit_matriarch_decision = {
 	title = visit_matriarch_decision
