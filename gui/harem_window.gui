@@ -300,7 +300,8 @@ window = {
 							#  - One spouse and a few concubines: the spouse's panel, then the concubines'; none of spouses when the spouse is the
 							#    Head of the Harem (in the banner).
 							#  - Otherwise, as in a Four Consorts court: the spouses' panel, then the concubines'.
-							# A second panel, while empty, offers its silhouette but no + of its own.
+							# A second panel has the divider but no heading. While a panel's row is empty it shows the silhouette, and its rule
+							# has neither the + nor the square.
 
 							# Spouses
 							hp_harem_section = {
@@ -312,6 +313,7 @@ window = {
 								blockoverride "section_end"
 								{
 									hbox = {
+									visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) )]"
 										spacing = 4
 
 										# The whole rank, four to a row: with more than four in it (the Head of the Harem counted)
@@ -472,7 +474,7 @@ window = {
 								visible = "[And( Not( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet ), And( Not( GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) ), GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)4' ) ) )]"
 								blockoverride "section_text"
 								{
-									text = "HP_HAREM_SECTION_SPOUSES"
+									visible = no
 								}
 								blockoverride "section_end"
 								{
@@ -643,6 +645,7 @@ window = {
 								blockoverride "section_end"
 								{
 									hbox = {
+									visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) )]"
 										spacing = 4
 
 										# The whole rank, four to a row: with more than four in it (the Head of the Harem counted)
@@ -803,7 +806,7 @@ window = {
 								visible = "[And( Not( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet ), And( Not( GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)1' ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)4' ) ) )]"
 								blockoverride "section_text"
 								{
-									text = "HP_HAREM_SECTION_CONCUBINES"
+									visible = no
 								}
 								blockoverride "section_end"
 								{
