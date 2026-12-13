@@ -7,3 +7,7 @@ doctrine_marriage_realm_celebration = {
 	category = marriage
 	divergence = category
 }
+doctrine_affinity = {
+	category = marriage
+	divergence = sequence
+}

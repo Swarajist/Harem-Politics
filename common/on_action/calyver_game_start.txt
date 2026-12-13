@@ -19,6 +19,7 @@ calyver_game_start_all_on_actions = {
 calyver_set_doctrines = {
 	effect = {
 		every_religion_global = {
+			save_temporary_scope_as = current_religion
 			every_faith = {
 				every_faith_rite = {
 					if = {
@@ -175,6 +176,76 @@ calyver_set_doctrines = {
 								}
 							}
 							add_rite_doctrine = doctrine_marriage_realm_celebration_disallowed
+						}
+					}
+					if = {
+						limit = {
+							NOR = {
+								rite_has_doctrine = doctrine_affinity_strict
+								rite_has_doctrine = doctrine_affinity_vertical
+								rite_has_doctrine = doctrine_affinity_direct
+								rite_has_doctrine = doctrine_affinity_unrestricted
+							}
+						}
+						if = {
+							limit = {
+								OR = {
+									rite_has_doctrine = doctrine_consanguinity_unrestricted
+									scope:current_religion = religion:tengrism_religion
+								}
+							}
+							add_rite_doctrine = doctrine_affinity_unrestricted
+						}
+						else_if = {
+							limit = {
+								OR = {
+									scope:current_religion = religion:christianity_religion
+									scope:current_religion = religion:dualism_religion
+									scope:current_religion = religion:confucianism_religion
+									scope:current_religion = religion:taoism_religion
+									scope:current_religion = religion:hinduism_religion
+									scope:current_religion = religion:buddhism_religion
+									scope:current_religion = religion:jainism_religion
+									scope:current_religion = religion:shintoism_religion
+								}
+							}
+							add_rite_doctrine = doctrine_affinity_strict
+						}
+						else_if = {
+							limit = {
+								OR = {
+									scope:current_religion = religion:islam_religion
+									scope:current_religion = religion:judaism_religion
+									scope:current_religion = religion:yazidi_religion
+								}
+							}
+							add_rite_doctrine = doctrine_affinity_vertical
+						}
+						else = {
+							if = {
+								limit = {
+									OR = {
+										rite_has_doctrine = doctrine_consanguinity_dynastic
+										rite_has_doctrine = doctrine_consanguinity_restricted
+									}
+								}
+								add_rite_doctrine = doctrine_affinity_strict
+							}
+							else_if = {
+								limit = {
+									rite_has_doctrine = doctrine_consanguinity_cousins
+								}
+								add_rite_doctrine = doctrine_affinity_vertical
+							}
+							else_if = {
+								limit = {
+									rite_has_doctrine = doctrine_consanguinity_aunt_nephew_and_uncle_niece
+								}
+								add_rite_doctrine = doctrine_affinity_direct
+							}
+							else = {
+								add_rite_doctrine = doctrine_affinity_direct
+							}
 						}
 					}
 				}

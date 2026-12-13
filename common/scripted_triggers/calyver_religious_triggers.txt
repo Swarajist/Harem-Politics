@@ -1,0 +1,453 @@
+﻿##############################
+## Affinity Helper Triggers ##
+##############################
+
+# Direct lineal blood relations (parent, child, grandparent, grandchild)
+calyver_is_direct_lineal_blood_of_trigger = {
+	OR = {
+		is_parent_of = $CHARACTER$
+		is_child_of = $CHARACTER$
+		is_grandparent_of = $CHARACTER$
+		is_grandchild_of = $CHARACTER$
+	}
+}
+
+# Current or former consort of current scope is a direct lineal blood relative of TARGET
+calyver_any_consort_is_direct_lineal_blood_of_trigger = {
+	OR = {
+		AND = {
+			is_alive = yes
+			any_consort = {
+				calyver_is_direct_lineal_blood_of_trigger = { CHARACTER = $TARGET$ }
+			}
+		}
+		any_former_spouse = {
+			even_if_dead = yes
+			calyver_is_direct_lineal_blood_of_trigger = { CHARACTER = $TARGET$ }
+		}
+		any_former_concubine = {
+			even_if_dead = yes
+			calyver_is_direct_lineal_blood_of_trigger = { CHARACTER = $TARGET$ }
+		}
+		any_former_concubinist = {
+			even_if_dead = yes
+			calyver_is_direct_lineal_blood_of_trigger = { CHARACTER = $TARGET$ }
+		}
+	}
+}
+
+# Current or former consort of current scope is an aunt/uncle or nibling of TARGET
+calyver_any_consort_is_avunculate_blood_of_trigger = {
+	OR = {
+		AND = {
+			is_alive = yes
+			any_consort = {
+				OR = {
+					is_uncle_or_aunt_of = $TARGET$
+					is_nibling_of = $TARGET$
+				}
+			}
+		}
+		any_former_spouse = {
+			even_if_dead = yes
+			OR = {
+				is_uncle_or_aunt_of = $TARGET$
+				is_nibling_of = $TARGET$
+			}
+		}
+		any_former_concubine = {
+			even_if_dead = yes
+			OR = {
+				is_uncle_or_aunt_of = $TARGET$
+				is_nibling_of = $TARGET$
+			}
+		}
+		any_former_concubinist = {
+			even_if_dead = yes
+			OR = {
+				is_uncle_or_aunt_of = $TARGET$
+				is_nibling_of = $TARGET$
+			}
+		}
+	}
+}
+
+# Current or former consort of current scope (a parent of CHILD) is a step-parent of CHILD and a sibling of TARGET
+calyver_any_consort_is_step_parent_sibling_of_trigger = {
+	OR = {
+		AND = {
+			is_alive = yes
+			any_consort = {
+				NOT = { is_parent_of = $CHILD$ }
+				is_sibling_of = $TARGET$
+			}
+		}
+		any_former_spouse = {
+			even_if_dead = yes
+			NOT = { is_parent_of = $CHILD$ }
+			is_sibling_of = $TARGET$
+		}
+		any_former_concubine = {
+			even_if_dead = yes
+			NOT = { is_parent_of = $CHILD$ }
+			is_sibling_of = $TARGET$
+		}
+		any_former_concubinist = {
+			even_if_dead = yes
+			NOT = { is_parent_of = $CHILD$ }
+			is_sibling_of = $TARGET$
+		}
+	}
+}
+
+# Current or former consort of current scope is a grandparent of TARGET
+calyver_any_consort_is_grandparent_of_trigger = {
+	OR = {
+		AND = {
+			is_alive = yes
+			any_consort = {
+				is_grandparent_of = $TARGET$
+			}
+		}
+		any_former_spouse = {
+			even_if_dead = yes
+			is_grandparent_of = $TARGET$
+		}
+		any_former_concubine = {
+			even_if_dead = yes
+			is_grandparent_of = $TARGET$
+		}
+		any_former_concubinist = {
+			even_if_dead = yes
+			is_grandparent_of = $TARGET$
+		}
+	}
+}
+
+# Current or former consort of current scope is a sibling of TARGET
+calyver_any_consort_is_sibling_of_trigger = {
+	OR = {
+		AND = {
+			is_alive = yes
+			any_consort = {
+				is_sibling_of = $TARGET$
+			}
+		}
+		any_former_spouse = {
+			even_if_dead = yes
+			is_sibling_of = $TARGET$
+		}
+		any_former_concubine = {
+			even_if_dead = yes
+			is_sibling_of = $TARGET$
+		}
+		any_former_concubinist = {
+			even_if_dead = yes
+			is_sibling_of = $TARGET$
+		}
+	}
+}
+
+# Current or former consort of current scope (a parent of CHILD) is a parent of TARGET and not a parent of CHILD
+calyver_any_consort_is_step_sibling_parent_trigger = {
+	OR = {
+		AND = {
+			is_alive = yes
+			any_consort = {
+				is_parent_of = $TARGET$
+				NOT = { is_parent_of = $CHILD$ }
+			}
+		}
+		any_former_spouse = {
+			even_if_dead = yes
+			is_parent_of = $TARGET$
+			NOT = { is_parent_of = $CHILD$ }
+		}
+		any_former_concubine = {
+			even_if_dead = yes
+			is_parent_of = $TARGET$
+			NOT = { is_parent_of = $CHILD$ }
+		}
+		any_former_concubinist = {
+			even_if_dead = yes
+			is_parent_of = $TARGET$
+			NOT = { is_parent_of = $CHILD$ }
+		}
+	}
+}
+
+# Direct lineal affinity: step-parents, step-grandparents, step-children, step-grandchildren,
+# parents-in-law, grandparents-in-law, children-in-law, grandchildren-in-law
+calyver_has_direct_lineal_affinity_trigger = {
+	save_temporary_scope_as = affinity_char_1
+	$CHARACTER$ = { save_temporary_scope_as = affinity_char_2 }
+	scope:affinity_char_1 != scope:affinity_char_2
+	NOT = {
+		calyver_is_direct_lineal_blood_of_trigger = { CHARACTER = scope:affinity_char_2 }
+	}
+	OR = {
+		calyver_any_consort_is_direct_lineal_blood_of_trigger = { TARGET = scope:affinity_char_2 }
+		scope:affinity_char_2 = {
+			calyver_any_consort_is_direct_lineal_blood_of_trigger = { TARGET = scope:affinity_char_1 }
+		}
+	}
+}
+
+# Avunculate / vertical extended affinity: piblings-in-law, piblings' (former) consorts,
+# niblings-in-law, step-parents' siblings, siblings' step-children, step-piblings, step-niblings
+calyver_has_avunculate_affinity_trigger = {
+	save_temporary_scope_as = affinity_char_1
+	$CHARACTER$ = { save_temporary_scope_as = affinity_char_2 }
+	scope:affinity_char_1 != scope:affinity_char_2
+	NOR = {
+		is_uncle_or_aunt_of = scope:affinity_char_2
+		is_nibling_of = scope:affinity_char_2
+		is_parent_of = scope:affinity_char_2
+		is_child_of = scope:affinity_char_2
+	}
+	OR = {
+		# Piblings-in-law / piblings' (former) consorts & symmetric niblings-in-law
+		calyver_any_consort_is_avunculate_blood_of_trigger = { TARGET = scope:affinity_char_2 }
+		scope:affinity_char_2 = {
+			calyver_any_consort_is_avunculate_blood_of_trigger = { TARGET = scope:affinity_char_1 }
+		}
+		# Step-parents' siblings & symmetric siblings' step-children
+		any_parent = {
+			even_if_dead = yes
+			calyver_any_consort_is_step_parent_sibling_of_trigger = {
+				CHILD = scope:affinity_char_1
+				TARGET = scope:affinity_char_2
+			}
+		}
+		scope:affinity_char_2 = {
+			any_parent = {
+				even_if_dead = yes
+				calyver_any_consort_is_step_parent_sibling_of_trigger = {
+					CHILD = scope:affinity_char_2
+					TARGET = scope:affinity_char_1
+				}
+			}
+		}
+		# Step-piblings (parent's step-sibling / step-grandparent's child) & symmetric step-niblings
+		scope:affinity_char_2 = {
+			any_parent = {
+				even_if_dead = yes
+				NOT = { is_grandparent_of = scope:affinity_char_1 }
+				calyver_any_consort_is_grandparent_of_trigger = { TARGET = scope:affinity_char_1 }
+			}
+		}
+		scope:affinity_char_1 = {
+			any_parent = {
+				even_if_dead = yes
+				NOT = { is_grandparent_of = scope:affinity_char_2 }
+				calyver_any_consort_is_grandparent_of_trigger = { TARGET = scope:affinity_char_2 }
+			}
+		}
+	}
+}
+
+# Horizontal affinity: siblings-in-law, siblings' (former) consorts, consorts' siblings, step-siblings
+calyver_has_horizontal_affinity_trigger = {
+	save_temporary_scope_as = affinity_char_1
+	$CHARACTER$ = { save_temporary_scope_as = affinity_char_2 }
+	scope:affinity_char_1 != scope:affinity_char_2
+	NOT = { is_sibling_of = scope:affinity_char_2 }
+	OR = {
+		calyver_any_consort_is_sibling_of_trigger = { TARGET = scope:affinity_char_2 }
+		scope:affinity_char_2 = {
+			calyver_any_consort_is_sibling_of_trigger = { TARGET = scope:affinity_char_1 }
+		}
+		any_parent = {
+			even_if_dead = yes
+			calyver_any_consort_is_step_sibling_parent_trigger = {
+				CHILD = scope:affinity_char_1
+				TARGET = scope:affinity_char_2
+			}
+		}
+	}
+}
+
+#############################
+## Vanilla Overrides       ##
+#############################
+
+#Needs CHARACTER and RITE
+relation_with_character_is_incestuous_in_rite_trigger = {
+	OR = {
+		# doctrine_consanguinity_dynastic; not within the same descent group
+		AND = {
+			$RITE$ = { rite_has_parameter = consanguinity_restricted_dynastic_marriage }
+			is_lowborn = no
+			$CHARACTER$.dynasty ?= dynasty
+		}
+		#doctrine_consanguinity_restricted; absolutely no family business
+		AND = {
+			$RITE$ = { rite_has_parameter = consanguinity_restricted_close_kin_incest }
+			is_close_or_extended_family_of = $CHARACTER$ #[parents, children, siblings, grandparents, grandchildren, cousins, uncles, aunts, nephews, nieces]
+		}
+		#doctrine_consanguinity_cousins; the only acceptable incest is with your cousin
+		AND = {
+			$RITE$ = { rite_has_parameter = consanguinity_cousins_marriage }
+			OR = {
+				is_close_family_of = $CHARACTER$ #[parents, children, siblings, grandparents, grandchildren]
+				is_uncle_or_aunt_of = $CHARACTER$
+				is_nibling_of = $CHARACTER$
+			}
+		}
+		#doctrine_consanguinity_aunt_nephew_and_uncle_niece; extended family is ok
+		AND = {
+			$RITE$ = { rite_has_parameter = consanguinity_aunt_nephew_and_uncle_niece_marriage }
+			is_close_family_of = $CHARACTER$
+		}
+		#doctrine_consanguinity_unrestricted; all forms of incest is acceptable
+
+		# Affinity restrictions
+		AND = {
+			$RITE$ = { rite_has_parameter = affinity_direct_lineal_forbidden }
+			calyver_has_direct_lineal_affinity_trigger = { CHARACTER = $CHARACTER$ }
+		}
+		AND = {
+			$RITE$ = { rite_has_parameter = affinity_avunculate_forbidden }
+			calyver_has_avunculate_affinity_trigger = { CHARACTER = $CHARACTER$ }
+		}
+		AND = {
+			$RITE$ = { rite_has_parameter = affinity_horizontal_forbidden }
+			calyver_has_horizontal_affinity_trigger = { CHARACTER = $CHARACTER$ }
+		}
+	}
+}
+
+trait_is_criminal_in_rite_trigger = {
+	OR = {
+		#KINSLAYER
+		AND = {
+			OR = {
+				$TRAIT$ = trait:kinslayer_3
+				$TRAIT$ = trait:kinslayer_2
+				$TRAIT$ = trait:kinslayer_1
+			}
+			$RITE$ = { rite_has_parameter = kinslaying_any_dynasty_member_crime }
+		}
+		AND = {
+			OR = {
+				$TRAIT$ = trait:kinslayer_3
+				$TRAIT$ = trait:kinslayer_2
+			}
+			$RITE$ = { rite_has_parameter = kinslaying_extended_family_crime }
+		}
+		AND = {
+			$TRAIT$ = trait:kinslayer_3
+			$RITE$ = { rite_has_parameter = kinslaying_close_kin_crime }
+		}
+		#WITCH
+		AND = {
+			$TRAIT$ = trait:witch
+			$RITE$ = { rite_has_parameter = witchcraft_illegal }
+		}
+		#CANNIBAL
+		AND = {
+			$TRAIT$ = trait:cannibal
+			NOT = {
+				$RITE$ = { rite_has_parameter = cannibalism_legal }
+			}
+		}
+		#SODOMITE
+		AND = {
+			$TRAIT$ = trait:sodomite
+			$RITE$ = { rite_has_parameter = homosexuality_illegal }
+		}
+		#DEVIANT
+		AND = {
+			$TRAIT$ = trait:deviant
+			$RITE$ = { rite_has_parameter = deviancy_illegal }
+		}
+		#INCEST
+		AND = {
+			$TRAIT$ = trait:incestuous
+			OR = {
+				NOT = {
+					$RITE$ = { rite_has_parameter = allows_unrestricted_marriage }
+				}
+				$RITE$ = { rite_has_parameter = affinity_direct_lineal_forbidden }
+			}
+		}
+		#ADULTERER/FORNICATOR
+		AND = {
+			OR = {
+				$TRAIT$ = trait:adulterer
+				$TRAIT$ = trait:fornicator
+			}
+			OR = {
+				AND = {
+					$RITE$ = { rite_has_parameter = adultery_female_crime }
+					$GENDER_CHARACTER$ = { is_female = yes }
+				}
+				AND = {
+					$RITE$ = { rite_has_parameter = adultery_male_crime }
+					$GENDER_CHARACTER$ = { is_male = yes }
+				}
+			}
+		}
+		# Devoted is criminal when monasticism is forbidden
+		AND = {
+			$TRAIT$ = trait:devoted
+			$RITE$ = { rite_has_parameter = devoted_trait_criminal }
+		}
+	}
+}
+
+trait_is_shunned_in_rite_trigger = {
+	OR = {
+		#KINSLAYER
+		AND = {
+			OR = {
+				$TRAIT$ = trait:kinslayer_3
+				$TRAIT$ = trait:kinslayer_2
+				$TRAIT$ = trait:kinslayer_1
+			}
+			$RITE$ = { rite_has_parameter = kinslaying_shunned }
+		}
+		#WITCH
+		AND = {
+			$TRAIT$ = trait:witch
+			$RITE$ = { rite_has_parameter = witchcraft_shunned }
+		}
+		#SODOMITE
+		AND = {
+			$TRAIT$ = trait:sodomite
+			$RITE$ = { rite_has_parameter = homosexuality_shunned }
+		}
+		#DEVIANT
+		AND = {
+			$TRAIT$ = trait:deviant
+			$RITE$ = { rite_has_parameter = deviancy_shunned }
+		}
+		#INCEST
+		AND = {
+			$TRAIT$ = trait:incestuous
+			OR = {
+				NOT = {
+					$RITE$ = { rite_has_parameter = allows_unrestricted_marriage }
+				}
+				$RITE$ = { rite_has_parameter = affinity_direct_lineal_forbidden }
+			}
+		}
+		#ADULTERER/FORNICATOR
+		AND = {
+			OR = {
+				$TRAIT$ = trait:adulterer
+				$TRAIT$ = trait:fornicator
+			}
+			OR = {
+				AND = {
+					$RITE$ = { rite_has_parameter = adultery_female_shunned }
+					$GENDER_CHARACTER$ = { is_female = yes }
+				}
+				AND = {
+					$RITE$ = { rite_has_parameter = adultery_male_shunned }
+					$GENDER_CHARACTER$ = { is_male = yes }
+				}
+			}
+		}
+	}
+}
