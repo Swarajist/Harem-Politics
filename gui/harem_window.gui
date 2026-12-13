@@ -946,12 +946,6 @@ types harem_types {
 								using = Font_Size_Medium
 								max_width = 200
 							}
-
-							# The Harem Steward's seat, just past the Head's name
-							hp_harem_steward_seat = {
-								parentanchor = bottom|right
-								position = { 32 -8 }
-							}
 						}
 
 						# Five options to the left of the figure, as the Diwan's Grand Vizier has (placeholders for now)
@@ -1113,172 +1107,95 @@ types harem_types {
 
 			expand = {}
 
-			# Right: the title, the harem at a glance, and Visit
-			vbox = {
-				layoutpolicy_vertical = expanding
-				margin_top = 12
-				margin_bottom = 10
-				spacing = 6
+			# Right: the Harem Steward, framed as the Head is, or their empty seat
+			widget = {
+				size = { 206 280 }
+				datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
+				datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+				datacontext = "[CourtPosition.GetEmployee]"
 
-				text_single = {
-					visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_head_list') ) )]"
-					text = "HP_HAREM_HEAD_LABEL"
-					default_format = "#T"
-					using = Font_Size_Big
-				}
-				icon = {
-					size = { 206 2 }
-					texture = "gfx/interface/colors/white.dds"
-					color = { 0.79 0.65 0.36 0.6 }
+				widget = {
+					visible = "[Character.IsValid]"
+					size = { 100% 100% }
 
-					modify_texture = {
-						texture = "gfx/interface/component_masks/mask_fade_horizontal_middle.dds"
-						blend_mode = alphamultiply
+					hp_harem_sprite = {
+						parentanchor = top|left
+						position = { -28 -50 }
+						blockoverride "sprite_size" { size = { 262 360 } }
+						blockoverride "sprite_label" {}
+					}
+
+					icon = {
+						parentanchor = bottom|hcenter
+						position = { 0 4 }
+						size = { 206 70 }
+						texture = "gfx/interface/colors/black.dds"
+						alpha = 0.75
+						alwaystransparent = yes
+
+						modify_texture = {
+							texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+							blend_mode = alphamultiply
+						}
+					}
+
+					text_single = {
+						parentanchor = bottom|hcenter
+						position = { 0 -34 }
+						text = "[Character.GetFirstNameNoTooltip]"
+						using = Font_Size_Big
+						max_width = 200
+					}
+					text_single = {
+						parentanchor = bottom|hcenter
+						position = { 0 -10 }
+						text = "HP_HAREM_STEWARD_LABEL"
+						using = Font_Size_Medium
+						max_width = 200
 					}
 				}
 
-				expand = {}
+				# Vacant: an empty seat that appoints one
+				widget = {
+					visible = "[And( Not( Character.IsValid ), CourtPositionType.IsShown( GetPlayer ) )]"
+					size = { 100% 100% }
 
-				vbox = {
-					layoutpolicy_horizontal = expanding
-					margin = { 10 6 }
-					spacing = 2
+					button = {
+						parentanchor = top|hcenter
+						position = { 0 12 }
+						size = { 160 221 }
+						gfxtype = framedbuttongfx
+						effectname = "NoHighlight"
+						texture = "gfx/portraits/unknown_portraits/button_unknown_small.dds"
+						framesize = { 564 780 }
+						upframe = 1
+						overframe = 2
 
-					background = {
-						using = Background_Area_Dark
-						alpha = 0.85
-					}
+						enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
+						onclick = "[CourtPositionType.OpenAppointWindow( GetPlayer.Self )]"
+						tooltip = "HP_HAREM_STEWARD_VACANT_TT"
 
-					widget = {
-						size = { 186 0 }
-					}
-					hp_harem_stat = {
-						tooltip = "HP_HAREM_STAT_SPLENDOR_TT"
-						blockoverride "stat_label" { text = "HP_HAREM_STAT_SPLENDOR" }
-						blockoverride "stat_value" { text = "HP_HAREM_STAT_SPLENDOR_VALUE" }
-					}
-					hp_harem_stat = {
-						tooltip = "HP_HAREM_TOO_FEW_SPOUSES_TT"
-						tooltip_visible = "[GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						blockoverride "stat_label" { text = "HP_HAREM_STAT_SPOUSES" }
-						blockoverride "stat_value" { text = "HP_HAREM_STAT_SPOUSES_VALUE" }
-					}
-					hp_harem_stat = {
-						visible = "[GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' )]"
-						blockoverride "stat_label" { text = "HP_HAREM_STAT_CONCUBINES" }
-						blockoverride "stat_value" { text = "HP_HAREM_STAT_CONCUBINES_VALUE" }
-					}
-					hp_harem_stat = {
-						blockoverride "stat_label" { text = "HP_HAREM_STAT_CHILDREN" }
-						blockoverride "stat_value" { text = "HP_HAREM_STAT_CHILDREN_VALUE" }
-					}
-					hp_harem_stat = {
-						blockoverride "stat_label" { text = "HP_HAREM_STAT_VISIT" }
-						blockoverride "stat_value" { text = "HP_HAREM_STAT_VISIT_VALUE" }
-					}
-				}
-
-				expand = {}
-
-				# Visit, and the notification toggle
-				hbox = {
-					layoutpolicy_horizontal = expanding
-					spacing = 8
-
-					button_primary = {
-						name = "harem_visit_button"
-						layoutpolicy_horizontal = expanding
-						size = { 0 36 }
-						text = "HP_HAREM_VISIT_BUTTON"
-						onclick = "[CloseGameView( 'factions_window' )]"
-						onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						enabled = "[Not( Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet ) )]"
-						tooltip = "[SelectLocalization( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), 'HP_HAREM_VISIT_COOLDOWN_TT', 'HP_HAREM_VISIT_BLOCKED_TT' )]"
-						tooltip_visible = "[Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet )]"
+						button_icon = {
+							parentanchor = center
+							position = { 0 20 }
+							size = { 40 40 }
+							alwaystransparent = yes
+							texture = "gfx/interface/icons/flat_icons/plus.dds"
+						}
 					}
 
-					button_checkbox = {
-						size = { 28 28 }
-						checked = "[GetPlayer.MakeScope.Var('visit_harem_decision_notification').IsSet]"
-						onclick = "[GetScriptedGui('toggle_visit_harem_notification').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						tooltip = "HP_HAREM_NOTIFY_VISIT"
+					text_single = {
+						parentanchor = bottom|hcenter
+						position = { 0 -10 }
+						text = "HP_HAREM_STEWARD_LABEL"
+						default_format = "#weak"
+						using = Font_Size_Medium
+						max_width = 200
 					}
 				}
 			}
 		}
 
-	}
-
-	### The Harem Steward's seat: their head, or an empty seat that appoints one
-	type hp_harem_steward_seat = widget {
-		size = { 66 72 }
-		datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
-		datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
-		datacontext = "[CourtPosition.GetEmployee]"
-		visible = "[CourtPositionType.IsShown( GetPlayer )]"
-
-		background = {
-			using = Background_Area_Solid
-			modify_texture = {
-				texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-				blend_mode = alphamultiply
-				alpha = 0.2
-				mirror = vertical
-			}
-		}
-		background = {
-			texture = "gfx/portraits/portrait_frame.dds"
-			using = Color_Grey
-			margin = { -4 -4 }
-			alpha = 0.4
-		}
-
-		widget = {
-			visible = "[Character.IsValid]"
-			size = { 100% 100% }
-			scissor = yes
-
-			portrait_button = {
-				parentanchor = bottom|hcenter
-				size = { 64 80 }
-				using = portrait_base
-				portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
-				mask = "gfx/portraits/portrait_mask_head_small.dds"
-				effectname = "NoHighlight"
-			}
-		}
-
-		widget = {
-			visible = "[Not( Character.IsValid )]"
-			size = { 100% 100% }
-			scissor = yes
-
-			button = {
-				parentanchor = bottom|hcenter
-				widgetanchor = bottom|hcenter
-				size = { 64 88 }
-				gfxtype = framedbuttongfx
-				effectname = "NoHighlight"
-				texture = "gfx/portraits/unknown_portraits/button_unknown_small.dds"
-				framesize = { 564 780 }
-				upframe = 1
-				overframe = 2
-
-				enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
-				onclick = "[CourtPositionType.OpenAppointWindow( GetPlayer.Self )]"
-				tooltip = "HP_HAREM_STEWARD_VACANT_TT"
-
-				button_icon = {
-					parentanchor = bottom|hcenter
-					widgetanchor = center
-					position = { 0 -24 }
-					size = { 24 24 }
-					alwaystransparent = yes
-					texture = "gfx/interface/icons/flat_icons/plus.dds"
-				}
-			}
-		}
 	}
 
 	type hp_harem_stat = hbox {
