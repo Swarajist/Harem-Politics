@@ -884,7 +884,6 @@ types harem_types {
 
 		hbox = {
 			size = { 100% 100% }
-			margin_right = 16
 			spacing = 8
 
 			# Head of the Harem: a large figure framed from the knees up (the banner clips the rest),
@@ -1181,68 +1180,38 @@ types harem_types {
 
 			expand = {}
 
-			# Right: the Harem Steward, framed as the Head is, or their empty seat
+			# Right: the Harem Steward, framed as the Head is and turned toward her, with five options on their right
 			widget = {
-				size = { 206 280 }
-				scissor = yes
+				size = { 256 280 }
 				datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
 				datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
-				datacontext = "[CourtPosition.GetEmployee]"
 
+				# The figure, the office and the upkeep, mirroring the Head's frame
 				widget = {
-					visible = "[Character.IsValid]"
-					size = { 100% 100% }
+					size = { 200 280 }
+					datacontext = "[CourtPosition.GetEmployee]"
 
-					hp_harem_sprite = {
-						parentanchor = top|hcenter
-						position = { 0 -46 }
-						blockoverride "sprite_size" { size = { 240 330 } }
-						blockoverride "sprite_texture"
-						{
-							portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_left', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
-						}
-						blockoverride "sprite_label" {}
-					}
+					widget = {
+						visible = "[Character.IsValid]"
+						size = { 100% 100% }
 
-					icon = {
-						parentanchor = bottom|hcenter
-						position = { 0 4 }
-						size = { 206 70 }
-						texture = "gfx/interface/colors/black.dds"
-						alpha = 0.75
-						alwaystransparent = yes
-
-						modify_texture = {
-							texture = "gfx/interface/component_masks/mask_fade_circle.dds"
-							blend_mode = alphamultiply
+						hp_harem_sprite = {
+							parentanchor = top|left
+							position = { -18 -50 }
+							blockoverride "sprite_size" { size = { 262 360 } }
+							blockoverride "sprite_texture"
+							{
+								portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_left', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+							}
+							blockoverride "sprite_label" {}
 						}
 					}
 
-					text_single = {
-						parentanchor = bottom|hcenter
-						position = { 0 -34 }
-						text = "HP_HAREM_STEWARD_LABEL"
-						using = Font_Size_Big
-						max_width = 200
-					}
-					text_single = {
-						parentanchor = bottom|hcenter
-						position = { 0 -10 }
-						text = "HP_HAREM_STEWARD_UPKEEP"
-						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
-						using = Font_Size_Medium
-						max_width = 200
-					}
-				}
-
-				# Vacant: an empty seat that appoints one
-				widget = {
-					visible = "[And( Not( Character.IsValid ), CourtPositionType.IsShown( GetPlayer ) )]"
-					size = { 100% 100% }
-
+					# Vacant: an empty seat that appoints one
 					button = {
+						visible = "[And( Not( Character.IsValid ), CourtPositionType.IsShown( GetPlayer ) )]"
 						parentanchor = top|hcenter
-						position = { 0 12 }
+						position = { 12 12 }
 						size = { 160 221 }
 						gfxtype = framedbuttongfx
 						effectname = "NoHighlight"
@@ -1264,13 +1233,239 @@ types harem_types {
 						}
 					}
 
+					# A soft shade behind the office and upkeep only
+					icon = {
+						parentanchor = bottom|hcenter
+						position = { 12 4 }
+						size = { 230 70 }
+						texture = "gfx/interface/colors/black.dds"
+						alpha = 0.75
+						alwaystransparent = yes
+
+						modify_texture = {
+							texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+							blend_mode = alphamultiply
+						}
+					}
+
 					text_single = {
 						parentanchor = bottom|hcenter
-						position = { 0 -10 }
+						position = { 12 -34 }
 						text = "HP_HAREM_STEWARD_LABEL"
-						default_format = "#weak"
 						using = Font_Size_Medium
 						max_width = 200
+					}
+					text_single = {
+						parentanchor = bottom|hcenter
+						position = { 12 -10 }
+						text = "HP_HAREM_STEWARD_UPKEEP"
+						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
+						using = Font_Size_Medium
+						max_width = 200
+					}
+				}
+
+				# Five options on the Steward's right (placeholders, but the last: household spending)
+				widget = {
+					parentanchor = bottom|right
+					position = { -4 -6 }
+					size = { 52 242 }
+
+					flowcontainer = {
+						position = { 3 6 }
+						direction = vertical
+
+						background = {
+							margin = { 3 6 }
+							using = Background_Area_Dark
+							using = Mask_Rough_Edges
+							alpha = 0.85
+						}
+
+						widget = {
+							size = { 46 46 }
+
+							button_round = {
+								parentanchor = center
+								size = { 40 40 }
+								tooltip = "HP_HAREM_DUMMY_TT"
+
+								button_normal = {
+									alwaystransparent = yes
+									parentanchor = center
+									size = { 84% 84% }
+									texture = "gfx/interface/icons/court_position_task_types/food_taster_court_position_task_ear_to_the_ground.dds"
+									effectname = "NoHighlight"
+									gfxtype = togglepushbuttongfx
+									shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+								}
+							}
+						}
+						widget = {
+							size = { 46 46 }
+
+							button_round = {
+								parentanchor = center
+								size = { 40 40 }
+								tooltip = "HP_HAREM_DUMMY_TT"
+
+								button_normal = {
+									alwaystransparent = yes
+									parentanchor = center
+									size = { 84% 84% }
+									texture = "gfx/interface/icons/court_position_task_types/physician_guard_family.dds"
+									effectname = "NoHighlight"
+									gfxtype = togglepushbuttongfx
+									shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+								}
+							}
+						}
+						widget = {
+							size = { 46 46 }
+
+							button_round = {
+								parentanchor = center
+								size = { 40 40 }
+								tooltip = "HP_HAREM_DUMMY_TT"
+
+								button_normal = {
+									alwaystransparent = yes
+									parentanchor = center
+									size = { 84% 84% }
+									texture = "gfx/interface/icons/court_position_task_types/cupbearer_court_position_task_flatter_dignitaries.dds"
+									effectname = "NoHighlight"
+									gfxtype = togglepushbuttongfx
+									shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+								}
+							}
+						}
+						widget = {
+							size = { 46 46 }
+
+							button_round = {
+								parentanchor = center
+								size = { 40 40 }
+								tooltip = "HP_HAREM_DUMMY_TT"
+
+								button_normal = {
+									alwaystransparent = yes
+									parentanchor = center
+									size = { 84% 84% }
+									texture = "gfx/interface/icons/court_position_task_types/royal_architect_public_works.dds"
+									effectname = "NoHighlight"
+									gfxtype = togglepushbuttongfx
+									shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+								}
+							}
+						}
+
+						# Household spending: always shown pressed, with the icon of the level that holds. It opens the
+						# Steward's spending tasks; without a Steward it offers to appoint one.
+						widget = {
+							size = { 46 46 }
+
+							icon = {
+								size = { 54 54 }
+								parentanchor = center
+								texture = "gfx/particles/halo.dds"
+								color = { 1 0.85 0.6 1 }
+								alwaystransparent = yes
+							}
+
+							button_round = {
+								visible = "[CourtPosition.IsValid]"
+								parentanchor = center
+								size = { 40 40 }
+								down = yes
+								gfxtype = togglepushbuttongfx
+								upframe = 1
+								downframe = 1
+								uphoverframe = 2
+								disableframe = 6
+								effectname = "NoHighlight"
+								onclick = "[GetVariableSystem.Toggle( 'hp_harem_spending_panel' )]"
+								tooltip = "HP_HAREM_SPENDING_BUTTON_TT"
+
+								button_normal = {
+									alwaystransparent = yes
+									parentanchor = center
+									size = { 84% 84% }
+									texture = "[Select_CString( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_spending_level'), '(CFixedPoint)0' ), 'gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_none.dds', Select_CString( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_spending_level'), '(CFixedPoint)1' ), 'gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_low.dds', Select_CString( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_spending_level'), '(CFixedPoint)2' ), 'gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_medium.dds', 'gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_high.dds' ) ) )]"
+									effectname = "NoHighlight"
+									gfxtype = togglepushbuttongfx
+									shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+								}
+							}
+							button_round = {
+								visible = "[Not( CourtPosition.IsValid )]"
+								parentanchor = center
+								size = { 40 40 }
+								down = yes
+								gfxtype = togglepushbuttongfx
+								upframe = 1
+								downframe = 1
+								uphoverframe = 2
+								disableframe = 6
+								effectname = "NoHighlight"
+								enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
+								onclick = "[CourtPositionType.OpenAppointWindow( GetPlayer.Self )]"
+								tooltip = "HP_HAREM_STEWARD_VACANT_TT"
+
+								button_normal = {
+									alwaystransparent = yes
+									parentanchor = center
+									size = { 84% 84% }
+									texture = "[Select_CString( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_spending_level'), '(CFixedPoint)0' ), 'gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_none.dds', Select_CString( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_spending_level'), '(CFixedPoint)1' ), 'gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_low.dds', Select_CString( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_spending_level'), '(CFixedPoint)2' ), 'gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_medium.dds', 'gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_high.dds' ) ) )]"
+									effectname = "NoHighlight"
+									gfxtype = togglepushbuttongfx
+									shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+								}
+							}
+						}
+					}
+				}
+
+				# The spending tasks, fading in to the left of the spending button; they go when the pointer leaves them
+				widget = {
+					visible = "[And( GetVariableSystem.Exists( 'hp_harem_spending_panel' ), CourtPosition.IsValid )]"
+					parentanchor = bottom|right
+					position = { -26 -10 }
+					size = { 196 54 }
+					alpha = 0
+					alwaystransparent = no
+					onmousehierarchyleave = "[GetVariableSystem.Clear( 'hp_harem_spending_panel' )]"
+
+					state = {
+						name = hp_spending_panel_open
+						trigger_when = "[GetVariableSystem.Exists( 'hp_harem_spending_panel' )]"
+						duration = 0.25
+						using = Animation_Curve_Default
+						position_x = -58
+						alpha = 1
+					}
+					state = {
+						name = hp_spending_panel_closed
+						trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_spending_panel' ) )]"
+						duration = 0
+						position_x = -26
+						alpha = 0
+					}
+
+					background = {
+						using = Background_Area_Dark
+						using = Mask_Rough_Edges
+						alpha = 0.9
+					}
+
+					hbox = {
+						size = { 100% 100% }
+						datamodel = "[CourtPositionType.GetTasks]"
+
+						item = {
+							widget_court_position_task = {
+								size = { 48 48 }
+							}
+						}
 					}
 				}
 			}
