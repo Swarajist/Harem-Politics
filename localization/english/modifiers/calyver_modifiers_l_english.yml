@@ -1,6 +1,6 @@
 ﻿l_english:
- unfilial_opinion_modifier: "Unfilial"
- unfilial_opinion_modifier_desc: "This character does not honour their parents"
+ unfilial_modifier: "Unfilial"
+ unfilial_modifier_desc: "This character does not honor their ancestors"
  beloved_consort_modifier: "Beloved Consort"
  beloved_consort_modifier_desc: "Pampered and admired, days of glory await this consort"
  favored_consort_modifier: "Favored Consort"

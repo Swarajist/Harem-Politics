@@ -1805,7 +1805,7 @@ harem_politics.0001 = {
 				}
 			}
 			add_character_modifier = {
-				modifier = unfilial_opinion_modifier
+				modifier = unfilial_modifier
 				years = 3
 			}
 		}
@@ -14595,7 +14595,7 @@ harem_politics.0014 = {
 				}
 			}
 			add_character_modifier = {
-				modifier = unfilial_opinion_modifier
+				modifier = unfilial_modifier
 				years = 10
 			}
 		}
@@ -14928,7 +14928,7 @@ harem_politics.0014 = {
 				}
 			}
 			add_character_modifier = {
-				modifier = unfilial_opinion_modifier
+				modifier = unfilial_modifier
 				years = 10
 			}
 		}
@@ -15255,7 +15255,7 @@ harem_politics.0014 = {
 				}
 			}
 			add_character_modifier = {
-				modifier = unfilial_opinion_modifier
+				modifier = unfilial_modifier
 				years = 10
 			}
 		}
@@ -15632,7 +15632,7 @@ harem_politics.0014 = {
 				}
 			}
 			add_character_modifier = {
-				modifier = unfilial_opinion_modifier
+				modifier = unfilial_modifier
 				years = 10
 			}
 		}
@@ -16178,7 +16178,7 @@ harem_politics.0015 = {
 					}
 				}
 				add_character_modifier = {
-					modifier = unfilial_opinion_modifier
+					modifier = unfilial_modifier
 					years = 10
 				}
 			}
