@@ -61,3 +61,12 @@ texticon = { # Forgotten
 		fontsize = 16
 	}
 }
+texticon = { # Harem Authority
+	icon = harem_authority_icon
+	iconsize = {
+		texture = "gfx/interface/icons/modifiers/council_mixed.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}

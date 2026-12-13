@@ -66,3 +66,8 @@ hp_household = {
 	parent = harem
 	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
 }
+
+hp_harem_authority = {
+	parent = harem
+	texture = "gfx/interface/icons/modifiers/council_mixed.dds"
+}

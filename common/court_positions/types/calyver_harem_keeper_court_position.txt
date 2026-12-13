@@ -198,26 +198,15 @@ hp_harem_keeper_court_position = {
 
 	is_shown_character = {
 		scope:employee = {
+			# Harem Politics: a male eunuch, or a woman of the ruler's close or extended family
 			OR = {
-				is_eunuch_trigger = yes
-				is_close_or_extended_family_of = scope:liege
 				AND = {
-					is_female = yes
-					scope:liege = {
-						OR = {
-							has_realm_law = male_only_law
-							has_realm_law = male_preference_law
-						}
-					}
+					is_male = yes
+					is_eunuch_trigger = yes
 				}
 				AND = {
-					is_female = no
-					scope:liege = {
-						OR = {
-							has_realm_law = female_only_law 
-							has_realm_law = female_preference_law
-						}
-					}
+					is_female = yes
+					is_close_or_extended_family_of = scope:liege
 				}
 			}
 			NOT = {
