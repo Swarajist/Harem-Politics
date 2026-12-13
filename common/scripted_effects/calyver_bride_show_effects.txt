@@ -52,7 +52,6 @@ bride_show_ending_effect = {
 				any_in_list = {
 					list = created_candidates_list
 					has_character_flag = created_bride_flag
-					count >= 1
 				}
 			}
 			every_in_list = {
@@ -228,7 +227,7 @@ bride_show_ending_effect = {
 		}
 	}
 }
-
+# Checked til here. Continue below
 bride_show_relationship_effect = {
 	$FIRST_CONSORT$ = {
 		random_list = {
