@@ -521,7 +521,7 @@ liege_unranked_consorts_count_value = {
 					limit = {
 						exists = scope:liege.primary_spouse
 					}
-					NOT = { this = scope:liege.primary_spouse }
+					this != scope:liege.primary_spouse
 				}
 			}
 			add = 1
@@ -548,62 +548,19 @@ grand_consort_ai_position_score_value = {
 		if = { # China / Noble Consort
 			limit = {
 				can_have_four_consorts_trigger = yes
-			}
-			if = { # #1 priority exception: always crown at least 1 HC (preferring Noble Consort) once the harem has 3+ concubines
-				limit = {
-					liege_high_consorts_count_value = 0
-					liege_unranked_consorts_count_value >= 3
-				}
-				value = 750
-				if = {
-					limit = {
-						highest_held_title_tier > tier_empire
+				OR = {
+					AND = { # #1 priority exception: always crown at least 1 HC (preferring Noble Consort) once the harem has 3+ concubines
+						liege_high_consorts_count_value = 0
+						liege_unranked_consorts_count_value >= 3
 					}
-					add = 50
-				}
-				if = { # No active Empress: Six Palaces needs its head immediately
-					limit = {
-						OR = {
-							is_married = no
-							primary_spouse ?= {
-								OR = {
-									is_imprisoned = yes
-									NOR = {
-										is_courtier_of = scope:liege
-										is_vassal_of = scope:liege
-									}
-								}
-							}
-						}
+					AND = { # If another HC is already serving, refill vacant NC once the strict pyramid supports another HC
+						liege_high_consorts_count_value >= 1
+						liege_ic_over_hc_margin_value >= 2
+						liege_harem_unranked_margin_value >= 2
 					}
-					add = 50
 				}
 			}
-			else_if = { # If another HC is already serving, refill vacant NC once the strict pyramid supports another HC
-				limit = {
-					liege_high_consorts_count_value >= 1
-					liege_ic_over_hc_margin_value >= 2
-					liege_harem_unranked_margin_value >= 2
-				}
-				value = 750
-				if = {
-					limit = {
-						OR = {
-							is_married = no
-							primary_spouse ?= {
-								OR = {
-									is_imprisoned = yes
-									NOR = {
-										is_courtier_of = scope:liege
-										is_vassal_of = scope:liege
-									}
-								}
-							}
-						}
-					}
-					add = 50
-				}
-			}
+			value = 750
 		}
 		else = { # Non-China Grand Consort (single ranked consort slot)
 			if = {
@@ -613,7 +570,7 @@ grand_consort_ai_position_score_value = {
 				value = 100
 				if = {
 					limit = { liege_unranked_consorts_count_value >= 4 }
-					add = 50
+					add = 75
 				}
 				if = {
 					limit = { liege_unranked_consorts_count_value >= 6 }
@@ -623,32 +580,32 @@ grand_consort_ai_position_score_value = {
 					limit = { liege_unranked_consorts_count_value >= 8 }
 					add = 50
 				}
-				if = {
-					limit = { highest_held_title_tier >= tier_empire }
-					add = 50
-				}
-				if = {
-					limit = { highest_held_title_tier > tier_empire }
-					add = 50
-				}
-				if = { # No active Primary Spouse
-					limit = {
+			}
+		}
+		if = { # No active PS: the harem needs its head immediately
+			limit = {
+				OR = {
+					is_married = no
+					primary_spouse ?= {
 						OR = {
-							is_married = no
-							primary_spouse ?= {
-								OR = {
-									is_imprisoned = yes
-									NOR = {
-										is_courtier_of = scope:liege
-										is_vassal_of = scope:liege
-									}
-								}
+							is_imprisoned = yes
+							NOR = {
+								is_courtier_of = scope:liege
+								is_vassal_of = scope:liege
 							}
 						}
 					}
-					add = 50
 				}
 			}
+			add = 50
+		}
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			add = 25
+		}
+		if = {
+			limit = { highest_held_title_tier > tier_empire }
+			add = 25
 		}
 	}
 	add = court_position_debt_considerations_value
@@ -672,23 +629,6 @@ other_four_consorts_ai_position_score_value = {
 				liege_unranked_consorts_count_value >= 3
 			}
 			value = 650
-			if = {
-				limit = {
-					OR = {
-						is_married = no
-						primary_spouse ?= {
-							OR = {
-								is_imprisoned = yes
-								NOR = {
-									is_courtier_of = scope:liege
-									is_vassal_of = scope:liege
-								}
-							}
-						}
-					}
-				}
-				add = 50
-			}
 		}
 		else_if = { # HC #2, #3, #4 require strict HC < IC and Ranked <= 50% (50-50 max)
 			limit = {
@@ -709,25 +649,26 @@ other_four_consorts_ai_position_score_value = {
 				limit = { liege_unranked_consorts_count_value >= 10 }
 				add = 50
 			}
-			if = {
-				limit = {
-					OR = {
-						is_married = no
-						primary_spouse ?= {
-							OR = {
-								is_imprisoned = yes
-								NOR = {
-									is_courtier_of = scope:liege
-									is_vassal_of = scope:liege
-								}
+		}
+		if = { # No active PS: the harem needs its head immediately
+			limit = {
+				OR = {
+					is_married = no
+					primary_spouse ?= {
+						OR = {
+							is_imprisoned = yes
+							NOR = {
+								is_courtier_of = scope:liege
+								is_vassal_of = scope:liege
 							}
 						}
 					}
 				}
-				add = 50
 			}
+			add = 50
 		}
 	}
+	# Checked til here. Continue below
 	add = court_position_debt_considerations_value
 	# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
 	if = {
