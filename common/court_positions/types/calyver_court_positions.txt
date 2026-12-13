@@ -1468,7 +1468,7 @@ pure_consort_court_position = {
 				has_trait = lifestyle_poet
 			}
 			add = {
-				value = 15
+				value = 20
 				desc = court_position_poet_trait
 			}
 		}
@@ -1878,7 +1878,7 @@ virtuous_consort_court_position = {
 				has_trait = gregarious
 			}
 			add = { 
-				value = 5
+				value = 10
 				desc = court_position_gregarious_trait
 			}
 		}
@@ -1896,7 +1896,7 @@ virtuous_consort_court_position = {
 				has_trait = paranoid
 			}
 			add = {
-				value = -10
+				value = -15
 				desc = court_position_paranoid_trait
 			}
 		}
@@ -2433,7 +2433,7 @@ worthy_consort_court_position = {
 				has_trait = paranoid
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_paranoid_trait
 			}
 		}
@@ -2496,7 +2496,7 @@ worthy_consort_court_position = {
 				has_trait = gluttonous
 			}
 			add = {
-				value = -10
+				value = -15
 				desc = court_position_gluttonous_trait
 			}
 		}
@@ -2533,7 +2533,7 @@ worthy_consort_court_position = {
 				has_trait = reclusive
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_reclusive_trait
 			}
 		}
@@ -2859,7 +2859,6 @@ imperial_concubine_court_position = {
 				desc = court_position_arrogant_trait
 			}
 		}
-		# Checked til here. Continue below
 		if = {
 			limit = {
 				has_trait = ambitious
@@ -2928,7 +2927,7 @@ imperial_concubine_court_position = {
 				has_trait = paranoid
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_paranoid_trait
 			}
 		}
@@ -2964,7 +2963,7 @@ imperial_concubine_court_position = {
 				has_trait = arbitrary
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_arbitrary_trait
 			}
 		}
@@ -2973,7 +2972,7 @@ imperial_concubine_court_position = {
 				has_trait = impatient
 			}
 			add = {
-				value = -20
+				value = -10
 				desc = court_position_impatient_trait
 			}
 		}
@@ -2982,7 +2981,7 @@ imperial_concubine_court_position = {
 				has_trait = temperate
 			}
 			add = {
-				value = 20
+				value = 15
 				desc = court_position_temperate_trait
 			}
 		}
@@ -2991,7 +2990,7 @@ imperial_concubine_court_position = {
 				has_trait = gluttonous
 			}
 			add = {
-				value = -20
+				value = -15
 				desc = court_position_gluttonous_trait
 			}
 		}
@@ -3009,17 +3008,16 @@ imperial_concubine_court_position = {
 				has_trait = stubborn
 			}
 			add = {
-				value = -5
+				value = -10
 				desc = court_position_stubborn_trait
 			}
 		}
-
 		if = {
 			limit = {
 				has_trait = shrewd
 			}
 			add = {
-				value = 10
+				value = 15
 				desc = court_position_shrewd_trait
 			}
 		}
@@ -3028,7 +3026,7 @@ imperial_concubine_court_position = {
 				has_trait = reclusive
 			}
 			add = {
-				value = -10
+				value = -15
 				desc = court_position_reclusive_trait
 			}
 		}
