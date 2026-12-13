@@ -1,7 +1,7 @@
 ﻿## Harem Politics: household spending, upkeep and the favor pool ##
 
 # Root = a player ruler. Gives them the Harem Upkeep modifier while their household costs anything (it scales itself to
-# the cost). Re-applied each time, so the game measures it afresh.
+# the cost), unless their Harem Steward's task pays for it. Re-applied each time, so the game measures it afresh.
 calyver_harem_upkeep_update_effect = {
 	set_variable = {
 		name = hp_harem_upkeep_amount
@@ -12,7 +12,10 @@ calyver_harem_upkeep_update_effect = {
 		remove_character_modifier = hp_harem_upkeep_modifier
 	}
 	if = {
-		limit = { var:hp_harem_upkeep_amount > 0 }
+		limit = {
+			var:hp_harem_upkeep_amount > 0
+			calyver_harem_steward_pays_trigger = no
+		}
 		add_character_modifier = hp_harem_upkeep_modifier
 	}
 	calyver_harem_splendor_update_effect = yes
@@ -46,11 +49,11 @@ calyver_favor_pool_clear_effect = {
 	remove_variable = hp_harem_splendor_difference
 }
 
-# Root = a ruler. Sets household spending to $LEVEL$ (0 None, 1 Low, 2 Medium, 3 High). It takes effect at once: the
+# Root = a ruler. Puts household spending at $LEVEL$ (0 None, 1 Low, 2 Medium, 3 High). It takes effect at once: the
 # upkeep, this update's favor pool, and the consorts' reaction (gratitude for a raise, resentment for a cut, each
-# replacing the other). It can be changed again until the next household tick, which then locks it for a year.
-calyver_harem_set_spending_effect = {
-	if = { # Picking the level already set changes nothing
+# replacing the other).
+calyver_harem_apply_spending_effect = {
+	if = { # The level already set changes nothing
 		limit = { NOT = { calyver_harem_spending_level = $LEVEL$ } }
 		save_temporary_scope_value_as = {
 			name = hp_old_spending
@@ -60,7 +63,6 @@ calyver_harem_set_spending_effect = {
 			name = hp_harem_spending
 			value = $LEVEL$
 		}
-		set_variable = hp_harem_spending_pending
 		calyver_harem_upkeep_update_effect = yes
 		if = {
 			limit = { has_variable = hp_favor_pool_share }
@@ -130,8 +132,73 @@ calyver_harem_set_spending_effect = {
 				}
 			}
 		}
+	}
+}
+
+# Root = a ruler. Sets household spending to $LEVEL$ as a choice of theirs: as calyver_harem_apply_spending_effect, and it
+# can be changed again until the next household tick, which then locks it for a year.
+calyver_harem_set_spending_effect = {
+	if = {
+		limit = { NOT = { calyver_harem_spending_level = $LEVEL$ } }
+		calyver_harem_apply_spending_effect = { LEVEL = $LEVEL$ }
+		set_variable = hp_harem_spending_pending
 		calyver_household_ensure_tick_effect = yes
 	}
+}
+
+### The Harem Steward's tasks ###
+
+# Root = the Harem Steward, scope:liege = their employer. A spending task starts: it sets spending to $LEVEL$ and from
+# now carries the household's cost.
+calyver_harem_steward_task_start_effect = {
+	scope:liege = {
+		set_variable = {
+			name = hp_harem_spending_task
+			value = $LEVEL$
+		}
+		calyver_harem_set_spending_effect = { LEVEL = $LEVEL$ }
+		calyver_harem_upkeep_update_effect = yes
+	}
+}
+
+# Root = the Harem Steward, scope:liege = their employer. A spending task ends. If no other has started in its place,
+# spending goes back to Low the next day (calyver_household.0002).
+calyver_harem_steward_task_end_effect = {
+	scope:liege = {
+		if = {
+			limit = {
+				has_variable = hp_harem_spending_task
+				var:hp_harem_spending_task = $LEVEL$
+			}
+			remove_variable = hp_harem_spending_task
+			trigger_event = {
+				id = calyver_household.0002
+				days = 1
+			}
+		}
+	}
+}
+
+# Root = a player ruler. Without a Steward's spending task, spending is Low: once any lock has run out, it returns there
+# (a change not yet locked in is simply undone). Until then Harem Upkeep charges the level that holds.
+calyver_harem_spending_revert_check_effect = {
+	if = {
+		limit = {
+			has_variable = hp_harem_spending_task
+			NOT = { employs_court_position = hp_harem_steward_court_position }
+		}
+		remove_variable = hp_harem_spending_task
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = hp_harem_spending_task }
+			NOT = { has_variable = hp_harem_spending_lock_months }
+			NOT = { calyver_harem_spending_level = 1 }
+		}
+		calyver_harem_apply_spending_effect = { LEVEL = 1 }
+		remove_variable = hp_harem_spending_pending
+	}
+	calyver_harem_upkeep_update_effect = yes
 }
 
 # Root = a player ruler. Sets the Harem Splendor modifier from splendor as it stands against what is expected.
@@ -265,6 +332,7 @@ calyver_household_monthly_effect = {
 		id = calyver_household.0001
 		months = 1
 	}
+	calyver_harem_spending_revert_check_effect = yes
 	# A spending change made since the last tick is now locked in for a year
 	if = {
 		limit = { has_variable = hp_harem_spending_pending }

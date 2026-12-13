@@ -1,0 +1,21 @@
+﻿## Harem Politics: household spending, by name ##
+hp_harem_spending_level_localization = {
+	type = character
+
+	text = {
+		trigger = { calyver_harem_spending_level = 0 }
+		localization_key = HP_HAREM_SPENDING_NONE
+	}
+	text = {
+		trigger = { calyver_harem_spending_level = 2 }
+		localization_key = HP_HAREM_SPENDING_MEDIUM
+	}
+	text = {
+		trigger = { calyver_harem_spending_level = 3 }
+		localization_key = HP_HAREM_SPENDING_HIGH
+	}
+	text = {
+		localization_key = HP_HAREM_SPENDING_LOW
+		fallback = yes
+	}
+}

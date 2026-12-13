@@ -1,0 +1,139 @@
+﻿## Harem Politics: the Harem Steward's tasks, one for each household spending level ##
+# Each sets household spending while it runs (calyver_harem_steward_task_start_effect) and costs what the household does
+# at that level, from the ruler's own gold. A change holds for a year from the next month, so the other levels are
+# locked until then (calyver_harem_spending_unlocked_trigger).
+
+hp_harem_steward_task_spending_none = {
+	court_position_types = { hp_harem_steward_court_position }
+
+	is_valid_showing_failures_only = {
+		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 0 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_steward_task_spending_none.tt
+		hidden_effect = {
+			calyver_harem_steward_task_start_effect = { LEVEL = 0 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			calyver_harem_steward_task_end_effect = { LEVEL = 0 }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_steward_task_spending_low = {
+	court_position_types = { hp_harem_steward_court_position }
+
+	# Monthly cost for the task: the household, at this spending level
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.calyver_harem_upkeep_low
+				desc = HP_HAREM_STEWARD_TASK_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 1 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_steward_task_spending_low.tt
+		hidden_effect = {
+			calyver_harem_steward_task_start_effect = { LEVEL = 1 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			calyver_harem_steward_task_end_effect = { LEVEL = 1 }
+		}
+	}
+
+	ai_will_do = {
+		value = 10
+	}
+}
+
+hp_harem_steward_task_spending_medium = {
+	court_position_types = { hp_harem_steward_court_position }
+
+	# Monthly cost for the task: the household, at this spending level
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.calyver_harem_upkeep_medium
+				desc = HP_HAREM_STEWARD_TASK_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 2 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_steward_task_spending_medium.tt
+		hidden_effect = {
+			calyver_harem_steward_task_start_effect = { LEVEL = 2 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			calyver_harem_steward_task_end_effect = { LEVEL = 2 }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_steward_task_spending_high = {
+	court_position_types = { hp_harem_steward_court_position }
+
+	# Monthly cost for the task: the household, at this spending level
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.calyver_harem_upkeep_high
+				desc = HP_HAREM_STEWARD_TASK_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 3 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_steward_task_spending_high.tt
+		hidden_effect = {
+			calyver_harem_steward_task_start_effect = { LEVEL = 3 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			calyver_harem_steward_task_end_effect = { LEVEL = 3 }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

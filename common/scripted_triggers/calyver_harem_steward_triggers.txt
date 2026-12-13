@@ -1,0 +1,19 @@
+﻿## Harem Politics: the Harem Steward and household spending ##
+
+# Root = a ruler. The Harem Steward's task is paying for the household (so Harem Upkeep is not charged as well).
+calyver_harem_steward_pays_trigger = {
+	employs_court_position = hp_harem_steward_court_position
+	has_variable = hp_harem_spending_task
+	var:hp_harem_spending_task = calyver_harem_spending_level
+}
+
+# Root = a ruler. Household spending can be set to $LEVEL$: it is not locked, or it is already that level.
+calyver_harem_spending_unlocked_trigger = {
+	custom_tooltip = {
+		text = hp_harem_spending_locked_tt
+		OR = {
+			NOT = { has_variable = hp_harem_spending_lock_months }
+			calyver_harem_spending_level = $LEVEL$
+		}
+	}
+}

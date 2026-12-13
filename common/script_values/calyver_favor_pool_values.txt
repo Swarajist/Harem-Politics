@@ -1,8 +1,9 @@
 ﻿## Harem Politics: household spending, upkeep and the favor pool (player harems) ##
 
-# Root = a ruler. Household spending: 0 None, 1 Low, 2 Medium, 3 High (set in the Harem window). Medium until chosen.
+# Root = a ruler. Household spending: 0 None, 1 Low, 2 Medium, 3 High (set by the Harem Steward's tasks). Low without
+# a Steward's task.
 calyver_harem_spending_level = {
-	value = 2
+	value = 1
 	if = {
 		limit = { has_variable = hp_harem_spending }
 		value = var:hp_harem_spending
@@ -48,14 +49,76 @@ calyver_harem_upkeep_base = {
 }
 calyver_harem_upkeep_low = {
 	value = calyver_harem_upkeep_base
+	multiply = calyver_harem_steward_cost_factor
 }
 calyver_harem_upkeep_medium = {
 	value = calyver_harem_upkeep_base
 	multiply = 2
+	multiply = calyver_harem_steward_cost_factor
 }
 calyver_harem_upkeep_high = {
 	value = calyver_harem_upkeep_base
 	multiply = 4
+	multiply = calyver_harem_steward_cost_factor
+}
+
+### The Harem Steward ###
+# Root = a ruler. What a Harem Steward makes of the household's cost: x1.2 at terrible aptitude down to x0.8 at
+# excellent; x1 without one.
+calyver_harem_steward_cost_factor = {
+	value = 1
+	if = {
+		limit = { exists = court_position:hp_harem_steward_court_position }
+		value = court_position:hp_harem_steward_court_position.calyver_harem_steward_own_cost_factor
+	}
+}
+# Root = a Harem Steward
+calyver_harem_steward_own_cost_factor = {
+	value = 1.2
+	subtract = {
+		value = "aptitude(hp_harem_steward_court_position)"
+		multiply = 0.1
+	}
+}
+# Scope:liege = the employer. The Steward's salary, as vanilla's Keeper of the Harem's.
+hp_harem_steward_total_salary_value = {
+	# Set to 0 with Dynasty Perk Inner Circle
+	if = {
+		limit = { court_position_inner_circle_salary_trigger = { POS = hp_harem_steward } }
+		multiply = {
+			value = 0.0
+			desc = inner_circle_salary_mod
+			format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+		}
+	}
+	else = {
+		value = minor_court_position_salary
+		# Halved with obligation hook
+		if = {
+			limit = {
+				court_position_obligation_hook_salary_trigger = {
+					POS = hp_harem_steward
+					LIEGE = scope:liege
+				}
+			}
+			multiply = {
+				value = 0.5
+				desc = obligation_hook_salary
+				format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+			}
+		}
+		# Halved salary
+		if = {
+			limit = {
+				court_position_halved_salary_trigger = { POS = hp_harem_steward }
+			}
+			multiply = {
+				value = 0.5
+				desc = court_position_halved_salary
+				format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+			}
+		}
+	}
 }
 # Root = a ruler. What their household costs a month at the spending they chose.
 calyver_harem_upkeep_value = {

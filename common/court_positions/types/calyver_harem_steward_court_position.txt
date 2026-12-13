@@ -1,0 +1,302 @@
+﻿## Harem Politics: the Harem Steward, who keeps the household's purse ##
+# A duplicate of the Keeper of the Harem for a player's household spending. Its four tasks are the spending levels
+# (common/court_positions/tasks/calyver_harem_steward_tasks.txt): each sets the level and carries the household's
+# cost as its own monthly cost. Without a Steward, or with no task, spending is Low (calyver_household events).
+# Only players have one: the AI's harems are abstracted.
+hp_harem_steward_court_position = {
+	sort_order = 371
+	max_available_positions = 1
+	minimum_rank = duchy
+	skill = stewardship
+
+	court_position_asset = {
+		trigger = { culture_has_east_asian_heritage_pillar_trigger = yes }
+		animation = fanning_coyly
+		background = "gfx/interface/illustrations/event_scenes/tgp_wedding_bedroom_asia.dds"
+	}
+
+	court_position_asset = {
+		animation = survey
+		background = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	}
+
+	opinion = {
+		value = regular_court_position_opinion
+	}
+
+	# How high the aptitude has to be to reach the 5 different modifier levels
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	# How good is this character in this position? root scope is the holder of the court position
+	aptitude = {
+		value = 1
+		add = {
+			value = stewardship
+			multiply = 1.75
+			max = 50
+			desc = court_position_skill_stewardship
+		}
+		add = {
+			value = diplomacy
+			multiply = 1.75
+			max = 50
+			desc = court_position_skill_diplomacy
+		}
+		if = { # Slightly changed
+			limit = {
+				has_trait = diligent
+			}
+			add = {
+				value = 15
+				desc = court_position_diligent_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = patient
+			}
+			add = {
+				value = 5
+				desc = court_position_patient_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = calm
+			}
+			add = {
+				value = 5
+				desc = court_position_calm_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = intellect_good_3
+			}
+			add = {
+				value = 15
+				desc = court_position_intellect_good_3_trait
+			}
+		}
+		else_if = {
+			limit = {
+				has_trait = intellect_good_2
+			}
+			add = {
+				value = 10
+				desc = court_position_intellect_good_2_trait
+			}
+		}
+		else_if = {
+			limit = {
+				has_trait = intellect_good_1
+			}
+			add = {
+				value = 5
+				desc = court_position_intellect_good_1_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = shrewd
+			}
+			add = {
+				value = 10
+				desc = court_position_shrewd_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = reclusive
+			}
+			add = {
+				value = -10
+				desc = court_position_reclusive_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = shy
+			}
+			add = {
+				value = -10
+				desc = court_position_shy_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = lazy
+			}
+			add = {
+				value = -10
+				desc = court_position_lazy_trait
+			}
+		}
+		# Harem Politics
+		if = {
+			limit = {
+				is_lowborn = yes
+				has_no_particular_noble_roots_trigger = yes
+			}
+			add = {
+				value = 40
+				desc = has_no_particular_noble_roots_trigger
+			}
+		}
+		else_if = {
+			limit = {
+				has_no_particular_noble_roots_trigger = yes
+			}
+			add = {
+				value = 30
+				desc = has_no_particular_noble_roots_trigger
+			}
+		}
+		# Vanilla
+		if = {
+			limit = {
+				has_trait = incapable
+			}
+			multiply = {
+				value = 0
+				desc = court_position_incapable_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = infirm
+			}
+			add = {
+				value = -50
+				desc = court_position_infirm_trait
+			}
+		}
+
+		#add = court_position_aptitude_low_penalty_value
+		add = general_aptitude_bonus
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	is_shown = {
+		is_ai = no
+		is_adult = yes
+		has_settled_harem_trigger = yes
+		NOT = { has_game_rule = consort_favor_off }
+	}
+
+	valid_position = {
+		highest_held_title_tier >= tier_duchy
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			OR = {
+				is_eunuch_trigger = yes
+				AND = {
+					is_female = yes
+					scope:liege = {
+						OR = {
+							has_realm_law = male_only_law
+							has_realm_law = male_preference_law
+						}
+					}
+				}
+				AND = {
+					is_female = no
+					scope:liege = {
+						OR = {
+							has_realm_law = female_only_law 
+							has_realm_law = female_preference_law
+						}
+					}
+				}
+			}
+			NOT = {
+				is_consort_of = scope:liege
+			}
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			custom_tooltip = {
+				text = none_does_not_have_a_full_time_job
+				trigger_if = {
+					limit = { NOT = { has_court_position = hp_harem_steward_court_position } }
+					court_position_does_not_already_have_a_job_trigger = yes
+				}
+			}
+		}
+	}
+
+	revoke_cost = { # root is the liege, no other scopes are passed here!
+		prestige = {
+			value = minor_court_position_prestige_revoke_cost
+			if = {
+				limit = { free_court_position_revoke_trigger = { POS = hp_harem_steward } }
+				multiply = 0
+			}
+		}
+	}
+
+	salary = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = hp_harem_steward_total_salary_value
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = hp_harem_steward_total_salary_value
+			}
+		}
+		prestige = {
+			value = minor_court_position_prestige_salary
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = hp_harem_steward_total_salary_value
+		}
+		prestige = {
+			value = minor_court_position_prestige_salary
+		}
+		round = no
+	}
+
+	# The household's cost follows the Steward's aptitude (calyver_harem_steward_cost_factor)
+	custom_employer_modifier_description = hp_harem_steward_employer_desc
+
+	on_court_position_vacated = {
+		court_position_vacated_event_effect = {
+			COURT_POSITION_TYPE = hp_harem_steward_court_position
+		}
+	}
+
+	# The AI's harems are abstracted: it never keeps a Steward
+	ai_position_score = {
+		value = -1000
+	}
+	ai_candidate_score = {
+		value = 50
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+	}
+}
