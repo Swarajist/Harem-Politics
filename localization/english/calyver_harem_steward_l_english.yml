@@ -10,6 +10,7 @@
  HP_HAREM_OPTIONS_COLLAPSE_TT: "Hide these options"
  HP_HAREM_OPTIONS_EXPAND_TT: "Show the options"
  HP_HAREM_STEWARD_LABEL: "$hp_harem_steward_court_position$"
+ HP_HAREM_STEWARD_UPKEEP: "#N -[GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_value')|1]#! [gold_i] a month"
  HP_HAREM_DUMMY_TT: "#weak Not yet in use#!"
  HP_HAREM_STEWARD_TASK_COST_DESC: "The household's keep"
  hp_harem_spending_locked_tt: "Household spending was changed less than a year ago: #V [GetPlayer.MakeScope.Var('hp_harem_spending_lock_months').GetValue|0]#! more months"

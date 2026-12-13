@@ -898,11 +898,25 @@ types harem_types {
 						datacontext = "[Scope.GetCharacter]"
 						size = { 256 280 }
 
-						# The figure, its name and rank in a 200-wide frame: 56 to the right while the options are open
-						margin_widget = {
-							size = { 100% 100% }
-							margin_left = "[Select_int32( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ), '(int32)0', '(int32)56' )]"
-							margin_right = "[Select_int32( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ), '(int32)56', '(int32)0' )]"
+						# The figure, its name and rank: 56 to the right while the options are open, sliding with them
+						widget = {
+							size = { 200 280 }
+							position = { 56 0 }
+
+							state = {
+								name = hp_options_open
+								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
+								duration = 0.3
+								using = Animation_Curve_Default
+								position_x = 56
+							}
+							state = {
+								name = hp_options_closed
+								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
+								duration = 0.3
+								using = Animation_Curve_Default
+								position_x = 0
+							}
 
 							hp_harem_sprite = {
 								# The body camera leaves about a fifth of the frame above the head: that part is lifted
@@ -948,151 +962,196 @@ types harem_types {
 							}
 						}
 
-						# Five options to the left of the figure, as the Diwan's Grand Vizier has (placeholders for now)
-						flowcontainer = {
-							visible = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
-							parentanchor = left|vcenter
-							position = { 4 0 }
-							direction = vertical
+						# Five options to the left of the figure, as the Diwan's Grand Vizier has (placeholders for now).
+						# They rise out of the toggle below them when opened, and sink back into it when closed.
+						widget = {
+							parentanchor = bottom|left
+							position = { 4 -36 }
+							size = { 52 244 }
+							scissor = yes
 
-							background = {
-								margin = { 3 6 }
-								using = Background_Area_Dark
-								using = Mask_Rough_Edges
-								alpha = 0.85
-							}
+							flowcontainer = {
+								position = { 3 6 }
+								direction = vertical
 
-							widget = {
-								size = { 50 50 }
-
-								button_round = {
-									parentanchor = center
-									size = { 44 44 }
-									tooltip = "HP_HAREM_DUMMY_TT"
-
-									button_normal = {
-										alwaystransparent = yes
-										parentanchor = center
-										size = { 84% 84% }
-										texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_maintain_decorum.dds"
-										effectname = "NoHighlight"
-										gfxtype = togglepushbuttongfx
-										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
-									}
+								state = {
+									name = hp_options_open
+									trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
+									duration = 0.3
+									using = Animation_Curve_Default
+									position_y = 6
+									alpha = 1
 								}
-							}
-							widget = {
-								size = { 50 50 }
-
-								button_round = {
-									parentanchor = center
-									size = { 44 44 }
-									tooltip = "HP_HAREM_DUMMY_TT"
-
-									button_normal = {
-										alwaystransparent = yes
-										parentanchor = center
-										size = { 84% 84% }
-										texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_attend_to_wellness.dds"
-										effectname = "NoHighlight"
-										gfxtype = togglepushbuttongfx
-										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
-									}
+								state = {
+									name = hp_options_closed
+									trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
+									duration = 0.3
+									using = Animation_Curve_Default
+									position_y = 250
+									alpha = 0
 								}
-							}
-							widget = {
-								size = { 50 50 }
 
-								button_round = {
-									parentanchor = center
-									size = { 44 44 }
-									tooltip = "HP_HAREM_DUMMY_TT"
-
-									button_normal = {
-										alwaystransparent = yes
-										parentanchor = center
-										size = { 84% 84% }
-										texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_select_palace_beauties.dds"
-										effectname = "NoHighlight"
-										gfxtype = togglepushbuttongfx
-										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
-									}
+								background = {
+									margin = { 3 6 }
+									using = Background_Area_Dark
+									using = Mask_Rough_Edges
+									alpha = 0.85
 								}
-							}
-							widget = {
-								size = { 50 50 }
 
-								button_round = {
-									parentanchor = center
-									size = { 44 44 }
-									tooltip = "HP_HAREM_DUMMY_TT"
+									widget = {
+										size = { 46 46 }
 
-									button_normal = {
-										alwaystransparent = yes
-										parentanchor = center
-										size = { 84% 84% }
-										texture = "gfx/interface/icons/court_position_task_types/wet_nurse_instill_virtue.dds"
-										effectname = "NoHighlight"
-										gfxtype = togglepushbuttongfx
-										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+										button_round = {
+											parentanchor = center
+											size = { 40 40 }
+											tooltip = "HP_HAREM_DUMMY_TT"
+
+											button_normal = {
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 84% 84% }
+												texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_maintain_decorum.dds"
+												effectname = "NoHighlight"
+												gfxtype = togglepushbuttongfx
+												shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+											}
+										}
 									}
-								}
-							}
-							widget = {
-								size = { 50 50 }
+									widget = {
+										size = { 46 46 }
 
-								button_round = {
-									parentanchor = center
-									size = { 44 44 }
-									tooltip = "HP_HAREM_DUMMY_TT"
+										button_round = {
+											parentanchor = center
+											size = { 40 40 }
+											tooltip = "HP_HAREM_DUMMY_TT"
 
-									button_normal = {
-										alwaystransparent = yes
-										parentanchor = center
-										size = { 84% 84% }
-										texture = "gfx/interface/icons/court_position_task_types/court_tutor_teach_kids.dds"
-										effectname = "NoHighlight"
-										gfxtype = togglepushbuttongfx
-										shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+											button_normal = {
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 84% 84% }
+												texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_attend_to_wellness.dds"
+												effectname = "NoHighlight"
+												gfxtype = togglepushbuttongfx
+												shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+											}
+										}
 									}
-								}
-							}
+									widget = {
+										size = { 46 46 }
 
-							# Collapse: the figure slides back to the left
-							widget = {
-								size = { 50 30 }
+										button_round = {
+											parentanchor = center
+											size = { 40 40 }
+											tooltip = "HP_HAREM_DUMMY_TT"
 
-								button_round = {
-									parentanchor = center
-									size = { 26 26 }
-									onclick = "[GetVariableSystem.Set( 'hp_harem_options_collapsed', 'true' )]"
-									tooltip = "HP_HAREM_OPTIONS_COLLAPSE_TT"
-
-									button_icon = {
-										parentanchor = center
-										size = { 12 20 }
-										alwaystransparent = yes
-										texture = "gfx/interface/icons/flat_icons/arrow.dds"
-										mirror = horizontal
+											button_normal = {
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 84% 84% }
+												texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_select_palace_beauties.dds"
+												effectname = "NoHighlight"
+												gfxtype = togglepushbuttongfx
+												shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+											}
+										}
 									}
-								}
+									widget = {
+										size = { 46 46 }
+
+										button_round = {
+											parentanchor = center
+											size = { 40 40 }
+											tooltip = "HP_HAREM_DUMMY_TT"
+
+											button_normal = {
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 84% 84% }
+												texture = "gfx/interface/icons/court_position_task_types/wet_nurse_instill_virtue.dds"
+												effectname = "NoHighlight"
+												gfxtype = togglepushbuttongfx
+												shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+											}
+										}
+									}
+									widget = {
+										size = { 46 46 }
+
+										button_round = {
+											parentanchor = center
+											size = { 40 40 }
+											tooltip = "HP_HAREM_DUMMY_TT"
+
+											button_normal = {
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 84% 84% }
+												texture = "gfx/interface/icons/court_position_task_types/court_tutor_teach_kids.dds"
+												effectname = "NoHighlight"
+												gfxtype = togglepushbuttongfx
+												shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+											}
+										}
+									}
 							}
 						}
 
-						# Expand: the options open again and the figure slides right
+						# The toggle stays put: up while the options are open, down while they are closed
 						button_round = {
-							visible = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
-							parentanchor = left|vcenter
-							position = { 6 0 }
-							size = { 26 26 }
-							onclick = "[GetVariableSystem.Clear( 'hp_harem_options_collapsed' )]"
-							tooltip = "HP_HAREM_OPTIONS_EXPAND_TT"
+							parentanchor = bottom|left
+							position = { 15 -6 }
+							size = { 30 30 }
+							onclick = "[GetVariableSystem.Toggle( 'hp_harem_options_collapsed' )]"
+							tooltip = "[SelectLocalization( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ), 'HP_HAREM_OPTIONS_EXPAND_TT', 'HP_HAREM_OPTIONS_COLLAPSE_TT' )]"
 
-							button_icon = {
+							icon = {
 								parentanchor = center
-								size = { 12 20 }
+								size = { 18 11 }
 								alwaystransparent = yes
-								texture = "gfx/interface/icons/flat_icons/arrow.dds"
+								texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
+
+								state = {
+									name = hp_options_open
+									trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
+									duration = 0.3
+									using = Animation_Curve_Default
+									alpha = 1
+									scale = 1
+								}
+								state = {
+									name = hp_options_closed
+									trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
+									duration = 0.3
+									using = Animation_Curve_Default
+									alpha = 0
+									scale = 0.4
+								}
+							}
+							icon = {
+								parentanchor = center
+								size = { 18 11 }
+								alwaystransparent = yes
+								alpha = 0
+								scale = 0.4
+								texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
+								mirror = vertical
+
+								state = {
+									name = hp_options_open
+									trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
+									duration = 0.3
+									using = Animation_Curve_Default
+									alpha = 0
+									scale = 0.4
+								}
+								state = {
+									name = hp_options_closed
+									trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
+									duration = 0.3
+									using = Animation_Curve_Default
+									alpha = 1
+									scale = 1
+								}
 							}
 						}
 					}
@@ -1110,6 +1169,7 @@ types harem_types {
 			# Right: the Harem Steward, framed as the Head is, or their empty seat
 			widget = {
 				size = { 206 280 }
+				scissor = yes
 				datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
 				datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
 				datacontext = "[CourtPosition.GetEmployee]"
@@ -1119,9 +1179,9 @@ types harem_types {
 					size = { 100% 100% }
 
 					hp_harem_sprite = {
-						parentanchor = top|left
-						position = { -28 -50 }
-						blockoverride "sprite_size" { size = { 262 360 } }
+						parentanchor = top|hcenter
+						position = { 0 -46 }
+						blockoverride "sprite_size" { size = { 240 330 } }
 						blockoverride "sprite_label" {}
 					}
 
@@ -1142,14 +1202,15 @@ types harem_types {
 					text_single = {
 						parentanchor = bottom|hcenter
 						position = { 0 -34 }
-						text = "[Character.GetFirstNameNoTooltip]"
+						text = "HP_HAREM_STEWARD_LABEL"
 						using = Font_Size_Big
 						max_width = 200
 					}
 					text_single = {
 						parentanchor = bottom|hcenter
 						position = { 0 -10 }
-						text = "HP_HAREM_STEWARD_LABEL"
+						text = "HP_HAREM_STEWARD_UPKEEP"
+						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
 						using = Font_Size_Medium
 						max_width = 200
 					}
