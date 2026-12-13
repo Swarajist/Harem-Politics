@@ -29,19 +29,46 @@ hp_harem_keeper_court_position = {
 	aptitude_level_breakpoints = { 20 40 60 80 }
 
 	# How good is this character in this position? root scope is the holder of the court position
+	# Harem Politics: stewardship and intrigue, each at its fullest only at 40; a eunuch 10; and their diplomacy and intrigue
+	# against the Head of the Harem's, who will try them at every turn (so the aptitude moves with who heads the harem)
 	aptitude = {
 		value = 1
 		add = {
 			value = stewardship
-			multiply = 1.75
+			multiply = 1.25
 			max = 50
 			desc = court_position_skill_stewardship
 		}
 		add = {
-			value = diplomacy
-			multiply = 1.75
+			value = intrigue
+			multiply = 1.25
 			max = 50
-			desc = court_position_skill_diplomacy
+			desc = court_position_skill_intrigue
+		}
+		if = {
+			limit = { is_eunuch_trigger = yes }
+			add = {
+				value = 10
+				desc = court_position_eunuch_trait
+			}
+		}
+		if = {
+			limit = {
+				liege ?= {
+					exists = var:hp_auth_head_char
+					var:hp_auth_head_char = { is_alive = yes }
+				}
+				NOT = { liege.var:hp_auth_head_char = this }
+			}
+			add = {
+				value = diplomacy
+				add = intrigue
+				subtract = liege.var:hp_auth_head_char.diplomacy
+				subtract = liege.var:hp_auth_head_char.intrigue
+				min = -20
+				max = 20
+				desc = hp_harem_keeper_aptitude_against_head
+			}
 		}
 		if = { # Slightly changed
 			limit = {
@@ -133,26 +160,6 @@ hp_harem_keeper_court_position = {
 				desc = court_position_lazy_trait
 			}
 		}
-		# Harem Politics
-		if = {
-			limit = {
-				is_lowborn = yes
-				has_no_particular_noble_roots_trigger = yes
-			}
-			add = {
-				value = 40
-				desc = has_no_particular_noble_roots_trigger
-			}
-		}
-		else_if = {
-			limit = {
-				has_no_particular_noble_roots_trigger = yes
-			}
-			add = {
-				value = 30
-				desc = has_no_particular_noble_roots_trigger
-			}
-		}
 		# Vanilla
 		if = {
 			limit = {
@@ -193,6 +200,7 @@ hp_harem_keeper_court_position = {
 		scope:employee = {
 			OR = {
 				is_eunuch_trigger = yes
+				is_close_or_extended_family_of = scope:liege
 				AND = {
 					is_female = yes
 					scope:liege = {
@@ -222,6 +230,15 @@ hp_harem_keeper_court_position = {
 	valid_character = {
 		scope:employee = {
 			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			# Harem Politics: the Head of the Harem cannot keep it against herself
+			custom_tooltip = {
+				text = hp_harem_keeper_not_the_head_tt
+				NOT = {
+					scope:liege = {
+						var:hp_auth_head_char ?= scope:employee
+					}
+				}
+			}
 			custom_tooltip = {
 				text = none_does_not_have_a_full_time_job
 				trigger_if = {
@@ -238,6 +255,11 @@ hp_harem_keeper_court_position = {
 			if = {
 				limit = { free_court_position_revoke_trigger = { POS = hp_harem_keeper } }
 				multiply = 0
+			}
+			# Harem Politics: a Keeper with 75 authority is past dismissing, at more prestige than the ruler has
+			if = {
+				limit = { calyver_harem_authority_keeper_entrenched_trigger = yes }
+				value = hp_auth_keeper_undismissable_cost
 			}
 		}
 	}

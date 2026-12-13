@@ -87,3 +87,37 @@ calyver_harem_authority_flashpoint_trigger = {
 	var:hp_auth_head_char = { is_alive = yes }
 	var:hp_auth_keeper_char = { is_alive = yes }
 }
+
+# Root = a character. The Head of the Harem or the Harem Keeper of a player's harem, holding 50 authority or more: the
+# harem does not let her go, to anyone's marriage or harem but the ruler's own ($CHARACTER$ = the other party)
+calyver_harem_authority_bound_trigger = {
+	save_temporary_scope_as = hp_auth_bound_check
+	court_owner ?= {
+		this != $CHARACTER$
+		is_ai = no
+		OR = {
+			AND = {
+				var:hp_auth_head_char ?= scope:hp_auth_bound_check
+				hp_auth_head_effective >= hp_auth_bound_floor
+			}
+			AND = {
+				var:hp_auth_keeper_char ?= scope:hp_auth_bound_check
+				hp_auth_keeper_effective >= hp_auth_bound_floor
+			}
+		}
+	}
+}
+# The same, as a requirement (could_marry_character_trigger, can_become_concubine_of_character_valid_trigger)
+calyver_harem_authority_lets_go_trigger = {
+	custom_tooltip = {
+		text = hp_auth_bound_tt
+		NOT = { calyver_harem_authority_bound_trigger = { CHARACTER = $CHARACTER$ } }
+	}
+}
+
+# Root = a ruler. Their Harem Keeper holds 75 authority or more: past dismissing (the office's revoke cost)
+calyver_harem_authority_keeper_entrenched_trigger = {
+	exists = var:hp_auth_keeper_char
+	hp_auth_keeper_effective >= hp_auth_entrenched_floor
+}
+

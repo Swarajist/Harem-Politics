@@ -289,6 +289,15 @@ calyver_primary_spouse_favor_to_beat = {
 	add = calyver_primary_spouse_favor_margin
 }
 
+# Scope:hp_raised_rival = the wife with the most favor after one raised to primary spouse by harem_politics.0029: the
+# favor the raised wife has at least (calyver_raise_to_primary_spouse_effect), beyond a rival's reach
+# (hp_auth_seat_contest_margin, 25)
+hp_raised_primary_favor_margin = 30
+hp_raised_primary_favor_floor = {
+	value = scope:hp_raised_rival.var:favor
+	add = hp_raised_primary_favor_margin
+}
+
 ### Harem Splendor (0 to 100): size, quality and condition of a player's harem ###
 # Root = a ruler. Size, up to 40: spouses 4 each, concubines 1.5, children (as for upkeep) 1.
 calyver_harem_splendor_size = {

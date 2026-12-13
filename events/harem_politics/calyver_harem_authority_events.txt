@@ -309,3 +309,59 @@ calyver_harem_authority.1005 = {
 		calyver_harem_authority_settle_effect = yes
 	}
 }
+
+### The Harem's Regency: the seat of the harem that held 75 authority at the old ruler's death takes the regency ###
+# Root = the new ruler, a child (calyver_harem_authority_on_death_effect), two days after the death: after the realm has
+# passed and vanilla's regency has begun (diarchy.0011, a day after inheritance)
+calyver_harem_authority.2001 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_adult = no
+		is_landed_or_landless_administrative = yes
+		exists = var:hp_auth_regent_claim
+		var:hp_auth_regent_claim = {
+			is_alive = yes
+			is_adult = yes
+			is_imprisoned = no
+			this != root
+			OR = {
+				is_courtier_of = root
+				is_vassal_or_below_of = root
+			}
+		}
+	}
+
+	immediate = {
+		var:hp_auth_regent_claim = { save_scope_as = hp_auth_regent }
+		remove_variable = hp_auth_regent_claim
+		if = {
+			limit = {
+				NOT = {
+					diarch ?= { this = scope:hp_auth_regent }
+				}
+			}
+			if = {
+				limit = { has_active_diarchy = no }
+				try_start_diarchy = regency
+			}
+			if = {
+				limit = { has_active_diarchy = yes }
+				set_diarch = scope:hp_auth_regent
+				designate_diarch = scope:hp_auth_regent
+				if = {
+					limit = { is_ai = no }
+					send_interface_message = {
+						type = event_generic_neutral
+						title = hp_auth_harem_regency_message
+						left_icon = scope:hp_auth_regent
+						custom_tooltip = hp_auth_harem_regency_message_desc
+					}
+				}
+			}
+		}
+	}
+}
+

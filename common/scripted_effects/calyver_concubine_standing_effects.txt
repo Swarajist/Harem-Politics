@@ -623,3 +623,44 @@ calyver_auto_primary_spouse_effect = {
 		}
 	}
 }
+
+# Root = a ruler. $SPOUSE$ is made primary spouse at her kin's request (harem_politics.0029): a big gain in favor, and
+# favor enough to hold the place, 30 above any other wife's, so that neither the Primary Spouse by Favor rule nor a rival
+# within reach unseats her at once
+calyver_raise_to_primary_spouse_effect = {
+	save_scope_as = actor
+	$SPOUSE$ = { save_scope_as = recipient }
+	set_primary_spouse_effect = yes
+	scope:recipient = {
+		calyver_favor_big_gain_effect = yes
+	}
+	if = {
+		limit = {
+			scope:recipient = { has_variable = favor }
+			any_spouse = {
+				this != scope:recipient
+				has_variable = favor
+			}
+		}
+		ordered_spouse = {
+			limit = {
+				this != scope:recipient
+				has_variable = favor
+			}
+			order_by = var:favor
+			save_scope_as = hp_raised_rival
+		}
+		scope:recipient = {
+			custom_tooltip = hp_raised_primary_favor_tt
+			hidden_effect = {
+				if = {
+					limit = { var:favor < hp_raised_primary_favor_floor }
+					set_variable = {
+						name = favor
+						value = hp_raised_primary_favor_floor
+					}
+				}
+			}
+		}
+	}
+}

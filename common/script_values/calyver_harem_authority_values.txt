@@ -234,6 +234,17 @@ hp_auth_head_contested = {
 		value = -8
 	}
 }
+# With child: her attention elsewhere, her household run by others meanwhile
+hp_auth_head_pregnant = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			var:hp_auth_head_char = { is_pregnant = yes }
+		}
+		value = -10
+	}
+}
 # The ruler's backing (Back the Head, for five years): 10
 hp_auth_backing_bonus = 10
 hp_auth_head_backing = {
@@ -254,34 +265,42 @@ hp_auth_head_standing = {
 		add = hp_auth_head_person
 		add = hp_auth_head_opinion
 		add = hp_auth_head_contested
+		add = hp_auth_head_pregnant
 		add = hp_auth_head_backing
 		min = 1
 	}
 }
 
 ### The Harem Keeper's standing ###
-# The office, by aptitude: 10, and 5 for each level above terrible
+# The office, by aptitude: 10 for each level above terrible
 hp_auth_keeper_office = {
 	value = 0
 	if = {
 		limit = { exists = var:hp_auth_keeper_char }
 		value = var:hp_auth_keeper_char.aptitude:hp_harem_keeper_court_position
-		multiply = 5
-		add = 10
+		multiply = 10
 	}
 }
-# Years of service, 2 a year, up to 20
+# Years of service: a newcomer starts at -20 and grows toward 20 as var:hp_auth_keeper_seasoning (0 to 40) builds up
+# (calyver_harem_authority_monthly_effect), the faster the better their aptitude: ten years at average, seven and a half
+# at excellent, fifteen at terrible
 hp_auth_keeper_service = {
 	value = 0
 	if = {
-		limit = {
-			exists = var:hp_auth_keeper_char
-			has_variable = hp_auth_keeper_months
+		limit = { exists = var:hp_auth_keeper_char }
+		value = -20
+		if = {
+			limit = { has_variable = hp_auth_keeper_seasoning }
+			add = var:hp_auth_keeper_seasoning
 		}
-		value = var:hp_auth_keeper_months
-		divide = 6
 		max = 20
 	}
+}
+# What a month of service adds to the seasoning: a third at average aptitude, 2/9 at terrible, 4/9 at excellent
+hp_auth_keeper_seasoning_rate = {
+	value = var:hp_auth_keeper_char.aptitude:hp_harem_keeper_court_position
+	add = 4
+	divide = 18
 }
 # The purse: None 0, Low 3, Medium 6, High 10
 hp_auth_keeper_purse = {
@@ -309,17 +328,6 @@ hp_auth_keeper_splendor = {
 		limit = { exists = var:hp_auth_keeper_char }
 		value = calyver_harem_splendor_level_difference
 		multiply = 2
-	}
-}
-# A eunuch: no family of his own to serve
-hp_auth_keeper_person = {
-	value = 0
-	if = {
-		limit = {
-			exists = var:hp_auth_keeper_char
-			var:hp_auth_keeper_char = { is_eunuch_trigger = yes }
-		}
-		value = 5
 	}
 }
 hp_auth_keeper_opinion = {
@@ -370,7 +378,6 @@ hp_auth_keeper_standing = {
 		add = hp_auth_keeper_service
 		add = hp_auth_keeper_purse
 		add = hp_auth_keeper_splendor
-		add = hp_auth_keeper_person
 		add = hp_auth_keeper_opinion
 		add = hp_auth_keeper_disorder
 		add = hp_auth_keeper_seal
@@ -381,9 +388,17 @@ hp_auth_keeper_standing = {
 
 ### Shares ###
 # What each would hold if nothing had changed in a while: the remainder, divided by standing.
-# With the Keeper's office empty the harem is not the Head's for the taking: she grows toward 75 at most, and the
-# office's staff keep the rest until a Keeper is appointed (who takes it up, at least 10).
+# With the Keeper's office empty the harem is not the Head's for the taking: she gains a little at once (half what the
+# Keeper held, at most 10), grows toward 75 at most, and the office's staff keep the rest until a Keeper is appointed
+# (who takes it up, at least 10).
 hp_auth_vacancy_head_cap = 75
+hp_auth_vacancy_handover_max = 10
+# How far the Head is from the vacancy's cap
+hp_auth_vacancy_head_room = {
+	value = hp_auth_vacancy_head_cap
+	subtract = hp_auth_head_hold
+	min = 0
+}
 hp_auth_head_target = {
 	value = 0
 	if = {
@@ -546,4 +561,16 @@ hp_auth_bar_office = {
 ### The ruler's levers: Back the Head, Back the Keeper ###
 # What backing a side costs
 hp_auth_back_prestige_cost = medium_prestige_value
-# (15 authority at once, standing for 5 years, 2 years before backing anyone again: calyver_harem_authority_back_effect)
+# (15 authority at once, standing for 5 years, 5 years before backing anyone again: calyver_harem_authority_back_effect)
+
+### What a seat's authority secures (the effective share, as the bar shows it) ###
+# 50: neither married off nor given as anyone's concubine (calyver_harem_authority_bound_trigger)
+hp_auth_bound_floor = 50
+# 75: a Keeper past dismissing; on the ruler's death with a child heir, the regency
+hp_auth_entrenched_floor = 75
+# Root = the ruler: what dismissing an entrenched Keeper would cost: always more prestige than they have
+hp_auth_keeper_undismissable_cost = {
+	value = prestige
+	min = 0
+	add = 1000
+}

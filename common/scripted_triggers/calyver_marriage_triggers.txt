@@ -352,6 +352,9 @@ could_marry_character_trigger = {
 	# Harem Politics: Dharmashastra keeps one born to a house from marrying a lowborn, either way round
 	calyver_dharmashastra_marriage_allowed_trigger = { CHARACTER = $CHARACTER$ }
 	$CHARACTER$ = { calyver_dharmashastra_marriage_allowed_trigger = { CHARACTER = scope:can_marry_check } }
+	# Harem Politics: the Head of the Harem or the Harem Keeper holding 50 authority is not given away, either way round
+	calyver_harem_authority_lets_go_trigger = { CHARACTER = $CHARACTER$ }
+	$CHARACTER$ = { calyver_harem_authority_lets_go_trigger = { CHARACTER = scope:can_marry_check } }
 }
 # Same as above, switching out could_marry_character_trigger for can_take_as_concubine_character_trigger, in order to better inform the player that they cannot take their ex-spouse as a concubine
 can_become_concubine_of_character_valid_trigger = {
@@ -391,6 +394,7 @@ can_become_concubine_of_character_valid_trigger = {
 	}
 	can_take_as_concubine_character_trigger = { CHARACTER = $CHARACTER$ } #Gender, allowed to marry, no illegal incest etc.
 	calyver_concubine_standing_allows_taking_trigger = { TAKER = $CHARACTER$ }
+	calyver_harem_authority_lets_go_trigger = { CHARACTER = $CHARACTER$ }
 	has_any_disease_trigger = no
 	has_easily_mocked_physical_attribute_trigger = no
 	trigger_if = {

@@ -1,0 +1,15 @@
+﻿## Harem Politics: authority in the harem ##
+
+# Root = the dying character, before the realm passes: a seat of the harem with 75 authority takes a child heir's
+# regency (calyver_harem_authority_on_death_effect)
+on_death = {
+	on_actions = {
+		calyver_harem_authority_on_death
+	}
+}
+
+calyver_harem_authority_on_death = {
+	effect = {
+		calyver_harem_authority_on_death_effect = yes
+	}
+}

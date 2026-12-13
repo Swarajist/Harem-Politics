@@ -2,7 +2,8 @@
 # The shares and what they are made of: common/script_values/calyver_harem_authority_values.txt.
 # On the ruler: var:hp_auth_head and var:hp_auth_keeper (what each holds, 0 to 100; with the Keeper's office empty,
 # var:hp_auth_keeper is what its staff keep), var:hp_auth_head_char and var:hp_auth_keeper_char (who),
-# var:hp_auth_keeper_months (the Keeper's months of service), var:hp_auth_head_away (the Head ill, wounded or away),
+# var:hp_auth_keeper_months (the Keeper's months of service), var:hp_auth_keeper_seasoning (what that service has
+# built up, 0 to 40, faster with a better aptitude), var:hp_auth_head_away (the Head ill, wounded or away),
 # var:hp_auth_backing (flag:head or flag:keeper, the side the ruler backs).
 
 # Root = a ruler, scope:harem_liege = root, scope:harem_head = the Head of the Harem as found now (if any). Notes who
@@ -12,8 +13,8 @@
 #   Keeper holds the seal for her
 # - a new Head: half what her predecessor held, at least 10; the upheaval gives the Keeper 10
 # - a new Keeper: 10, his years of service starting over; after a vacancy he takes up what the office kept, at least 10
-# - the Keeper's office emptied: half of what it held goes to the Head at once (no further than 75), the staff keep the
-#   rest, and the Head grows toward 75 while it stays empty
+# - the Keeper's office emptied: half of what it held goes to the Head at once (at most 10, and no further than 75), the
+#   staff keep the rest, and the Head grows toward 75 while it stays empty
 # - the Head's seat emptied: what she held is no one's, until the Keeper grows into it
 calyver_harem_authority_sync_effect = {
 	random_court_position_holder = {
@@ -81,6 +82,10 @@ calyver_harem_authority_sync_effect = {
 				name = hp_auth_keeper_months
 				value = 0
 			}
+			set_variable = {
+				name = hp_auth_keeper_seasoning
+				value = 0
+			}
 		}
 		set_variable = {
 			name = hp_auth_head
@@ -122,6 +127,10 @@ calyver_harem_authority_sync_effect = {
 			name = hp_auth_keeper_months
 			value = 0
 		}
+		set_variable = {
+			name = hp_auth_keeper_seasoning
+			value = 0
+		}
 	}
 	else_if = {
 		limit = {
@@ -130,7 +139,11 @@ calyver_harem_authority_sync_effect = {
 		}
 		remove_variable = hp_auth_keeper_char
 		remove_variable = hp_auth_keeper_months
-		# Half of what the office held goes to the Head at once, as far as 75; its staff keep the rest
+		if = {
+			limit = { has_variable = hp_auth_keeper_seasoning }
+			remove_variable = hp_auth_keeper_seasoning
+		}
+		# Half of what the office held goes to the Head at once, at most 10 and as far as 75; its staff keep the rest
 		if = {
 			limit = { exists = scope:hp_auth_head_now }
 			set_local_variable = {
@@ -138,11 +151,8 @@ calyver_harem_authority_sync_effect = {
 				value = {
 					value = var:hp_auth_keeper
 					divide = 2
-					max = {
-						value = hp_auth_vacancy_head_cap
-						subtract = var:hp_auth_head
-						min = 0
-					}
+					max = hp_auth_vacancy_handover_max
+					max = hp_auth_vacancy_head_room
 				}
 			}
 			change_variable = {
@@ -250,6 +260,25 @@ calyver_harem_authority_monthly_effect = {
 				name = hp_auth_keeper_months
 				add = 1
 			}
+			# Saves from before seasoning: a third of the months served
+			if = {
+				limit = { NOT = { has_variable = hp_auth_keeper_seasoning } }
+				set_variable = {
+					name = hp_auth_keeper_seasoning
+					value = {
+						value = var:hp_auth_keeper_months
+						divide = 3
+					}
+				}
+			}
+			change_variable = {
+				name = hp_auth_keeper_seasoning
+				add = hp_auth_keeper_seasoning_rate
+			}
+			clamp_variable = {
+				name = hp_auth_keeper_seasoning
+				max = 40
+			}
 		}
 		set_local_variable = {
 			name = hp_auth_step
@@ -310,6 +339,10 @@ calyver_harem_authority_clear_effect = {
 	if = {
 		limit = { has_variable = hp_auth_keeper_months }
 		remove_variable = hp_auth_keeper_months
+	}
+	if = {
+		limit = { has_variable = hp_auth_keeper_seasoning }
+		remove_variable = hp_auth_keeper_seasoning
 	}
 	if = {
 		limit = { has_variable = hp_auth_head_away }
@@ -390,7 +423,7 @@ calyver_harem_authority_settle_effect = {
 }
 
 # Root = a ruler. Backs $SIDE$ against $OTHER$ (the Harem window's Back buttons): prestige, 15 authority at once,
-# standing for five years, and the other side's resentment. Two years before backing anyone again.
+# standing for five years, and the other side's resentment. Five years before backing anyone again.
 calyver_harem_authority_back_effect = {
 	add_prestige = {
 		value = hp_auth_back_prestige_cost
@@ -410,7 +443,7 @@ calyver_harem_authority_back_effect = {
 		}
 		set_variable = {
 			name = hp_auth_back_cooldown
-			years = 2
+			years = 5
 		}
 	}
 	var:hp_auth_$SIDE$_char = {
@@ -460,3 +493,48 @@ calyver_harem_authority_flashpoint_scopes_effect = {
 	var:hp_auth_head_char = { save_scope_as = hp_head }
 	var:hp_auth_keeper_char = { save_scope_as = hp_keeper }
 }
+
+### The regency ###
+
+# Root = a player ruler, dying (on_death). With a child heir and a seat of the harem holding 75 authority or more, its
+# holder takes the regency, whatever the regency laws and whoever was regent or vizier before: the heir is told who
+# (var:hp_auth_regent_claim), and calyver_harem_authority.2001 installs them once the realm has passed. With neither at
+# 75 (a contested harem among them), the regency goes as it would have.
+calyver_harem_authority_on_death_effect = {
+	if = {
+		limit = {
+			is_ai = no
+			has_variable = hp_auth_started
+			player_heir ?= { is_adult = no }
+		}
+		if = {
+			limit = {
+				exists = var:hp_auth_head_char
+				hp_auth_head_effective >= hp_auth_entrenched_floor
+			}
+			var:hp_auth_head_char = { save_scope_as = hp_auth_regent }
+		}
+		else_if = {
+			limit = {
+				exists = var:hp_auth_keeper_char
+				hp_auth_keeper_effective >= hp_auth_entrenched_floor
+			}
+			var:hp_auth_keeper_char = { save_scope_as = hp_auth_regent }
+		}
+		if = {
+			limit = { exists = scope:hp_auth_regent }
+			player_heir = {
+				set_variable = {
+					name = hp_auth_regent_claim
+					value = scope:hp_auth_regent
+					days = 30
+				}
+				trigger_event = {
+					id = calyver_harem_authority.2001
+					days = 2
+				}
+			}
+		}
+	}
+}
+

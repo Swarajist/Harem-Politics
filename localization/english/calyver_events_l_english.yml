@@ -621,7 +621,8 @@
  harem_politics.0029.desc.vassal: "I write to you with the utmost respect, hoping this letter reaches you in good favor.\n\nAs a dedicated vassal, I humbly request that you consider elevating [target_consort.GetTitledFirstNamePossessive] position, as a gesture to our service to you. Such a recognition would be deeply appreciated and would strengthen the ties between our families."
  harem_politics.0029.desc.fallback: "May this letter find you in good health. It brings me great joy that [target_consort.GetTitledFirstName], my kin, serves you in [ROOT.Char.Custom('random_your_harem_lowercase_localization')].\n\nWith the deepest respect, I request that you consider elevating [target_consort.GetHerHis] position. Such an act of benevolence would be met with the utmost gratitude from our house and would strengthen the bonds between our realms."
 
- harem_politics.0029.a: "[target_consort.GetSheHe|U] shall be my [GetCourtPositionType('grand_consort_court_position').GetName()]"
+ harem_politics.0029.a: "[target_consort.GetSheHe|U] shall be my [primary_spouse|E]"
+ harem_politics.0029.a_gc: "[target_consort.GetSheHe|U] shall be my [GetCourtPositionType('grand_consort_court_position').GetName()]"
  harem_politics.0029.b: "I will marry [target_consort.GetHerHim]"
  harem_politics.0029.c: "[ROOT.Char.Custom('random_my_harem_lowercase_localization')|U] is not of your concern!"
 
