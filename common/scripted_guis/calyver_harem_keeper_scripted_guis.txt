@@ -5,7 +5,7 @@ hp_harem_spending_appoint_hint = {
 	scope = character
 	is_shown = {
 		highest_held_title_tier >= tier_duchy
-		NOT = { employs_court_position = keeper_of_the_harem_court_position }
+		NOT = { employs_court_position = hp_harem_keeper_court_position }
 		calyver_harem_spending_level = 0
 	}
 }
@@ -16,25 +16,25 @@ hp_harem_spending_rank_too_low = {
 	is_shown = { highest_held_title_tier < tier_duchy }
 }
 
-# Household spending is None (the Steward's spending button shows its icon)
+# Household spending is None (the Keeper's spending button shows its icon)
 hp_harem_spending_is_none = {
 	scope = character
 	is_shown = { calyver_harem_spending_level = 0 }
 }
 
-# Household spending is Low (the Steward's spending button shows its icon)
+# Household spending is Low (the Keeper's spending button shows its icon)
 hp_harem_spending_is_low = {
 	scope = character
 	is_shown = { calyver_harem_spending_level = 1 }
 }
 
-# Household spending is Medium (the Steward's spending button shows its icon)
+# Household spending is Medium (the Keeper's spending button shows its icon)
 hp_harem_spending_is_medium = {
 	scope = character
 	is_shown = { calyver_harem_spending_level = 2 }
 }
 
-# Household spending is High (the Steward's spending button shows its icon)
+# Household spending is High (the Keeper's spending button shows its icon)
 hp_harem_spending_is_high = {
 	scope = character
 	is_shown = { calyver_harem_spending_level = 3 }

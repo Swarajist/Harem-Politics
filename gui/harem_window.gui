@@ -105,7 +105,7 @@ window = {
 					margin_left = 14
 					margin_right = 14
 					spacing = 4
-					datacontext = "[GetCourtPositionType( 'keeper_of_the_harem_court_position' )]"
+					datacontext = "[GetCourtPositionType( 'hp_harem_keeper_court_position' )]"
 					datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
 
 					text_single = {
@@ -118,7 +118,7 @@ window = {
 					text_single = {
 						visible = "[GetScriptedGui('hp_harem_spending_appoint_hint').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						text = "HP_HAREM_SPENDING_APPOINT_HINT"
-						tooltip = "HP_HAREM_STEWARD_VACANT_TT"
+						tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 						using = Font_Size_Small
 						align = nobaseline
 						max_width = 520
@@ -134,7 +134,7 @@ window = {
 
 					expand = {}
 
-					# The Harem Keeper's tasks, shown only (they are set from the Steward's spending button in the banner)
+					# The Harem Keeper's tasks, shown only (they are set from the Keeper's spending button in the banner)
 					hbox = {
 						visible = "[CourtPosition.IsValid]"
 						datamodel = "[CourtPositionType.GetTasks]"
@@ -1920,7 +1920,7 @@ types harem_types {
 			widget = {
 				size = { 256 280 }
 
-				# Switch between the Steward and the overview, tucked into the banner's corner (under the Steward's
+				# Switch between the Keeper and the overview, tucked into the banner's corner (under the Keeper's
 				# options while they are open)
 				button_standard = {
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_overview' ) )]"
@@ -1942,7 +1942,7 @@ types harem_types {
 				# The Harem Keeper, framed as the Head is and turned toward her, with five options on their right
 				widget = {
 					size = { 256 280 }
-					datacontext = "[GetCourtPositionType( 'keeper_of_the_harem_court_position' )]"
+					datacontext = "[GetCourtPositionType( 'hp_harem_keeper_court_position' )]"
 					datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
 
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_overview' ) )]"
@@ -1957,9 +1957,9 @@ types harem_types {
 					}
 
 					state = {
-						name = hp_steward_vacant
+						name = hp_keeper_vacant
 						trigger_when = "[Not( CourtPosition.IsValid )]"
-						on_start = "[GetVariableSystem.Clear( 'hp_harem_steward_options_collapsed' )]"
+						on_start = "[GetVariableSystem.Clear( 'hp_harem_keeper_options_collapsed' )]"
 					}
 
 					# The spending tasks close a moment after the pointer leaves them or the spending button
@@ -1975,19 +1975,19 @@ types harem_types {
 					widget = {
 						size = { 200 280 }
 						datacontext = "[CourtPosition.GetEmployee]"
-						onmousehierarchyenter = "[GetVariableSystem.Set( 'hp_harem_steward_hover', 'true' )]"
-						onmousehierarchyleave = "[GetVariableSystem.Clear( 'hp_harem_steward_hover' )]"
+						onmousehierarchyenter = "[GetVariableSystem.Set( 'hp_harem_keeper_hover', 'true' )]"
+						onmousehierarchyleave = "[GetVariableSystem.Clear( 'hp_harem_keeper_hover' )]"
 
 						state = {
-							name = hp_steward_options_open
-							trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) )]"
+							name = hp_keeper_options_open
+							trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ) )]"
 							duration = 0.3
 							using = Animation_Curve_Default
 							position_x = 0
 						}
 						state = {
-							name = hp_steward_options_closed
-							trigger_when = "[GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' )]"
+							name = hp_keeper_options_closed
+							trigger_when = "[GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' )]"
 							duration = 0.3
 							using = Animation_Curve_Default
 							position_x = 22
@@ -2014,9 +2014,9 @@ types harem_types {
 								}
 							}
 
-							# Replace: shown while the Steward is hovered
+							# Replace: shown while the Keeper is hovered
 							widget = {
-								visible = "[GetVariableSystem.Exists( 'hp_harem_steward_hover' )]"
+								visible = "[GetVariableSystem.Exists( 'hp_harem_keeper_hover' )]"
 								visible_at_creation = no
 								position = { 32 22 }
 								size = { 30 30 }
@@ -2060,7 +2060,7 @@ types harem_types {
 
 							enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
 							onclick = "[CourtPositionType.OpenAppointWindow( GetPlayer.Self )]"
-							tooltip = "HP_HAREM_STEWARD_VACANT_TT"
+							tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 
 							button_icon = {
 								parentanchor = center
@@ -2089,21 +2089,21 @@ types harem_types {
 						text_single = {
 							parentanchor = bottom|hcenter
 							position = { 12 -34 }
-							text = "HP_HAREM_STEWARD_LABEL"
+							text = "HP_HAREM_KEEPER_LABEL"
 							using = Font_Size_Medium
 							max_width = 200
 						}
 						text_single = {
 							parentanchor = bottom|hcenter
 							position = { 12 -10 }
-							text = "HP_HAREM_STEWARD_UPKEEP"
+							text = "HP_HAREM_KEEPER_UPKEEP"
 							tooltip = "HP_HAREM_UPKEEP_BREAKDOWN_TT"
 							using = Font_Size_Medium
 							max_width = 200
 						}
 					}
 
-					# Five options on the Steward's right (placeholders, but the last: household spending). They rise out of the
+					# Five options on the Keeper's right (placeholders, but the last: household spending). They rise out of the
 					# toggle below them when opened, and sink back into it when closed.
 					widget = {
 						visible = "[CourtPosition.IsValid]"
@@ -2117,16 +2117,16 @@ types harem_types {
 							direction = vertical
 
 							state = {
-								name = hp_steward_options_open
-								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) )]"
+								name = hp_keeper_options_open
+								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ) )]"
 								duration = 0.3
 								using = Animation_Curve_Default
 								position_y = 6
 								alpha = 1
 							}
 							state = {
-								name = hp_steward_options_closed
-								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' )]"
+								name = hp_keeper_options_closed
+								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' )]"
 								duration = 0.3
 								using = Animation_Curve_Default
 								position_y = 250
@@ -2218,7 +2218,7 @@ types harem_types {
 							}
 
 							# Household spending: always shown pressed, with the icon of the level that holds. Hovering it opens the
-							# Steward's spending tasks; without a Steward it appoints one.
+							# Keeper's spending tasks; without a Keeper it appoints one.
 							widget = {
 								size = { 46 46 }
 
@@ -2250,35 +2250,35 @@ types harem_types {
 										alwaystransparent = yes
 										parentanchor = center
 										size = { 34 34 }
-										texture = "gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_none.dds"
+										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_none.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
 										size = { 34 34 }
-										texture = "gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_low.dds"
+										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_low.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_medium').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
 										size = { 34 34 }
-										texture = "gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_medium.dds"
+										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_medium.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_high').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
 										size = { 34 34 }
-										texture = "gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_high.dds"
+										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_high.dds"
 									}
 								}
 								button_round = {
 									visible = "[Not( CourtPosition.IsValid )]"
 									enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
 									onclick = "[CourtPositionType.OpenAppointWindow( GetPlayer.Self )]"
-									tooltip = "HP_HAREM_STEWARD_VACANT_TT"
+									tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 									parentanchor = center
 									size = { 40 40 }
 									down = yes
@@ -2294,28 +2294,28 @@ types harem_types {
 										alwaystransparent = yes
 										parentanchor = center
 										size = { 34 34 }
-										texture = "gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_none.dds"
+										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_none.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
 										size = { 34 34 }
-										texture = "gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_low.dds"
+										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_low.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_medium').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
 										size = { 34 34 }
-										texture = "gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_medium.dds"
+										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_medium.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_high').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
 										size = { 34 34 }
-										texture = "gfx/interface/icons/court_position_task_types/hp_harem_steward_task_spending_high.dds"
+										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_high.dds"
 									}
 								}
 							}
@@ -2323,7 +2323,7 @@ types harem_types {
 					}
 
 					# The toggle stays put: up while the options are open, down (and faded) while they are closed. Only with a
-					# Steward; without one the options are open, ready for the next.
+					# Keeper; without one the options are open, ready for the next.
 					hp_harem_options_toggle = {
 						visible = "[CourtPosition.IsValid]"
 						parentanchor = bottom|right
@@ -2332,22 +2332,22 @@ types harem_types {
 						blockoverride "toggle_click"
 						{
 							onclick = "[GetVariableSystem.Clear( 'hp_harem_spending_panel' )]"
-							onclick = "[GetVariableSystem.Toggle( 'hp_harem_steward_options_collapsed' )]"
-							tooltip = "[SelectLocalization( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ), 'HP_HAREM_OPTIONS_EXPAND_TT', 'HP_HAREM_OPTIONS_COLLAPSE_TT' )]"
+							onclick = "[GetVariableSystem.Toggle( 'hp_harem_keeper_options_collapsed' )]"
+							tooltip = "[SelectLocalization( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ), 'HP_HAREM_OPTIONS_EXPAND_TT', 'HP_HAREM_OPTIONS_COLLAPSE_TT' )]"
 						}
 
 						blockoverride "toggle_states"
 						{
 							state = {
-								name = hp_steward_options_open
-								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) )]"
+								name = hp_keeper_options_open
+								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ) )]"
 								duration = 0.3
 								using = Animation_Curve_Default
 								alpha = 1
 							}
 							state = {
-								name = hp_steward_options_closed
-								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' )]"
+								name = hp_keeper_options_closed
+								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' )]"
 								duration = 0.3
 								using = Animation_Curve_Default
 								alpha = 0.5
@@ -2356,16 +2356,16 @@ types harem_types {
 						blockoverride "arrow_up_states"
 						{
 							state = {
-								name = hp_steward_options_up_open
-								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) )]"
+								name = hp_keeper_options_up_open
+								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ) )]"
 								duration = 0.3
 								using = Animation_Curve_Default
 								alpha = 1
 								scale = 1
 							}
 							state = {
-								name = hp_steward_options_up_closed
-								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' )]"
+								name = hp_keeper_options_up_closed
+								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' )]"
 								duration = 0.3
 								using = Animation_Curve_Default
 								alpha = 0
@@ -2375,16 +2375,16 @@ types harem_types {
 						blockoverride "arrow_down_states"
 						{
 							state = {
-								name = hp_steward_options_down_open
-								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) )]"
+								name = hp_keeper_options_down_open
+								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ) )]"
 								duration = 0.3
 								using = Animation_Curve_Default
 								alpha = 0
 								scale = 0.4
 							}
 							state = {
-								name = hp_steward_options_down_closed
-								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' )]"
+								name = hp_keeper_options_down_closed
+								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' )]"
 								duration = 0.3
 								using = Animation_Curve_Default
 								alpha = 1
@@ -2395,7 +2395,7 @@ types harem_types {
 
 					# The spending tasks, fading in to the left of the spending button
 					widget = {
-						visible = "[And( And( GetVariableSystem.Exists( 'hp_harem_spending_panel' ), CourtPosition.IsValid ), Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) ) )]"
+						visible = "[And( And( GetVariableSystem.Exists( 'hp_harem_spending_panel' ), CourtPosition.IsValid ), Not( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ) ) )]"
 						parentanchor = bottom|right
 						position = { -26 -40 }
 						size = { 196 54 }
@@ -2558,13 +2558,13 @@ types harem_types {
 					position = { -2 2 }
 					size = { 26 26 }
 					onclick = "[GetVariableSystem.Clear( 'hp_harem_overview' )]"
-					tooltip = "HP_HAREM_SHOW_STEWARD_TT"
+					tooltip = "HP_HAREM_SHOW_KEEPER_TT"
 
 					icon = {
 						parentanchor = center
 						size = { 20 20 }
 						alwaystransparent = yes
-						texture = "gfx/interface/icons/court_position_types/keeper_of_the_harem_court_position.dds"
+						texture = "gfx/interface/icons/court_position_types/hp_harem_keeper_court_position.dds"
 					}
 				}
 			}
@@ -3305,7 +3305,7 @@ types harem_types {
 
 	### The toggle under a column of options: an arrow up while they are open, down (and faded) while closed, on a small
 	### nameplate as wide as the column, so it reads the same over a dark wall or a bright floor. The Head's and the
-	### Steward's are this one type, so they are the same size (blockoverride "toggle_click" for onclick and tooltip).
+	### Keeper's are this one type, so they are the same size (blockoverride "toggle_click" for onclick and tooltip).
 	type hp_harem_options_toggle = widget {
 		size = { 52 30 }
 

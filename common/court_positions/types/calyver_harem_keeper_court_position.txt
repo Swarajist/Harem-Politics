@@ -1,23 +1,11 @@
 ﻿## Harem Politics: the Harem Keeper, who keeps the household and its purse ##
-# Replaces vanilla's Keeper of the Harem (00_celestial_court_positions.txt) under its key, so its icon, its art and
-# every script that looks for it (vanilla's and this mod's events) find this one. Vanilla's three tasks are hidden
-# (zzz_hp_keeper_vanilla_tasks.txt, calyver_grand_consort_tasks.txt). Its four tasks are the spending levels
-# (calyver_harem_steward_tasks.txt): each sets the level and carries the household's cost as its own monthly cost.
-# Without a Keeper spending is None; with one but no task, Low (calyver_household events).
+# This mod's own office, beside vanilla's Keeper of the Harem (00_celestial_court_positions.txt, left as it is): it has
+# the Keeper's icon and court art, and this mod's events look for it rather than vanilla's. Its four tasks are the
+# spending levels (calyver_harem_keeper_tasks.txt): each sets the level and carries the household's cost as its own
+# monthly cost. Without a Keeper spending is None; with one but no task, Low (calyver_household events).
 # Only players have one: the AI's harems are abstracted.
-keeper_of_the_harem_court_position = {
-	sort_order = {
-		value = 370
-		if = {
-			limit = {
-				primary_title = title:h_china
-				culture = {
-					has_cultural_pillar = heritage_chinese
-				}
-			}
-			add = 640
-		}
-	}
+hp_harem_keeper_court_position = {
+	sort_order = 371
 	max_available_positions = 1
 	minimum_rank = duchy
 	skill = stewardship
@@ -237,7 +225,7 @@ keeper_of_the_harem_court_position = {
 			custom_tooltip = {
 				text = none_does_not_have_a_full_time_job
 				trigger_if = {
-					limit = { NOT = { has_court_position = keeper_of_the_harem_court_position } }
+					limit = { NOT = { has_court_position = hp_harem_keeper_court_position } }
 					court_position_does_not_already_have_a_job_trigger = yes
 				}
 			}
@@ -248,7 +236,7 @@ keeper_of_the_harem_court_position = {
 		prestige = {
 			value = minor_court_position_prestige_revoke_cost
 			if = {
-				limit = { free_court_position_revoke_trigger = { POS = keeper_of_the_harem } }
+				limit = { free_court_position_revoke_trigger = { POS = hp_harem_keeper } }
 				multiply = 0
 			}
 		}
@@ -263,7 +251,7 @@ keeper_of_the_harem_court_position = {
 						has_treasury = no
 					}
 				}
-				add = hp_harem_steward_total_salary_value
+				add = hp_harem_keeper_total_salary_value
 			}
 		}
 		treasury = {
@@ -274,7 +262,7 @@ keeper_of_the_harem_court_position = {
 						has_treasury = yes
 					}
 				}
-				add = hp_harem_steward_total_salary_value
+				add = hp_harem_keeper_total_salary_value
 			}
 		}
 		prestige = {
@@ -285,7 +273,7 @@ keeper_of_the_harem_court_position = {
 
 	received_salary = {
 		gold = {
-			value = hp_harem_steward_total_salary_value
+			value = hp_harem_keeper_total_salary_value
 		}
 		prestige = {
 			value = minor_court_position_prestige_salary
@@ -293,14 +281,14 @@ keeper_of_the_harem_court_position = {
 		round = no
 	}
 
-	# The household's cost follows the Steward's aptitude (calyver_harem_steward_cost_factor)
-	custom_employer_modifier_description = hp_harem_steward_employer_desc
+	# The household's cost follows the Keeper's aptitude (calyver_harem_keeper_cost_factor)
+	custom_employer_modifier_description = hp_harem_keeper_employer_desc
 
 	is_powerful_agent = yes
 
 	# Spending follows the next day: Low with a Keeper and no task, None without one
 	on_court_position_received = {
-		keeper_of_the_harem_title_accepted_effect = yes
+		basic_gained_court_position_effect = yes
 		scope:liege = {
 			trigger_event = {
 				id = calyver_household.0002
@@ -309,7 +297,7 @@ keeper_of_the_harem_court_position = {
 		}
 	}
 	on_court_position_revoked = {
-		keeper_of_the_harem_title_revoked_effect = yes
+		basic_revoked_court_position_effect = yes
 		scope:liege = {
 			trigger_event = {
 				id = calyver_household.0002
@@ -318,7 +306,7 @@ keeper_of_the_harem_court_position = {
 		}
 	}
 	on_court_position_invalidated = {
-		keeper_of_the_harem_title_invalidated_effect = yes
+		basic_invalidated_court_position_effect = yes
 		scope:liege = {
 			trigger_event = {
 				id = calyver_household.0002
@@ -334,7 +322,7 @@ keeper_of_the_harem_court_position = {
 			}
 		}
 		court_position_vacated_event_effect = {
-			COURT_POSITION_TYPE = keeper_of_the_harem_court_position
+			COURT_POSITION_TYPE = hp_harem_keeper_court_position
 		}
 	}
 

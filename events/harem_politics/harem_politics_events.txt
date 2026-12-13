@@ -38680,23 +38680,23 @@ harem_politics.0047 = {
 		# The Keeper of the Harem
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.05
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.1
 		}
@@ -39951,23 +39951,23 @@ harem_politics.1049 = {
 		# The Keeper of the Harem
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.05
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.1
 		}
@@ -40443,8 +40443,8 @@ harem_politics.1050 = {
 		# The Keeper of the Harem
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 	}
@@ -40907,7 +40907,7 @@ scripted_trigger yang_shufei_murder_trigger = {
 		}
 		any_court_position_holder = {
 			type = food_taster_court_position
-			aptitude:keeper_of_the_harem_court_position = 5
+			aptitude:hp_harem_keeper_court_position = 5
 			this != scope:yang_shufei
 		}
 	}
@@ -40989,23 +40989,23 @@ harem_politics.0051 = {
 		# The Keeper of the Harem
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.05
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.1
 		}
@@ -41150,7 +41150,7 @@ harem_politics.0051 = {
 					modifier = {
 						any_court_position_holder = {
 							type = food_taster_court_position
-							aptitude:keeper_of_the_harem_court_position >= 3
+							aptitude:hp_harem_keeper_court_position >= 3
 							this != scope:yang_shufei
 						}
 						add = -2
@@ -41158,7 +41158,7 @@ harem_politics.0051 = {
 					modifier = {
 						any_court_position_holder = {
 							type = food_taster_court_position
-							aptitude:keeper_of_the_harem_court_position >= 4
+							aptitude:hp_harem_keeper_court_position >= 4
 							this != scope:yang_shufei
 						}
 						add = -1

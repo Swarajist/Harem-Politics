@@ -1,8 +1,8 @@
 ﻿## Harem Politics: the Harem Keeper and household spending ##
 
 # Root = a ruler. The Harem Keeper's task is paying for the household (so Harem Upkeep is not charged as well).
-calyver_harem_steward_pays_trigger = {
-	employs_court_position = keeper_of_the_harem_court_position
+calyver_harem_keeper_pays_trigger = {
+	employs_court_position = hp_harem_keeper_court_position
 	has_variable = hp_harem_spending_task
 	var:hp_harem_spending_task = calyver_harem_spending_level
 }

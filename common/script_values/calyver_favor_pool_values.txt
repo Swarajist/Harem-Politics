@@ -1,7 +1,7 @@
 ﻿## Harem Politics: household spending, upkeep and the favor pool (player harems) ##
 
 # Root = a ruler. Household spending: 0 None, 1 Low, 2 Medium, 3 High (set by the Harem Keeper's tasks). Without a
-# Steward it is None; with one but none of their tasks, Low.
+# Keeper it is None; with one but none of their tasks, Low.
 calyver_harem_spending_level = {
 	value = 0
 	if = {
@@ -9,7 +9,7 @@ calyver_harem_spending_level = {
 		value = var:hp_harem_spending
 	}
 	else_if = {
-		limit = { employs_court_position = keeper_of_the_harem_court_position }
+		limit = { employs_court_position = hp_harem_keeper_court_position }
 		value = 1
 	}
 }
@@ -101,42 +101,42 @@ calyver_harem_spending_multiplier = {
 }
 calyver_harem_upkeep_low = {
 	value = calyver_harem_upkeep_base
-	multiply = calyver_harem_steward_cost_factor
+	multiply = calyver_harem_keeper_cost_factor
 }
 calyver_harem_upkeep_medium = {
 	value = calyver_harem_upkeep_base
 	multiply = 2
-	multiply = calyver_harem_steward_cost_factor
+	multiply = calyver_harem_keeper_cost_factor
 }
 calyver_harem_upkeep_high = {
 	value = calyver_harem_upkeep_base
 	multiply = 4
-	multiply = calyver_harem_steward_cost_factor
+	multiply = calyver_harem_keeper_cost_factor
 }
 
 ### The Harem Keeper ###
 # Root = a ruler. What a Harem Keeper makes of the household's cost: x1.2 at terrible aptitude down to x0.8 at
 # excellent; x1 without one.
-calyver_harem_steward_cost_factor = {
+calyver_harem_keeper_cost_factor = {
 	value = 1
 	if = {
-		limit = { exists = court_position:keeper_of_the_harem_court_position }
-		value = court_position:keeper_of_the_harem_court_position.calyver_harem_steward_own_cost_factor
+		limit = { exists = court_position:hp_harem_keeper_court_position }
+		value = court_position:hp_harem_keeper_court_position.calyver_harem_keeper_own_cost_factor
 	}
 }
 # Root = a Harem Keeper
-calyver_harem_steward_own_cost_factor = {
+calyver_harem_keeper_own_cost_factor = {
 	value = 1.2
 	subtract = {
-		value = "aptitude(keeper_of_the_harem_court_position)"
+		value = "aptitude(hp_harem_keeper_court_position)"
 		multiply = 0.1
 	}
 }
-# Scope:liege = the employer. The Steward's salary, as vanilla's Keeper of the Harem's.
-hp_harem_steward_total_salary_value = {
+# Scope:liege = the employer. The Keeper's salary, as vanilla's Keeper of the Harem's.
+hp_harem_keeper_total_salary_value = {
 	# Set to 0 with Dynasty Perk Inner Circle
 	if = {
-		limit = { court_position_inner_circle_salary_trigger = { POS = hp_harem_steward } }
+		limit = { court_position_inner_circle_salary_trigger = { POS = hp_harem_keeper } }
 		multiply = {
 			value = 0.0
 			desc = inner_circle_salary_mod
@@ -149,7 +149,7 @@ hp_harem_steward_total_salary_value = {
 		if = {
 			limit = {
 				court_position_obligation_hook_salary_trigger = {
-					POS = hp_harem_steward
+					POS = hp_harem_keeper
 					LIEGE = scope:liege
 				}
 			}
@@ -162,7 +162,7 @@ hp_harem_steward_total_salary_value = {
 		# Halved salary
 		if = {
 			limit = {
-				court_position_halved_salary_trigger = { POS = hp_harem_steward }
+				court_position_halved_salary_trigger = { POS = hp_harem_keeper }
 			}
 			multiply = {
 				value = 0.5
@@ -385,7 +385,7 @@ calyver_harem_splendor_quality = {
 calyver_harem_splendor_condition = {
 	value = 20
 	if = {
-		limit = { employs_court_position = keeper_of_the_harem_court_position }
+		limit = { employs_court_position = hp_harem_keeper_court_position }
 		add = 10
 	}
 	every_consort = {

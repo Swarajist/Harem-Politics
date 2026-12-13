@@ -808,7 +808,7 @@ scripted_trigger is_valid_generic_consort_trigger = {
 		}
 		has_court_position = chief_eunuch_court_position
 		has_court_position = lady_in_waiting_court_position
-		has_court_position = keeper_of_the_harem_court_position
+		has_court_position = hp_harem_keeper_court_position
 	}
 	is_healthy = yes
 	is_physically_able_ai_adult = yes
@@ -2175,23 +2175,23 @@ consort_events.0001 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -3263,23 +3263,23 @@ consort_events.1002 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -4553,23 +4553,23 @@ consort_events.0004 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -5610,10 +5610,10 @@ consort_events.0005 = {
 					}
 					AND = {
 						any_court_position_holder = {
-							type = keeper_of_the_harem_court_position
-							aptitude:keeper_of_the_harem_court_position >= 4
+							type = hp_harem_keeper_court_position
+							aptitude:hp_harem_keeper_court_position >= 4
 						}
-						has_character_flag = keeper_of_the_harem_maintaining_decorum
+						has_character_flag = hp_harem_keeper_maintaining_decorum
 					}
 				}
 			}
@@ -5683,23 +5683,23 @@ consort_events.0005 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -7694,23 +7694,23 @@ consort_events.0007 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -9281,7 +9281,7 @@ scripted_trigger is_valid_consort_social_counterparty_for_root_trigger = {
 		this = $CHARACTER$
 		has_court_position = chief_eunuch_court_position
 		has_court_position = lady_in_waiting_court_position
-		has_court_position = keeper_of_the_harem_court_position
+		has_court_position = hp_harem_keeper_court_position
 		has_relation_$MAX_RELATION$ = $CHARACTER$
 	}
 }
@@ -9393,27 +9393,27 @@ consort_events.0008 = {
 
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = 0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			add = 0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = 0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = 0.15
 		}
@@ -9515,7 +9515,7 @@ consort_events.0008 = {
 					OR = {
 						has_court_position = chief_eunuch_court_position
 						has_court_position = lady_in_waiting_court_position
-						has_court_position = keeper_of_the_harem_court_position
+						has_court_position = hp_harem_keeper_court_position
 					}
 					add = 25
 				}
@@ -9979,23 +9979,23 @@ consort_events.0009 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -10102,7 +10102,7 @@ consort_events.0009 = {
 					OR = {
 						has_court_position = chief_eunuch_court_position
 						has_court_position = lady_in_waiting_court_position
-						has_court_position = keeper_of_the_harem_court_position
+						has_court_position = hp_harem_keeper_court_position
 					}
 					add = 25
 				}
@@ -11039,27 +11039,27 @@ consort_events.0011 = {
 			# KP - aptitude
 			modifier = {
 				scope:partner = {
-					employs_court_position = keeper_of_the_harem_court_position
-					has_character_flag = keeper_of_the_harem_maintaining_decorum
+					employs_court_position = hp_harem_keeper_court_position
+					has_character_flag = hp_harem_keeper_maintaining_decorum
 				}
 				add = -10
 			}
 			modifier = {
 				scope:partner = {
-					employs_court_position = keeper_of_the_harem_court_position
+					employs_court_position = hp_harem_keeper_court_position
 					any_court_position_holder = {
-						type = keeper_of_the_harem_court_position
-						aptitude:keeper_of_the_harem_court_position >= 3
+						type = hp_harem_keeper_court_position
+						aptitude:hp_harem_keeper_court_position >= 3
 					}
 				}
 				add = -10
 			}
 			modifier = {
 				scope:partner = {
-					employs_court_position = keeper_of_the_harem_court_position
+					employs_court_position = hp_harem_keeper_court_position
 					any_court_position_holder = {
-						type = keeper_of_the_harem_court_position
-						aptitude:keeper_of_the_harem_court_position = 5
+						type = hp_harem_keeper_court_position
+						aptitude:hp_harem_keeper_court_position = 5
 					}
 				}
 				add = -10
@@ -11206,27 +11206,27 @@ consort_events.0011 = {
 			# KP - aptitude
 			modifier = {
 				scope:partner = {
-					employs_court_position = keeper_of_the_harem_court_position
-					has_character_flag = keeper_of_the_harem_maintaining_decorum
+					employs_court_position = hp_harem_keeper_court_position
+					has_character_flag = hp_harem_keeper_maintaining_decorum
 				}
 				add = 10
 			}
 			modifier = {
 				scope:partner = {
-					employs_court_position = keeper_of_the_harem_court_position
+					employs_court_position = hp_harem_keeper_court_position
 					any_court_position_holder = {
-						type = keeper_of_the_harem_court_position
-						aptitude:keeper_of_the_harem_court_position >= 3
+						type = hp_harem_keeper_court_position
+						aptitude:hp_harem_keeper_court_position >= 3
 					}
 				}
 				add = 10
 			}
 			modifier = {
 				scope:partner = {
-					employs_court_position = keeper_of_the_harem_court_position
+					employs_court_position = hp_harem_keeper_court_position
 					any_court_position_holder = {
-						type = keeper_of_the_harem_court_position
-						aptitude:keeper_of_the_harem_court_position = 5
+						type = hp_harem_keeper_court_position
+						aptitude:hp_harem_keeper_court_position = 5
 					}
 				}
 				add = 10
@@ -11286,7 +11286,7 @@ scripted_trigger potential_ally_trigger = {
 		has_high_consort_position_trigger = yes
 		has_court_position = chief_eunuch_court_position
 		has_court_position = lady_in_waiting_court_position
-		has_court_position = keeper_of_the_harem_court_position
+		has_court_position = hp_harem_keeper_court_position
 		AND = {
 			harem_politics_favored_consort_trigger = yes
 			is_consort_of = $PARTNER$
@@ -11572,7 +11572,7 @@ consort_events.0012 = {
 								add = 30
 							}
 							modifier = {
-								has_court_position = keeper_of_the_harem_court_position
+								has_court_position = hp_harem_keeper_court_position
 								add = 30
 							}
 							modifier = {
@@ -11937,7 +11937,7 @@ consort_events.0012 = {
 			}
 			modifier = {
 				scope:first_target = {
-					has_court_position = keeper_of_the_harem_court_position
+					has_court_position = hp_harem_keeper_court_position
 				}
 				add = 10
 			}
@@ -12129,7 +12129,7 @@ consort_events.0012 = {
 			}
 			modifier = {
 				scope:second_target = {
-					has_court_position = keeper_of_the_harem_court_position
+					has_court_position = hp_harem_keeper_court_position
 				}
 				add = 10
 			}
@@ -12321,7 +12321,7 @@ consort_events.0012 = {
 			}
 			modifier = {
 				scope:third_target = {
-					has_court_position = keeper_of_the_harem_court_position
+					has_court_position = hp_harem_keeper_court_position
 				}
 				add = 10
 			}
@@ -12560,27 +12560,27 @@ consort_events.0013 = {
 		# KP - aptitude
 		modifier = {
 			any_consort = {
-				employs_court_position = keeper_of_the_harem_court_position
-				has_character_flag = keeper_of_the_harem_maintaining_decorum
+				employs_court_position = hp_harem_keeper_court_position
+				has_character_flag = hp_harem_keeper_maintaining_decorum
 			}
 			add = -0.1
 		}
 		modifier = {
 			any_consort = {
-				employs_court_position = keeper_of_the_harem_court_position
+				employs_court_position = hp_harem_keeper_court_position
 				any_court_position_holder = {
-					type = keeper_of_the_harem_court_position
-					aptitude:keeper_of_the_harem_court_position >= 3
+					type = hp_harem_keeper_court_position
+					aptitude:hp_harem_keeper_court_position >= 3
 				}
 			}
 			add = -0.15
 		}
 		modifier = {
 			any_consort = {
-				employs_court_position = keeper_of_the_harem_court_position
+				employs_court_position = hp_harem_keeper_court_position
 				any_court_position_holder = {
-					type = keeper_of_the_harem_court_position
-					aptitude:keeper_of_the_harem_court_position = 5
+					type = hp_harem_keeper_court_position
+					aptitude:hp_harem_keeper_court_position = 5
 				}
 			}
 			add = -0.15
@@ -13754,27 +13754,27 @@ consort_events.0017 = {
 		# KP - aptitude
 		modifier = {
 			any_consort = {
-				employs_court_position = keeper_of_the_harem_court_position
-				has_character_flag = keeper_of_the_harem_maintaining_decorum
+				employs_court_position = hp_harem_keeper_court_position
+				has_character_flag = hp_harem_keeper_maintaining_decorum
 			}
 			add = -0.1
 		}
 		modifier = {
 			any_consort = {
-				employs_court_position = keeper_of_the_harem_court_position
+				employs_court_position = hp_harem_keeper_court_position
 				any_court_position_holder = {
-					type = keeper_of_the_harem_court_position
-					aptitude:keeper_of_the_harem_court_position >= 3
+					type = hp_harem_keeper_court_position
+					aptitude:hp_harem_keeper_court_position >= 3
 				}
 			}
 			add = -0.15
 		}
 		modifier = {
 			any_consort = {
-				employs_court_position = keeper_of_the_harem_court_position
+				employs_court_position = hp_harem_keeper_court_position
 				any_court_position_holder = {
-					type = keeper_of_the_harem_court_position
-					aptitude:keeper_of_the_harem_court_position = 5
+					type = hp_harem_keeper_court_position
+					aptitude:hp_harem_keeper_court_position = 5
 				}
 			}
 			add = -0.15
@@ -14425,27 +14425,27 @@ consort_events.0019 = {
 		# KP - aptitude
 		modifier = {
 			any_consort = {
-				employs_court_position = keeper_of_the_harem_court_position
-				has_character_flag = keeper_of_the_harem_maintaining_decorum
+				employs_court_position = hp_harem_keeper_court_position
+				has_character_flag = hp_harem_keeper_maintaining_decorum
 			}
 			add = -0.1
 		}
 		modifier = {
 			any_consort = {
-				employs_court_position = keeper_of_the_harem_court_position
+				employs_court_position = hp_harem_keeper_court_position
 				any_court_position_holder = {
-					type = keeper_of_the_harem_court_position
-					aptitude:keeper_of_the_harem_court_position >= 3
+					type = hp_harem_keeper_court_position
+					aptitude:hp_harem_keeper_court_position >= 3
 				}
 			}
 			add = -0.15
 		}
 		modifier = {
 			any_consort = {
-				employs_court_position = keeper_of_the_harem_court_position
+				employs_court_position = hp_harem_keeper_court_position
 				any_court_position_holder = {
-					type = keeper_of_the_harem_court_position
-					aptitude:keeper_of_the_harem_court_position = 5
+					type = hp_harem_keeper_court_position
+					aptitude:hp_harem_keeper_court_position = 5
 				}
 			}
 			add = -0.15
@@ -17308,23 +17308,23 @@ consort_events.0027 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -18007,23 +18007,23 @@ consort_events.0029 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -19083,23 +19083,23 @@ consort_events.0033 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -19744,23 +19744,23 @@ consort_events.0035 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -20259,23 +20259,23 @@ consort_events.0036 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -21240,7 +21240,7 @@ scripted_trigger is_valid_attendant_trigger = {
 	OR = {
 		has_court_position = chief_eunuch_court_position
 		has_court_position = lady_in_waiting_court_position
-		has_court_position = keeper_of_the_harem_court_position
+		has_court_position = hp_harem_keeper_court_position
 	}
 	location ?= scope:actor.location
 	NOR = {
@@ -22714,23 +22714,23 @@ consort_events.0041 = {
 		}
 		# KP - aptitude
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position >= 3
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position >= 3
 			}
 			add = -0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
+			employs_court_position = hp_harem_keeper_court_position
 			any_court_position_holder = {
-				type = keeper_of_the_harem_court_position
-				aptitude:keeper_of_the_harem_court_position = 5
+				type = hp_harem_keeper_court_position
+				aptitude:hp_harem_keeper_court_position = 5
 			}
 			add = -0.15
 		}
@@ -23853,8 +23853,8 @@ consort_events.0046 = {
 			add = 0.15
 		}
 		modifier = {
-			employs_court_position = keeper_of_the_harem_court_position
-			has_character_flag = keeper_of_the_harem_maintaining_decorum
+			employs_court_position = hp_harem_keeper_court_position
+			has_character_flag = hp_harem_keeper_maintaining_decorum
 			add = -0.1
 		}
 	}
