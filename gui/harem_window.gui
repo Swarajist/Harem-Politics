@@ -837,7 +837,7 @@ types harem_types {
 				item = {
 					widget = {
 						datacontext = "[Scope.GetCharacter]"
-						size = { 300 280 }
+						size = { 200 280 }
 
 						hp_harem_sprite = {
 							# The body camera leaves about a fifth of the frame above the head: that part is lifted
@@ -855,7 +855,7 @@ types harem_types {
 						# A soft shade behind the name and rank only
 						icon = {
 							parentanchor = bottom|hcenter
-							position = { -62 4 }
+							position = { -12 4 }
 							size = { 230 70 }
 							texture = "gfx/interface/colors/black.dds"
 							alpha = 0.75
@@ -869,17 +869,17 @@ types harem_types {
 
 						text_single = {
 							parentanchor = bottom|hcenter
-							position = { -62 -34 }
+							position = { -12 -34 }
 							text = "HP_HAREM_FIGURE_LABEL"
 							using = Font_Size_Big
-							max_width = 220
+							max_width = 200
 						}
 						text_single = {
 							parentanchor = bottom|hcenter
-							position = { -62 -10 }
+							position = { -12 -10 }
 							text = "[Character.Custom('consort_rank_localization')]"
 							using = Font_Size_Medium
-							max_width = 220
+							max_width = 200
 						}
 					}
 				}
@@ -889,6 +889,90 @@ types harem_types {
 				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_head_list') )]"
 				text = "HP_HAREM_NO_HEAD"
 				default_format = "#low"
+			}
+
+			# Harem Steward: their portrait and their tasks, the household spending levels, in a column of its own between
+			# the Head of the Harem and the panel on the right. The spending and its cost show without a Steward too.
+			vbox = {
+				name = "hp_harem_steward"
+				layoutpolicy_vertical = expanding
+				margin_top = 12
+				spacing = 3
+				minimumsize = { 116 0 }
+				maximumsize = { 116 -1 }
+				datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
+				datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+
+				vbox = {
+					visible = "[CourtPositionType.IsShown( GetPlayer )]"
+					spacing = 3
+
+					text_single = {
+						text = "HP_HAREM_STEWARD_LABEL"
+						default_format = "#T"
+						using = Font_Size_Small
+						align = nobaseline
+						max_width = 112
+					}
+
+					portrait_head_small = {
+						datacontext = "[CourtPosition.GetEmployee]"
+
+						blockoverride "portrait_button"
+						{
+							onclick = "[ShowAppointCourtPositionIfNoEmployee( GetPlayer.GetID, 'hp_harem_steward_court_position' )]"
+							enabled = "[Or( Character.IsValid, CourtPositionType.CanHirePosition( GetPlayer ) )]"
+
+							icon_flat_standard_gold = {
+								visible = "[And( Not( Character.IsValid ), CourtPositionType.CanHirePosition( GetPlayer ) )]"
+								parentanchor = center
+								size = { 30 30 }
+								texture = "gfx/interface/icons/flat_icons/plus.dds"
+							}
+						}
+					}
+
+					# The spending levels: the Steward's tasks
+					fixedgridbox = {
+						visible = "[CourtPosition.IsValid]"
+						datamodel = "[CourtPositionType.GetTasks]"
+						addcolumn = 42
+						addrow = 42
+						setitemsizefromcell = yes
+						datamodel_wrap = 2
+						flipdirection = yes
+
+						item = {
+							widget_court_position_task = {}
+						}
+					}
+				}
+
+				text_single = {
+					text = "HP_HAREM_STEWARD_SPENDING"
+					tooltip = "HP_HAREM_SPENDING_LABEL_TT"
+					using = Font_Size_Small
+					align = nobaseline
+					max_width = 112
+				}
+				text_single = {
+					visible = "[GetPlayer.MakeScope.Var('hp_harem_spending_pending').IsSet]"
+					text = "HP_HAREM_SPENDING_PENDING"
+					tooltip = "HP_HAREM_SPENDING_PENDING_TT"
+					using = Font_Size_Small
+					align = nobaseline
+					max_width = 112
+				}
+				text_single = {
+					visible = "[GetPlayer.MakeScope.Var('hp_harem_spending_lock_months').IsSet]"
+					text = "HP_HAREM_SPENDING_LOCKED"
+					tooltip = "HP_HAREM_SPENDING_LOCKED_TT"
+					using = Font_Size_Small
+					align = nobaseline
+					max_width = 112
+				}
+
+				expand = {}
 			}
 
 			expand = {}
@@ -988,86 +1072,6 @@ types harem_types {
 			}
 		}
 
-		# Harem Steward: their portrait and their tasks, the household spending levels, in the gap between the Head of
-		# the Harem and the panel on the right. The spending and its cost show without a Steward too.
-		vbox = {
-			name = "hp_harem_steward"
-			parentanchor = top|left
-			position = { 214 12 }
-			minimumsize = { 120 0 }
-			spacing = 3
-			datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
-			datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
-
-			vbox = {
-				visible = "[CourtPositionType.IsShown( GetPlayer )]"
-				spacing = 3
-
-				text_single = {
-					text = "HP_HAREM_STEWARD_LABEL"
-					default_format = "#T"
-					using = Font_Size_Small
-					align = nobaseline
-					max_width = 118
-				}
-
-				portrait_head_small = {
-					datacontext = "[CourtPosition.GetEmployee]"
-
-					blockoverride "portrait_button"
-					{
-						onclick = "[ShowAppointCourtPositionIfNoEmployee( GetPlayer.GetID, 'hp_harem_steward_court_position' )]"
-						enabled = "[Or( Character.IsValid, CourtPositionType.CanHirePosition( GetPlayer ) )]"
-
-						icon_flat_standard_gold = {
-							visible = "[And( Not( Character.IsValid ), CourtPositionType.CanHirePosition( GetPlayer ) )]"
-							parentanchor = center
-							size = { 30 30 }
-							texture = "gfx/interface/icons/flat_icons/plus.dds"
-						}
-					}
-				}
-
-				# The spending levels: the Steward's tasks
-				fixedgridbox = {
-					visible = "[CourtPosition.IsValid]"
-					datamodel = "[CourtPositionType.GetTasks]"
-					addcolumn = 42
-					addrow = 42
-					setitemsizefromcell = yes
-					datamodel_wrap = 2
-					flipdirection = yes
-
-					item = {
-						widget_court_position_task = {}
-					}
-				}
-			}
-
-			text_single = {
-				text = "HP_HAREM_STEWARD_SPENDING"
-				tooltip = "HP_HAREM_SPENDING_LABEL_TT"
-				using = Font_Size_Small
-				align = nobaseline
-				max_width = 118
-			}
-			text_single = {
-				visible = "[GetPlayer.MakeScope.Var('hp_harem_spending_pending').IsSet]"
-				text = "HP_HAREM_SPENDING_PENDING"
-				tooltip = "HP_HAREM_SPENDING_PENDING_TT"
-				using = Font_Size_Small
-				align = nobaseline
-				max_width = 118
-			}
-			text_single = {
-				visible = "[GetPlayer.MakeScope.Var('hp_harem_spending_lock_months').IsSet]"
-				text = "HP_HAREM_SPENDING_LOCKED"
-				tooltip = "HP_HAREM_SPENDING_LOCKED_TT"
-				using = Font_Size_Small
-				align = nobaseline
-				max_width = 118
-			}
-		}
 	}
 
 	type hp_harem_stat = hbox {
