@@ -582,7 +582,6 @@ high_consort_ai_position_score_value = {
 grand_consort_ai_position_score_value = {
 	value = -100
 	scope:liege = {
-		# Checked til here. Continue below
 		if = { # China / Noble Consort
 			limit = {
 				can_have_four_consorts_trigger = yes

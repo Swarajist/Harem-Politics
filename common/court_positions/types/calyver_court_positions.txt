@@ -3157,7 +3157,6 @@ imperial_concubine_court_position = {
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
-		# Checked til here. Continue below
 		value = imperial_concubine_ai_position_score_value
 	}
 

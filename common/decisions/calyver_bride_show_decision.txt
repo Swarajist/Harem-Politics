@@ -138,7 +138,6 @@ bride_show_decision = {
 			tgp_is_ceremonial_regent_trigger = no
 		}
 	}
-	# Checked til here. Continue below
 
 	is_valid = {
 		age >= 15
@@ -1048,7 +1047,7 @@ bride_show_decision = {
 			ai_greed = 0.2
 		}
 		modifier = {
-			add = 15
+			add = 25
 			has_trait = lustful
 		}
 		modifier = {
@@ -1246,6 +1245,10 @@ basic_recruit_concubines_decision = {
 		NOT = {
 			has_trait = devoted
 		}
+		custom_tooltip = {
+			text = mourning_bride_show
+			NOT = { has_character_modifier = mourner_modifier }
+		}
 
 		custom_tooltip = {
 			text = contagious_disease_bride_show
@@ -1266,10 +1269,6 @@ basic_recruit_concubines_decision = {
 			NOR = {
 				has_character_modifier = isolating_modifier
 			}
-		}
-		custom_tooltip = {
-			text = mourning_bride_show
-			NOT = { has_character_modifier = mourner_modifier }
 		}
 	}
 
