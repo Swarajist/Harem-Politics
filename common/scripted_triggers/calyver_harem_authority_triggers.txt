@@ -78,3 +78,12 @@ calyver_harem_authority_seat_contested_trigger = {
 		var:favor >= hp_auth_seat_contest_floor
 	}
 }
+
+# Root = a ruler. The Head and the Keeper are both there to quarrel (a harem quarrel, or the ruler backing one of them).
+calyver_harem_authority_flashpoint_trigger = {
+	calyver_harem_authority_active_trigger = yes
+	exists = var:hp_auth_head_char
+	exists = var:hp_auth_keeper_char
+	var:hp_auth_head_char = { is_alive = yes }
+	var:hp_auth_keeper_char = { is_alive = yes }
+}

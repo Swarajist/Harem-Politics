@@ -1,0 +1,28 @@
+﻿## Harem Politics: authority in the harem (calyver_harem_authority_effects.txt) ##
+
+# The ruler took their side in a quarrel of the harem
+hp_auth_sided_with_opinion = {
+	opinion = 10
+	decaying = yes
+	years = 3
+}
+# The ruler took the other side
+hp_auth_sided_against_opinion = {
+	opinion = -10
+	decaying = yes
+	years = 3
+}
+# The ruler backed them, before the whole harem
+hp_auth_backed_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 5
+	stacking = no
+}
+# The ruler backed their rival in the harem
+hp_auth_slighted_opinion = {
+	opinion = -20
+	decaying = yes
+	years = 5
+	stacking = no
+}

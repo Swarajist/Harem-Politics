@@ -1,18 +1,49 @@
 ﻿## Harem Politics: authority in the harem: who holds what, month by month ##
 # The shares and what they are made of: common/script_values/calyver_harem_authority_values.txt.
-# On the ruler: var:hp_auth_head and var:hp_auth_keeper (what each holds, 0 to 100), var:hp_auth_head_char and
-# var:hp_auth_keeper_char (who), var:hp_auth_keeper_months (the Keeper's months of service).
+# On the ruler: var:hp_auth_head and var:hp_auth_keeper (what each holds, 0 to 100; with the Keeper's office empty,
+# var:hp_auth_keeper is what its staff keep), var:hp_auth_head_char and var:hp_auth_keeper_char (who),
+# var:hp_auth_keeper_months (the Keeper's months of service), var:hp_auth_head_away (the Head ill, wounded or away),
+# var:hp_auth_backing (flag:head or flag:keeper, the side the ruler backs).
 
 # Root = a ruler, scope:harem_liege = root, scope:harem_head = the Head of the Harem as found now (if any). Notes who
 # holds each seat, and what happens when one changes hands:
 # - the first time: each side holds its share at once (the harem was there before the reckoning)
+# - the Head ill, wounded or away: she keeps her seat (the window may show another at the head meanwhile), and the
+#   Keeper holds the seal for her
 # - a new Head: half what her predecessor held, at least 10; the upheaval gives the Keeper 10
-# - a new Keeper: 10, his years of service starting over
-# - a seat emptied: what it held is no one's, until the other side grows into it
+# - a new Keeper: 10, his years of service starting over; after a vacancy he takes up what the office kept, at least 10
+# - the Keeper's office emptied: half of what it held goes to the Head at once (no further than 75), the staff keep the
+#   rest, and the Head grows toward 75 while it stays empty
+# - the Head's seat emptied: what she held is no one's, until the Keeper grows into it
 calyver_harem_authority_sync_effect = {
 	random_court_position_holder = {
 		type = hp_harem_keeper_court_position
 		save_scope_as = hp_auth_keeper_now
+	}
+	# The Head, kept in her seat while she is only away
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			NOT = { scope:harem_head ?= { this = root.var:hp_auth_head_char } }
+			var:hp_auth_head_char = {
+				is_alive = yes
+				is_active_harem_member_trigger = { LIEGE = root }
+				OR = {
+					has_trait = ill
+					has_trait = wounded
+					is_travelling = yes
+				}
+			}
+		}
+		var:hp_auth_head_char = { save_scope_as = hp_auth_head_now }
+		set_variable = hp_auth_head_away
+	}
+	else = {
+		scope:harem_head ?= { save_scope_as = hp_auth_head_now }
+		if = {
+			limit = { has_variable = hp_auth_head_away }
+			remove_variable = hp_auth_head_away
+		}
 	}
 	if = {
 		limit = { NOT = { has_variable = hp_auth_head } }
@@ -34,10 +65,10 @@ calyver_harem_authority_sync_effect = {
 		limit = { NOT = { has_variable = hp_auth_started } }
 		set_variable = hp_auth_started
 		if = {
-			limit = { exists = scope:harem_head }
+			limit = { exists = scope:hp_auth_head_now }
 			set_variable = {
 				name = hp_auth_head_char
-				value = scope:harem_head
+				value = scope:hp_auth_head_now
 			}
 		}
 		if = {
@@ -67,6 +98,22 @@ calyver_harem_authority_sync_effect = {
 			exists = scope:hp_auth_keeper_now
 			NOT = { var:hp_auth_keeper_char ?= { this = scope:hp_auth_keeper_now } }
 		}
+		if = {
+			limit = { has_variable = hp_auth_keeper_char }
+			set_variable = {
+				name = hp_auth_keeper
+				value = 10
+			}
+		}
+		else = { # Into an empty office: what its staff kept
+			set_variable = {
+				name = hp_auth_keeper
+				value = {
+					value = var:hp_auth_keeper
+					min = 10
+				}
+			}
+		}
 		set_variable = {
 			name = hp_auth_keeper_char
 			value = scope:hp_auth_keeper_now
@@ -74,10 +121,6 @@ calyver_harem_authority_sync_effect = {
 		set_variable = {
 			name = hp_auth_keeper_months
 			value = 0
-		}
-		set_variable = {
-			name = hp_auth_keeper
-			value = 10
 		}
 	}
 	else_if = {
@@ -87,17 +130,37 @@ calyver_harem_authority_sync_effect = {
 		}
 		remove_variable = hp_auth_keeper_char
 		remove_variable = hp_auth_keeper_months
-		set_variable = {
-			name = hp_auth_keeper
-			value = 0
+		# Half of what the office held goes to the Head at once, as far as 75; its staff keep the rest
+		if = {
+			limit = { exists = scope:hp_auth_head_now }
+			set_local_variable = {
+				name = hp_auth_moved
+				value = {
+					value = var:hp_auth_keeper
+					divide = 2
+					max = {
+						value = hp_auth_vacancy_head_cap
+						subtract = var:hp_auth_head
+						min = 0
+					}
+				}
+			}
+			change_variable = {
+				name = hp_auth_keeper
+				subtract = local_var:hp_auth_moved
+			}
+			change_variable = {
+				name = hp_auth_head
+				add = local_var:hp_auth_moved
+			}
 		}
 	}
 
 	# The Head
 	if = {
 		limit = {
-			exists = scope:harem_head
-			NOT = { var:hp_auth_head_char ?= { this = scope:harem_head } }
+			exists = scope:hp_auth_head_now
+			NOT = { var:hp_auth_head_char ?= { this = scope:hp_auth_head_now } }
 		}
 		if = {
 			limit = { has_variable = hp_auth_head_char }
@@ -126,12 +189,12 @@ calyver_harem_authority_sync_effect = {
 		}
 		set_variable = {
 			name = hp_auth_head_char
-			value = scope:harem_head
+			value = scope:hp_auth_head_now
 		}
 	}
 	else_if = {
 		limit = {
-			NOT = { exists = scope:harem_head }
+			NOT = { exists = scope:hp_auth_head_now }
 			has_variable = hp_auth_head_char
 		}
 		remove_variable = hp_auth_head_char
@@ -170,7 +233,7 @@ calyver_harem_authority_fit_effect = {
 }
 
 # Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect). The seats are checked, the
-# Keeper's service grows, and what each side holds moves up to 2 toward its share.
+# Keeper's service grows, what each side holds moves up to 2 toward its share, and a quarrel may break out.
 calyver_harem_authority_monthly_effect = {
 	if = {
 		limit = { calyver_harem_authority_active_trigger = yes }
@@ -215,6 +278,7 @@ calyver_harem_authority_monthly_effect = {
 			add = local_var:hp_auth_step
 		}
 		calyver_harem_authority_fit_effect = yes
+		calyver_harem_authority_flashpoint_check_effect = yes
 	}
 	else = {
 		calyver_harem_authority_clear_effect = yes
@@ -247,4 +311,152 @@ calyver_harem_authority_clear_effect = {
 		limit = { has_variable = hp_auth_keeper_months }
 		remove_variable = hp_auth_keeper_months
 	}
+	if = {
+		limit = { has_variable = hp_auth_head_away }
+		remove_variable = hp_auth_head_away
+	}
+}
+
+### Moving authority ###
+
+# Root = a ruler. $TO$ (head or keeper) gains $AMOUNT$ authority, taken from $FROM$ as far as it has it. The tooltip is
+# hp_auth_shift_$TO$_$AMOUNT$_tt (5, 8 and 15 are written).
+calyver_harem_authority_shift_effect = {
+	custom_tooltip = hp_auth_shift_$TO$_$AMOUNT$_tt
+	hidden_effect = {
+		change_variable = {
+			name = hp_auth_$FROM$
+			subtract = $AMOUNT$
+		}
+		if = {
+			limit = { var:hp_auth_$FROM$ < 0 }
+			set_variable = {
+				name = hp_auth_$FROM$
+				value = 0
+			}
+		}
+		change_variable = {
+			name = hp_auth_$TO$
+			add = $AMOUNT$
+		}
+		calyver_harem_authority_fit_effect = yes
+	}
+}
+
+# Root = a ruler, in a quarrel of the harem (scope:hp_head, scope:hp_keeper). The ruler sides with $SIDE$ against $OTHER$:
+# 8 authority changes hands, and each remembers it.
+calyver_harem_authority_side_effect = {
+	calyver_harem_authority_shift_effect = {
+		TO = $SIDE$
+		FROM = $OTHER$
+		AMOUNT = 8
+	}
+	scope:hp_$SIDE$ = {
+		add_opinion = {
+			target = root
+			modifier = hp_auth_sided_with_opinion
+		}
+	}
+	scope:hp_$OTHER$ = {
+		add_opinion = {
+			target = root
+			modifier = hp_auth_sided_against_opinion
+		}
+	}
+}
+
+# Root = a ruler, in a quarrel of the harem. A compromise: no authority changes hands, at a little prestige.
+calyver_harem_authority_split_effect = {
+	add_prestige = minor_prestige_loss
+}
+
+# Root = a ruler, in a quarrel of the harem. The ruler stays out of it: the side with the greater standing wins 5.
+calyver_harem_authority_settle_effect = {
+	if = {
+		limit = { hp_auth_head_standing >= hp_auth_keeper_standing }
+		calyver_harem_authority_shift_effect = {
+			TO = head
+			FROM = keeper
+			AMOUNT = 5
+		}
+	}
+	else = {
+		calyver_harem_authority_shift_effect = {
+			TO = keeper
+			FROM = head
+			AMOUNT = 5
+		}
+	}
+}
+
+# Root = a ruler. Backs $SIDE$ against $OTHER$ (the Harem window's Back buttons): prestige, 15 authority at once,
+# standing for five years, and the other side's resentment. Two years before backing anyone again.
+calyver_harem_authority_back_effect = {
+	add_prestige = {
+		value = hp_auth_back_prestige_cost
+		multiply = -1
+	}
+	calyver_harem_authority_shift_effect = {
+		TO = $SIDE$
+		FROM = $OTHER$
+		AMOUNT = 15
+	}
+	custom_tooltip = hp_auth_backing_$SIDE$_tt
+	hidden_effect = {
+		set_variable = {
+			name = hp_auth_backing
+			value = flag:$SIDE$
+			years = 5
+		}
+		set_variable = {
+			name = hp_auth_back_cooldown
+			years = 2
+		}
+	}
+	var:hp_auth_$SIDE$_char = {
+		add_opinion = {
+			target = root
+			modifier = hp_auth_backed_opinion
+		}
+	}
+	var:hp_auth_$OTHER$_char = {
+		add_opinion = {
+			target = root
+			modifier = hp_auth_slighted_opinion
+		}
+	}
+}
+
+### Quarrels ###
+
+# Root = a ruler, on their monthly reckoning. With both seats filled and no quarrel in the last year, one may break out:
+# 5% a month, 10% while the harem is contested or the Head away.
+calyver_harem_authority_flashpoint_check_effect = {
+	if = {
+		limit = {
+			calyver_harem_authority_flashpoint_trigger = yes
+			NOT = { has_variable = hp_auth_flashpoint_cooldown }
+		}
+		random = {
+			chance = 5
+			modifier = {
+				add = 5
+				OR = {
+					hp_auth_state = 0
+					has_variable = hp_auth_head_away
+				}
+			}
+			set_variable = {
+				name = hp_auth_flashpoint_cooldown
+				months = 12
+			}
+			trigger_event = calyver_harem_authority.0001
+		}
+	}
+}
+
+# Root = a ruler, in a quarrel of the harem: the Head and the Keeper as scope:hp_head and scope:hp_keeper
+calyver_harem_authority_flashpoint_scopes_effect = {
+	var:hp_auth_head_char = { save_scope_as = hp_head }
+	var:hp_auth_keeper_char = { save_scope_as = hp_keeper }
 }

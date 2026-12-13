@@ -234,6 +234,15 @@ hp_auth_head_contested = {
 		value = -8
 	}
 }
+# The ruler's backing (Back the Head, for five years): 10
+hp_auth_backing_bonus = 10
+hp_auth_head_backing = {
+	value = 0
+	if = {
+		limit = { var:hp_auth_backing ?= flag:head }
+		value = hp_auth_backing_bonus
+	}
+}
 hp_auth_head_standing = {
 	value = 0
 	if = {
@@ -245,6 +254,7 @@ hp_auth_head_standing = {
 		add = hp_auth_head_person
 		add = hp_auth_head_opinion
 		add = hp_auth_head_contested
+		add = hp_auth_head_backing
 		min = 1
 	}
 }
@@ -331,6 +341,27 @@ hp_auth_keeper_disorder = {
 		value = 4
 	}
 }
+# The Head away (ill, wounded or travelling): the Keeper holds the harem's seal meanwhile
+hp_auth_keeper_seal = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_keeper_char
+			has_variable = hp_auth_head_away
+		}
+		value = 6
+	}
+}
+hp_auth_keeper_backing = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_keeper_char
+			var:hp_auth_backing ?= flag:keeper
+		}
+		value = hp_auth_backing_bonus
+	}
+}
 hp_auth_keeper_standing = {
 	value = 0
 	if = {
@@ -342,15 +373,28 @@ hp_auth_keeper_standing = {
 		add = hp_auth_keeper_person
 		add = hp_auth_keeper_opinion
 		add = hp_auth_keeper_disorder
+		add = hp_auth_keeper_seal
+		add = hp_auth_keeper_backing
 		min = 1
 	}
 }
 
 ### Shares ###
-# What each would hold if nothing had changed in a while: the remainder, divided by standing
+# What each would hold if nothing had changed in a while: the remainder, divided by standing.
+# With the Keeper's office empty the harem is not the Head's for the taking: she grows toward 75 at most, and the
+# office's staff keep the rest until a Keeper is appointed (who takes it up, at least 10).
+hp_auth_vacancy_head_cap = 75
 hp_auth_head_target = {
 	value = 0
 	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			NOT = { exists = var:hp_auth_keeper_char }
+		}
+		value = hp_auth_vacancy_head_cap
+		max = hp_auth_remainder
+	}
+	else_if = {
 		limit = { exists = var:hp_auth_head_char }
 		value = hp_auth_remainder
 		multiply = hp_auth_head_standing
@@ -370,6 +414,12 @@ hp_auth_keeper_target = {
 			value = hp_auth_head_standing
 			add = hp_auth_keeper_standing
 		}
+	}
+	else_if = {
+		limit = { exists = var:hp_auth_head_char }
+		value = hp_auth_remainder
+		subtract = hp_auth_head_target
+		min = 0
 	}
 }
 # What each holds now, and with the slices lent to them
@@ -420,7 +470,7 @@ hp_auth_unclaimed = {
 }
 
 ### Who prevails ###
-# 2 the Head unopposed (no Keeper), 1 the Head ascendant, 0 contested, -1 the Keeper ascendant, -2 the Keeper unopposed
+# 2 no Keeper (the office empty), 1 the Head ascendant, 0 contested, -1 the Keeper ascendant, -2 the Keeper unopposed
 # (no Head); a gap of 20 makes one side ascendant
 hp_auth_ascendancy_gap = 20
 hp_auth_ascendancy_gap_negative = -20
@@ -475,7 +525,25 @@ hp_auth_bar_keeper_lent = {
 	round = yes
 }
 hp_auth_bar_keeper = {
-	value = hp_auth_keeper_hold
-	multiply = 10
-	round = yes
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_keeper_char }
+		value = hp_auth_keeper_hold
+		multiply = 10
+		round = yes
+	}
 }
+hp_auth_bar_office = {
+	value = 0
+	if = {
+		limit = { NOT = { exists = var:hp_auth_keeper_char } }
+		value = hp_auth_keeper_hold
+		multiply = 10
+		round = yes
+	}
+}
+
+### The ruler's levers: Back the Head, Back the Keeper ###
+# What backing a side costs
+hp_auth_back_prestige_cost = medium_prestige_value
+# (15 authority at once, standing for 5 years, 2 years before backing anyone again: calyver_harem_authority_back_effect)

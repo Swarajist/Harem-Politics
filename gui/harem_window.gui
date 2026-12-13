@@ -97,22 +97,38 @@ window = {
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
 				}
 
-				### Authority in the harem: the Head of the Harem's from the left, the Harem Keeper's from the right, the favorites'
-				### slices between them (calyver_harem_authority_values.txt)
+				### Authority in the harem: the Head of the Harem's from the left (green), the Harem Keeper's from the right (red), the
+				### favorites' slices between them (yellow); a button at each end backs that side (calyver_harem_authority_values.txt)
 				hbox = {
 					visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) ), GetScriptedGui('hp_harem_authority_shown').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					layoutpolicy_horizontal = expanding
 					margin_top = 6
 					margin_left = 14
 					margin_right = 14
-					spacing = 8
+					spacing = 6
+
+					# Back the Head (calyver_harem_authority_back_effect)
+					button_standard = {
+						size = { 24 24 }
+						enabled = "[GetScriptedGui('hp_harem_back_head').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						onclick = "[GetScriptedGui('hp_harem_back_head').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						tooltip = "HP_AUTH_BACK_HEAD_TT"
+						using = tooltip_ne
+
+						button_promote = {
+							parentanchor = center
+							size = { 20 20 }
+							alwaystransparent = yes
+							enabled = "[GetScriptedGui('hp_harem_back_head').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						}
+					}
 
 					text_single = {
 						text = "HP_AUTH_HEAD_LABEL"
 						tooltip = "HP_AUTH_HEAD_TT"
 						using = tooltip_ne
 						align = nobaseline
-						max_width = 110
+						max_width = 100
 					}
 
 					widget = {
@@ -122,8 +138,9 @@ window = {
 						using = tooltip_ne
 
 						background = {
-							texture = "gfx/interface/colors/black.dds"
-							alpha = 0.6
+							texture = "gfx/interface/progressbars/progress_black.dds"
+							spriteType = Corneredstretched
+							spriteborder = { 6 6 }
 						}
 
 						hbox = {
@@ -137,8 +154,9 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/colors/white.dds"
-								color = { 0.82 0.38 0.56 1 }
+								texture = "gfx/interface/progressbars/progress_green.dds"
+								spriteType = Corneredstretched
+								spriteborder = { 6 6 }
 								alwaystransparent = yes
 							}
 							# The favorites siding with her
@@ -148,8 +166,10 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head_lent') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/colors/white.dds"
-								color = { 0.82 0.38 0.56 0.45 }
+								texture = "gfx/interface/progressbars/progress_green.dds"
+								spriteType = Corneredstretched
+								spriteborder = { 6 6 }
+								alpha = 0.5
 								alwaystransparent = yes
 							}
 							# The favorites keeping their slice to themselves
@@ -159,8 +179,9 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_favorites') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/colors/white.dds"
-								color = { 0.79 0.65 0.36 0.75 }
+								texture = "gfx/interface/progressbars/progress_orange.dds"
+								spriteType = Corneredstretched
+								spriteborder = { 6 6 }
 								alwaystransparent = yes
 							}
 							# No one's yet: a seat growing into its share
@@ -170,8 +191,10 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_unclaimed') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/colors/white.dds"
-								color = { 0 0 0 0 }
+								texture = "gfx/interface/progressbars/progress_black.dds"
+								spriteType = Corneredstretched
+								spriteborder = { 6 6 }
+								alpha = 0
 								alwaystransparent = yes
 							}
 							# The favorites siding with the Keeper
@@ -181,8 +204,23 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper_lent') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/colors/white.dds"
-								color = { 0.36 0.62 0.78 0.45 }
+								texture = "gfx/interface/progressbars/progress_red.dds"
+								spriteType = Corneredstretched
+								spriteborder = { 6 6 }
+								alpha = 0.5
+								alwaystransparent = yes
+							}
+							# The Keeper's office empty: what its staff keep
+							icon = {
+								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_office') ), '(int32)0' )]"
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_office') )]"
+								size = { 0 0 }
+								texture = "gfx/interface/progressbars/progress_red.dds"
+								spriteType = Corneredstretched
+								spriteborder = { 6 6 }
+								alpha = 0.4
 								alwaystransparent = yes
 							}
 							# The Keeper's own
@@ -192,8 +230,9 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/colors/white.dds"
-								color = { 0.36 0.62 0.78 1 }
+								texture = "gfx/interface/progressbars/progress_red.dds"
+								spriteType = Corneredstretched
+								spriteborder = { 6 6 }
 								alwaystransparent = yes
 							}
 						}
@@ -230,7 +269,23 @@ window = {
 						tooltip = "HP_AUTH_KEEPER_TT"
 						using = tooltip_ne
 						align = right|nobaseline
-						max_width = 110
+						max_width = 100
+					}
+
+					# Back the Keeper (calyver_harem_authority_back_effect)
+					button_standard = {
+						size = { 24 24 }
+						enabled = "[GetScriptedGui('hp_harem_back_keeper').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						onclick = "[GetScriptedGui('hp_harem_back_keeper').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						tooltip = "HP_AUTH_BACK_KEEPER_TT"
+						using = tooltip_ne
+
+						button_promote = {
+							parentanchor = center
+							size = { 20 20 }
+							alwaystransparent = yes
+							enabled = "[GetScriptedGui('hp_harem_back_keeper').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						}
 					}
 				}
 

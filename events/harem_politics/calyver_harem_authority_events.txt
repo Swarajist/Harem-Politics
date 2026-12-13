@@ -1,0 +1,311 @@
+﻿namespace = calyver_harem_authority
+
+# Harem Politics: quarrels between the Head of the Harem and the Harem Keeper over the harem's authority
+# (calyver_harem_authority_flashpoint_check_effect). Each offers the same four answers:
+#  - side with the Head, or with the Keeper: 8 authority changes hands, and each remembers it
+#  - a compromise: nothing changes hands, at a little prestige
+#  - let them settle it: the side with the greater standing wins 5 (nothing asked of the ruler)
+
+### Which quarrel ###
+calyver_harem_authority.0001 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_ai = no
+		calyver_harem_authority_flashpoint_trigger = yes
+	}
+
+	immediate = {
+		random_list = {
+			# The Head away: the Keeper holds her seal
+			100 = {
+				trigger = { has_variable = hp_auth_head_away }
+				trigger_event = calyver_harem_authority.1005
+			}
+			# A new Keeper is tested
+			60 = {
+				trigger = {
+					NOT = { has_variable = hp_auth_head_away }
+					has_variable = hp_auth_keeper_months
+					var:hp_auth_keeper_months <= 12
+				}
+				trigger_event = calyver_harem_authority.1004
+			}
+			# Another wife within reach of the Head's place
+			60 = {
+				trigger = {
+					NOT = { has_variable = hp_auth_head_away }
+					calyver_harem_authority_seat_contested_trigger = yes
+				}
+				trigger_event = calyver_harem_authority.1003
+			}
+			# The purse
+			20 = {
+				trigger = { NOT = { has_variable = hp_auth_head_away } }
+				modifier = {
+					add = 20
+					OR = {
+						hp_auth_state = -1
+						calyver_harem_spending_level <= 1
+					}
+				}
+				trigger_event = calyver_harem_authority.1001
+			}
+			# The visiting roster
+			20 = {
+				trigger = { NOT = { has_variable = hp_auth_head_away } }
+				modifier = {
+					add = 20
+					hp_auth_state = 1
+				}
+				trigger_event = calyver_harem_authority.1002
+			}
+		}
+	}
+}
+
+### The Purse: the Keeper trims the Head's allowance ###
+calyver_harem_authority.1001 = {
+	type = character_event
+	title = calyver_harem_authority.1001.t
+	desc = calyver_harem_authority.1001.desc
+	theme = family
+	left_portrait = {
+		character = scope:hp_head
+		animation = rage
+	}
+	right_portrait = {
+		character = scope:hp_keeper
+		animation = eyeroll
+	}
+
+	trigger = { calyver_harem_authority_flashpoint_trigger = yes }
+
+	immediate = {
+		calyver_harem_authority_flashpoint_scopes_effect = yes
+	}
+
+	option = { # The Head's household is not to be stinted
+		name = calyver_harem_authority.1001.a
+		calyver_harem_authority_side_effect = {
+			SIDE = head
+			OTHER = keeper
+		}
+	}
+	option = { # The purse is the Keeper's to keep
+		name = calyver_harem_authority.1001.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+	}
+	option = { # Make up the difference from your own purse
+		name = calyver_harem_authority.1001.c
+		calyver_harem_authority_split_effect = yes
+	}
+	option = { # Let them settle it
+		name = calyver_harem_authority.1001.d
+		calyver_harem_authority_settle_effect = yes
+	}
+}
+
+### The Visiting Roster: who decides whom the ruler sees ###
+calyver_harem_authority.1002 = {
+	type = character_event
+	title = calyver_harem_authority.1002.t
+	desc = calyver_harem_authority.1002.desc
+	theme = family
+	left_portrait = {
+		character = scope:hp_head
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:hp_keeper
+		animation = disapproval
+	}
+
+	trigger = { calyver_harem_authority_flashpoint_trigger = yes }
+
+	immediate = {
+		calyver_harem_authority_flashpoint_scopes_effect = yes
+	}
+
+	option = { # The Head knows the harem's hearts
+		name = calyver_harem_authority.1002.a
+		calyver_harem_authority_side_effect = {
+			SIDE = head
+			OTHER = keeper
+		}
+	}
+	option = { # The Keeper keeps the calendar
+		name = calyver_harem_authority.1002.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+	}
+	option = { # The Head proposes, the Keeper arranges
+		name = calyver_harem_authority.1002.c
+		calyver_harem_authority_split_effect = yes
+	}
+	option = { # Let them settle it
+		name = calyver_harem_authority.1002.d
+		calyver_harem_authority_settle_effect = yes
+	}
+}
+
+### The Rising Star: another wife within reach of the Head's place, and the Keeper behind her ###
+calyver_harem_authority.1003 = {
+	type = character_event
+	title = calyver_harem_authority.1003.t
+	desc = calyver_harem_authority.1003.desc
+	theme = family
+	left_portrait = {
+		character = scope:hp_head
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:rising_star
+		animation = schadenfreude
+	}
+	lower_right_portrait = scope:hp_keeper
+
+	trigger = {
+		calyver_harem_authority_flashpoint_trigger = yes
+		calyver_harem_authority_seat_contested_trigger = yes
+	}
+
+	immediate = {
+		calyver_harem_authority_flashpoint_scopes_effect = yes
+		ordered_spouse = {
+			limit = {
+				this != scope:hp_head
+				is_active_harem_member_trigger = { LIEGE = root }
+				has_variable = favor
+				var:favor >= hp_auth_seat_contest_floor
+			}
+			order_by = var:favor
+			save_scope_as = rising_star
+		}
+	}
+
+	option = { # Your primary spouse's place is not in question
+		name = calyver_harem_authority.1003.a
+		calyver_harem_authority_side_effect = {
+			SIDE = head
+			OTHER = keeper
+		}
+		scope:rising_star = {
+			calyver_favor_moderate_loss_effect = yes
+		}
+	}
+	option = { # Let her rise, if she can
+		name = calyver_harem_authority.1003.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+		scope:rising_star = {
+			calyver_favor_moderate_gain_effect = yes
+		}
+	}
+	option = { # Let them settle it
+		name = calyver_harem_authority.1003.d
+		calyver_harem_authority_settle_effect = yes
+	}
+}
+
+### The New Keeper's Probation: the Head tests a Keeper in his first year ###
+calyver_harem_authority.1004 = {
+	type = character_event
+	title = calyver_harem_authority.1004.t
+	desc = calyver_harem_authority.1004.desc
+	theme = family
+	left_portrait = {
+		character = scope:hp_head
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:hp_keeper
+		animation = worry
+	}
+
+	trigger = {
+		calyver_harem_authority_flashpoint_trigger = yes
+		has_variable = hp_auth_keeper_months
+		var:hp_auth_keeper_months <= 12
+	}
+
+	immediate = {
+		calyver_harem_authority_flashpoint_scopes_effect = yes
+	}
+
+	option = { # The harem has its ways, and he will learn them
+		name = calyver_harem_authority.1004.a
+		calyver_harem_authority_side_effect = {
+			SIDE = head
+			OTHER = keeper
+		}
+	}
+	option = { # You appointed him; his orders stand
+		name = calyver_harem_authority.1004.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+	}
+	option = { # Tell them both to find their footing
+		name = calyver_harem_authority.1004.c
+		calyver_harem_authority_split_effect = yes
+	}
+	option = { # Let them settle it
+		name = calyver_harem_authority.1004.d
+		calyver_harem_authority_settle_effect = yes
+	}
+}
+
+### Holding the Seal: the Head away, the Keeper rules the harem in her name ###
+calyver_harem_authority.1005 = {
+	type = character_event
+	title = calyver_harem_authority.1005.t
+	desc = calyver_harem_authority.1005.desc
+	theme = family
+	left_portrait = {
+		character = scope:hp_keeper
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:hp_head
+		animation = worry
+	}
+
+	trigger = {
+		calyver_harem_authority_flashpoint_trigger = yes
+		has_variable = hp_auth_head_away
+	}
+
+	immediate = {
+		calyver_harem_authority_flashpoint_scopes_effect = yes
+	}
+
+	option = { # Her women keep her place until she returns
+		name = calyver_harem_authority.1005.a
+		calyver_harem_authority_side_effect = {
+			SIDE = head
+			OTHER = keeper
+		}
+	}
+	option = { # Someone must hold the seal
+		name = calyver_harem_authority.1005.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+	}
+	option = { # Let them settle it
+		name = calyver_harem_authority.1005.d
+		calyver_harem_authority_settle_effect = yes
+	}
+}
