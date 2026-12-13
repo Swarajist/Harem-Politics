@@ -394,6 +394,20 @@ calyver_harem_pose_free_trigger = {
 	}
 }
 
+# Root = a consort, scope:harem_liege saved. In their rank, seen whole when it is expanded (the Head of the Harem, listed first, aside).
+calyver_harem_rank_member_trigger = {
+	is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+	calyver_harem_not_leaving_trigger = yes
+	NOT = {
+		scope:harem_liege = {
+			is_target_in_variable_list = {
+				name = harem_head_list
+				target = prev
+			}
+		}
+	}
+}
+
 # Root = a member of scope:harem_liege's harem. Shown in a row of the Harem window's Hierarchy stage: not the Head
 # of the Harem (in the banner), nor, in a Four Consorts court, one of the Four Consorts or Nine Concubines (their seats).
 calyver_harem_row_member_trigger = {

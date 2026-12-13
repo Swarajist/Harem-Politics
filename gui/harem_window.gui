@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ####################### HAREM ########################
 ######################################################
 # A main tab window, opened from the Harem tab in the right-hand sidebar (gui/hud.gui).
@@ -25,6 +25,7 @@ window = {
 		using = Animation_FadeIn_Quick
 		using = Sound_WindowShow_Standard
 		position = { -53 48 }
+		on_start = "[GetVariableSystem.Clear( 'hp_harem_expanded' )]"
 	}
 
 	state = {
@@ -92,10 +93,13 @@ window = {
 					}
 				}
 
-				hp_harem_banner = {}
+				hp_harem_banner = {
+					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
+				}
 
 				### Household spending: what the household costs, and the Harem Steward's tasks that set it
 				hbox = {
+					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
 					layoutpolicy_horizontal = expanding
 					margin_top = 6
 					margin_left = 14
@@ -158,6 +162,7 @@ window = {
 					margin_bottom = 4
 
 					button_tab = {
+						onclick = "[GetVariableSystem.Clear( 'hp_harem_expanded' )]"
 						onclick = "[GetVariableSystem.Clear( 'hp_harem_tab' )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						down = "[And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), GetPlayer.IsAdult )]"
@@ -175,6 +180,7 @@ window = {
 					}
 
 					button_tab = {
+						onclick = "[GetVariableSystem.Clear( 'hp_harem_expanded' )]"
 						onclick = "[GetVariableSystem.Set( 'hp_harem_tab', 'consorts' )]"
 						onclick = "[GetScriptedGui('hp_harem_dress').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -190,6 +196,7 @@ window = {
 					}
 
 					button_tab = {
+						onclick = "[GetVariableSystem.Clear( 'hp_harem_expanded' )]"
 						onclick = "[GetVariableSystem.Set( 'hp_harem_tab', 'children' )]"
 						onclick = "[GetScriptedGui('hp_harem_dress').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('refresh_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -208,7 +215,7 @@ window = {
 				### Hierarchy: a stage. The spouses, then the concubines, as live figures; the rest of the household as portraits.
 				# Only the favor icon is shown; hovering a figure gives the usual character tooltip.
 				scrollbox = {
-					visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), GetPlayer.IsAdult )]"
+					visible = "[And( And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), GetPlayer.IsAdult ), Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) ) )]"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
 					using = Animation_Tab_Switch
@@ -286,43 +293,73 @@ window = {
 								}
 							}
 
-							# First rank: the four most favored spouses (the Head of the Harem aside). Empty, a single silhouette; the + at the end of the rule adds to the rank.
-							# With every seat taken (a single spouse who is the Head), no silhouette: only the greyed +.
+							# First rank: the four most favored spouses (the Head of the Harem aside). Empty, a single silhouette; the + at the end of the rule adds to the rank,
+							# and the square beside it shows the whole rank. The rank stays while there is a spouse at all, the Head of the Harem included.
 							hp_harem_section = {
-								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)0' ) )]"
+								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_all_spouses_list') ) ), GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)0' ) )]"
 								blockoverride "section_text"
 								{
 									text = "[SelectLocalization( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet, 'HP_HAREM_SECTION_FIRST_RANK_COUNT', 'HP_HAREM_SECTION_SPOUSES_COUNT' )]"
 								}
 								blockoverride "section_end"
 								{
-									# A fixed slot for the +, so the rule ends in the same place whether it shows or not
-									widget = {
-										size = { 30 30 }
+									hbox = {
+										spacing = 4
 
-										hp_harem_add_button = {
-											visible = "[And( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ) ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
-											blockoverride "add_click"
+										# The whole rank, four to a row: with more than four in it (the Head of the Harem counted)
+										hp_harem_rank_view_button = {
+											blockoverride "rank_click"
 											{
-												onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
-												enabled = "[GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' )]"
-												tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
+												enabled = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_all_spouses_list') ), '(int32)4' )]"
+												onclick = "[GetVariableSystem.Set( 'hp_harem_expanded', 'spouses' )]"
+												tooltip = "[SelectLocalization( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_all_spouses_list') ), '(int32)4' ), 'HP_HAREM_EXPAND_RANK_TT', 'HP_HAREM_EXPAND_RANK_FEW_TT' )]"
+											}
+											blockoverride "rank_icon"
+											{
+												button_dots = {
+													parentanchor = center
+													size = { 24 24 }
+													alwaystransparent = yes
+													enabled = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_all_spouses_list') ), '(int32)4' )]"
+												}
 											}
 										}
-										# At the limit: greyed out, saying so
-										hp_harem_add_button = {
-											visible = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
-											blockoverride "add_click"
-											{
-												enabled = no
-												tooltip = "HP_HAREM_SPOUSES_FULL"
+
+										# The + to add to the rank, in a fixed slot; at the limit it stays, greyed out
+										widget = {
+											size = { 30 30 }
+
+											hp_harem_add_button = {
+												visible = "[GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' )]"
+												blockoverride "add_click"
+												{
+													onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
+													enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' ) )]"
+													tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
+												}
+												blockoverride "add_icon"
+												{
+													enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' ) )]"
+												}
+											}
+											hp_harem_add_button = {
+												visible = "[Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+												blockoverride "add_click"
+												{
+													enabled = no
+													tooltip = "HP_HAREM_SPOUSES_FULL"
+												}
+												blockoverride "add_icon"
+												{
+													enabled = no
+												}
 											}
 										}
 									}
 								}
 							}
 							hp_harem_stage = {
-								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ) ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_all_spouses_list') ) ), GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)0' ) )]"
 
 								datacontext = "[GetIllustration( 'hp_harem_spouses_bg' )]"
 								blockoverride "stage_backdrop"
@@ -342,7 +379,7 @@ window = {
 								blockoverride "stage_content"
 								{
 									vbox = {
-										# No one yet: one empty figure, which offers to fill the rank (not when every seat is taken, e.g. by the Head of the Harem)
+										# No one in the row yet: one empty figure, which offers to fill the rank
 										widget = {
 											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
 											size = { 220 296 }
@@ -356,6 +393,35 @@ window = {
 													onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
 													enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' ) )]"
 													tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
+												}
+												blockoverride "slot_icon"
+												{
+													size = { 60 60 }
+													position = { 0 34 }
+													texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+												}
+												blockoverride "slot_text"
+												{
+													position = { 0 -34 }
+													text = "FIND_SPOUSE"
+													default_format = "#high"
+												}
+											}
+										}
+										# No one in the row, and every seat taken (as by a lone spouse who is the Head of the Harem): the empty figure, greyed out
+										widget = {
+											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
+											size = { 220 296 }
+											alpha = 0.5
+
+											hp_harem_find_slot = {
+												parentanchor = top|hcenter
+												position = { 0 8 }
+												blockoverride "slot_size" { size = { 206 284 } }
+												blockoverride "slot_click"
+												{
+													enabled = no
+													tooltip = "HP_HAREM_SPOUSES_FULL"
 												}
 												blockoverride "slot_icon"
 												{
@@ -393,42 +459,72 @@ window = {
 								}
 							}
 
-							# Second rank: the four most favored concubines. Empty, a single silhouette; the + at the end of the rule adds to the rank.
+							# Second rank: the four most favored concubines, as the first
 							hp_harem_section = {
-								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) )]"
+								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_all_concubines_list') ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) )]"
 								blockoverride "section_text"
 								{
 									text = "[SelectLocalization( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet, 'HP_HAREM_SECTION_SECOND_RANK_COUNT', 'HP_HAREM_SECTION_CONCUBINES_COUNT' )]"
 								}
 								blockoverride "section_end"
 								{
-									# A fixed slot for the +, so the rule ends in the same place whether it shows or not
-									widget = {
-										size = { 30 30 }
+									hbox = {
+										spacing = 4
 
-										hp_harem_add_button = {
-											visible = "[And( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GetPlayer.IsPlayerInteractionShown( 'find_concubine' ) ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_concubines' ) ) ), '(int32)0' ) )]"
-											blockoverride "add_click"
+										# The whole rank, four to a row: with more than four in it (the Head of the Harem counted)
+										hp_harem_rank_view_button = {
+											blockoverride "rank_click"
 											{
-												onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
-												enabled = "[GetPlayer.IsPlayerInteractionValid( 'find_concubine' )]"
-												tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'find_concubine' )]"
+												enabled = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_all_concubines_list') ), '(int32)4' )]"
+												onclick = "[GetVariableSystem.Set( 'hp_harem_expanded', 'concubines' )]"
+												tooltip = "[SelectLocalization( GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_all_concubines_list') ), '(int32)4' ), 'HP_HAREM_EXPAND_RANK_TT', 'HP_HAREM_EXPAND_RANK_FEW_TT' )]"
+											}
+											blockoverride "rank_icon"
+											{
+												button_dots = {
+													parentanchor = center
+													size = { 24 24 }
+													alwaystransparent = yes
+													enabled = "[GreaterThan_int32( GetDataModelSize( GetPlayer.MakeScope.GetList('hp_harem_all_concubines_list') ), '(int32)4' )]"
+												}
 											}
 										}
-										# At the limit: greyed out, saying so
-										hp_harem_add_button = {
-											visible = "[And( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GetPlayer.IsPlayerInteractionShown( 'find_concubine' ) ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_concubines' ) ) ), '(int32)0' ) ) )]"
-											blockoverride "add_click"
-											{
-												enabled = no
-												tooltip = "HP_HAREM_CONCUBINES_FULL"
+
+										# The + to add to the rank, in a fixed slot; at the limit it stays, greyed out
+										widget = {
+											size = { 30 30 }
+
+											hp_harem_add_button = {
+												visible = "[GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_concubines' ) ) ), '(int32)0' )]"
+												blockoverride "add_click"
+												{
+													onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
+													enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'find_concubine' ), GetPlayer.IsPlayerInteractionValid( 'find_concubine' ) )]"
+													tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'find_concubine' )]"
+												}
+												blockoverride "add_icon"
+												{
+													enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'find_concubine' ), GetPlayer.IsPlayerInteractionValid( 'find_concubine' ) )]"
+												}
+											}
+											hp_harem_add_button = {
+												visible = "[Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_concubines' ) ) ), '(int32)0' ) )]"
+												blockoverride "add_click"
+												{
+													enabled = no
+													tooltip = "HP_HAREM_CONCUBINES_FULL"
+												}
+												blockoverride "add_icon"
+												{
+													enabled = no
+												}
 											}
 										}
 									}
 								}
 							}
 							hp_harem_stage = {
-								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) )]"
+								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_all_concubines_list') ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) )]"
 
 								datacontext = "[GetIllustration( 'hp_harem_concubines_bg' )]"
 								blockoverride "stage_backdrop"
@@ -448,9 +544,9 @@ window = {
 								blockoverride "stage_content"
 								{
 									vbox = {
-										# No one yet: one empty figure, which offers to fill the rank
+										# No one in the row yet: one empty figure, which offers to fill the rank
 										widget = {
-											visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') )]"
+											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_concubines' ) ) ), '(int32)0' ) )]"
 											size = { 220 296 }
 
 											hp_harem_find_slot = {
@@ -462,6 +558,35 @@ window = {
 													onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
 													enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'find_concubine' ), GetPlayer.IsPlayerInteractionValid( 'find_concubine' ) )]"
 													tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'find_concubine' )]"
+												}
+												blockoverride "slot_icon"
+												{
+													size = { 60 60 }
+													position = { 0 34 }
+													texture = "gfx/interface/icons/character_interactions/concubine_icon.dds"
+												}
+												blockoverride "slot_text"
+												{
+													position = { 0 -34 }
+													text = "HP_FIND_CONCUBINE"
+													default_format = "#high"
+												}
+											}
+										}
+										# No one in the row, and every seat taken (as by a lone concubine who is the Head of the Harem): the empty figure, greyed out
+										widget = {
+											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_concubine_list') ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_concubines' ) ) ), '(int32)0' ) ) )]"
+											size = { 220 296 }
+											alpha = 0.5
+
+											hp_harem_find_slot = {
+												parentanchor = top|hcenter
+												position = { 0 8 }
+												blockoverride "slot_size" { size = { 206 284 } }
+												blockoverride "slot_click"
+												{
+													enabled = no
+													tooltip = "HP_HAREM_CONCUBINES_FULL"
 												}
 												blockoverride "slot_icon"
 												{
@@ -491,6 +616,246 @@ window = {
 														datacontext = "[Scope.GetCharacter]"
 														parentanchor = top|hcenter
 														blockoverride "sprite_size" { size = { 196 270 } }
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+
+				### Hierarchy, one rank expanded: all of it, the Head of the Harem first, four to a row. The banner and the
+				### spending row make way; the square beside the + folds it back.
+				vbox = {
+					visible = "[And( And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), GetPlayer.IsAdult ), GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					using = Animation_Tab_Switch
+					margin_left = 6
+					margin_top = 6
+					spacing = 4
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						margin_right = 22
+
+						hp_harem_section = {
+							visible = "[And( GetVariableSystem.HasValue( 'hp_harem_expanded', 'spouses' ), Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_all_spouses_list') ) ), GreaterThan_int32( GetPlayer.GetMaxSpouses, '(int32)0' ) ) )]"
+							blockoverride "section_text"
+							{
+								text = "[SelectLocalization( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet, 'HP_HAREM_SECTION_FIRST_RANK_COUNT', 'HP_HAREM_SECTION_SPOUSES_COUNT' )]"
+							}
+							blockoverride "section_end"
+							{
+								hbox = {
+									spacing = 4
+
+									# Fold the rank back into the hierarchy
+									hp_harem_rank_view_button = {
+										blockoverride "rank_click"
+										{
+											onclick = "[GetVariableSystem.Clear( 'hp_harem_expanded' )]"
+											tooltip = "HP_HAREM_COLLAPSE_RANK_TT"
+										}
+										blockoverride "rank_icon"
+										{
+											button_minimize = {
+												parentanchor = center
+												size = { 24 24 }
+												alwaystransparent = yes
+											}
+										}
+									}
+
+									# The + to add to the rank, in a fixed slot; at the limit it stays, greyed out
+									widget = {
+										size = { 30 30 }
+
+										hp_harem_add_button = {
+											visible = "[GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' )]"
+											blockoverride "add_click"
+											{
+												onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
+												enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' ) )]"
+												tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'marry_off_interaction' )]"
+											}
+											blockoverride "add_icon"
+											{
+												enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'marry_off_interaction' ), GetPlayer.IsPlayerInteractionValid( 'marry_off_interaction' ) )]"
+											}
+										}
+										hp_harem_add_button = {
+											visible = "[Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+											blockoverride "add_click"
+											{
+												enabled = no
+												tooltip = "HP_HAREM_SPOUSES_FULL"
+											}
+											blockoverride "add_icon"
+											{
+												enabled = no
+											}
+										}
+									}
+								}
+							}
+						}
+						hp_harem_section = {
+							visible = "[And( GetVariableSystem.HasValue( 'hp_harem_expanded', 'concubines' ), Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_all_concubines_list') ) ), GreaterThan_int32( GetPlayer.GetMaxConsorts, '(int32)0' ) ) )]"
+							blockoverride "section_text"
+							{
+								text = "[SelectLocalization( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet, 'HP_HAREM_SECTION_SECOND_RANK_COUNT', 'HP_HAREM_SECTION_CONCUBINES_COUNT' )]"
+							}
+							blockoverride "section_end"
+							{
+								hbox = {
+									spacing = 4
+
+									# Fold the rank back into the hierarchy
+									hp_harem_rank_view_button = {
+										blockoverride "rank_click"
+										{
+											onclick = "[GetVariableSystem.Clear( 'hp_harem_expanded' )]"
+											tooltip = "HP_HAREM_COLLAPSE_RANK_TT"
+										}
+										blockoverride "rank_icon"
+										{
+											button_minimize = {
+												parentanchor = center
+												size = { 24 24 }
+												alwaystransparent = yes
+											}
+										}
+									}
+
+									# The + to add to the rank, in a fixed slot; at the limit it stays, greyed out
+									widget = {
+										size = { 30 30 }
+
+										hp_harem_add_button = {
+											visible = "[GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_concubines' ) ) ), '(int32)0' )]"
+											blockoverride "add_click"
+											{
+												onclick = "[GetPlayer.OpenPlayerInteraction( 'find_concubine' )]"
+												enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'find_concubine' ), GetPlayer.IsPlayerInteractionValid( 'find_concubine' ) )]"
+												tooltip = "[GetPlayer.GetPlayerInteractionTooltip( 'find_concubine' )]"
+											}
+											blockoverride "add_icon"
+											{
+												enabled = "[And( GetPlayer.IsPlayerInteractionShown( 'find_concubine' ), GetPlayer.IsPlayerInteractionValid( 'find_concubine' ) )]"
+											}
+										}
+										hp_harem_add_button = {
+											visible = "[Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxConsorts, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_concubines' ) ) ), '(int32)0' ) )]"
+											blockoverride "add_click"
+											{
+												enabled = no
+												tooltip = "HP_HAREM_CONCUBINES_FULL"
+											}
+											blockoverride "add_icon"
+											{
+												enabled = no
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+
+					scrollbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						blockoverride "scrollbox_background" {}
+						blockoverride "scrollbox_margins"
+						{
+							margin_right = 22
+							margin_bottom = 6
+						}
+
+						blockoverride "scrollbox_content"
+						{
+							vbox = {
+								layoutpolicy_horizontal = expanding
+
+								hp_harem_stage = {
+									visible = "[GetVariableSystem.HasValue( 'hp_harem_expanded', 'spouses' )]"
+
+									datacontext = "[GetIllustration( 'hp_harem_spouses_bg' )]"
+									blockoverride "stage_backdrop"
+									{
+										background = {
+											texture = "[Illustration.GetTexture( GetPlayer.MakeScope )]"
+											fittype = centercrop
+											alpha = 0.7
+
+											modify_texture = {
+												texture = "gfx/interface/component_masks/mask_fade_horizontal_middle.dds"
+												blend_mode = alphamultiply
+											}
+										}
+									}
+
+									blockoverride "stage_content"
+									{
+										dynamicgridbox = {
+											datamodel_wrap = 4
+											flipdirection = yes
+											datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_all_spouses_list')]"
+
+											item = {
+												widget = {
+													size = { 130 296 }
+
+													# A size of their own (the rows' figures are 196 by 270), so the two never share a picture while one fades
+													hp_harem_sprite = {
+														datacontext = "[Scope.GetCharacter]"
+														parentanchor = top|hcenter
+														blockoverride "sprite_size" { size = { 194 268 } }
+													}
+												}
+											}
+										}
+									}
+								}
+								hp_harem_stage = {
+									visible = "[GetVariableSystem.HasValue( 'hp_harem_expanded', 'concubines' )]"
+
+									datacontext = "[GetIllustration( 'hp_harem_concubines_bg' )]"
+									blockoverride "stage_backdrop"
+									{
+										background = {
+											texture = "[Illustration.GetTexture( GetPlayer.MakeScope )]"
+											fittype = centercrop
+											alpha = 0.7
+
+											modify_texture = {
+												texture = "gfx/interface/component_masks/mask_fade_horizontal_middle.dds"
+												blend_mode = alphamultiply
+											}
+										}
+									}
+
+									blockoverride "stage_content"
+									{
+										dynamicgridbox = {
+											datamodel_wrap = 4
+											flipdirection = yes
+											datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_all_concubines_list')]"
+
+											item = {
+												widget = {
+													size = { 130 296 }
+
+													# A size of their own (the rows' figures are 196 by 270), so the two never share a picture while one fades
+													hp_harem_sprite = {
+														datacontext = "[Scope.GetCharacter]"
+														parentanchor = top|hcenter
+														blockoverride "sprite_size" { size = { 194 268 } }
 													}
 												}
 											}
@@ -1130,36 +1495,33 @@ types harem_types {
 						}
 
 						# The toggle stays put: up while the options are open, down while they are closed
-						button_round = {
+						hp_harem_options_toggle = {
 							parentanchor = bottom|left
 							position = { 18 -9 }
-							size = { 24 24 }
 							onclick = "[GetVariableSystem.Toggle( 'hp_harem_options_collapsed' )]"
-
-							state = {
-								name = hp_options_open
-								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
-								duration = 0.3
-								using = Animation_Curve_Default
-								alpha = 1
-							}
-							state = {
-								name = hp_options_closed
-								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
-								duration = 0.3
-								using = Animation_Curve_Default
-								alpha = 0.5
-							}
 							tooltip = "[SelectLocalization( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ), 'HP_HAREM_OPTIONS_EXPAND_TT', 'HP_HAREM_OPTIONS_COLLAPSE_TT' )]"
 
-							icon = {
-								parentanchor = center
-								size = { 14 9 }
-								alwaystransparent = yes
-								texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
-
+							blockoverride "toggle_states"
+							{
 								state = {
 									name = hp_options_open
+									trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
+									duration = 0.3
+									using = Animation_Curve_Default
+									alpha = 1
+								}
+								state = {
+									name = hp_options_closed
+									trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
+									duration = 0.3
+									using = Animation_Curve_Default
+									alpha = 0.5
+								}
+							}
+							blockoverride "arrow_up_states"
+							{
+								state = {
+									name = hp_options_up_open
 									trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
 									duration = 0.3
 									using = Animation_Curve_Default
@@ -1167,7 +1529,7 @@ types harem_types {
 									scale = 1
 								}
 								state = {
-									name = hp_options_closed
+									name = hp_options_up_closed
 									trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
 									duration = 0.3
 									using = Animation_Curve_Default
@@ -1175,17 +1537,10 @@ types harem_types {
 									scale = 0.4
 								}
 							}
-							icon = {
-								parentanchor = center
-								size = { 14 9 }
-								alwaystransparent = yes
-								alpha = 0
-								scale = 0.4
-								texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
-								mirror = vertical
-
+							blockoverride "arrow_down_states"
+							{
 								state = {
-									name = hp_options_open
+									name = hp_options_down_open
 									trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) )]"
 									duration = 0.3
 									using = Animation_Curve_Default
@@ -1193,7 +1548,7 @@ types harem_types {
 									scale = 0.4
 								}
 								state = {
-									name = hp_options_closed
+									name = hp_options_down_closed
 									trigger_when = "[GetVariableSystem.Exists( 'hp_harem_options_collapsed' )]"
 									duration = 0.3
 									using = Animation_Curve_Default
@@ -1622,38 +1977,35 @@ types harem_types {
 
 					# The toggle stays put: up while the options are open, down (and faded) while they are closed. Only with a
 					# Steward; without one the options are open, ready for the next.
-					button_round = {
+					hp_harem_options_toggle = {
 						visible = "[CourtPosition.IsValid]"
 						parentanchor = bottom|right
 						position = { -18 -9 }
-						size = { 24 24 }
 						onclick = "[GetVariableSystem.Clear( 'hp_harem_spending_panel' )]"
 						onclick = "[GetVariableSystem.Toggle( 'hp_harem_steward_options_collapsed' )]"
 						tooltip = "[SelectLocalization( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ), 'HP_HAREM_OPTIONS_EXPAND_TT', 'HP_HAREM_OPTIONS_COLLAPSE_TT' )]"
 
-						state = {
-							name = hp_steward_options_open
-							trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) )]"
-							duration = 0.3
-							using = Animation_Curve_Default
-							alpha = 1
-						}
-						state = {
-							name = hp_steward_options_closed
-							trigger_when = "[GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' )]"
-							duration = 0.3
-							using = Animation_Curve_Default
-							alpha = 0.5
-						}
-
-						icon = {
-							parentanchor = center
-							size = { 14 9 }
-							alwaystransparent = yes
-							texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
-
+						blockoverride "toggle_states"
+						{
 							state = {
-								name = hp_steward_arrow_up_open
+								name = hp_steward_options_open
+								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) )]"
+								duration = 0.3
+								using = Animation_Curve_Default
+								alpha = 1
+							}
+							state = {
+								name = hp_steward_options_closed
+								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' )]"
+								duration = 0.3
+								using = Animation_Curve_Default
+								alpha = 0.5
+							}
+						}
+						blockoverride "arrow_up_states"
+						{
+							state = {
+								name = hp_steward_options_up_open
 								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) )]"
 								duration = 0.3
 								using = Animation_Curve_Default
@@ -1661,7 +2013,7 @@ types harem_types {
 								scale = 1
 							}
 							state = {
-								name = hp_steward_arrow_up_closed
+								name = hp_steward_options_up_closed
 								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' )]"
 								duration = 0.3
 								using = Animation_Curve_Default
@@ -1669,17 +2021,10 @@ types harem_types {
 								scale = 0.4
 							}
 						}
-						icon = {
-							parentanchor = center
-							size = { 14 9 }
-							alwaystransparent = yes
-							alpha = 0
-							scale = 0.4
-							texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
-							mirror = vertical
-
+						blockoverride "arrow_down_states"
+						{
 							state = {
-								name = hp_steward_arrow_down_open
+								name = hp_steward_options_down_open
 								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ) )]"
 								duration = 0.3
 								using = Animation_Curve_Default
@@ -1687,7 +2032,7 @@ types harem_types {
 								scale = 0.4
 							}
 							state = {
-								name = hp_steward_arrow_down_closed
+								name = hp_steward_options_down_closed
 								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' )]"
 								duration = 0.3
 								using = Animation_Curve_Default
@@ -2576,7 +2921,7 @@ types harem_types {
 		}
 	}
 
-	### A square + at the end of a rank, offering to add to it
+	### A square + at the end of a rank, offering to add to it (its icon greys with it: blockoverride "add_icon")
 	type hp_harem_add_button = widget {
 		size = { 30 30 }
 
@@ -2589,7 +2934,49 @@ types harem_types {
 				parentanchor = center
 				size = { 24 24 }
 				alwaystransparent = yes
+				block "add_icon" {}
 			}
+		}
+	}
+
+	### A square beside the +: shows a rank whole, or folds it back (blockoverride "rank_click", "rank_icon")
+	type hp_harem_rank_view_button = widget {
+		size = { 30 30 }
+
+		button_standard = {
+			parentanchor = center
+			size = { 30 30 }
+			block "rank_click" {}
+
+			block "rank_icon" {}
+		}
+	}
+
+	### The toggle under a column of options: an arrow up while they are open, down (and faded) while closed.
+	### The Head's and the Steward's are this one type, so they are the same size.
+	type hp_harem_options_toggle = button_round {
+		size = { 24 24 }
+
+		block "toggle_states" {}
+
+		icon = {
+			parentanchor = center
+			size = { 14 9 }
+			alwaystransparent = yes
+			texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
+
+			block "arrow_up_states" {}
+		}
+		icon = {
+			parentanchor = center
+			size = { 14 9 }
+			alwaystransparent = yes
+			alpha = 0
+			scale = 0.4
+			texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
+			mirror = vertical
+
+			block "arrow_down_states" {}
 		}
 	}
 

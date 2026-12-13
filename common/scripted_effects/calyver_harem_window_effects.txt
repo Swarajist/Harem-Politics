@@ -1623,6 +1623,54 @@ calyver_update_harem_panel_effect = {
 			}
 		}
 	}
+	# Each rank whole, for its expanded view: the Head of the Harem first (when of that rank), then the rest by favor
+	clear_variable_list = hp_harem_all_spouses_list
+	clear_variable_list = hp_harem_all_concubines_list
+	every_in_list = {
+		variable = harem_head_list
+		if = {
+			limit = { is_spouse_of = scope:harem_liege }
+			scope:harem_liege = {
+				add_to_variable_list = {
+					name = hp_harem_all_spouses_list
+					target = prev
+				}
+			}
+		}
+		else_if = {
+			limit = { is_concubine_of = scope:harem_liege }
+			scope:harem_liege = {
+				add_to_variable_list = {
+					name = hp_harem_all_concubines_list
+					target = prev
+				}
+			}
+		}
+	}
+	ordered_spouse = {
+		limit = { calyver_harem_rank_member_trigger = yes }
+		order_by = hp_harem_favor_value
+		max = 200
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_all_spouses_list
+				target = prev
+			}
+		}
+	}
+	ordered_concubine = {
+		limit = { calyver_harem_rank_member_trigger = yes }
+		order_by = hp_harem_favor_value
+		max = 200
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_all_concubines_list
+				target = prev
+			}
+		}
+	}
 	calyver_harem_head_pose_effect = yes
 	calyver_harem_assign_poses_effect = yes
 
@@ -2539,6 +2587,15 @@ calyver_harem_assign_poses_effect = {
 	var:pure_consort_char ?= { add_to_temporary_list = hp_harem_staged }
 	var:virtuous_consort_char ?= { add_to_temporary_list = hp_harem_staged }
 	var:worthy_consort_char ?= { add_to_temporary_list = hp_harem_staged }
+	# Then the rest of each rank, seen when it is expanded
+	every_in_list = {
+		variable = hp_harem_all_spouses_list
+		add_to_temporary_list = hp_harem_staged
+	}
+	every_in_list = {
+		variable = hp_harem_all_concubines_list
+		add_to_temporary_list = hp_harem_staged
+	}
 
 	every_in_list = {
 		list = hp_harem_staged
