@@ -1595,42 +1595,91 @@ calyver_update_harem_panel_effect = {
 		remove_variable = hp_visit_blocked
 	}
 
-	# Hierarchy rows: the four most favored spouses (the Head of the Harem aside), then the four most favored concubines
+	# Hierarchy rows, by favor (the Head of the Harem aside): the first four of each rank in its row, the next four in
+	# its second row (shown when the window gives a rank two panels: many spouses and no concubines, or the other way)
 	clear_variable_list = hp_harem_spouse_list
+	clear_variable_list = hp_harem_spouse_list_2
 	clear_variable_list = hp_harem_concubine_list
+	clear_variable_list = hp_harem_concubine_list_2
 	clear_variable_list = hp_harem_family_list
+	set_local_variable = {
+		name = hp_harem_row_n
+		value = 0
+	}
 	ordered_spouse = {
 		limit = { calyver_harem_row_member_trigger = yes }
 		order_by = hp_harem_favor_value
-		max = 4
+		max = 200
 		check_range_bounds = no
-		scope:harem_liege = {
-			add_to_variable_list = {
-				name = hp_harem_spouse_list
-				target = prev
+		if = {
+			limit = { local_var:hp_harem_row_n < 4 }
+			scope:harem_liege = {
+				add_to_variable_list = {
+					name = hp_harem_spouse_list
+					target = prev
+				}
 			}
 		}
+		else_if = {
+			limit = { local_var:hp_harem_row_n < 8 }
+			scope:harem_liege = {
+				add_to_variable_list = {
+					name = hp_harem_spouse_list_2
+					target = prev
+				}
+			}
+		}
+		change_local_variable = {
+			name = hp_harem_row_n
+			add = 1
+		}
+	}
+	set_local_variable = {
+		name = hp_harem_row_n
+		value = 0
 	}
 	ordered_concubine = {
 		limit = { calyver_harem_row_member_trigger = yes }
 		order_by = hp_harem_favor_value
-		max = 4
+		max = 200
 		check_range_bounds = no
-		scope:harem_liege = {
-			add_to_variable_list = {
-				name = hp_harem_concubine_list
-				target = prev
+		if = {
+			limit = { local_var:hp_harem_row_n < 4 }
+			scope:harem_liege = {
+				add_to_variable_list = {
+					name = hp_harem_concubine_list
+					target = prev
+				}
 			}
+		}
+		else_if = {
+			limit = { local_var:hp_harem_row_n < 8 }
+			scope:harem_liege = {
+				add_to_variable_list = {
+					name = hp_harem_concubine_list_2
+					target = prev
+				}
+			}
+		}
+		change_local_variable = {
+			name = hp_harem_row_n
+			add = 1
 		}
 	}
 	# Each rank whole, for its expanded view: the Head of the Harem first (when of that rank), then the rest by favor
 	clear_variable_list = hp_harem_all_spouses_list
 	clear_variable_list = hp_harem_all_concubines_list
+	# Whether the Head of the Harem is a spouse: with one spouse allowed and concubines, the spouses' panel then gives way
+	if = {
+		limit = { has_variable = hp_harem_head_is_spouse }
+		remove_variable = hp_harem_head_is_spouse
+	}
 	every_in_list = {
 		variable = harem_head_list
 		if = {
 			limit = { is_spouse_of = scope:harem_liege }
 			scope:harem_liege = {
+				set_variable = hp_harem_head_is_spouse
 				add_to_variable_list = {
 					name = hp_harem_all_spouses_list
 					target = prev
