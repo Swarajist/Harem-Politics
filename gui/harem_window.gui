@@ -130,7 +130,7 @@ window = {
 
 					expand = {}
 
-					# The Harem Steward's tasks, as the spending buttons
+					# The Harem Steward's tasks, shown only (they are set from the Steward's spending button in the banner)
 					hbox = {
 						visible = "[CourtPosition.IsValid]"
 						datamodel = "[CourtPositionType.GetTasks]"
@@ -141,8 +141,6 @@ window = {
 								size = { 68 25 }
 								text = "[CourtPositionTaskType.GetName]"
 								down = "[CourtPosition.IsActiveTask( CourtPositionTaskType.Self )]"
-								enabled = "[IsValidCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
-								onclick = "[PostCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
 
 								using = tooltip_sw
 								tooltipwidget = {
