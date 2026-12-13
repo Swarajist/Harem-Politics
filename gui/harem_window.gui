@@ -905,6 +905,26 @@ types harem_types {
 						datacontext = "[Scope.GetCharacter]"
 						size = { 256 280 }
 
+						# Visit, tucked into the banner's corner (under the options while they are open; the overview has its own)
+						button_standard = {
+							visible = "[Not( GetVariableSystem.Exists( 'hp_harem_overview' ) )]"
+							parentanchor = top|left
+							position = { 2 2 }
+							size = { 26 26 }
+							onclick = "[CloseGameView( 'factions_window' )]"
+							onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							enabled = "[Not( Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet ) )]"
+							tooltip = "[SelectLocalization( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), 'HP_HAREM_VISIT_COOLDOWN_TT', SelectLocalization( GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet, 'HP_HAREM_VISIT_BLOCKED_TT', 'HP_HAREM_VISIT_SQUARE_TT' ) )]"
+
+							icon = {
+								parentanchor = center
+								size = { 20 20 }
+								alwaystransparent = yes
+								texture = "gfx/interface/icons/hud_maintab/hp_maintab_harem.dds"
+							}
+						}
+
 						# The figure, its name and rank: 56 to the right while the options are open, 34 (clear of the toggle) while closed
 						widget = {
 							size = { 200 280 }
@@ -925,17 +945,23 @@ types harem_types {
 								position_x = 34
 							}
 
-							hp_harem_sprite = {
-								# The body camera leaves about a fifth of the frame above the head: that part is lifted
-								# out of the banner, so the head sits near the top and the figure shows from the knees up
-								parentanchor = top|left
-								position = { -44 -50 }
-								blockoverride "sprite_size" { size = { 262 360 } }
-								blockoverride "sprite_texture"
-								{
-									portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_right', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+							# Giants stand taller than the frame allows: their figure sits lower, so the head stays in view
+							margin_widget = {
+								size = { 100% 100% }
+								margin_top = "[Select_int32( GetScriptedGui('hp_harem_is_giant').IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), '(int32)46', '(int32)0' )]"
+
+								hp_harem_sprite = {
+									# The body camera leaves about a fifth of the frame above the head: that part is lifted
+									# out of the banner, so the head sits near the top and the figure shows from the knees up
+									parentanchor = top|left
+									position = { -44 -50 }
+									blockoverride "sprite_size" { size = { 262 360 } }
+									blockoverride "sprite_texture"
+									{
+										portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_right', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+									}
+									blockoverride "sprite_label" {}
 								}
-								blockoverride "sprite_label" {}
 							}
 
 							# A soft shade behind the name and rank only
@@ -1106,8 +1132,8 @@ types harem_types {
 						# The toggle stays put: up while the options are open, down while they are closed
 						button_round = {
 							parentanchor = bottom|left
-							position = { 15 -6 }
-							size = { 30 30 }
+							position = { 18 -9 }
+							size = { 24 24 }
 							onclick = "[GetVariableSystem.Toggle( 'hp_harem_options_collapsed' )]"
 
 							state = {
@@ -1128,7 +1154,7 @@ types harem_types {
 
 							icon = {
 								parentanchor = center
-								size = { 18 11 }
+								size = { 14 9 }
 								alwaystransparent = yes
 								texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
 
@@ -1151,7 +1177,7 @@ types harem_types {
 							}
 							icon = {
 								parentanchor = center
-								size = { 18 11 }
+								size = { 14 9 }
 								alwaystransparent = yes
 								alpha = 0
 								scale = 0.4
@@ -1269,15 +1295,21 @@ types harem_types {
 							visible = "[Character.IsValid]"
 							size = { 100% 100% }
 
-							hp_harem_sprite = {
-								parentanchor = top|left
-								position = { -19 -51 }
-								blockoverride "sprite_size" { size = { 264 362 } }
-								blockoverride "sprite_texture"
-								{
-									portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_left', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+							# Giants stand taller than the frame allows: their figure sits lower, so the head stays in view
+							margin_widget = {
+								size = { 100% 100% }
+								margin_top = "[Select_int32( GetScriptedGui('hp_harem_is_giant').IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), '(int32)46', '(int32)0' )]"
+
+								hp_harem_sprite = {
+									parentanchor = top|left
+									position = { -19 -51 }
+									blockoverride "sprite_size" { size = { 264 362 } }
+									blockoverride "sprite_texture"
+									{
+										portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_left', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+									}
+									blockoverride "sprite_label" {}
 								}
-								blockoverride "sprite_label" {}
 							}
 
 							# Replace: shown while the Steward is hovered
@@ -1363,7 +1395,7 @@ types harem_types {
 							parentanchor = bottom|hcenter
 							position = { 12 -10 }
 							text = "HP_HAREM_STEWARD_UPKEEP"
-							tooltip = "HP_HAREM_SPENDING_LABEL_TT"
+							tooltip = "HP_HAREM_UPKEEP_BREAKDOWN_TT"
 							using = Font_Size_Medium
 							max_width = 200
 						}
@@ -1372,6 +1404,7 @@ types harem_types {
 					# Five options on the Steward's right (placeholders, but the last: household spending). They rise out of the
 					# toggle below them when opened, and sink back into it when closed.
 					widget = {
+						visible = "[CourtPosition.IsValid]"
 						parentanchor = bottom|right
 						position = { -4 -36 }
 						size = { 52 244 }
@@ -1592,8 +1625,8 @@ types harem_types {
 					button_round = {
 						visible = "[CourtPosition.IsValid]"
 						parentanchor = bottom|right
-						position = { -15 -6 }
-						size = { 30 30 }
+						position = { -18 -9 }
+						size = { 24 24 }
 						onclick = "[GetVariableSystem.Clear( 'hp_harem_spending_panel' )]"
 						onclick = "[GetVariableSystem.Toggle( 'hp_harem_steward_options_collapsed' )]"
 						tooltip = "[SelectLocalization( GetVariableSystem.Exists( 'hp_harem_steward_options_collapsed' ), 'HP_HAREM_OPTIONS_EXPAND_TT', 'HP_HAREM_OPTIONS_COLLAPSE_TT' )]"
@@ -1615,7 +1648,7 @@ types harem_types {
 
 						icon = {
 							parentanchor = center
-							size = { 18 11 }
+							size = { 14 9 }
 							alwaystransparent = yes
 							texture = "gfx/interface/icons/harem/hp_arrow_up.dds"
 
@@ -1638,7 +1671,7 @@ types harem_types {
 						}
 						icon = {
 							parentanchor = center
-							size = { 18 11 }
+							size = { 14 9 }
 							alwaystransparent = yes
 							alpha = 0
 							scale = 0.4

@@ -39,3 +39,9 @@ hp_harem_spending_is_high = {
 	scope = character
 	is_shown = { calyver_harem_spending_level = 3 }
 }
+
+# A giant: the banner lowers their figure so their head stays in view
+hp_harem_is_giant = {
+	scope = character
+	is_shown = { has_trait = giant }
+}
