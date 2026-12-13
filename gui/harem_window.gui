@@ -94,6 +94,36 @@ window = {
 
 				hp_harem_banner = {}
 
+				### Household spending: what the household costs, and the Harem Steward's tasks that set it
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					margin_top = 4
+					margin_left = 14
+					margin_right = 14
+					spacing = 4
+					datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
+					datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+
+					text_single = {
+						text = "HP_HAREM_SPENDING_LABEL"
+						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
+						align = nobaseline
+						max_width = 380
+					}
+
+					expand = {}
+
+					hbox = {
+						visible = "[CourtPosition.IsValid]"
+						datamodel = "[CourtPositionType.GetTasks]"
+						spacing = 4
+
+						item = {
+							hp_harem_task_button = {}
+						}
+					}
+				}
+
 				### Tabs
 				hbox = {
 					layoutpolicy_horizontal = expanding
@@ -881,6 +911,12 @@ types harem_types {
 							using = Font_Size_Medium
 							max_width = 200
 						}
+
+						# The Harem Steward's seat, just past the Head's name
+						hp_harem_steward_seat = {
+							parentanchor = bottom|right
+							position = { 32 -8 }
+						}
 					}
 				}
 			}
@@ -889,90 +925,6 @@ types harem_types {
 				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_head_list') )]"
 				text = "HP_HAREM_NO_HEAD"
 				default_format = "#low"
-			}
-
-			# Harem Steward: their portrait and their tasks, the household spending levels, in a column of its own between
-			# the Head of the Harem and the panel on the right. The spending and its cost show without a Steward too.
-			vbox = {
-				name = "hp_harem_steward"
-				layoutpolicy_vertical = expanding
-				margin_top = 12
-				spacing = 3
-				minimumsize = { 116 0 }
-				maximumsize = { 116 -1 }
-				datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
-				datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
-
-				vbox = {
-					visible = "[CourtPositionType.IsShown( GetPlayer )]"
-					spacing = 3
-
-					text_single = {
-						text = "HP_HAREM_STEWARD_LABEL"
-						default_format = "#T"
-						using = Font_Size_Small
-						align = nobaseline
-						max_width = 112
-					}
-
-					portrait_head_small = {
-						datacontext = "[CourtPosition.GetEmployee]"
-
-						blockoverride "portrait_button"
-						{
-							onclick = "[ShowAppointCourtPositionIfNoEmployee( GetPlayer.GetID, 'hp_harem_steward_court_position' )]"
-							enabled = "[Or( Character.IsValid, CourtPositionType.CanHirePosition( GetPlayer ) )]"
-
-							icon_flat_standard_gold = {
-								visible = "[And( Not( Character.IsValid ), CourtPositionType.CanHirePosition( GetPlayer ) )]"
-								parentanchor = center
-								size = { 30 30 }
-								texture = "gfx/interface/icons/flat_icons/plus.dds"
-							}
-						}
-					}
-
-					# The spending levels: the Steward's tasks
-					fixedgridbox = {
-						visible = "[CourtPosition.IsValid]"
-						datamodel = "[CourtPositionType.GetTasks]"
-						addcolumn = 42
-						addrow = 42
-						setitemsizefromcell = yes
-						datamodel_wrap = 2
-						flipdirection = yes
-
-						item = {
-							widget_court_position_task = {}
-						}
-					}
-				}
-
-				text_single = {
-					text = "HP_HAREM_STEWARD_SPENDING"
-					tooltip = "HP_HAREM_SPENDING_LABEL_TT"
-					using = Font_Size_Small
-					align = nobaseline
-					max_width = 112
-				}
-				text_single = {
-					visible = "[GetPlayer.MakeScope.Var('hp_harem_spending_pending').IsSet]"
-					text = "HP_HAREM_SPENDING_PENDING"
-					tooltip = "HP_HAREM_SPENDING_PENDING_TT"
-					using = Font_Size_Small
-					align = nobaseline
-					max_width = 112
-				}
-				text_single = {
-					visible = "[GetPlayer.MakeScope.Var('hp_harem_spending_lock_months').IsSet]"
-					text = "HP_HAREM_SPENDING_LOCKED"
-					tooltip = "HP_HAREM_SPENDING_LOCKED_TT"
-					using = Font_Size_Small
-					align = nobaseline
-					max_width = 112
-				}
-
-				expand = {}
 			}
 
 			expand = {}
@@ -1072,6 +1024,120 @@ types harem_types {
 			}
 		}
 
+	}
+
+	### The Harem Steward's seat: their head, or an empty seat that appoints one
+	type hp_harem_steward_seat = widget {
+		size = { 66 72 }
+		datacontext = "[GetCourtPositionType( 'hp_harem_steward_court_position' )]"
+		datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+		datacontext = "[CourtPosition.GetEmployee]"
+		visible = "[CourtPositionType.IsShown( GetPlayer )]"
+
+		background = {
+			using = Background_Area_Solid
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+				blend_mode = alphamultiply
+				alpha = 0.2
+				mirror = vertical
+			}
+		}
+		background = {
+			texture = "gfx/portraits/portrait_frame.dds"
+			using = Color_Grey
+			margin = { -4 -4 }
+			alpha = 0.4
+		}
+
+		widget = {
+			visible = "[Character.IsValid]"
+			size = { 100% 100% }
+			scissor = yes
+
+			portrait_button = {
+				parentanchor = bottom|hcenter
+				size = { 64 80 }
+				using = portrait_base
+				portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+				mask = "gfx/portraits/portrait_mask_head_small.dds"
+				effectname = "NoHighlight"
+			}
+		}
+
+		widget = {
+			visible = "[Not( Character.IsValid )]"
+			size = { 100% 100% }
+			scissor = yes
+
+			button = {
+				parentanchor = bottom|hcenter
+				widgetanchor = bottom|hcenter
+				size = { 64 88 }
+				gfxtype = framedbuttongfx
+				effectname = "NoHighlight"
+				texture = "gfx/portraits/unknown_portraits/button_unknown_small.dds"
+				framesize = { 564 780 }
+				upframe = 1
+				overframe = 2
+
+				enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
+				onclick = "[CourtPositionType.OpenAppointWindow( GetPlayer.Self )]"
+				tooltip = "HP_HAREM_STEWARD_VACANT_TT"
+
+				button_icon = {
+					parentanchor = bottom|hcenter
+					widgetanchor = center
+					position = { 0 -24 }
+					size = { 24 24 }
+					alwaystransparent = yes
+					texture = "gfx/interface/icons/flat_icons/plus.dds"
+				}
+			}
+		}
+	}
+
+	### A court position task as a small round button (vanilla's widget_court_position_task, smaller)
+	type hp_harem_task_button = widget {
+		size = { 32 32 }
+
+		icon = {
+			visible = "[CourtPosition.IsActiveTask( CourtPositionTaskType.Self )]"
+			size = { 38 38 }
+			parentanchor = center
+			texture = "gfx/particles/halo.dds"
+			color = { 1 0.85 0.6 1 }
+		}
+
+		button_round = {
+			size = { 30 30 }
+			parentanchor = center
+
+			upframe = 1
+			downframe = 1
+			uphoverframe = 2
+			disableframe = 6
+			gfxtype = togglepushbuttongfx
+			effectname = "NoHighlight"
+
+			enabled = "[IsValidCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+			onclick = "[PostCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+
+			using = tooltip_sw
+			tooltipwidget = {
+				court_position_task_icon_tooltip_widget = {}
+			}
+
+			button_normal = {
+				alwaystransparent = yes
+				size = { 84% 84% }
+				parentanchor = center
+				texture = "[CourtPositionTaskType.GetIcon]"
+				effectname = "NoHighlight"
+				gfxtype = togglepushbuttongfx
+				shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+			}
+		}
 	}
 
 	type hp_harem_stat = hbox {
