@@ -354,17 +354,17 @@ keeper_of_the_harem_court_position = {
 				}
 			}
 			add = 50
-		}
-		if = {
-			limit = {
-				scope:liege = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 5
+			if = {
+				limit = {
+					scope:liege = {
+						any_consort = {
+							is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
+							count > 5
+						}
 					}
 				}
+				add = 50
 			}
-			add = 50
 		}
 		if = {
 			limit = {

@@ -138,6 +138,7 @@ bride_show_decision = {
 			tgp_is_ceremonial_regent_trigger = no
 		}
 	}
+	# Checked til here. Continue below
 
 	is_valid = {
 		age >= 15
