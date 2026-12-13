@@ -379,6 +379,15 @@ keeper_of_the_harem_court_position = {
 			add = 50
 		}
 		add = court_position_debt_considerations_value
+		# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
+		if = {
+			limit = {
+				scope:liege = {
+					NOT = { employs_court_position = court_physician_court_position }
+				}
+			}
+			max = 125
+		}
 	}
 	ai_candidate_score = {
 		value = 50
@@ -1022,31 +1031,7 @@ grand_consort_court_position = {
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
-		value = 100
-		add = high_consort_shared_ai_position_score_value
-		scope:liege = {
-			if = {
-				limit = {
-					can_have_four_consorts_trigger = yes
-				}
-				add = 700
-			}
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 4
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					highest_held_title_tier >= tier_empire
-				}
-				add = 50
-			}
-		}
+		value = grand_consort_ai_position_score_value
 	}
 
 	ai_candidate_score = {
@@ -3172,83 +3157,7 @@ imperial_concubine_court_position = {
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
-		value = 600
-		scope:liege = {
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 5
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 8
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 11
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 14
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					any_courtier = {
-						has_high_consort_position_trigger = yes
-					}
-				}
-				add = {
-					value = 50
-					if = {
-						limit = {
-							any_courtier = {
-								has_high_consort_position_trigger = yes
-								count > 1
-							}
-						}
-						add = 50
-					}
-					if = {
-						limit = {
-							any_courtier = {
-								has_high_consort_position_trigger = yes
-								count > 2
-							}
-						}
-						add = 50
-					}
-					if = {
-						limit = {
-							any_courtier = {
-								has_high_consort_position_trigger = yes
-								count > 3
-							}
-						}
-						add = 50
-					}
-				}
-			}
-		}
-		add = court_position_debt_considerations_value
+		value = imperial_concubine_ai_position_score_value
 	}
 
 	ai_candidate_score = {

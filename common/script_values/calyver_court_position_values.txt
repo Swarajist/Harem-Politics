@@ -486,78 +486,352 @@ imperial_concubine_prestige_salary_value = {
 		}
 	}
 }
-# Shared High Consort AI Position & Candidate Scoring #
-high_consort_shared_ai_position_score_value = {
+# Shared High Consort & Imperial Concubine AI Position Scoring #
+# Counts evaluated on scope:liege for the Harem Pyramid (Empress < HC < IC < UR, Ranked <= 50%)
+liege_high_consorts_count_value = {
 	value = 0
 	scope:liege = {
-		if = {
+		every_court_position_holder = {
 			limit = {
-				any_consort = {
-					is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-					count > 5
+				has_high_consort_position_trigger = yes
+			}
+			add = 1
+		}
+	}
+}
+
+liege_imperial_concubines_count_value = {
+	value = 0
+	scope:liege = {
+		every_court_position_holder = {
+			type = imperial_concubine_court_position
+			add = 1
+		}
+	}
+}
+
+liege_unranked_consorts_count_value = {
+	value = 0
+	scope:liege = {
+		every_consort = {
+			limit = {
+				is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
+				has_high_rank_consort_position_trigger = no
+				trigger_if = {
+					limit = {
+						exists = scope:liege.primary_spouse
+					}
+					NOT = { this = scope:liege.primary_spouse }
 				}
 			}
-			add = 50
+			add = 1
 		}
-		if = {
+	}
+}
+
+# Positive margin U - (HC + IC): >= 2 guarantees R <= U (at most 50% ranked) after promoting 1 unranked consort
+liege_harem_unranked_margin_value = {
+	value = liege_unranked_consorts_count_value
+	subtract = liege_high_consorts_count_value
+	subtract = liege_imperial_concubines_count_value
+}
+
+# Margin IC - HC: >= 2 guarantees HC < IC strictly after hiring 1 additional High Consort; <= 0 triggers IC refill boost
+liege_ic_over_hc_margin_value = {
+	value = liege_imperial_concubines_count_value
+	subtract = liege_high_consorts_count_value
+}
+
+grand_consort_ai_position_score_value = {
+	value = -100
+	scope:liege = {
+		if = { # China / Noble Consort
 			limit = {
-				any_consort = {
-					is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-					count > 7
+				can_have_four_consorts_trigger = yes
+			}
+			if = { # #1 priority exception: always crown at least 1 HC (preferring Noble Consort) even in a 3-4 consort harem
+				limit = {
+					liege_high_consorts_count_value = 0
+					OR = {
+						liege_unranked_consorts_count_value >= 2
+						AND = {
+							liege_unranked_consorts_count_value >= 1
+							OR = {
+								is_married = no
+								primary_spouse ?= {
+									OR = {
+										is_imprisoned = yes
+										NOR = {
+											is_courtier_of = scope:liege
+											is_vassal_of = scope:liege
+										}
+									}
+								}
+							}
+						}
+					}
 				}
-			}
-			add = 50
-		}
-		if = {
-			limit = {
-				any_consort = {
-					is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-					count > 9
+				value = 750
+				if = {
+					limit = {
+						highest_held_title_tier > tier_empire
+					}
+					add = 50
 				}
-			}
-			add = 50
-		}
-		if = {
-			limit = {
-				highest_held_title_tier > tier_empire
-			}
-			add = 50
-		}
-		# There's no PS
-		if = {
-			limit = {
-				OR = {
-					is_married = no
-					primary_spouse ?= {
+				if = { # No active Empress: Six Palaces needs its head immediately
+					limit = {
 						OR = {
-							is_imprisoned = yes
-							NOR = {
-								is_courtier_of = scope:liege
-								is_vassal_of = scope:liege
+							is_married = no
+							primary_spouse ?= {
+								OR = {
+									is_imprisoned = yes
+									NOR = {
+										is_courtier_of = scope:liege
+										is_vassal_of = scope:liege
+									}
+								}
+							}
+						}
+					}
+					add = 50
+				}
+			}
+			else_if = { # If another HC is already serving, refill vacant NC once the strict pyramid supports another HC
+				limit = {
+					liege_high_consorts_count_value >= 1
+					liege_ic_over_hc_margin_value >= 2
+					liege_harem_unranked_margin_value >= 2
+				}
+				value = 750
+				if = {
+					limit = {
+						OR = {
+							is_married = no
+							primary_spouse ?= {
+								OR = {
+									is_imprisoned = yes
+									NOR = {
+										is_courtier_of = scope:liege
+										is_vassal_of = scope:liege
+									}
+								}
+							}
+						}
+					}
+					add = 50
+				}
+			}
+		}
+		else = { # Non-China Grand Consort (single ranked consort slot)
+			if = {
+				limit = {
+					OR = {
+						liege_unranked_consorts_count_value >= 2
+						AND = {
+							liege_unranked_consorts_count_value >= 1
+							OR = {
+								is_married = no
+								primary_spouse ?= {
+									OR = {
+										is_imprisoned = yes
+										NOR = {
+											is_courtier_of = scope:liege
+											is_vassal_of = scope:liege
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				value = 100
+				if = {
+					limit = { liege_unranked_consorts_count_value >= 4 }
+					add = 50
+				}
+				if = {
+					limit = { liege_unranked_consorts_count_value >= 6 }
+					add = 50
+				}
+				if = {
+					limit = { liege_unranked_consorts_count_value >= 8 }
+					add = 50
+				}
+				if = {
+					limit = { highest_held_title_tier >= tier_empire }
+					add = 50
+				}
+				if = {
+					limit = { highest_held_title_tier > tier_empire }
+					add = 50
+				}
+				if = { # No active Primary Spouse
+					limit = {
+						OR = {
+							is_married = no
+							primary_spouse ?= {
+								OR = {
+									is_imprisoned = yes
+									NOR = {
+										is_courtier_of = scope:liege
+										is_vassal_of = scope:liege
+									}
+								}
+							}
+						}
+					}
+					add = 50
+				}
+			}
+		}
+	}
+	add = court_position_debt_considerations_value
+	# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
+	if = {
+		limit = {
+			scope:liege = {
+				NOT = { employs_court_position = court_physician_court_position }
+			}
+		}
+		max = 125
+	}
+}
+
+other_four_consorts_ai_position_score_value = {
+	value = -100
+	scope:liege = {
+		if = { # Fallback when HC = 0 (strictly below NC's 750, so NC is always tried first)
+			limit = {
+				liege_high_consorts_count_value = 0
+				OR = {
+					liege_unranked_consorts_count_value >= 2
+					AND = {
+						liege_unranked_consorts_count_value >= 1
+						OR = {
+							is_married = no
+							primary_spouse ?= {
+								OR = {
+									is_imprisoned = yes
+									NOR = {
+										is_courtier_of = scope:liege
+										is_vassal_of = scope:liege
+									}
+								}
 							}
 						}
 					}
 				}
 			}
-			add = 50
+			value = 650
+			if = {
+				limit = {
+					OR = {
+						is_married = no
+						primary_spouse ?= {
+							OR = {
+								is_imprisoned = yes
+								NOR = {
+									is_courtier_of = scope:liege
+									is_vassal_of = scope:liege
+								}
+							}
+						}
+					}
+				}
+				add = 50
+			}
+		}
+		else_if = { # HC #2, #3, #4 require strict HC < IC and Ranked <= 50% (50-50 max)
+			limit = {
+				liege_high_consorts_count_value >= 1
+				liege_ic_over_hc_margin_value >= 2
+				liege_harem_unranked_margin_value >= 2
+			}
+			value = 650
+			if = { # HC #3 drops below Celestial 500 roles
+				limit = { liege_high_consorts_count_value >= 2 }
+				subtract = 175
+			}
+			if = { # HC #4 steps down further to interleave with standard court roles
+				limit = { liege_high_consorts_count_value >= 3 }
+				subtract = 175
+			}
+			if = {
+				limit = { liege_unranked_consorts_count_value >= 10 }
+				add = 50
+			}
+			if = {
+				limit = {
+					OR = {
+						is_married = no
+						primary_spouse ?= {
+							OR = {
+								is_imprisoned = yes
+								NOR = {
+									is_courtier_of = scope:liege
+									is_vassal_of = scope:liege
+								}
+							}
+						}
+					}
+				}
+				add = 50
+			}
 		}
 	}
 	add = court_position_debt_considerations_value
-}
-
-other_four_consorts_ai_position_score_value = {
-	value = 700
-	add = high_consort_shared_ai_position_score_value
+	# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
 	if = {
 		limit = {
 			scope:liege = {
-				any_consort = {
-					is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-					count > 11
-				}
+				NOT = { employs_court_position = court_physician_court_position }
 			}
 		}
-		add = 50
+		max = 125
+	}
+}
+
+imperial_concubine_ai_position_score_value = {
+	value = -100
+	scope:liege = {
+		if = { # 50-50 Moderate Pyramid gate: Ranked <= Unranked after hiring
+			limit = {
+				liege_harem_unranked_margin_value >= 2
+			}
+			value = 550
+			# Diminishing priority per filled IC (550 -> 490 -> 430 -> ... -> 70)
+			every_court_position_holder = {
+				type = imperial_concubine_court_position
+				subtract = 60
+			}
+			# Refill boost when IC <= HC (restores HC < IC promptly after NC is crowned or an IC is promoted)
+			if = {
+				limit = {
+					liege_high_consorts_count_value >= 1
+					liege_ic_over_hc_margin_value <= 0
+				}
+				add = 100
+			}
+			# Large unranked harem surplus nudges
+			if = {
+				limit = { liege_unranked_consorts_count_value >= 12 }
+				add = 50
+			}
+			if = {
+				limit = { liege_unranked_consorts_count_value >= 16 }
+				add = 50
+			}
+		}
+	}
+	add = court_position_debt_considerations_value
+	# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
+	if = {
+		limit = {
+			scope:liege = {
+				NOT = { employs_court_position = court_physician_court_position }
+			}
+		}
+		max = 125
 	}
 }
 
