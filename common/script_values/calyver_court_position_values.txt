@@ -542,6 +542,37 @@ liege_ic_over_hc_margin_value = {
 	subtract = liege_high_consorts_count_value
 }
 
+high_consort_ai_position_score_value = {
+	scope:liege = {
+		if = { # No active PS: the harem needs its head immediately
+			limit = {
+				OR = {
+					is_married = no
+					primary_spouse ?= {
+						OR = {
+							is_imprisoned = yes
+							NOR = {
+								is_courtier_of = scope:liege
+								is_vassal_of = scope:liege
+							}
+						}
+					}
+				}
+			}
+			add = 50
+		}
+	}
+	add = court_position_debt_considerations_value
+	# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
+	if = {
+		limit = {
+			scope:liege = {
+				NOT = { employs_court_position = court_physician_court_position }
+			}
+		}
+		max = 125
+	}
+}
 grand_consort_ai_position_score_value = {
 	value = -100
 	scope:liege = {
@@ -581,23 +612,6 @@ grand_consort_ai_position_score_value = {
 					add = 50
 				}
 			}
-		}
-		if = { # No active PS: the harem needs its head immediately
-			limit = {
-				OR = {
-					is_married = no
-					primary_spouse ?= {
-						OR = {
-							is_imprisoned = yes
-							NOR = {
-								is_courtier_of = scope:liege
-								is_vassal_of = scope:liege
-							}
-						}
-					}
-				}
-			}
-			add = 50
 		}
 		if = {
 			limit = { highest_held_title_tier >= tier_empire }
@@ -650,35 +664,9 @@ other_four_consorts_ai_position_score_value = {
 				add = 50
 			}
 		}
-		if = { # No active PS: the harem needs its head immediately
-			limit = {
-				OR = {
-					is_married = no
-					primary_spouse ?= {
-						OR = {
-							is_imprisoned = yes
-							NOR = {
-								is_courtier_of = scope:liege
-								is_vassal_of = scope:liege
-							}
-						}
-					}
-				}
-			}
-			add = 50
-		}
 	}
 	# Checked til here. Continue below
-	add = court_position_debt_considerations_value
-	# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
-	if = {
-		limit = {
-			scope:liege = {
-				NOT = { employs_court_position = court_physician_court_position }
-			}
-		}
-		max = 125
-	}
+	
 }
 
 imperial_concubine_ai_position_score_value = {
