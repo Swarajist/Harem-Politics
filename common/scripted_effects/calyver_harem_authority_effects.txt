@@ -1,0 +1,250 @@
+﻿## Harem Politics: authority in the harem: who holds what, month by month ##
+# The shares and what they are made of: common/script_values/calyver_harem_authority_values.txt.
+# On the ruler: var:hp_auth_head and var:hp_auth_keeper (what each holds, 0 to 100), var:hp_auth_head_char and
+# var:hp_auth_keeper_char (who), var:hp_auth_keeper_months (the Keeper's months of service).
+
+# Root = a ruler, scope:harem_liege = root, scope:harem_head = the Head of the Harem as found now (if any). Notes who
+# holds each seat, and what happens when one changes hands:
+# - the first time: each side holds its share at once (the harem was there before the reckoning)
+# - a new Head: half what her predecessor held, at least 10; the upheaval gives the Keeper 10
+# - a new Keeper: 10, his years of service starting over
+# - a seat emptied: what it held is no one's, until the other side grows into it
+calyver_harem_authority_sync_effect = {
+	random_court_position_holder = {
+		type = hp_harem_keeper_court_position
+		save_scope_as = hp_auth_keeper_now
+	}
+	if = {
+		limit = { NOT = { has_variable = hp_auth_head } }
+		set_variable = {
+			name = hp_auth_head
+			value = 0
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = hp_auth_keeper } }
+		set_variable = {
+			name = hp_auth_keeper
+			value = 0
+		}
+	}
+
+	# The first reckoning: who is there holds their share
+	if = {
+		limit = { NOT = { has_variable = hp_auth_started } }
+		set_variable = hp_auth_started
+		if = {
+			limit = { exists = scope:harem_head }
+			set_variable = {
+				name = hp_auth_head_char
+				value = scope:harem_head
+			}
+		}
+		if = {
+			limit = { exists = scope:hp_auth_keeper_now }
+			set_variable = {
+				name = hp_auth_keeper_char
+				value = scope:hp_auth_keeper_now
+			}
+			set_variable = {
+				name = hp_auth_keeper_months
+				value = 0
+			}
+		}
+		set_variable = {
+			name = hp_auth_head
+			value = hp_auth_head_target
+		}
+		set_variable = {
+			name = hp_auth_keeper
+			value = hp_auth_keeper_target
+		}
+	}
+
+	# The Keeper
+	if = {
+		limit = {
+			exists = scope:hp_auth_keeper_now
+			NOT = { var:hp_auth_keeper_char ?= { this = scope:hp_auth_keeper_now } }
+		}
+		set_variable = {
+			name = hp_auth_keeper_char
+			value = scope:hp_auth_keeper_now
+		}
+		set_variable = {
+			name = hp_auth_keeper_months
+			value = 0
+		}
+		set_variable = {
+			name = hp_auth_keeper
+			value = 10
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { exists = scope:hp_auth_keeper_now }
+			has_variable = hp_auth_keeper_char
+		}
+		remove_variable = hp_auth_keeper_char
+		remove_variable = hp_auth_keeper_months
+		set_variable = {
+			name = hp_auth_keeper
+			value = 0
+		}
+	}
+
+	# The Head
+	if = {
+		limit = {
+			exists = scope:harem_head
+			NOT = { var:hp_auth_head_char ?= { this = scope:harem_head } }
+		}
+		if = {
+			limit = { has_variable = hp_auth_head_char }
+			# She takes the place of another: half of what the other held, and the Keeper gains in the upheaval
+			set_variable = {
+				name = hp_auth_head
+				value = {
+					value = var:hp_auth_head
+					divide = 2
+					min = 10
+				}
+			}
+			if = {
+				limit = { has_variable = hp_auth_keeper_char }
+				change_variable = {
+					name = hp_auth_keeper
+					add = 10
+				}
+			}
+		}
+		else = {
+			set_variable = {
+				name = hp_auth_head
+				value = 10
+			}
+		}
+		set_variable = {
+			name = hp_auth_head_char
+			value = scope:harem_head
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { exists = scope:harem_head }
+			has_variable = hp_auth_head_char
+		}
+		remove_variable = hp_auth_head_char
+		set_variable = {
+			name = hp_auth_head
+			value = 0
+		}
+	}
+	calyver_harem_authority_fit_effect = yes
+}
+
+# Root = a ruler. What the Head and the Keeper hold never exceeds what the favorites leave them: if it does (a favorite
+# risen, a seat's gain), both give way in proportion.
+calyver_harem_authority_fit_effect = {
+	if = {
+		limit = { hp_auth_overflow > 0 }
+		set_local_variable = {
+			name = hp_auth_fit
+			value = hp_auth_fit_factor
+		}
+		set_variable = {
+			name = hp_auth_head
+			value = {
+				value = var:hp_auth_head
+				multiply = local_var:hp_auth_fit
+			}
+		}
+		set_variable = {
+			name = hp_auth_keeper
+			value = {
+				value = var:hp_auth_keeper
+				multiply = local_var:hp_auth_fit
+			}
+		}
+	}
+}
+
+# Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect). The seats are checked, the
+# Keeper's service grows, and what each side holds moves up to 2 toward its share.
+calyver_harem_authority_monthly_effect = {
+	if = {
+		limit = { calyver_harem_authority_active_trigger = yes }
+		if = {
+			limit = { exists = scope:harem_liege }
+			clear_saved_scope = harem_liege
+		}
+		save_scope_as = harem_liege
+		calyver_harem_find_head_effect = yes
+		calyver_harem_authority_sync_effect = yes
+		if = {
+			limit = { has_variable = hp_auth_keeper_months }
+			change_variable = {
+				name = hp_auth_keeper_months
+				add = 1
+			}
+		}
+		set_local_variable = {
+			name = hp_auth_step
+			value = {
+				value = hp_auth_head_target
+				subtract = hp_auth_head_hold
+				min = -2
+				max = 2
+			}
+		}
+		change_variable = {
+			name = hp_auth_head
+			add = local_var:hp_auth_step
+		}
+		set_local_variable = {
+			name = hp_auth_step
+			value = {
+				value = hp_auth_keeper_target
+				subtract = hp_auth_keeper_hold
+				min = -2
+				max = 2
+			}
+		}
+		change_variable = {
+			name = hp_auth_keeper
+			add = local_var:hp_auth_step
+		}
+		calyver_harem_authority_fit_effect = yes
+	}
+	else = {
+		calyver_harem_authority_clear_effect = yes
+	}
+}
+
+# Root = a ruler whose harem has no authority to fight over (any more): it is all forgotten.
+calyver_harem_authority_clear_effect = {
+	if = {
+		limit = { has_variable = hp_auth_started }
+		remove_variable = hp_auth_started
+	}
+	if = {
+		limit = { has_variable = hp_auth_head }
+		remove_variable = hp_auth_head
+	}
+	if = {
+		limit = { has_variable = hp_auth_keeper }
+		remove_variable = hp_auth_keeper
+	}
+	if = {
+		limit = { has_variable = hp_auth_head_char }
+		remove_variable = hp_auth_head_char
+	}
+	if = {
+		limit = { has_variable = hp_auth_keeper_char }
+		remove_variable = hp_auth_keeper_char
+	}
+	if = {
+		limit = { has_variable = hp_auth_keeper_months }
+		remove_variable = hp_auth_keeper_months
+	}
+}

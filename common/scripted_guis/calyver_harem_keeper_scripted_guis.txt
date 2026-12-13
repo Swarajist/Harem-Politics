@@ -1,20 +1,4 @@
-﻿## Harem Politics: the Harem window's household spending row ##
-
-# No Harem Keeper and nothing spent: the row asks for one
-hp_harem_spending_appoint_hint = {
-	scope = character
-	is_shown = {
-		highest_held_title_tier >= tier_duchy
-		NOT = { employs_court_position = hp_harem_keeper_court_position }
-		calyver_harem_spending_level = 0
-	}
-}
-
-# Too low a rank for a Harem Keeper
-hp_harem_spending_rank_too_low = {
-	scope = character
-	is_shown = { highest_held_title_tier < tier_duchy }
-}
+﻿## Harem Politics: the Harem window: household spending, and authority in the harem ##
 
 # Household spending is None (the Keeper's spending button shows its icon)
 hp_harem_spending_is_none = {
@@ -44,4 +28,10 @@ hp_harem_spending_is_high = {
 hp_harem_is_giant = {
 	scope = character
 	is_shown = { has_trait = giant }
+}
+
+# The harem has authority to fight over: the bar in the Harem window
+hp_harem_authority_shown = {
+	scope = character
+	is_shown = { calyver_harem_authority_active_trigger = yes }
 }

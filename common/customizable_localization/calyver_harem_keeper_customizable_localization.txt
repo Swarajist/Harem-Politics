@@ -33,3 +33,28 @@ hp_harem_upkeep_cost_localization = {
 		fallback = yes
 	}
 }
+
+# Root = a ruler. Who prevails in their harem (hp_auth_state)
+hp_harem_authority_state_localization = {
+	type = character
+	text = {
+		trigger = { hp_auth_state = 2 }
+		localization_key = HP_AUTH_STATE_HEAD_UNOPPOSED
+	}
+	text = {
+		trigger = { hp_auth_state = 1 }
+		localization_key = HP_AUTH_STATE_HEAD
+	}
+	text = {
+		trigger = { hp_auth_state = -1 }
+		localization_key = HP_AUTH_STATE_KEEPER
+	}
+	text = {
+		trigger = { hp_auth_state = -2 }
+		localization_key = HP_AUTH_STATE_KEEPER_UNOPPOSED
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_AUTH_STATE_CONTESTED
+	}
+}

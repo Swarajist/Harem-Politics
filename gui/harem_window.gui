@@ -97,61 +97,140 @@ window = {
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
 				}
 
-				### Household spending: what the household costs, and the Harem Keeper's tasks that set it
+				### Authority in the harem: the Head of the Harem's from the left, the Harem Keeper's from the right, the favorites'
+				### slices between them (calyver_harem_authority_values.txt)
 				hbox = {
-					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
+					visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) ), GetScriptedGui('hp_harem_authority_shown').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					layoutpolicy_horizontal = expanding
 					margin_top = 6
 					margin_left = 14
 					margin_right = 14
-					spacing = 4
-					datacontext = "[GetCourtPositionType( 'hp_harem_keeper_court_position' )]"
-					datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+					spacing = 8
 
 					text_single = {
-						visible = "[Not( Or( GetScriptedGui('hp_harem_spending_appoint_hint').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_harem_spending_rank_too_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
-						text = "HP_HAREM_SPENDING_LABEL"
-						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
+						text = "HP_AUTH_HEAD_LABEL"
+						tooltip = "HP_AUTH_HEAD_TT"
+						using = tooltip_ne
 						align = nobaseline
-						max_width = 220
-					}
-					text_single = {
-						visible = "[GetScriptedGui('hp_harem_spending_appoint_hint').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						text = "HP_HAREM_SPENDING_APPOINT_HINT"
-						tooltip = "HP_HAREM_KEEPER_VACANT_TT"
-						using = Font_Size_Small
-						align = nobaseline
-						max_width = 520
-					}
-					text_single = {
-						visible = "[GetScriptedGui('hp_harem_spending_rank_too_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						text = "HP_HAREM_SPENDING_RANK_TOO_LOW"
-						tooltip = "HP_HAREM_SPENDING_LABEL_TT"
-						using = Font_Size_Small
-						align = nobaseline
-						max_width = 520
+						max_width = 110
 					}
 
-					expand = {}
+					widget = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 20 }
+						tooltip = "HP_AUTH_BAR_TT"
+						using = tooltip_ne
 
-					# The Harem Keeper's tasks, shown only (they are set from the Keeper's spending button in the banner)
-					hbox = {
-						visible = "[CourtPosition.IsValid]"
-						datamodel = "[CourtPositionType.GetTasks]"
-						spacing = 4
+						background = {
+							texture = "gfx/interface/colors/black.dds"
+							alpha = 0.6
+						}
 
-						item = {
-							button_standard_small = {
-								size = { 68 25 }
-								text = "[CourtPositionTaskType.GetName]"
-								down = "[CourtPosition.IsActiveTask( CourtPositionTaskType.Self )]"
+						hbox = {
+							size = { 100% 100% }
+							margin = { 1 1 }
 
-								using = tooltip_sw
-								tooltipwidget = {
-									court_position_task_icon_tooltip_widget = {}
-								}
+							# The Head's own
+							icon = {
+								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head') ), '(int32)0' )]"
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head') )]"
+								size = { 0 0 }
+								texture = "gfx/interface/colors/white.dds"
+								color = { 0.82 0.38 0.56 1 }
+								alwaystransparent = yes
+							}
+							# The favorites siding with her
+							icon = {
+								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head_lent') ), '(int32)0' )]"
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head_lent') )]"
+								size = { 0 0 }
+								texture = "gfx/interface/colors/white.dds"
+								color = { 0.82 0.38 0.56 0.45 }
+								alwaystransparent = yes
+							}
+							# The favorites keeping their slice to themselves
+							icon = {
+								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_favorites') ), '(int32)0' )]"
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_favorites') )]"
+								size = { 0 0 }
+								texture = "gfx/interface/colors/white.dds"
+								color = { 0.79 0.65 0.36 0.75 }
+								alwaystransparent = yes
+							}
+							# No one's yet: a seat growing into its share
+							icon = {
+								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_unclaimed') ), '(int32)0' )]"
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_unclaimed') )]"
+								size = { 0 0 }
+								texture = "gfx/interface/colors/white.dds"
+								color = { 0 0 0 0 }
+								alwaystransparent = yes
+							}
+							# The favorites siding with the Keeper
+							icon = {
+								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper_lent') ), '(int32)0' )]"
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper_lent') )]"
+								size = { 0 0 }
+								texture = "gfx/interface/colors/white.dds"
+								color = { 0.36 0.62 0.78 0.45 }
+								alwaystransparent = yes
+							}
+							# The Keeper's own
+							icon = {
+								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper') ), '(int32)0' )]"
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper') )]"
+								size = { 0 0 }
+								texture = "gfx/interface/colors/white.dds"
+								color = { 0.36 0.62 0.78 1 }
+								alwaystransparent = yes
 							}
 						}
+
+						# The middle of the bar
+						icon = {
+							parentanchor = center
+							size = { 2 100% }
+							texture = "gfx/interface/colors/white.dds"
+							color = { 1 1 1 0.35 }
+							alwaystransparent = yes
+						}
+
+						icon = {
+							size = { 100% 100% }
+							texture = "gfx/interface/progressbars/progress_overlay.dds"
+							spriteType = Corneredstretched
+							spriteborder = { 2 2 }
+							alwaystransparent = yes
+						}
+
+						# Who prevails
+						text_single = {
+							parentanchor = center
+							text = "HP_AUTH_STATE_LABEL"
+							using = Font_Size_Small
+							align = center|nobaseline
+							alwaystransparent = yes
+						}
+					}
+
+					text_single = {
+						text = "HP_AUTH_KEEPER_LABEL"
+						tooltip = "HP_AUTH_KEEPER_TT"
+						using = tooltip_ne
+						align = right|nobaseline
+						max_width = 110
 					}
 				}
 

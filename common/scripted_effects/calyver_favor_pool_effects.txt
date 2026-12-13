@@ -368,6 +368,7 @@ calyver_household_monthly_effect = {
 	}
 	calyver_harem_splendor_drift_effect = yes
 	calyver_harem_upkeep_update_effect = yes
+	calyver_harem_authority_monthly_effect = yes
 }
 
 # Root = a player ruler. Splendor moves a point a month toward its target.

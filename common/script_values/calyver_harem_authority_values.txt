@@ -1,0 +1,481 @@
+﻿## Harem Politics: authority in the harem ##
+# A player's harem has 100 points of authority. The Beloved and Favored consorts take a small slice off the top; the
+# Head of the Harem and the Harem Keeper divide the rest by their standing. What each actually holds (var:hp_auth_head,
+# var:hp_auth_keeper) drifts toward that share, a little each month (calyver_harem_authority_effects.txt), so a new
+# Keeper, or a new Head, grows into the seat.
+#
+# Root = the ruler throughout. var:hp_auth_head_char and var:hp_auth_keeper_char are the Head and the Keeper as last
+# seen (calyver_harem_authority_sync_effect). Not in a Four Consorts court, which keeps its own hierarchy.
+
+### The favorites' slice ###
+# Each Beloved consort takes 6, each Favored 3, at most 15 in all. A favorite who is the friend of one side, or the
+# rival of the other, lends her slice to that side; the Head herself takes none (her favor counts in her standing).
+hp_auth_beloved_slice = 6
+hp_auth_favored_slice = 3
+hp_auth_favorites_cap = 15
+
+# The slices before the cap: all, and those lent to each side
+hp_auth_favorites_raw = {
+	value = 0
+	every_consort = {
+		limit = { calyver_harem_authority_favorite_trigger = yes }
+		if = {
+			limit = { var:favor >= beloved_consort_lower_limit }
+			add = hp_auth_beloved_slice
+		}
+		else = {
+			add = hp_auth_favored_slice
+		}
+	}
+}
+hp_auth_favorites_raw_head = {
+	value = 0
+	every_consort = {
+		limit = {
+			calyver_harem_authority_favorite_trigger = yes
+			calyver_harem_authority_leans_head_trigger = yes
+		}
+		if = {
+			limit = { var:favor >= beloved_consort_lower_limit }
+			add = hp_auth_beloved_slice
+		}
+		else = {
+			add = hp_auth_favored_slice
+		}
+	}
+}
+hp_auth_favorites_raw_keeper = {
+	value = 0
+	every_consort = {
+		limit = {
+			calyver_harem_authority_favorite_trigger = yes
+			calyver_harem_authority_leans_keeper_trigger = yes
+		}
+		if = {
+			limit = { var:favor >= beloved_consort_lower_limit }
+			add = hp_auth_beloved_slice
+		}
+		else = {
+			add = hp_auth_favored_slice
+		}
+	}
+}
+# What the cap leaves of each slice (0 to 1)
+hp_auth_favorites_scale = {
+	value = 1
+	if = {
+		limit = { hp_auth_favorites_raw > hp_auth_favorites_cap }
+		value = hp_auth_favorites_cap
+		divide = hp_auth_favorites_raw
+	}
+}
+hp_auth_favorites = {
+	value = hp_auth_favorites_raw
+	max = hp_auth_favorites_cap
+}
+hp_auth_favorites_head = {
+	value = hp_auth_favorites_raw_head
+	multiply = hp_auth_favorites_scale
+}
+hp_auth_favorites_keeper = {
+	value = hp_auth_favorites_raw_keeper
+	multiply = hp_auth_favorites_scale
+}
+hp_auth_favorites_own = {
+	value = hp_auth_favorites
+	subtract = hp_auth_favorites_head
+	subtract = hp_auth_favorites_keeper
+	min = 0
+}
+# What the Head and the Keeper divide between them
+hp_auth_remainder = {
+	value = 100
+	subtract = hp_auth_favorites
+}
+
+### The Head of the Harem's standing ###
+# Her seat: a mother or grandmother 50, a spouse of the imperial family 45, the primary spouse 35, an aunt or a sister
+# 30, another spouse or consort 25.
+hp_auth_head_seat = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_head_char }
+		value = 25
+		if = {
+			limit = {
+				var:hp_auth_head_char = {
+					OR = {
+						is_parent_of = root
+						is_grandparent_of = root
+					}
+				}
+			}
+			value = 50
+		}
+		else_if = {
+			limit = {
+				var:hp_auth_head_char = { is_spouse_of = root }
+				root.top_liege ?= { this != root }
+				var:hp_auth_head_char = {
+					any_close_family_member = { this = root.top_liege }
+				}
+			}
+			value = 45
+		}
+		else_if = {
+			limit = {
+				root.primary_spouse ?= { this = root.var:hp_auth_head_char }
+			}
+			value = 35
+		}
+		else_if = {
+			limit = {
+				var:hp_auth_head_char = {
+					OR = {
+						is_uncle_or_aunt_of = root
+						is_sibling_of = root
+					}
+				}
+			}
+			value = 30
+		}
+	}
+}
+# Her sons by the ruler, 4 each (up to 12), and 10 more for the mother of the heir
+hp_auth_head_sons = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			var:hp_auth_head_char = { is_consort_of = root }
+		}
+		var:hp_auth_head_char = {
+			every_child = {
+				limit = {
+					is_male = yes
+					is_child_of = root
+				}
+				add = 4
+			}
+		}
+		max = 12
+	}
+}
+hp_auth_head_heir = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			var:hp_auth_head_char = { is_consort_of = root }
+			root.player_heir ?= { is_child_of = root.var:hp_auth_head_char }
+		}
+		value = 10
+	}
+}
+# Her favor, if she is a consort: up to about 10
+hp_auth_head_favor = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			var:hp_auth_head_char = {
+				is_consort_of = root
+				has_variable = favor
+			}
+		}
+		value = var:hp_auth_head_char.var:favor
+		divide = 100
+	}
+}
+# Diplomacy and intrigue (a quarter, up to 10), ambition
+hp_auth_head_person = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_head_char }
+		var:hp_auth_head_char = {
+			add = {
+				value = diplomacy
+				add = intrigue
+				divide = 4
+				max = 10
+			}
+			if = {
+				limit = { has_trait = ambitious }
+				add = 3
+			}
+			if = {
+				limit = { has_trait = content }
+				add = -3
+			}
+		}
+	}
+}
+# The ruler's opinion of her, a tenth
+hp_auth_head_opinion = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_head_char }
+		value = "var:hp_auth_head_char.reverse_opinion(root)"
+		divide = 10
+	}
+}
+# A primary spouse at the head of the harem holds it only while she holds that title: with another wife within reach of
+# her favor, her seat is contested
+hp_auth_seat_contest_margin = 25
+# The favor another wife needs to contest the seat (root: the ruler, from any scope)
+hp_auth_seat_contest_floor = {
+	value = root.var:hp_auth_head_char.var:favor
+	subtract = hp_auth_seat_contest_margin
+}
+hp_auth_head_contested = {
+	value = 0
+	if = {
+		limit = { calyver_harem_authority_seat_contested_trigger = yes }
+		value = -8
+	}
+}
+hp_auth_head_standing = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_head_char }
+		value = hp_auth_head_seat
+		add = hp_auth_head_sons
+		add = hp_auth_head_heir
+		add = hp_auth_head_favor
+		add = hp_auth_head_person
+		add = hp_auth_head_opinion
+		add = hp_auth_head_contested
+		min = 1
+	}
+}
+
+### The Harem Keeper's standing ###
+# The office, by aptitude: 10, and 5 for each level above terrible
+hp_auth_keeper_office = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_keeper_char }
+		value = var:hp_auth_keeper_char.aptitude:hp_harem_keeper_court_position
+		multiply = 5
+		add = 10
+	}
+}
+# Years of service, 2 a year, up to 20
+hp_auth_keeper_service = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_keeper_char
+			has_variable = hp_auth_keeper_months
+		}
+		value = var:hp_auth_keeper_months
+		divide = 6
+		max = 20
+	}
+}
+# The purse: None 0, Low 3, Medium 6, High 10
+hp_auth_keeper_purse = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_keeper_char }
+		if = {
+			limit = { calyver_harem_spending_level = 1 }
+			value = 3
+		}
+		else_if = {
+			limit = { calyver_harem_spending_level = 2 }
+			value = 6
+		}
+		else_if = {
+			limit = { calyver_harem_spending_level = 3 }
+			value = 10
+		}
+	}
+}
+# The harem's splendor against what is expected: 2 for each level
+hp_auth_keeper_splendor = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_keeper_char }
+		value = calyver_harem_splendor_level_difference
+		multiply = 2
+	}
+}
+# A eunuch: no family of his own to serve
+hp_auth_keeper_person = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_keeper_char
+			var:hp_auth_keeper_char = { is_eunuch_trigger = yes }
+		}
+		value = 5
+	}
+}
+hp_auth_keeper_opinion = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_keeper_char }
+		value = "var:hp_auth_keeper_char.reverse_opinion(root)"
+		divide = 10
+	}
+}
+# A divided harem needs a steady hand: the Head's contested seat is the Keeper's opening
+hp_auth_keeper_disorder = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_keeper_char
+			calyver_harem_authority_seat_contested_trigger = yes
+		}
+		value = 4
+	}
+}
+hp_auth_keeper_standing = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_keeper_char }
+		value = hp_auth_keeper_office
+		add = hp_auth_keeper_service
+		add = hp_auth_keeper_purse
+		add = hp_auth_keeper_splendor
+		add = hp_auth_keeper_person
+		add = hp_auth_keeper_opinion
+		add = hp_auth_keeper_disorder
+		min = 1
+	}
+}
+
+### Shares ###
+# What each would hold if nothing had changed in a while: the remainder, divided by standing
+hp_auth_head_target = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_head_char }
+		value = hp_auth_remainder
+		multiply = hp_auth_head_standing
+		divide = {
+			value = hp_auth_head_standing
+			add = hp_auth_keeper_standing
+		}
+	}
+}
+hp_auth_keeper_target = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_keeper_char }
+		value = hp_auth_remainder
+		multiply = hp_auth_keeper_standing
+		divide = {
+			value = hp_auth_head_standing
+			add = hp_auth_keeper_standing
+		}
+	}
+}
+# What each holds now, and with the slices lent to them
+hp_auth_head_hold = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_auth_head }
+		value = var:hp_auth_head
+	}
+}
+hp_auth_keeper_hold = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_auth_keeper }
+		value = var:hp_auth_keeper
+	}
+}
+hp_auth_head_effective = {
+	value = hp_auth_head_hold
+	add = hp_auth_favorites_head
+}
+hp_auth_keeper_effective = {
+	value = hp_auth_keeper_hold
+	add = hp_auth_favorites_keeper
+}
+# How far the two holds exceed what the favorites leave them, and the share of each they keep to fit (an overflow
+# means their sum is positive)
+hp_auth_overflow = {
+	value = hp_auth_head_hold
+	add = hp_auth_keeper_hold
+	subtract = hp_auth_remainder
+}
+hp_auth_fit_factor = {
+	value = hp_auth_remainder
+	divide = {
+		value = hp_auth_head_hold
+		add = hp_auth_keeper_hold
+	}
+	min = 0
+	max = 1
+}
+# Authority no one holds yet: a seat newly filled, still growing into its share
+hp_auth_unclaimed = {
+	value = hp_auth_remainder
+	subtract = hp_auth_head_hold
+	subtract = hp_auth_keeper_hold
+	min = 0
+}
+
+### Who prevails ###
+# 2 the Head unopposed (no Keeper), 1 the Head ascendant, 0 contested, -1 the Keeper ascendant, -2 the Keeper unopposed
+# (no Head); a gap of 20 makes one side ascendant
+hp_auth_ascendancy_gap = 20
+hp_auth_ascendancy_gap_negative = -20
+hp_auth_gap = {
+	value = hp_auth_head_effective
+	subtract = hp_auth_keeper_effective
+}
+hp_auth_state = {
+	value = 0
+	if = {
+		limit = { NOT = { exists = var:hp_auth_keeper_char } }
+		value = 2
+	}
+	else_if = {
+		limit = { NOT = { exists = var:hp_auth_head_char } }
+		value = -2
+	}
+	else_if = {
+		limit = { hp_auth_gap >= hp_auth_ascendancy_gap }
+		value = 1
+	}
+	else_if = {
+		limit = { hp_auth_gap <= hp_auth_ascendancy_gap_negative }
+		value = -1
+	}
+}
+
+### The Harem window's bar: each part in tenths of a point (the bar's segments stretch by these) ###
+hp_auth_bar_head = {
+	value = hp_auth_head_hold
+	multiply = 10
+	round = yes
+}
+hp_auth_bar_head_lent = {
+	value = hp_auth_favorites_head
+	multiply = 10
+	round = yes
+}
+hp_auth_bar_favorites = {
+	value = hp_auth_favorites_own
+	multiply = 10
+	round = yes
+}
+hp_auth_bar_unclaimed = {
+	value = hp_auth_unclaimed
+	multiply = 10
+	round = yes
+}
+hp_auth_bar_keeper_lent = {
+	value = hp_auth_favorites_keeper
+	multiply = 10
+	round = yes
+}
+hp_auth_bar_keeper = {
+	value = hp_auth_keeper_hold
+	multiply = 10
+	round = yes
+}

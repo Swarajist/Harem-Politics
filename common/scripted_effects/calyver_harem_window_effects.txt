@@ -79,70 +79,10 @@
 	}
 }
 
-calyver_update_harem_list_effect = {
-	if = {
-		limit = {
-			exists = scope:harem_liege
-		}
-		clear_saved_scope = harem_liege
-	}
-
-	save_scope_as = harem_liege
-
-	#Clear the lists
-	clear_variable_list = harem_head_list
-	clear_variable_list = harem_primary_spouse_list
-	clear_variable_list = harem_top_four_consort_list
-	clear_variable_list = harem_sifei_slots_list
-	clear_variable_list = harem_nine_concubines_slots_list
-	clear_variable_list = harem_top_two_consort_list
-	clear_variable_list = harem_top_three_consort_list
-	clear_variable_list = harem_consort_list
-	#Remove character variables
-	if = {
-		limit = {
-			has_variable = grand_consort_char
-		}
-		remove_variable = grand_consort_char
-	}
-	if = {
-		limit = {
-			has_variable = pure_consort_char
-		}
-		remove_variable = pure_consort_char
-	}
-	if = {
-		limit = {
-			has_variable = virtuous_consort_char
-		}
-		remove_variable = virtuous_consort_char
-	}
-	if = {
-		limit = {
-			has_variable = worthy_consort_char
-		}
-		remove_variable = worthy_consort_char
-	}
-	if = {
-		limit = {
-			has_variable = can_have_four_consorts
-		}
-		remove_variable = can_have_four_consorts
-	}
-	if = {
-		limit = {
-			has_variable = can_have_nine_concubines
-		}
-		remove_variable = can_have_nine_concubines
-	}
-	#Remove variables
-	if = { #Can't visit the harem
-		limit = {
-			has_variable = cant_visit_harem
-		}
-		remove_variable = cant_visit_harem
-	}
-
+# Root = a ruler, scope:harem_liege saved. Gathers the harem's members (temporary list harem_members_list: up to five
+# relatives at court, then the active consorts) and finds its Head among them (scope:harem_head, if any). Used by the
+# Harem window and by the harem's authority (calyver_harem_authority_effects.txt).
+calyver_harem_find_head_effect = {
 	# Add active non-consort relatives (courtiers)
 	if = {
 		limit = {
@@ -263,12 +203,87 @@ calyver_update_harem_list_effect = {
 		max = 1
 		min = 0
 		save_scope_as = harem_head
+	}
+}
+
+calyver_update_harem_list_effect = {
+	if = {
+		limit = {
+			exists = scope:harem_liege
+		}
+		clear_saved_scope = harem_liege
+	}
+
+	save_scope_as = harem_liege
+
+	#Clear the lists
+	clear_variable_list = harem_head_list
+	clear_variable_list = harem_primary_spouse_list
+	clear_variable_list = harem_top_four_consort_list
+	clear_variable_list = harem_sifei_slots_list
+	clear_variable_list = harem_nine_concubines_slots_list
+	clear_variable_list = harem_top_two_consort_list
+	clear_variable_list = harem_top_three_consort_list
+	clear_variable_list = harem_consort_list
+	#Remove character variables
+	if = {
+		limit = {
+			has_variable = grand_consort_char
+		}
+		remove_variable = grand_consort_char
+	}
+	if = {
+		limit = {
+			has_variable = pure_consort_char
+		}
+		remove_variable = pure_consort_char
+	}
+	if = {
+		limit = {
+			has_variable = virtuous_consort_char
+		}
+		remove_variable = virtuous_consort_char
+	}
+	if = {
+		limit = {
+			has_variable = worthy_consort_char
+		}
+		remove_variable = worthy_consort_char
+	}
+	if = {
+		limit = {
+			has_variable = can_have_four_consorts
+		}
+		remove_variable = can_have_four_consorts
+	}
+	if = {
+		limit = {
+			has_variable = can_have_nine_concubines
+		}
+		remove_variable = can_have_nine_concubines
+	}
+	#Remove variables
+	if = { #Can't visit the harem
+		limit = {
+			has_variable = cant_visit_harem
+		}
+		remove_variable = cant_visit_harem
+	}
+
+	# The harem's members, and its Head (scope:harem_head)
+	calyver_harem_find_head_effect = yes
+	scope:harem_head ?= {
 		scope:harem_liege = {
 			add_to_variable_list = {
 				name = harem_head_list
-				target = scope:harem_head
+				target = prev
 			}
 		}
+	}
+	# Authority in the harem: the seats as they are now (the bar in the banner)
+	if = {
+		limit = { calyver_harem_authority_active_trigger = yes }
+		calyver_harem_authority_sync_effect = yes
 	}
 
 	# Tier 2: Senior Harem Members
