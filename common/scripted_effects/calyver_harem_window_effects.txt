@@ -218,6 +218,16 @@ calyver_update_harem_list_effect = {
 
 	save_scope_as = harem_liege
 
+	# Favor is held in a living partner's harem: a widow, or one who is no one's consort, keeps none
+	every_courtier = {
+		limit = {
+			has_variable = favor
+			is_married = no
+			is_concubine = no
+		}
+		calyver_clear_favor_effect = yes
+	}
+
 	#Clear the lists
 	clear_variable_list = harem_head_list
 	clear_variable_list = harem_primary_spouse_list

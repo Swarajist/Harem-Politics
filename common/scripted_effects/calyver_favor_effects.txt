@@ -1340,3 +1340,22 @@ calyver_sync_neutral_consort_modifier_effect = {
 		}
 	}
 }
+
+# A consort whose partner has died, or who is no one's consort any more: favor is a standing in a living partner's
+# harem, so she keeps none of it, nor the modifiers that show it
+calyver_clear_favor_effect = {
+	if = {
+		limit = { has_variable = favor }
+		remove_variable = favor
+	}
+	if = {
+		limit = { has_variable = hp_favor_claim }
+		remove_variable = hp_favor_claim
+	}
+	if = {
+		limit = { has_character_modifier = favor_boost_modifier }
+		remove_character_modifier = favor_boost_modifier
+	}
+	clear_positive_consort_modifiers_effect = yes
+	clear_negative_consort_modifiers_effect = yes
+}
