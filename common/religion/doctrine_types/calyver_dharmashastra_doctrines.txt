@@ -9,7 +9,7 @@
 
 hp_special_doctrine_dharmashastra = {
 	doctrine_group_type = hp_dharmashastra
-	icon = "special_doctrine_default"
+	icon = "hp_dharmashastra"
 
 	parameters = {
 		hp_dharmashastra_no_lowborn_spouse
@@ -23,7 +23,7 @@ hp_special_doctrine_dharmashastra = {
 # them at once, and none envied another (Bhagavata Purana 10.69).
 hp_special_doctrine_dharmashastra_krishnaism = {
 	doctrine_group_type = hp_dharmashastra
-	icon = "special_doctrine_default"
+	icon = "hp_dharmashastra"
 
 	parameters = {
 		hp_dharmashastra_no_lowborn_spouse
