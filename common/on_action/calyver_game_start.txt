@@ -19,7 +19,6 @@ calyver_game_start_all_on_actions = {
 calyver_set_doctrines = {
 	effect = {
 		every_religion_global = {
-			save_temporary_scope_as = current_religion
 			every_faith = {
 				every_faith_rite = {
 					# Harem doctrines
@@ -193,9 +192,9 @@ calyver_set_doctrines = {
 							limit = {
 								OR = {
 									rite_has_doctrine = doctrine_consanguinity_unrestricted
-									scope:current_religion = religion:tengrism_religion
-									scope:current_religion = religion:magyar_religion
-									scope:current_religion = religion:siberian_religion
+									faith.religion = religion:tengrism_religion
+									faith.religion = religion:magyar_religion
+									faith.religion = religion:siberian_religion
 								}
 							}
 							add_rite_doctrine = doctrine_affinity_unrestricted
@@ -203,8 +202,8 @@ calyver_set_doctrines = {
 						else_if = {
 							limit = {
 								OR = {
-									scope:current_religion = religion:christianity_religion
-									scope:current_religion = religion:dualism_religion
+									faith.religion = religion:christianity_religion
+									faith.religion = religion:dualism_religion
 								}
 							}
 							add_rite_doctrine = doctrine_affinity_strict
@@ -212,14 +211,14 @@ calyver_set_doctrines = {
 						else_if = {
 							limit = {
 								OR = {
-									scope:current_religion = religion:islam_religion
-									scope:current_religion = religion:judaism_religion
-									scope:current_religion = religion:yazidi_religion
-									scope:current_religion = religion:confucianism_religion
-									scope:current_religion = religion:taoism_religion
-									scope:current_religion = religion:buddhism_religion
-									scope:current_religion = religion:hinduism_religion
-									scope:current_religion = religion:jainism_religion
+									faith.religion = religion:islam_religion
+									faith.religion = religion:judaism_religion
+									faith.religion = religion:yazidi_religion
+									faith.religion = religion:confucianism_religion
+									faith.religion = religion:taoism_religion
+									faith.religion = religion:buddhism_religion
+									faith.religion = religion:hinduism_religion
+									faith.religion = religion:jainism_religion
 								}
 							}
 							add_rite_doctrine = doctrine_affinity_vertical
@@ -227,9 +226,9 @@ calyver_set_doctrines = {
 						else_if = {
 							limit = {
 								OR = {
-									scope:current_religion = religion:shintoism_religion
-									scope:current_religion = religion:utaki_religion
-									scope:current_religion = religion:kamuyism_religion
+									faith.religion = religion:shintoism_religion
+									faith.religion = religion:utaki_religion
+									faith.religion = religion:kamuyism_religion
 								}
 							}
 							add_rite_doctrine = doctrine_affinity_direct
