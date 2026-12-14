@@ -2,14 +2,20 @@
 ## Affinity Helper Triggers ##
 ##############################
 
-# Direct lineal blood relations (parent, child, grandparent, grandchild)
+# Direct lineal blood relations (ancestors and descendants up to 4 generations)
 calyver_is_direct_lineal_blood_of_trigger = {
+	save_temporary_scope_as = direct_lineal_check
 	OR = {
-		is_parent_of = $CHARACTER$
-		is_child_of = $CHARACTER$
-		is_grandparent_of = $CHARACTER$
-		is_grandchild_of = $CHARACTER$
-		any_ancestor = { this = $CHARACTER$ }
+		any_ancestor = {
+			even_if_dead = yes
+			this = $CHARACTER$
+		}
+		$CHARACTER$ = {
+			any_ancestor = {
+				even_if_dead = yes
+				this = scope:direct_lineal_check
+			}
+		}
 	}
 }
 
@@ -77,30 +83,44 @@ calyver_any_consort_is_avunculate_blood_of_trigger = {
 	}
 }
 
+# Current scope is not a parent of CHILD and is a sibling of TARGET
+calyver_is_step_parent_sibling_of_trigger = {
+	NOT = { is_parent_of = $CHILD$ }
+	is_sibling_of = $TARGET$
+}
+
 # Current or former consort of current scope (a parent of CHILD) is a step-parent of CHILD and a sibling of TARGET
 calyver_any_consort_is_step_parent_sibling_of_trigger = {
 	OR = {
 		AND = {
 			is_alive = yes
 			any_consort = {
-				NOT = { is_parent_of = $CHILD$ }
-				is_sibling_of = $TARGET$
+				calyver_is_step_parent_sibling_of_trigger = {
+					CHILD = $CHILD$
+					TARGET = $TARGET$
+				}
 			}
 		}
 		any_former_spouse = {
 			even_if_dead = yes
-			NOT = { is_parent_of = $CHILD$ }
-			is_sibling_of = $TARGET$
+			calyver_is_step_parent_sibling_of_trigger = {
+				CHILD = $CHILD$
+				TARGET = $TARGET$
+			}
 		}
 		any_former_concubine = {
 			even_if_dead = yes
-			NOT = { is_parent_of = $CHILD$ }
-			is_sibling_of = $TARGET$
+			calyver_is_step_parent_sibling_of_trigger = {
+				CHILD = $CHILD$
+				TARGET = $TARGET$
+			}
 		}
 		any_former_concubinist = {
 			even_if_dead = yes
-			NOT = { is_parent_of = $CHILD$ }
-			is_sibling_of = $TARGET$
+			calyver_is_step_parent_sibling_of_trigger = {
+				CHILD = $CHILD$
+				TARGET = $TARGET$
+			}
 		}
 	}
 }
@@ -153,30 +173,44 @@ calyver_any_consort_is_sibling_of_trigger = {
 	}
 }
 
+# Current scope is a parent of TARGET and not a parent of CHILD
+calyver_is_step_sibling_parent_trigger = {
+	is_parent_of = $TARGET$
+	NOT = { is_parent_of = $CHILD$ }
+}
+
 # Current or former consort of current scope (a parent of CHILD) is a parent of TARGET and not a parent of CHILD
 calyver_any_consort_is_step_sibling_parent_trigger = {
 	OR = {
 		AND = {
 			is_alive = yes
 			any_consort = {
-				is_parent_of = $TARGET$
-				NOT = { is_parent_of = $CHILD$ }
+				calyver_is_step_sibling_parent_trigger = {
+					CHILD = $CHILD$
+					TARGET = $TARGET$
+				}
 			}
 		}
 		any_former_spouse = {
 			even_if_dead = yes
-			is_parent_of = $TARGET$
-			NOT = { is_parent_of = $CHILD$ }
+			calyver_is_step_sibling_parent_trigger = {
+				CHILD = $CHILD$
+				TARGET = $TARGET$
+			}
 		}
 		any_former_concubine = {
 			even_if_dead = yes
-			is_parent_of = $TARGET$
-			NOT = { is_parent_of = $CHILD$ }
+			calyver_is_step_sibling_parent_trigger = {
+				CHILD = $CHILD$
+				TARGET = $TARGET$
+			}
 		}
 		any_former_concubinist = {
 			even_if_dead = yes
-			is_parent_of = $TARGET$
-			NOT = { is_parent_of = $CHILD$ }
+			calyver_is_step_sibling_parent_trigger = {
+				CHILD = $CHILD$
+				TARGET = $TARGET$
+			}
 		}
 	}
 }
