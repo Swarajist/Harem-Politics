@@ -68,7 +68,7 @@
  doctrine_parameter_affinity_vertical_marriage: "Marriage with siblings-in-law, siblings' current or former consorts, and step-siblings is allowed; vertical affinity relations remain forbidden and [incestuous|E]"
 
  doctrine_affinity_direct_name: "Direct Lineal Taboo"
- doctrine_affinity_direct_descriptive_name: "Direct Lineal Affinity Only"
+ doctrine_affinity_direct_descriptive_name: "$doctrine_affinity_direct_name$"
  doctrine_affinity_direct_desc: "Only those standing directly in the place of parent, child, or their spouses are barred from one's bed; collateral relations by marriage carry no blood taboo."
  doctrine_parameter_affinity_direct_marriage: "Only direct lineal affinity (step-parents, step-grandparents, step-children, step-grandchildren, and direct lineal in-laws) is forbidden and considered [incestuous|E]"
 
