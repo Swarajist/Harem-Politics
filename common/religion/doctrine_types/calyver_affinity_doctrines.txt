@@ -14,6 +14,10 @@ doctrine_affinity_strict = {
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_vertical }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
 			limit = { rite_has_doctrine = doctrine_affinity_direct }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
@@ -43,6 +47,14 @@ doctrine_affinity_vertical = {
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_strict }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_direct }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
 			limit = { rite_has_doctrine = doctrine_affinity_unrestricted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
@@ -70,6 +82,14 @@ doctrine_affinity_direct = {
 			limit = { rite_has_doctrine = doctrine_affinity_strict }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_vertical }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_unrestricted }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
 	}
 
 	parameters = {
@@ -88,6 +108,10 @@ doctrine_affinity_unrestricted = {
 		if = {
 			limit = { rite_has_doctrine = doctrine_affinity_unrestricted }
 			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_direct }
+			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
 			limit = { rite_has_doctrine = doctrine_affinity_vertical }

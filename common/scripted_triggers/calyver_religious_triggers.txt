@@ -9,6 +9,7 @@ calyver_is_direct_lineal_blood_of_trigger = {
 		is_child_of = $CHARACTER$
 		is_grandparent_of = $CHARACTER$
 		is_grandchild_of = $CHARACTER$
+		any_ancestor = { this = $CHARACTER$ }
 	}
 }
 
@@ -36,37 +37,41 @@ calyver_any_consort_is_direct_lineal_blood_of_trigger = {
 	}
 }
 
+# Avunculate blood relations (aunt/uncle or nibling)
+calyver_is_avunculate_blood_of_trigger = {
+	OR = {
+		is_uncle_or_aunt_of = $CHARACTER$
+		is_nibling_of = $CHARACTER$
+	}
+}
+
 # Current or former consort of current scope is an aunt/uncle or nibling of TARGET
 calyver_any_consort_is_avunculate_blood_of_trigger = {
 	OR = {
 		AND = {
 			is_alive = yes
 			any_consort = {
-				OR = {
-					is_uncle_or_aunt_of = $TARGET$
-					is_nibling_of = $TARGET$
+				calyver_is_avunculate_blood_of_trigger = {
+					CHARACTER = $TARGET$
 				}
 			}
 		}
 		any_former_spouse = {
 			even_if_dead = yes
-			OR = {
-				is_uncle_or_aunt_of = $TARGET$
-				is_nibling_of = $TARGET$
+			calyver_is_avunculate_blood_of_trigger = {
+				CHARACTER = $TARGET$
 			}
 		}
 		any_former_concubine = {
 			even_if_dead = yes
-			OR = {
-				is_uncle_or_aunt_of = $TARGET$
-				is_nibling_of = $TARGET$
+			calyver_is_avunculate_blood_of_trigger = {
+				CHARACTER = $TARGET$
 			}
 		}
 		any_former_concubinist = {
 			even_if_dead = yes
-			OR = {
-				is_uncle_or_aunt_of = $TARGET$
-				is_nibling_of = $TARGET$
+			calyver_is_avunculate_blood_of_trigger = {
+				CHARACTER = $TARGET$
 			}
 		}
 	}
