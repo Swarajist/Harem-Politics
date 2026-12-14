@@ -321,7 +321,7 @@ calyver_has_horizontal_affinity_trigger = {
 		}
 	}
 }
-# Checked til here. Continue below
+
 #############################
 ## Vanilla Overrides       ##
 #############################
@@ -356,6 +356,7 @@ relation_with_character_is_incestuous_in_rite_trigger = {
 		}
 		#doctrine_consanguinity_unrestricted; all forms of incest is acceptable
 
+		# Harem Politics #
 		# Affinity restrictions
 		AND = {
 			$RITE$ = { rite_has_parameter = affinity_direct_lineal_forbidden }
@@ -371,7 +372,7 @@ relation_with_character_is_incestuous_in_rite_trigger = {
 		}
 	}
 }
-
+# Checked til here. Continue below
 trait_is_criminal_in_rite_trigger = {
 	OR = {
 		#KINSLAYER
