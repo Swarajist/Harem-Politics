@@ -17,7 +17,7 @@ calyver_favor_system = {
 		harem_politics tweaks
 	}
 
-	default = consort_favor_bimonthly_on
+	default = consort_favor_monthly_on
 	consort_favor_off = {
 	
 	}

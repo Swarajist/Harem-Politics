@@ -1538,8 +1538,7 @@ favor_points_additions = {
 		limit = {
 			root = {
 				has_character_modifier = mothered_many_children_modifier
-				any_child = {
-					even_if_dead = yes
+				any_child = { # a living child with him: the dead give no favor
 					is_child_of = scope:harem_liege
 					count > 0
 				}
