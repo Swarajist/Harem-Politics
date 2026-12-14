@@ -2,20 +2,13 @@
 ## Affinity Helper Triggers ##
 ##############################
 
-# Direct lineal blood relations (ancestors and descendants up to 4 generations)
+# Direct lineal blood relations (parent, child, grandparent, grandchild)
 calyver_is_direct_lineal_blood_of_trigger = {
-	save_temporary_scope_as = direct_lineal_check
 	OR = {
-		any_ancestor = {
-			even_if_dead = yes
-			this = $CHARACTER$
-		}
-		$CHARACTER$ = {
-			any_ancestor = {
-				even_if_dead = yes
-				this = scope:direct_lineal_check
-			}
-		}
+		is_parent_of = $CHARACTER$
+		is_child_of = $CHARACTER$
+		is_grandparent_of = $CHARACTER$
+		is_grandchild_of = $CHARACTER$
 	}
 }
 
@@ -83,9 +76,12 @@ calyver_any_consort_is_avunculate_blood_of_trigger = {
 	}
 }
 
-# Current scope is not a parent of CHILD and is a sibling of TARGET
+# Current scope is not a parent or grandparent of CHILD and is a sibling of TARGET
 calyver_is_step_parent_sibling_of_trigger = {
-	NOT = { is_parent_of = $CHILD$ }
+	NOR = {
+		is_parent_of = $CHILD$
+		is_grandparent_of = $CHILD$
+	}
 	is_sibling_of = $TARGET$
 }
 
@@ -243,6 +239,8 @@ calyver_has_avunculate_affinity_trigger = {
 		is_nibling_of = scope:affinity_char_2
 		is_parent_of = scope:affinity_char_2
 		is_child_of = scope:affinity_char_2
+		is_grandparent_of = scope:affinity_char_2
+		is_grandchild_of = scope:affinity_char_2
 	}
 	OR = {
 		# Piblings-in-law / piblings' (former) consorts & symmetric niblings-in-law
@@ -250,20 +248,38 @@ calyver_has_avunculate_affinity_trigger = {
 		scope:affinity_char_2 = {
 			calyver_any_consort_is_avunculate_blood_of_trigger = { TARGET = scope:affinity_char_1 }
 		}
-		# Step-parents' siblings & symmetric siblings' step-children
+		# Step-parents' & step-grandparents' siblings & symmetric siblings' step-children/step-grandchildren
 		any_parent = {
 			even_if_dead = yes
-			calyver_any_consort_is_step_parent_sibling_of_trigger = {
-				CHILD = scope:affinity_char_1
-				TARGET = scope:affinity_char_2
+			OR = {
+				calyver_any_consort_is_step_parent_sibling_of_trigger = {
+					CHILD = scope:affinity_char_1
+					TARGET = scope:affinity_char_2
+				}
+				any_parent = {
+					even_if_dead = yes
+					calyver_any_consort_is_step_parent_sibling_of_trigger = {
+						CHILD = scope:affinity_char_1
+						TARGET = scope:affinity_char_2
+					}
+				}
 			}
 		}
 		scope:affinity_char_2 = {
 			any_parent = {
 				even_if_dead = yes
-				calyver_any_consort_is_step_parent_sibling_of_trigger = {
-					CHILD = scope:affinity_char_2
-					TARGET = scope:affinity_char_1
+				OR = {
+					calyver_any_consort_is_step_parent_sibling_of_trigger = {
+						CHILD = scope:affinity_char_2
+						TARGET = scope:affinity_char_1
+					}
+					any_parent = {
+						even_if_dead = yes
+						calyver_any_consort_is_step_parent_sibling_of_trigger = {
+							CHILD = scope:affinity_char_2
+							TARGET = scope:affinity_char_1
+						}
+					}
 				}
 			}
 		}
@@ -305,7 +321,7 @@ calyver_has_horizontal_affinity_trigger = {
 		}
 	}
 }
-
+# Checked til here. Continue below
 #############################
 ## Vanilla Overrides       ##
 #############################
