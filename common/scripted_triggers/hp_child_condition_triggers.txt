@@ -1,0 +1,61 @@
+﻿## Harem Politics: childhood conditions (hp_child_condition_effects.txt) ##
+
+# Root = a character; scope:hp_cond_child = a child. A living half-sibling of theirs under 16 at the same court (a
+# child of the same ruler by another parent).
+hp_child_cond_half_sibling_trigger = {
+	is_alive = yes
+	is_adult = no
+	NOT = { this = scope:hp_cond_child }
+	court_owner ?= scope:hp_cond_child.court_owner
+	NOT = { hp_child_cond_full_sibling_trigger = yes }
+}
+
+# Root = a character; scope:hp_cond_child = a child. They share both parents with the child (an unknown parent never
+# matches, so no full sibling is found through one).
+hp_child_cond_full_sibling_trigger = {
+	exists = scope:hp_cond_child.mother
+	exists = scope:hp_cond_child.father
+	is_child_of = scope:hp_cond_child.mother
+	is_child_of = scope:hp_cond_child.father
+}
+
+# Root = scope:hp_cond_child. Teased or Bullied needs a bully: one they have, or a half-sibling who could be.
+hp_child_cond_bully_possible_trigger = {
+	OR = {
+		any_relation = { type = bully }
+		court_owner ?= {
+			any_child = {
+				hp_child_cond_half_sibling_trigger = yes
+				scope:hp_cond_child = { can_set_relation_bully_trigger = { CHARACTER = prev } }
+			}
+		}
+	}
+}
+
+# Root = a character; scope:hp_cond_child = someone just come of age. A half-sibling at court, 12 or older, who could
+# become their rival.
+hp_child_rival_candidate_trigger = {
+	is_alive = yes
+	age >= 12
+	NOT = { this = scope:hp_cond_child }
+	court_owner ?= scope:hp_cond_child.court_owner
+	NOT = { hp_child_cond_full_sibling_trigger = yes }
+	scope:hp_cond_child = { can_set_relation_rival_if_adult_trigger = { CHARACTER = prev } }
+}
+
+# Root = a courtier or guest; scope:hp_cond_child = someone just come of age. A companion of their own age at court.
+hp_child_friend_candidate_trigger = {
+	is_alive = yes
+	age >= 12
+	age <= { value = scope:hp_cond_child.age add = 4 }
+	NOT = { this = scope:hp_cond_child }
+	scope:hp_cond_child = { can_set_relation_friend_trigger = { CHARACTER = prev } }
+}
+
+# Root = a child inside vanilla's education roll. A harem child whose birthday left them a schooling chance
+# (var:hp_edu_chance), still at their parent's court.
+hp_child_edu_weight_trigger = {
+	has_variable = hp_edu_chance
+	exists = court_owner
+	is_child_of = court_owner
+}

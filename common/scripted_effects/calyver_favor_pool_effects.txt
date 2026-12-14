@@ -21,23 +21,17 @@ calyver_harem_upkeep_update_effect = {
 	calyver_harem_splendor_update_effect = yes
 }
 
-# Root = a player ruler whose harem is under the favor system, at its favor update. Fixes this update's pool from the
-# claims their consorts made at the last one.
-calyver_favor_pool_setup_effect = {
-	set_variable = {
-		name = hp_favor_pool_floor
-		value = calyver_favor_pool_floor_value
-	}
-	set_variable = {
-		name = hp_favor_pool_share
-		value = calyver_favor_pool_share_value
-	}
-}
-
-# Root = a ruler that is no longer a player's. Drops the pool and the upkeep.
+# Root = a ruler that is no longer a player's. Drops the upkeep and splendor (the favor sources' own state is dropped by
+# hp_favor_clear_player_state_effect).
 calyver_favor_pool_clear_effect = {
-	remove_variable = hp_favor_pool_floor
-	remove_variable = hp_favor_pool_share
+	if = {
+		limit = { has_variable = hp_favor_pool_floor }
+		remove_variable = hp_favor_pool_floor
+	}
+	if = {
+		limit = { has_variable = hp_favor_pool_share }
+		remove_variable = hp_favor_pool_share
+	}
 	if = {
 		limit = { has_character_modifier = hp_harem_upkeep_modifier }
 		remove_character_modifier = hp_harem_upkeep_modifier
@@ -49,9 +43,9 @@ calyver_favor_pool_clear_effect = {
 	remove_variable = hp_harem_splendor_difference
 }
 
-# Root = a ruler. Puts household spending at $LEVEL$ (0 None, 1 Low, 2 Medium, 3 High). It takes effect at once: the
-# upkeep, this update's favor pool, and the consorts' reaction (gratitude for a raise, resentment for a cut, each
-# replacing the other).
+# Root = a ruler. Puts household spending at $LEVEL$ (0 None, 1 Low, 2 Medium, 3 High, 4 Lavish). It takes effect at
+# once: the upkeep (the pot follows at the next favor update), and the consorts' reaction (gratitude for a raise,
+# resentment for a cut, each replacing the other).
 calyver_harem_apply_spending_effect = {
 	if = { # The level already set changes nothing
 		limit = { NOT = { calyver_harem_spending_level = $LEVEL$ } }
@@ -64,10 +58,6 @@ calyver_harem_apply_spending_effect = {
 			value = $LEVEL$
 		}
 		calyver_harem_upkeep_update_effect = yes
-		if = {
-			limit = { has_variable = hp_favor_pool_share }
-			calyver_favor_pool_setup_effect = yes
-		}
 		if = {
 			limit = { scope:hp_old_spending < $LEVEL$ }
 			every_consort = {

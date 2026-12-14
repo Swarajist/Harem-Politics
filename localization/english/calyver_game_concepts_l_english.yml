@@ -18,7 +18,7 @@
  game_concept_consort: "Consort"
  
  game_concept_consort_favor: "Favor"
- game_concept_consort_favor_desc: "Favor represents a ruler's affection for their consorts.\n\nConsorts with high favor enjoy increased influence in the [harem|E] and [fertility|E] bonuses.\n\nThe Levels are:\n$EFFECT_LIST_BULLET$[forgotten|E]\n$EFFECT_LIST_BULLET$[unfavored|E]\n$EFFECT_LIST_BULLET$[consort_favor_neutral|E]\n$EFFECT_LIST_BULLET$[favorite|E]\n$EFFECT_LIST_BULLET$[beloved|E]"
+ game_concept_consort_favor_desc: "Favor represents a ruler's affection for their consorts. It has sources: each month the consorts claim shares of the harem's pot, made of a base and the household's spending (with their children's stakes), and what each earns settles toward twenty months of her income. Your regard for her adds to it, and nights together, gifts and events add favor that fades on its own.\n\nConsorts with high favor enjoy increased influence in the [harem|E] and [fertility|E] bonuses.\n\nThe Levels are:\n$EFFECT_LIST_BULLET$[forgotten|E]\n$EFFECT_LIST_BULLET$[unfavored|E]\n$EFFECT_LIST_BULLET$[consort_favor_neutral|E]\n$EFFECT_LIST_BULLET$[favorite|E]\n$EFFECT_LIST_BULLET$[beloved|E]"
  
  game_concept_forgotten: "Forgotten"
  game_concept_forgotten_desc: "Forgotten consorts are abandoned by their liege and are ignored by their servants. They live in the worst conditions in the [harem|E] and face great difficulty regaining [favor|E]."

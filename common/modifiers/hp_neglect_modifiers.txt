@@ -1,0 +1,51 @@
+﻿## Harem Politics: neglect of concubines at Unfavored and Forgotten (docs/favor-redesign-spec.md section 10) ##
+# Rolled by hp_neglect_update_effect; all end when she is back at Neutral. No fertility here: the tiers lower it already.
+
+hp_neglect_threadbare_modifier = {
+	icon = goods_negative
+	attraction_opinion = -10
+}
+hp_neglect_quarters_modifier = {
+	icon = stress_negative
+	health = -0.25
+	stress_gain_mult = 0.15
+}
+hp_neglect_underfed_modifier = {
+	icon = food_negative
+	health = -0.25
+}
+hp_neglect_unattended_modifier = {
+	icon = stewardship_negative
+	diplomacy = -1
+	stewardship = -1
+}
+hp_neglect_mocked_modifier = {
+	icon = intrigue_positive
+	intrigue = 2
+	stress_gain_mult = 0.1
+	general_opinion = -5
+}
+hp_neglect_malnourished_modifier = {
+	icon = food_negative
+	health = -0.5
+	attraction_opinion = -10
+}
+# Falls ill now and then (hp_neglect_update_effect)
+hp_neglect_ailing_modifier = {
+	icon = health_negative
+	health = -0.1
+}
+hp_neglect_forsaken_modifier = {
+	icon = social_negative
+	stress_gain_mult = 0.25
+}
+# Also +2 claim points while Forgotten (hp_claim_pts_other)
+hp_neglect_pawned_jewels_modifier = {
+	icon = prestige_negative
+	monthly_prestige = -0.3
+}
+# Also resents the Favored and Beloved (an opinion given when it starts)
+hp_neglect_bitter_modifier = {
+	icon = intrigue_positive
+	intrigue = 2
+}

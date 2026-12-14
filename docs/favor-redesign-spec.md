@@ -1,0 +1,779 @@
+# Harem Politics: favor and harem-children redesign (spec)
+
+Status: agreed design, being built. Branch `favor-overhaul`. Last consolidated 2026-12-15 (build round).
+Numbers marked *(tune)* are starting values to check in simulation and play.
+
+---
+
+## 0. Principles
+
+1. **Favor has a source.** Every point comes from the base, money spent on the harem, the ruler's relations and
+   interactions, or events. Nothing appears from thin air.
+2. **Favor fades.** Without income, favor drifts down, so no one is locked at the top forever.
+3. **Competition comes from sharing.** Consorts claim shares of the same pot, so a rival's gain is automatically
+   everyone else's loss. The old crowding, pregnant-rival and newcomer penalties are deleted.
+4. **Small harems stay level, big harems polarise.** A base split mostly evenly keeps 2–3 consorts out of Forgotten;
+   in big harems the base is spread thin and claims sharpen.
+5. **The harem raises its children.** Mothers educate their own children; their standing, money and skills shape
+   them until 16.
+6. **AI harems are abstract.** Only the visible result (tier modifiers and looks) is simulated, but everything works
+   if the player switches into an AI ruler.
+7. **No congenital traits as outcomes.** Anything a child gains must not be inherited.
+
+---
+
+## 1. Favor structure
+
+```
+shown favor = Earned + Bonus            (capped 0–964; drives the tier)
+```
+
+- **Earned:** comes from base, pot, children's stakes won and ongoing relations. It fades (section 3).
+- **Bonus:** one-off amounts from interactions and events, kept in separate buckets with their own fixed fade. The
+  earned fade never touches them (section 8).
+- **Kept from the old system:** the 964 cap, the five tier thresholds, and the primary spouse's floor of 97 (unless
+  imprisoned).
+
+### Tiers
+
+| # | Tier | Range |
+|---|---|---|
+| 1 | Forgotten | 0–96 |
+| 2 | Unfavored | 97–289 |
+| 3 | Neutral | 290–674 |
+| 4 | Favored | 675–867 |
+| 5 | Beloved | 868–964 |
+
+Two Beloved at once is allowed.
+
+---
+
+## 2. Monthly income (earned favor)
+
+| Source | Who gets it | Amount |
+|---|---|---|
+| **Base** | Everyone | 30 + 6 per member a month. Half is split evenly, half by claim. |
+| **Spending pot** | Shared by claim | Each member's upkeep × spending multiplier × **14 favor per gold** |
+| **Children's stakes** | Their mother, if she wins them | Section 6 |
+| **Ruler relation** | Only her | Friend +4, Best friend +6, Lover +6, Soulmate +10, Rival −8, Nemesis −16. (His opinion of her ÷ 20 is not built: it would feed back through the tier modifiers' opinion.) |
+
+Upkeep and spending (unchanged):
+
+| | Amount |
+|---|---|
+| Upkeep a month at Low | Spouse 0.3 gold, concubine 0.15, child 0.1, other harem member 0.1 |
+| Multiplier | None ×0, Low ×1, Medium ×2, High ×4 |
+
+### Reductions: three kinds
+
+| Kind | Gold paid | Favor produced | Examples |
+|---|---|---|---|
+| **Efficiency** (positive reduction) | Lower | Unchanged | Harem Keeper aptitude (up to −20%), perks, buildings |
+| **Cuts** (negative reduction) | Lower | Lower, by the same share | Austerity, debt forcing cuts, regency |
+| **Waste** | Higher | Unchanged | Incompetent Keeper (today's ×1.2), corruption |
+
+Favor is produced from *nominal* spending minus cuts. Gold paid is nominal minus efficiency and cuts, plus waste.
+
+---
+
+## 3. Fade (earned favor only)
+
+```
+target = 20 × monthly income
+Earned += (target − Earned) × r
+```
+
+The rate *r* changes **speed, not level**. Levels are always 20 × income.
+
+| *r* | Half-life | Mood |
+|---|---|---|
+| 7.5% (maximum) | about 9 months | Volatile |
+| 5% (default) | about 14 months | Normal |
+| 2.5% (minimum) | about 27 months | Steady |
+
+What moves *r* (computed **once per ruler** per update, so it's cheap):
+
+| Direction | Causes |
+|---|---|
+| Faster | At war or leading armies, travelling without her, stress level 2+, Arbitrary/Impatient/Fickle |
+| Slower | At peace and at court, Patient/Content/Trusting, old age |
+
+War and stress also shrink the **base**: ×0.75 while at war, ×0.85 at stress level 2+ (both stack). Decided.
+
+What steady income means:
+
+| Monthly income | Settles at |
+|---|---|
+| 5 | about 100 (Forgotten/Unfavored line) |
+| 15 | about 300 (Neutral) |
+| 34 | about 675 (Favored) |
+| 44 | about 870 (Beloved) |
+
+For multi-month update rules, apply the step once per month covered (or the closed form).
+
+---
+
+## 4. Claims: what decides her share
+
+**Claim** (favor a month) = claim points × 1.5 × personality.
+
+| Personality | Multiplier |
+|---|---|
+| Ambitious | ×1.25 |
+| Arrogant | ×1.2 |
+| Greedy | ×1.15 |
+| Humble | ×0.85 |
+| Content | ×0.8 |
+
+A fully met claim of 30 sets her target at 600.
+
+### Claim points
+
+Her claim never drops below 1, except where noted.
+
+| Group | Points |
+|---|---|
+| Base | 5 |
+| Rank | Primary spouse +6, wife +3, elevated concubine +2, concubine 0 |
+| Age | ≤20 +4, 21–25 +2, 26–30 0, 31–40 −2, 41+ −4 |
+| Beauty | Comely/Handsome/Beautiful +2/+4/+6; Homely/Ugly/Hideous −2/−4/−6 |
+| Physique | Hale/Robust/Amazonian +1/+2/+3; Delicate/Frail/Feeble −1/−2/−3 |
+| **Intellect** | **Not counted.** Slot reserved for the user's future intellect system. |
+| Body traits | See the table below |
+| Matching the ruler | Traits he likes (Seducer, Poet, shared Lustful or Gregarious, …) +2 each, max +6; traits he dislikes −2 |
+| Motherhood | Pregnant +4 (+6 if he has no children yet); adult children's backing (section 6) |
+| Novelty | New arrival +3 for the first year |
+| Backing at court | Head of the Harem or officers friendly to her: +1/+2, max +4 |
+| Health | Ill or wounded −2, disfigured −3 |
+| States | Imprisoned or banished: no claim |
+| Neglect | Pawned Jewels +2 (section 10) |
+
+**Body traits.** If the ruler has the same trait, a negative doesn't apply.
+
+| Trait | Points |
+|---|---|
+| Fecund | **+4** |
+| Giant | **+2** |
+| Albino | **+1** |
+| Pure-blooded | +1 |
+| Strong / Weak | +1 / −1 |
+| Dwarf | −3 |
+| Hunchbacked | −3 |
+| Scaly | −3 |
+| Inbred | −4 |
+| Clubfooted, Spindly | −1 each |
+| Lisping, Stuttering | −1 each |
+| Infertile | −1 |
+| Disfigured | −3 |
+| Blind, One-legged, Maimed, One-eyed | −1 each |
+| Lover's Pox, Great Pox | −2 each |
+| Infirm | −2 |
+| Scarred, Bleeder, Wheezing | 0 |
+| Leper, Incapable | No claim |
+
+### Shaping the curve
+
+- **Ruler temperament:** shares ∝ claim^γ. Default γ = 1; Lustful sharpens it (about 1.4) and Chaste flattens it
+  (about 0.7). *(tune)*
+- **Harem size:** γ rises with harem size, ×1 at 2–3 members up to about ×2 at 12+. This is what makes Forgotten a
+  big-harem phenomenon.
+
+---
+
+## 5. Fulfilment: paying out the pot
+
+Each update:
+
+1. **Floor:** everyone receives her even half of the base, whatever her claim.
+2. **Priority:** the Boost Favor consort's claim is met in full. Next, the children's part of Favored and Beloved
+   mothers' claims (section 6).
+3. **The rest:** the remaining pot (the other half of base, plus spending) goes to the remaining claims, pro rata
+   with the γ curve.
+
+| Case | When it happens | Result |
+|---|---|---|
+| **Surplus** (pot > claims) | Small harem at High spending; imprisoned or banished consorts; motherless children; content, humble harems | The surplus becomes **Harem Splendor** (prestige and grandeur), not favor |
+| **Shortfall** (claims > pot) | Big harems, low spending | Pro-rata cut. The unmet part becomes **grievance** (deferred: section 21) |
+
+Two passes are needed: all claims are stored first, then paid out. The current pool already does this, with a
+one-month lag.
+
+---
+
+## 6. Children in the pot
+
+### Stakes and needs
+
+- Each child under 16, at the ruler's court, whose mother is in the harem, is a household member. They bring a
+  **stake** to the pot, but **can't claim it**.
+
+  | Spending | Stake |
+  |---|---|
+  | None | 1.0 (basic upkeep, from base) |
+  | Low | 1.4 |
+  | Medium | 2.8 |
+  | High | 5.6 |
+
+- **Need** is a fixed 1.0 a month. A Stewardship mother lowers it (section 15).
+- **Their mother claims** her own claim plus her children's stakes. She has to win them like everything else.
+
+### Pressure from top consorts
+
+The children's part of her claim is multiplied by her tier:
+
+| Tier | Children's part |
+|---|---|
+| Neutral or below | ×1.0 |
+| Favored | ×1.2 |
+| Beloved | ×1.4 |
+
+In a shortfall it's also paid with priority. The tooltip shows "claimed in her children's name: +X". For scale,
+a Beloved mother with 3 children at High wins about +7 a month extra.
+
+### How she splits what she wins
+
+| Mother | Share passed to the children |
+|---|---|
+| **Nurturing** (Compassionate, Generous, Humble, Honest) | 100%, and she redirects up to **25%** of her own income, but only as much as brings each child to Pampered (2.0 × need) |
+| **Balanced** (default) | 60% |
+| **Self-serving** (Ambitious, Greedy, Arrogant) | 35%; she keeps the rest, including what she claimed in their name |
+| **Neglectful** (Callous, Sadistic) | 15% |
+| **Kingmaker** (Ambitious with a son who can inherit) | Sons who can inherit as Nurturing (with pressure); daughters 20% |
+
+What each child receives each month adds to their running care total (section 12).
+
+### Adult children back their mother
+
+Passive claim points, with no cost or need:
+
+| Adult child | Points |
+|---|---|
+| Son who can inherit | +2 |
+| Landed son | +3 (count) / +5 (duke and above) |
+| Heir | +6 |
+| Daughter married to a ruler | +2 |
+
+- Capped at +8 in total.
+- Nothing if the child is dead, disinherited, imprisoned or hostile to her.
+- Idea: a child raised Pampered backs her more, and one raised Harsh by a Self-serving mother backs her less.
+
+---
+
+## 7. Interactions
+
+### Summon to Chambers
+
+- Favor counts at most once a month per consort.
+- Success gives +8, +12 or +18 (normal, good, very good) into the Intimacy bucket; failure −8.
+- You can still summon every 12 days for heirs; the extra nights just don't add favor.
+
+### Shower with Gifts (new)
+
+- Spend gold in Modest, Generous or Lavish amounts: one, three or six months of income (at least 10, 25, 50 gold).
+- She values them +25, +60 or +120 favor in her Gifts bucket. (Built this way instead of "2× the pot rate", which made
+  gifts nearly free: a gold in the pot is worth about 14 favor of earned movement.)
+- Greedy ×1.5; Content or Humble ×0.75.
+- Within 6 months of the last gift: half.
+
+### Boost Favor (existing interaction, reworked)
+
+- Her claim points count ×1.5, and she's paid first in fulfilment.
+- The prestige cost, the 3-year duration, one consort at a time, and 4+ consorts are all kept.
+- The +24 lump and the catch-up gains are removed.
+
+---
+
+## 8. Bonus buckets (fixed fade; never the earned fade)
+
+| Bucket | Filled by | Fade | Cap |
+|---|---|---|---|
+| Intimacy | Summons | −6 a month | +60 |
+| Gifts | Shower with Gifts | −5 a month | +150 |
+| Events | Event favor gains and losses | −8 a month toward 0 | ±192 |
+
+A single event is capped at ±96. The existing gain/loss effects keep their names but are **halved** so the ladder fits:
+huge 96, big 72, medium 48, moderate 24, minor 12, micro 6. Negative event amounts fade back up toward 0 at the same rate.
+
+---
+
+## 9. AI harems (abstract)
+
+- **No money, no pot, no buckets.**
+- **Yearly scoring**, and also when the harem changes: each consort's claim points (same function), plus relations.
+- **Tiers by rank and harem size:**
+  - 2–3 members: Favored needs a clear lead, otherwise Neutral.
+  - Mid-sized: about one Favored or Beloved at the top.
+  - Big: the bottom quarter becomes Forgotten.
+- **Only the tier modifier is set** (driving looks). `var:favor` is set to the middle of the tier.
+- **Children:** care comes from the mother's tier (the old mapping: Beloved 85 down to Forgotten 15, no spending
+  term).
+- **Player switches into an AI ruler:** the first update sees that the full system isn't set up. Earned starts from
+  `var:favor`, buckets start at 0, spending starts at None, and claims are computed fresh. It works from month one.
+- **Player ruler becomes AI:** the stored favor stays; abstract scoring takes over.
+
+---
+
+## 10. Neglected concubines (Unfavored and Forgotten)
+
+All are our own `hp_` modifiers, **with no fertility effects** (the tiers already lower fertility).
+
+| Condition | Tier | Effect |
+|---|---|---|
+| Threadbare | Unfavored | −10 attraction |
+| Neglected Quarters | Unfavored | −0.25 health, +15% stress gain |
+| Underfed | Unfavored | −0.25 health |
+| Unattended | Unfavored | −1 diplomacy, −1 stewardship |
+| Mocked | Unfavored | **+2 intrigue**, +10% stress gain, −10 opinion from other harem members |
+| Malnourished (replaces Underfed after 6 months at Forgotten) | Forgotten | −0.5 health, −10 attraction |
+| Ailing | Forgotten | Yearly chance of vanilla Ill |
+| Forsaken | Forgotten | +25% stress gain; after 3+ years, a chance of vanilla Depressed (a lifelong trait) |
+| Pawned Jewels | Forgotten | **−0.3 monthly prestige *(tune)*, +2 claim points**: she sells her jewels to keep up appearances |
+| Bitter | Forgotten | +2 intrigue, −20 opinion of Favored and Beloved consorts. Feeds the intrigue plots and later grievance. |
+
+- **Chance:** each update, 4% at Unfavored (at most 2 conditions) or 8% at Forgotten (at most 3). High spending
+  halves it; None multiplies it by 1.5.
+- **Returning to Neutral removes all of them.** Lifelong traits gained along the way stay.
+- Wives are exempt. Elevated concubines get no extra protection; their claim and children already back them.
+
+---
+
+## 11. The household and the UI
+
+- **Children stay in the household until 16.** At 16 they leave: no upkeep, no stake, no need. Grown children at
+  court no longer cost upkeep.
+- **A child away from court** (a ward elsewhere or a hostage) pauses: no stake, no need, no care year.
+- **A child whose mother is gone or outside the harem:** their stake goes unclaimed. Orphans are handled later.
+- **Harem tab:** minors are listed under their mother, each with a **care bar**.
+- **Children tab:** renamed **Adults**, listing only grown children. Each row can show which mother they back, their
+  claim points, and their traits.
+
+### Care bar
+
+- Five bands, styled like the favor bar but in a different scheme, with **no number shown**.
+
+  | Band | Colour (RGB) |
+  |---|---|
+  | Harsh | Night blue 52,58,94 |
+  | Hardship | Steel 64,98,128 |
+  | Ordinary | Teal 58,128,122 |
+  | Pampered | Green 110,160,84 |
+  | Over-pampered | Gold 214,176,72 |
+
+- A marker shows where this year's care stands; the tooltip names the level and what's driving it.
+
+---
+
+## 12. Care (replaces the old care input and the lifelong upbringing modifiers)
+
+### Input
+
+- **Need** is 1.0 a month.
+- **Received** is what the mother passes on (section 6).
+- The mother's monthly update adds to the child's running total; each birthday judges the year's average
+  (received ÷ need):
+
+  | Average | Level |
+  |---|---|
+  | 3.5+ | Over-pampered |
+  | 2.0+ | Pampered |
+  | 0.75–2.0 | Ordinary |
+  | Under 0.75 | Hardship |
+  | Under 0.4 | Harsh |
+
+### What a level does for the year
+
+Replaced every birthday; everything ends at 16.
+
+| Level | Health | Mortality | Education success chance |
+|---|---|---|---|
+| Over-pampered | +0.25 | ×0.3 | **−10% all; +10% back for Diplomacy and Stewardship (net 0)**; −2 prowess |
+| Pampered | +0.5 | ×0.3 | +10% all |
+| Ordinary | — | ×1 | — |
+| Hardship | −0.25 | ×2 | +10% Martial and Intrigue |
+| Harsh | −0.5 | ×3 | +5% all, +15% Martial and Intrigue |
+
+- **Mortality** works as now: base 3%/yr under 6, half that from 6 to 9, scaled by the Child Mortality game rule.
+- Weak, rolled during childhood, is kept.
+- **The old lifelong upbringing modifiers are removed:** Pampered, Spoiled, Hard Upbringing, Forged in Adversity,
+  and the adult skill-growth birthday rolls. *Save migration:* strip them from existing characters.
+
+### Education: reference scale and changes
+
+**How vanilla works:**
+- A child rolls once a year from 6 to 15 (10 rolls). Each success adds **2 points**; the base success chance is 60%.
+- Ranks: 1 at 7 points or fewer, 2 at 8–12, 3 at 13–17, 4 at 18+ (with a chance of 5).
+- An average child gets about 12 points, the top of rank 2.
+- Each +10% success chance ≈ +2 points over a childhood ≈ 0.4 of a rank.
+- Vanilla's guardian adds +0.4% per point of her skill in the focus, plus +0.2% per point of Learning (a 15-skill,
+  10-Learning guardian gives +8%). A matching childhood trait gives +20%; a Genius child +20%.
+
+**Problem in the current code:**
+- Each Pampered year adds **+6 points** directly (in Diplomacy or Stewardship; +4 in other focuses). That's three
+  successful years in one; four Pampered years guarantee about a rank.
+- It's replaced by the success-chance modifiers below.
+
+| Source | Success chance |
+|---|---|
+| Care level | Table above |
+| Spending | None 0, Low +3%, Medium +6%, High +10% |
+| Learning mother | Vanilla's Learning term counted twice (+0.4% per point) |
+| Diplomacy helpers | +3% each when a helper's skill in the focus beats hers, up to 3 helpers |
+| Tutored / Tutors Dismissed | +10% / −10% (section 13) |
+
+Implementation: add a modifier term to vanilla's success roll (`education_point_acquisition_support_effect`), or roll
+our own extra +2 with the computed chance on the birthday. *(Pick whichever overrides less.)*
+
+**Yearly skill gain from spending** (separate from education): a chance of +1 in the focus skill each year from 6
+to 15.
+
+| Spending | Yearly chance | About by 16 |
+|---|---|---|
+| None | 0% | +0 |
+| Low | 10% | +1 |
+| Medium | 20% | +2 |
+| High | 30% | +3 |
+
+For scale, each education rank gives +2 in its skill.
+
+**Examples** (a 15-skill, 10-Learning mother):
+
+| Child | Success chance | Points | Rank |
+|---|---|---|---|
+| Pampered, High spending | 88% | about 17.6 | Rank 3/4 border |
+| Harsh, Martial focus, Low spending | 91% | about 18 | Rank 4 (just) |
+| Over-pampered, High spending, Diplomacy | 78% | about 15.6 | Rank 3 |
+| Over-pampered, High spending, Martial | 68% | about 13.6 | Rank 3 (just) |
+
+---
+
+## 13. Child conditions: 8 per tier, in pairs
+
+### Rules
+
+- **No congenital traits.** Strong and Weak are allowed (not genetic in 1.21).
+- **Shrewd and Dull are not used** as outcomes. They're intellect, which the user's future system covers.
+- **Vanilla Sickly** (child health −2.5, removed at 6) is used for the under-6 version of the Harsh illness
+  condition; our own condition covers ages 6–15.
+- **Outcomes are varied, not just personality.** Each condition's lifelong outcome draws from:
+  - a personality trait;
+  - a permanent skill point;
+  - a rank-1 lifestyle trait (Hunter, Blademaster, Reveler, Herbalist, …);
+  - lifestyle XP at 16;
+  - a relation (friend, rival, bully/victim);
+  - Strong/Weak;
+  - Scarred;
+  - a fitting vanilla nickname, where one exists.
+- **Personality slot:** vanilla allows 3 personality traits. An outcome adds one if there's room; otherwise it
+  replaces a non-conflicting one.
+
+### Hardship ↔ Harsh
+
+| Hardship | Harsh | Effect until 16 | Lifelong outcomes |
+|---|---|---|---|
+| **Underfed**: −0.25 health, −1 prowess | **Malnourished**: −0.5 health, −2 prowess | | Weak (8% per year held); −1 prowess permanently |
+| **Catches Chills**: −0.25 health | **Fevers** (6+): −0.5 health, illness chance. Under 6: vanilla **Sickly** | | Herbalist (learned remedies); +1 learning |
+| **Teased** | **Bullied** | Vanilla bully/victim relation with a better-kept half-sibling | Shy, Paranoid, Craven or Wrathful; the victim relation carries on |
+| **Eavesdropper** (was "Roams the Halls"): +1 intrigue, +1 diplomacy | **Shadow-eyed** (was "Left to Fend"): +2 intrigue | | Deceitful or Ambitious; +1 intrigue permanently; intrigue lifestyle XP |
+| **Toughened**: +1 prowess | **Scrapper** (was "Rough knocks"): +2 prowess, scuffles | | Scarred; Brave or Wrathful; +1 prowess permanently |
+| **Withdrawn**: −1 diplomacy, +1 learning | **Silent Child**: −2 diplomacy | | Shy or Patient; +1 learning permanently |
+| **Envious** | **Resentful**: −15 opinion of the father and of Pampered half-siblings | | Vengeful or Ambitious; rivalry with a half-sibling |
+| **Chores**: +1 stewardship | **Drudgery** (was "Servant's Labour"): +1 stewardship, +1 prowess | | Diligent; Strong 2% a year; +1 stewardship permanently |
+
+### Pampered ↔ Over-pampered
+
+| Pampered | Over-pampered | Effect until 16 | Lifelong outcomes |
+|---|---|---|---|
+| **Well-Fed**: +0.25 health, +1 prowess | **Overfed**: −1 prowess | | Strong (3% a year) / Gluttonous |
+| **Tutored**: +10% education | **Tutors Dismissed**: −10% education | | +1 in the focus skill / learning lifestyle XP lost |
+| **Attended**: mortality ×0.5 | **Sheltered**: −1 martial, −1 prowess | | Physician's lessons (learning XP) / Craven, Shy or Trusting |
+| **Doted Upon** | **Indulged** | | Gregarious, Trusting or Content; friend with mother / Lazy, Arrogant, Impatient or Greedy |
+| **Courtly Manners**: +1 diplomacy | **Haughty**: −1 diplomacy | | +1 diplomacy permanently; Honest or Patient / Arrogant |
+| **Arms Lessons**: +1 prowess, +1 martial | **Little Tyrant**: the *bully* side of vanilla's relation | | Blademaster or Hunter rank 1; Brave / Wrathful, Arbitrary or Callous |
+| **Books and Scrolls**: +1 learning | **Daydreamer**: −1 learning | | +1 learning permanently; Diligent or Patient / Fickle or Lazy |
+| **Playmates**: +1 diplomacy, friend chance | **Entitled** | | Gregarious; Reveler rank 1; a friend for life / Ambitious or Greedy |
+
+**Rising above it:** 4+ hard years plus education rank 3 or better gives a chance of Diligent, Brave, Stubborn or
+Strong.
+
+### Moving between tiers
+
+1. **Holding and gaining.** A child holds at most 3 conditions. Each birthday rolls one new condition from their
+   current tier: 40% at Hardship or Pampered, 60% at Harsh or Over-pampered.
+2. **One tier on the same side:** every held condition turns into its counterpart (Underfed ↔ Malnourished, …).
+3. **Ordinary:** conditions linger; each has a 50% chance to clear on each Ordinary birthday.
+4. **Crossing sides:** all old conditions clear at once.
+5. **At 16:** every condition and care modifier ends; traits gained along the way stay. Lifelong outcomes are rolled
+   from the conditions held at 16, plus the per-year rolls along the way.
+
+### Martial mothers
+
+- Her children **don't receive lifelong traits from poor conditions**: Weak and the negative personality outcomes.
+  The conditions themselves still apply until 16.
+- Her children gain a yearly chance of +1 prowess: 2% per point of her Martial, up to 30%.
+- No protection role; Intrigue covers that.
+
+---
+
+## 14. Guardianship and focus
+
+### Mothers are guardians
+
+- Each mother is guardian of her own children under 16, with **5 ward slots**.
+- She fills them by personality: Kingmaker puts sons who can inherit first; otherwise eldest first.
+- **When a slot frees** (a ward turns 16, dies or leaves), she takes her next waiting child.
+- **Children still waiting** have no guardian. They're handled with orphans later.
+- Vanilla's guardian interactions (Educate Child, Offer Ward, Remove Guardian) are hidden for harem children.
+
+### Focus
+
+- **The mother chooses** from the two focuses matching the child's childhood trait, taking the one she's better at:
+
+  | Childhood trait | The two options |
+  |---|---|
+  | Charming | Diplomacy or Intrigue |
+  | Curious | Diplomacy or Learning |
+  | Rowdy | Martial or Intrigue |
+  | Bossy | Martial or Stewardship |
+  | Pensive | Stewardship or Learning |
+
+- **Locking the button:** an `is_valid` condition on vanilla's 5 education focuses greys the button for harem
+  children, with the tooltip **"The harem handles the education of the child."** When the mother sets the focus,
+  the script briefly unlocks it. This overrides vanilla's education focus file.
+
+**The father may still change the focus** (any focus) if he has one of:
+
+| Kind | Traits or conditions |
+|---|---|
+| Lifestyle | Family Hierarch (Patriarch/Matriarch), Overseer, Scholar, Theologian, Administrator, Diplomat, August |
+| Culture | The Storytellers tradition (vanilla's better ward education) |
+
+### Game rule: Harem Education
+
+| Option | Effect |
+|---|---|
+| **The harem decides** (default) | Everything in this section |
+| The harem decides, the father picks his heir's focus | As default, but the focus of his primary heir is always unlocked |
+| The harem decides, the father picks the focus | Mothers are guardians, but the focus is unlocked |
+| Vanilla | The player assigns guardians and focus; the harem still drives care |
+
+---
+
+## 15. Mothers by skill
+
+| Skill | Effect on her children |
+|---|---|
+| **Learning** | Education bonus in any focus (vanilla's Learning term counted twice). Lower child mortality (her medical knowledge). Quick, Intelligent and Genius add to it: a hook for the future intellect system. |
+| **Diplomacy** | Recruits helpers: her friends at court and the Court Tutor (1 helper, +1 per 6 Diplomacy, max 3). +3% education each when better than her in the focus. Helpers can never be guardians. |
+| **Stewardship** | Need ×(1 − 1.5% per point), never below 0.6. Her children reach the same care level on less, and she keeps the rest. |
+| **Intrigue** | Plots (section 16). Also her children's defence. |
+| **Martial** | Section 13: immunity from poor-condition lifelong traits, plus prowess growth. |
+
+---
+
+## 16. Intrigue: hidden plots
+
+Harem characters aren't playable, so plots are **hidden events**, not schemes.
+
+### Who plots, and against whom
+
+- **Who:** consorts with Intrigue as a strong skill, or Deceitful, Ambitious, Callous or Schemer. Bitter or Mocked
+  concubines are more likely.
+- **Targets:**
+  - A **childless** plotter goes after the **mothers**, especially Favored and Beloved mothers and pregnant rivals.
+  - Once she has a child, her focus **shifts to the other mothers' children** (rival heirs first), with occasional
+    plots against mothers.
+- **Frequency:** one plot at a time per consort, rolled about twice a year, with a cooldown.
+- **Chances:** both success and discovery compare her Intrigue with the defender's: the target (or the target
+  child's mother), the Chief Eunuch, and the Head of the Harem.
+
+### Four outcomes
+
+| Outcome | What happens |
+|---|---|
+| Succeeded, unnoticed | The effect lands and a hidden **secret** is created: a custom secret type, or vanilla's murder secret for murder. It can come out later through vanilla's discovery or a yearly check by the victim's mother or the Chief Eunuch. |
+| Succeeded, caught at once | The effect lands and the plot is exposed: large opinion losses with the victim (or mother) and the ruler, plus an event-favor loss. The player gets an event to punish her. |
+| Failed, caught | No effect; opinion losses only. |
+| Failed, unnoticed | Nothing happens. |
+
+### Plots against children
+
+| Plot | Effect |
+|---|---|
+| Starve the Nursery | Diverts part of the child's share; care drops for a year |
+| Bitter Milk | Fevers (vanilla Sickly under 6) or vanilla Ill |
+| Bribe the Tutor | −15% education for a year |
+| Turn the Nurses | Underfed or Teased |
+| Encourage the Bully | Vanilla bully relation against the child |
+| Poison Tongue | The father's opinion of the child −15 |
+| Sow Discord | Rivalry between half-siblings |
+| Accident in the Gardens (Callous only) | Wounded or Scarred |
+| Murder (Callous + Ambitious; sons ahead in succession only; low odds) | Vanilla's murder secret and consequences |
+
+### Plots against mothers
+
+| Plot | Effect |
+|---|---|
+| Whispers | An event-favor loss for the target |
+| Ruined Gown (before a feast or audience) | An event-favor loss; a chance of Threadbare |
+| Turn Her Maids | Unattended |
+| Steal Her Jewels | A prestige loss, or Pawned Jewels for a concubine |
+| Tainted Dish | Vanilla Ill |
+| Barren Herbs | Fertility −50% for a year |
+| Lure Him Away | Her Intimacy bucket −20 |
+| Accuse of Infidelity | An opinion loss with the ruler; exposes a real lover secret if she has one |
+| Frame for Theft | An opinion loss with the ruler; a chance of a short imprisonment event |
+| Provoke Her | She lashes out in front of the ruler: opinion and event-favor loss |
+| Expose a Secret | Reveals one of her real vanilla secrets |
+| Bitter Herbs (pregnant rivals) | Miscarriage |
+| Murder (Callous + Ambitious, against the top rival; low odds) | Vanilla's murder secret and consequences |
+| Frame a Rival | On discovery, a chance the blame falls on another consort instead |
+
+Murder and miscarriage plots are kept, as decided.
+
+---
+
+## 17. Game rules
+
+| Rule | Options |
+|---|---|
+| Favor updates (existing) | **Monthly** (default), bimonthly, … |
+| Child Mortality (existing) | Off / Low / Normal / High / Very High |
+| **Harem Education** (new) | Section 14 |
+| **Titles for Harem Children** (new) | **Blocked under 13** (default) / Blocked under 16 / Allowed |
+
+**Why the title rule:** granting a title to a young child would pull them out of the household and the mother's
+guardianship, which escapes the system. Inherited titles are unaffected; only titles the ruler grants are blocked.
+*Implementation:* find the vanilla grant-title interaction(s) or shared trigger and add the check; avoid
+whole-file overrides if possible.
+
+---
+
+## 18. Display
+
+- **Favor bar:** unchanged (Forgotten grey, Unfavored red, Neutral tan, Favored rose, Beloved pink).
+- **Care bar:** section 11.
+- **Tooltips:**
+  - Claim: grouped lines (rank, age, looks, body, matching, motherhood, novelty, backing, health), then
+    "Claim X, received Y".
+  - Income: base / pot / children / relation / buckets.
+- The 200-factor breakdown is gone.
+
+---
+
+## 19. What gets deleted from the old system
+
+- The 4,500-line `favor_points_additions` / `favor_points_subtractions` formula: crowding penalties (counted twice
+  today), pregnant-rival penalties, newcomer penalties, relation catch-up bonuses, the dead "recently in his bed"
+  term, and the Boost Favor catch-up.
+- The care input from the mother's tier plus spending (AI children keep it).
+- The +6/+4 education points per Pampered year.
+- The lifelong upbringing modifiers and the adult growth rolls.
+
+---
+
+## 20. Provision: a fifth spending level (inactive)
+
+The design reserves a fifth household spending level above High (working name **Lavish**, level 4), not active yet.
+Nothing can select it today; every table that depends on spending already has its row:
+
+| Table | Level 4 value |
+|---|---|
+| Upkeep multiplier | ×8 |
+| Children's stake | 11.2 |
+| Education success chance | +14% |
+| Yearly skill gain chance | 40% |
+| Splendor push | +30 |
+| Neglect condition chance | ×0.25 |
+
+- `calyver_harem_spending_level` may return 0–4; script checks use `>=`/`=` so 4 needs no new branches beyond these tables.
+- To enable it: add a Harem Keeper task (or option) that sets level 4, plus localization for "Lavish".
+
+---
+
+## 21. Deferred (keep in mind)
+
+- **Grievance:** unmet claims lead to stress, rivalry with whoever was paid most, jealousy events and schemes. Build
+  once the base system works.
+- **Orphans:** children whose mother is gone or outside the harem, and children beyond the 5 ward slots. Fostering
+  by another consort or the Head of the Harem.
+- **The intellect system** (the user's own design): plugs into claims, Learning mothers and child outcomes.
+- **More ideas about children** from the user.
+
+---
+
+## 22. Decided in the build round, and notes
+
+- The reserved tier is a **spending** level (section 20).
+- The father's primary-heir focus is an option of the Harem Education rule.
+- Nurturing redirect: 25% (section 6). War and stress shrink the base (section 3).
+- Lifelong outcome chances and the 3-condition cap: the user will test in play and tune later.
+
+---
+
+## 22b. Built as (build round, 2026-12-15)
+
+- **Engine:** `common/script_values/hp_favor_source_values.txt`, `common/scripted_effects/hp_favor_source_effects.txt`,
+  `common/scripted_triggers/hp_favor_source_triggers.txt`, `events/harem_politics/consort_favor_events.txt`
+  (0002 player update / AI scheduling, 0010 AI yearly score). The old formula (favor_points and its additions and
+  subtractions, about 4,600 lines) is deleted; the old starting valuation `initial_favor_valuation` is kept for the
+  events that still use it, and new consorts entering through the engine start from `hp_fav_initial_value`.
+- **Shares in a short pot** use a linear sharpening, weight = demand × max(0.2, 1 + k × (demand ÷ average − 1)), since
+  CK3 script has no power function.
+- **The yearly "Increasing a consort's favor" event** (consort_favor_valuation.0006, a favor bump from nothing) is removed.
+- **Neglect conditions** added by the harem (var `hp_neglect_by_harem`) clear at Neutral; timed ones added by plots
+  run out on their own.
+- **Debug decisions:** `common/decisions/hp_test_decisions.txt`.
+
+- **Review-fix round** (GPT-6.2 Sol and Claude Opus 5.5 reviews):
+  - The pot pays **Boost Favor first, then the children's part of Favored/Beloved mothers**, then the rest; in a short pot,
+    what capped claims leave over is shared once more among those still short (exact in one round), so nothing goes to
+    splendor while a claim is unmet. At None spending the children's stakes come out of the base; above None, stakes of
+    children no harem mother claims for join the pot unclaimed (and so splendor).
+  - The target is no longer capped before the step (earned is capped after it).
+  - Claim-point groups are stored per update (`hp_fav_pts_*`) and harem children are marked (`hp_fav_hkid`); the Head of
+    the Harem is stored on the ruler (`hp_harem_head`).
+  - Favor refreshes (events, gifts, nights) apply the primary spouse's floor and end harem neglect at Neutral at once,
+    without needing `scope:harem_liege`. Bucket adds are capped per add (events ±96) and per bucket (intimacy −24 to 60,
+    gifts 0 to 150, events ±192). A refused night counts inside the same once-a-month gate.
+  - A consort entering a harem drops whatever she kept from another household (`hp_fav_liege`); Novelty applies to
+    consorts with the marriage effects' `flag_new_consort` on their first update.
+  - Event favor for characters outside the favor system (no `var:favor`) keeps the old timed tier modifiers.
+  - Neglect conditions are owned per condition (`hp_neglect_own_<name>`); Bitter's resentment is its own opinion
+    (`hp_neglect_bitter_opinion`) and is removed with it; illness goes through vanilla `contract_disease_effect`.
+  - AI harems: scored on `yearly_playable_pulse` only (no monthly AI work); the AI score sets favor to the tier middle
+    and drops buckets. `on_player_character_change` moves the full system's state with the player. The world clean-up
+    of former consorts runs once a year (January).
+  - Jealousy runs only when a consort rises into Favored or Beloved. Leper: no claim. Landed-son backing is sons only
+    (a daughter who is or married a ruler gives 2).
+  - Education: our adjustment now changes vanilla's own success roll (override of
+    `education_point_acquisition_support_effect` by key) instead of an extra roll; the mother's Learning term counts
+    twice only when she is the educator.
+  - Focus lock keeps the focus the child already holds valid and locks every harem child under the harem/heir rules;
+    a ward leaving court frees the slot at once (`on_leave_court`); harem children are filtered out of the guardian
+    pickers.
+  - More debug decisions (19 in all) in `common/decisions/hp_test_decisions.txt`.
+- **Vanilla overrides, full list** (compatch): `common/focuses/00_education_focuses.txt` (whole file); by key
+  `educate_child_interaction`, `offer_ward_interaction`, `offer_guardianship_interaction`,
+  `remove_guardian_interaction_available_ward_trigger`, `education_point_acquisition_support_effect`;
+  `can_be_granted_titles_by` (already overridden).
+- **Deliberate simplifications:** Mocked is −5 opinion from everyone (a modifier can't target harem members only);
+  the base counts consorts, not every household member.
+
+---
+
+## 23. Implementation notes
+
+- **Overrides needed:**
+  - vanilla education focuses (5 entries);
+  - the guardian interactions (Educate Child, Offer Ward, Remove Guardian) for the is_shown checks;
+  - the grant-title interaction(s);
+  - the education success roll, unless we roll our own.
+  Prefer a key-level override in a `zz_` file where the database allows it; note each in the compatch list.
+- **Performance:** *r* is computed once per ruler; claims need one pass to store and one to pay. This is far lighter
+  than the current formula's "count the other consorts" checks, which run for every consort against every consort.
+- **Save migration:**
+  - Earned = current `var:favor`; buckets = 0.
+  - Strip the lifelong upbringing modifiers.
+  - Adult children at court stop counting upkeep.
+- **Simulator:** `%TEMP%/hp/newmodel.py` holds the pot/claim sketch. Extend it with fulfilment, buckets and children
+  before writing script.

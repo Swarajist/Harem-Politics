@@ -162,3 +162,204 @@ hp_harem_has_guardian = {
 	saved_scopes = { liege }
 	is_shown = { num_of_relation_guardian > 0 }
 }
+
+# Root = a child under 16, scope:liege = the player. A harem child (var:hp_fav_hkid, set by each favor update) whom the
+# harem educates: their guardian button is locked (unless the Harem Education rule is Vanilla). Cheap: runs every frame.
+hp_harem_education_by_harem = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		has_variable = hp_fav_hkid
+		var:hp_fav_hkid = scope:liege
+		NOT = { has_game_rule = calyver_harem_education_vanilla }
+	}
+}
+# Root = a child under 16, scope:liege = the player. Their care tooltip names their mother (a harem member).
+hp_harem_care_has_mother = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		hp_is_harem_child_trigger = { LIEGE = scope:liege }
+	}
+}
+# Root = a child. The child conditions they hold, for their care tooltip
+hp_care_any_cond = {
+	scope = character
+	is_shown = {
+		OR = {
+			has_character_modifier = hp_child_cond_underfed_modifier
+			has_character_modifier = hp_child_cond_malnourished_modifier
+			has_character_modifier = hp_child_cond_chills_modifier
+			has_character_modifier = hp_child_cond_fevers_modifier
+			AND = {
+				has_trait = sickly
+				has_variable = hp_cond_sickly
+			}
+			has_character_modifier = hp_child_cond_teased_modifier
+			has_character_modifier = hp_child_cond_bullied_modifier
+			has_character_modifier = hp_child_cond_eavesdropper_modifier
+			has_character_modifier = hp_child_cond_shadow_eyed_modifier
+			has_character_modifier = hp_child_cond_toughened_modifier
+			has_character_modifier = hp_child_cond_scrapper_modifier
+			has_character_modifier = hp_child_cond_withdrawn_modifier
+			has_character_modifier = hp_child_cond_silent_modifier
+			has_character_modifier = hp_child_cond_envious_modifier
+			has_character_modifier = hp_child_cond_resentful_modifier
+			has_character_modifier = hp_child_cond_chores_modifier
+			has_character_modifier = hp_child_cond_drudgery_modifier
+			has_character_modifier = hp_child_cond_well_fed_modifier
+			has_character_modifier = hp_child_cond_overfed_modifier
+			has_character_modifier = hp_child_cond_tutored_modifier
+			has_character_modifier = hp_child_cond_tutors_dismissed_modifier
+			has_character_modifier = hp_child_cond_attended_modifier
+			has_character_modifier = hp_child_cond_sheltered_modifier
+			has_character_modifier = hp_child_cond_doted_upon_modifier
+			has_character_modifier = hp_child_cond_indulged_modifier
+			has_character_modifier = hp_child_cond_courtly_manners_modifier
+			has_character_modifier = hp_child_cond_haughty_modifier
+			has_character_modifier = hp_child_cond_arms_lessons_modifier
+			has_character_modifier = hp_child_cond_little_tyrant_modifier
+			has_character_modifier = hp_child_cond_books_scrolls_modifier
+			has_character_modifier = hp_child_cond_daydreamer_modifier
+			has_character_modifier = hp_child_cond_playmates_modifier
+			has_character_modifier = hp_child_cond_entitled_modifier
+		}
+	}
+}
+hp_care_cond_underfed = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_underfed_modifier }
+}
+hp_care_cond_malnourished = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_malnourished_modifier }
+}
+hp_care_cond_chills = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_chills_modifier }
+}
+hp_care_cond_fevers = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_fevers_modifier }
+}
+# Fevers before 6 is vanilla Sickly (var:hp_cond_sickly marks a Sickly the care year gave)
+hp_care_cond_fevers_sickly = {
+	scope = character
+	is_shown = {
+		has_trait = sickly
+		has_variable = hp_cond_sickly
+		NOT = { has_character_modifier = hp_child_cond_fevers_modifier }
+	}
+}
+hp_care_cond_teased = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_teased_modifier }
+}
+hp_care_cond_bullied = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_bullied_modifier }
+}
+hp_care_cond_eavesdropper = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_eavesdropper_modifier }
+}
+hp_care_cond_shadow_eyed = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_shadow_eyed_modifier }
+}
+hp_care_cond_toughened = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_toughened_modifier }
+}
+hp_care_cond_scrapper = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_scrapper_modifier }
+}
+hp_care_cond_withdrawn = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_withdrawn_modifier }
+}
+hp_care_cond_silent = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_silent_modifier }
+}
+hp_care_cond_envious = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_envious_modifier }
+}
+hp_care_cond_resentful = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_resentful_modifier }
+}
+hp_care_cond_chores = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_chores_modifier }
+}
+hp_care_cond_drudgery = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_drudgery_modifier }
+}
+hp_care_cond_well_fed = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_well_fed_modifier }
+}
+hp_care_cond_overfed = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_overfed_modifier }
+}
+hp_care_cond_tutored = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_tutored_modifier }
+}
+hp_care_cond_tutors_dismissed = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_tutors_dismissed_modifier }
+}
+hp_care_cond_attended = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_attended_modifier }
+}
+hp_care_cond_sheltered = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_sheltered_modifier }
+}
+hp_care_cond_doted_upon = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_doted_upon_modifier }
+}
+hp_care_cond_indulged = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_indulged_modifier }
+}
+hp_care_cond_courtly_manners = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_courtly_manners_modifier }
+}
+hp_care_cond_haughty = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_haughty_modifier }
+}
+hp_care_cond_arms_lessons = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_arms_lessons_modifier }
+}
+hp_care_cond_little_tyrant = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_little_tyrant_modifier }
+}
+hp_care_cond_books_scrolls = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_books_scrolls_modifier }
+}
+hp_care_cond_daydreamer = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_daydreamer_modifier }
+}
+hp_care_cond_playmates = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_playmates_modifier }
+}
+hp_care_cond_entitled = {
+	scope = character
+	is_shown = { has_character_modifier = hp_child_cond_entitled_modifier }
+}

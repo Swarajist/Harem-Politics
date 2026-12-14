@@ -747,7 +747,7 @@ had_sex_with_consort_effect = {
 				}
 			}
 			scope:recipient = {
-				calyver_favor_medium_gain_effect = yes
+				hp_favor_summon_effect = { VALUE = 18 } # A very good night
 			}
 		}
 		50 = { # A good night
@@ -857,7 +857,7 @@ had_sex_with_consort_effect = {
 				}
 			}
 			scope:recipient = {
-				calyver_favor_moderate_gain_effect = yes
+				hp_favor_summon_effect = { VALUE = 12 } # A good night
 			}
 		}
 		50 = { # A normal night
@@ -900,7 +900,7 @@ had_sex_with_consort_effect = {
 				value = yes
 			}
 			scope:recipient = {
-				calyver_favor_minor_gain_effect = yes
+				hp_favor_summon_effect = { VALUE = 8 } # A normal night
 				if = {
 					limit = {
 						NOT = {

@@ -655,10 +655,7 @@ calyver_raise_to_primary_spouse_effect = {
 			hidden_effect = {
 				if = {
 					limit = { var:favor < hp_raised_primary_favor_floor }
-					set_variable = {
-						name = favor
-						value = hp_raised_primary_favor_floor
-					}
+					hp_favor_set_shown_effect = { VALUE = hp_raised_primary_favor_floor }
 				}
 			}
 		}

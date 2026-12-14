@@ -1,0 +1,1492 @@
+﻿## Harem Politics: childhood conditions ##
+# A harem child picks up conditions from the way they are kept: 8 for each care level away from Ordinary, in pairs
+# (Hardship <-> Harsh, Pampered <-> Over-pampered). At most 3 are held at once; they last until 16, when the ones held
+# and the years spent under them leave their lifelong marks (hp_child_outcomes_effect).
+#
+#  Hardship / Harsh             Pampered / Over-pampered
+#  underfed / malnourished      well_fed / overfed
+#  chills / fevers              tutored / tutors_dismissed
+#  teased / bullied             attended / sheltered
+#  eavesdropper / shadow_eyed   doted_upon / indulged
+#  toughened / scrapper         courtly_manners / haughty
+#  withdrawn / silent           arms_lessons / little_tyrant
+#  envious / resentful          books_scrolls / daydreamer
+#  chores / drudgery            playmates / entitled
+#
+# Fevers before 6 is vanilla Sickly (var:hp_cond_sickly marks a Sickly we gave).
+
+### Adding ###
+
+# Root = a child. Adds the named condition unless they hold it or its counterpart, or already hold 3. For plots too.
+# hp_child_condition_add_effect = { CONDITION = underfed }
+hp_child_condition_add_effect = {
+	save_scope_as = hp_cond_child
+	save_temporary_scope_value_as = {
+		name = hp_cond_new
+		value = flag:$CONDITION$
+	}
+	if = {
+		limit = { hp_child_condition_count_value < hp_child_condition_cap }
+		hp_child_cond_add_chosen_effect = yes
+	}
+}
+
+# Root = a child, scope:hp_cond_new = the condition's flag
+hp_child_cond_add_chosen_effect = {
+	if = {
+		limit = { scope:hp_cond_new = flag:underfed }
+		hp_child_cond_add_pair_effect = { NAME = underfed OTHER = malnourished }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:malnourished }
+		hp_child_cond_add_pair_effect = { NAME = malnourished OTHER = underfed }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:chills }
+		if = {
+			limit = {
+				NOR = {
+					has_character_modifier = hp_child_cond_fevers_modifier
+					has_variable = hp_cond_sickly
+				}
+			}
+			hp_child_cond_add_pair_effect = { NAME = chills OTHER = chills }
+		}
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:fevers }
+		if = {
+			limit = {
+				NOT = { has_character_modifier = hp_child_cond_chills_modifier }
+			}
+			hp_child_cond_add_fevers_effect = yes
+		}
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:teased }
+		hp_child_cond_add_pair_effect = { NAME = teased OTHER = bullied }
+		hp_child_cond_find_bully_effect = yes
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:bullied }
+		hp_child_cond_add_pair_effect = { NAME = bullied OTHER = teased }
+		hp_child_cond_find_bully_effect = yes
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:eavesdropper }
+		hp_child_cond_add_pair_effect = { NAME = eavesdropper OTHER = shadow_eyed }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:shadow_eyed }
+		hp_child_cond_add_pair_effect = { NAME = shadow_eyed OTHER = eavesdropper }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:toughened }
+		hp_child_cond_add_pair_effect = { NAME = toughened OTHER = scrapper }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:scrapper }
+		hp_child_cond_add_pair_effect = { NAME = scrapper OTHER = toughened }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:withdrawn }
+		hp_child_cond_add_pair_effect = { NAME = withdrawn OTHER = silent }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:silent }
+		hp_child_cond_add_pair_effect = { NAME = silent OTHER = withdrawn }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:envious }
+		hp_child_cond_add_pair_effect = { NAME = envious OTHER = resentful }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:resentful }
+		if = {
+			limit = {
+				NOR = {
+					has_character_modifier = hp_child_cond_resentful_modifier
+					has_character_modifier = hp_child_cond_envious_modifier
+				}
+			}
+			add_character_modifier = hp_child_cond_resentful_modifier
+			hp_child_cond_resentment_effect = yes
+		}
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:chores }
+		hp_child_cond_add_pair_effect = { NAME = chores OTHER = drudgery }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:drudgery }
+		hp_child_cond_add_pair_effect = { NAME = drudgery OTHER = chores }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:well_fed }
+		hp_child_cond_add_pair_effect = { NAME = well_fed OTHER = overfed }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:overfed }
+		hp_child_cond_add_pair_effect = { NAME = overfed OTHER = well_fed }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:tutored }
+		hp_child_cond_add_pair_effect = { NAME = tutored OTHER = tutors_dismissed }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:tutors_dismissed }
+		hp_child_cond_add_pair_effect = { NAME = tutors_dismissed OTHER = tutored }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:attended }
+		hp_child_cond_add_pair_effect = { NAME = attended OTHER = sheltered }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:sheltered }
+		hp_child_cond_add_pair_effect = { NAME = sheltered OTHER = attended }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:doted_upon }
+		hp_child_cond_add_pair_effect = { NAME = doted_upon OTHER = indulged }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:indulged }
+		hp_child_cond_add_pair_effect = { NAME = indulged OTHER = doted_upon }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:courtly_manners }
+		hp_child_cond_add_pair_effect = { NAME = courtly_manners OTHER = haughty }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:haughty }
+		hp_child_cond_add_pair_effect = { NAME = haughty OTHER = courtly_manners }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:arms_lessons }
+		hp_child_cond_add_pair_effect = { NAME = arms_lessons OTHER = little_tyrant }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:little_tyrant }
+		hp_child_cond_add_pair_effect = { NAME = little_tyrant OTHER = arms_lessons }
+		hp_child_cond_find_victim_effect = yes
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:books_scrolls }
+		hp_child_cond_add_pair_effect = { NAME = books_scrolls OTHER = daydreamer }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:daydreamer }
+		hp_child_cond_add_pair_effect = { NAME = daydreamer OTHER = books_scrolls }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:playmates }
+		hp_child_cond_add_pair_effect = { NAME = playmates OTHER = entitled }
+	}
+	else_if = {
+		limit = { scope:hp_cond_new = flag:entitled }
+		hp_child_cond_add_pair_effect = { NAME = entitled OTHER = playmates }
+	}
+}
+
+hp_child_cond_add_pair_effect = {
+	if = {
+		limit = {
+			NOR = {
+				has_character_modifier = hp_child_cond_$NAME$_modifier
+				has_character_modifier = hp_child_cond_$OTHER$_modifier
+			}
+		}
+		add_character_modifier = hp_child_cond_$NAME$_modifier
+	}
+}
+
+# Root = a child. Fevers: vanilla Sickly before 6, our own condition from 6.
+hp_child_cond_add_fevers_effect = {
+	if = {
+		limit = { age < 6 }
+		if = {
+			limit = { NOT = { has_trait = sickly } }
+			add_trait = sickly
+			set_variable = hp_cond_sickly
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_character_modifier = hp_child_cond_fevers_modifier } }
+		add_character_modifier = hp_child_cond_fevers_modifier
+	}
+}
+
+# Root = a child. A half-sibling at the same court, not of the same mother and father, under 16.
+# Teased or Bullied: a better-kept (or older) one becomes their bully, unless they already have one.
+hp_child_cond_find_bully_effect = {
+	clear_saved_scope = hp_cond_bully
+	if = {
+		limit = {
+			NOT = { any_relation = { type = bully } }
+			exists = court_owner
+		}
+		court_owner = {
+			random_child = {
+				limit = {
+					hp_child_cond_half_sibling_trigger = yes
+					scope:hp_cond_child = { can_set_relation_bully_trigger = { CHARACTER = prev } }
+				}
+				weight = {
+					base = 1
+					modifier = {
+						add = 4
+						has_variable = hp_care_level
+						var:hp_care_level >= hp_care_level_pampered
+					}
+					modifier = {
+						add = 2
+						age > scope:hp_cond_child.age
+					}
+				}
+				save_scope_as = hp_cond_bully
+			}
+		}
+		if = {
+			limit = { exists = scope:hp_cond_bully }
+			set_relation_bully = scope:hp_cond_bully
+		}
+	}
+}
+
+# Root = a child. Little Tyrant: they pick on a worse-kept (or younger) half-sibling.
+hp_child_cond_find_victim_effect = {
+	clear_saved_scope = hp_cond_victim
+	if = {
+		limit = {
+			NOT = { any_relation = { type = victim } }
+			exists = court_owner
+		}
+		court_owner = {
+			random_child = {
+				limit = {
+					hp_child_cond_half_sibling_trigger = yes
+					scope:hp_cond_child = { can_set_relation_victim_trigger = { CHARACTER = prev } }
+				}
+				weight = {
+					base = 1
+					modifier = {
+						add = 4
+						has_variable = hp_care_level
+						var:hp_care_level <= hp_care_level_hardship
+					}
+					modifier = {
+						add = 2
+						age < scope:hp_cond_child.age
+					}
+				}
+				save_scope_as = hp_cond_victim
+			}
+		}
+		if = {
+			limit = { exists = scope:hp_cond_victim }
+			set_relation_victim = scope:hp_cond_victim
+		}
+	}
+}
+
+# Root = a child turning Resentful: colder towards the father and the Pampered half-siblings
+hp_child_cond_resentment_effect = {
+	if = {
+		limit = {
+			exists = court_owner
+			is_child_of = court_owner
+		}
+		add_opinion = {
+			target = court_owner
+			modifier = angry_opinion
+			opinion = -15
+		}
+		court_owner = {
+			every_child = {
+				limit = {
+					hp_child_cond_half_sibling_trigger = yes
+					has_variable = hp_care_level
+					var:hp_care_level >= hp_care_level_pampered
+				}
+				scope:hp_cond_child = {
+					add_opinion = {
+						target = prev
+						modifier = angry_opinion
+						opinion = -15
+					}
+				}
+			}
+		}
+	}
+}
+
+### Removing and turning ###
+
+hp_child_cond_drop_effect = {
+	if = {
+		limit = { has_character_modifier = hp_child_cond_$NAME$_modifier }
+		remove_character_modifier = hp_child_cond_$NAME$_modifier
+	}
+}
+
+hp_child_cond_drop_fevers_effect = {
+	hp_child_cond_drop_effect = { NAME = fevers }
+	if = {
+		limit = { has_variable = hp_cond_sickly }
+		remove_variable = hp_cond_sickly
+		if = {
+			limit = { has_trait = sickly }
+			remove_trait = sickly
+		}
+	}
+}
+
+# On an Ordinary birthday each condition may clear
+hp_child_cond_linger_effect = {
+	if = {
+		limit = { has_character_modifier = hp_child_cond_$NAME$_modifier }
+		random = {
+			chance = hp_child_condition_linger_clear
+			remove_character_modifier = hp_child_cond_$NAME$_modifier
+		}
+	}
+}
+
+# One tier further on the same side: the condition turns into its counterpart
+hp_child_cond_turn_effect = {
+	if = {
+		limit = { has_character_modifier = hp_child_cond_$FROM$_modifier }
+		remove_character_modifier = hp_child_cond_$FROM$_modifier
+		if = {
+			limit = { NOT = { has_character_modifier = hp_child_cond_$TO$_modifier } }
+			add_character_modifier = hp_child_cond_$TO$_modifier
+		}
+	}
+}
+
+hp_child_cond_clear_hard_side_effect = {
+	hp_child_cond_drop_effect = { NAME = underfed }
+	hp_child_cond_drop_effect = { NAME = malnourished }
+	hp_child_cond_drop_effect = { NAME = chills }
+	hp_child_cond_drop_fevers_effect = yes
+	hp_child_cond_drop_effect = { NAME = teased }
+	hp_child_cond_drop_effect = { NAME = bullied }
+	hp_child_cond_drop_effect = { NAME = eavesdropper }
+	hp_child_cond_drop_effect = { NAME = shadow_eyed }
+	hp_child_cond_drop_effect = { NAME = toughened }
+	hp_child_cond_drop_effect = { NAME = scrapper }
+	hp_child_cond_drop_effect = { NAME = withdrawn }
+	hp_child_cond_drop_effect = { NAME = silent }
+	hp_child_cond_drop_effect = { NAME = envious }
+	hp_child_cond_drop_effect = { NAME = resentful }
+	hp_child_cond_drop_effect = { NAME = chores }
+	hp_child_cond_drop_effect = { NAME = drudgery }
+}
+
+hp_child_cond_clear_soft_side_effect = {
+	hp_child_cond_drop_effect = { NAME = well_fed }
+	hp_child_cond_drop_effect = { NAME = overfed }
+	hp_child_cond_drop_effect = { NAME = tutored }
+	hp_child_cond_drop_effect = { NAME = tutors_dismissed }
+	hp_child_cond_drop_effect = { NAME = attended }
+	hp_child_cond_drop_effect = { NAME = sheltered }
+	hp_child_cond_drop_effect = { NAME = doted_upon }
+	hp_child_cond_drop_effect = { NAME = indulged }
+	hp_child_cond_drop_effect = { NAME = courtly_manners }
+	hp_child_cond_drop_effect = { NAME = haughty }
+	hp_child_cond_drop_effect = { NAME = arms_lessons }
+	hp_child_cond_drop_effect = { NAME = little_tyrant }
+	hp_child_cond_drop_effect = { NAME = books_scrolls }
+	hp_child_cond_drop_effect = { NAME = daydreamer }
+	hp_child_cond_drop_effect = { NAME = playmates }
+	hp_child_cond_drop_effect = { NAME = entitled }
+}
+
+# Root = a child at 16: every condition ends, and the bookkeeping with it
+hp_child_conditions_clear_all_effect = {
+	hp_child_cond_clear_hard_side_effect = yes
+	hp_child_cond_clear_soft_side_effect = yes
+	remove_variable = hp_cy_underfed
+	remove_variable = hp_cy_chills
+	remove_variable = hp_cy_teased
+	remove_variable = hp_cy_eavesdropper
+	remove_variable = hp_cy_toughened
+	remove_variable = hp_cy_withdrawn
+	remove_variable = hp_cy_envious
+	remove_variable = hp_cy_chores
+	remove_variable = hp_cy_well_fed
+	remove_variable = hp_cy_overfed
+	remove_variable = hp_cy_tutored
+	remove_variable = hp_cy_tutors_dismissed
+	remove_variable = hp_cy_attended
+	remove_variable = hp_cy_sheltered
+	remove_variable = hp_cy_doted_upon
+	remove_variable = hp_cy_indulged
+	remove_variable = hp_cy_courtly_manners
+	remove_variable = hp_cy_haughty
+	remove_variable = hp_cy_arms_lessons
+	remove_variable = hp_cy_little_tyrant
+	remove_variable = hp_cy_books_scrolls
+	remove_variable = hp_cy_daydreamer
+	remove_variable = hp_cy_playmates
+	remove_variable = hp_cy_entitled
+}
+
+### The yearly pass ###
+
+# Root = a harem child on their birthday, var:hp_care_level just set. Keeps, turns or clears the conditions held,
+# may add one, runs the conditions' yearly chances and counts the years for the lifelong outcomes.
+hp_child_conditions_year_effect = {
+	save_scope_as = hp_cond_child
+	# A Sickly we gave ends at 6: if Fevers still holds, it carries on as our own condition
+	if = {
+		limit = {
+			has_variable = hp_cond_sickly
+			OR = {
+				age >= 6
+				NOT = { has_trait = sickly }
+			}
+		}
+		remove_variable = hp_cond_sickly
+		if = {
+			limit = { has_trait = sickly }
+			remove_trait = sickly
+		}
+		if = {
+			limit = { age >= 6 }
+			add_character_modifier = hp_child_cond_fevers_modifier
+		}
+	}
+
+	# Ordinary: conditions linger, each may clear
+	if = {
+		limit = { var:hp_care_level = hp_care_level_ordinary }
+		hp_child_cond_linger_effect = { NAME = underfed }
+		hp_child_cond_linger_effect = { NAME = malnourished }
+		hp_child_cond_linger_effect = { NAME = chills }
+		if = {
+			limit = {
+				OR = {
+					has_character_modifier = hp_child_cond_fevers_modifier
+					has_variable = hp_cond_sickly
+				}
+			}
+			random = {
+				chance = hp_child_condition_linger_clear
+				hp_child_cond_drop_fevers_effect = yes
+			}
+		}
+		hp_child_cond_linger_effect = { NAME = teased }
+		hp_child_cond_linger_effect = { NAME = bullied }
+		hp_child_cond_linger_effect = { NAME = eavesdropper }
+		hp_child_cond_linger_effect = { NAME = shadow_eyed }
+		hp_child_cond_linger_effect = { NAME = toughened }
+		hp_child_cond_linger_effect = { NAME = scrapper }
+		hp_child_cond_linger_effect = { NAME = withdrawn }
+		hp_child_cond_linger_effect = { NAME = silent }
+		hp_child_cond_linger_effect = { NAME = envious }
+		hp_child_cond_linger_effect = { NAME = resentful }
+		hp_child_cond_linger_effect = { NAME = chores }
+		hp_child_cond_linger_effect = { NAME = drudgery }
+		hp_child_cond_linger_effect = { NAME = well_fed }
+		hp_child_cond_linger_effect = { NAME = overfed }
+		hp_child_cond_linger_effect = { NAME = tutored }
+		hp_child_cond_linger_effect = { NAME = tutors_dismissed }
+		hp_child_cond_linger_effect = { NAME = attended }
+		hp_child_cond_linger_effect = { NAME = sheltered }
+		hp_child_cond_linger_effect = { NAME = doted_upon }
+		hp_child_cond_linger_effect = { NAME = indulged }
+		hp_child_cond_linger_effect = { NAME = courtly_manners }
+		hp_child_cond_linger_effect = { NAME = haughty }
+		hp_child_cond_linger_effect = { NAME = arms_lessons }
+		hp_child_cond_linger_effect = { NAME = little_tyrant }
+		hp_child_cond_linger_effect = { NAME = books_scrolls }
+		hp_child_cond_linger_effect = { NAME = daydreamer }
+		hp_child_cond_linger_effect = { NAME = playmates }
+		hp_child_cond_linger_effect = { NAME = entitled }
+	}
+	# Hardship or Harsh: the other side's conditions clear; this side's turn to the year's tier
+	else_if = {
+		limit = { var:hp_care_level <= hp_care_level_hardship }
+		hp_child_cond_clear_soft_side_effect = yes
+		if = {
+			limit = { var:hp_care_level = hp_care_level_harsh }
+			hp_child_cond_turn_effect = { FROM = underfed TO = malnourished }
+			if = {
+				limit = { has_character_modifier = hp_child_cond_chills_modifier }
+				remove_character_modifier = hp_child_cond_chills_modifier
+				hp_child_cond_add_fevers_effect = yes
+			}
+			hp_child_cond_turn_effect = { FROM = teased TO = bullied }
+			hp_child_cond_turn_effect = { FROM = eavesdropper TO = shadow_eyed }
+			hp_child_cond_turn_effect = { FROM = toughened TO = scrapper }
+			hp_child_cond_turn_effect = { FROM = withdrawn TO = silent }
+			if = {
+				limit = { has_character_modifier = hp_child_cond_envious_modifier }
+				hp_child_cond_turn_effect = { FROM = envious TO = resentful }
+				hp_child_cond_resentment_effect = yes
+			}
+			hp_child_cond_turn_effect = { FROM = chores TO = drudgery }
+		}
+		else = {
+			hp_child_cond_turn_effect = { FROM = malnourished TO = underfed }
+			if = {
+				limit = {
+					OR = {
+						has_character_modifier = hp_child_cond_fevers_modifier
+						has_variable = hp_cond_sickly
+					}
+				}
+				hp_child_cond_drop_fevers_effect = yes
+				add_character_modifier = hp_child_cond_chills_modifier
+			}
+			hp_child_cond_turn_effect = { FROM = bullied TO = teased }
+			hp_child_cond_turn_effect = { FROM = shadow_eyed TO = eavesdropper }
+			hp_child_cond_turn_effect = { FROM = scrapper TO = toughened }
+			hp_child_cond_turn_effect = { FROM = silent TO = withdrawn }
+			hp_child_cond_turn_effect = { FROM = resentful TO = envious }
+			hp_child_cond_turn_effect = { FROM = drudgery TO = chores }
+		}
+	}
+	# Pampered or Over-pampered
+	else = {
+		hp_child_cond_clear_hard_side_effect = yes
+		if = {
+			limit = { var:hp_care_level = hp_care_level_overpampered }
+			hp_child_cond_turn_effect = { FROM = well_fed TO = overfed }
+			hp_child_cond_turn_effect = { FROM = tutored TO = tutors_dismissed }
+			hp_child_cond_turn_effect = { FROM = attended TO = sheltered }
+			hp_child_cond_turn_effect = { FROM = doted_upon TO = indulged }
+			hp_child_cond_turn_effect = { FROM = courtly_manners TO = haughty }
+			if = {
+				limit = { has_character_modifier = hp_child_cond_arms_lessons_modifier }
+				hp_child_cond_turn_effect = { FROM = arms_lessons TO = little_tyrant }
+				hp_child_cond_find_victim_effect = yes
+			}
+			hp_child_cond_turn_effect = { FROM = books_scrolls TO = daydreamer }
+			hp_child_cond_turn_effect = { FROM = playmates TO = entitled }
+		}
+		else = {
+			hp_child_cond_turn_effect = { FROM = overfed TO = well_fed }
+			hp_child_cond_turn_effect = { FROM = tutors_dismissed TO = tutored }
+			hp_child_cond_turn_effect = { FROM = sheltered TO = attended }
+			hp_child_cond_turn_effect = { FROM = indulged TO = doted_upon }
+			hp_child_cond_turn_effect = { FROM = haughty TO = courtly_manners }
+			hp_child_cond_turn_effect = { FROM = little_tyrant TO = arms_lessons }
+			hp_child_cond_turn_effect = { FROM = daydreamer TO = books_scrolls }
+			hp_child_cond_turn_effect = { FROM = entitled TO = playmates }
+		}
+	}
+
+	# A new condition from the year's tier
+	if = {
+		limit = {
+			NOT = { var:hp_care_level = hp_care_level_ordinary }
+			hp_child_condition_count_value < hp_child_condition_cap
+		}
+		random = {
+			chance = {
+				value = hp_child_condition_chance_mild
+				if = {
+					limit = {
+						OR = {
+							var:hp_care_level = hp_care_level_harsh
+							var:hp_care_level = hp_care_level_overpampered
+						}
+					}
+					value = hp_child_condition_chance_strong
+				}
+			}
+			hp_child_cond_gain_random_effect = yes
+		}
+	}
+
+	# What the conditions do through the year
+	hp_child_cond_yearly_chances_effect = yes
+
+	# Years under each condition (a Hardship/Harsh pair counts together)
+	hp_child_cond_tally_effect = { A = underfed B = malnourished VAR = underfed }
+	hp_child_cond_tally_effect = { A = chills B = fevers VAR = chills }
+	hp_child_cond_tally_effect = { A = teased B = bullied VAR = teased }
+	hp_child_cond_tally_effect = { A = eavesdropper B = shadow_eyed VAR = eavesdropper }
+	hp_child_cond_tally_effect = { A = toughened B = scrapper VAR = toughened }
+	hp_child_cond_tally_effect = { A = withdrawn B = silent VAR = withdrawn }
+	hp_child_cond_tally_effect = { A = envious B = resentful VAR = envious }
+	hp_child_cond_tally_effect = { A = chores B = drudgery VAR = chores }
+	if = {
+		limit = { has_variable = hp_cond_sickly }
+		change_variable = {
+			name = hp_cy_chills
+			add = 1
+		}
+	}
+	hp_child_cond_tally_effect = { A = well_fed B = well_fed VAR = well_fed }
+	hp_child_cond_tally_effect = { A = overfed B = overfed VAR = overfed }
+	hp_child_cond_tally_effect = { A = tutored B = tutored VAR = tutored }
+	hp_child_cond_tally_effect = { A = tutors_dismissed B = tutors_dismissed VAR = tutors_dismissed }
+	hp_child_cond_tally_effect = { A = attended B = attended VAR = attended }
+	hp_child_cond_tally_effect = { A = sheltered B = sheltered VAR = sheltered }
+	hp_child_cond_tally_effect = { A = doted_upon B = doted_upon VAR = doted_upon }
+	hp_child_cond_tally_effect = { A = indulged B = indulged VAR = indulged }
+	hp_child_cond_tally_effect = { A = courtly_manners B = courtly_manners VAR = courtly_manners }
+	hp_child_cond_tally_effect = { A = haughty B = haughty VAR = haughty }
+	hp_child_cond_tally_effect = { A = arms_lessons B = arms_lessons VAR = arms_lessons }
+	hp_child_cond_tally_effect = { A = little_tyrant B = little_tyrant VAR = little_tyrant }
+	hp_child_cond_tally_effect = { A = books_scrolls B = books_scrolls VAR = books_scrolls }
+	hp_child_cond_tally_effect = { A = daydreamer B = daydreamer VAR = daydreamer }
+	hp_child_cond_tally_effect = { A = playmates B = playmates VAR = playmates }
+	hp_child_cond_tally_effect = { A = entitled B = entitled VAR = entitled }
+}
+
+hp_child_cond_tally_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_character_modifier = hp_child_cond_$A$_modifier
+				has_character_modifier = hp_child_cond_$B$_modifier
+			}
+		}
+		change_variable = {
+			name = hp_cy_$VAR$
+			add = 1
+		}
+	}
+}
+
+# Root = a child at Hardship, Harsh, Pampered or Over-pampered. One new condition of that tier they can take.
+hp_child_cond_gain_random_effect = {
+	if = {
+		limit = { var:hp_care_level = hp_care_level_hardship }
+		random_list = {
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_underfed_modifier has_character_modifier = hp_child_cond_malnourished_modifier } }
+				hp_child_condition_add_effect = { CONDITION = underfed }
+			}
+			10 = {
+				trigger = {
+					NOR = {
+						has_character_modifier = hp_child_cond_chills_modifier
+						has_character_modifier = hp_child_cond_fevers_modifier
+						has_variable = hp_cond_sickly
+					}
+				}
+				hp_child_condition_add_effect = { CONDITION = chills }
+			}
+			10 = {
+				trigger = {
+					NOR = { has_character_modifier = hp_child_cond_teased_modifier has_character_modifier = hp_child_cond_bullied_modifier }
+					hp_child_cond_bully_possible_trigger = yes
+				}
+				hp_child_condition_add_effect = { CONDITION = teased }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_eavesdropper_modifier has_character_modifier = hp_child_cond_shadow_eyed_modifier } }
+				hp_child_condition_add_effect = { CONDITION = eavesdropper }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_toughened_modifier has_character_modifier = hp_child_cond_scrapper_modifier } }
+				hp_child_condition_add_effect = { CONDITION = toughened }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_withdrawn_modifier has_character_modifier = hp_child_cond_silent_modifier } }
+				hp_child_condition_add_effect = { CONDITION = withdrawn }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_envious_modifier has_character_modifier = hp_child_cond_resentful_modifier } }
+				hp_child_condition_add_effect = { CONDITION = envious }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_chores_modifier has_character_modifier = hp_child_cond_drudgery_modifier } }
+				hp_child_condition_add_effect = { CONDITION = chores }
+			}
+		}
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_harsh }
+		random_list = {
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_underfed_modifier has_character_modifier = hp_child_cond_malnourished_modifier } }
+				hp_child_condition_add_effect = { CONDITION = malnourished }
+			}
+			10 = {
+				trigger = {
+					NOR = {
+						has_character_modifier = hp_child_cond_chills_modifier
+						has_character_modifier = hp_child_cond_fevers_modifier
+						has_variable = hp_cond_sickly
+						has_trait = sickly
+					}
+				}
+				hp_child_condition_add_effect = { CONDITION = fevers }
+			}
+			10 = {
+				trigger = {
+					NOR = { has_character_modifier = hp_child_cond_teased_modifier has_character_modifier = hp_child_cond_bullied_modifier }
+					hp_child_cond_bully_possible_trigger = yes
+				}
+				hp_child_condition_add_effect = { CONDITION = bullied }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_eavesdropper_modifier has_character_modifier = hp_child_cond_shadow_eyed_modifier } }
+				hp_child_condition_add_effect = { CONDITION = shadow_eyed }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_toughened_modifier has_character_modifier = hp_child_cond_scrapper_modifier } }
+				hp_child_condition_add_effect = { CONDITION = scrapper }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_withdrawn_modifier has_character_modifier = hp_child_cond_silent_modifier } }
+				hp_child_condition_add_effect = { CONDITION = silent }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_envious_modifier has_character_modifier = hp_child_cond_resentful_modifier } }
+				hp_child_condition_add_effect = { CONDITION = resentful }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_chores_modifier has_character_modifier = hp_child_cond_drudgery_modifier } }
+				hp_child_condition_add_effect = { CONDITION = drudgery }
+			}
+		}
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_pampered }
+		random_list = {
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_well_fed_modifier has_character_modifier = hp_child_cond_overfed_modifier } }
+				hp_child_condition_add_effect = { CONDITION = well_fed }
+			}
+			10 = {
+				trigger = {
+					NOR = { has_character_modifier = hp_child_cond_tutored_modifier has_character_modifier = hp_child_cond_tutors_dismissed_modifier }
+					age >= childhood_education_start_age
+				}
+				hp_child_condition_add_effect = { CONDITION = tutored }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_attended_modifier has_character_modifier = hp_child_cond_sheltered_modifier } }
+				hp_child_condition_add_effect = { CONDITION = attended }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_doted_upon_modifier has_character_modifier = hp_child_cond_indulged_modifier } }
+				hp_child_condition_add_effect = { CONDITION = doted_upon }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_courtly_manners_modifier has_character_modifier = hp_child_cond_haughty_modifier } }
+				hp_child_condition_add_effect = { CONDITION = courtly_manners }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_arms_lessons_modifier has_character_modifier = hp_child_cond_little_tyrant_modifier } }
+				hp_child_condition_add_effect = { CONDITION = arms_lessons }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_books_scrolls_modifier has_character_modifier = hp_child_cond_daydreamer_modifier } }
+				hp_child_condition_add_effect = { CONDITION = books_scrolls }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_playmates_modifier has_character_modifier = hp_child_cond_entitled_modifier } }
+				hp_child_condition_add_effect = { CONDITION = playmates }
+			}
+		}
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_overpampered }
+		random_list = {
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_well_fed_modifier has_character_modifier = hp_child_cond_overfed_modifier } }
+				hp_child_condition_add_effect = { CONDITION = overfed }
+			}
+			10 = {
+				trigger = {
+					NOR = { has_character_modifier = hp_child_cond_tutored_modifier has_character_modifier = hp_child_cond_tutors_dismissed_modifier }
+					age >= childhood_education_start_age
+				}
+				hp_child_condition_add_effect = { CONDITION = tutors_dismissed }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_attended_modifier has_character_modifier = hp_child_cond_sheltered_modifier } }
+				hp_child_condition_add_effect = { CONDITION = sheltered }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_doted_upon_modifier has_character_modifier = hp_child_cond_indulged_modifier } }
+				hp_child_condition_add_effect = { CONDITION = indulged }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_courtly_manners_modifier has_character_modifier = hp_child_cond_haughty_modifier } }
+				hp_child_condition_add_effect = { CONDITION = haughty }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_arms_lessons_modifier has_character_modifier = hp_child_cond_little_tyrant_modifier } }
+				hp_child_condition_add_effect = { CONDITION = little_tyrant }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_books_scrolls_modifier has_character_modifier = hp_child_cond_daydreamer_modifier } }
+				hp_child_condition_add_effect = { CONDITION = daydreamer }
+			}
+			10 = {
+				trigger = { NOR = { has_character_modifier = hp_child_cond_playmates_modifier has_character_modifier = hp_child_cond_entitled_modifier } }
+				hp_child_condition_add_effect = { CONDITION = entitled }
+			}
+		}
+	}
+}
+
+# Root = a child at the conditions' yearly pass
+hp_child_cond_yearly_chances_effect = {
+	if = {
+		limit = {
+			has_character_modifier = hp_child_cond_fevers_modifier
+			can_contract_disease_trigger = { DISEASE = ill }
+		}
+		random = {
+			chance = hp_child_cond_fevers_ill_chance
+			contract_disease_effect = { DISEASE = ill TREATMENT_EVENT = yes } # vanilla's notices and treatment
+		}
+	}
+	if = {
+		limit = { has_character_modifier = hp_child_cond_scrapper_modifier }
+		random = {
+			chance = hp_child_cond_scrapper_wound_chance
+			increase_wounds_children_no_death_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			has_character_modifier = hp_child_cond_playmates_modifier
+			exists = court_owner
+		}
+		clear_saved_scope = hp_cond_playmate
+		random = {
+			chance = hp_child_cond_playmates_friend_chance
+			court_owner = {
+				random_courtier_or_guest = {
+					limit = {
+						is_adult = no
+						age >= 4
+						NOT = { this = scope:hp_cond_child }
+						scope:hp_cond_child = { can_set_relation_friend_trigger = { CHARACTER = prev } }
+					}
+					save_scope_as = hp_cond_playmate
+				}
+			}
+			if = {
+				limit = { exists = scope:hp_cond_playmate }
+				set_relation_friend = {
+					reason = hp_friend_harem_playmates
+					target = scope:hp_cond_playmate
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_character_modifier = hp_child_cond_chores_modifier
+				has_character_modifier = hp_child_cond_drudgery_modifier
+			}
+			NOR = {
+				has_trait = strong
+				has_trait = weak
+			}
+		}
+		random = {
+			chance = hp_child_cond_drudgery_strong_chance
+			add_trait = strong
+		}
+	}
+	if = {
+		limit = {
+			has_character_modifier = hp_child_cond_well_fed_modifier
+			NOR = {
+				has_trait = strong
+				has_trait = weak
+			}
+		}
+		random = {
+			chance = hp_child_cond_well_fed_strong_chance
+			add_trait = strong
+		}
+	}
+}
+
+### Lifelong outcomes ###
+
+# Root = a personality outcome's character. Adds TRAIT unless they have it or an opposite (OPP, OPP2); with 3
+# personality traits already, one of them makes way.
+# hp_child_personality_outcome_effect = { TRAIT = brave OPP = craven OPP2 = craven }
+hp_child_personality_outcome_effect = {
+	if = {
+		limit = {
+			NOR = {
+				has_trait = $TRAIT$
+				has_trait = $OPP$
+				has_trait = $OPP2$
+			}
+		}
+		if = {
+			limit = { hp_child_personality_count_value >= 3 }
+			hp_child_remove_random_personality_effect = yes
+		}
+		add_trait = $TRAIT$
+	}
+}
+
+hp_child_remove_random_personality_effect = {
+	random_list = {
+		1 = { trigger = { has_trait = lustful } remove_trait = lustful }
+		1 = { trigger = { has_trait = chaste } remove_trait = chaste }
+		1 = { trigger = { has_trait = gluttonous } remove_trait = gluttonous }
+		1 = { trigger = { has_trait = temperate } remove_trait = temperate }
+		1 = { trigger = { has_trait = greedy } remove_trait = greedy }
+		1 = { trigger = { has_trait = generous } remove_trait = generous }
+		1 = { trigger = { has_trait = lazy } remove_trait = lazy }
+		1 = { trigger = { has_trait = diligent } remove_trait = diligent }
+		1 = { trigger = { has_trait = wrathful } remove_trait = wrathful }
+		1 = { trigger = { has_trait = calm } remove_trait = calm }
+		1 = { trigger = { has_trait = patient } remove_trait = patient }
+		1 = { trigger = { has_trait = impatient } remove_trait = impatient }
+		1 = { trigger = { has_trait = arrogant } remove_trait = arrogant }
+		1 = { trigger = { has_trait = humble } remove_trait = humble }
+		1 = { trigger = { has_trait = deceitful } remove_trait = deceitful }
+		1 = { trigger = { has_trait = honest } remove_trait = honest }
+		1 = { trigger = { has_trait = craven } remove_trait = craven }
+		1 = { trigger = { has_trait = brave } remove_trait = brave }
+		1 = { trigger = { has_trait = shy } remove_trait = shy }
+		1 = { trigger = { has_trait = gregarious } remove_trait = gregarious }
+		1 = { trigger = { has_trait = ambitious } remove_trait = ambitious }
+		1 = { trigger = { has_trait = content } remove_trait = content }
+		1 = { trigger = { has_trait = arbitrary } remove_trait = arbitrary }
+		1 = { trigger = { has_trait = just } remove_trait = just }
+		1 = { trigger = { has_trait = cynical } remove_trait = cynical }
+		1 = { trigger = { has_trait = zealous } remove_trait = zealous }
+		1 = { trigger = { has_trait = paranoid } remove_trait = paranoid }
+		1 = { trigger = { has_trait = trusting } remove_trait = trusting }
+		1 = { trigger = { has_trait = compassionate } remove_trait = compassionate }
+		1 = { trigger = { has_trait = callous } remove_trait = callous }
+		1 = { trigger = { has_trait = sadistic } remove_trait = sadistic }
+		1 = { trigger = { has_trait = stubborn } remove_trait = stubborn }
+		1 = { trigger = { has_trait = fickle } remove_trait = fickle }
+		1 = { trigger = { has_trait = eccentric } remove_trait = eccentric }
+		1 = { trigger = { has_trait = vengeful } remove_trait = vengeful }
+		1 = { trigger = { has_trait = forgiving } remove_trait = forgiving }
+	}
+}
+
+# Root = a character who has just come of age. One roll for each condition still held at 16 (the years under it raise
+# the chance); a success gives one of its outcomes. Conditions that ended earlier left their marks through their
+# yearly chances. Poor conditions never give Weak or a bad personality trait to a martial mother's child
+# (var:hp_cond_martial_shield).
+hp_child_outcomes_effect = {
+	save_scope_as = hp_cond_child
+	hp_child_outcome_roll_effect = { VAR = underfed A = underfed B = malnourished }
+	hp_child_outcome_roll_effect = { VAR = chills A = chills B = fevers }
+	hp_child_outcome_roll_effect = { VAR = teased A = teased B = bullied }
+	hp_child_outcome_roll_effect = { VAR = eavesdropper A = eavesdropper B = shadow_eyed }
+	hp_child_outcome_roll_effect = { VAR = toughened A = toughened B = scrapper }
+	hp_child_outcome_roll_effect = { VAR = withdrawn A = withdrawn B = silent }
+	hp_child_outcome_roll_effect = { VAR = envious A = envious B = resentful }
+	hp_child_outcome_roll_effect = { VAR = chores A = chores B = drudgery }
+	hp_child_outcome_roll_effect = { VAR = overfed A = overfed B = overfed }
+	hp_child_outcome_roll_effect = { VAR = tutored A = tutored B = tutored }
+	hp_child_outcome_roll_effect = { VAR = tutors_dismissed A = tutors_dismissed B = tutors_dismissed }
+	hp_child_outcome_roll_effect = { VAR = attended A = attended B = attended }
+	hp_child_outcome_roll_effect = { VAR = sheltered A = sheltered B = sheltered }
+	hp_child_outcome_roll_effect = { VAR = doted_upon A = doted_upon B = doted_upon }
+	hp_child_outcome_roll_effect = { VAR = indulged A = indulged B = indulged }
+	hp_child_outcome_roll_effect = { VAR = courtly_manners A = courtly_manners B = courtly_manners }
+	hp_child_outcome_roll_effect = { VAR = haughty A = haughty B = haughty }
+	hp_child_outcome_roll_effect = { VAR = arms_lessons A = arms_lessons B = arms_lessons }
+	hp_child_outcome_roll_effect = { VAR = little_tyrant A = little_tyrant B = little_tyrant }
+	hp_child_outcome_roll_effect = { VAR = books_scrolls A = books_scrolls B = books_scrolls }
+	hp_child_outcome_roll_effect = { VAR = daydreamer A = daydreamer B = daydreamer }
+	hp_child_outcome_roll_effect = { VAR = playmates A = playmates B = playmates }
+	hp_child_outcome_roll_effect = { VAR = entitled A = entitled B = entitled }
+	# Well-Fed's mark is its yearly chance of Strong
+}
+
+hp_child_outcome_roll_effect = {
+	if = {
+		limit = {
+			has_variable = hp_cy_$VAR$
+			OR = {
+				has_character_modifier = hp_child_cond_$A$_modifier
+				has_character_modifier = hp_child_cond_$B$_modifier
+			}
+		}
+		random = {
+			chance = {
+				value = var:hp_cy_$VAR$
+				multiply = hp_child_outcome_chance_per_year
+				add = hp_child_outcome_chance_held
+				max = hp_child_outcome_chance_max
+			}
+			hp_child_outcome_$VAR$_effect = yes
+		}
+	}
+}
+
+# Underfed / Malnourished
+hp_child_outcome_underfed_effect = {
+	if = {
+		limit = { prowess > 0 }
+		add_prowess_skill = -1
+	}
+}
+
+# Catches Chills / Fevers: remedies learned in the sickroom
+hp_child_outcome_chills_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOT = { has_trait = lifestyle_herbalist } }
+			add_trait = lifestyle_herbalist
+		}
+		10 = {
+			add_learning_skill = 1
+		}
+	}
+}
+
+# Teased / Bullied
+hp_child_outcome_teased_effect = {
+	if = {
+		limit = { NOT = { has_variable = hp_cond_martial_shield } }
+		random_list = {
+			10 = {
+				trigger = { NOR = { has_trait = shy has_trait = gregarious } }
+				hp_child_personality_outcome_effect = { TRAIT = shy OPP = gregarious OPP2 = gregarious }
+			}
+			10 = {
+				trigger = { NOR = { has_trait = paranoid has_trait = trusting } }
+				hp_child_personality_outcome_effect = { TRAIT = paranoid OPP = trusting OPP2 = trusting }
+			}
+			10 = {
+				trigger = { NOR = { has_trait = craven has_trait = brave } }
+				hp_child_personality_outcome_effect = { TRAIT = craven OPP = brave OPP2 = brave }
+			}
+			10 = {
+				trigger = { NOR = { has_trait = wrathful has_trait = calm } }
+				hp_child_personality_outcome_effect = { TRAIT = wrathful OPP = calm OPP2 = calm }
+			}
+			1 = { } # nothing fits
+		}
+	}
+}
+
+# Eavesdropper / Shadow-eyed
+hp_child_outcome_eavesdropper_effect = {
+	random_list = {
+		10 = {
+			trigger = {
+				NOT = { has_variable = hp_cond_martial_shield }
+				NOR = { has_trait = deceitful has_trait = honest }
+			}
+			hp_child_personality_outcome_effect = { TRAIT = deceitful OPP = honest OPP2 = honest }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = ambitious has_trait = content } }
+			hp_child_personality_outcome_effect = { TRAIT = ambitious OPP = content OPP2 = content }
+		}
+		10 = {
+			add_intrigue_skill = 1
+		}
+		10 = {
+			add_intrigue_lifestyle_xp = medium_lifestyle_xp
+		}
+	}
+}
+
+# Toughened / Scrapper
+hp_child_outcome_toughened_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOT = { has_trait = scarred } }
+			add_trait = scarred
+		}
+		10 = {
+			trigger = { NOR = { has_trait = brave has_trait = craven } }
+			hp_child_personality_outcome_effect = { TRAIT = brave OPP = craven OPP2 = craven }
+		}
+		10 = {
+			trigger = {
+				NOT = { has_variable = hp_cond_martial_shield }
+				NOR = { has_trait = wrathful has_trait = calm }
+			}
+			hp_child_personality_outcome_effect = { TRAIT = wrathful OPP = calm OPP2 = calm }
+		}
+		10 = {
+			add_prowess_skill = 1
+		}
+	}
+}
+
+# Withdrawn / Silent Child
+hp_child_outcome_withdrawn_effect = {
+	random_list = {
+		10 = {
+			trigger = {
+				NOT = { has_variable = hp_cond_martial_shield }
+				NOR = { has_trait = shy has_trait = gregarious }
+			}
+			hp_child_personality_outcome_effect = { TRAIT = shy OPP = gregarious OPP2 = gregarious }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = patient has_trait = impatient } }
+			hp_child_personality_outcome_effect = { TRAIT = patient OPP = impatient OPP2 = impatient }
+		}
+		10 = {
+			add_learning_skill = 1
+		}
+	}
+}
+
+# Envious / Resentful
+hp_child_outcome_envious_effect = {
+	random_list = {
+		10 = {
+			trigger = {
+				NOT = { has_variable = hp_cond_martial_shield }
+				NOR = { has_trait = vengeful has_trait = forgiving }
+			}
+			hp_child_personality_outcome_effect = { TRAIT = vengeful OPP = forgiving OPP2 = forgiving }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = ambitious has_trait = content } }
+			hp_child_personality_outcome_effect = { TRAIT = ambitious OPP = content OPP2 = content }
+		}
+		10 = {
+			trigger = {
+				exists = court_owner
+				court_owner = {
+					any_child = {
+						hp_child_rival_candidate_trigger = yes
+					}
+				}
+			}
+			court_owner = {
+				random_child = {
+					limit = { hp_child_rival_candidate_trigger = yes }
+					weight = {
+						base = 1
+						modifier = {
+							add = 4
+							has_variable = hp_care_level
+							var:hp_care_level >= hp_care_level_pampered
+						}
+					}
+					save_scope_as = hp_cond_rival
+				}
+			}
+			set_relation_rival = {
+				reason = hp_rival_harem_childhood
+				target = scope:hp_cond_rival
+			}
+		}
+	}
+}
+
+# Chores / Drudgery
+hp_child_outcome_chores_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOR = { has_trait = diligent has_trait = lazy } }
+			hp_child_personality_outcome_effect = { TRAIT = diligent OPP = lazy OPP2 = lazy }
+		}
+		10 = {
+			add_stewardship_skill = 1
+		}
+	}
+}
+
+# Overfed
+hp_child_outcome_overfed_effect = {
+	hp_child_personality_outcome_effect = { TRAIT = gluttonous OPP = temperate OPP2 = temperate }
+}
+
+# Tutored: a point in the skill they studied
+hp_child_outcome_tutored_effect = {
+	if = {
+		limit = { has_variable = hp_care_focus }
+		if = {
+			limit = { var:hp_care_focus = flag:diplomacy }
+			add_diplomacy_skill = 1
+		}
+		else_if = {
+			limit = { var:hp_care_focus = flag:martial }
+			add_martial_skill = 1
+		}
+		else_if = {
+			limit = { var:hp_care_focus = flag:stewardship }
+			add_stewardship_skill = 1
+		}
+		else_if = {
+			limit = { var:hp_care_focus = flag:intrigue }
+			add_intrigue_skill = 1
+		}
+		else_if = {
+			limit = { var:hp_care_focus = flag:learning }
+			add_learning_skill = 1
+		}
+	}
+}
+
+# Tutors Dismissed
+hp_child_outcome_tutors_dismissed_effect = {
+	add_learning_lifestyle_xp = -100
+}
+
+# Attended: the physician's lessons
+hp_child_outcome_attended_effect = {
+	add_learning_lifestyle_xp = medium_lifestyle_xp
+}
+
+# Sheltered
+hp_child_outcome_sheltered_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOR = { has_trait = craven has_trait = brave } }
+			hp_child_personality_outcome_effect = { TRAIT = craven OPP = brave OPP2 = brave }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = shy has_trait = gregarious } }
+			hp_child_personality_outcome_effect = { TRAIT = shy OPP = gregarious OPP2 = gregarious }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = trusting has_trait = paranoid } }
+			hp_child_personality_outcome_effect = { TRAIT = trusting OPP = paranoid OPP2 = paranoid }
+		}
+		1 = { }
+	}
+}
+
+# Doted Upon
+hp_child_outcome_doted_upon_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOR = { has_trait = gregarious has_trait = shy } }
+			hp_child_personality_outcome_effect = { TRAIT = gregarious OPP = shy OPP2 = shy }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = trusting has_trait = paranoid } }
+			hp_child_personality_outcome_effect = { TRAIT = trusting OPP = paranoid OPP2 = paranoid }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = content has_trait = ambitious } }
+			hp_child_personality_outcome_effect = { TRAIT = content OPP = ambitious OPP2 = ambitious }
+		}
+		10 = {
+			trigger = {
+				exists = var:hp_care_mother
+				var:hp_care_mother = { is_alive = yes }
+				can_set_relation_friend_trigger = { CHARACTER = var:hp_care_mother }
+			}
+			set_relation_friend = {
+				reason = hp_friend_harem_mother
+				target = var:hp_care_mother
+			}
+		}
+		1 = { }
+	}
+}
+
+# Indulged
+hp_child_outcome_indulged_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOR = { has_trait = lazy has_trait = diligent } }
+			hp_child_personality_outcome_effect = { TRAIT = lazy OPP = diligent OPP2 = diligent }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = arrogant has_trait = humble } }
+			hp_child_personality_outcome_effect = { TRAIT = arrogant OPP = humble OPP2 = humble }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = impatient has_trait = patient } }
+			hp_child_personality_outcome_effect = { TRAIT = impatient OPP = patient OPP2 = patient }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = greedy has_trait = generous } }
+			hp_child_personality_outcome_effect = { TRAIT = greedy OPP = generous OPP2 = generous }
+		}
+		1 = { }
+	}
+}
+
+# Courtly Manners
+hp_child_outcome_courtly_manners_effect = {
+	random_list = {
+		10 = {
+			add_diplomacy_skill = 1
+		}
+		10 = {
+			trigger = { NOR = { has_trait = honest has_trait = deceitful } }
+			hp_child_personality_outcome_effect = { TRAIT = honest OPP = deceitful OPP2 = deceitful }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = patient has_trait = impatient } }
+			hp_child_personality_outcome_effect = { TRAIT = patient OPP = impatient OPP2 = impatient }
+		}
+	}
+}
+
+# Haughty
+hp_child_outcome_haughty_effect = {
+	hp_child_personality_outcome_effect = { TRAIT = arrogant OPP = humble OPP2 = humble }
+}
+
+# Arms Lessons
+hp_child_outcome_arms_lessons_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOT = { has_trait = lifestyle_blademaster } }
+			add_trait = lifestyle_blademaster
+		}
+		10 = {
+			trigger = { NOT = { has_trait = lifestyle_hunter } }
+			add_trait = lifestyle_hunter
+		}
+		10 = {
+			trigger = { NOR = { has_trait = brave has_trait = craven } }
+			hp_child_personality_outcome_effect = { TRAIT = brave OPP = craven OPP2 = craven }
+		}
+		10 = {
+			add_martial_skill = 1
+		}
+	}
+}
+
+# Little Tyrant
+hp_child_outcome_little_tyrant_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOR = { has_trait = wrathful has_trait = calm } }
+			hp_child_personality_outcome_effect = { TRAIT = wrathful OPP = calm OPP2 = calm }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = arbitrary has_trait = just } }
+			hp_child_personality_outcome_effect = { TRAIT = arbitrary OPP = just OPP2 = just }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = callous has_trait = compassionate has_trait = sadistic } }
+			hp_child_personality_outcome_effect = { TRAIT = callous OPP = compassionate OPP2 = sadistic }
+		}
+		1 = { }
+	}
+}
+
+# Books and Scrolls
+hp_child_outcome_books_scrolls_effect = {
+	random_list = {
+		10 = {
+			add_learning_skill = 1
+		}
+		10 = {
+			trigger = { NOR = { has_trait = diligent has_trait = lazy } }
+			hp_child_personality_outcome_effect = { TRAIT = diligent OPP = lazy OPP2 = lazy }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = patient has_trait = impatient } }
+			hp_child_personality_outcome_effect = { TRAIT = patient OPP = impatient OPP2 = impatient }
+		}
+	}
+}
+
+# Daydreamer
+hp_child_outcome_daydreamer_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOR = { has_trait = fickle has_trait = stubborn has_trait = eccentric } }
+			hp_child_personality_outcome_effect = { TRAIT = fickle OPP = stubborn OPP2 = eccentric }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = lazy has_trait = diligent } }
+			hp_child_personality_outcome_effect = { TRAIT = lazy OPP = diligent OPP2 = diligent }
+		}
+		1 = { }
+	}
+}
+
+# Playmates
+hp_child_outcome_playmates_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOR = { has_trait = gregarious has_trait = shy } }
+			hp_child_personality_outcome_effect = { TRAIT = gregarious OPP = shy OPP2 = shy }
+		}
+		10 = {
+			trigger = { NOT = { has_trait = lifestyle_reveler } }
+			add_trait = lifestyle_reveler
+		}
+		10 = {
+			trigger = {
+				exists = court_owner
+				court_owner = {
+					any_courtier_or_guest = {
+						hp_child_friend_candidate_trigger = yes
+					}
+				}
+			}
+			court_owner = {
+				random_courtier_or_guest = {
+					limit = { hp_child_friend_candidate_trigger = yes }
+					save_scope_as = hp_cond_friend
+				}
+			}
+			set_relation_friend = {
+				reason = hp_friend_harem_playmates
+				target = scope:hp_cond_friend
+			}
+		}
+	}
+}
+
+# Entitled
+hp_child_outcome_entitled_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOR = { has_trait = ambitious has_trait = content } }
+			hp_child_personality_outcome_effect = { TRAIT = ambitious OPP = content OPP2 = content }
+		}
+		10 = {
+			trigger = { NOR = { has_trait = greedy has_trait = generous } }
+			hp_child_personality_outcome_effect = { TRAIT = greedy OPP = generous OPP2 = generous }
+		}
+		1 = { }
+	}
+}
+
+# Rising above it: years of hardship and a fine education
+hp_child_rise_above_effect = {
+	if = {
+		limit = {
+			has_variable = hp_care_hard_years
+			var:hp_care_hard_years >= hp_child_rise_above_years
+			OR = {
+				has_education_rank_3_trigger = yes
+				has_education_rank_4_trigger = yes
+				has_education_rank_5_trigger = yes
+			}
+		}
+		random = {
+			chance = hp_child_rise_above_chance
+			set_variable = hp_care_rose_above
+			random_list = {
+				10 = {
+					trigger = { NOR = { has_trait = diligent has_trait = lazy } }
+					hp_child_personality_outcome_effect = { TRAIT = diligent OPP = lazy OPP2 = lazy }
+				}
+				10 = {
+					trigger = { NOR = { has_trait = brave has_trait = craven } }
+					hp_child_personality_outcome_effect = { TRAIT = brave OPP = craven OPP2 = craven }
+				}
+				10 = {
+					trigger = { NOR = { has_trait = stubborn has_trait = fickle has_trait = eccentric } }
+					hp_child_personality_outcome_effect = { TRAIT = stubborn OPP = fickle OPP2 = eccentric }
+				}
+				10 = {
+					trigger = { NOR = { has_trait = strong has_trait = weak } }
+					add_trait = strong
+				}
+				1 = { }
+			}
+		}
+	}
+}

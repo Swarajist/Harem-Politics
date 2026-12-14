@@ -448,8 +448,9 @@ calyver_harem_not_leaving_trigger = {
 }
 
 # Root = a courtier of scope:harem_liege. Family living in the harem, unmarried and no one's concubine: the keeper's
-# children and siblings before puberty (10 for girls, 12 for boys), and, past it, a parent, an aunt or uncle, a
-# sibling or a child of the harem's sex (the sex opposite the keeper's: women for a man's harem, men for a woman's).
+# children until 16 (then they leave), siblings before puberty (10 for girls, 12 for boys), and, past it, a parent,
+# an aunt or uncle or a sibling of the harem's sex (the sex opposite the keeper's: women for a man's harem, men for a
+# woman's).
 # One who marries leaves the household (a consort of the keeper is listed as a consort instead).
 calyver_harem_household_relative_trigger = {
 	is_married = no
@@ -457,12 +458,14 @@ calyver_harem_household_relative_trigger = {
 	NOT = { this = scope:harem_liege }
 	NOT = { is_consort_of = scope:harem_liege }
 	OR = {
+		# Their children until 16, sons and daughters alike
+		AND = {
+			is_child_of = scope:harem_liege
+			is_adult = no
+		}
 		AND = {
 			calyver_harem_before_puberty_trigger = yes
-			OR = {
-				is_child_of = scope:harem_liege
-				is_sibling_of = scope:harem_liege
-			}
+			is_sibling_of = scope:harem_liege
 		}
 		AND = {
 			trigger_if = {
@@ -477,7 +480,6 @@ calyver_harem_household_relative_trigger = {
 				is_parent_of = scope:harem_liege
 				is_uncle_or_aunt_of = scope:harem_liege
 				is_sibling_of = scope:harem_liege
-				is_child_of = scope:harem_liege
 			}
 		}
 	}

@@ -1,0 +1,1072 @@
+﻿## Harem Politics: the favor sources (docs/favor-redesign-spec.md, sections 2–8) ##
+# Favor comes from a base, the money spent on the harem, the ruler's relations and interactions, and events. Each
+# consort claims a share of the month's pot; what she earns fades toward 20 times her monthly income.
+
+### Constants ###
+hp_fav_gold_to_favor = 14 # favor a month for each gold of upkeep at the chosen spending
+hp_fav_base_flat = 30
+hp_fav_base_per_member = 6
+hp_fav_target_months = 20 # earned favor settles at this many months of income
+hp_fav_points_to_claim = 1.5
+hp_fav_kid_need = 1 # what a child needs a month
+hp_fav_nurturing_redirect = 0.25 # share of her own income a Nurturing mother may give her children
+hp_fav_pampered_ratio = 2 # a Nurturing mother tops her children up to this many times their need
+hp_fav_cap = 964 # beloved_consort_upper_limit
+
+# Bonus buckets: largest single add (either way), lowest and highest the bucket holds, and fade a month
+hp_fav_intimacy_single = 60
+hp_fav_intimacy_min = -24
+hp_fav_intimacy_cap = 60
+hp_fav_intimacy_fade = 6
+hp_fav_gifts_single = 150
+hp_fav_gifts_min = 0
+hp_fav_gifts_cap = 150
+hp_fav_gifts_fade = 5
+hp_fav_events_single = 96
+hp_fav_events_min = -192
+hp_fav_events_cap = 192
+hp_fav_events_fade = 8
+
+# Root = a ruler. Months between favor updates (the Favor System game rule)
+hp_fav_update_months = {
+	value = 1
+	if = {
+		limit = { has_game_rule = consort_favor_bimonthly_on }
+		value = 2
+	}
+	else_if = {
+		limit = { has_game_rule = consort_favor_quarterly_on }
+		value = 3
+	}
+	else_if = {
+		limit = { has_game_rule = consort_favor_quadrimestral_on }
+		value = 4
+	}
+}
+
+### Claim points (root = a consort, scope:harem_liege = her keeper) ###
+hp_claim_pts_rank = {
+	value = 0
+	if = {
+		limit = { scope:harem_liege.primary_spouse ?= this }
+		value = 6
+	}
+	else_if = {
+		limit = { is_spouse_of = scope:harem_liege }
+		value = 3
+	}
+	else_if = {
+		limit = { has_trait = hp_concubine_elevated }
+		value = 2
+	}
+}
+hp_claim_pts_age = {
+	value = -4
+	if = {
+		limit = { age <= 20 }
+		value = 4
+	}
+	else_if = {
+		limit = { age <= 25 }
+		value = 2
+	}
+	else_if = {
+		limit = { age <= 30 }
+		value = 0
+	}
+	else_if = {
+		limit = { age <= 40 }
+		value = -2
+	}
+}
+# Beauty and physique
+hp_claim_pts_looks = {
+	value = 0
+	if = {
+		limit = { has_trait = beauty_good_3 }
+		add = 6
+	}
+	else_if = {
+		limit = { has_trait = beauty_good_2 }
+		add = 4
+	}
+	else_if = {
+		limit = { has_trait = beauty_good_1 }
+		add = 2
+	}
+	else_if = {
+		limit = { has_trait = beauty_bad_3 }
+		add = -6
+	}
+	else_if = {
+		limit = { has_trait = beauty_bad_2 }
+		add = -4
+	}
+	else_if = {
+		limit = { has_trait = beauty_bad_1 }
+		add = -2
+	}
+	if = {
+		limit = { has_trait = physique_good_3 }
+		add = 3
+	}
+	else_if = {
+		limit = { has_trait = physique_good_2 }
+		add = 2
+	}
+	else_if = {
+		limit = { has_trait = physique_good_1 }
+		add = 1
+	}
+	else_if = {
+		limit = { has_trait = physique_bad_3 }
+		add = -3
+	}
+	else_if = {
+		limit = { has_trait = physique_bad_2 }
+		add = -2
+	}
+	else_if = {
+		limit = { has_trait = physique_bad_1 }
+		add = -1
+	}
+}
+# Body traits; a ruler with the same flaw doesn't mind it (hp_claim_flaw_trigger)
+hp_claim_pts_body = {
+	value = 0
+	if = {
+		limit = { has_trait = fecund }
+		add = 4
+	}
+	if = {
+		limit = { has_trait = giant }
+		add = 2
+	}
+	if = {
+		limit = { has_trait = albino }
+		add = 1
+	}
+	if = {
+		limit = { has_trait = pure_blooded }
+		add = 1
+	}
+	if = {
+		limit = { has_trait = strong }
+		add = 1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = inbred } }
+		add = -4
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = dwarf } }
+		add = -3
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = hunchbacked } }
+		add = -3
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = scaly } }
+		add = -3
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = disfigured } }
+		add = -3
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = lovers_pox } }
+		add = -2
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = great_pox } }
+		add = -2
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = infirm } }
+		add = -2
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = weak } }
+		add = -1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = clubfooted } }
+		add = -1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = spindly } }
+		add = -1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = lisping } }
+		add = -1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = stuttering } }
+		add = -1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = infertile } }
+		add = -1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = blind } }
+		add = -1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = one_legged } }
+		add = -1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = maimed } }
+		add = -1
+	}
+	if = {
+		limit = { hp_claim_flaw_trigger = { TRAIT = one_eyed } }
+		add = -1
+	}
+}
+# Traits he likes in her (+2 each) and dislikes (-2 each), within -6 to +6
+hp_claim_pts_match = {
+	value = 0
+	if = {
+		limit = { has_trait = seducer }
+		add = 2
+	}
+	if = {
+		limit = { has_trait = lifestyle_poet }
+		add = 2
+	}
+	if = {
+		limit = { hp_claim_shared_trait_trigger = { TRAIT = lustful } }
+		add = 2
+	}
+	if = {
+		limit = { hp_claim_shared_trait_trigger = { TRAIT = gregarious } }
+		add = 2
+	}
+	if = {
+		limit = { hp_claim_shared_trait_trigger = { TRAIT = chaste } }
+		add = 2
+	}
+	if = {
+		limit = { hp_claim_shared_trait_trigger = { TRAIT = gluttonous } }
+		add = 2
+	}
+	if = {
+		limit = { hp_claim_shared_trait_trigger = { TRAIT = honest } }
+		add = 2
+	}
+	if = {
+		limit = { hp_claim_shared_trait_trigger = { TRAIT = compassionate } }
+		add = 2
+	}
+	if = {
+		limit = { hp_claim_disliked_trait_trigger = { HERS = lustful HIS = chaste } }
+		add = -2
+	}
+	if = {
+		limit = { hp_claim_disliked_trait_trigger = { HERS = gregarious HIS = shy } }
+		add = -2
+	}
+	if = {
+		limit = { hp_claim_disliked_trait_trigger = { HERS = gluttonous HIS = temperate } }
+		add = -2
+	}
+	if = {
+		limit = { hp_claim_disliked_trait_trigger = { HERS = arrogant HIS = humble } }
+		add = -2
+	}
+	if = {
+		limit = { hp_claim_disliked_trait_trigger = { HERS = deceitful HIS = honest } }
+		add = -2
+	}
+	min = -6
+	max = 6
+}
+# Pregnancy, and the backing of her grown children (minors bring their stake to the pot instead)
+hp_claim_pts_motherhood = {
+	value = 0
+	if = {
+		limit = { is_pregnant = yes }
+		add = 4
+		if = {
+			limit = {
+				scope:harem_liege = {
+					NOT = {
+						any_child = { is_alive = yes }
+					}
+				}
+			}
+			add = 2
+		}
+	}
+	add = hp_claim_pts_adult_backing
+}
+# Her grown children with him: heir 6, landed duke and above 5, landed 3, a son who can inherit 2, a daughter married to
+# a ruler 2 (the best that applies, per child); nothing from the disinherited, the imprisoned or the hostile. At most 8.
+hp_claim_pts_adult_backing = {
+	value = 0
+	save_temporary_scope_as = hp_backed_mother
+	every_child = {
+		limit = {
+			is_adult = yes
+			is_child_of = scope:harem_liege
+			is_imprisoned = no
+			NOT = { has_trait = disinherited }
+			NOR = {
+				has_relation_rival = scope:hp_backed_mother
+				has_relation_nemesis = scope:hp_backed_mother
+			}
+		}
+		add = {
+			value = 0
+			if = {
+				limit = { scope:harem_liege.player_heir ?= this }
+				value = 6
+			}
+			else_if = {
+				limit = {
+					is_female = no
+					highest_held_title_tier >= tier_duchy
+				}
+				value = 5
+			}
+			else_if = {
+				limit = {
+					is_female = no
+					is_landed = yes
+				}
+				value = 3
+			}
+			else_if = {
+				limit = {
+					is_female = no
+					character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
+				}
+				value = 2
+			}
+			else_if = { # A daughter married to a ruler, or one herself
+				limit = {
+					is_female = yes
+					OR = {
+						is_landed = yes
+						any_spouse = { is_landed = yes }
+					}
+				}
+				value = 2
+			}
+		}
+	}
+	max = 8
+}
+# First year in the harem
+hp_claim_pts_novelty = {
+	value = 0
+	if = {
+		limit = { has_character_flag = hp_fav_new_arrival }
+		value = 3
+	}
+}
+# Friends among the harem's authorities: the Head of the Harem (scope:harem_head) 2, the Chief Eunuch, the Lady-in-Waiting
+# and the Harem Keeper (scope:hp_fav_eunuch, hp_fav_lady, hp_fav_keeper, found once by the update) 1 each; at most 4
+hp_claim_pts_backing = {
+	value = 0
+	save_temporary_scope_as = hp_backed_consort
+	if = {
+		limit = {
+			exists = scope:harem_head
+			NOT = { scope:harem_head = scope:hp_backed_consort }
+			scope:harem_head = { hp_favor_backs_trigger = { CONSORT = scope:hp_backed_consort } }
+		}
+		add = 2
+	}
+	if = {
+		limit = {
+			exists = scope:hp_fav_eunuch
+			scope:hp_fav_eunuch = { hp_favor_backs_trigger = { CONSORT = scope:hp_backed_consort } }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			exists = scope:hp_fav_lady
+			scope:hp_fav_lady = { hp_favor_backs_trigger = { CONSORT = scope:hp_backed_consort } }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			exists = scope:hp_fav_keeper
+			scope:hp_fav_keeper = { hp_favor_backs_trigger = { CONSORT = scope:hp_backed_consort } }
+		}
+		add = 1
+	}
+	max = 4
+}
+hp_claim_pts_health = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_trait_with_flag = illness
+				has_trait = wounded
+			}
+		}
+		value = -2
+	}
+}
+# Other standing: a Forgotten concubine who pawned her jewels to keep up appearances
+hp_claim_pts_other = {
+	value = 0
+	if = {
+		limit = {
+			has_character_modifier = hp_neglect_pawned_jewels_modifier
+			var:favor < unfavored_consort_lower_limit
+		}
+		add = 2
+	}
+}
+# Root = a consort with the hp_fav_pts_* groups stored this update. Their sum, at least 1
+hp_fav_stored_points_value = {
+	value = 5
+	add = var:hp_fav_pts_rank
+	add = var:hp_fav_pts_age
+	add = var:hp_fav_pts_looks
+	add = var:hp_fav_pts_body
+	add = var:hp_fav_pts_match
+	add = var:hp_fav_pts_motherhood
+	add = var:hp_fav_pts_novelty
+	add = var:hp_fav_pts_backing
+	add = var:hp_fav_pts_health
+	add = var:hp_fav_pts_other
+	min = 1
+}
+hp_claim_points = {
+	value = 5
+	add = hp_claim_pts_rank
+	add = hp_claim_pts_age
+	add = hp_claim_pts_looks
+	add = hp_claim_pts_body
+	add = hp_claim_pts_match
+	add = hp_claim_pts_motherhood
+	add = hp_claim_pts_novelty
+	add = hp_claim_pts_backing
+	add = hp_claim_pts_health
+	add = hp_claim_pts_other
+	min = 1
+}
+
+# Root = a consort. How hard she presses her claim
+hp_fav_claim_personality = {
+	value = 1
+	if = {
+		limit = { has_trait = ambitious }
+		multiply = 1.25
+	}
+	if = {
+		limit = { has_trait = arrogant }
+		multiply = 1.2
+	}
+	if = {
+		limit = { has_trait = greedy }
+		multiply = 1.15
+	}
+	if = {
+		limit = { has_trait = humble }
+		multiply = 0.85
+	}
+	if = {
+		limit = { has_trait = content }
+		multiply = 0.8
+	}
+}
+# Root = a consort with var:hp_fav_points set. Her own claim, favor a month (none while imprisoned or away from court)
+hp_fav_claim_value = {
+	value = 0
+	if = {
+		limit = {
+			is_imprisoned = no
+			is_courtier_of = scope:harem_liege
+			NOT = { has_trait = leper }
+		}
+		value = var:hp_fav_points
+		multiply = hp_fav_points_to_claim
+		multiply = hp_fav_claim_personality
+		if = {
+			limit = { hp_favor_boosted_trigger = yes }
+			multiply = 1.5
+		}
+	}
+}
+
+### Children's stakes ###
+# Root = a ruler. What a harem child brings to the pot a month: 1.0 at None (from the base), else their upkeep as favor
+hp_fav_kid_stake = {
+	value = 1
+	if = {
+		limit = { calyver_harem_spending_level >= 1 }
+		value = calyver_harem_upkeep_child
+		multiply = calyver_harem_spending_multiplier
+		multiply = hp_fav_gold_to_favor
+	}
+}
+# Root = a consort. Her harem children
+hp_fav_kid_count = {
+	value = 0
+	every_child = {
+		limit = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
+		add = 1
+	}
+}
+# Root = a consort. How hard her tier lets her press the children's part
+hp_fav_kid_pressure = {
+	value = 1
+	if = {
+		limit = { var:favor >= beloved_consort_lower_limit }
+		value = 1.4
+	}
+	else_if = {
+		limit = { var:favor >= favorite_consort_lower_limit }
+		value = 1.2
+	}
+}
+# Root = a consort with var:hp_fav_kids set. The children's part of her claim (none while she can't claim)
+hp_fav_kid_claim_value = {
+	value = 0
+	if = {
+		limit = {
+			is_imprisoned = no
+			is_courtier_of = scope:harem_liege
+			NOT = { has_trait = leper }
+		}
+		value = var:hp_fav_kids
+		multiply = scope:harem_liege.hp_fav_kid_stake
+		multiply = hp_fav_kid_pressure
+	}
+}
+# Root = a consort. A child's need a month: a Stewardship mother makes do with less (1.5% less a point, not below 0.6)
+hp_fav_kid_need_value = {
+	value = 1
+	subtract = {
+		value = stewardship
+		multiply = 0.015
+	}
+	min = 0.6
+	multiply = hp_fav_kid_need
+}
+# Root = a consort. 1 Nurturing, 2 Balanced, 3 Self-serving, 4 Neglectful, 5 Kingmaker (needs scope:harem_liege)
+hp_mother_type_value = {
+	value = 2
+	if = {
+		limit = { hp_mother_is_kingmaker_trigger = yes }
+		value = 5
+	}
+	else_if = {
+		limit = { hp_mother_is_neglectful_trigger = yes }
+		value = 4
+	}
+	else_if = {
+		limit = { hp_mother_is_self_serving_trigger = yes }
+		value = 3
+	}
+	else_if = {
+		limit = { hp_mother_is_nurturing_trigger = yes }
+		value = 1
+	}
+}
+# Root = a consort with var:hp_mother_type. Share of the children's winnings she passes to a child (scope:hp_fav_kid);
+# a Kingmaker gives everything to sons who can inherit and a fifth to the rest
+hp_fav_kid_pass_share = {
+	value = 0.6
+	if = {
+		limit = { var:hp_mother_type = 1 }
+		value = 1
+	}
+	else_if = {
+		limit = { var:hp_mother_type = 3 }
+		value = 0.35
+	}
+	else_if = {
+		limit = { var:hp_mother_type = 4 }
+		value = 0.15
+	}
+	else_if = {
+		limit = { var:hp_mother_type = 5 }
+		value = 0.2
+		if = {
+			limit = {
+				scope:hp_fav_kid = {
+					is_female = no
+					character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
+				}
+			}
+			value = 1
+		}
+	}
+}
+
+### The pot (root = a ruler) ###
+hp_fav_member_count = {
+	value = 0
+	every_consort = {
+		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		add = 1
+	}
+}
+# Root = a ruler with var:hp_fav_members. The base: 30 + 6 a consort, less at war (x0.75) and under stress (x0.85 from stress level 2)
+hp_fav_base_value = {
+	value = var:hp_fav_members
+	multiply = hp_fav_base_per_member
+	add = hp_fav_base_flat
+	if = {
+		limit = { is_at_war = yes }
+		multiply = 0.75
+	}
+	if = {
+		limit = { stress_level >= 2 }
+		multiply = 0.85
+	}
+}
+# Cuts: a reduction that lowers both the gold paid and the favor produced (none yet; austerity, debt and regency are
+# meant to use it). Efficiency (the Keeper's discount) and waste change only the gold.
+calyver_harem_spending_cuts_factor = 1
+# The spending pot: every member's upkeep at the chosen level, as favor
+hp_fav_spending_pot_value = {
+	value = calyver_harem_upkeep_spouses
+	add = calyver_harem_upkeep_concubines
+	add = calyver_harem_upkeep_relatives
+	multiply = calyver_harem_spending_multiplier
+	multiply = hp_fav_gold_to_favor
+	multiply = calyver_harem_spending_cuts_factor
+}
+# Root = a ruler with var:hp_fav_members. How sharply a short pot favors the strongest claims: grows with the harem (none up to 3 consorts, full at 12), more for
+# a Lustful ruler, less for a Chaste one
+hp_fav_sharpness_value = {
+	value = var:hp_fav_members
+	subtract = 3
+	multiply = 0.11
+	min = 0
+	max = 1
+	if = {
+		limit = { has_trait = lustful }
+		add = 0.4
+	}
+	if = {
+		limit = { has_trait = chaste }
+		add = -0.3
+	}
+	min = -0.5
+	max = 1.5
+}
+# Root = a consort with var:hp_fav_reg (her regular demand); scope:harem_liege has var:hp_fav_reg_avg and
+# var:hp_fav_sharp. Her weight in a short pot
+hp_fav_reg_weight = {
+	value = var:hp_fav_reg
+	divide = scope:harem_liege.var:hp_fav_reg_avg
+	subtract = 1
+	multiply = scope:harem_liege.var:hp_fav_sharp
+	add = 1
+	min = 0.2
+	multiply = var:hp_fav_reg
+}
+
+### Fade (root = a ruler) ###
+# The share of the gap to the target closed each month: 5%, faster in war, stress, travel and fickle tempers, slower in
+# peace and patience; 2.5% to 7.5%
+hp_fav_rate_value = {
+	value = 0.05
+	if = {
+		limit = {
+			OR = {
+				is_at_war = yes
+				is_commanding_army = yes
+			}
+		}
+		add = 0.015
+	}
+	else_if = {
+		limit = { is_travelling = no }
+		add = -0.005
+	}
+	if = {
+		limit = { is_travelling = yes }
+		add = 0.01
+	}
+	if = {
+		limit = { stress_level >= 2 }
+		add = 0.01
+	}
+	if = {
+		limit = { has_trait = arbitrary }
+		add = 0.005
+	}
+	if = {
+		limit = { has_trait = impatient }
+		add = 0.005
+	}
+	if = {
+		limit = { has_trait = fickle }
+		add = 0.005
+	}
+	if = {
+		limit = { has_trait = patient }
+		add = -0.005
+	}
+	if = {
+		limit = { has_trait = content }
+		add = -0.005
+	}
+	if = {
+		limit = { has_trait = trusting }
+		add = -0.005
+	}
+	if = {
+		limit = { age >= 50 }
+		add = -0.005
+	}
+	min = 0.025
+	max = 0.075
+}
+# Root = a ruler with var:hp_fav_rate. Share of the gap closed over the update's months: 1 - (1 - rate)^months
+hp_fav_step_value = {
+	value = 1
+	subtract = var:hp_fav_rate
+	save_temporary_value_as = hp_fav_keep
+	if = {
+		limit = { hp_fav_update_months >= 2 }
+		multiply = scope:hp_fav_keep
+	}
+	if = {
+		limit = { hp_fav_update_months >= 3 }
+		multiply = scope:hp_fav_keep
+	}
+	if = {
+		limit = { hp_fav_update_months >= 4 }
+		multiply = scope:hp_fav_keep
+	}
+	multiply = -1
+	add = 1
+}
+
+### Ruler relation (root = a consort): a monthly flow of its own, not pooled ###
+hp_fav_relation_value = {
+	value = 0
+	if = {
+		limit = { has_relation_soulmate = scope:harem_liege }
+		add = 10
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_relation_lover = scope:harem_liege
+				has_relation_best_friend = scope:harem_liege
+			}
+		}
+		add = 6
+	}
+	else_if = {
+		limit = { has_relation_friend = scope:harem_liege }
+		add = 4
+	}
+	if = {
+		limit = { has_relation_nemesis = scope:harem_liege }
+		add = -16
+	}
+	else_if = {
+		limit = { has_relation_rival = scope:harem_liege }
+		add = -8
+	}
+}
+
+### Shown favor (root = a consort) ###
+hp_fav_buckets_value = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_b_intimacy }
+		add = var:hp_fav_b_intimacy
+	}
+	if = {
+		limit = { has_variable = hp_fav_b_gifts }
+		add = var:hp_fav_b_gifts
+	}
+	if = {
+		limit = { has_variable = hp_fav_b_events }
+		add = var:hp_fav_b_events
+	}
+}
+hp_fav_shown_value = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_earned }
+		value = var:hp_fav_earned
+	}
+	add = hp_fav_buckets_value
+	min = 0
+	max = hp_fav_cap
+}
+
+### The care bar (root = a harem child with var:hp_care_received and var:hp_care_need) ###
+hp_care_ratio_value = {
+	value = 0
+	if = {
+		limit = { var:hp_care_need > 0 }
+		value = var:hp_care_received
+		divide = var:hp_care_need
+	}
+}
+# Received / need placed on the bar: Harsh 0-20 (below 0.4), Hardship 20-40 (to 0.75), Ordinary 40-65 (to 2.0),
+# Pampered 65-85 (to 3.5), Over-pampered 85-100 (to 5)
+hp_care_bar_value = {
+	value = hp_care_ratio_value
+	save_temporary_value_as = hp_care_r
+	if = {
+		limit = { scope:hp_care_r < 0.4 }
+		multiply = 50
+	}
+	else_if = {
+		limit = { scope:hp_care_r < 0.75 }
+		subtract = 0.4
+		divide = 0.35
+		multiply = 20
+		add = 20
+	}
+	else_if = {
+		limit = { scope:hp_care_r < 2 }
+		subtract = 0.75
+		divide = 1.25
+		multiply = 25
+		add = 40
+	}
+	else_if = {
+		limit = { scope:hp_care_r < 3.5 }
+		subtract = 2
+		divide = 1.5
+		multiply = 20
+		add = 65
+	}
+	else = {
+		subtract = 3.5
+		divide = 1.5
+		multiply = 15
+		add = 85
+	}
+	min = 0
+	max = 100
+}
+
+### Neglect (root = a concubine, scope:harem_liege) ###
+# Chance in percent each update of a new condition: 4 at Unfavored, 8 at Forgotten (per month of the update); High
+# spending halves it, Lavish quarters it, None raises it by half
+hp_neglect_chance_value = {
+	value = 4
+	if = {
+		limit = { var:favor < unfavored_consort_lower_limit }
+		value = 8
+	}
+	if = {
+		limit = { scope:harem_liege = { calyver_harem_spending_level = 0 } }
+		multiply = 1.5
+	}
+	else_if = {
+		limit = { scope:harem_liege = { calyver_harem_spending_level = 3 } }
+		multiply = 0.5
+	}
+	else_if = {
+		limit = { scope:harem_liege = { calyver_harem_spending_level >= 4 } }
+		multiply = 0.25
+	}
+	multiply = scope:harem_liege.hp_fav_update_months
+}
+hp_neglect_condition_count = {
+	value = 0
+	if = {
+		limit = { has_character_modifier = hp_neglect_threadbare_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_character_modifier = hp_neglect_quarters_modifier }
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				has_character_modifier = hp_neglect_underfed_modifier
+				has_character_modifier = hp_neglect_malnourished_modifier
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = { has_character_modifier = hp_neglect_unattended_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_character_modifier = hp_neglect_mocked_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_character_modifier = hp_neglect_ailing_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_character_modifier = hp_neglect_forsaken_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_character_modifier = hp_neglect_pawned_jewels_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_character_modifier = hp_neglect_bitter_modifier }
+		add = 1
+	}
+}
+hp_neglect_condition_cap = {
+	value = 2
+	if = {
+		limit = { var:favor < unfavored_consort_lower_limit }
+		value = 3
+	}
+}
+
+### AI harems: scored once a year (root = a consort, scope:harem_liege) ###
+# Claim points, plus 6 for a lover or soulmate; a rival or nemesis is pushed to the bottom
+hp_fav_ai_score_value = {
+	value = hp_claim_points
+	if = {
+		limit = {
+			OR = {
+				has_relation_soulmate = scope:harem_liege
+				has_relation_lover = scope:harem_liege
+			}
+		}
+		add = 6
+	}
+	if = {
+		limit = {
+			OR = {
+				has_relation_nemesis = scope:harem_liege
+				has_relation_rival = scope:harem_liege
+			}
+		}
+		add = -100
+	}
+}
+# Middle of each tier, used as an AI consort's earned favor
+hp_fav_tier_mid_forgotten = 48
+hp_fav_tier_mid_unfavored = 193
+hp_fav_tier_mid_neutral = 482
+hp_fav_tier_mid_favored = 771
+hp_fav_tier_mid_beloved = 916
+
+# Root = a consort entering the favor system, scope:harem_liege. Where her earned favor starts: mid-Neutral, higher for
+# a friend, lover or soulmate, lower for a rival, nemesis or demoted spouse
+hp_fav_initial_value = {
+	value = 482
+	if = {
+		limit = {
+			OR = {
+				has_relation_soulmate = scope:harem_liege
+				has_relation_best_friend = scope:harem_liege
+			}
+		}
+		value = 760
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_relation_lover = scope:harem_liege
+				has_relation_friend = scope:harem_liege
+			}
+		}
+		value = 700
+	}
+	else_if = {
+		limit = { has_relation_nemesis = scope:harem_liege }
+		value = 100
+	}
+	else_if = {
+		limit = { has_relation_rival = scope:harem_liege }
+		value = 250
+	}
+	if = {
+		limit = { is_demoted_consort_trigger = yes }
+		add = -250
+	}
+	min = 0
+}
+
+### Shower with Gifts (hp_shower_with_gifts_interaction) ###
+# Root = the giver. Gold for each size of gift: one, three and six months of income, at least 10, 25 and 50
+hp_gift_cost_modest = {
+	value = monthly_character_income
+	min = 10
+	round = yes
+}
+hp_gift_cost_generous = {
+	value = monthly_character_income
+	multiply = 3
+	min = 25
+	round = yes
+}
+hp_gift_cost_lavish = {
+	value = monthly_character_income
+	multiply = 6
+	min = 50
+	round = yes
+}
+# Root = the consort. How much she makes of gifts
+hp_gift_taste_value = {
+	value = 1
+	if = {
+		limit = { has_trait = greedy }
+		value = 1.5
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_trait = content
+				has_trait = humble
+			}
+		}
+		value = 0.75
+	}
+}
+
+# Root = a ruler, scope:harem_liege. Their children at court under 16 whom no harem mother claims for this update (no
+# hp_fav_hkid): their stake goes into the pot unclaimed, and so to splendor
+hp_fav_unclaimed_kid_count = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = scope:harem_liege
+			NOT = { hp_fav_marked_kid_trigger = yes }
+		}
+		add = 1
+	}
+}
+
+# Root = a consort with var:favor. Her tier: 0 Forgotten, 1 Unfavored, 2 Neutral, 3 Favored, 4 Beloved
+hp_fav_tier_index_value = {
+	value = 0
+	if = {
+		limit = { var:favor >= beloved_consort_lower_limit }
+		value = 4
+	}
+	else_if = {
+		limit = { var:favor >= favorite_consort_lower_limit }
+		value = 3
+	}
+	else_if = {
+		limit = { var:favor >= neutral_consort_lower_limit }
+		value = 2
+	}
+	else_if = {
+		limit = { var:favor >= unfavored_consort_lower_limit }
+		value = 1
+	}
+}

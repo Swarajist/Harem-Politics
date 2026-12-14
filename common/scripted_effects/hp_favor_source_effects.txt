@@ -1,0 +1,1743 @@
+﻿## Harem Politics: the favor sources (docs/favor-redesign-spec.md) ##
+# A player's harem: each update the consorts claim shares of a pot (the base and the household's spending, with their
+# children's stakes), the pot pays them out, and what each earns moves toward 20 months of her income. One-off favor from
+# interactions and events sits in buckets that fade on their own. AI harems are scored once a year instead.
+
+# Root = a child. Saves their other parent in LIEGE's harem as scope:hp_child_mother, if any.
+hp_harem_child_mother_effect = {
+	random_parent = {
+		limit = {
+			NOT = { this = $LIEGE$ }
+			is_consort_of = $LIEGE$
+			has_variable = favor
+		}
+		save_scope_as = hp_child_mother
+	}
+}
+
+### Setting up a consort ###
+
+# Root = a consort of scope:harem_liege. Whatever she kept from another household is dropped; a newcomer is valued; a
+# consort from before the redesign (or from an AI harem the player now rules) keeps her favor as what she has earned.
+hp_favor_consort_setup_effect = {
+	# Entering this harem from outside it, or from a household whose favor was taken away without the full clean-up
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = favor }
+				AND = {
+					has_variable = hp_fav_liege
+					NOT = { var:hp_fav_liege = scope:harem_liege }
+				}
+			}
+		}
+		hp_favor_clear_source_variables_effect = yes
+		if = {
+			limit = { NOT = { has_variable = favor } }
+			set_variable = {
+				name = favor
+				value = hp_fav_initial_value
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = hp_fav_earned } }
+		# A consort joined in the last two years (the marriage effects' flag): her first year counts as new
+		if = {
+			limit = { has_character_flag = flag_new_consort }
+			add_character_flag = {
+				flag = hp_fav_new_arrival
+				years = 1
+			}
+		}
+		set_variable = {
+			name = hp_fav_earned
+			value = {
+				value = var:favor
+				subtract = hp_fav_buckets_value
+				min = 0
+			}
+		}
+	}
+	set_variable = {
+		name = hp_fav_liege
+		value = scope:harem_liege
+	}
+}
+
+# Root = a consort. Sets her shown favor to VALUE by moving what she has earned (the buckets stay as they are).
+hp_favor_set_shown_effect = {
+	if = {
+		limit = { has_variable = favor }
+		set_variable = {
+			name = hp_fav_earned
+			value = {
+				value = $VALUE$
+				subtract = hp_fav_buckets_value
+				min = 0
+			}
+		}
+		hp_favor_refresh_effect = yes
+	}
+}
+
+### Buckets ###
+
+# Root = a consort. Adds VALUE to the BUCKET (intimacy, gifts or events), each add and the bucket kept within their
+# limits (hp_fav_<bucket>_single, _min, _cap), then shows the new favor at once.
+hp_favor_bucket_add_effect = {
+	if = {
+		limit = { has_variable = favor }
+		if = {
+			limit = { NOT = { has_variable = hp_fav_earned } }
+			set_variable = {
+				name = hp_fav_earned
+				value = var:favor
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = hp_fav_b_$BUCKET$ } }
+			set_variable = {
+				name = hp_fav_b_$BUCKET$
+				value = 0
+			}
+		}
+		save_temporary_scope_value_as = {
+			name = hp_fav_add
+			value = {
+				value = $VALUE$
+				max = hp_fav_$BUCKET$_single
+				min = {
+					value = hp_fav_$BUCKET$_single
+					multiply = -1
+				}
+			}
+		}
+		set_variable = {
+			name = hp_fav_b_$BUCKET$
+			value = {
+				value = var:hp_fav_b_$BUCKET$
+				add = scope:hp_fav_add
+				max = hp_fav_$BUCKET$_cap
+				min = hp_fav_$BUCKET$_min
+			}
+		}
+		hp_favor_refresh_effect = yes
+	}
+}
+
+# Root = a consort. Each bucket fades toward 0 by its own amount a month, for MONTHS months.
+hp_favor_fade_buckets_effect = {
+	hp_favor_fade_bucket_effect = { BUCKET = intimacy MONTHS = $MONTHS$ }
+	hp_favor_fade_bucket_effect = { BUCKET = gifts MONTHS = $MONTHS$ }
+	hp_favor_fade_bucket_effect = { BUCKET = events MONTHS = $MONTHS$ }
+}
+hp_favor_fade_bucket_effect = {
+	if = {
+		limit = { has_variable = hp_fav_b_$BUCKET$ }
+		save_temporary_scope_value_as = {
+			name = hp_fav_fade
+			value = {
+				value = hp_fav_$BUCKET$_fade
+				multiply = $MONTHS$
+			}
+		}
+		save_temporary_scope_value_as = {
+			name = hp_fav_fade_neg
+			value = {
+				value = scope:hp_fav_fade
+				multiply = -1
+			}
+		}
+		if = {
+			limit = { var:hp_fav_b_$BUCKET$ > scope:hp_fav_fade }
+			change_variable = {
+				name = hp_fav_b_$BUCKET$
+				subtract = scope:hp_fav_fade
+			}
+		}
+		else_if = {
+			limit = { var:hp_fav_b_$BUCKET$ < scope:hp_fav_fade_neg }
+			change_variable = {
+				name = hp_fav_b_$BUCKET$
+				add = scope:hp_fav_fade
+			}
+		}
+		else = {
+			remove_variable = hp_fav_b_$BUCKET$
+		}
+	}
+}
+hp_favor_remove_buckets_effect = {
+	if = {
+		limit = { has_variable = hp_fav_b_intimacy }
+		remove_variable = hp_fav_b_intimacy
+	}
+	if = {
+		limit = { has_variable = hp_fav_b_gifts }
+		remove_variable = hp_fav_b_gifts
+	}
+	if = {
+		limit = { has_variable = hp_fav_b_events }
+		remove_variable = hp_fav_b_events
+	}
+}
+
+# Root = a consort. Shown favor = earned + buckets (0 to 964), with the primary spouse's floor; the tier modifier follows
+# it, and neglect ends once she is back at Neutral. No opinions are given here (the update does that), so it works from
+# any event or interaction.
+hp_favor_refresh_effect = {
+	if = {
+		limit = { has_variable = favor }
+		set_variable = {
+			name = favor
+			value = hp_fav_shown_value
+		}
+		if = {
+			limit = {
+				has_variable = hp_fav_liege
+				var:hp_fav_liege.primary_spouse ?= this
+				var:favor < unfavored_consort_lower_limit
+				NOT = { is_imprisoned_by = var:hp_fav_liege }
+			}
+			hp_favor_primary_spouse_floor_effect = yes
+		}
+		hp_favor_set_tier_modifiers_effect = yes
+		if = {
+			limit = {
+				var:favor >= neutral_consort_lower_limit
+				has_variable = hp_neglect_by_harem
+			}
+			hp_neglect_clear_effect = yes
+		}
+	}
+}
+
+# Root = the primary spouse below the Unfavored line. Raised to it by what she has earned.
+hp_favor_primary_spouse_floor_effect = {
+	set_variable = {
+		name = favor
+		value = unfavored_consort_lower_limit
+	}
+	set_variable = {
+		name = hp_fav_earned
+		value = {
+			value = unfavored_consort_lower_limit
+			subtract = hp_fav_buckets_value
+			min = 0
+		}
+	}
+}
+
+# Root = a consort with var:favor. The tier modifier for her favor, alone (the others removed).
+hp_favor_set_tier_modifiers_effect = {
+	if = {
+		limit = {
+			has_character_modifier = beloved_consort_modifier
+			var:favor < beloved_consort_lower_limit
+		}
+		remove_character_modifier = beloved_consort_modifier
+	}
+	if = {
+		limit = {
+			has_character_modifier = favored_consort_modifier
+			OR = {
+				var:favor < favorite_consort_lower_limit
+				var:favor >= beloved_consort_lower_limit
+			}
+		}
+		remove_character_modifier = favored_consort_modifier
+	}
+	if = {
+		limit = {
+			has_character_modifier = unfavored_consort_modifier
+			OR = {
+				var:favor < unfavored_consort_lower_limit
+				var:favor >= neutral_consort_lower_limit
+			}
+		}
+		remove_character_modifier = unfavored_consort_modifier
+	}
+	if = {
+		limit = {
+			has_character_modifier = forgotten_consort_modifier
+			var:favor >= unfavored_consort_lower_limit
+		}
+		remove_character_modifier = forgotten_consort_modifier
+	}
+	if = {
+		limit = { var:favor >= beloved_consort_lower_limit }
+		if = {
+			limit = { NOT = { has_character_modifier = beloved_consort_modifier } }
+			add_character_modifier = beloved_consort_modifier
+		}
+	}
+	else_if = {
+		limit = { var:favor >= favorite_consort_lower_limit }
+		if = {
+			limit = { NOT = { has_character_modifier = favored_consort_modifier } }
+			add_character_modifier = favored_consort_modifier
+		}
+	}
+	else_if = {
+		limit = { var:favor < unfavored_consort_lower_limit }
+		if = {
+			limit = { NOT = { has_character_modifier = forgotten_consort_modifier } }
+			add_character_modifier = forgotten_consort_modifier
+		}
+	}
+	else_if = {
+		limit = { var:favor < neutral_consort_lower_limit }
+		if = {
+			limit = { NOT = { has_character_modifier = unfavored_consort_modifier } }
+			add_character_modifier = unfavored_consort_modifier
+		}
+	}
+	calyver_sync_neutral_consort_modifier_effect = yes
+}
+
+### The update of a player's harem ###
+
+# Root = a ruler whose harem runs the full system, saved as scope:harem_liege.
+hp_favor_player_update_effect = {
+	# Who heads the harem, and the officials, found once for every consort's backing (and kept for the plots)
+	calyver_harem_find_head_effect = yes
+	if = {
+		limit = { exists = scope:harem_head }
+		set_variable = {
+			name = hp_harem_head
+			value = scope:harem_head
+		}
+	}
+	else_if = {
+		limit = { has_variable = hp_harem_head }
+		remove_variable = hp_harem_head
+	}
+	random_court_position_holder = {
+		type = chief_eunuch_court_position
+		save_scope_as = hp_fav_eunuch
+	}
+	random_court_position_holder = {
+		type = lady_in_waiting_court_position
+		save_scope_as = hp_fav_lady
+	}
+	random_court_position_holder = {
+		type = hp_harem_keeper_court_position
+		save_scope_as = hp_fav_keeper
+	}
+	set_variable = {
+		name = hp_fav_months
+		value = hp_fav_update_months
+	}
+	set_variable = {
+		name = hp_fav_rate
+		value = hp_fav_rate_value
+	}
+	set_variable = {
+		name = hp_fav_step
+		value = hp_fav_step_value
+	}
+	set_variable = {
+		name = hp_fav_members
+		value = hp_fav_member_count
+	}
+	set_variable = {
+		name = hp_fav_base
+		value = hp_fav_base_value
+	}
+	set_variable = {
+		name = hp_fav_kid_stake
+		value = hp_fav_kid_stake
+	}
+	set_variable = {
+		name = hp_fav_sharp
+		value = hp_fav_sharpness_value
+	}
+	# Last update's harem-child marks go; this update sets them afresh
+	every_child = {
+		limit = { has_variable = hp_fav_hkid }
+		remove_variable = hp_fav_hkid
+	}
+	hp_favor_zero_variable_effect = { NAME = hp_fav_kid_pot }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_pri1_total }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_pri2_total }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_reg_total }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_reg_count }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_w_total }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_got_total }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_unmet_total }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_paid_total }
+
+	# 1. Every consort states her claim (and her harem children are marked with hp_fav_hkid)
+	every_consort = {
+		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		hp_favor_consort_setup_effect = yes
+		hp_favor_state_claim_effect = yes
+	}
+
+	# 2. The pot: half the base (the other half is shared evenly) and the spending. Above None the children's stakes join
+	# it, including those of children no harem mother claims for (they end up in splendor); at None a child's stake is
+	# fed from the base.
+	set_variable = {
+		name = hp_fav_pot
+		value = {
+			value = var:hp_fav_base
+			multiply = 0.5
+			add = hp_fav_spending_pot_value
+		}
+	}
+	if = {
+		limit = { calyver_harem_spending_level >= 1 }
+		change_variable = {
+			name = hp_fav_pot
+			add = {
+				value = var:hp_fav_kid_pot
+				add = {
+					value = hp_fav_unclaimed_kid_count
+					multiply = var:hp_fav_kid_stake
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = hp_fav_floor_each
+		value = 0
+	}
+	if = {
+		limit = { var:hp_fav_members > 0 }
+		set_variable = {
+			name = hp_fav_floor_each
+			value = {
+				value = var:hp_fav_base
+				multiply = 0.5
+				divide = var:hp_fav_members
+			}
+		}
+	}
+	# Boost Favor is paid first, then the children's part of Favored and Beloved mothers, then everyone else
+	set_variable = {
+		name = hp_fav_pri1_share
+		value = 1
+	}
+	if = {
+		limit = { var:hp_fav_pri1_total > var:hp_fav_pot }
+		set_variable = {
+			name = hp_fav_pri1_share
+			value = {
+				value = var:hp_fav_pot
+				divide = var:hp_fav_pri1_total
+			}
+		}
+	}
+	set_variable = {
+		name = hp_fav_left
+		value = {
+			value = var:hp_fav_pot
+			subtract = var:hp_fav_pri1_total
+			min = 0
+		}
+	}
+	set_variable = {
+		name = hp_fav_pri2_share
+		value = 1
+	}
+	if = {
+		limit = { var:hp_fav_pri2_total > var:hp_fav_left }
+		set_variable = {
+			name = hp_fav_pri2_share
+			value = {
+				value = var:hp_fav_left
+				divide = var:hp_fav_pri2_total
+			}
+		}
+	}
+	set_variable = {
+		name = hp_fav_reg_pot
+		value = {
+			value = var:hp_fav_left
+			subtract = var:hp_fav_pri2_total
+			min = 0
+		}
+	}
+	# The rest: in full if the pot allows; otherwise by weight (the strongest claims favored as the harem grows), with
+	# whatever capped claims leave over shared again among those still short
+	if = {
+		limit = { var:hp_fav_reg_total > var:hp_fav_reg_pot }
+		set_variable = hp_fav_short
+		hp_favor_share_short_pot_effect = yes
+	}
+	else = {
+		if = {
+			limit = { has_variable = hp_fav_short }
+			remove_variable = hp_fav_short
+		}
+		every_consort = {
+			limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+			set_variable = {
+				name = hp_fav_got_reg
+				value = var:hp_fav_reg
+			}
+		}
+	}
+
+	# 3. Paying out, the children's share, income, fade, shown favor
+	every_consort = {
+		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		hp_favor_pay_consort_effect = yes
+	}
+
+	# What the pot couldn't place goes to the harem's splendor
+	set_variable = {
+		name = hp_fav_surplus
+		value = {
+			value = var:hp_fav_pot
+			subtract = var:hp_fav_paid_total
+			min = 0
+		}
+	}
+
+	# Tidy up the working values
+	remove_variable = hp_fav_kid_pot
+	remove_variable = hp_fav_pri1_total
+	remove_variable = hp_fav_pri2_total
+	remove_variable = hp_fav_reg_total
+	remove_variable = hp_fav_reg_count
+	remove_variable = hp_fav_w_total
+	remove_variable = hp_fav_got_total
+	remove_variable = hp_fav_unmet_total
+	remove_variable = hp_fav_paid_total
+	remove_variable = hp_fav_reg_pot
+	remove_variable = hp_fav_left
+	if = {
+		limit = { has_variable = hp_fav_reg_avg }
+		remove_variable = hp_fav_reg_avg
+	}
+}
+
+# Root = anything. Sets variable NAME to 0.
+hp_favor_zero_variable_effect = {
+	set_variable = {
+		name = $NAME$
+		value = 0
+	}
+}
+
+# Root = a ruler whose regular claims exceed the pot (var:hp_fav_reg_pot). Each consort's share by weight, capped at her
+# demand; what the caps leave over is shared once more among those still short, by how short they are. One round of
+# that is exact: no one is filled past her demand and nothing is left while someone is short.
+hp_favor_share_short_pot_effect = {
+	set_variable = {
+		name = hp_fav_reg_avg
+		value = {
+			value = var:hp_fav_reg_total
+			divide = {
+				value = var:hp_fav_reg_count
+				min = 1
+			}
+		}
+	}
+	every_consort = {
+		limit = {
+			is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege }
+			var:hp_fav_reg > 0
+		}
+		set_variable = {
+			name = hp_fav_w
+			value = hp_fav_reg_weight
+		}
+		scope:harem_liege = {
+			change_variable = {
+				name = hp_fav_w_total
+				add = prev.var:hp_fav_w
+			}
+		}
+	}
+	every_consort = {
+		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		set_variable = {
+			name = hp_fav_got_reg
+			value = 0
+		}
+		if = {
+			limit = {
+				var:hp_fav_reg > 0
+				scope:harem_liege.var:hp_fav_w_total > 0
+			}
+			set_variable = {
+				name = hp_fav_got_reg
+				value = {
+					value = scope:harem_liege.var:hp_fav_reg_pot
+					multiply = var:hp_fav_w
+					divide = scope:harem_liege.var:hp_fav_w_total
+					max = var:hp_fav_reg
+				}
+			}
+		}
+		scope:harem_liege = {
+			change_variable = {
+				name = hp_fav_got_total
+				add = prev.var:hp_fav_got_reg
+			}
+			change_variable = {
+				name = hp_fav_unmet_total
+				add = {
+					value = prev.var:hp_fav_reg
+					subtract = prev.var:hp_fav_got_reg
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = hp_fav_leftover
+		value = {
+			value = var:hp_fav_reg_pot
+			subtract = var:hp_fav_got_total
+			min = 0
+		}
+	}
+	if = {
+		limit = {
+			var:hp_fav_leftover > 0
+			var:hp_fav_unmet_total > 0
+		}
+		set_variable = {
+			name = hp_fav_refill
+			value = {
+				value = var:hp_fav_leftover
+				divide = var:hp_fav_unmet_total
+				max = 1
+			}
+		}
+		every_consort = {
+			limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+			change_variable = {
+				name = hp_fav_got_reg
+				add = {
+					value = var:hp_fav_reg
+					subtract = var:hp_fav_got_reg
+					multiply = scope:harem_liege.var:hp_fav_refill
+				}
+			}
+		}
+		remove_variable = hp_fav_refill
+	}
+	remove_variable = hp_fav_leftover
+}
+
+# Root = a consort of scope:harem_liege. Her claim points (stored by group), her own claim and her children's part; how
+# much of it is first priority (Boost Favor), second (the children's part of a Favored or Beloved mother) and regular.
+hp_favor_state_claim_effect = {
+	save_scope_as = hp_fav_claimant
+	# Her harem children, marked for this update
+	set_variable = {
+		name = hp_fav_kids
+		value = 0
+	}
+	every_child = {
+		limit = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
+		set_variable = {
+			name = hp_fav_hkid
+			value = scope:harem_liege
+		}
+		scope:hp_fav_claimant = {
+			change_variable = {
+				name = hp_fav_kids
+				add = 1
+			}
+		}
+	}
+	set_variable = {
+		name = hp_fav_pts_rank
+		value = hp_claim_pts_rank
+	}
+	set_variable = {
+		name = hp_fav_pts_age
+		value = hp_claim_pts_age
+	}
+	set_variable = {
+		name = hp_fav_pts_looks
+		value = hp_claim_pts_looks
+	}
+	set_variable = {
+		name = hp_fav_pts_body
+		value = hp_claim_pts_body
+	}
+	set_variable = {
+		name = hp_fav_pts_match
+		value = hp_claim_pts_match
+	}
+	set_variable = {
+		name = hp_fav_pts_motherhood
+		value = hp_claim_pts_motherhood
+	}
+	set_variable = {
+		name = hp_fav_pts_novelty
+		value = hp_claim_pts_novelty
+	}
+	set_variable = {
+		name = hp_fav_pts_backing
+		value = hp_claim_pts_backing
+	}
+	set_variable = {
+		name = hp_fav_pts_health
+		value = hp_claim_pts_health
+	}
+	set_variable = {
+		name = hp_fav_pts_other
+		value = hp_claim_pts_other
+	}
+	set_variable = {
+		name = hp_fav_points
+		value = hp_fav_stored_points_value
+	}
+	set_variable = {
+		name = hp_mother_type
+		value = hp_mother_type_value
+	}
+	set_variable = {
+		name = hp_fav_claim
+		value = hp_fav_claim_value
+	}
+	set_variable = {
+		name = hp_fav_claim_kids
+		value = hp_fav_kid_claim_value
+	}
+	set_variable = {
+		name = hp_fav_pri1
+		value = 0
+	}
+	set_variable = {
+		name = hp_fav_pri2
+		value = 0
+	}
+	if = {
+		limit = { hp_favor_boosted_trigger = yes }
+		set_variable = {
+			name = hp_fav_pri1
+			value = {
+				value = var:hp_fav_claim
+				add = var:hp_fav_claim_kids
+			}
+		}
+	}
+	else_if = {
+		limit = { hp_favor_top_tier_trigger = yes }
+		set_variable = {
+			name = hp_fav_pri2
+			value = var:hp_fav_claim_kids
+		}
+	}
+	set_variable = {
+		name = hp_fav_reg
+		value = {
+			value = var:hp_fav_claim
+			add = var:hp_fav_claim_kids
+			subtract = var:hp_fav_pri1
+			subtract = var:hp_fav_pri2
+		}
+	}
+	scope:harem_liege = {
+		change_variable = {
+			name = hp_fav_pri1_total
+			add = scope:hp_fav_claimant.var:hp_fav_pri1
+		}
+		change_variable = {
+			name = hp_fav_pri2_total
+			add = scope:hp_fav_claimant.var:hp_fav_pri2
+		}
+		change_variable = {
+			name = hp_fav_reg_total
+			add = scope:hp_fav_claimant.var:hp_fav_reg
+		}
+		if = {
+			limit = { scope:hp_fav_claimant.var:hp_fav_reg > 0 }
+			change_variable = {
+				name = hp_fav_reg_count
+				add = 1
+			}
+		}
+		# The children's stakes join the pot (unpressed: pressure only raises the claim)
+		change_variable = {
+			name = hp_fav_kid_pot
+			add = {
+				value = scope:hp_fav_claimant.var:hp_fav_kids
+				multiply = var:hp_fav_kid_stake
+			}
+		}
+	}
+}
+
+# Root = a consort of scope:harem_liege, her claim stated and var:hp_fav_got_reg set. What the pot pays her, what
+# reaches her children, her income, and where her favor now stands.
+hp_favor_pay_consort_effect = {
+	save_scope_as = hp_fav_mother
+	set_variable = {
+		name = hp_fav_received
+		value = {
+			value = var:hp_fav_pri1
+			multiply = scope:harem_liege.var:hp_fav_pri1_share
+			add = {
+				value = var:hp_fav_pri2
+				multiply = scope:harem_liege.var:hp_fav_pri2_share
+			}
+			add = var:hp_fav_got_reg
+		}
+	}
+	scope:harem_liege = {
+		change_variable = {
+			name = hp_fav_paid_total
+			add = scope:hp_fav_mother.var:hp_fav_received
+		}
+	}
+	# How much of it was won for her children
+	set_variable = {
+		name = hp_fav_kids_won
+		value = 0
+	}
+	if = {
+		limit = { var:hp_fav_claim_kids > 0 }
+		if = {
+			limit = { var:hp_fav_pri1 > 0 }
+			set_variable = {
+				name = hp_fav_kids_won
+				value = {
+					value = var:hp_fav_received
+					multiply = var:hp_fav_claim_kids
+					divide = {
+						value = var:hp_fav_claim
+						add = var:hp_fav_claim_kids
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { var:hp_fav_pri2 > 0 }
+			set_variable = {
+				name = hp_fav_kids_won
+				value = {
+					value = var:hp_fav_pri2
+					multiply = scope:harem_liege.var:hp_fav_pri2_share
+				}
+			}
+		}
+		else = {
+			set_variable = {
+				name = hp_fav_kids_won
+				value = {
+					value = var:hp_fav_got_reg
+					multiply = var:hp_fav_claim_kids
+					divide = {
+						value = var:hp_fav_claim
+						add = var:hp_fav_claim_kids
+					}
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = hp_fav_floor
+		value = scope:harem_liege.var:hp_fav_floor_each
+	}
+	set_variable = {
+		name = hp_fav_relation
+		value = hp_fav_relation_value
+	}
+	# Her children get their part as her temper decides
+	set_variable = {
+		name = hp_fav_kids_passed
+		value = 0
+	}
+	if = {
+		limit = { var:hp_fav_kids > 0 }
+		hp_favor_pass_to_children_effect = yes
+	}
+	# Her income: her floor, what she won (less what reached her children), and the ruler's regard
+	set_variable = {
+		name = hp_fav_income
+		value = {
+			value = var:hp_fav_floor
+			add = var:hp_fav_received
+			subtract = var:hp_fav_kids_passed
+			add = var:hp_fav_relation
+		}
+	}
+	set_variable = {
+		name = hp_fav_target
+		value = {
+			value = var:hp_fav_income
+			multiply = hp_fav_target_months
+			min = 0
+		}
+	}
+	# Earned favor closes part of the gap to the target (not capped first, so a target past 964 is reached at the same
+	# pace); the buckets fade on their own
+	change_variable = {
+		name = hp_fav_earned
+		add = {
+			value = var:hp_fav_target
+			subtract = var:hp_fav_earned
+			multiply = scope:harem_liege.var:hp_fav_step
+		}
+	}
+	set_variable = {
+		name = hp_fav_earned
+		value = {
+			value = var:hp_fav_earned
+			min = 0
+			max = hp_fav_cap
+		}
+	}
+	hp_favor_fade_buckets_effect = { MONTHS = scope:harem_liege.var:hp_fav_months }
+	set_variable = {
+		name = favor
+		value = hp_fav_shown_value
+	}
+	# The primary spouse can't fall below Unfavored, unless he imprisoned her
+	if = {
+		limit = {
+			scope:harem_liege.primary_spouse ?= this
+			var:favor < unfavored_consort_lower_limit
+			NOT = { is_imprisoned_by = scope:harem_liege }
+		}
+		hp_favor_primary_spouse_floor_effect = yes
+	}
+	hp_favor_jealousy_effect = yes
+	clear_favor_modifiers_effect = yes
+	add_favor_modifiers_effect = yes
+	hp_neglect_update_effect = yes
+	# Working values not shown anywhere
+	remove_variable = hp_fav_got_reg
+	remove_variable = hp_fav_pri1
+	remove_variable = hp_fav_pri2
+	if = {
+		limit = { has_variable = hp_fav_w }
+		remove_variable = hp_fav_w
+	}
+}
+
+# Root = a mother (scope:hp_fav_mother) with var:hp_fav_kids_won. Passes each of her marked harem children an equal part
+# of what she won for them, as her temper decides (hp_fav_kid_pass_share); a Nurturing mother tops them up toward
+# Pampered from a quarter of her own income. A starved nursery loses half of what was meant for the child, top-up
+# included. Each child's care-year sums grow by what they received and needed.
+hp_favor_pass_to_children_effect = {
+	set_variable = {
+		name = hp_fav_kid_need
+		value = hp_fav_kid_need_value
+	}
+	set_variable = {
+		name = hp_fav_kid_part
+		value = {
+			value = var:hp_fav_kids_won
+			divide = var:hp_fav_kids
+		}
+	}
+	set_variable = {
+		name = hp_fav_kid_goal
+		value = {
+			value = var:hp_fav_kid_need
+			multiply = hp_fav_pampered_ratio
+		}
+	}
+	set_variable = {
+		name = hp_fav_deficit
+		value = 0
+	}
+	every_child = {
+		limit = { hp_fav_marked_kid_trigger = yes }
+		save_scope_as = hp_fav_kid
+		set_variable = {
+			name = hp_care_month
+			value = {
+				value = scope:hp_fav_mother.var:hp_fav_kid_part
+				multiply = scope:hp_fav_mother.hp_fav_kid_pass_share
+			}
+		}
+		scope:hp_fav_mother = {
+			change_variable = {
+				name = hp_fav_kids_passed
+				add = scope:hp_fav_kid.var:hp_care_month
+			}
+		}
+		if = {
+			limit = {
+				scope:hp_fav_mother.var:hp_mother_type = 1
+				var:hp_care_month < scope:hp_fav_mother.var:hp_fav_kid_goal
+			}
+			scope:hp_fav_mother = {
+				change_variable = {
+					name = hp_fav_deficit
+					add = {
+						value = var:hp_fav_kid_goal
+						subtract = scope:hp_fav_kid.var:hp_care_month
+					}
+				}
+			}
+		}
+	}
+	# Nurturing: give from her own income what closes the gap, up to a quarter of it
+	if = {
+		limit = {
+			var:hp_mother_type = 1
+			var:hp_fav_deficit > 0
+		}
+		set_variable = {
+			name = hp_fav_redirect
+			value = {
+				value = var:hp_fav_floor
+				add = var:hp_fav_received
+				subtract = var:hp_fav_kids_won
+				multiply = hp_fav_nurturing_redirect
+				min = 0
+				max = var:hp_fav_deficit
+			}
+		}
+		every_child = {
+			limit = {
+				hp_fav_marked_kid_trigger = yes
+				var:hp_care_month < scope:hp_fav_mother.var:hp_fav_kid_goal
+			}
+			save_temporary_scope_as = hp_fav_topped
+			change_variable = {
+				name = hp_care_month
+				add = {
+					value = scope:hp_fav_mother.var:hp_fav_kid_goal
+					subtract = scope:hp_fav_topped.var:hp_care_month
+					multiply = scope:hp_fav_mother.var:hp_fav_redirect
+					divide = scope:hp_fav_mother.var:hp_fav_deficit
+				}
+			}
+		}
+		change_variable = {
+			name = hp_fav_kids_passed
+			add = var:hp_fav_redirect
+		}
+		remove_variable = hp_fav_redirect
+	}
+	# Delivery: the care-year sums (for the whole update) and the bar
+	every_child = {
+		limit = { hp_fav_marked_kid_trigger = yes }
+		# A plot against the nursery: half never reaches the child
+		if = {
+			limit = { has_variable = hp_care_starved }
+			change_variable = {
+				name = hp_care_month
+				multiply = 0.5
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = hp_care_received } }
+			set_variable = {
+				name = hp_care_received
+				value = 0
+			}
+			set_variable = {
+				name = hp_care_need
+				value = 0
+			}
+		}
+		change_variable = {
+			name = hp_care_received
+			add = {
+				value = var:hp_care_month
+				multiply = scope:harem_liege.var:hp_fav_months
+			}
+		}
+		change_variable = {
+			name = hp_care_need
+			add = {
+				value = scope:hp_fav_mother.var:hp_fav_kid_need
+				multiply = scope:harem_liege.var:hp_fav_months
+			}
+		}
+		set_variable = {
+			name = hp_care_bar
+			value = hp_care_bar_value
+		}
+		remove_variable = hp_care_month
+	}
+	remove_variable = hp_fav_kid_need
+	remove_variable = hp_fav_kid_goal
+	remove_variable = hp_fav_kid_part
+	remove_variable = hp_fav_deficit
+}
+
+# Root = a consort of scope:harem_liege, her favor just set. When she has just risen to Favored or Beloved, the other
+# consorts who resent such things resent her once (jealousy_opinion), as before the redesign. Her tier is remembered
+# (var:hp_fav_tier) so this runs only on the rise, not every update.
+hp_favor_jealousy_effect = {
+	save_temporary_scope_value_as = {
+		name = hp_fav_new_tier
+		value = hp_fav_tier_index_value
+	}
+	if = {
+		limit = {
+			scope:hp_fav_new_tier >= 3
+			OR = {
+				NOT = { has_variable = hp_fav_tier }
+				var:hp_fav_tier < scope:hp_fav_new_tier
+			}
+		}
+		save_temporary_scope_as = hp_fav_envied
+		scope:harem_liege = {
+			every_consort = {
+				limit = {
+					NOR = {
+						this = scope:hp_fav_envied
+						has_relation_best_friend = scope:hp_fav_envied
+						has_relation_lover = scope:hp_fav_envied
+						has_relation_soulmate = scope:hp_fav_envied
+						has_trait = content
+						has_opinion_modifier = {
+							modifier = jealousy_opinion
+							target = scope:hp_fav_envied
+						}
+					}
+					hp_favor_valid_jealous_consort_trigger = yes
+					harem_politics_evil_consort_trigger = yes
+				}
+				if = {
+					limit = { scope:hp_fav_new_tier >= 4 }
+					add_opinion = {
+						target = scope:hp_fav_envied
+						modifier = jealousy_opinion
+						opinion = -15
+					}
+				}
+				else = {
+					add_opinion = {
+						target = scope:hp_fav_envied
+						modifier = jealousy_opinion
+						opinion = -10
+					}
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = hp_fav_tier
+		value = scope:hp_fav_new_tier
+	}
+}
+
+### Neglect: concubines at Unfavored and Forgotten (spec section 10) ###
+# Conditions the harem gives are owned (var:hp_neglect_own_<name>) and cleared at Neutral; ones a plot gave are timed and
+# run out on their own.
+
+# Root = a consort of scope:harem_liege, her favor just set (a player harem).
+hp_neglect_update_effect = {
+	if = {
+		limit = { hp_neglect_applies_trigger = yes }
+		# Months at Forgotten, for Malnourished
+		if = {
+			limit = { var:favor < unfavored_consort_lower_limit }
+			change_variable = {
+				name = hp_neglect_forgotten_months
+				add = scope:harem_liege.var:hp_fav_months
+			}
+		}
+		else_if = {
+			limit = { has_variable = hp_neglect_forgotten_months }
+			remove_variable = hp_neglect_forgotten_months
+		}
+		if = {
+			limit = {
+				has_variable = hp_neglect_own_underfed
+				has_variable = hp_neglect_forgotten_months
+				var:hp_neglect_forgotten_months >= 6
+			}
+			remove_character_modifier = hp_neglect_underfed_modifier
+			remove_variable = hp_neglect_own_underfed
+			hp_neglect_give_effect = { NAME = malnourished }
+		}
+		# Ailing: about 15% a year of falling ill, through vanilla's disease handling
+		if = {
+			limit = { has_variable = hp_neglect_own_ailing }
+			random = {
+				chance = {
+					value = 1.25
+					multiply = scope:harem_liege.var:hp_fav_months
+				}
+				contract_disease_effect = {
+					DISEASE = ill
+					TREATMENT_EVENT = yes
+				}
+			}
+		}
+		# Forsaken for three years: a chance of lasting melancholy
+		if = {
+			limit = { has_variable = hp_neglect_own_forsaken }
+			change_variable = {
+				name = hp_neglect_forsaken_months
+				add = scope:harem_liege.var:hp_fav_months
+			}
+			if = {
+				limit = {
+					var:hp_neglect_forsaken_months >= 36
+					NOR = {
+						has_trait = depressed_1
+						has_trait = depressed_genetic
+					}
+				}
+				random = {
+					chance = {
+						value = 2
+						multiply = scope:harem_liege.var:hp_fav_months
+					}
+					add_trait = depressed_1
+				}
+			}
+		}
+		# A new condition
+		if = {
+			limit = { hp_neglect_condition_count < hp_neglect_condition_cap }
+			random = {
+				chance = hp_neglect_chance_value
+				hp_neglect_add_condition_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = hp_neglect_by_harem
+			var:favor >= neutral_consort_lower_limit
+		}
+		hp_neglect_clear_effect = yes
+	}
+}
+
+# Root = a concubine. Gives her the neglect condition NAME as the harem's own.
+hp_neglect_give_effect = {
+	set_variable = hp_neglect_by_harem
+	set_variable = hp_neglect_own_$NAME$
+	if = {
+		limit = { NOT = { has_character_modifier = hp_neglect_$NAME$_modifier } }
+		add_character_modifier = hp_neglect_$NAME$_modifier
+	}
+}
+
+# Root = a concubine out of favor, scope:harem_liege. One condition she doesn't have yet: the milder ones at Unfavored,
+# all at Forgotten.
+hp_neglect_add_condition_effect = {
+	random_list = {
+		10 = {
+			trigger = { NOT = { has_character_modifier = hp_neglect_threadbare_modifier } }
+			hp_neglect_give_effect = { NAME = threadbare }
+		}
+		10 = {
+			trigger = { NOT = { has_character_modifier = hp_neglect_quarters_modifier } }
+			hp_neglect_give_effect = { NAME = quarters }
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					has_character_modifier = hp_neglect_underfed_modifier
+					has_character_modifier = hp_neglect_malnourished_modifier
+				}
+			}
+			hp_neglect_give_effect = { NAME = underfed }
+		}
+		10 = {
+			trigger = { NOT = { has_character_modifier = hp_neglect_unattended_modifier } }
+			hp_neglect_give_effect = { NAME = unattended }
+		}
+		10 = {
+			trigger = { NOT = { has_character_modifier = hp_neglect_mocked_modifier } }
+			hp_neglect_give_effect = { NAME = mocked }
+		}
+		10 = {
+			trigger = {
+				var:favor < unfavored_consort_lower_limit
+				NOT = { has_character_modifier = hp_neglect_ailing_modifier }
+			}
+			hp_neglect_give_effect = { NAME = ailing }
+		}
+		10 = {
+			trigger = {
+				var:favor < unfavored_consort_lower_limit
+				NOT = { has_character_modifier = hp_neglect_forsaken_modifier }
+			}
+			hp_neglect_give_effect = { NAME = forsaken }
+		}
+		10 = {
+			trigger = {
+				var:favor < unfavored_consort_lower_limit
+				NOT = { has_character_modifier = hp_neglect_pawned_jewels_modifier }
+			}
+			hp_neglect_give_effect = { NAME = pawned_jewels }
+		}
+		10 = {
+			trigger = {
+				var:favor < unfavored_consort_lower_limit
+				NOT = { has_character_modifier = hp_neglect_bitter_modifier }
+			}
+			hp_neglect_give_effect = { NAME = bitter }
+			# She resents those raised high (removed with the condition)
+			save_temporary_scope_as = hp_neglect_bitter
+			scope:harem_liege = {
+				every_consort = {
+					limit = {
+						NOT = { this = scope:hp_neglect_bitter }
+						has_variable = favor
+						var:favor >= favorite_consort_lower_limit
+					}
+					save_temporary_scope_as = hp_neglect_envied
+					scope:hp_neglect_bitter = {
+						add_opinion = {
+							target = scope:hp_neglect_envied
+							modifier = hp_neglect_bitter_opinion
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Root = a consort back in favor (or leaving the harem). Ends every neglect condition the harem gave her; timed ones from
+# plots run out on their own. Lifelong traits gained along the way stay.
+hp_neglect_clear_effect = {
+	hp_neglect_take_effect = { NAME = threadbare }
+	hp_neglect_take_effect = { NAME = quarters }
+	hp_neglect_take_effect = { NAME = underfed }
+	hp_neglect_take_effect = { NAME = unattended }
+	hp_neglect_take_effect = { NAME = mocked }
+	hp_neglect_take_effect = { NAME = malnourished }
+	hp_neglect_take_effect = { NAME = ailing }
+	hp_neglect_take_effect = { NAME = forsaken }
+	hp_neglect_take_effect = { NAME = pawned_jewels }
+	if = {
+		limit = { has_variable = hp_neglect_own_bitter }
+		save_temporary_scope_as = hp_neglect_bitter
+		var:hp_fav_liege ?= {
+			every_consort = {
+				limit = {
+					scope:hp_neglect_bitter = {
+						has_opinion_modifier = {
+							modifier = hp_neglect_bitter_opinion
+							target = prev
+						}
+					}
+				}
+				save_temporary_scope_as = hp_neglect_envied
+				scope:hp_neglect_bitter = {
+					remove_opinion = {
+						target = scope:hp_neglect_envied
+						modifier = hp_neglect_bitter_opinion
+					}
+				}
+			}
+		}
+	}
+	hp_neglect_take_effect = { NAME = bitter }
+	if = {
+		limit = { has_variable = hp_neglect_by_harem }
+		remove_variable = hp_neglect_by_harem
+	}
+	if = {
+		limit = { has_variable = hp_neglect_forgotten_months }
+		remove_variable = hp_neglect_forgotten_months
+	}
+	if = {
+		limit = { has_variable = hp_neglect_forsaken_months }
+		remove_variable = hp_neglect_forsaken_months
+	}
+}
+hp_neglect_take_effect = {
+	if = {
+		limit = { has_variable = hp_neglect_own_$NAME$ }
+		remove_variable = hp_neglect_own_$NAME$
+		if = {
+			limit = { has_character_modifier = hp_neglect_$NAME$_modifier }
+			remove_character_modifier = hp_neglect_$NAME$_modifier
+		}
+	}
+}
+
+### AI harems: a yearly score (spec section 9) ###
+
+# Root = an AI ruler whose harem is under the favor system. Ranks the consorts by claim points and relations and gives
+# each a tier by her rank and the harem's size; her favor is set to the middle of it (an AI harem keeps no buckets).
+hp_favor_ai_score_harem_effect = {
+	save_scope_as = harem_liege
+	set_variable = {
+		name = hp_fav_members
+		value = hp_fav_member_count
+	}
+	every_consort = {
+		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		hp_favor_consort_setup_effect = yes
+		set_variable = {
+			name = hp_fav_ai_score
+			value = hp_fav_ai_score_value
+		}
+	}
+	# Rank 1 is the highest score; the lead is how far she is ahead of the second (both taken in the same pass)
+	set_variable = {
+		name = hp_fav_rank
+		value = 0
+	}
+	ordered_consort = {
+		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		order_by = var:hp_fav_ai_score
+		max = 1000
+		check_range_bounds = no
+		scope:harem_liege = {
+			change_variable = {
+				name = hp_fav_rank
+				add = 1
+			}
+		}
+		set_variable = {
+			name = hp_fav_ai_rank
+			value = scope:harem_liege.var:hp_fav_rank
+		}
+		if = {
+			limit = { var:hp_fav_ai_rank = 1 }
+			scope:harem_liege = {
+				set_variable = {
+					name = hp_fav_ai_top
+					value = prev.var:hp_fav_ai_score
+				}
+				set_variable = {
+					name = hp_fav_ai_lead
+					value = 100
+				}
+			}
+		}
+		else_if = {
+			limit = { var:hp_fav_ai_rank = 2 }
+			scope:harem_liege = {
+				set_variable = {
+					name = hp_fav_ai_lead
+					value = {
+						value = var:hp_fav_ai_top
+						subtract = prev.var:hp_fav_ai_score
+					}
+				}
+			}
+		}
+	}
+	# A quarter of the harem (rounded down): the bottom of a mid-sized or big harem
+	set_variable = {
+		name = hp_fav_quarter
+		value = {
+			value = var:hp_fav_members
+			divide = 4
+			floor = yes
+		}
+	}
+	set_variable = { # Ranks above this are in the bottom quarter
+		name = hp_fav_ai_cut1
+		value = {
+			value = var:hp_fav_members
+			subtract = var:hp_fav_quarter
+		}
+	}
+	set_variable = { # ... and above this in the bottom half of a big harem
+		name = hp_fav_ai_cut2
+		value = {
+			value = var:hp_fav_ai_cut1
+			subtract = var:hp_fav_quarter
+		}
+	}
+	every_consort = {
+		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		hp_favor_ai_set_tier_effect = yes
+		hp_favor_remove_buckets_effect = yes
+		set_variable = {
+			name = favor
+			value = var:hp_fav_earned
+		}
+		clear_favor_modifiers_effect = yes
+		add_favor_modifiers_effect = yes
+		remove_variable = hp_fav_ai_score
+		remove_variable = hp_fav_ai_rank
+	}
+	remove_variable = hp_fav_rank
+	if = {
+		limit = { has_variable = hp_fav_ai_top }
+		remove_variable = hp_fav_ai_top
+	}
+	if = {
+		limit = { has_variable = hp_fav_ai_lead }
+		remove_variable = hp_fav_ai_lead
+	}
+	remove_variable = hp_fav_quarter
+	remove_variable = hp_fav_ai_cut1
+	remove_variable = hp_fav_ai_cut2
+}
+
+# Root = an AI consort with var:hp_fav_ai_rank; scope:harem_liege has var:hp_fav_members, var:hp_fav_ai_lead and the cut
+# ranks. Sets what she has earned to the middle of her tier.
+hp_favor_ai_set_tier_effect = {
+	save_temporary_scope_value_as = {
+		name = hp_fav_ai_mid
+		value = hp_fav_tier_mid_neutral
+	}
+	if = { # A rival or nemesis of his
+		limit = { var:hp_fav_ai_score < -50 }
+		if = {
+			limit = { scope:harem_liege.var:hp_fav_members >= 9 }
+			save_temporary_scope_value_as = {
+				name = hp_fav_ai_mid
+				value = hp_fav_tier_mid_forgotten
+			}
+		}
+		else = {
+			save_temporary_scope_value_as = {
+				name = hp_fav_ai_mid
+				value = hp_fav_tier_mid_unfavored
+			}
+		}
+	}
+	else_if = { # Small harems: a clear favorite at most, nobody pushed down
+		limit = { scope:harem_liege.var:hp_fav_members <= 3 }
+		if = {
+			limit = {
+				var:hp_fav_ai_rank = 1
+				scope:harem_liege.var:hp_fav_ai_lead >= 4
+			}
+			save_temporary_scope_value_as = {
+				name = hp_fav_ai_mid
+				value = hp_fav_tier_mid_favored
+			}
+		}
+	}
+	else_if = { # Mid-sized harems
+		limit = { scope:harem_liege.var:hp_fav_members <= 8 }
+		if = {
+			limit = { var:hp_fav_ai_rank = 1 }
+			if = {
+				limit = { scope:harem_liege.var:hp_fav_ai_lead >= 4 }
+				save_temporary_scope_value_as = {
+					name = hp_fav_ai_mid
+					value = hp_fav_tier_mid_beloved
+				}
+			}
+			else = {
+				save_temporary_scope_value_as = {
+					name = hp_fav_ai_mid
+					value = hp_fav_tier_mid_favored
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_fav_ai_rank = 2
+				scope:harem_liege.var:hp_fav_members >= 6
+			}
+			save_temporary_scope_value_as = {
+				name = hp_fav_ai_mid
+				value = hp_fav_tier_mid_favored
+			}
+		}
+		else_if = {
+			limit = { var:hp_fav_ai_rank > scope:harem_liege.var:hp_fav_ai_cut1 }
+			save_temporary_scope_value_as = {
+				name = hp_fav_ai_mid
+				value = hp_fav_tier_mid_unfavored
+			}
+		}
+	}
+	else = { # Big harems
+		if = {
+			limit = { var:hp_fav_ai_rank = 1 }
+			save_temporary_scope_value_as = {
+				name = hp_fav_ai_mid
+				value = hp_fav_tier_mid_beloved
+			}
+		}
+		else_if = {
+			limit = { var:hp_fav_ai_rank <= 3 }
+			save_temporary_scope_value_as = {
+				name = hp_fav_ai_mid
+				value = hp_fav_tier_mid_favored
+			}
+		}
+		else_if = {
+			limit = { var:hp_fav_ai_rank > scope:harem_liege.var:hp_fav_ai_cut1 }
+			save_temporary_scope_value_as = {
+				name = hp_fav_ai_mid
+				value = hp_fav_tier_mid_forgotten
+			}
+		}
+		else_if = {
+			limit = { var:hp_fav_ai_rank > scope:harem_liege.var:hp_fav_ai_cut2 }
+			save_temporary_scope_value_as = {
+				name = hp_fav_ai_mid
+				value = hp_fav_tier_mid_unfavored
+			}
+		}
+	}
+	# The primary spouse is never below Unfavored
+	if = {
+		limit = {
+			scope:harem_liege.primary_spouse ?= this
+			scope:hp_fav_ai_mid < hp_fav_tier_mid_unfavored
+		}
+		save_temporary_scope_value_as = {
+			name = hp_fav_ai_mid
+			value = hp_fav_tier_mid_unfavored
+		}
+	}
+	set_variable = {
+		name = hp_fav_earned
+		value = scope:hp_fav_ai_mid
+	}
+}
+
+### Changing hands: a ruler becomes, or stops being, a player's ###
+
+# Root = a ruler that is no longer a player's. Drops what only a player's harem keeps: the pot, the household's
+# spending and upkeep, and her consorts' buckets and claim working values (their earned favor stays until the yearly
+# AI score sets it).
+hp_favor_clear_player_state_effect = {
+	if = {
+		limit = { has_variable = hp_fav_pot }
+		remove_variable = hp_fav_pot
+		remove_variable = hp_fav_base
+		remove_variable = hp_fav_floor_each
+		remove_variable = hp_fav_pri1_share
+		remove_variable = hp_fav_pri2_share
+		remove_variable = hp_fav_surplus
+		remove_variable = hp_fav_rate
+		remove_variable = hp_fav_step
+		remove_variable = hp_fav_kid_stake
+		remove_variable = hp_fav_sharp
+		remove_variable = hp_fav_members
+		remove_variable = hp_fav_months
+	}
+	if = {
+		limit = { has_variable = hp_fav_short }
+		remove_variable = hp_fav_short
+	}
+	if = {
+		limit = { has_variable = hp_harem_head }
+		remove_variable = hp_harem_head
+	}
+	calyver_favor_pool_clear_effect = yes
+	every_consort = {
+		limit = { has_variable = hp_fav_earned }
+		hp_favor_remove_buckets_effect = yes
+	}
+}
+
+# Root = the new player character; scope:previous_player_character the old one (on_player_character_change).
+hp_favor_player_change_effect = {
+	scope:previous_player_character ?= {
+		if = {
+			limit = { is_ai = yes }
+			hp_favor_clear_player_state_effect = yes
+		}
+	}
+	# Entering the full system: each consort starts from the favor she shows, with no buckets
+	every_consort = {
+		limit = { has_variable = favor }
+		set_variable = {
+			name = hp_fav_earned
+			value = var:favor
+		}
+		hp_favor_remove_buckets_effect = yes
+	}
+}
+
+### Interactions and leaving the harem ###
+
+# Root = a consort after a night with her keeper (or a refused one). VALUE goes to the Intimacy bucket, but his nights
+# count for favor only once a month, good or bad.
+hp_favor_summon_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = hp_fav_intimacy_counted } }
+		custom_tooltip = hp_favor_intimacy_tt
+		hidden_effect = {
+			add_character_flag = {
+				flag = hp_fav_intimacy_counted
+				days = 30
+			}
+			hp_favor_bucket_add_effect = { BUCKET = intimacy VALUE = $VALUE$ }
+		}
+	}
+}
+
+# Root = a former consort (or one entering a new harem). Drops everything the favor sources kept on her.
+hp_favor_clear_source_variables_effect = {
+	if = {
+		limit = { has_variable = hp_fav_earned }
+		remove_variable = hp_fav_earned
+	}
+	hp_favor_remove_buckets_effect = yes
+	if = {
+		limit = { has_variable = hp_fav_liege }
+		remove_variable = hp_fav_liege
+	}
+	if = {
+		limit = { has_variable = hp_fav_tier }
+		remove_variable = hp_fav_tier
+	}
+	if = {
+		limit = { has_variable = hp_fav_points }
+		remove_variable = hp_fav_points
+		remove_variable = hp_fav_pts_rank
+		remove_variable = hp_fav_pts_age
+		remove_variable = hp_fav_pts_looks
+		remove_variable = hp_fav_pts_body
+		remove_variable = hp_fav_pts_match
+		remove_variable = hp_fav_pts_motherhood
+		remove_variable = hp_fav_pts_novelty
+		remove_variable = hp_fav_pts_backing
+		remove_variable = hp_fav_pts_health
+		remove_variable = hp_fav_pts_other
+		remove_variable = hp_fav_claim
+		remove_variable = hp_fav_claim_kids
+		remove_variable = hp_fav_kids
+		remove_variable = hp_mother_type
+		remove_variable = hp_fav_reg
+	}
+	if = {
+		limit = { has_variable = hp_fav_received }
+		remove_variable = hp_fav_received
+		remove_variable = hp_fav_kids_won
+		remove_variable = hp_fav_kids_passed
+		remove_variable = hp_fav_floor
+		remove_variable = hp_fav_relation
+		remove_variable = hp_fav_income
+		remove_variable = hp_fav_target
+	}
+	if = {
+		limit = { has_character_flag = hp_fav_new_arrival }
+		remove_character_flag = hp_fav_new_arrival
+	}
+	if = {
+		limit = { has_character_flag = hp_fav_intimacy_counted }
+		remove_character_flag = hp_fav_intimacy_counted
+	}
+	hp_neglect_clear_effect = yes
+}
+
+### Testing ###
+
+# Root = a player ruler. A message for the pot and one per consort with her favor sums (hp_test_favor_report_decision)
+hp_test_favor_report_effect = {
+	save_scope_as = hp_test_liege
+	if = {
+		limit = { has_variable = hp_fav_pot }
+		send_interface_message = {
+			type = event_generic_neutral
+			title = hp_test_favor_pot_title
+			desc = hp_test_favor_pot_desc
+			left_icon = scope:hp_test_liege
+		}
+	}
+	every_consort = {
+		limit = { has_variable = hp_fav_received }
+		save_scope_as = hp_test_consort
+		scope:hp_test_liege = {
+			send_interface_message = {
+				type = event_generic_neutral
+				title = hp_test_favor_report_title
+				desc = hp_test_favor_report_desc
+				left_icon = scope:hp_test_consort
+			}
+		}
+	}
+}

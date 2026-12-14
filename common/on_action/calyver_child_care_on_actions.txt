@@ -1,9 +1,8 @@
-﻿## Harem Politics: the upbringing of a player's children ##
+﻿## Harem Politics: the upbringing of harem children ##
 
 on_birthday = {
 	on_actions = {
 		calyver_child_care_birthday
-		calyver_child_care_adult_birthday
 	}
 }
 
@@ -15,25 +14,36 @@ on_16th_birthday = {
 	}
 }
 
+# Once, on the first New Year with this version: the old lifelong upbringings go
+yearly_global_pulse = {
+	on_actions = {
+		hp_care_upbringing_migration
+	}
+}
+
+# A child of the ruler whose court they live at; the care year runs only for a harem child
 calyver_child_care_birthday = {
 	trigger = {
 		is_adult = no
-		any_parent = {
-			is_alive = yes
-			is_ai = no
-			is_ruler = yes
-		}
+		exists = court_owner
+		is_child_of = court_owner
 	}
 	effect = {
-		random_parent = {
+		court_owner = { save_scope_as = hp_care_liege }
+		if = {
 			limit = {
-				is_alive = yes
-				is_ai = no
-				is_ruler = yes
+				OR = {
+					var:hp_fav_hkid ?= scope:hp_care_liege # set by the engine on a player harem's children
+					hp_is_harem_child_trigger = { LIEGE = scope:hp_care_liege }
+				}
 			}
-			save_scope_as = hp_care_keeper
+			calyver_child_care_year_effect = yes
 		}
-		calyver_child_care_year_effect = yes
+		# No longer a harem child: vanilla's education rolls go back to their own odds
+		else_if = {
+			limit = { has_variable = hp_edu_chance }
+			remove_variable = hp_edu_chance
+		}
 	}
 }
 
@@ -41,8 +51,9 @@ calyver_child_care_coming_of_age = {
 	trigger = {
 		is_alive = yes
 		OR = {
-			has_variable = hp_care_pampered_years
+			has_variable = hp_care_level
 			has_variable = hp_care_hard_years
+			hp_child_condition_count_value > 0
 		}
 	}
 	effect = {
@@ -50,18 +61,28 @@ calyver_child_care_coming_of_age = {
 	}
 }
 
-# An upbringing keeps shaping them: a yearly chance to improve (or, spoiled, to slip) in its skills
-calyver_child_care_adult_birthday = {
+hp_care_upbringing_migration = {
 	trigger = {
-		is_adult = yes
-		OR = {
-			has_character_modifier = hp_care_pampered_upbringing_modifier
-			has_character_modifier = hp_care_spoiled_upbringing_modifier
-			has_character_modifier = hp_care_hard_upbringing_modifier
-			has_character_modifier = hp_care_forged_in_adversity_modifier
-		}
+		NOT = { has_global_variable = hp_care_upbringing_migrated }
 	}
 	effect = {
-		calyver_child_care_adult_growth_effect = yes
+		set_global_variable = {
+			name = hp_care_upbringing_migrated
+			value = yes
+		}
+		every_living_character = {
+			limit = {
+				OR = {
+					has_character_modifier = hp_care_pampered_upbringing_modifier
+					has_character_modifier = hp_care_spoiled_upbringing_modifier
+					has_character_modifier = hp_care_hard_upbringing_modifier
+					has_character_modifier = hp_care_forged_in_adversity_modifier
+					has_variable = hp_care_pampered_years
+					has_variable = hp_care_spoiled_years
+					has_variable = hp_care_this_year
+				}
+			}
+			hp_care_strip_old_upbringing_effect = yes
+		}
 	}
 }

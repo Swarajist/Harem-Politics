@@ -1,0 +1,78 @@
+﻿## Harem Politics: hidden plots in the harem (hp_harem_plot_effects.txt) ##
+
+# Caught harming her
+hp_plot_harmed_me_opinion = {
+	opinion = -40
+	decaying = yes
+	years = 10
+}
+# Caught harming her child
+hp_plot_harmed_my_child_opinion = {
+	opinion = -50
+	decaying = yes
+	years = 10
+}
+# The ruler: caught plotting in his harem
+hp_plot_plotted_in_harem_opinion = {
+	opinion = -30
+	decaying = yes
+	years = 5
+}
+# Caught trying to harm her or her child
+hp_plot_attempted_harm_opinion = {
+	opinion = -20
+	decaying = yes
+	years = 5
+}
+# The ruler: caught trying
+hp_plot_attempted_liege_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 3
+}
+# Poison Tongue: the ruler hears ill of the child
+hp_plot_poison_tongue_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 3
+	stacking = no
+}
+# Sow Discord: half-siblings set against each other
+hp_plot_sow_discord_opinion = {
+	opinion = -20
+	decaying = yes
+	years = 5
+	stacking = no
+}
+# Accused of infidelity
+hp_plot_accused_infidelity_opinion = {
+	opinion = -20
+	decaying = yes
+	years = 3
+	stacking = no
+}
+# Accused of theft
+hp_plot_framed_theft_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 2
+	stacking = no
+}
+# She lashed out before the court
+hp_plot_provoked_opinion = {
+	opinion = -10
+	decaying = yes
+	years = 2
+}
+# The ruler pardoned her plot
+hp_plot_pardoned_opinion = {
+	opinion = 15
+	decaying = yes
+	years = 3
+}
+# The ruler pardoned the one who harmed her or her child
+hp_plot_pardoned_culprit_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 5
+}

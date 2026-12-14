@@ -1,0 +1,1075 @@
+﻿## Harem Politics: debug decisions for testing the favor sources (shown only in debug mode) ##
+
+# Run this harem's favor update now, as the monthly one does
+hp_test_run_favor_update_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		calyver_has_favor_harem_trigger = yes
+	}
+
+	effect = {
+		save_scope_as = harem_liege
+		calyver_harem_upkeep_update_effect = yes
+		hp_favor_player_update_effect = yes
+		calyver_refresh_open_harem_window_effect = yes
+		hp_test_favor_report_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# A message per consort with her claim, what she was paid, her income, target, earned favor and buckets
+hp_test_favor_report_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { has_variable = hp_fav_earned }
+	}
+
+	effect = {
+		hp_test_favor_report_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Steps household spending one level up, Lavish (the reserved level) included, then back to None
+hp_test_cycle_spending_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+	}
+
+	effect = {
+		if = {
+			limit = { calyver_harem_spending_level = 0 }
+			calyver_harem_apply_spending_effect = { LEVEL = 1 }
+		}
+		else_if = {
+			limit = { calyver_harem_spending_level = 1 }
+			calyver_harem_apply_spending_effect = { LEVEL = 2 }
+		}
+		else_if = {
+			limit = { calyver_harem_spending_level = 2 }
+			calyver_harem_apply_spending_effect = { LEVEL = 3 }
+		}
+		else_if = {
+			limit = { calyver_harem_spending_level = 3 }
+			calyver_harem_apply_spending_effect = { LEVEL = 4 }
+		}
+		else = {
+			calyver_harem_apply_spending_effect = { LEVEL = 0 }
+		}
+		custom_tooltip = hp_test_cycle_spending_tt
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a consort: what she has earned goes up 150 (CHANGE = 150) or down 150 (CHANGE = -150)
+hp_test_raise_earned_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { has_variable = hp_fav_earned }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_consort = {
+					limit = { has_variable = hp_fav_earned }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				ordered_consort = {
+					limit = { has_variable = hp_fav_earned }
+					order_by = var:favor
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_consort = {
+					limit = { has_variable = hp_fav_earned }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:selected_item ?= {
+			save_scope_value_as = {
+				name = hp_test_favor
+				value = {
+					value = var:favor
+					add = 150
+				}
+			}
+			hp_favor_set_shown_effect = { VALUE = scope:hp_test_favor }
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+hp_test_lower_earned_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { has_variable = hp_fav_earned }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_consort = {
+					limit = { has_variable = hp_fav_earned }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				ordered_consort = {
+					limit = { has_variable = hp_fav_earned }
+					order_by = var:favor
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_consort = {
+					limit = { has_variable = hp_fav_earned }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:selected_item ?= {
+			save_scope_value_as = {
+				name = hp_test_favor
+				value = {
+					value = var:favor
+					subtract = 150
+					min = 0
+				}
+			}
+			hp_favor_set_shown_effect = { VALUE = scope:hp_test_favor }
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a concubine: she gets a neglect condition now, whatever her favor
+hp_test_force_neglect_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_concubine = { has_variable = favor }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_concubine = {
+					limit = { has_variable = favor }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				ordered_concubine = {
+					limit = { has_variable = favor }
+					order_by = {
+						value = 0
+						subtract = var:favor
+					}
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_concubine = {
+					limit = { has_variable = favor }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		save_scope_as = harem_liege
+		scope:selected_item ?= {
+			hp_neglect_add_condition_effect = yes
+		}
+	}
+
+	ai_check_interval = 0
+}
+
+# Score this harem now as an AI harem is scored once a year (your consorts' earned favor is reset to their tier's middle)
+hp_test_ai_score_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		calyver_has_favor_harem_trigger = yes
+	}
+
+	effect = {
+		custom_tooltip = hp_test_ai_score_tt
+		hidden_effect = {
+			hp_favor_ai_score_harem_effect = yes
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a harem child: their care year is judged now, as on their birthday
+hp_test_care_year_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_child = { hp_is_harem_child_trigger = { LIEGE = root } }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		save_scope_as = hp_care_liege
+		scope:selected_item ?= {
+			add_character_flag = { # No death roll when judged from here
+				flag = hp_test_no_death
+				days = 1
+			}
+			calyver_child_care_year_effect = yes
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Run a plot pulse now: eligible consorts may start a plot within the month
+hp_test_plot_pulse_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		hp_favor_full_system_trigger = yes
+	}
+
+	effect = {
+		custom_tooltip = hp_test_plot_pulse_tt
+		trigger_event = hp_harem_plot.0001
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a consort: her favor moves to the middle of the next tier (Forgotten > Unfavored > Neutral > Favored > Beloved > Forgotten), buckets kept
+hp_test_set_consort_tier_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { has_variable = hp_fav_earned }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_consort = {
+					limit = { has_variable = hp_fav_earned }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				random_consort = {
+					limit = { has_variable = hp_fav_earned }
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_consort = {
+					limit = { has_variable = hp_fav_earned }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:selected_item ?= {
+			save_scope_value_as = {
+				name = hp_test_favor
+				value = {
+					value = hp_fav_tier_mid_forgotten
+					if = {
+						limit = { var:favor < unfavored_consort_lower_limit }
+						value = hp_fav_tier_mid_unfavored
+					}
+					else_if = {
+						limit = { var:favor < neutral_consort_lower_limit }
+						value = hp_fav_tier_mid_neutral
+					}
+					else_if = {
+						limit = { var:favor < favorite_consort_lower_limit }
+						value = hp_fav_tier_mid_favored
+					}
+					else_if = {
+						limit = { var:favor < beloved_consort_lower_limit }
+						value = hp_fav_tier_mid_beloved
+					}
+				}
+			}
+			hp_favor_set_shown_effect = { VALUE = scope:hp_test_favor }
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a consort: every bucket up to its cap (intimacy +60, gifts +150, events +192 in two adds of 96)
+hp_test_fill_buckets_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { has_variable = hp_fav_earned }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_consort = {
+					limit = { has_variable = hp_fav_earned }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				random_consort = {
+					limit = { has_variable = hp_fav_earned }
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_consort = {
+					limit = { has_variable = hp_fav_earned }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:selected_item ?= {
+			hp_favor_bucket_add_effect = { BUCKET = intimacy VALUE = 60 }
+			hp_favor_bucket_add_effect = { BUCKET = gifts VALUE = 150 }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = 96 }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = 96 }
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a consort: her events bucket goes down 192 (two losses of 96)
+hp_test_negative_events_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { has_variable = hp_fav_earned }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_consort = {
+					limit = { has_variable = hp_fav_earned }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				random_consort = {
+					limit = { has_variable = hp_fav_earned }
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_consort = {
+					limit = { has_variable = hp_fav_earned }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:selected_item ?= {
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = -96 }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = -96 }
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a harem child: a message with their care sums, level, conditions held and the chances that apply to them
+hp_test_dump_child_care_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_child = { hp_is_harem_child_trigger = { LIEGE = root } }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		save_scope_as = hp_care_liege
+		save_scope_as = hp_test_liege
+		scope:selected_item ?= {
+			save_scope_as = hp_test_child
+			hp_harem_child_mother_effect = { LIEGE = scope:actor }
+		}
+		send_interface_message = {
+			type = event_generic_neutral
+			title = hp_test_child_care_title
+			desc = hp_test_child_care_desc
+			left_icon = scope:hp_test_child
+		}
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a harem child: their care sums are set so the next judgement lands on the next level (Harsh > Hardship > Ordinary > Pampered > Over-pampered > Harsh)
+hp_test_force_care_level_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_child = { hp_is_harem_child_trigger = { LIEGE = root } }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:selected_item ?= {
+			if = {
+				limit = { NOT = { has_variable = hp_test_care_index } }
+				set_variable = {
+					name = hp_test_care_index
+					value = -1
+				}
+			}
+			change_variable = {
+				name = hp_test_care_index
+				add = 1
+			}
+			if = {
+				limit = { var:hp_test_care_index > 4 }
+				set_variable = {
+					name = hp_test_care_index
+					value = 0
+				}
+			}
+			set_variable = {
+				name = hp_care_need
+				value = 12
+			}
+			set_variable = {
+				name = hp_care_received
+				value = {
+					value = 2.4
+					if = {
+						limit = { var:hp_test_care_index = 1 }
+						value = 7.2
+					}
+					else_if = {
+						limit = { var:hp_test_care_index = 2 }
+						value = 14.4
+					}
+					else_if = {
+						limit = { var:hp_test_care_index = 3 }
+						value = 30
+					}
+					else_if = {
+						limit = { var:hp_test_care_index = 4 }
+						value = 48
+					}
+				}
+			}
+			set_variable = {
+				name = hp_care_bar
+				value = hp_care_bar_value
+			}
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a harem child: tries the next of the 32 conditions in turn (the cap of 3 and pairs still apply)
+hp_test_add_child_condition_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_child = { hp_is_harem_child_trigger = { LIEGE = root } }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { NOT = { has_variable = hp_test_cond_index } }
+			set_variable = {
+				name = hp_test_cond_index
+				value = 0
+			}
+		}
+		change_variable = {
+			name = hp_test_cond_index
+			add = 1
+		}
+		if = {
+			limit = { var:hp_test_cond_index > 32 }
+			set_variable = {
+				name = hp_test_cond_index
+				value = 1
+			}
+		}
+		custom_tooltip = hp_test_add_child_condition_tt
+		save_scope_as = hp_care_liege
+		scope:selected_item ?= {
+			hidden_effect = {
+				if = {
+					limit = { scope:actor.var:hp_test_cond_index = 1 }
+					hp_child_condition_add_effect = { CONDITION = underfed }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 2 }
+					hp_child_condition_add_effect = { CONDITION = malnourished }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 3 }
+					hp_child_condition_add_effect = { CONDITION = chills }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 4 }
+					hp_child_condition_add_effect = { CONDITION = fevers }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 5 }
+					hp_child_condition_add_effect = { CONDITION = teased }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 6 }
+					hp_child_condition_add_effect = { CONDITION = bullied }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 7 }
+					hp_child_condition_add_effect = { CONDITION = eavesdropper }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 8 }
+					hp_child_condition_add_effect = { CONDITION = shadow_eyed }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 9 }
+					hp_child_condition_add_effect = { CONDITION = toughened }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 10 }
+					hp_child_condition_add_effect = { CONDITION = scrapper }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 11 }
+					hp_child_condition_add_effect = { CONDITION = withdrawn }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 12 }
+					hp_child_condition_add_effect = { CONDITION = silent }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 13 }
+					hp_child_condition_add_effect = { CONDITION = envious }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 14 }
+					hp_child_condition_add_effect = { CONDITION = resentful }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 15 }
+					hp_child_condition_add_effect = { CONDITION = chores }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 16 }
+					hp_child_condition_add_effect = { CONDITION = drudgery }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 17 }
+					hp_child_condition_add_effect = { CONDITION = well_fed }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 18 }
+					hp_child_condition_add_effect = { CONDITION = overfed }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 19 }
+					hp_child_condition_add_effect = { CONDITION = tutored }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 20 }
+					hp_child_condition_add_effect = { CONDITION = tutors_dismissed }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 21 }
+					hp_child_condition_add_effect = { CONDITION = attended }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 22 }
+					hp_child_condition_add_effect = { CONDITION = sheltered }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 23 }
+					hp_child_condition_add_effect = { CONDITION = doted_upon }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 24 }
+					hp_child_condition_add_effect = { CONDITION = indulged }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 25 }
+					hp_child_condition_add_effect = { CONDITION = courtly_manners }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 26 }
+					hp_child_condition_add_effect = { CONDITION = haughty }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 27 }
+					hp_child_condition_add_effect = { CONDITION = arms_lessons }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 28 }
+					hp_child_condition_add_effect = { CONDITION = little_tyrant }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 29 }
+					hp_child_condition_add_effect = { CONDITION = books_scrolls }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 30 }
+					hp_child_condition_add_effect = { CONDITION = daydreamer }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 31 }
+					hp_child_condition_add_effect = { CONDITION = playmates }
+				}
+				else_if = {
+					limit = { scope:actor.var:hp_test_cond_index = 32 }
+					hp_child_condition_add_effect = { CONDITION = entitled }
+				}
+			}
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Pick a harem child: their coming of age (outcomes from the conditions held, rising above it) runs now, without ageing them
+hp_test_coming_of_age_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_child = { hp_is_harem_child_trigger = { LIEGE = root } }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_child = {
+					limit = { hp_is_harem_child_trigger = { LIEGE = scope:actor } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:selected_item ?= {
+			calyver_child_care_coming_of_age_effect = yes
+		}
+		calyver_refresh_open_harem_window_effect = yes
+	}
+
+	ai_check_interval = 0
+}
+
+# Every plot that resolves takes the next forced outcome (succeeded unnoticed > succeeded and caught > failed and caught > failed unnoticed > random again)
+hp_test_plot_outcome_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		hp_favor_full_system_trigger = yes
+	}
+
+	effect = {
+		if = {
+			limit = { NOT = { has_variable = hp_test_plot_outcome } }
+			set_variable = {
+				name = hp_test_plot_outcome
+				value = 1
+			}
+		}
+		else_if = {
+			limit = { var:hp_test_plot_outcome >= 4 }
+			remove_variable = hp_test_plot_outcome
+		}
+		else = {
+			change_variable = {
+				name = hp_test_plot_outcome
+				add = 1
+			}
+		}
+		custom_tooltip = hp_test_plot_outcome_tt
+	}
+
+	ai_check_interval = 0
+}
+
+# The yearly discovery of old plots runs now, sure to find any it can
+hp_test_plot_discovery_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		hp_favor_full_system_trigger = yes
+	}
+
+	effect = {
+		custom_tooltip = hp_test_plot_discovery_tt
+		hidden_effect = {
+			set_variable = {
+				name = hp_test_force_discovery
+				days = 2
+			}
+			trigger_event = hp_harem_plot.0100
+		}
+	}
+
+	ai_check_interval = 0
+}
+
+# Mothers take up their harem children as wards now, as on the yearly pass
+hp_test_guardianship_refill_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { has_variable = favor }
+	}
+
+	effect = {
+		custom_tooltip = hp_test_guardianship_refill_tt
+		hidden_effect = {
+			trigger_event = { on_action = hp_guardianship_yearly }
+		}
+	}
+
+	ai_check_interval = 0
+}

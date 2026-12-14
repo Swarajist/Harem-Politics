@@ -741,7 +741,8 @@ boost_favor_consort_interaction = {
 
 	on_accept = {
 		scope:recipient = {
-			calyver_favor_minor_gain_effect = yes
+			# Her claim on the harem's pot counts half again and is paid first (hp_favor_source_values.txt)
+			custom_tooltip = hp_favor_boost_claim_tt
 			add_character_modifier = {
 				modifier = favor_boost_modifier
 				years = 3

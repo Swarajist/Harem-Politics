@@ -1,0 +1,423 @@
+﻿namespace = hp_harem_plot
+
+## Harem Politics: hidden plots in the harem (hp_harem_plot_effects.txt, spec section 16) ##
+
+### Twice a year: who starts a plot (root = a player ruler) ###
+hp_harem_plot.0001 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		hp_favor_full_system_trigger = yes
+	}
+
+	immediate = {
+		save_scope_as = harem_liege
+		every_consort = {
+			limit = { hp_plot_can_plot_trigger = { LIEGE = root } }
+			random = {
+				chance = hp_plot_start_chance_value
+				set_variable = {
+					name = hp_plot_active
+					value = yes
+					days = 150
+				}
+				set_variable = {
+					name = hp_plot_liege
+					value = root
+					days = 150
+				}
+				trigger_event = {
+					id = hp_harem_plot.0010
+					days = { 1 30 }
+				}
+			}
+		}
+	}
+}
+
+### She picks her victim and her deed (root = the plotter) ###
+hp_harem_plot.0010 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		has_variable = hp_plot_active
+		exists = var:hp_plot_liege
+	}
+
+	immediate = {
+		var:hp_plot_liege = { save_scope_as = harem_liege }
+		if = {
+			limit = { hp_plot_can_carry_out_trigger = { LIEGE = scope:harem_liege } }
+			hp_plot_choose_effect = yes
+		}
+		if = {
+			limit = {
+				has_variable = hp_plot_kind
+				exists = var:hp_plot_target
+			}
+			trigger_event = {
+				id = hp_harem_plot.0020
+				days = { 20 90 }
+			}
+		}
+		else = {
+			hp_plot_end_effect = yes
+		}
+	}
+}
+
+### The deed (root = the plotter) ###
+hp_harem_plot.0020 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		exists = var:hp_plot_liege
+	}
+
+	immediate = {
+		var:hp_plot_liege = { save_scope_as = harem_liege }
+		if = {
+			limit = {
+				exists = var:hp_plot_target
+				exists = var:hp_plot_kind
+			}
+			var:hp_plot_target = { save_scope_as = hp_plot_victim }
+			save_scope_value_as = {
+				name = hp_plot_kind
+				value = var:hp_plot_kind
+			}
+		}
+		# The deed is weighed again as things stand now (hp_plot_target_still_valid_trigger); if it no longer fits, the
+		# plot ends quietly
+		if = {
+			limit = {
+				exists = scope:hp_plot_kind
+				scope:hp_plot_kind = flag:murder_child
+			}
+			hp_plot_cache_own_place_effect = yes
+		}
+		if = {
+			limit = {
+				exists = scope:hp_plot_kind
+				is_imprisoned = no
+				hp_plot_can_carry_out_trigger = { LIEGE = scope:harem_liege }
+				hp_plot_target_still_valid_trigger = yes
+			}
+			hp_plot_resolve_effect = yes
+		}
+		hp_plot_end_effect = yes
+	}
+}
+
+### Once a year: old plots may come to light (root = a player ruler) ###
+hp_harem_plot.0100 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_ai = no
+	}
+
+	immediate = {
+		save_scope_as = harem_liege
+		every_consort = {
+			limit = {
+				any_secret = { hp_plot_secret_of_trigger = { LIEGE = root } }
+			}
+			trigger_event = hp_harem_plot.0110
+		}
+	}
+}
+
+# Root = a consort with an old plot
+hp_harem_plot.0110 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		exists = scope:harem_liege
+	}
+
+	immediate = {
+		hp_plot_yearly_discovery_effect = yes
+	}
+}
+
+### A plot uncovered: the ruler judges her (root = the ruler) ###
+# Scopes: hp_plot_blamed, hp_plot_victim, hp_plot_guard, hp_plot_kind, hp_plot_catcher (if any), hp_plot_later (if
+# exposed long after)
+hp_harem_plot.0101 = {
+	type = character_event
+	title = hp_harem_plot.0101.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:hp_plot_later
+					exists = scope:hp_plot_catcher
+					NOT = { scope:hp_plot_catcher = root }
+				}
+				desc = hp_harem_plot.0101.desc_later
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_plot_later }
+				desc = hp_harem_plot.0101.desc_later_self
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:hp_plot_catcher
+					NOT = { scope:hp_plot_catcher = root }
+				}
+				desc = hp_harem_plot.0101.desc_caught
+			}
+			desc = hp_harem_plot.0101.desc_caught_self
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:starve_nursery }
+				desc = hp_harem_plot.0101.deed_starve_nursery
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:bitter_milk }
+				desc = hp_harem_plot.0101.deed_bitter_milk
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:bribe_tutor }
+				desc = hp_harem_plot.0101.deed_bribe_tutor
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:turn_nurses }
+				desc = hp_harem_plot.0101.deed_turn_nurses
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:encourage_bully }
+				desc = hp_harem_plot.0101.deed_encourage_bully
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:poison_tongue }
+				desc = hp_harem_plot.0101.deed_poison_tongue
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:sow_discord }
+				desc = hp_harem_plot.0101.deed_sow_discord
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:garden_accident }
+				desc = hp_harem_plot.0101.deed_garden_accident
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:murder_child }
+				desc = hp_harem_plot.0101.deed_murder_child
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:whispers }
+				desc = hp_harem_plot.0101.deed_whispers
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:ruined_gown }
+				desc = hp_harem_plot.0101.deed_ruined_gown
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:turn_maids }
+				desc = hp_harem_plot.0101.deed_turn_maids
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:steal_jewels }
+				desc = hp_harem_plot.0101.deed_steal_jewels
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:tainted_dish }
+				desc = hp_harem_plot.0101.deed_tainted_dish
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:barren_herbs }
+				desc = hp_harem_plot.0101.deed_barren_herbs
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:lure_away }
+				desc = hp_harem_plot.0101.deed_lure_away
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:accuse_infidelity }
+				desc = hp_harem_plot.0101.deed_accuse_infidelity
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:frame_theft }
+				desc = hp_harem_plot.0101.deed_frame_theft
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:provoke }
+				desc = hp_harem_plot.0101.deed_provoke
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:expose_secret }
+				desc = hp_harem_plot.0101.deed_expose_secret
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:bitter_herbs }
+				desc = hp_harem_plot.0101.deed_bitter_herbs
+			}
+			triggered_desc = {
+				trigger = { scope:hp_plot_kind = flag:murder_mother }
+				desc = hp_harem_plot.0101.deed_murder_mother
+			}
+			desc = hp_harem_plot.0101.deed_generic
+		}
+		desc = hp_harem_plot.0101.desc_end
+	}
+	theme = intrigue
+	left_portrait = {
+		character = scope:hp_plot_blamed
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:hp_plot_guard
+		animation = rage
+	}
+	lower_right_portrait = {
+		character = scope:hp_plot_catcher
+		trigger = {
+			exists = scope:hp_plot_catcher
+			NOT = { scope:hp_plot_catcher = root }
+			NOT = { scope:hp_plot_catcher = scope:hp_plot_guard }
+		}
+	}
+
+	trigger = {
+		exists = scope:hp_plot_blamed
+		scope:hp_plot_blamed = { is_alive = yes }
+	}
+
+	option = { # Throw her in the dungeon
+		name = hp_harem_plot.0101.a
+		trigger = {
+			scope:hp_plot_blamed = {
+				is_imprisoned = no
+				is_courtier_of = root
+			}
+		}
+		rightfully_imprison_character_effect = {
+			TARGET = scope:hp_plot_blamed
+			IMPRISONER = root
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = { # Strip her of your favor
+		name = hp_harem_plot.0101.b
+		scope:hp_plot_blamed = {
+			if = {
+				limit = { has_variable = favor }
+				calyver_favor_big_loss_effect = yes
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = { # Pardon her
+		name = hp_harem_plot.0101.c
+		scope:hp_plot_blamed = {
+			add_opinion = {
+				target = root
+				modifier = hp_plot_pardoned_opinion
+			}
+		}
+		scope:hp_plot_guard = {
+			if = {
+				limit = {
+					is_alive = yes
+					NOT = { this = scope:hp_plot_blamed }
+				}
+				add_opinion = {
+					target = root
+					modifier = hp_plot_pardoned_culprit_opinion
+				}
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+### Frame for Theft: the jewels turn up in her rooms (root = the ruler, scope:hp_plot_victim the accused) ###
+hp_harem_plot.0102 = {
+	type = character_event
+	title = hp_harem_plot.0102.t
+	desc = hp_harem_plot.0102.desc
+	theme = intrigue
+	left_portrait = {
+		character = scope:hp_plot_victim
+		animation = worry
+	}
+
+	trigger = {
+		exists = scope:hp_plot_victim
+		scope:hp_plot_victim = {
+			is_alive = yes
+			is_imprisoned = no
+			is_courtier_of = root
+		}
+	}
+
+	option = { # A season in confinement
+		name = hp_harem_plot.0102.a
+		rightfully_imprison_character_effect = {
+			TARGET = scope:hp_plot_victim
+			IMPRISONER = root
+		}
+		scope:hp_plot_victim = {
+			set_variable = {
+				name = hp_plot_short_prison
+				value = yes
+				days = 120
+			}
+		}
+		custom_tooltip = hp_harem_plot.0102.a.tt
+		hidden_effect = {
+			trigger_event = {
+				id = hp_harem_plot.0103
+				days = 90
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = { # Nothing is proven
+		name = hp_harem_plot.0102.b
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# Her season ends (root = the ruler)
+hp_harem_plot.0103 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		scope:hp_plot_victim ?= {
+			if = {
+				limit = {
+					has_variable = hp_plot_short_prison
+					is_imprisoned_by = root
+				}
+				release_from_prison = yes
+			}
+			if = {
+				limit = { has_variable = hp_plot_short_prison }
+				remove_variable = hp_plot_short_prison
+			}
+		}
+	}
+}

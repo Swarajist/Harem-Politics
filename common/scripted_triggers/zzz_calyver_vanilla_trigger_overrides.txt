@@ -1,6 +1,6 @@
 ﻿# Harem Politics: vanilla scripted trigger overrides (by key). Copied from 1.21.1; changes are marked "Harem Politics".
 
-# 00_scripted_triggers.txt: concubines cannot be granted titles
+# 00_scripted_triggers.txt: concubines and young harem children cannot be granted titles
 can_be_granted_titles_by = { #This is set up with trigger-ifs to allow for nice tooltip printouts in grant title interaction
 	save_temporary_scope_as = title_grantee
 	# Harem Politics: a concubine holds no land
@@ -10,6 +10,11 @@ can_be_granted_titles_by = { #This is set up with trigger-ifs to allow for nice 
 			has_trait = hp_concubine
 			has_trait = hp_concubine_elevated
 		}
+	}
+	# Harem Politics: a young harem child stays in the harem (Titles for Harem Children rule)
+	custom_tooltip = {
+		text = hp_harem_child_cannot_hold_land
+		NOT = { hp_harem_child_title_blocked_trigger = { RULER = $RULER$ } }
 	}
 	#Gender check
 	trigger_if = {
@@ -79,5 +84,15 @@ can_be_granted_titles_by = { #This is set up with trigger-ifs to allow for nice 
 	}
 	trigger_else = {
 		always = yes
+	}
+}
+
+# 00_interaction_triggers.txt: Remove Guardian is greyed out for a harem child whose guardian is their mother
+remove_guardian_interaction_available_ward_trigger = {
+	#is_imprisoned = no
+	# Harem Politics: a harem child stays with their mother
+	custom_tooltip = {
+		text = hp_harem_handles_education_tt
+		NOT = { hp_harem_mother_guardian_trigger = yes }
 	}
 }

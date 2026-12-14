@@ -1,0 +1,105 @@
+﻿## Harem Politics: Shower with Gifts (docs/favor-redesign-spec.md section 7) ##
+# Gold spent on one consort, straight into her Gifts bucket. Modest costs a month of income, Generous three, Lavish six
+# (at least 10, 25 and 50 gold); she values them +25, +60 and +120 favor, more if Greedy, less if Content or Humble, and
+# half if she had gifts in the last six months.
+
+hp_shower_with_gifts_interaction = {
+	category = interaction_category_friendly
+	desc = hp_shower_with_gifts_interaction_desc
+	icon = icon_gold
+
+	auto_accept = yes
+	ai_will_do = 0
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		scope:recipient = {
+			is_consort_of = scope:actor
+			has_variable = favor
+			is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:actor }
+		}
+		scope:actor = { hp_favor_full_system_trigger = yes }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = { is_imprisoned = no }
+		scope:actor.gold >= hp_gift_cost_modest
+	}
+
+	send_options_exclusive = yes
+	send_option = {
+		flag = hp_gift_modest
+		localization = hp_gift_modest
+	}
+	send_option = {
+		flag = hp_gift_generous
+		localization = hp_gift_generous
+		is_valid = {
+			scope:actor.gold >= hp_gift_cost_generous
+		}
+	}
+	send_option = {
+		flag = hp_gift_lavish
+		localization = hp_gift_lavish
+		is_valid = {
+			scope:actor.gold >= hp_gift_cost_lavish
+		}
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = { scope:hp_gift_lavish ?= yes }
+				value = hp_gift_cost_lavish
+			}
+			else_if = {
+				limit = { scope:hp_gift_generous ?= yes }
+				value = hp_gift_cost_generous
+			}
+			else = {
+				value = hp_gift_cost_modest
+			}
+		}
+	}
+
+	on_accept = {
+		scope:recipient = {
+			save_scope_value_as = {
+				name = hp_gift_favor
+				value = {
+					value = 25
+					if = {
+						limit = { scope:hp_gift_lavish ?= yes }
+						value = 120
+					}
+					else_if = {
+						limit = { scope:hp_gift_generous ?= yes }
+						value = 60
+					}
+					multiply = hp_gift_taste_value
+					if = {
+						limit = { has_character_flag = hp_gifted_recently }
+						multiply = 0.5
+					}
+				}
+			}
+			custom_tooltip = hp_gift_favor_tt
+			hidden_effect = {
+				hp_favor_bucket_add_effect = { BUCKET = gifts VALUE = scope:hp_gift_favor }
+				add_character_flag = {
+					flag = hp_gifted_recently
+					months = 6
+				}
+			}
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 10
+			}
+		}
+		scope:actor = {
+			calyver_refresh_open_harem_window_effect = yes
+		}
+	}
+}

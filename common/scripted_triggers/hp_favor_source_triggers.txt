@@ -1,0 +1,133 @@
+﻿## Harem Politics: the favor sources (docs/favor-redesign-spec.md) ##
+
+# Root = a character. A child the harem raises: a living minor of LIEGE at LIEGE's court whose other parent is an
+# active member of LIEGE's harem under the favor system.
+hp_is_harem_child_trigger = {
+	is_alive = yes
+	is_adult = no
+	is_child_of = $LIEGE$
+	is_courtier_of = $LIEGE$
+	any_parent = {
+		NOT = { this = $LIEGE$ }
+		is_consort_of = $LIEGE$
+		has_variable = favor
+		is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+	}
+}
+
+# Root = a ruler. Their harem runs the full favor system (money, claims, buckets): a player's. AI harems are scored
+# once a year instead (hp_favor_ai_score_harem_effect).
+hp_favor_full_system_trigger = {
+	is_ai = no
+	calyver_has_favor_harem_trigger = yes
+}
+
+# Root = a consort. How she treats what she wins for her children (hp_mother_type_value)
+hp_mother_is_kingmaker_trigger = {
+	has_trait = ambitious
+	any_child = {
+		is_alive = yes
+		is_adult = no
+		is_female = no
+		is_child_of = scope:harem_liege
+		NOT = { has_trait = disinherited }
+		character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
+	}
+}
+hp_mother_is_neglectful_trigger = {
+	OR = {
+		has_trait = callous
+		has_trait = sadistic
+	}
+}
+hp_mother_is_self_serving_trigger = {
+	OR = {
+		has_trait = ambitious
+		has_trait = greedy
+		has_trait = arrogant
+	}
+}
+hp_mother_is_nurturing_trigger = {
+	OR = {
+		has_trait = compassionate
+		has_trait = generous
+		has_trait = humble
+		has_trait = honest
+	}
+}
+
+# Root = a consort of scope:harem_liege. Her claim is paid first when the pot runs short: Boost Favor
+hp_favor_boosted_trigger = {
+	has_character_modifier = favor_boost_modifier
+}
+
+# Root = a consort of scope:harem_liege. Favored or Beloved: the children's part of her claim is pressed harder and
+# paid first
+hp_favor_top_tier_trigger = {
+	has_variable = favor
+	var:favor >= favorite_consort_lower_limit
+}
+
+# Root = a consort of scope:harem_liege. Claim points: a flaw counts unless he shares it
+hp_claim_flaw_trigger = {
+	has_trait = $TRAIT$
+	scope:harem_liege = {
+		NOT = { has_trait = $TRAIT$ }
+	}
+}
+# Root = a consort of scope:harem_liege. A trait they share
+hp_claim_shared_trait_trigger = {
+	has_trait = $TRAIT$
+	scope:harem_liege = { has_trait = $TRAIT$ }
+}
+# Root = a consort of scope:harem_liege. Her trait HERS grates on his HIS
+hp_claim_disliked_trait_trigger = {
+	has_trait = $HERS$
+	scope:harem_liege = { has_trait = $HIS$ }
+}
+# Root = one of the harem's authorities. A friend (or more) to CONSORT, or holding a hook on her, and hostile to neither
+# her nor their keeper
+hp_favor_backs_trigger = {
+	OR = {
+		has_relation_friend = $CONSORT$
+		has_relation_best_friend = $CONSORT$
+		has_relation_lover = $CONSORT$
+		has_relation_soulmate = $CONSORT$
+		has_hook = $CONSORT$
+	}
+	NOR = {
+		has_relation_rival = $CONSORT$
+		has_relation_nemesis = $CONSORT$
+		has_relation_rival = scope:harem_liege
+		has_relation_nemesis = scope:harem_liege
+	}
+}
+
+# Root = a concubine of scope:harem_liege. Out of favor enough to suffer neglect (spec section 10)
+hp_neglect_applies_trigger = {
+	is_concubine_of = scope:harem_liege
+	has_variable = favor
+	var:favor < neutral_consort_lower_limit
+	is_imprisoned = no
+}
+
+# Root = a consort of scope:harem_liege. One who may resent a rival raised high (hp_favor_jealousy_effect); as the old
+# update's consort_favor_valid_harem_consort, which lived in its event file
+hp_favor_valid_jealous_consort_trigger = {
+	NOR = {
+		has_opinion_modifier = {
+			modifier = forced_me_concubine_marriage_opinion
+			target = scope:harem_liege
+		}
+		has_relation_rival = scope:harem_liege
+		has_relation_nemesis = scope:harem_liege
+	}
+	hp_accepts_harems = yes
+	is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege }
+}
+
+# Root = a child of the mother being paid (scope:hp_fav_mother). Marked as a harem child in this update
+hp_fav_marked_kid_trigger = {
+	has_variable = hp_fav_hkid
+	var:hp_fav_hkid = scope:harem_liege
+}

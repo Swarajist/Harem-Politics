@@ -182,3 +182,35 @@ calyver_child_mortality = {
 	calyver_child_mortality_very_high = {
 	}
 }
+
+# Harem Politics: who raises the children of a harem. Their mothers are their guardians and set their focus, unless Vanilla
+calyver_harem_education = {
+	categories = {
+		harem_politics
+	}
+
+	default = calyver_harem_education_harem
+	calyver_harem_education_harem = {
+	}
+	calyver_harem_education_heir = {
+	}
+	calyver_harem_education_father_focus = {
+	}
+	calyver_harem_education_vanilla = {
+	}
+}
+
+# Harem Politics: from what age a ruler may grant titles to a child of their harem (inherited titles are unaffected)
+calyver_harem_child_titles = {
+	categories = {
+		harem_politics
+	}
+
+	default = calyver_harem_child_titles_13
+	calyver_harem_child_titles_13 = {
+	}
+	calyver_harem_child_titles_16 = {
+	}
+	calyver_harem_child_titles_allowed = {
+	}
+}

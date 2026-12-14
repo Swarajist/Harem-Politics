@@ -1,0 +1,279 @@
+﻿## Harem Politics: hidden plots in the harem (hp_harem_plot_effects.txt, spec section 16) ##
+
+# Root = a consort. She has the temper or the skill to plot: strong intrigue, or Deceitful, Ambitious, Callous or
+# Schemer. The kind-hearted plot only when bitter or mocked.
+hp_plot_schemer_trigger = {
+	OR = {
+		has_trait = deceitful
+		has_trait = ambitious
+		has_trait = callous
+		has_trait = schemer
+		intrigue >= 12
+		AND = {
+			intrigue >= 8
+			intrigue >= diplomacy
+			intrigue >= martial
+			intrigue >= stewardship
+			intrigue >= learning
+		}
+	}
+	trigger_if = {
+		limit = {
+			OR = {
+				has_trait = compassionate
+				has_trait = honest
+			}
+		}
+		OR = {
+			has_character_modifier = hp_neglect_bitter_modifier
+			has_character_modifier = hp_neglect_mocked_modifier
+		}
+	}
+}
+
+# Root = a consort of LIEGE. She is free to plot now (no plot running, no cooldown)
+hp_plot_can_plot_trigger = {
+	is_consort_of = $LIEGE$
+	is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+	has_variable = favor
+	is_adult = yes
+	is_incapable = no
+	NOT = { has_variable = hp_plot_active }
+	NOT = { has_variable = hp_plot_cooldown }
+	hp_plot_schemer_trigger = yes
+}
+
+# Root = a consort of LIEGE. Still in the harem and able to carry a plot through
+hp_plot_can_carry_out_trigger = {
+	is_alive = yes
+	is_consort_of = $LIEGE$
+	is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+	is_incapable = no
+	$LIEGE$ = {
+		is_alive = yes
+		is_ai = no
+	}
+}
+
+# Root = a consort. She has a living child by LIEGE
+hp_plot_has_child_with_trigger = {
+	any_child = { is_child_of = $LIEGE$ }
+}
+
+# Root = a child of LIEGE. Another mother's harem child, fair game for PLOTTER
+hp_plot_child_target_trigger = {
+	hp_is_harem_child_trigger = { LIEGE = $LIEGE$ }
+	NOT = { is_child_of = $PLOTTER$ }
+}
+
+# Root = a consort of LIEGE. A rival PLOTTER might strike at: a mother, pregnant, high in favor, or her rival
+hp_plot_mother_target_trigger = {
+	NOT = { this = $PLOTTER$ }
+	is_consort_of = $LIEGE$
+	is_courtier_of = $LIEGE$
+	is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+	has_variable = favor
+	OR = {
+		any_child = { is_child_of = $LIEGE$ }
+		is_pregnant = yes
+		var:favor >= favorite_consort_lower_limit
+		has_relation_rival = $PLOTTER$
+	}
+}
+
+# Root = a character, scope:hp_plot_succ_title saved (hp_plot_cache_own_place_effect). In that title's line
+hp_plot_in_line_trigger = {
+	save_temporary_scope_as = hp_plot_line_check
+	scope:hp_plot_succ_title = {
+		any_title_heir = { this = scope:hp_plot_line_check }
+	}
+}
+
+# Root = a child of LIEGE, after hp_plot_cache_own_place_effect for the plotter. In line for LIEGE's primary title
+# ahead of every child the plotter has by LIEGE (local_var:hp_plot_own_place, her best place, unset if none in line)
+hp_plot_child_ahead_trigger = {
+	exists = scope:hp_plot_succ_title
+	character_gender_can_inherit_from_trigger = { CHARACTER = $LIEGE$ }
+	hp_plot_in_line_trigger = yes
+	trigger_if = {
+		limit = { exists = local_var:hp_plot_own_place }
+		save_temporary_scope_as = hp_plot_ahead_child
+		"scope:hp_plot_succ_title.place_in_line_of_succession(scope:hp_plot_ahead_child)" < local_var:hp_plot_own_place
+	}
+}
+
+# Root = a consort of LIEGE. The highest in favor in the harem, PLOTTER aside
+hp_plot_top_rival_trigger = {
+	has_variable = favor
+	save_temporary_scope_as = hp_plot_top_rival
+	NOT = {
+		$LIEGE$ = {
+			any_consort = {
+				NOR = {
+					this = scope:hp_plot_top_rival
+					this = $PLOTTER$
+				}
+				has_variable = favor
+				is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+				var:favor > scope:hp_plot_top_rival.var:favor
+			}
+		}
+	}
+}
+
+# Root = a consort. Only the callous and ambitious will murder
+hp_plot_murderer_trigger = {
+	has_trait = callous
+	has_trait = ambitious
+}
+
+# Root = a consort. Sly enough to lay the blame on another
+hp_plot_can_frame_trigger = {
+	OR = {
+		has_trait = deceitful
+		has_trait = schemer
+		intrigue >= 12
+	}
+}
+
+# Root = a consort of LIEGE. Someone the blame could be laid on: another active consort, not the victim or the mother
+hp_plot_scapegoat_trigger = {
+	NOR = {
+		this = $PLOTTER$
+		this = $VICTIM$
+		this = $GUARD$
+	}
+	is_consort_of = $LIEGE$
+	is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+	has_variable = favor
+}
+
+# Root = a child at LIEGE's court. Could be set on VICTIM as a bully (not one of MOTHER's own)
+hp_plot_bully_candidate_trigger = {
+	is_courtier_of = $LIEGE$
+	is_adult = no
+	age >= 4
+	NOT = { this = $VICTIM$ }
+	NOT = { is_child_of = $MOTHER$ }
+	$VICTIM$ = { can_set_relation_bully_trigger = { CHARACTER = prev } }
+}
+
+# Root = a child of LIEGE. A half-sibling of VICTIM (not MOTHER's) to be turned against them
+hp_plot_sibling_candidate_trigger = {
+	is_alive = yes
+	is_courtier_of = $LIEGE$
+	age >= 4
+	age < 30
+	NOT = { this = $VICTIM$ }
+	NOT = { is_child_of = $MOTHER$ }
+	NOT = { has_relation_rival = $VICTIM$ }
+	NOT = {
+		has_opinion_modifier = {
+			target = $VICTIM$
+			modifier = hp_plot_sow_discord_opinion
+		}
+	}
+}
+
+# Root = a secret held by a plot's victim. One Expose a Secret may bring before LIEGE: a real vanilla secret he does
+# not know yet, never one of this mod's plot secrets (hp_secret_harem_plot, or a murder done as a plot)
+hp_plot_exposable_secret_trigger = {
+	NOT = { is_known_by = $LIEGE$ }
+	NOT = { exists = var:hp_plot_liege }
+	OR = {
+		secret_type = secret_disputed_heritage
+		secret_type = secret_unmarried_illegitimate_child
+		secret_type = secret_deviant
+		secret_type = secret_homosexual
+		secret_type = secret_murder_attempt
+		secret_type = secret_cannibal
+		secret_type = secret_lover
+		secret_type = secret_murder
+		secret_type = secret_non_believer
+		secret_type = secret_incest
+		secret_type = secret_witch
+		secret_type = secret_crypto_religionist
+		secret_type = secret_embezzler
+		secret_type = secret_coup_plotter
+		secret_type = secret_raid_estate
+		secret_type = secret_forbidden_personal_tenet
+		secret_type = secret_dealbreaker
+		secret_type = secret_spy
+		secret_type = secret_siphoned_treasury
+		secret_type = secret_request_incursion
+		secret_type = secret_exam_cheater
+	}
+}
+
+# Root = the plotter, scope:hp_plot_victim and scope:hp_plot_kind saved (for murder_child, after
+# hp_plot_cache_own_place_effect). The target can still be struck, and the chosen deed still fits: the plot waited a
+# month or three, and the harem may have changed meanwhile
+hp_plot_target_still_valid_trigger = {
+	exists = scope:hp_plot_victim
+	trigger_if = {
+		limit = { has_variable = hp_plot_vs_child }
+		scope:hp_plot_victim = {
+			hp_plot_child_target_trigger = {
+				LIEGE = scope:harem_liege
+				PLOTTER = root
+			}
+		}
+	}
+	trigger_else = {
+		scope:hp_plot_victim = {
+			is_alive = yes
+			is_consort_of = scope:harem_liege
+			is_courtier_of = scope:harem_liege
+			is_imprisoned = no
+		}
+	}
+	trigger_if = {
+		limit = { scope:hp_plot_kind = flag:bitter_herbs }
+		scope:hp_plot_victim = { is_pregnant = yes }
+	}
+	# Her own child may have moved ahead of the victim meanwhile
+	trigger_if = {
+		limit = { scope:hp_plot_kind = flag:murder_child }
+		scope:hp_plot_victim = {
+			hp_plot_child_ahead_trigger = { LIEGE = scope:harem_liege }
+		}
+	}
+	# Another may have risen above her in favor
+	trigger_if = {
+		limit = { scope:hp_plot_kind = flag:murder_mother }
+		scope:hp_plot_victim = {
+			hp_plot_top_rival_trigger = {
+				LIEGE = scope:harem_liege
+				PLOTTER = root
+			}
+		}
+	}
+	trigger_if = {
+		limit = { scope:hp_plot_kind = flag:expose_secret }
+		scope:hp_plot_victim = {
+			any_secret = { hp_plot_exposable_secret_trigger = { LIEGE = scope:harem_liege } }
+		}
+	}
+	# Already without her maids, or already with child: nothing left to do
+	trigger_if = {
+		limit = { scope:hp_plot_kind = flag:turn_maids }
+		scope:hp_plot_victim = { NOT = { has_character_modifier = hp_neglect_unattended_modifier } }
+	}
+	trigger_if = {
+		limit = { scope:hp_plot_kind = flag:barren_herbs }
+		scope:hp_plot_victim = {
+			is_pregnant = no
+			NOT = { has_character_modifier = hp_plot_barren_herbs_modifier }
+		}
+	}
+}
+
+# Root = a secret. One of this mod's harem plots, run in LIEGE's harem (a plot secret, or a murder done as a plot)
+hp_plot_secret_of_trigger = {
+	OR = {
+		secret_type = hp_secret_harem_plot
+		secret_type = secret_murder
+	}
+	exists = var:hp_plot_liege
+	var:hp_plot_liege = $LIEGE$
+}

@@ -1,84 +1,145 @@
-﻿## Harem Politics: the upbringing of a player's children (calyver_child_care_effects.txt) ##
+﻿## Harem Politics: the upbringing of harem children (calyver_child_care_effects.txt) ##
 
-# Root = a child of scope:hp_care_keeper (a player ruler) at their court; scope:hp_care_mother = the child's other parent,
-# if one of the keeper's consorts with favor. How well the child is cared for this year, 0 to 100:
-# the other parent's favor sets it, and the household spending raises or lowers it.
-calyver_child_care_value = {
-	value = 40 # a parent outside the harem, or none
+# Care levels, kept on the child as var:hp_care_level
+hp_care_level_harsh = 0
+hp_care_level_hardship = 1
+hp_care_level_ordinary = 2
+hp_care_level_pampered = 3
+hp_care_level_overpampered = 4
+
+# A player harem's care-year: what the child received against what they needed (received / need)
+hp_care_ratio_overpampered = 3.5
+hp_care_ratio_pampered = 2.0
+hp_care_ratio_hardship = 0.75
+hp_care_ratio_harsh = 0.4
+
+# Root = a harem child of a player ruler, with var:hp_care_received and var:hp_care_need (need above 0).
+# The care level the year earned.
+hp_care_player_level_value = {
+	value = hp_care_level_ordinary
 	if = {
-		limit = {
-			exists = scope:hp_care_mother
-			scope:hp_care_mother = { has_variable = favor }
-		}
-		if = {
-			limit = { scope:hp_care_mother.var:favor >= beloved_consort_lower_limit }
-			value = 85
-		}
-		else_if = {
-			limit = { scope:hp_care_mother.var:favor >= favorite_consort_lower_limit }
-			value = 70
-		}
-		else_if = {
-			limit = { scope:hp_care_mother.var:favor >= neutral_consort_lower_limit }
-			value = 50
-		}
-		else_if = {
-			limit = { scope:hp_care_mother.var:favor >= unfavored_consort_lower_limit }
-			value = 30
-		}
-		else = {
-			value = 15
-		}
-	}
-	if = {
-		limit = { scope:hp_care_keeper = { calyver_harem_spending_level = 0 } }
-		add = -10
+		limit = { var:hp_care_received >= { value = var:hp_care_need multiply = hp_care_ratio_overpampered } }
+		value = hp_care_level_overpampered
 	}
 	else_if = {
-		limit = { scope:hp_care_keeper = { calyver_harem_spending_level = 1 } }
-		add = -5
+		limit = { var:hp_care_received >= { value = var:hp_care_need multiply = hp_care_ratio_pampered } }
+		value = hp_care_level_pampered
 	}
 	else_if = {
-		limit = { scope:hp_care_keeper = { calyver_harem_spending_level = 2 } }
-		add = 5
+		limit = { var:hp_care_received < { value = var:hp_care_need multiply = hp_care_ratio_harsh } }
+		value = hp_care_level_harsh
 	}
 	else_if = {
-		limit = { scope:hp_care_keeper = { calyver_harem_spending_level = 3 } }
-		add = 15
+		limit = { var:hp_care_received < { value = var:hp_care_need multiply = hp_care_ratio_hardship } }
+		value = hp_care_level_hardship
 	}
-	min = 0
-	max = 100
 }
 
-# Care at or above this is a pampered year; at or above the second, an over-pampered one (a Beloved mother and money)
-calyver_child_care_pampered = 70
-calyver_child_care_spoiled = 90
-# Care at or below this is a year of hardship; at or below the second, a harsh one
-calyver_child_care_hardship = 35
-calyver_child_care_harsh = 20
+# Root = a harem child of an AI ruler (or one the engine hasn't reached yet); scope:hp_child_mother = their mother.
+# The old mapping from her tier: care scores Beloved 85, Favored 70, Neutral 50, Unfavored 30, Forgotten 15, read on
+# the old thresholds (Pampered from 70, Spoiled from 90, Hard from 35 down, Harsh from 20 down). Beloved and Favored
+# are both Pampered; an AI harem never over-pampers.
+hp_care_ai_level_value = {
+	value = hp_care_level_ordinary
+	if = {
+		limit = { scope:hp_child_mother.var:favor >= favorite_consort_lower_limit }
+		value = hp_care_level_pampered
+	}
+	else_if = {
+		limit = { scope:hp_child_mother.var:favor >= neutral_consort_lower_limit }
+		value = hp_care_level_ordinary
+	}
+	else_if = {
+		limit = { scope:hp_child_mother.var:favor >= unfavored_consort_lower_limit }
+		value = hp_care_level_hardship
+	}
+	else = {
+		value = hp_care_level_harsh
+	}
+}
 
-# Years of a kind it takes to mark the child for life
-calyver_child_care_years_to_mark = 4
+# Root = a child with var:hp_care_level. The middle of that level's band on the care bar, set on the birthday once the
+# year is judged (for a player harem the engine moves it again from the next update)
+hp_care_bar_middle_value = {
+	value = 52
+	if = {
+		limit = { var:hp_care_level = hp_care_level_overpampered }
+		value = 92
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_pampered }
+		value = 75
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_hardship }
+		value = 30
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_harsh }
+		value = 10
+	}
+}
 
-# Root = a child under 10, with var:hp_care_this_year set. Chance in percent of dying this year: highest before 6,
-# half that from 6 to 9, scaled by the Child Mortality game rule.
+# Root = a harem child, scope:hp_care_liege set. The household spending that reaches the child: a player's level,
+# none for an AI harem (it has no money)
+hp_care_spending_value = {
+	value = 0
+	if = {
+		limit = { scope:hp_care_liege = { is_ai = no } }
+		value = scope:hp_care_liege.calyver_harem_spending_level
+	}
+}
+
+# Root = a mother. She counts as a martial mother when Martial is her best skill (a tie with another skill still
+# counts) and at least 8.
+hp_child_martial_mother_value = {
+	value = 0
+	if = {
+		limit = {
+			martial >= 8
+			martial >= diplomacy
+			martial >= stewardship
+			martial >= intrigue
+			martial >= learning
+		}
+		value = 1
+	}
+}
+
+# Root = a child under 10 with var:hp_care_level; scope:hp_child_mother may be set. Chance in percent of dying this
+# year: 3 before 6, half that from 6 to 9, scaled by the care level, an Attended child, the mother's Learning (1% less
+# a point, up to 30% less) and the Child Mortality game rule.
 calyver_child_care_death_chance = {
 	value = 3
 	if = {
-		limit = { var:hp_care_this_year >= calyver_child_care_pampered }
-		value = 1
-	}
-	else_if = {
-		limit = { var:hp_care_this_year <= calyver_child_care_harsh }
-		value = 10
-	}
-	else_if = {
-		limit = { var:hp_care_this_year <= calyver_child_care_hardship }
-		value = 6
-	}
-	if = {
 		limit = { age >= 6 }
 		multiply = 0.5
+	}
+	if = {
+		limit = { var:hp_care_level >= hp_care_level_pampered }
+		multiply = 0.3
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_hardship }
+		multiply = 2
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_harsh }
+		multiply = 3
+	}
+	if = {
+		limit = { has_character_modifier = hp_child_cond_attended_modifier }
+		multiply = 0.5
+	}
+	if = {
+		limit = { exists = scope:hp_child_mother }
+		multiply = {
+			value = scope:hp_child_mother.learning
+			multiply = -0.01
+			min = -0.3
+			max = 0
+			add = 1
+		}
 	}
 	if = {
 		limit = { has_game_rule = calyver_child_mortality_off }
@@ -98,20 +159,284 @@ calyver_child_care_death_chance = {
 	}
 }
 
-# Root = a child in hardship, with var:hp_care_this_year set. Chance in percent of growing Weak this year.
+# Root = a child at Hardship or Harsh, or Underfed or Malnourished. Chance in percent of growing Weak this year.
 calyver_child_care_weak_chance = {
-	value = 4
+	value = 0
 	if = {
-		limit = { var:hp_care_this_year <= calyver_child_care_harsh }
+		limit = { var:hp_care_level = hp_care_level_harsh }
 		value = 8
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_hardship }
+		value = 4
+	}
+	if = {
+		limit = {
+			OR = {
+				has_character_modifier = hp_child_cond_underfed_modifier
+				has_character_modifier = hp_child_cond_malnourished_modifier
+			}
+		}
+		add = 8
 	}
 }
 
-# Yearly chance in percent that an upbringing improves (or, spoiled, worsens) a skill, until the age given
-calyver_child_care_pampered_growth = 25
-calyver_child_care_hard_growth = 20
-calyver_child_care_forged_growth = 30
-calyver_child_care_forged_prowess_growth = 20
-calyver_child_care_spoiled_decline = 20
-calyver_child_care_growth_until_age = 40
-calyver_child_care_forged_growth_until_age = 50
+# Root = a mother. Helpers she can bring to her children's lessons: 1, and 1 more for every 6 Diplomacy, up to 3.
+hp_child_edu_helper_slots_value = {
+	value = diplomacy
+	divide = 6
+	floor = yes
+	add = 1
+	max = 3
+}
+
+# Root = a harem child aged 5 to 15 with an education focus and var:hp_care_level; scope:hp_care_liege and
+# scope:hp_edu_helpers set, scope:hp_child_mother if any. Worked out once each birthday and kept as var:hp_edu_chance:
+# percentage points added to the success chance of vanilla's education rolls until the next birthday
+# (zz_hp_education_effect_overrides.txt). The mother's Learning is added there, when she is the one teaching.
+hp_child_edu_chance_value = {
+	value = 0
+	# Care level
+	if = {
+		limit = { var:hp_care_level = hp_care_level_overpampered }
+		add = -10
+		if = {
+			limit = {
+				OR = {
+					has_focus = education_diplomacy
+					has_focus = education_stewardship
+				}
+			}
+			add = 10
+		}
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_pampered }
+		add = 10
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_hardship }
+		if = {
+			limit = {
+				OR = {
+					has_focus = education_martial
+					has_focus = education_intrigue
+				}
+			}
+			add = 10
+		}
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_harsh }
+		add = 5
+		if = {
+			limit = {
+				OR = {
+					has_focus = education_martial
+					has_focus = education_intrigue
+				}
+			}
+			add = 15
+		}
+	}
+	# Household spending
+	if = {
+		limit = { hp_care_spending_value >= 4 }
+		add = 14
+	}
+	else_if = {
+		limit = { hp_care_spending_value = 3 }
+		add = 10
+	}
+	else_if = {
+		limit = { hp_care_spending_value = 2 }
+		add = 6
+	}
+	else_if = {
+		limit = { hp_care_spending_value = 1 }
+		add = 3
+	}
+	# Her helpers, 3% each
+	add = {
+		value = scope:hp_edu_helpers
+		multiply = 3
+	}
+	# Tutors, and the plots against them
+	if = {
+		limit = { has_character_modifier = hp_child_cond_tutored_modifier }
+		add = 10
+	}
+	if = {
+		limit = { has_character_modifier = hp_child_cond_tutors_dismissed_modifier }
+		add = -10
+	}
+	if = {
+		limit = { has_variable = hp_edu_plot_penalty }
+		add = -15
+	}
+	min = -100
+	max = 100
+}
+
+# Root = a child inside vanilla's education roll (scope:educator set if they have a teacher), passing
+# hp_child_edu_weight_trigger. What the success weight gains: var:hp_edu_chance, and vanilla's Learning term counted a
+# second time when the teacher is the child's mother (0.2 more per point of her Learning). A mother who isn't the
+# teacher adds nothing here.
+hp_child_edu_weight_value = {
+	value = var:hp_edu_chance
+	if = {
+		limit = {
+			exists = var:hp_care_mother
+			exists = scope:educator
+			scope:educator = var:hp_care_mother
+		}
+		add = {
+			value = scope:educator.learning
+			multiply = educator_learning_skill_modifier_factor
+		}
+	}
+	min = -40 # the success weight keeps at least 20 of its base 60
+}
+
+# The failure weight gives up what the success weight gains (gains past 35 come from the success side alone, so the
+# failure weight keeps at least 5 of its base 40); a loss goes to the failure weight in full
+hp_child_edu_failure_weight_value = {
+	value = hp_child_edu_weight_value
+	max = 35
+	multiply = -1
+}
+
+# Root = a harem child, scope:hp_care_liege set. Yearly chance in percent of +1 in the focus skill from the spending.
+hp_child_skill_gain_chance_value = {
+	value = 0
+	if = {
+		limit = { hp_care_spending_value >= 4 }
+		value = 40
+	}
+	else_if = {
+		limit = { hp_care_spending_value = 3 }
+		value = 30
+	}
+	else_if = {
+		limit = { hp_care_spending_value = 2 }
+		value = 20
+	}
+	else_if = {
+		limit = { hp_care_spending_value = 1 }
+		value = 10
+	}
+}
+
+# Root = a child of a martial mother (scope:hp_child_mother). Yearly chance in percent of +1 prowess.
+hp_child_martial_prowess_chance_value = {
+	value = scope:hp_child_mother.martial
+	multiply = 2
+	max = 30
+}
+
+# Childhood conditions
+hp_child_condition_cap = 3
+hp_child_condition_chance_mild = 40 # a new condition at Hardship or Pampered
+hp_child_condition_chance_strong = 60 # at Harsh or Over-pampered
+hp_child_condition_linger_clear = 50 # each condition's chance to clear on an Ordinary birthday
+hp_child_cond_fevers_ill_chance = 20 # Fevers: yearly chance of falling Ill
+hp_child_cond_scrapper_wound_chance = 25 # Scrapper: yearly chance of a scuffle that leaves a mark
+hp_child_cond_playmates_friend_chance = 20 # Playmates: yearly chance of a friend among the children at court
+hp_child_cond_drudgery_strong_chance = 2 # Chores or Drudgery: yearly chance of growing Strong
+hp_child_cond_well_fed_strong_chance = 3 # Well-Fed: yearly chance of growing Strong
+
+# Root = a child. Conditions held, counting vanilla Sickly when it stands for Fevers.
+hp_child_condition_count_value = {
+	value = 0
+	if = { limit = { has_character_modifier = hp_child_cond_underfed_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_malnourished_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_chills_modifier } add = 1 }
+	if = {
+		limit = {
+			OR = {
+				has_character_modifier = hp_child_cond_fevers_modifier
+				has_variable = hp_cond_sickly
+			}
+		}
+		add = 1
+	}
+	if = { limit = { has_character_modifier = hp_child_cond_teased_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_bullied_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_eavesdropper_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_shadow_eyed_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_toughened_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_scrapper_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_withdrawn_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_silent_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_envious_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_resentful_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_chores_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_drudgery_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_well_fed_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_overfed_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_tutored_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_tutors_dismissed_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_attended_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_sheltered_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_doted_upon_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_indulged_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_courtly_manners_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_haughty_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_arms_lessons_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_little_tyrant_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_books_scrolls_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_daydreamer_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_playmates_modifier } add = 1 }
+	if = { limit = { has_character_modifier = hp_child_cond_entitled_modifier } add = 1 }
+}
+
+# Lifelong outcomes at 16. Each condition counts its years (var:hp_cy_<name>; a Hardship/Harsh pair counts together).
+# Only a condition still held at 16 rolls; its chance in percent of one outcome: 20, plus 12 a year held, at most 60.
+hp_child_outcome_chance_per_year = 12
+hp_child_outcome_chance_held = 20
+hp_child_outcome_chance_max = 60
+
+# Rising above it: years at Hardship or Harsh, and the chance once that and education rank 3 are reached
+hp_child_rise_above_years = 4
+hp_child_rise_above_chance = 50
+
+# Root = a character with 0 to 3 personality traits. How many they have.
+hp_child_personality_count_value = {
+	value = 0
+	if = { limit = { has_trait = lustful } add = 1 }
+	if = { limit = { has_trait = chaste } add = 1 }
+	if = { limit = { has_trait = gluttonous } add = 1 }
+	if = { limit = { has_trait = temperate } add = 1 }
+	if = { limit = { has_trait = greedy } add = 1 }
+	if = { limit = { has_trait = generous } add = 1 }
+	if = { limit = { has_trait = lazy } add = 1 }
+	if = { limit = { has_trait = diligent } add = 1 }
+	if = { limit = { has_trait = wrathful } add = 1 }
+	if = { limit = { has_trait = calm } add = 1 }
+	if = { limit = { has_trait = patient } add = 1 }
+	if = { limit = { has_trait = impatient } add = 1 }
+	if = { limit = { has_trait = arrogant } add = 1 }
+	if = { limit = { has_trait = humble } add = 1 }
+	if = { limit = { has_trait = deceitful } add = 1 }
+	if = { limit = { has_trait = honest } add = 1 }
+	if = { limit = { has_trait = craven } add = 1 }
+	if = { limit = { has_trait = brave } add = 1 }
+	if = { limit = { has_trait = shy } add = 1 }
+	if = { limit = { has_trait = gregarious } add = 1 }
+	if = { limit = { has_trait = ambitious } add = 1 }
+	if = { limit = { has_trait = content } add = 1 }
+	if = { limit = { has_trait = arbitrary } add = 1 }
+	if = { limit = { has_trait = just } add = 1 }
+	if = { limit = { has_trait = cynical } add = 1 }
+	if = { limit = { has_trait = zealous } add = 1 }
+	if = { limit = { has_trait = paranoid } add = 1 }
+	if = { limit = { has_trait = trusting } add = 1 }
+	if = { limit = { has_trait = compassionate } add = 1 }
+	if = { limit = { has_trait = callous } add = 1 }
+	if = { limit = { has_trait = sadistic } add = 1 }
+	if = { limit = { has_trait = stubborn } add = 1 }
+	if = { limit = { has_trait = fickle } add = 1 }
+	if = { limit = { has_trait = eccentric } add = 1 }
+	if = { limit = { has_trait = vengeful } add = 1 }
+	if = { limit = { has_trait = forgiving } add = 1 }
+}

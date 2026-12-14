@@ -1,113 +1,198 @@
-﻿## Harem Politics: the upbringing of a player's children ##
-# Every birthday, each living child of a player ruler (the Harem window's Children tab) is cared for according to the favor of their other parent (if one of the
-# ruler's consorts) and the household spending. Pampered children (a favored mother) are protected and do best at
-# diplomacy and stewardship, though a child pampered too much is spoiled. Children of hardship (a neglected mother, a poor
-# household) die more often and may grow Weak, but do best at martial and intrigue, and those who rise above it shine.
-# At 16 the years of each kind decide what marks the child for life (calyver_child_care_coming_of_age_effect).
+﻿## Harem Politics: the upbringing of harem children ##
+# Every birthday until 16, each child of a ruler's harem living at his court is judged on the year's care: for a player
+# harem, what their mother passed on against what they needed (the favor engine adds both up each month); for an AI
+# harem, their mother's tier. The level (var:hp_care_level: 0 Harsh, 1 Hardship, 2 Ordinary, 3 Pampered,
+# 4 Over-pampered) sets the year's health, mortality and education chances and the childhood conditions
+# (hp_child_condition_effects.txt). At 16 the conditions and years leave their lifelong marks
+# (calyver_child_care_coming_of_age_effect).
 
-# Root = a child. Scope:hp_care_keeper = the player parent whose court they live at.
+# Root = a child at scope:hp_care_liege's court, who passed hp_is_harem_child_trigger for that liege.
 calyver_child_care_year_effect = {
-	random_parent = {
-		limit = {
-			NOT = { this = scope:hp_care_keeper }
-			is_alive = yes
-			is_consort_of = scope:hp_care_keeper
-			has_variable = favor
+	hp_harem_child_mother_effect = { LIEGE = scope:hp_care_liege }
+	if = {
+		limit = { exists = scope:hp_child_mother }
+		set_variable = {
+			name = hp_care_mother
+			value = scope:hp_child_mother
 		}
-		save_scope_as = hp_care_mother
-	}
-	set_variable = {
-		name = hp_care_this_year
-		value = calyver_child_care_value
 	}
 
-	# Pampered
+	# The year's care level
 	if = {
-		limit = { var:hp_care_this_year >= calyver_child_care_pampered }
-		change_variable = {
-			name = hp_care_pampered_years
-			add = 1
+		limit = {
+			scope:hp_care_liege = { is_ai = no }
+			has_variable = hp_care_received
+			has_variable = hp_care_need
+			var:hp_care_need > 0
 		}
-		if = {
-			limit = { var:hp_care_this_year >= calyver_child_care_spoiled }
-			change_variable = {
-				name = hp_care_spoiled_years
-				add = 1
-			}
-		}
-		calyver_child_care_clear_childhood_modifiers_effect = yes
-		add_character_modifier = {
-			modifier = hp_care_pampered_childhood_modifier
-			years = 1
-		}
-		if = { # Tutors and patience: diplomacy and stewardship above all
-			limit = { age >= childhood_education_start_age }
-			if = {
-				limit = {
-					OR = {
-						has_focus = education_diplomacy
-						has_focus = education_stewardship
-					}
-				}
-				education_point_acquisition_additional_points_effect = { LEVEL = mid }
-			}
-			else = {
-				education_point_acquisition_additional_points_effect = { LEVEL = low }
-			}
+		set_variable = {
+			name = hp_care_level
+			value = hp_care_player_level_value
 		}
 	}
-	# Hardship
 	else_if = {
-		limit = { var:hp_care_this_year <= calyver_child_care_hardship }
+		limit = {
+			exists = scope:hp_child_mother
+			scope:hp_child_mother = { has_variable = favor }
+		}
+		set_variable = {
+			name = hp_care_level
+			value = hp_care_ai_level_value
+		}
+	}
+	else = {
+		set_variable = {
+			name = hp_care_level
+			value = hp_care_level_ordinary
+		}
+	}
+	# The care bar shows the judged year until the engine's next update starts the new one
+	set_variable = {
+		name = hp_care_bar
+		value = hp_care_bar_middle_value
+	}
+	# A new care-year starts
+	if = {
+		limit = { has_variable = hp_care_received }
+		set_variable = {
+			name = hp_care_received
+			value = 0
+		}
+	}
+	if = {
+		limit = { has_variable = hp_care_need }
+		set_variable = {
+			name = hp_care_need
+			value = 0
+		}
+	}
+	if = {
+		limit = { var:hp_care_level <= hp_care_level_hardship }
 		change_variable = {
 			name = hp_care_hard_years
 			add = 1
 		}
-		calyver_child_care_clear_childhood_modifiers_effect = yes
+	}
+
+	# A martial mother shields her children from the worst marks of hardship
+	if = {
+		limit = {
+			exists = scope:hp_child_mother
+			scope:hp_child_mother = { hp_child_martial_mother_value > 0 }
+		}
+		set_variable = hp_cond_martial_shield
+	}
+	else_if = {
+		limit = { has_variable = hp_cond_martial_shield }
+		remove_variable = hp_cond_martial_shield
+	}
+
+	calyver_child_care_clear_childhood_modifiers_effect = yes
+	if = {
+		limit = { var:hp_care_level = hp_care_level_overpampered }
+		add_character_modifier = {
+			modifier = hp_care_overpampered_childhood_modifier
+			years = 1
+		}
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_pampered }
+		add_character_modifier = {
+			modifier = hp_care_pampered_childhood_modifier
+			years = 1
+		}
+	}
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_hardship }
 		add_character_modifier = {
 			modifier = hp_care_hardship_childhood_modifier
 			years = 1
 		}
-		if = { # Left to fend for themselves: martial and intrigue
-			limit = {
-				age >= childhood_education_start_age
-				OR = {
-					has_focus = education_martial
-					has_focus = education_intrigue
-				}
-			}
-			education_point_acquisition_additional_points_effect = { LEVEL = mid }
-		}
-		if = {
-			limit = {
-				NOR = {
-					has_trait = weak
-					has_trait = strong
-				}
-			}
-			random = {
-				chance = calyver_child_care_weak_chance
-				add_trait = weak
-				scope:hp_care_keeper = {
-					send_interface_message = {
-						type = event_generic_bad
-						title = hp_care_weak_message
-						right_icon = root
-					}
-				}
-			}
-		}
 	}
-	else = {
-		calyver_child_care_clear_childhood_modifiers_effect = yes
+	else_if = {
+		limit = { var:hp_care_level = hp_care_level_harsh }
+		add_character_modifier = {
+			modifier = hp_care_harsh_childhood_modifier
+			years = 1
+		}
 	}
 
-	# Early childhood is when most children are lost
+	hp_child_conditions_year_effect = yes
+
+	# Hardship or hunger may leave a player's child Weak
 	if = {
-		limit = { age < 10 }
+		limit = {
+			scope:hp_care_liege = { is_ai = no }
+			OR = {
+				var:hp_care_level <= hp_care_level_hardship
+				has_character_modifier = hp_child_cond_underfed_modifier
+				has_character_modifier = hp_child_cond_malnourished_modifier
+			}
+			NOT = { has_variable = hp_cond_martial_shield }
+			NOR = {
+				has_trait = weak
+				has_trait = strong
+			}
+		}
+		random = {
+			chance = calyver_child_care_weak_chance
+			add_trait = weak
+			scope:hp_care_liege = {
+				send_interface_message = {
+					type = event_generic_bad
+					title = hp_care_weak_message
+					right_icon = root
+				}
+			}
+		}
+	}
+
+	# Schooling years: the chance for vanilla's education rolls until the next birthday (from 5, since vanilla's roll on
+	# the 6th birthday may come before this), skill from the spending, a martial mother's training
+	if = {
+		limit = { age >= { value = childhood_education_start_age subtract = 1 } }
+		if = {
+			limit = { has_focus = education_diplomacy }
+			calyver_child_care_schooling_effect = { SKILL = diplomacy }
+		}
+		else_if = {
+			limit = { has_focus = education_martial }
+			calyver_child_care_schooling_effect = { SKILL = martial }
+		}
+		else_if = {
+			limit = { has_focus = education_stewardship }
+			calyver_child_care_schooling_effect = { SKILL = stewardship }
+		}
+		else_if = {
+			limit = { has_focus = education_intrigue }
+			calyver_child_care_schooling_effect = { SKILL = intrigue }
+		}
+		else_if = {
+			limit = { has_focus = education_learning }
+			calyver_child_care_schooling_effect = { SKILL = learning }
+		}
+	}
+	if = {
+		limit = { age >= childhood_education_start_age }
+		if = {
+			limit = { has_variable = hp_cond_martial_shield }
+			random = {
+				chance = hp_child_martial_prowess_chance_value
+				add_prowess_skill = 1
+			}
+		}
+	}
+
+	# Early childhood is when most of a player's children are lost (AI harems keep vanilla's odds)
+	if = {
+		limit = {
+			age < 10
+			scope:hp_care_liege = { is_ai = no }
+			NOT = { has_character_flag = hp_test_no_death } # debug decisions
+		}
 		random = {
 			chance = calyver_child_care_death_chance
-			scope:hp_care_keeper = {
+			scope:hp_care_liege = {
 				send_interface_message = {
 					type = event_generic_bad
 					title = hp_care_death_message
@@ -119,8 +204,98 @@ calyver_child_care_year_effect = {
 	}
 }
 
+# Root = a harem child aged 5 to 15 with the focus SKILL. Works out the year's education chance once (care, spending,
+# helpers, tutors, plots: hp_child_edu_chance_value) and keeps it as var:hp_edu_chance, which our override of vanilla's
+# education roll adds to its success chance until the next birthday. From 6, a chance of +1 in the skill from the
+# spending.
+calyver_child_care_schooling_effect = {
+	set_variable = {
+		name = hp_care_focus
+		value = flag:$SKILL$
+	}
+	set_local_variable = {
+		name = hp_edu_helpers
+		value = 0
+	}
+	if = {
+		limit = { exists = scope:hp_child_mother }
+		set_local_variable = {
+			name = hp_edu_helper_slots
+			value = scope:hp_child_mother.hp_child_edu_helper_slots_value
+		}
+		calyver_child_care_count_helpers_effect = { SKILL = $SKILL$ }
+	}
+	save_temporary_scope_value_as = {
+		name = hp_edu_helpers
+		value = local_var:hp_edu_helpers
+	}
+	# Lasts a little past the next birthday, whichever of the two runs first that day
+	set_variable = {
+		name = hp_edu_chance
+		value = hp_child_edu_chance_value
+		days = 380
+	}
+
+	if = {
+		limit = { age >= childhood_education_start_age }
+		random = {
+			chance = hp_child_skill_gain_chance_value
+			add_$SKILL$_skill = 1
+		}
+	}
+}
+
+# Root = the child; scope:hp_child_mother and scope:hp_care_liege set, local_var:hp_edu_helper_slots her allowance.
+# Counts the mother's helpers who know SKILL better than she does (her friends at court, then the Court Tutor),
+# stopping once the allowance is filled.
+calyver_child_care_count_helpers_effect = {
+	scope:hp_child_mother = {
+		every_relation = {
+			type = friend
+			limit = {
+				local_var:hp_edu_helpers < local_var:hp_edu_helper_slots
+				court_owner ?= scope:hp_care_liege
+				$SKILL$ > scope:hp_child_mother.$SKILL$
+			}
+			change_local_variable = {
+				name = hp_edu_helpers
+				add = 1
+			}
+		}
+	}
+	if = {
+		limit = { local_var:hp_edu_helpers < local_var:hp_edu_helper_slots }
+		scope:hp_care_liege = {
+			every_court_position_holder = {
+				type = court_tutor_court_position
+				limit = {
+					local_var:hp_edu_helpers < local_var:hp_edu_helper_slots
+					NOT = { has_relation_friend = scope:hp_child_mother }
+					$SKILL$ > scope:hp_child_mother.$SKILL$
+				}
+				change_local_variable = {
+					name = hp_edu_helpers
+					add = 1
+				}
+			}
+		}
+	}
+	# In case the loops checked every limit before counting
+	set_local_variable = {
+		name = hp_edu_helpers
+		value = {
+			value = local_var:hp_edu_helpers
+			max = local_var:hp_edu_helper_slots
+		}
+	}
+}
+
 # Root = a child. Drops last year's childhood modifier.
 calyver_child_care_clear_childhood_modifiers_effect = {
+	if = {
+		limit = { has_character_modifier = hp_care_overpampered_childhood_modifier }
+		remove_character_modifier = hp_care_overpampered_childhood_modifier
+	}
 	if = {
 		limit = { has_character_modifier = hp_care_pampered_childhood_modifier }
 		remove_character_modifier = hp_care_pampered_childhood_modifier
@@ -129,75 +304,25 @@ calyver_child_care_clear_childhood_modifiers_effect = {
 		limit = { has_character_modifier = hp_care_hardship_childhood_modifier }
 		remove_character_modifier = hp_care_hardship_childhood_modifier
 	}
+	if = {
+		limit = { has_character_modifier = hp_care_harsh_childhood_modifier }
+		remove_character_modifier = hp_care_harsh_childhood_modifier
+	}
 }
 
-# Root = a character who has just come of age, a few days on (their education settled). The years of their upbringing
-# mark them for life, and an accomplished child raises their mother's favor.
+# Root = a character who has just come of age, a few days on (their education settled). The conditions they lived
+# under leave their marks, years of hardship may have made them, and an accomplished child raises their mother's favor.
 calyver_child_care_coming_of_age_effect = {
-	if = {
-		limit = {
-			has_variable = hp_care_hard_years
-			var:hp_care_hard_years >= calyver_child_care_years_to_mark
-			OR = {
-				NOT = { has_variable = hp_care_pampered_years }
-				var:hp_care_hard_years >= var:hp_care_pampered_years
-			}
-		}
-		if = { # Rose above it
-			limit = {
-				OR = {
-					has_education_rank_3_trigger = yes
-					has_education_rank_4_trigger = yes
-					has_education_rank_5_trigger = yes
-				}
-			}
-			add_character_modifier = hp_care_forged_in_adversity_modifier
-		}
-		else = {
-			add_character_modifier = hp_care_hard_upbringing_modifier
-		}
-	}
-	else_if = {
-		limit = {
-			has_variable = hp_care_pampered_years
-			var:hp_care_pampered_years >= calyver_child_care_years_to_mark
-		}
-		if = {
-			limit = {
-				has_variable = hp_care_spoiled_years
-				var:hp_care_spoiled_years >= calyver_child_care_years_to_mark
-			}
-			add_character_modifier = hp_care_spoiled_upbringing_modifier
-			random = {
-				chance = 50
-				random_list = {
-					1 = {
-						trigger = { NOR = { has_trait = lazy has_trait = diligent } }
-						add_trait = lazy
-					}
-					1 = {
-						trigger = { NOR = { has_trait = arrogant has_trait = humble } }
-						add_trait = arrogant
-					}
-					1 = {
-						trigger = { NOR = { has_trait = gluttonous has_trait = temperate } }
-						add_trait = gluttonous
-					}
-				}
-			}
-		}
-		else = {
-			add_character_modifier = hp_care_pampered_upbringing_modifier
-		}
-	}
+	hp_child_outcomes_effect = yes
+	hp_child_rise_above_effect = yes
 
-	# A child who did well raises their mother in their father's eyes, or the other way round
+	# A child who did well raises their mother in their father's eyes
 	if = {
 		limit = {
 			OR = {
 				has_education_rank_4_trigger = yes
 				has_education_rank_5_trigger = yes
-				has_character_modifier = hp_care_forged_in_adversity_modifier
+				has_variable = hp_care_rose_above
 			}
 		}
 		every_parent = {
@@ -209,84 +334,41 @@ calyver_child_care_coming_of_age_effect = {
 		}
 	}
 
-	remove_variable = hp_care_pampered_years
-	remove_variable = hp_care_spoiled_years
+	# Childhood is over
+	calyver_child_care_clear_childhood_modifiers_effect = yes
+	hp_child_conditions_clear_all_effect = yes
+	remove_variable = hp_care_level
+	remove_variable = hp_care_bar
+	remove_variable = hp_care_received
+	remove_variable = hp_care_need
 	remove_variable = hp_care_hard_years
-	remove_variable = hp_care_this_year
+	remove_variable = hp_care_rose_above
+	remove_variable = hp_care_focus
+	remove_variable = hp_edu_chance
+	remove_variable = hp_care_mother
+	remove_variable = hp_cond_martial_shield
+	remove_variable = hp_cond_sickly
 }
 
-# Root = an adult marked by their upbringing, on their birthday. No flat skills: each year brings a chance to grow in
-# the skills the upbringing favored (or, spoiled, to slip in one).
-calyver_child_care_adult_growth_effect = {
+# Root = anyone. Strips the old lifelong upbringings and their bookkeeping (hp_care_upbringing_migration).
+hp_care_strip_old_upbringing_effect = {
 	if = {
-		limit = {
-			has_character_modifier = hp_care_forged_in_adversity_modifier
-			age <= calyver_child_care_forged_growth_until_age
-		}
-		random = {
-			chance = calyver_child_care_forged_growth
-			add_martial_skill = 1
-		}
-		random = {
-			chance = calyver_child_care_forged_growth
-			add_intrigue_skill = 1
-		}
-		random = {
-			chance = calyver_child_care_forged_prowess_growth
-			add_prowess_skill = 1
-		}
+		limit = { has_character_modifier = hp_care_pampered_upbringing_modifier }
+		remove_character_modifier = hp_care_pampered_upbringing_modifier
 	}
-	else_if = {
-		limit = { age <= calyver_child_care_growth_until_age }
-		if = {
-			limit = { has_character_modifier = hp_care_pampered_upbringing_modifier }
-			random = {
-				chance = calyver_child_care_pampered_growth
-				add_diplomacy_skill = 1
-			}
-			random = {
-				chance = calyver_child_care_pampered_growth
-				add_stewardship_skill = 1
-			}
-		}
-		else_if = {
-			limit = { has_character_modifier = hp_care_hard_upbringing_modifier }
-			random = {
-				chance = calyver_child_care_hard_growth
-				add_martial_skill = 1
-			}
-			random = {
-				chance = calyver_child_care_hard_growth
-				add_intrigue_skill = 1
-			}
-		}
-		else_if = {
-			limit = { has_character_modifier = hp_care_spoiled_upbringing_modifier }
-			random = {
-				chance = calyver_child_care_spoiled_decline
-				random_list = {
-					1 = {
-						trigger = { diplomacy > 0 }
-						add_diplomacy_skill = -1
-					}
-					1 = {
-						trigger = { martial > 0 }
-						add_martial_skill = -1
-					}
-					1 = {
-						trigger = { stewardship > 0 }
-						add_stewardship_skill = -1
-					}
-					1 = {
-						trigger = { intrigue > 0 }
-						add_intrigue_skill = -1
-					}
-					1 = {
-						trigger = { learning > 0 }
-						add_learning_skill = -1
-					}
-				}
-			}
-		}
+	if = {
+		limit = { has_character_modifier = hp_care_spoiled_upbringing_modifier }
+		remove_character_modifier = hp_care_spoiled_upbringing_modifier
 	}
+	if = {
+		limit = { has_character_modifier = hp_care_hard_upbringing_modifier }
+		remove_character_modifier = hp_care_hard_upbringing_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_care_forged_in_adversity_modifier }
+		remove_character_modifier = hp_care_forged_in_adversity_modifier
+	}
+	remove_variable = hp_care_pampered_years
+	remove_variable = hp_care_spoiled_years
+	remove_variable = hp_care_this_year
 }

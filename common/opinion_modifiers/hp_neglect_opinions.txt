@@ -1,0 +1,6 @@
+﻿## Harem Politics: neglect (docs/favor-redesign-spec.md section 10) ##
+
+# A Bitter concubine resents those raised above her; removed when Bitter ends (hp_neglect_clear_effect)
+hp_neglect_bitter_opinion = {
+	opinion = -20
+}

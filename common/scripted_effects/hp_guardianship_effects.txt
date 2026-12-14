@@ -1,0 +1,205 @@
+﻿## Harem Politics: mothers are the guardians of their harem children ##
+# Each mother takes up to 5 of her own harem children as wards: a Kingmaker her sons who can inherit first, otherwise
+# the eldest first. A ward keeps their place until they come of age, die or leave; then she takes the next one waiting.
+# Children still waiting have no guardian. As guardian she sets the education focus of each ward from 6 on; the player
+# can't change the focus of a harem child (hp_harem_focus_locked_trigger).
+# Nothing here runs under the Vanilla Harem Education rule (hp_guardianship_on_actions.txt).
+
+# Root = a harem consort of scope:hp_guard_liege. She fills her free ward slots with her waiting children.
+hp_guardianship_fill_slots_effect = {
+	save_scope_as = hp_guard_mother
+	scope:hp_guard_liege = { save_scope_as = harem_liege } # For hp_mother_type_value
+	# A child of hers who left the ruler's court frees their slot
+	every_relation = {
+		type = ward
+		limit = {
+			is_child_of = scope:hp_guard_mother
+			is_child_of = scope:hp_guard_liege
+			NOT = { is_courtier_of = scope:hp_guard_liege }
+		}
+		remove_relation_guardian = scope:hp_guard_mother
+	}
+	# Her waiting children in one ordered pass, taking them while slots are free: a Kingmaker's sons who can inherit
+	# from the ruler first, otherwise the eldest first
+	if = {
+		limit = {
+			num_of_relation_ward < 5
+			any_child = { hp_guardian_waiting_child_trigger = yes }
+		}
+		if = { # Left over from another mother in the same pass
+			limit = { exists = scope:hp_guard_kingmaker }
+			clear_saved_scope = hp_guard_kingmaker
+		}
+		if = {
+			limit = { hp_mother_type_value = 5 }
+			save_scope_value_as = {
+				name = hp_guard_kingmaker
+				value = yes
+			}
+		}
+		ordered_child = {
+			limit = { hp_guardian_waiting_child_trigger = yes }
+			order_by = {
+				value = age
+				if = {
+					limit = {
+						exists = scope:hp_guard_kingmaker
+						hp_guardian_heir_son_trigger = yes
+					}
+					add = 100
+				}
+			}
+			max = 5
+			check_range_bounds = no
+			if = {
+				limit = {
+					scope:hp_guard_mother = { num_of_relation_ward < 5 }
+				}
+				hp_guardianship_take_ward_effect = yes
+			}
+		}
+	}
+	# She sets the focus of her wards of school age who don't have her choice yet
+	every_relation = {
+		type = ward
+		limit = {
+			age >= childhood_education_start_age
+			NOT = { has_variable = hp_focus_by_mother }
+			hp_is_harem_child_trigger = { LIEGE = scope:hp_guard_liege }
+		}
+		hp_guardianship_choose_focus_effect = yes
+	}
+}
+
+# Root = a child. Scope:hp_guard_mother becomes their guardian, in place of any other.
+hp_guardianship_take_ward_effect = {
+	if = {
+		limit = {
+			any_relation = { type = guardian }
+		}
+		random_relation = {
+			type = guardian
+			save_scope_as = hp_guard_old
+		}
+		remove_relation_guardian = scope:hp_guard_old
+	}
+	set_relation_guardian = scope:hp_guard_mother
+}
+
+# Root = a child, scope:hp_guard_mother = their mother and guardian. She picks the focus she is better at of the two
+# matching their childhood trait, or her best skill if they have none.
+hp_guardianship_choose_focus_effect = {
+	if = {
+		limit = { has_trait = charming }
+		if = {
+			limit = {
+				scope:hp_guard_mother = { diplomacy >= intrigue }
+			}
+			hp_guardianship_set_focus_effect = { FOCUS = education_diplomacy }
+		}
+		else = {
+			hp_guardianship_set_focus_effect = { FOCUS = education_intrigue }
+		}
+	}
+	else_if = {
+		limit = { has_trait = curious }
+		if = {
+			limit = {
+				scope:hp_guard_mother = { diplomacy >= learning }
+			}
+			hp_guardianship_set_focus_effect = { FOCUS = education_diplomacy }
+		}
+		else = {
+			hp_guardianship_set_focus_effect = { FOCUS = education_learning }
+		}
+	}
+	else_if = {
+		limit = { has_trait = rowdy }
+		if = {
+			limit = {
+				scope:hp_guard_mother = { martial >= intrigue }
+			}
+			hp_guardianship_set_focus_effect = { FOCUS = education_martial }
+		}
+		else = {
+			hp_guardianship_set_focus_effect = { FOCUS = education_intrigue }
+		}
+	}
+	else_if = {
+		limit = { has_trait = bossy }
+		if = {
+			limit = {
+				scope:hp_guard_mother = { martial >= stewardship }
+			}
+			hp_guardianship_set_focus_effect = { FOCUS = education_martial }
+		}
+		else = {
+			hp_guardianship_set_focus_effect = { FOCUS = education_stewardship }
+		}
+	}
+	else_if = {
+		limit = { has_trait = pensive }
+		if = {
+			limit = {
+				scope:hp_guard_mother = { stewardship >= learning }
+			}
+			hp_guardianship_set_focus_effect = { FOCUS = education_stewardship }
+		}
+		else = {
+			hp_guardianship_set_focus_effect = { FOCUS = education_learning }
+		}
+	}
+	# No childhood trait: her best skill
+	else_if = {
+		limit = {
+			scope:hp_guard_mother = {
+				diplomacy >= martial
+				diplomacy >= stewardship
+				diplomacy >= intrigue
+				diplomacy >= learning
+			}
+		}
+		hp_guardianship_set_focus_effect = { FOCUS = education_diplomacy }
+	}
+	else_if = {
+		limit = {
+			scope:hp_guard_mother = {
+				martial >= stewardship
+				martial >= intrigue
+				martial >= learning
+			}
+		}
+		hp_guardianship_set_focus_effect = { FOCUS = education_martial }
+	}
+	else_if = {
+		limit = {
+			scope:hp_guard_mother = {
+				stewardship >= intrigue
+				stewardship >= learning
+			}
+		}
+		hp_guardianship_set_focus_effect = { FOCUS = education_stewardship }
+	}
+	else_if = {
+		limit = {
+			scope:hp_guard_mother = { intrigue >= learning }
+		}
+		hp_guardianship_set_focus_effect = { FOCUS = education_intrigue }
+	}
+	else = {
+		hp_guardianship_set_focus_effect = { FOCUS = education_learning }
+	}
+}
+
+# Root = a child. Sets FOCUS past the harem lock and marks it as the mother's choice.
+hp_guardianship_set_focus_effect = {
+	if = {
+		limit = {
+			NOT = { has_focus = $FOCUS$ }
+		}
+		set_variable = hp_focus_unlocked
+		set_focus = $FOCUS$
+		remove_variable = hp_focus_unlocked
+	}
+	set_variable = hp_focus_by_mother
+}

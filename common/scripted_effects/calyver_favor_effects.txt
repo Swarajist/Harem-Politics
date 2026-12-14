@@ -387,615 +387,533 @@ add_favor_modifiers_effect = {
 }
 
 #Favor gains#
+# Event favor: each goes into the Events bucket (docs/favor-redesign-spec.md section 8), which fades 8 a month toward 0.
+# Halved from the old ladder so one event stays within 96: huge 96, big 72, medium 48, moderate 24, minor 12, micro 6.
 calyver_favor_huge_gain_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			add = {
-				value = favor_minor_value_gain
-				multiply = 24 #Two years
-			}
-		}
-	}
-
 	custom_tooltip = favor_huge_gain_tooltip
-	hidden_effect = {	
-		#From favored to beloved
+	hidden_effect = {
 		if = {
-			limit = {
-				has_character_modifier = favored_consort_modifier
-			}
-			remove_character_modifier = favored_consort_modifier
-			add_character_modifier = {
-				modifier = beloved_consort_modifier
-				months = 36
-			}
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = 96 }
 		}
-		else_if = { #From unfavored to neutral
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			#From favored to beloved
+			if = {
+				limit = {
+					has_character_modifier = favored_consort_modifier
+				}
+				remove_character_modifier = favored_consort_modifier
+				add_character_modifier = {
+					modifier = beloved_consort_modifier
+					months = 36
+				}
 			}
-			remove_character_modifier = unfavored_consort_modifier
-		}
-		else_if = { #From forgotten to unfavored
-			limit = {
-				has_character_modifier = forgotten_consort_modifier
+			else_if = { #From unfavored to neutral
+				limit = {
+					has_character_modifier = unfavored_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
 			}
-			remove_character_modifier = forgotten_consort_modifier
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 24
+			else_if = { #From forgotten to unfavored
+				limit = {
+					has_character_modifier = forgotten_consort_modifier
+				}
+				remove_character_modifier = forgotten_consort_modifier
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 24
+				}
 			}
-		}
-		else = { #From neutral to favored
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				months = 30
+			else = { #From neutral to favored
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					months = 30
+				}
 			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_big_gain_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			add = {
-				value = favor_minor_value_gain
-				multiply = 18 #1.5 years
-			}
-		}
-	}
-
 	custom_tooltip = favor_big_gain_tooltip
-	hidden_effect = {	
-		#From favored to beloved
+	hidden_effect = {
 		if = {
-			limit = {
-				has_character_modifier = favored_consort_modifier
-			}
-			remove_character_modifier = favored_consort_modifier
-			add_character_modifier = {
-				modifier = beloved_consort_modifier
-				months = 30
-			}
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = 72 }
 		}
-		else_if = { #From unfavored to neutral
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			#From favored to beloved
+			if = {
+				limit = {
+					has_character_modifier = favored_consort_modifier
+				}
+				remove_character_modifier = favored_consort_modifier
+				add_character_modifier = {
+					modifier = beloved_consort_modifier
+					months = 30
+				}
 			}
-			remove_character_modifier = unfavored_consort_modifier
-		}
-		else_if = { #From forgotten to unfavored
-			limit = {
-				has_character_modifier = forgotten_consort_modifier
+			else_if = { #From unfavored to neutral
+				limit = {
+					has_character_modifier = unfavored_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
 			}
-			remove_character_modifier = forgotten_consort_modifier
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 18
+			else_if = { #From forgotten to unfavored
+				limit = {
+					has_character_modifier = forgotten_consort_modifier
+				}
+				remove_character_modifier = forgotten_consort_modifier
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 18
+				}
 			}
-		}
-		else = { #From neutral to favored
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				months = 24
+			else = { #From neutral to favored
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					months = 24
+				}
 			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_medium_gain_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			add = {
-				value = favor_minor_value_gain
-				multiply = 12 #1 year
-			}
-		}
-	}
-
 	custom_tooltip = favor_medium_gain_tooltip
-	hidden_effect = {	
-		#From favored to beloved
+	hidden_effect = {
 		if = {
-			limit = {
-				has_character_modifier = favored_consort_modifier
-			}
-			remove_character_modifier = favored_consort_modifier
-			add_character_modifier = {
-				modifier = beloved_consort_modifier
-				months = 24
-			}
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = 48 }
 		}
-		else_if = { #From unfavored to neutral
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			#From favored to beloved
+			if = {
+				limit = {
+					has_character_modifier = favored_consort_modifier
+				}
+				remove_character_modifier = favored_consort_modifier
+				add_character_modifier = {
+					modifier = beloved_consort_modifier
+					months = 24
+				}
 			}
-			remove_character_modifier = unfavored_consort_modifier
-		}
-		else_if = { #From forgotten to unfavored
-			limit = {
-				has_character_modifier = forgotten_consort_modifier
+			else_if = { #From unfavored to neutral
+				limit = {
+					has_character_modifier = unfavored_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
 			}
-			remove_character_modifier = forgotten_consort_modifier
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 12
+			else_if = { #From forgotten to unfavored
+				limit = {
+					has_character_modifier = forgotten_consort_modifier
+				}
+				remove_character_modifier = forgotten_consort_modifier
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 12
+				}
 			}
-		}
-		else = { #From neutral to favored
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				months = 18
+			else = { #From neutral to favored
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					months = 18
+				}
 			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_moderate_gain_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			add = {
-				value = favor_minor_value_gain
-				multiply = 6 #Half a year
-			}
-		}
-	}
-
 	custom_tooltip = favor_moderate_gain_tooltip
 	hidden_effect = {
-		if = { #From unfavored to neutral
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
-			}
-			remove_character_modifier = unfavored_consort_modifier
+		if = {
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = 24 }
 		}
-		else_if = { #From forgotten to unfavored
-			limit = {
-				has_character_modifier = forgotten_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			if = { #From unfavored to neutral
+				limit = {
+					has_character_modifier = unfavored_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
 			}
-			remove_character_modifier = forgotten_consort_modifier
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 6
-			}
-		}
-		else_if = { #From neutral to favored
-			limit = {
-				NOR = {
-					has_character_modifier = favored_consort_modifier
-					has_character_modifier = beloved_consort_modifier
+			else_if = { #From forgotten to unfavored
+				limit = {
+					has_character_modifier = forgotten_consort_modifier
+				}
+				remove_character_modifier = forgotten_consort_modifier
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 6
 				}
 			}
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				months = 12
+			else_if = { #From neutral to favored
+				limit = {
+					NOR = {
+						has_character_modifier = favored_consort_modifier
+						has_character_modifier = beloved_consort_modifier
+					}
+				}
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					months = 12
+				}
 			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_minor_gain_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			add = {
-				value = favor_minor_value_gain
-				multiply = 3
-			}
-		}
-	}
-
 	custom_tooltip = favor_minor_gain_tooltip
 	hidden_effect = {
-		if = { #From unfavored to neutral
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
-			}
-			remove_character_modifier = unfavored_consort_modifier
+		if = {
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = 12 }
 		}
-		else_if = { #From forgotten to unfavored
-			limit = {
-				has_character_modifier = forgotten_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			if = { #From unfavored to neutral
+				limit = {
+					has_character_modifier = unfavored_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
 			}
-			remove_character_modifier = forgotten_consort_modifier
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 3
-			}
-		}
-		else_if = { #From neutral to favored
-			limit = {
-				NOR = {
-					has_character_modifier = favored_consort_modifier
-					has_character_modifier = beloved_consort_modifier
+			else_if = { #From forgotten to unfavored
+				limit = {
+					has_character_modifier = forgotten_consort_modifier
+				}
+				remove_character_modifier = forgotten_consort_modifier
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 3
 				}
 			}
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				months = 9
+			else_if = { #From neutral to favored
+				limit = {
+					NOR = {
+						has_character_modifier = favored_consort_modifier
+						has_character_modifier = beloved_consort_modifier
+					}
+				}
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					months = 9
+				}
 			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_micro_gain_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			add = {
-				value = favor_minor_value_gain
-				multiply = 1.5
-			}
-		}
-	}
-
 	custom_tooltip = favor_micro_gain_tooltip
 	hidden_effect = {
-		if = { #From unfavored to neutral
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
-			}
-			remove_character_modifier = unfavored_consort_modifier
+		if = {
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = 6 }
 		}
-		else_if = { #From forgotten to unfavored
-			limit = {
-				has_character_modifier = forgotten_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			if = { #From unfavored to neutral
+				limit = {
+					has_character_modifier = unfavored_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
 			}
-			remove_character_modifier = forgotten_consort_modifier
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				days = 45
-			}
-		}
-		else_if = { #From neutral to favored
-			limit = {
-				NOR = {
-					has_character_modifier = favored_consort_modifier
-					has_character_modifier = beloved_consort_modifier
+			else_if = { #From forgotten to unfavored
+				limit = {
+					has_character_modifier = forgotten_consort_modifier
+				}
+				remove_character_modifier = forgotten_consort_modifier
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					days = 45
 				}
 			}
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				days = 225
+			else_if = { #From neutral to favored
+				limit = {
+					NOR = {
+						has_character_modifier = favored_consort_modifier
+						has_character_modifier = beloved_consort_modifier
+					}
+				}
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					days = 225
+				}
 			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 
 #Favor losses#
 calyver_favor_huge_loss_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			subtract = {
-				value = favor_minor_value_gain
-				multiply = 24 #Two years
-			}
-		}
-	}
-
 	custom_tooltip = favor_huge_loss_tooltip
 	hidden_effect = {
-		#From unfavored to forgotten
 		if = {
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
-			}
-			remove_character_modifier = unfavored_consort_modifier
-			add_character_modifier = {
-				modifier = forgotten_consort_modifier
-				months = 36
-			}
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = -96 }
 		}
-		else_if = { #From favored to neutral
-			limit = {
-				has_character_modifier = favored_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			#From unfavored to forgotten
+			if = {
+				limit = {
+					has_character_modifier = unfavored_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
+				add_character_modifier = {
+					modifier = forgotten_consort_modifier
+					months = 36
+				}
 			}
-			remove_character_modifier = favored_consort_modifier
-		}
-		else_if = { #From beloved to favored
-			limit = {
-				has_character_modifier = beloved_consort_modifier
+			else_if = { #From favored to neutral
+				limit = {
+					has_character_modifier = favored_consort_modifier
+				}
+				remove_character_modifier = favored_consort_modifier
 			}
-			remove_character_modifier = beloved_consort_modifier
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				months = 24
+			else_if = { #From beloved to favored
+				limit = {
+					has_character_modifier = beloved_consort_modifier
+				}
+				remove_character_modifier = beloved_consort_modifier
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					months = 24
+				}
 			}
-		}
-		else = { #From neutral to favored
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 30
+			else = { #From neutral to favored
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 30
+				}
 			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_big_loss_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			subtract = {
-				value = favor_minor_value_gain
-				multiply = 18 #1.5 years
-			}
-		}
-	}
-
 	custom_tooltip = favor_big_loss_tooltip
 	hidden_effect = {
-		#From unfavored to forgotten
 		if = {
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
-			}
-			remove_character_modifier = unfavored_consort_modifier
-			add_character_modifier = {
-				modifier = forgotten_consort_modifier
-				months = 48
-			}
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = -72 }
 		}
-		else_if = { #From neutral to unfavored
-			limit = {
-				NOR = {
-					has_character_modifier = forgotten_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			#From unfavored to forgotten
+			if = {
+				limit = {
 					has_character_modifier = unfavored_consort_modifier
-					has_character_modifier = favored_consort_modifier
-					has_character_modifier = beloved_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
+				add_character_modifier = {
+					modifier = forgotten_consort_modifier
+					months = 48
 				}
 			}
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 48
+			else_if = { #From neutral to unfavored
+				limit = {
+					NOR = {
+						has_character_modifier = forgotten_consort_modifier
+						has_character_modifier = unfavored_consort_modifier
+						has_character_modifier = favored_consort_modifier
+						has_character_modifier = beloved_consort_modifier
+					}
+				}
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 48
+				}
 			}
-		}
-		else_if = { #From favored to neutral
-			limit = {
-				has_character_modifier = favored_consort_modifier
+			else_if = { #From favored to neutral
+				limit = {
+					has_character_modifier = favored_consort_modifier
+				}
+				remove_character_modifier = favored_consort_modifier
 			}
-			remove_character_modifier = favored_consort_modifier
-		}
-		else_if = { #From beloved to favored
-			limit = {
-				has_character_modifier = beloved_consort_modifier
+			else_if = { #From beloved to favored
+				limit = {
+					has_character_modifier = beloved_consort_modifier
+				}
+				remove_character_modifier = beloved_consort_modifier
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					months = 48
+				}
 			}
-			remove_character_modifier = beloved_consort_modifier
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				months = 48
-			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_medium_loss_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			subtract = {
-				value = favor_minor_value_gain
-				multiply = 12 #1 year
-			}
-		}
-	}
-
 	custom_tooltip = favor_medium_loss_tooltip
 	hidden_effect = {
-		#From unfavored to forgotten
 		if = {
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
-			}
-			remove_character_modifier = unfavored_consort_modifier
-			add_character_modifier = {
-				modifier = forgotten_consort_modifier
-				months = 24
-			}
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = -48 }
 		}
-		else_if = { #From neutral to unfavored
-			limit = {
-				NOR = {
-					has_character_modifier = forgotten_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			#From unfavored to forgotten
+			if = {
+				limit = {
 					has_character_modifier = unfavored_consort_modifier
-					has_character_modifier = favored_consort_modifier
-					has_character_modifier = beloved_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
+				add_character_modifier = {
+					modifier = forgotten_consort_modifier
+					months = 24
 				}
 			}
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 24
+			else_if = { #From neutral to unfavored
+				limit = {
+					NOR = {
+						has_character_modifier = forgotten_consort_modifier
+						has_character_modifier = unfavored_consort_modifier
+						has_character_modifier = favored_consort_modifier
+						has_character_modifier = beloved_consort_modifier
+					}
+				}
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 24
+				}
 			}
-		}
-		else_if = { #From favored to neutral
-			limit = {
-				has_character_modifier = favored_consort_modifier
+			else_if = { #From favored to neutral
+				limit = {
+					has_character_modifier = favored_consort_modifier
+				}
+				remove_character_modifier = favored_consort_modifier
 			}
-			remove_character_modifier = favored_consort_modifier
-		}
-		else_if = { #From beloved to favored
-			limit = {
-				has_character_modifier = beloved_consort_modifier
+			else_if = { #From beloved to favored
+				limit = {
+					has_character_modifier = beloved_consort_modifier
+				}
+				remove_character_modifier = beloved_consort_modifier
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					months = 24
+				}
 			}
-			remove_character_modifier = beloved_consort_modifier
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				months = 24
-			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_moderate_loss_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			subtract = {
-				value = favor_minor_value_gain
-				multiply = 6 #Half a year
-			}
-		}
-	}
-
 	custom_tooltip = favor_moderate_loss_tooltip
 	hidden_effect = {
-		#From unfavored to forgotten
 		if = {
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
-			}
-			remove_character_modifier = unfavored_consort_modifier
-			add_character_modifier = {
-				modifier = forgotten_consort_modifier
-				months = 12
-			}
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = -24 }
 		}
-		else_if = { #From neutral to unfavored
-			limit = {
-				NOR = {
-					has_character_modifier = forgotten_consort_modifier
+		else = { # Outside the favor system: the old timed tier modifiers
+			#From unfavored to forgotten
+			if = {
+				limit = {
 					has_character_modifier = unfavored_consort_modifier
-					has_character_modifier = favored_consort_modifier
-					has_character_modifier = beloved_consort_modifier
+				}
+				remove_character_modifier = unfavored_consort_modifier
+				add_character_modifier = {
+					modifier = forgotten_consort_modifier
+					months = 12
 				}
 			}
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 12
+			else_if = { #From neutral to unfavored
+				limit = {
+					NOR = {
+						has_character_modifier = forgotten_consort_modifier
+						has_character_modifier = unfavored_consort_modifier
+						has_character_modifier = favored_consort_modifier
+						has_character_modifier = beloved_consort_modifier
+					}
+				}
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 12
+				}
 			}
-		}
-		else_if = { #From favored to neutral
-			limit = {
-				has_character_modifier = favored_consort_modifier
+			else_if = { #From favored to neutral
+				limit = {
+					has_character_modifier = favored_consort_modifier
+				}
+				remove_character_modifier = favored_consort_modifier
 			}
-			remove_character_modifier = favored_consort_modifier
-		}
-		else_if = { #From beloved to favored
-			limit = {
-				has_character_modifier = beloved_consort_modifier
+			else_if = { #From beloved to favored
+				limit = {
+					has_character_modifier = beloved_consort_modifier
+				}
+				remove_character_modifier = beloved_consort_modifier
+				add_character_modifier = {
+					modifier = favored_consort_modifier
+					months = 12
+				}
 			}
-			remove_character_modifier = beloved_consort_modifier
-			add_character_modifier = {
-				modifier = favored_consort_modifier
-				months = 12
-			}
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_minor_loss_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			subtract = {
-				value = favor_minor_value_gain
-				multiply = 3
-			}
-		}
-	}
-
 	custom_tooltip = favor_minor_loss_tooltip
 	hidden_effect = {
-		if = { #From neutral to unfavored
-			limit = {
-				NOR = {
-					has_character_modifier = forgotten_consort_modifier
-					has_character_modifier = unfavored_consort_modifier
-					has_character_modifier = favored_consort_modifier
-					has_character_modifier = beloved_consort_modifier
+		if = {
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = -12 }
+		}
+		else = { # Outside the favor system: the old timed tier modifiers
+			if = { #From neutral to unfavored
+				limit = {
+					NOR = {
+						has_character_modifier = forgotten_consort_modifier
+						has_character_modifier = unfavored_consort_modifier
+						has_character_modifier = favored_consort_modifier
+						has_character_modifier = beloved_consort_modifier
+					}
+				}
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 6
 				}
 			}
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 6
+			else_if = { #From favored to neutral
+				limit = {
+					has_character_modifier = favored_consort_modifier
+				}
+				remove_character_modifier = favored_consort_modifier
 			}
-		}
-		else_if = { #From favored to neutral
-			limit = {
-				has_character_modifier = favored_consort_modifier
-			}
-			remove_character_modifier = favored_consort_modifier
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 calyver_favor_micro_loss_effect = {
-	if = {
-		limit = {
-			has_variable = favor
-		}
-		change_variable = {
-			name = favor
-			subtract = {
-				value = favor_minor_value_gain
-				multiply = 1.5
-			}
-		}
-	}
-
 	custom_tooltip = favor_micro_loss_tooltip
 	hidden_effect = {
-		if = { #From neutral to unfavored
-			limit = {
-				NOR = {
-					has_character_modifier = forgotten_consort_modifier
-					has_character_modifier = unfavored_consort_modifier
-					has_character_modifier = favored_consort_modifier
-					has_character_modifier = beloved_consort_modifier
+		if = {
+			limit = { has_variable = favor }
+			hp_favor_bucket_add_effect = { BUCKET = events VALUE = -6 }
+		}
+		else = { # Outside the favor system: the old timed tier modifiers
+			if = { #From neutral to unfavored
+				limit = {
+					NOR = {
+						has_character_modifier = forgotten_consort_modifier
+						has_character_modifier = unfavored_consort_modifier
+						has_character_modifier = favored_consort_modifier
+						has_character_modifier = beloved_consort_modifier
+					}
+				}
+				add_character_modifier = {
+					modifier = unfavored_consort_modifier
+					months = 3
 				}
 			}
-			add_character_modifier = {
-				modifier = unfavored_consort_modifier
-				months = 3
+			else_if = { #From favored to neutral
+				limit = {
+					has_character_modifier = favored_consort_modifier
+				}
+				remove_character_modifier = favored_consort_modifier
+				#has_character_modifier_duration_remaining
 			}
-		}
-		else_if = { #From favored to neutral
-			limit = {
-				has_character_modifier = favored_consort_modifier
-			}
-			remove_character_modifier = favored_consort_modifier
-			#has_character_modifier_duration_remaining
+			calyver_sync_neutral_consort_modifier_effect = yes
 		}
 	}
-	calyver_sync_neutral_consort_modifier_effect = yes
 }
 
 clear_forgotten_consort_modifier_effect = {
@@ -1352,6 +1270,7 @@ calyver_clear_favor_effect = {
 		limit = { has_variable = hp_favor_claim }
 		remove_variable = hp_favor_claim
 	}
+	hp_favor_clear_source_variables_effect = yes
 	if = {
 		limit = { has_character_modifier = favor_boost_modifier }
 		remove_character_modifier = favor_boost_modifier

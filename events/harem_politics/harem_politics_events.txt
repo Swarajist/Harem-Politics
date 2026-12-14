@@ -18450,10 +18450,7 @@ harem_politics.0019 = {
 				limit = {
 					has_variable = favor
 				}
-				change_variable = {
-					name = favor
-					add = 49
-				}
+				hp_favor_bucket_add_effect = { BUCKET = events VALUE = 48 }
 			}
 			hidden_effect = {
 				add_opinion = {
@@ -33249,10 +33246,7 @@ scripted_effect harem_politics_0038_make_concubine_effect = {
 					name = favor
 					value = initial_favor_valuation
 				}
-				change_variable = {
-					name = favor
-					add = favor_high_value_gain
-				}
+				hp_favor_bucket_add_effect = { BUCKET = events VALUE = 16 }
 			}
 		}
 	}

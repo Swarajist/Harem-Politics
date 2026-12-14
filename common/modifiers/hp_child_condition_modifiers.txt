@@ -1,0 +1,133 @@
+﻿## Harem Politics: childhood conditions (hp_child_condition_effects.txt) ##
+# Held until 16, at most 3 at a time. Each Hardship condition has a Harsh counterpart, each Pampered one an
+# Over-pampered counterpart. Effects rolled in script (education, mortality, relations, yearly chances) are in the
+# descriptions.
+
+### Hardship and Harsh ###
+hp_child_cond_underfed_modifier = {
+	icon = food_negative
+	health = -0.25
+	prowess = -1
+}
+hp_child_cond_malnourished_modifier = {
+	icon = food_negative
+	health = -0.5
+	prowess = -2
+}
+hp_child_cond_chills_modifier = {
+	icon = cold_negative
+	health = -0.25
+}
+hp_child_cond_fevers_modifier = {
+	icon = health_negative
+	health = -0.5
+}
+hp_child_cond_teased_modifier = {
+	icon = social_negative
+}
+hp_child_cond_bullied_modifier = {
+	icon = social_negative
+}
+hp_child_cond_eavesdropper_modifier = {
+	icon = intrigue_positive
+	intrigue = 1
+	diplomacy = 1
+}
+hp_child_cond_shadow_eyed_modifier = {
+	icon = intrigue_positive
+	intrigue = 2
+}
+hp_child_cond_toughened_modifier = {
+	icon = prowess_positive
+	prowess = 1
+}
+hp_child_cond_scrapper_modifier = {
+	icon = prowess_positive
+	prowess = 2
+}
+hp_child_cond_withdrawn_modifier = {
+	icon = learning_mixed
+	diplomacy = -1
+	learning = 1
+}
+hp_child_cond_silent_modifier = {
+	icon = diplomacy_negative
+	diplomacy = -2
+}
+hp_child_cond_envious_modifier = {
+	icon = family_negative
+}
+hp_child_cond_resentful_modifier = {
+	icon = family_negative
+}
+hp_child_cond_chores_modifier = {
+	icon = stewardship_positive
+	stewardship = 1
+}
+hp_child_cond_drudgery_modifier = {
+	icon = stewardship_positive
+	stewardship = 1
+	prowess = 1
+}
+
+### Pampered and Over-pampered ###
+hp_child_cond_well_fed_modifier = {
+	icon = food_positive
+	health = 0.25
+	prowess = 1
+}
+hp_child_cond_overfed_modifier = {
+	icon = food_mixed
+	prowess = -1
+}
+hp_child_cond_tutored_modifier = {
+	icon = learning_positive
+}
+hp_child_cond_tutors_dismissed_modifier = {
+	icon = learning_negative
+}
+hp_child_cond_attended_modifier = {
+	icon = health_positive
+}
+hp_child_cond_sheltered_modifier = {
+	icon = martial_negative
+	martial = -1
+	prowess = -1
+}
+hp_child_cond_doted_upon_modifier = {
+	icon = love_positive
+}
+hp_child_cond_indulged_modifier = {
+	icon = love_mixed
+}
+hp_child_cond_courtly_manners_modifier = {
+	icon = diplomacy_positive
+	diplomacy = 1
+}
+hp_child_cond_haughty_modifier = {
+	icon = diplomacy_negative
+	diplomacy = -1
+}
+hp_child_cond_arms_lessons_modifier = {
+	icon = martial_positive
+	prowess = 1
+	martial = 1
+}
+hp_child_cond_little_tyrant_modifier = {
+	icon = dread_mixed
+}
+hp_child_cond_books_scrolls_modifier = {
+	icon = learning_positive
+	learning = 1
+}
+hp_child_cond_daydreamer_modifier = {
+	icon = learning_negative
+	learning = -1
+}
+hp_child_cond_playmates_modifier = {
+	icon = social_positive
+	diplomacy = 1
+}
+hp_child_cond_entitled_modifier = {
+	icon = social_mixed
+}

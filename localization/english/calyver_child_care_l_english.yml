@@ -1,16 +1,24 @@
 ﻿l_english:
- ### Upbringing ###
- hp_care_pampered_childhood_modifier: "Pampered Childhood"
- hp_care_pampered_childhood_modifier_desc: "Doted on by a favored mother and well provided for, this child wants for nothing"
- hp_care_hardship_childhood_modifier: "Hard Childhood"
- hp_care_hardship_childhood_modifier_desc: "With a neglected mother or a poor household, this child has learned to fend for themselves"
+ ### Upbringing: a year at a time ###
+ hp_care_overpampered_childhood_modifier: "Over-pampered"
+ hp_care_overpampered_childhood_modifier_desc: "Nothing is too good for this child, and nothing is ever asked of them. Fat silk cushions make for poor sword drills\n\n$EFFECT_LIST_BULLET$Child mortality #P x0.3#!\n$EFFECT_LIST_BULLET$[education|E] success chance #N -10%#!, except in [diplomacy|E] and [stewardship|E]\n$EFFECT_LIST_BULLET$Ends at 16"
+ hp_care_pampered_childhood_modifier: "Pampered"
+ hp_care_pampered_childhood_modifier_desc: "Well fed, well dressed and well taught, this child has a mother who stands high in the harem and a household that spares no expense\n\n$EFFECT_LIST_BULLET$Child mortality #P x0.3#!\n$EFFECT_LIST_BULLET$[education|E] success chance #P +10%#!\n$EFFECT_LIST_BULLET$Ends at 16"
+ hp_care_hardship_childhood_modifier: "Hardship"
+ hp_care_hardship_childhood_modifier_desc: "Thin blankets and cold suppers: what reaches this child from the harem's purse is never quite enough, and they have learned to look out for themselves\n\n$EFFECT_LIST_BULLET$Child mortality #N x2#!\n$EFFECT_LIST_BULLET$[education|E] success chance #P +10%#! in [martial|E] and [intrigue|E]\n$EFFECT_LIST_BULLET$Ends at 16"
+ hp_care_harsh_childhood_modifier: "Harsh Childhood"
+ hp_care_harsh_childhood_modifier_desc: "Forgotten in a back room of the harem, this child fights for every scrap. Those who survive it learn fast\n\n$EFFECT_LIST_BULLET$Child mortality #N x3#!\n$EFFECT_LIST_BULLET$[education|E] success chance #P +5%#!, and #P +20%#! in [martial|E] and [intrigue|E]\n$EFFECT_LIST_BULLET$Ends at 16"
+
+ ### The old lifelong upbringings (no longer given; removed from everyone) ###
  hp_care_pampered_upbringing_modifier: "Pampered Upbringing"
- hp_care_pampered_upbringing_modifier_desc: "Raised with every advantage, at ease in the hall and the counting house\n\n$EFFECT_LIST_BULLET$Until 40, each year a #P 25%#! chance each to gain a point of [diplomacy|E] and of [stewardship|E]"
+ hp_care_pampered_upbringing_modifier_desc: "Raised with every advantage. This old mark no longer does anything and fades away at the New Year"
  hp_care_spoiled_upbringing_modifier: "Spoiled"
- hp_care_spoiled_upbringing_modifier_desc: "Denied nothing as a child, and never made to try\n\n$EFFECT_LIST_BULLET$Until 40, each year a #N 20%#! chance to lose a point of a random skill"
+ hp_care_spoiled_upbringing_modifier_desc: "Denied nothing as a child. This old mark no longer does anything and fades away at the New Year"
  hp_care_hard_upbringing_modifier: "Hard Upbringing"
- hp_care_hard_upbringing_modifier_desc: "A childhood of neglect left them wary and quick to fight\n\n$EFFECT_LIST_BULLET$Until 40, each year a #P 20%#! chance each to gain a point of [martial|E] and of [intrigue|E]"
+ hp_care_hard_upbringing_modifier_desc: "A childhood of neglect. This old mark no longer does anything and fades away at the New Year"
  hp_care_forged_in_adversity_modifier: "Forged in Adversity"
- hp_care_forged_in_adversity_modifier_desc: "Neglected as a child, they rose above it, and stand out among their siblings\n\n$EFFECT_LIST_BULLET$Until 50, each year a #P 30%#! chance each to gain a point of [martial|E] and of [intrigue|E], and #P 20%#! of [prowess|E]"
+ hp_care_forged_in_adversity_modifier_desc: "Neglected as a child, they rose above it. This old mark no longer does anything and fades away at the New Year"
+
+ ### Messages ###
  hp_care_weak_message: "A Sickly Childhood"
  hp_care_death_message: "Lost to Childhood Illness"

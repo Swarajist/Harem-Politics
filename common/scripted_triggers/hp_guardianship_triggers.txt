@@ -1,0 +1,88 @@
+﻿## Harem Politics: guardianship and education focus of harem children ##
+# Each mother is the guardian of her own harem children (hp_guardianship_effects.txt) and sets their focus, by the
+# Harem Education rule. Vanilla's guardian interactions and focus buttons check the triggers below.
+
+# Root = a child. Yes while the harem raises them: a harem child of their liege, under any Harem Education option but
+# Vanilla. Their guardian is not the player's to choose.
+hp_education_by_harem_trigger = {
+	is_adult = no
+	NOT = { has_game_rule = calyver_harem_education_vanilla }
+	exists = employer
+	employer = { save_temporary_scope_as = hp_edu_liege }
+	hp_is_harem_child_trigger = { LIEGE = scope:hp_edu_liege }
+}
+
+# Root = a ward. Yes if the harem raises them and their guardian is their mother
+hp_harem_mother_guardian_trigger = {
+	hp_education_by_harem_trigger = yes # Saves scope:hp_edu_liege
+	save_temporary_scope_as = hp_edu_ward
+	any_relation = {
+		type = guardian
+		is_parent_of = scope:hp_edu_ward
+		is_consort_of = scope:hp_edu_liege
+	}
+}
+
+# Root = a ruler. Yes if they may set the education focus of their harem children themselves
+hp_may_set_harem_focus_trigger = {
+	OR = {
+		has_trait = family_first
+		has_trait = overseer
+		has_trait = lifestyle_scholar
+		has_trait = theologian
+		has_trait = administrator
+		has_trait = diplomat
+		has_trait = august
+		culture = { has_cultural_parameter = better_ward_education }
+	}
+}
+
+# Root = a child. Yes if their education focus is locked: they have one (vanilla's default at 6 or their mother's
+# choice), and the Harem Education rule keeps their liege from changing it. The focus they hold stays valid (each
+# focus checks has_focus first); a child with no focus yet is open for vanilla's default. hp_focus_unlocked lets the
+# mother's own choice through.
+hp_harem_focus_locked_trigger = {
+	has_education_focus_trigger = yes
+	NOT = { has_variable = hp_focus_unlocked }
+	OR = {
+		has_game_rule = calyver_harem_education_harem
+		has_game_rule = calyver_harem_education_heir
+	}
+	hp_education_by_harem_trigger = yes
+	employer = {
+		hp_may_set_harem_focus_trigger = no
+	}
+	trigger_if = { # The father picks his heir's focus
+		limit = { has_game_rule = calyver_harem_education_heir }
+		NOT = { is_primary_heir_of = employer }
+	}
+}
+
+# Root = a child of scope:hp_guard_mother (a harem consort of scope:hp_guard_liege). Yes if she can take them as a ward.
+hp_guardian_waiting_child_trigger = {
+	hp_is_harem_child_trigger = { LIEGE = scope:hp_guard_liege }
+	NOT = {
+		any_relation = {
+			type = guardian
+			this = scope:hp_guard_mother
+		}
+	}
+	NOT = { exists = var:ward_travelling_to_guardian }
+}
+
+# Root = a child of scope:hp_guard_liege. A Kingmaker mother takes these first: sons who can inherit from him.
+hp_guardian_heir_son_trigger = {
+	is_male = yes
+	character_gender_can_inherit_from_trigger = { CHARACTER = scope:hp_guard_liege }
+}
+
+# Root = a character, RULER = who would grant them a title. Yes if the Titles for Harem Children rule keeps RULER from
+# granting them one: a harem child of RULER who is too young. Inherited titles are unaffected.
+hp_harem_child_title_blocked_trigger = {
+	NOT = { has_game_rule = calyver_harem_child_titles_allowed }
+	trigger_if = {
+		limit = { has_game_rule = calyver_harem_child_titles_13 }
+		age < 13
+	}
+	hp_is_harem_child_trigger = { LIEGE = $RULER$ }
+}

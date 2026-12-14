@@ -2813,6 +2813,40 @@ types harem_types {
 		}
 	}
 
+	### Care bar: a child's care this year in the five care levels (Harsh to Over-pampered), dimmed past it, with a
+	### marker; no number
+	type hp_harem_care_bar = widget {
+		size = { 90 8 }
+		visible = "[Or( Character.MakeScope.Var('hp_care_bar').IsSet, Character.MakeScope.Var('hp_care_level').IsSet )]"
+		tooltip = "HP_CARE_TT"
+
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/progressbars/hp_care_track.dds"
+		}
+
+		progressbar = {
+			size = { 100% 100% }
+			min = 0
+			max = 100
+			value = "[Character.MakeScope.Var('hp_care_bar').GetValue]"
+			progresstexture = "gfx/interface/progressbars/blank.dds"
+			noprogresstexture = "gfx/interface/progressbars/hp_care_dim.dds"
+
+			marker = {
+				name = "hp_care_marker"
+
+				widget = {
+					icon = {
+						size = { 4 14 }
+						position = { -2 -3 }
+						texture = "gfx/interface/progressbars/hp_favor_marker.dds"
+					}
+				}
+			}
+		}
+	}
+
 	### Row: the Consorts tab
 	type hp_harem_row = widget {
 		layoutpolicy_horizontal = expanding
@@ -2927,7 +2961,14 @@ types harem_types {
 					layoutpolicy_horizontal = expanding
 					widget = { size = { 104 0 } }
 					text_single = {
+						visible = "[Not( And( Not( Character.IsAdult ), Or( Character.MakeScope.Var('hp_care_bar').IsSet, Character.MakeScope.Var('hp_care_level').IsSet ) ) )]"
 						text = "[Character.Custom('hp_consort_favor_named')]"
+					}
+					# A child's care level (set on each birthday)
+					text_single = {
+						visible = "[And( Not( Character.IsAdult ), Or( Character.MakeScope.Var('hp_care_bar').IsSet, Character.MakeScope.Var('hp_care_level').IsSet ) )]"
+						text = "HP_CARE_LEVEL_LABEL"
+						tooltip = "HP_CARE_TT"
 					}
 					expand = {}
 				}
@@ -2936,6 +2977,10 @@ types harem_types {
 					expand = {}
 					hp_harem_favor_bar = {
 						visible = "[Character.MakeScope.Var('favor').IsSet]"
+						size = { 150 8 }
+					}
+					hp_harem_care_bar = {
+						visible = "[And( Not( Character.IsAdult ), Or( Character.MakeScope.Var('hp_care_bar').IsSet, Character.MakeScope.Var('hp_care_level').IsSet ) )]"
 						size = { 150 8 }
 					}
 				}
@@ -3121,12 +3166,13 @@ types harem_types {
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/prison.dds" }
 					}
-					# Before adulthood: their education focus (as the character window draws it), and a guardian
+					# Before adulthood: their education focus (as the character window draws it), and a guardian; a harem
+					# child's guardian is the harem's to choose
 					hp_harem_focus_action = {
 						visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) )]"
 					}
 					hp_harem_action = {
-						visible = "[And( And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), Not( GetScriptedGui( 'hp_harem_has_guardian' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) ), Character.IsPlayerInteractionShown( 'educate_child_interaction' ) )]"
+						visible = "[And( And( And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), Not( GetScriptedGui( 'hp_harem_has_guardian' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) ), Character.IsPlayerInteractionShown( 'educate_child_interaction' ) ), Not( GetScriptedGui( 'hp_harem_education_by_harem' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) )]"
 						blockoverride "action_click"
 						{
 							onclick = "[Character.OpenPlayerInteraction( 'educate_child_interaction' )]"
@@ -3136,11 +3182,20 @@ types harem_types {
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
 					}
 					hp_harem_action = {
-						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), GetScriptedGui( 'hp_harem_has_guardian' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
+						visible = "[And( And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), GetScriptedGui( 'hp_harem_has_guardian' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), Not( GetScriptedGui( 'hp_harem_education_by_harem' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) )]"
 						blockoverride "action_click"
 						{
 							enabled = no
 							tooltip = "HP_HAREM_HAS_GUARDIAN_TT"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
+					}
+					hp_harem_action = {
+						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), GetScriptedGui( 'hp_harem_education_by_harem' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
+						blockoverride "action_click"
+						{
+							enabled = no
+							tooltip = "HP_HAREM_EDUCATION_BY_HAREM_TT"
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
 					}
@@ -3240,13 +3295,14 @@ types harem_types {
 		}
 	}
 
-	### A Household entry: the row, under a Family divider when it is the first relative in the current order
+	### A Household entry: the row, under a Family divider when it is the first relative in the current order (in the
+	### default order, the first after the consorts and their children: hp_harem_panel_type_list_effect)
 	type hp_harem_household_item = vbox {
 		layoutpolicy_horizontal = expanding
 		datacontext = "[Scope.GetCharacter]"
 
 		hp_harem_section = {
-			visible = "[Or( And( Character.MakeScope.Var('hp_harem_rel_first').IsSet, Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) ), And( Character.MakeScope.Var('hp_harem_rel_first_asc').IsSet, GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
+			visible = "[Or( Or( And( Character.MakeScope.Var('hp_harem_rel_first').IsSet, And( Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ), GetVariableSystem.Exists( 'hp_harem_sort' ) ) ), And( Character.MakeScope.Var('hp_harem_rel_first_type').IsSet, And( Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ), Not( GetVariableSystem.Exists( 'hp_harem_sort' ) ) ) ) ), And( Character.MakeScope.Var('hp_harem_rel_first_asc').IsSet, GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 			margin_top = 8
 			blockoverride "section_text" { text = "HP_HAREM_SECTION_HOUSEHOLD_FAMILY" }
 		}
@@ -3254,7 +3310,7 @@ types harem_types {
 		hp_harem_row = {}
 	}
 
-	### Row: the Children tab
+	### Row: the Adults tab (grown children)
 	type hp_harem_child_row = widget {
 		layoutpolicy_horizontal = expanding
 		size = { 0 100 }
@@ -3288,7 +3344,7 @@ types harem_types {
 				}
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					text = "HP_HAREM_CHILD_PARENT"
+					text = "[SelectLocalization( Character.MakeScope.Var('hp_harem_backs').IsSet, 'HP_HAREM_CHILD_BACKS', 'HP_HAREM_CHILD_PARENT' )]"
 					default_format = "#low"
 					max_width = 300
 				}

@@ -1,0 +1,200 @@
+﻿## Harem Politics: mothers are the guardians of their harem children (hp_guardianship_effects.txt) ##
+# A mother fills her ward slots when a harem child is born or turns 6, once a year for every harem (player and AI),
+# and a day after one of her wards comes of age, dies, leaves her or leaves the court (duplicate calls are harmless).
+# Nothing runs under the Vanilla Harem Education rule.
+
+on_birth_child = {
+	on_actions = {
+		delay = { days = 1 }
+		hp_guardianship_child_check
+	}
+}
+
+# Vanilla gives a default focus on the 6th birthday (childhood_education.9001); the mother picks hers a day later
+on_6th_birthday = {
+	on_actions = {
+		delay = { days = 1 }
+		hp_guardianship_child_check
+	}
+}
+
+# The mother's focus choice ends with childhood
+on_16th_birthday = {
+	on_actions = {
+		hp_guardianship_coming_of_age
+	}
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		hp_guardianship_yearly
+	}
+}
+
+# Root = the character leaving, scope:old_employer = the court they left (not fired on death)
+on_leave_court = {
+	on_actions = {
+		hp_guardianship_left_court
+	}
+}
+
+# Root = the ward, scope:target = the guardian (vanilla removes guardians two days after the 16th birthday)
+on_remove_relation_guardian = {
+	on_actions = {
+		hp_guardianship_ward_freed
+	}
+}
+
+# Root = the ward about to die, scope:target = the guardian
+on_death_relation_guardian = {
+	on_actions = {
+		hp_guardianship_ward_freed
+	}
+}
+
+# Root = the guardian, scope:target = the ward (vanilla's wrap-up at 16 removes the relation from the guardian's side)
+on_remove_relation_ward = {
+	on_actions = {
+		hp_guardianship_guardian_freed
+	}
+}
+
+# Root = a child. Their mother takes them as a ward if she has a free slot.
+hp_guardianship_child_check = {
+	trigger = {
+		NOT = { has_game_rule = calyver_harem_education_vanilla }
+		is_alive = yes
+		is_adult = no
+		exists = employer
+	}
+	effect = {
+		employer = { save_scope_as = hp_guard_liege }
+		if = {
+			limit = {
+				hp_is_harem_child_trigger = { LIEGE = scope:hp_guard_liege }
+			}
+			random_parent = {
+				limit = {
+					NOT = { this = scope:hp_guard_liege }
+					is_consort_of = scope:hp_guard_liege
+					is_courtier_of = scope:hp_guard_liege
+					is_adult = yes
+				}
+				hp_guardianship_fill_slots_effect = yes
+			}
+		}
+	}
+}
+
+# Root = a ruler. Each harem mother with young children fills her ward slots (and frees the slots of wards who left).
+hp_guardianship_yearly = {
+	trigger = {
+		NOT = { has_game_rule = calyver_harem_education_vanilla }
+		any_consort = { }
+	}
+	effect = {
+		save_scope_as = hp_guard_liege
+		every_consort = {
+			limit = {
+				has_variable = favor
+				is_adult = yes
+				is_courtier_of = scope:hp_guard_liege
+				any_child = { is_adult = no }
+			}
+			hp_guardianship_fill_slots_effect = yes
+		}
+	}
+}
+
+# Root = a child who left a court, scope:old_employer = that court's owner. If their guardian is their mother, a
+# consort at that court, the ward leaves her: their slot frees and she takes her next waiting child.
+hp_guardianship_left_court = {
+	trigger = {
+		NOT = { has_game_rule = calyver_harem_education_vanilla }
+		is_adult = no
+		exists = scope:old_employer
+		is_child_of = scope:old_employer
+		any_relation = {
+			type = guardian
+			is_consort_of = scope:old_employer
+		}
+	}
+	effect = {
+		save_scope_as = hp_guard_leaver
+		every_relation = {
+			type = guardian
+			limit = {
+				is_parent_of = scope:hp_guard_leaver
+				is_consort_of = scope:old_employer
+				is_courtier_of = scope:old_employer
+			}
+			save_scope_as = hp_guard_old
+			scope:hp_guard_leaver = { remove_relation_guardian = scope:hp_guard_old }
+			trigger_event = {
+				on_action = hp_guardianship_mother_refill
+				days = 1
+			}
+		}
+	}
+}
+
+# A ward left a guardian: if she is a harem mother, she takes her next waiting child a day later
+hp_guardianship_ward_freed = {
+	trigger = {
+		NOT = { has_game_rule = calyver_harem_education_vanilla }
+		exists = scope:target
+		scope:target = {
+			is_alive = yes
+			exists = employer
+			is_consort_of = employer
+		}
+	}
+	effect = {
+		scope:target = {
+			trigger_event = {
+				on_action = hp_guardianship_mother_refill
+				days = 1
+			}
+		}
+	}
+}
+
+# Root = a guardian who lost a ward: if she is a harem mother, as above
+hp_guardianship_guardian_freed = {
+	trigger = {
+		NOT = { has_game_rule = calyver_harem_education_vanilla }
+		is_alive = yes
+		exists = employer
+		is_consort_of = employer
+	}
+	effect = {
+		trigger_event = {
+			on_action = hp_guardianship_mother_refill
+			days = 1
+		}
+	}
+}
+
+# Root = a consort who lost a ward
+hp_guardianship_mother_refill = {
+	trigger = {
+		NOT = { has_game_rule = calyver_harem_education_vanilla }
+		is_alive = yes
+		is_adult = yes
+		exists = employer
+		is_consort_of = employer
+	}
+	effect = {
+		employer = { save_scope_as = hp_guard_liege }
+		hp_guardianship_fill_slots_effect = yes
+	}
+}
+
+hp_guardianship_coming_of_age = {
+	trigger = {
+		has_variable = hp_focus_by_mother
+	}
+	effect = {
+		remove_variable = hp_focus_by_mother
+	}
+}

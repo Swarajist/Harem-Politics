@@ -33,7 +33,7 @@
 
  # Boost favor interactions
  boost_favor_consort_interaction: "Boost Favor"
- boost_favor_consort_interaction_desc: "Cherish [recipient.GetShortUINameNoTooltip] above all others"
+ boost_favor_consort_interaction_desc: "Cherish [recipient.GetShortUINameNoTooltip] above all others: for three years her claim on the harem's [consort_favor|E] counts half again and is met first"
  jealous_consorts_tooltip: "@warning_icon!#X Some of [actor.Custom('your_consorts_localization')] might resent [recipient.GetShortUINameNoTooltip]#!"
 
  boosted_consort_favor_t: "Boosted Favor"

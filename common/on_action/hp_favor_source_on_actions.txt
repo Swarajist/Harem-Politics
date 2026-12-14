@@ -1,0 +1,32 @@
+﻿## Harem Politics: the favor sources (docs/favor-redesign-spec.md) ##
+
+# An AI harem under the favor system is scored once a year, on its ruler's yearly pulse
+yearly_playable_pulse = {
+	on_actions = {
+		hp_favor_ai_yearly_score
+	}
+}
+
+hp_favor_ai_yearly_score = {
+	trigger = {
+		is_ai = yes
+		highest_held_title_tier >= tier_county
+		calyver_has_favor_harem_trigger = yes
+	}
+	events = {
+		consort_favor_valuation.0010
+	}
+}
+
+# A player taking up a ruler (or leaving one): the full system's state moves with the player
+on_player_character_change = {
+	on_actions = {
+		hp_favor_player_change
+	}
+}
+
+hp_favor_player_change = {
+	effect = {
+		hp_favor_player_change_effect = yes
+	}
+}

@@ -1,17 +1,27 @@
-﻿## Harem Politics: the upbringing of a player's children (calyver_child_care_effects.txt) ##
+﻿## Harem Politics: the upbringing of harem children (calyver_child_care_effects.txt) ##
 
-# Childhood, a year at a time
+# Childhood, a year at a time: one of these by the year's care level, replaced every birthday, gone at 16.
+# Mortality and education chances are rolled in script (calyver_child_care_values.txt).
+hp_care_overpampered_childhood_modifier = {
+	icon = family_mixed
+	health = 0.25
+	prowess = -2
+}
 hp_care_pampered_childhood_modifier = {
 	icon = family_positive
-	health = 0.25
+	health = 0.5
 }
 hp_care_hardship_childhood_modifier = {
 	icon = family_negative
 	health = -0.25
-	stress_gain_mult = 0.1
+}
+hp_care_harsh_childhood_modifier = {
+	icon = family_negative
+	health = -0.5
 }
 
-# For life, from 16: no flat skills; each birthday brings a chance to grow (calyver_child_care_adult_growth_effect)
+# The old lifelong upbringings: no longer given and stripped from everyone (hp_care_upbringing_migration). Kept empty
+# so older saves load cleanly.
 hp_care_pampered_upbringing_modifier = {
 	icon = family_positive
 }
@@ -23,5 +33,4 @@ hp_care_hard_upbringing_modifier = {
 }
 hp_care_forged_in_adversity_modifier = {
 	icon = family_positive
-	monthly_prestige = 0.3
 }

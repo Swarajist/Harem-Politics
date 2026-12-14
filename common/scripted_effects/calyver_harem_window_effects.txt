@@ -1557,7 +1557,7 @@ calyver_update_harem_panel_effect = {
 		remove_variable = hp_harem_islamic
 	}
 
-	# The household's relatives: mother, aunts, sisters and grown daughters, unmarried and at court
+	# The household's relatives: children under 16, and mother, aunts and sisters, unmarried and at court
 	every_in_list = {
 		variable = hp_harem_relative_list
 		if = {
@@ -1571,6 +1571,14 @@ calyver_update_harem_panel_effect = {
 		if = {
 			limit = { has_variable = hp_harem_rel_first_asc }
 			remove_variable = hp_harem_rel_first_asc
+		}
+		if = {
+			limit = { has_variable = hp_harem_rel_first_type }
+			remove_variable = hp_harem_rel_first_type
+		}
+		if = {
+			limit = { has_variable = hp_harem_rel_under_parent }
+			remove_variable = hp_harem_rel_under_parent
 		}
 	}
 	clear_variable_list = hp_harem_relative_list
@@ -1752,17 +1760,68 @@ calyver_update_harem_panel_effect = {
 
 	# Household tab: each sort, highest first and reversed; the relatives after the consorts
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_type_list KEY = hp_harem_type_key KEY_NEG = hp_harem_type_key_neg }
+	hp_harem_panel_type_list_effect = yes # the default order again, each minor under their mother
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_favor_list KEY = hp_harem_favor_value KEY_NEG = hp_harem_favor_value_neg }
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_age_list KEY = age KEY_NEG = hp_harem_age_neg }
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_children_list KEY = hp_harem_children_key KEY_NEG = hp_harem_children_key_neg }
 
-	# Children tab
+	# Adults tab (grown children)
 	clear_variable_list = hp_harem_children_list
 	calyver_harem_panel_child_list_effect = { LIST = hp_harem_kids_by_age_list KEY = hp_harem_child_age_key KEY_NEG = hp_harem_child_age_key_neg }
 	calyver_harem_panel_child_list_effect = { LIST = hp_harem_kids_by_gender_list KEY = hp_harem_child_gender_key KEY_NEG = hp_harem_child_gender_key_neg }
 	calyver_harem_panel_child_list_effect = { LIST = hp_harem_kids_by_opinion_list KEY = hp_harem_child_opinion_key KEY_NEG = hp_harem_child_opinion_key_neg }
 	calyver_harem_panel_children_by_parent_effect = { LIST = hp_harem_kids_by_parent_list PARENT_KEY = age CHILD_KEY = hp_harem_child_gender_key }
 	calyver_harem_panel_children_by_parent_effect = { LIST = hp_harem_kids_by_parent_list_asc PARENT_KEY = hp_harem_age_neg CHILD_KEY = hp_harem_child_gender_key_neg }
+	# Each row's "backs her claim": a grown child whose backing counts toward their mother's claim (the father's, for
+	# a female keeper), as hp_claim_pts_adult_backing counts it: heir, landed, a son who can inherit, a daughter
+	# married to a ruler; not disinherited, imprisoned or hostile to her
+	every_child = {
+		limit = { has_variable = hp_harem_backs }
+		remove_variable = hp_harem_backs
+	}
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = yes
+			is_imprisoned = no
+			NOT = { has_trait = disinherited }
+			OR = {
+				scope:harem_liege.player_heir ?= this
+				highest_held_title_tier >= tier_duchy
+				is_landed = yes
+				AND = {
+					is_female = no
+					character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
+				}
+				AND = {
+					is_female = yes
+					any_spouse = { is_landed = yes }
+				}
+			}
+		}
+		if = {
+			limit = { scope:harem_liege = { is_female = yes } }
+			father ?= { save_scope_as = hp_harem_backed_parent }
+		}
+		else = {
+			mother ?= { save_scope_as = hp_harem_backed_parent }
+		}
+		if = {
+			limit = {
+				exists = scope:hp_harem_backed_parent
+				scope:hp_harem_backed_parent = {
+					is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+					has_variable = favor
+				}
+				NOR = {
+					has_relation_rival = scope:hp_harem_backed_parent
+					has_relation_nemesis = scope:hp_harem_backed_parent
+				}
+			}
+			set_variable = hp_harem_backs
+		}
+		clear_saved_scope = hp_harem_backed_parent
+	}
 
 	set_variable = {
 		name = hp_harem_num_spouses
@@ -2553,12 +2612,75 @@ calyver_harem_panel_consort_list_effect = {
 	}
 }
 
-# Root = the harem's keeper (scope:harem_liege). Fills LIST with their living children by KEY, highest first, and LIST_asc reversed.
+# Root = the harem's keeper (scope:harem_liege), after hp_harem_relative_list is built. Refills hp_harem_by_type_list
+# (the Household's default order): each consort followed by their children under 16 in the household, eldest first,
+# then the other relatives. The first of those carries the Family divider (hp_harem_rel_first_type).
+hp_harem_panel_type_list_effect = {
+	clear_variable_list = hp_harem_by_type_list
+	ordered_consort = {
+		limit = {
+			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+			calyver_harem_not_leaving_trigger = yes
+		}
+		order_by = hp_harem_type_key
+		max = 100
+		check_range_bounds = no
+		save_scope_as = hp_harem_row_parent
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_by_type_list
+				target = scope:hp_harem_row_parent
+			}
+			ordered_in_list = {
+				variable = hp_harem_relative_list
+				limit = {
+					is_child_of = scope:harem_liege
+					is_child_of = scope:hp_harem_row_parent
+				}
+				order_by = age
+				max = 100
+				check_range_bounds = no
+				set_variable = hp_harem_rel_under_parent
+				scope:harem_liege = {
+					add_to_variable_list = {
+						name = hp_harem_by_type_list
+						target = prev
+					}
+				}
+			}
+		}
+		clear_saved_scope = hp_harem_row_parent
+	}
+	ordered_in_list = {
+		variable = hp_harem_relative_list
+		limit = { NOT = { has_variable = hp_harem_rel_under_parent } }
+		order_by = hp_harem_relative_key
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_by_type_list
+				target = prev
+			}
+		}
+	}
+	ordered_in_list = {
+		variable = hp_harem_relative_list
+		limit = { NOT = { has_variable = hp_harem_rel_under_parent } }
+		order_by = hp_harem_relative_key
+		set_variable = hp_harem_rel_first_type
+	}
+}
+
+# Root = the harem's keeper (scope:harem_liege). Fills LIST with their living grown children (the Adults tab) by KEY, highest first, and LIST_asc reversed.
 calyver_harem_panel_child_list_effect = {
 	clear_variable_list = $LIST$
 	clear_variable_list = $LIST$_asc
 	ordered_child = {
-		limit = { is_alive = yes }
+		limit = {
+			is_alive = yes
+			is_adult = yes
+		}
 		order_by = $KEY$
 		max = 100
 		check_range_bounds = no
@@ -2570,7 +2692,10 @@ calyver_harem_panel_child_list_effect = {
 		}
 	}
 	ordered_child = {
-		limit = { is_alive = yes }
+		limit = {
+			is_alive = yes
+			is_adult = yes
+		}
 		order_by = $KEY_NEG$
 		max = 100
 		check_range_bounds = no
@@ -2583,13 +2708,16 @@ calyver_harem_panel_child_list_effect = {
 	}
 }
 
-# Root = the harem's keeper (scope:harem_liege). Fills LIST with their living children grouped by their other parent
+# Root = the harem's keeper (scope:harem_liege). Fills LIST with their living grown children grouped by their other parent
 # (the mother, or the father for a female keeper), the parents by PARENT_KEY and each one's children by CHILD_KEY.
 # Children whose other parent is unknown come last.
 calyver_harem_panel_children_by_parent_effect = {
 	clear_variable_list = $LIST$
 	every_child = {
-		limit = { is_alive = yes }
+		limit = {
+			is_alive = yes
+			is_adult = yes
+		}
 		if = {
 			limit = { scope:harem_liege = { is_female = yes } }
 			father ?= { add_to_temporary_list = hp_harem_other_parents }
@@ -2608,6 +2736,7 @@ calyver_harem_panel_children_by_parent_effect = {
 			ordered_child = {
 				limit = {
 					is_alive = yes
+					is_adult = yes
 					OR = {
 						mother ?= scope:hp_harem_other_parent
 						father ?= scope:hp_harem_other_parent
@@ -2628,6 +2757,7 @@ calyver_harem_panel_children_by_parent_effect = {
 	ordered_child = {
 		limit = {
 			is_alive = yes
+			is_adult = yes
 			trigger_if = {
 				limit = { scope:harem_liege = { is_female = yes } }
 				NOT = { exists = father }

@@ -1,0 +1,157 @@
+﻿## Harem Politics: hidden plots in the harem (hp_harem_plot_effects.txt, spec section 16) ##
+
+# Root = a consort. The chance she starts a plot at each of the two pulses a year
+hp_plot_start_chance_value = {
+	value = 8
+	if = {
+		limit = { has_trait = schemer }
+		add = 8
+	}
+	if = {
+		limit = { has_trait = deceitful }
+		add = 4
+	}
+	if = {
+		limit = { has_trait = ambitious }
+		add = 4
+	}
+	if = {
+		limit = { has_trait = callous }
+		add = 4
+	}
+	if = {
+		limit = { intrigue >= 15 }
+		add = 4
+	}
+	# Neglect sours her
+	if = {
+		limit = { has_character_modifier = hp_neglect_bitter_modifier }
+		add = 12
+	}
+	if = {
+		limit = { has_character_modifier = hp_neglect_mocked_modifier }
+		add = 8
+	}
+	# Content, or doing well, she has less to gain
+	if = {
+		limit = { has_trait = content }
+		add = -4
+	}
+	if = {
+		limit = {
+			has_variable = favor
+			var:favor >= favorite_consort_lower_limit
+		}
+		add = -4
+	}
+	min = 2
+	max = 45
+}
+
+# Root = the plotter, scope:hp_plot_defender saved (if any). Her intrigue against the best defender's
+hp_plot_skill_diff_value = {
+	value = intrigue
+	if = {
+		limit = { exists = scope:hp_plot_defender }
+		subtract = scope:hp_plot_defender.intrigue
+	}
+}
+
+# Root = the plotter, scope:hp_plot_kind saved. The chance the plot works
+hp_plot_success_chance_value = {
+	value = 50
+	add = {
+		value = hp_plot_skill_diff_value
+		multiply = 3
+	}
+	if = {
+		limit = { has_trait = schemer }
+		add = 10
+	}
+	# Murder is hard
+	if = {
+		limit = {
+			OR = {
+				scope:hp_plot_kind = flag:murder_child
+				scope:hp_plot_kind = flag:murder_mother
+			}
+		}
+		multiply = 0.4
+	}
+	min = 5
+	max = 90
+}
+
+# Root = the plotter, scope:hp_plot_kind saved. The chance she is caught when the plot works
+hp_plot_caught_chance_value = {
+	value = 30
+	subtract = {
+		value = hp_plot_skill_diff_value
+		multiply = 3
+	}
+	if = {
+		limit = { has_trait = deceitful }
+		add = -5
+	}
+	if = {
+		limit = { has_trait = schemer }
+		add = -10
+	}
+	if = {
+		limit = {
+			OR = {
+				scope:hp_plot_kind = flag:murder_child
+				scope:hp_plot_kind = flag:murder_mother
+			}
+		}
+		add = 15
+	}
+	min = 5
+	max = 85
+}
+
+# The same when the plot fails: a botched attempt is clumsier
+hp_plot_caught_failed_chance_value = {
+	value = hp_plot_caught_chance_value
+	add = 15
+	max = 90
+}
+
+# Root = the plotter, scope:hp_plot_defender saved. The chance she lays the blame on another consort when caught
+hp_plot_frame_chance_value = {
+	value = 10
+	add = {
+		value = hp_plot_skill_diff_value
+		multiply = 2
+	}
+	if = {
+		limit = { has_trait = deceitful }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = schemer }
+		add = 10
+	}
+	min = 0
+	max = 50
+}
+
+# Root = the plotter, scope:hp_plot_discoverer saved. The yearly chance an old plot comes to light
+hp_plot_discovery_chance_value = {
+	value = 10
+	add = {
+		value = scope:hp_plot_discoverer.intrigue
+		subtract = intrigue
+		multiply = 2
+	}
+	min = 3
+	max = 40
+	# Debug (hp_test_decisions.txt): the ruler's var:hp_test_force_discovery makes it certain
+	if = {
+		limit = {
+			exists = scope:harem_liege
+			scope:harem_liege = { has_variable = hp_test_force_discovery }
+		}
+		value = 100
+	}
+}

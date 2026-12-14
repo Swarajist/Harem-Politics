@@ -1,0 +1,7 @@
+﻿## Harem Politics: hidden plots in the harem (hp_harem_plot_effects.txt) ##
+
+# Barren Herbs: slipped into her food for a year
+hp_plot_barren_herbs_modifier = {
+	icon = fertility_negative
+	fertility = -0.5
+}

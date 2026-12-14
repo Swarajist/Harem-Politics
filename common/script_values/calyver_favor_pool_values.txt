@@ -1,7 +1,8 @@
 ﻿## Harem Politics: household spending, upkeep and the favor pool (player harems) ##
 
-# Root = a ruler. Household spending: 0 None, 1 Low, 2 Medium, 3 High (set by the Harem Keeper's tasks). Without a
-# Keeper it is None; with one but none of their tasks, Low.
+# Root = a ruler. Household spending: 0 None, 1 Low, 2 Medium, 3 High (set by the Harem Keeper's tasks), 4 Lavish
+# (reserved: nothing sets it yet; docs/favor-redesign-spec.md section 20). Without a Keeper it is None; with one but none
+# of their tasks, Low.
 calyver_harem_spending_level = {
 	value = 0
 	if = {
@@ -14,32 +15,35 @@ calyver_harem_spending_level = {
 	}
 }
 
-# Gold a month for each member of the household at Low spending; Medium doubles it, High quadruples it
+# Gold a month for each member of the household at Low spending; Medium doubles it, High quadruples it, Lavish x8
 calyver_harem_upkeep_spouse = 0.3
 calyver_harem_upkeep_concubine = 0.15
 calyver_harem_upkeep_child = 0.1
 calyver_harem_upkeep_relative = 0.1
 
-# Root = a ruler. The household at Low spending: spouses and concubines at court, every child under 16 and grown ones
-# still at court, and the other harem members.
+# Root = a ruler. The household at Low spending: spouses and concubines at court, every child under 16 (grown children
+# have left the household), and the other harem members.
 calyver_harem_upkeep_base = {
 	value = calyver_harem_upkeep_spouses
 	add = calyver_harem_upkeep_concubines
 	add = calyver_harem_upkeep_children
 	add = calyver_harem_upkeep_relatives
 }
-# Root = a ruler. Who the household feeds, and what each kind costs at Low spending.
+# Root = a ruler (also when called through another scope, e.g. from the Keeper's task). Who the household feeds, and
+# what each kind costs at Low spending.
 calyver_harem_upkeep_spouse_count = {
 	value = 0
+	save_temporary_scope_as = hp_upkeep_ruler
 	every_spouse = {
-		limit = { is_courtier_of = root }
+		limit = { is_courtier_of = scope:hp_upkeep_ruler }
 		add = 1
 	}
 }
 calyver_harem_upkeep_concubine_count = {
 	value = 0
+	save_temporary_scope_as = hp_upkeep_ruler
 	every_concubine = {
-		limit = { is_courtier_of = root }
+		limit = { is_courtier_of = scope:hp_upkeep_ruler }
 		add = 1
 	}
 }
@@ -48,21 +52,19 @@ calyver_harem_upkeep_child_count = {
 	every_child = {
 		limit = {
 			is_alive = yes
-			OR = {
-				is_adult = no
-				is_courtier_of = root
-			}
+			is_adult = no
 		}
 		add = 1
 	}
 }
 calyver_harem_upkeep_relative_count = {
 	value = 0
+	save_temporary_scope_as = hp_upkeep_ruler
 	every_courtier = {
 		limit = {
-			is_active_harem_member_trigger = { LIEGE = root }
-			NOT = { is_consort_of = root }
-			NOT = { is_child_of = root }
+			is_active_harem_member_trigger = { LIEGE = scope:hp_upkeep_ruler }
+			NOT = { is_consort_of = scope:hp_upkeep_ruler }
+			NOT = { is_child_of = scope:hp_upkeep_ruler }
 		}
 		add = 1
 	}
@@ -83,7 +85,7 @@ calyver_harem_upkeep_relatives = {
 	value = calyver_harem_upkeep_relative_count
 	multiply = calyver_harem_upkeep_relative
 }
-# Root = a ruler. What the spending level multiplies the household by: x0 None, x1 Low, x2 Medium, x4 High.
+# Root = a ruler. What the spending level multiplies the household by: x0 None, x1 Low, x2 Medium, x4 High, x8 Lavish.
 calyver_harem_spending_multiplier = {
 	value = 0
 	if = {
@@ -98,6 +100,10 @@ calyver_harem_spending_multiplier = {
 		limit = { calyver_harem_spending_level = 3 }
 		value = 4
 	}
+	else_if = {
+		limit = { calyver_harem_spending_level >= 4 }
+		value = 8
+	}
 }
 calyver_harem_upkeep_low = {
 	value = calyver_harem_upkeep_base
@@ -111,6 +117,11 @@ calyver_harem_upkeep_medium = {
 calyver_harem_upkeep_high = {
 	value = calyver_harem_upkeep_base
 	multiply = 4
+	multiply = calyver_harem_keeper_cost_factor
+}
+calyver_harem_upkeep_lavish = {
+	value = calyver_harem_upkeep_base
+	multiply = 8
 	multiply = calyver_harem_keeper_cost_factor
 }
 
@@ -187,96 +198,9 @@ calyver_harem_upkeep_value = {
 		limit = { calyver_harem_spending_level = 3 }
 		value = calyver_harem_upkeep_high
 	}
-}
-
-### The favor pool ###
-# Each favor update, a player's consorts share a pool of favor gains instead of each taking all they would.
-# Losses are not pooled. Each consort's claim is her favor gains as the favor system counts them (favor_points_additions),
-# taken from the previous update (var:hp_favor_claim). Every claim is met up to the floor first, so at Low spending each
-# consort can hold her ground against the usual decline; what is left of the pool is shared in proportion to the
-# claims above the floor, so the consorts who would gain most still gain most.
-
-# Root = a ruler. Favor guaranteed to each consort's claim before the rest is shared: about the decline at Neutral.
-calyver_favor_pool_floor_value = 8
-# Root = a ruler. Pool per consort, a month, at each spending level. Even None lets a good deal through; each level
-# above it adds less while costing more (upkeep x1, x2, x4), so lavish spending has diminishing returns.
-calyver_favor_pool_allowance = {
-	value = 10
-	if = {
-		limit = { calyver_harem_spending_level = 1 }
-		value = 14
-	}
 	else_if = {
-		limit = { calyver_harem_spending_level = 2 }
-		value = 17
-	}
-	else_if = {
-		limit = { calyver_harem_spending_level = 3 }
-		value = 19
-	}
-}
-# Root = a ruler. The whole pool
-calyver_favor_pool_size = {
-	value = 0
-	every_consort = {
-		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = root } }
-		add = 1
-	}
-	multiply = calyver_favor_pool_allowance
-}
-# Root = a ruler, with var:hp_favor_pool_floor set. Claims met in full up to the floor (a consort without a claim yet
-# is counted at the floor).
-calyver_favor_pool_guaranteed = {
-	value = 0
-	every_consort = {
-		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = root } }
-		add = {
-			value = root.var:hp_favor_pool_floor
-			if = {
-				limit = { has_variable = hp_favor_claim }
-				value = var:hp_favor_claim
-				max = root.var:hp_favor_pool_floor
-			}
-		}
-	}
-}
-# Root = a ruler, with var:hp_favor_pool_floor set. Claims beyond the floor
-calyver_favor_pool_excess_claims = {
-	value = 0
-	every_consort = {
-		limit = {
-			is_valid_for_favor_system_trigger = { HAREM_LIEGE = root }
-			has_variable = hp_favor_claim
-		}
-		add = {
-			value = var:hp_favor_claim
-			subtract = root.var:hp_favor_pool_floor
-			min = 0
-		}
-	}
-}
-# Root = a ruler, with var:hp_favor_pool_floor set. Share of each claim beyond the floor that the pool meets (0 to 1)
-calyver_favor_pool_share_value = {
-	value = 1
-	if = {
-		limit = { calyver_favor_pool_excess_claims > 0 }
-		value = calyver_favor_pool_size
-		subtract = calyver_favor_pool_guaranteed
-		min = 0
-		divide = calyver_favor_pool_excess_claims
-		max = 1
-	}
-}
-
-# Root = a consort, scope:harem_liege = her keeper (a player harem, var:hp_favor_claim set). Her favor gains this update.
-calyver_favor_pooled_additions = {
-	value = var:hp_favor_claim
-	max = scope:harem_liege.var:hp_favor_pool_floor
-	add = {
-		value = var:hp_favor_claim
-		subtract = scope:harem_liege.var:hp_favor_pool_floor
-		min = 0
-		multiply = scope:harem_liege.var:hp_favor_pool_share
+		limit = { calyver_harem_spending_level >= 4 }
+		value = calyver_harem_upkeep_lavish
 	}
 }
 
@@ -313,10 +237,7 @@ calyver_harem_splendor_size = {
 	every_child = {
 		limit = {
 			is_alive = yes
-			OR = {
-				is_adult = no
-				is_courtier_of = root
-			}
+			is_adult = no
 		}
 		add = 1
 	}
@@ -429,6 +350,21 @@ calyver_harem_splendor_spending_push = {
 		limit = { calyver_harem_spending_level = 3 }
 		value = 20
 	}
+	else_if = {
+		limit = { calyver_harem_spending_level >= 4 }
+		value = 30
+	}
+}
+# Root = a ruler. Favor the pot couldn't place this update (var:hp_fav_surplus) adds to the harem's splendor: a point for
+# every 3, at most 10
+hp_fav_surplus_splendor_push = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_surplus }
+		value = var:hp_fav_surplus
+		divide = 3
+		max = 10
+	}
 }
 # Root = a ruler. The splendor their harem drifts toward, a point a month (calyver_harem_splendor_drift_effect)
 calyver_harem_splendor_target = {
@@ -436,6 +372,7 @@ calyver_harem_splendor_target = {
 	add = calyver_harem_splendor_quality
 	add = calyver_harem_splendor_condition
 	add = calyver_harem_splendor_spending_push
+	add = hp_fav_surplus_splendor_push
 	min = 0
 	max = 100
 	round = yes

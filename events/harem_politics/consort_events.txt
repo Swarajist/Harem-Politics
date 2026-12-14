@@ -20607,7 +20607,7 @@ consort_events.0037 = {
 			PREGNANCY_CHANCE = pregnancy_chance
 		}
 		scope:recipient = {
-			calyver_favor_minor_gain_effect = yes
+			hp_favor_summon_effect = { VALUE = 8 } # Favor from his nights counts once a month
 			add_opinion = {
 				target = scope:actor
 				modifier = romance_opinion
@@ -21174,7 +21174,7 @@ consort_events.0038 = {
 			opinion = -10
 		}
 		scope:recipient = {
-			calyver_favor_moderate_loss_effect = yes
+			hp_favor_summon_effect = { VALUE = -8 } # A refused night counts within the same monthly gate
 			if = {
 				limit = {
 					OR = {

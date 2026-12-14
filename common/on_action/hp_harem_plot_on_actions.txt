@@ -1,0 +1,29 @@
+﻿## Harem Politics: hidden plots in the harem (hp_harem_plot_events.txt) ##
+
+yearly_playable_pulse = {
+	on_actions = {
+		hp_harem_plot_yearly_pulse
+	}
+}
+
+# Root = a ruler. A player's harem: two plot pulses a year, one in each half, and the yearly look into old plots
+hp_harem_plot_yearly_pulse = {
+	trigger = {
+		is_ai = no
+		hp_favor_full_system_trigger = yes
+	}
+	effect = {
+		trigger_event = {
+			id = hp_harem_plot.0001
+			days = { 1 182 }
+		}
+		trigger_event = {
+			id = hp_harem_plot.0001
+			days = { 183 365 }
+		}
+		trigger_event = {
+			id = hp_harem_plot.0100
+			days = { 1 365 }
+		}
+	}
+}

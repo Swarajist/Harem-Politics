@@ -1,0 +1,1329 @@
+﻿## Harem Politics: hidden plots in the harem (spec section 16) ##
+# Player harems only. Twice a year each scheming consort may start a plot (hp_harem_plot.0001), picks a victim and a
+# deed (hp_harem_plot.0010), and carries it out a month or three later (hp_harem_plot.0020). Her intrigue is tried
+# against the best defender's: the victim (or the child's mother), the Chief Eunuch and the Head of the Harem.
+# Four outcomes: done unnoticed (a hidden secret), done and caught (exposed, the ruler judges her), failed and caught
+# (bad blood only), failed unnoticed (nothing).
+# On the plotter while a plot runs: var:hp_plot_active, var:hp_plot_liege, var:hp_plot_target, var:hp_plot_kind (a
+# flag), var:hp_plot_vs_child (the victim is a child). After it: var:hp_plot_cooldown.
+# On a plot's secret (hp_secret_harem_plot, or secret_murder): var:hp_plot_liege, var:hp_plot_guard, var:hp_plot_kind.
+
+### Choosing ###
+
+# Root = the plotter, scope:harem_liege saved. Picks a victim and a deed; a childless plotter goes after the mothers,
+# a mother mostly after the other mothers' children.
+hp_plot_choose_effect = {
+	if = {
+		limit = {
+			hp_plot_has_child_with_trigger = { LIEGE = scope:harem_liege }
+			scope:harem_liege = {
+				any_child = {
+					hp_plot_child_target_trigger = {
+						LIEGE = scope:harem_liege
+						PLOTTER = root
+					}
+				}
+			}
+		}
+		hp_plot_cache_own_place_effect = yes
+		random_list = {
+			70 = { hp_plot_choose_child_effect = yes }
+			30 = { hp_plot_choose_mother_effect = yes }
+		}
+		# No mother to strike at: a child after all
+		if = {
+			limit = { NOT = { has_variable = hp_plot_kind } }
+			hp_plot_choose_child_effect = yes
+		}
+	}
+	else = {
+		hp_plot_choose_mother_effect = yes
+	}
+	if = {
+		limit = {
+			has_variable = hp_plot_kind
+			exists = scope:hp_plot_victim
+		}
+		set_variable = {
+			name = hp_plot_target
+			value = scope:hp_plot_victim
+			days = 150
+		}
+	}
+}
+
+# Root = the plotter. Another mother's child, rival heirs first
+hp_plot_choose_child_effect = {
+	scope:harem_liege = {
+		random_child = {
+			limit = {
+				hp_plot_child_target_trigger = {
+					LIEGE = scope:harem_liege
+					PLOTTER = root
+				}
+			}
+			weight = {
+				base = 2
+				modifier = {
+					add = 10
+					hp_plot_child_ahead_trigger = { LIEGE = scope:harem_liege }
+				}
+				modifier = {
+					add = 6
+					is_primary_heir_of = scope:harem_liege
+				}
+				modifier = {
+					add = 2
+					is_male = yes
+				}
+				modifier = {
+					add = 3
+					any_parent = {
+						NOT = { this = scope:harem_liege }
+						has_variable = favor
+						var:favor >= favorite_consort_lower_limit
+					}
+				}
+				modifier = {
+					add = 4
+					any_parent = { has_relation_rival = root }
+				}
+			}
+			save_scope_as = hp_plot_victim
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_plot_victim }
+		scope:hp_plot_victim = {
+			hp_harem_child_mother_effect = { LIEGE = scope:harem_liege }
+		}
+		set_variable = {
+			name = hp_plot_vs_child
+			value = yes
+			days = 150
+		}
+		random_list = {
+			10 = { # Starve the Nursery
+				trigger = {
+					scope:hp_plot_victim = { NOT = { has_variable = hp_care_starved } }
+				}
+				hp_plot_set_kind_effect = { KIND = starve_nursery }
+			}
+			8 = { # Bitter Milk
+				trigger = {
+					scope:hp_plot_victim = {
+						NOR = {
+							has_trait = ill
+							has_trait = sickly
+						}
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = bitter_milk }
+			}
+			8 = { # Bribe the Tutor: only while the child is being educated
+				trigger = {
+					scope:hp_plot_victim = {
+						age >= 6
+						NOT = { has_variable = hp_edu_plot_penalty }
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = bribe_tutor }
+			}
+			10 = { # Turn the Nurses
+				hp_plot_set_kind_effect = { KIND = turn_nurses }
+			}
+			6 = { # Encourage the Bully
+				trigger = {
+					exists = scope:hp_child_mother
+					scope:hp_plot_victim = { age >= 3 }
+					scope:harem_liege = {
+						any_courtier = {
+							hp_plot_bully_candidate_trigger = {
+								LIEGE = scope:harem_liege
+								VICTIM = scope:hp_plot_victim
+								MOTHER = scope:hp_child_mother
+							}
+						}
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = encourage_bully }
+			}
+			8 = { # Poison Tongue
+				trigger = {
+					scope:harem_liege = {
+						NOT = {
+							has_opinion_modifier = {
+								target = scope:hp_plot_victim
+								modifier = hp_plot_poison_tongue_opinion
+							}
+						}
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = poison_tongue }
+			}
+			6 = { # Sow Discord
+				trigger = {
+					exists = scope:hp_child_mother
+					scope:harem_liege = {
+						any_child = {
+							hp_plot_sibling_candidate_trigger = {
+								LIEGE = scope:harem_liege
+								VICTIM = scope:hp_plot_victim
+								MOTHER = scope:hp_child_mother
+							}
+						}
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = sow_discord }
+			}
+			5 = { # Accident in the Gardens: the callous only
+				trigger = {
+					has_trait = callous
+					scope:hp_plot_victim = { age >= 3 }
+				}
+				hp_plot_set_kind_effect = { KIND = garden_accident }
+			}
+			2 = { # Murder: callous and ambitious, and only a child ahead of hers
+				trigger = {
+					hp_plot_murderer_trigger = yes
+					scope:hp_plot_victim = {
+						hp_plot_child_ahead_trigger = { LIEGE = scope:harem_liege }
+					}
+				}
+				modifier = {
+					add = 2
+					scope:hp_plot_victim = { is_primary_heir_of = scope:harem_liege }
+				}
+				hp_plot_set_kind_effect = { KIND = murder_child }
+			}
+		}
+	}
+}
+
+# Root = the plotter. Another consort: Favored and Beloved mothers and pregnant rivals first
+hp_plot_choose_mother_effect = {
+	scope:harem_liege = {
+		random_consort = {
+			limit = {
+				hp_plot_mother_target_trigger = {
+					LIEGE = scope:harem_liege
+					PLOTTER = root
+				}
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 5
+					any_child = { is_child_of = scope:harem_liege }
+				}
+				modifier = {
+					add = 8
+					is_pregnant = yes
+				}
+				modifier = {
+					add = 4
+					var:favor >= favorite_consort_lower_limit
+				}
+				modifier = {
+					add = 4
+					var:favor >= beloved_consort_lower_limit
+				}
+				modifier = {
+					add = 5
+					has_relation_rival = root
+				}
+				# Bitter, she hates the favorites most
+				modifier = {
+					factor = 2
+					var:favor >= favorite_consort_lower_limit
+					root = { has_character_modifier = hp_neglect_bitter_modifier }
+				}
+			}
+			save_scope_as = hp_plot_victim
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_plot_victim }
+		if = {
+			limit = { has_variable = hp_plot_vs_child }
+			remove_variable = hp_plot_vs_child
+		}
+		random_list = {
+			10 = { # Whispers
+				hp_plot_set_kind_effect = { KIND = whispers }
+			}
+			8 = { # Ruined Gown
+				hp_plot_set_kind_effect = { KIND = ruined_gown }
+			}
+			6 = { # Turn Her Maids
+				trigger = {
+					scope:hp_plot_victim = { NOT = { has_character_modifier = hp_neglect_unattended_modifier } }
+				}
+				hp_plot_set_kind_effect = { KIND = turn_maids }
+			}
+			8 = { # Steal Her Jewels
+				hp_plot_set_kind_effect = { KIND = steal_jewels }
+			}
+			6 = { # Tainted Dish
+				trigger = {
+					scope:hp_plot_victim = { NOT = { has_trait = ill } }
+				}
+				hp_plot_set_kind_effect = { KIND = tainted_dish }
+			}
+			6 = { # Barren Herbs
+				trigger = {
+					scope:hp_plot_victim = {
+						is_pregnant = no
+						NOT = { has_character_modifier = hp_plot_barren_herbs_modifier }
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = barren_herbs }
+			}
+			8 = { # Lure Him Away
+				trigger = {
+					scope:hp_plot_victim = {
+						exists = var:hp_fav_b_intimacy
+						var:hp_fav_b_intimacy > 0
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = lure_away }
+			}
+			5 = { # Accuse of Infidelity: far likelier with a real lover to expose
+				modifier = {
+					add = 15
+					scope:hp_plot_victim = {
+						any_secret = {
+							secret_type = secret_lover
+							NOT = { is_known_by = scope:harem_liege }
+						}
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = accuse_infidelity }
+			}
+			5 = { # Frame for Theft
+				hp_plot_set_kind_effect = { KIND = frame_theft }
+			}
+			6 = { # Provoke Her
+				hp_plot_set_kind_effect = { KIND = provoke }
+			}
+			6 = { # Expose a Secret
+				trigger = {
+					scope:hp_plot_victim = {
+						any_secret = { hp_plot_exposable_secret_trigger = { LIEGE = scope:harem_liege } }
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = expose_secret }
+			}
+			20 = { # Bitter Herbs: pregnant rivals
+				trigger = {
+					scope:hp_plot_victim = { is_pregnant = yes }
+				}
+				hp_plot_set_kind_effect = { KIND = bitter_herbs }
+			}
+			2 = { # Murder: callous and ambitious, against the top rival
+				trigger = {
+					hp_plot_murderer_trigger = yes
+					scope:hp_plot_victim = {
+						hp_plot_top_rival_trigger = {
+							LIEGE = scope:harem_liege
+							PLOTTER = root
+						}
+					}
+				}
+				hp_plot_set_kind_effect = { KIND = murder_mother }
+			}
+		}
+	}
+}
+
+# Root = the plotter. Notes the deed she plans
+hp_plot_set_kind_effect = {
+	set_variable = {
+		name = hp_plot_kind
+		value = flag:$KIND$
+		days = 150
+	}
+}
+
+# Root = the plotter, scope:harem_liege saved. Once per choice: LIEGE's primary title (scope:hp_plot_succ_title) and
+# the best place any of her children by LIEGE holds in its line (local_var:hp_plot_own_place, unset if none), so each
+# rival heir is weighed against one number (hp_plot_child_ahead_trigger) instead of against all her children
+hp_plot_cache_own_place_effect = {
+	scope:harem_liege = {
+		if = {
+			limit = { exists = primary_title }
+			primary_title = { save_scope_as = hp_plot_succ_title }
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_plot_succ_title }
+		every_child = {
+			limit = {
+				is_child_of = scope:harem_liege
+				hp_plot_in_line_trigger = yes
+			}
+			save_scope_as = hp_plot_own_child
+			if = {
+				limit = {
+					OR = {
+						NOT = { exists = local_var:hp_plot_own_place }
+						"scope:hp_plot_succ_title.place_in_line_of_succession(scope:hp_plot_own_child)" < local_var:hp_plot_own_place
+					}
+				}
+				set_local_variable = {
+					name = hp_plot_own_place
+					value = "scope:hp_plot_succ_title.place_in_line_of_succession(scope:hp_plot_own_child)"
+				}
+			}
+		}
+	}
+}
+
+### Carrying it out ###
+
+# Root = the plotter; scope:harem_liege, scope:hp_plot_victim and scope:hp_plot_kind saved
+hp_plot_resolve_effect = {
+	# Who stands guard: the child's mother, or the victim herself
+	if = {
+		limit = { has_variable = hp_plot_vs_child }
+		scope:hp_plot_victim = {
+			hp_harem_child_mother_effect = { LIEGE = scope:harem_liege }
+		}
+	}
+	if = {
+		limit = {
+			has_variable = hp_plot_vs_child
+			exists = scope:hp_child_mother
+		}
+		scope:hp_child_mother = { save_scope_as = hp_plot_guard }
+	}
+	else = {
+		scope:hp_plot_victim = { save_scope_as = hp_plot_guard }
+	}
+	hp_plot_find_defender_effect = yes
+
+	# Debug (hp_test_decisions.txt): the ruler's var:hp_test_plot_outcome fixes the outcome instead of the two rolls.
+	# 1 succeeded unnoticed, 2 succeeded and caught, 3 failed and caught, 4 failed unnoticed
+	if = {
+		limit = { scope:harem_liege = { has_variable = hp_test_plot_outcome } }
+		if = {
+			limit = { scope:harem_liege.var:hp_test_plot_outcome <= 2 }
+			save_scope_value_as = {
+				name = hp_plot_succeeded
+				value = yes
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					scope:harem_liege.var:hp_test_plot_outcome = 2
+					scope:harem_liege.var:hp_test_plot_outcome = 3
+				}
+			}
+			save_scope_value_as = {
+				name = hp_plot_caught
+				value = yes
+			}
+		}
+	}
+	else = {
+		random = {
+			chance = hp_plot_success_chance_value
+			save_scope_value_as = {
+				name = hp_plot_succeeded
+				value = yes
+			}
+		}
+		if = {
+			limit = { exists = scope:hp_plot_succeeded }
+			random = {
+				chance = hp_plot_caught_chance_value
+				save_scope_value_as = {
+					name = hp_plot_caught
+					value = yes
+				}
+			}
+		}
+		else = {
+			random = {
+				chance = hp_plot_caught_failed_chance_value
+				save_scope_value_as = {
+					name = hp_plot_caught
+					value = yes
+				}
+			}
+		}
+	}
+
+	if = {
+		limit = { exists = scope:hp_plot_succeeded }
+		hp_plot_apply_effect = yes
+		hp_plot_notify_effect = yes
+		if = {
+			limit = { exists = scope:hp_plot_caught }
+			hp_plot_caught_effect = yes
+		}
+		else = {
+			hp_plot_hide_effect = yes
+		}
+	}
+	else_if = {
+		limit = { exists = scope:hp_plot_caught }
+		hp_plot_caught_effect = yes
+	}
+}
+
+# Root = the plotter. The best defender (scope:hp_plot_defender): whoever has the sharpest intrigue among the guard,
+# the Chief Eunuch and the Head of the Harem. Martial is no help here.
+hp_plot_find_defender_effect = {
+	scope:hp_plot_guard = {
+		if = {
+			limit = { is_alive = yes }
+			add_to_temporary_list = hp_plot_defenders
+		}
+	}
+	scope:harem_liege = {
+		random_court_position_holder = {
+			type = chief_eunuch_court_position
+			limit = {
+				NOT = { this = root }
+				is_imprisoned = no
+			}
+			add_to_temporary_list = hp_plot_defenders
+		}
+		# The engine notes the Head at each update; look for her only when it has not
+		if = {
+			limit = { exists = var:hp_harem_head }
+			var:hp_harem_head = { save_scope_as = harem_head }
+		}
+		else = {
+			calyver_harem_find_head_effect = yes
+		}
+	}
+	scope:harem_head ?= {
+		if = {
+			limit = {
+				NOT = { this = root }
+				is_imprisoned = no
+				NOT = { is_in_list = hp_plot_defenders }
+			}
+			add_to_temporary_list = hp_plot_defenders
+		}
+	}
+	ordered_in_list = {
+		list = hp_plot_defenders
+		order_by = intrigue
+		save_scope_as = hp_plot_defender
+	}
+}
+
+# Root = the plotter. The deed lands
+hp_plot_apply_effect = {
+	### Against children ###
+	if = {
+		limit = { scope:hp_plot_kind = flag:starve_nursery }
+		# The engine pays a starved child half its share
+		scope:hp_plot_victim = {
+			set_variable = {
+				name = hp_care_starved
+				value = yes
+				years = 1
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:bitter_milk }
+		scope:hp_plot_victim = {
+			random_list = {
+				60 = { hp_child_condition_add_effect = { CONDITION = fevers } }
+				40 = {
+					contract_disease_effect = {
+						DISEASE = ill
+						TREATMENT_EVENT = yes
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:bribe_tutor }
+		# -15% on the education roll for a year
+		scope:hp_plot_victim = {
+			set_variable = {
+				name = hp_edu_plot_penalty
+				value = yes
+				years = 1
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:turn_nurses }
+		scope:hp_plot_victim = {
+			random_list = {
+				50 = { hp_child_condition_add_effect = { CONDITION = underfed } }
+				50 = { hp_child_condition_add_effect = { CONDITION = teased } }
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:encourage_bully }
+		scope:harem_liege = {
+			random_courtier = {
+				limit = {
+					hp_plot_bully_candidate_trigger = {
+						LIEGE = scope:harem_liege
+						VICTIM = scope:hp_plot_victim
+						MOTHER = scope:hp_plot_guard
+					}
+				}
+				weight = {
+					base = 1
+					modifier = {
+						add = 10
+						is_child_of = root
+					}
+					modifier = {
+						add = 3
+						age > scope:hp_plot_victim.age
+					}
+				}
+				save_scope_as = hp_plot_bully
+			}
+		}
+		if = {
+			limit = { exists = scope:hp_plot_bully }
+			scope:hp_plot_victim = { set_relation_bully = scope:hp_plot_bully }
+		}
+		else = {
+			scope:hp_plot_victim = { hp_child_condition_add_effect = { CONDITION = teased } }
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:poison_tongue }
+		scope:harem_liege = {
+			add_opinion = {
+				target = scope:hp_plot_victim
+				modifier = hp_plot_poison_tongue_opinion
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:sow_discord }
+		scope:harem_liege = {
+			random_child = {
+				limit = {
+					hp_plot_sibling_candidate_trigger = {
+						LIEGE = scope:harem_liege
+						VICTIM = scope:hp_plot_victim
+						MOTHER = scope:hp_plot_guard
+					}
+				}
+				weight = {
+					base = 3
+					# Not her own, if she can help it
+					modifier = {
+						factor = 0.33
+						is_child_of = root
+					}
+				}
+				save_scope_as = hp_plot_sibling
+			}
+		}
+		scope:hp_plot_sibling ?= {
+			# Old enough: rivals; younger: a grudge that lingers
+			if = {
+				limit = {
+					can_set_relation_rival_even_if_teen_trigger = { CHARACTER = scope:hp_plot_victim }
+				}
+				set_relation_rival_effect = {
+					TARGET = scope:hp_plot_victim
+					REASON = hp_plot_rival_discord_reason
+				}
+			}
+			else = {
+				add_opinion = {
+					target = scope:hp_plot_victim
+					modifier = hp_plot_sow_discord_opinion
+				}
+				scope:hp_plot_victim = {
+					add_opinion = {
+						target = scope:hp_plot_sibling
+						modifier = hp_plot_sow_discord_opinion
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:garden_accident }
+		scope:hp_plot_victim = {
+			random_list = {
+				60 = { increase_wounds_no_death_effect = { REASON = accident } }
+				40 = {
+					trigger = { NOT = { has_trait = scarred } }
+					add_trait = scarred
+				}
+			}
+		}
+	}
+	### Murder, of a child or a mother ###
+	else_if = {
+		limit = {
+			OR = {
+				scope:hp_plot_kind = flag:murder_child
+				scope:hp_plot_kind = flag:murder_mother
+			}
+		}
+		unknown_murder_effect = {
+			VICTIM = scope:hp_plot_victim
+			MURDERER = root
+			REASON = death_murder
+		}
+		random_secret = {
+			type = secret_murder
+			limit = { secret_target = scope:hp_plot_victim }
+			hp_plot_mark_secret_effect = yes
+		}
+	}
+	### Against mothers ###
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:whispers }
+		scope:hp_plot_victim = { calyver_favor_moderate_loss_effect = yes }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:ruined_gown }
+		scope:hp_plot_victim = {
+			calyver_favor_minor_loss_effect = yes
+			random = {
+				chance = 30
+				if = {
+					limit = { NOT = { has_character_modifier = hp_neglect_threadbare_modifier } }
+					add_character_modifier = {
+						modifier = hp_neglect_threadbare_modifier
+						years = 1
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:turn_maids }
+		scope:hp_plot_victim = {
+			add_character_modifier = {
+				modifier = hp_neglect_unattended_modifier
+				years = 1
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:steal_jewels }
+		scope:hp_plot_victim = {
+			# A concubine pawns what is left to keep up appearances; a wife loses face
+			if = {
+				limit = {
+					is_concubine = yes
+					NOT = { has_character_modifier = hp_neglect_pawned_jewels_modifier }
+				}
+				add_character_modifier = {
+					modifier = hp_neglect_pawned_jewels_modifier
+					years = 1
+				}
+			}
+			else = {
+				add_prestige = medium_prestige_loss
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:tainted_dish }
+		scope:hp_plot_victim = {
+			contract_disease_effect = {
+				DISEASE = ill
+				TREATMENT_EVENT = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:barren_herbs }
+		scope:hp_plot_victim = {
+			add_character_modifier = {
+				modifier = hp_plot_barren_herbs_modifier
+				years = 1
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:lure_away }
+		scope:hp_plot_victim = {
+			hp_favor_bucket_add_effect = {
+				BUCKET = intimacy
+				VALUE = -20
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:accuse_infidelity }
+		scope:harem_liege = {
+			add_opinion = {
+				target = scope:hp_plot_victim
+				modifier = hp_plot_accused_infidelity_opinion
+			}
+		}
+		# A real lover comes out
+		scope:hp_plot_victim = {
+			random_secret = {
+				type = secret_lover
+				limit = { NOT = { is_known_by = scope:harem_liege } }
+				expose_secret = root
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:frame_theft }
+		scope:harem_liege = {
+			add_opinion = {
+				target = scope:hp_plot_victim
+				modifier = hp_plot_framed_theft_opinion
+			}
+		}
+		# Sometimes it comes before the ruler, who may lock her up for a season
+		random = {
+			chance = 30
+			save_scope_value_as = {
+				name = hp_plot_theft_event
+				value = yes
+			}
+			scope:harem_liege = { trigger_event = hp_harem_plot.0102 }
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:provoke }
+		scope:harem_liege = {
+			add_opinion = {
+				target = scope:hp_plot_victim
+				modifier = hp_plot_provoked_opinion
+			}
+		}
+		scope:hp_plot_victim = { calyver_favor_minor_loss_effect = yes }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:expose_secret }
+		# The ruler comes to know it, and no one knows from whom. Deliberately revealed to him alone (reveal_to, not
+		# expose_secret): the plotter stays hidden, and the rest of the court does not learn it through her
+		scope:hp_plot_victim = {
+			random_secret = {
+				limit = { hp_plot_exposable_secret_trigger = { LIEGE = scope:harem_liege } }
+				reveal_to = scope:harem_liege
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:bitter_herbs }
+		# The miscarriage as the mod's pregnancy interactions do it (calyver_miscarriage_effects.txt)
+		scope:hp_plot_victim = {
+			save_scope_as = mother
+			if = {
+				limit = { exists = pregnancy_real_father }
+				pregnancy_real_father = { save_scope_as = real_father }
+			}
+			trigger_event = pregnancy.2101
+			random = {
+				chance = 25
+				contract_disease_effect = {
+					DISEASE = ill
+					TREATMENT_EVENT = yes
+				}
+			}
+		}
+	}
+}
+
+# Root = the plotter. What the ruler sees of a deed that landed, without the culprit's name. Hidden deeds (the
+# tutor, barren herbs, his straying eye) and murder (the game's own notice) send nothing.
+hp_plot_notify_effect = {
+	if = {
+		limit = { scope:hp_plot_kind = flag:starve_nursery }
+		hp_plot_message_effect = { KIND = starve_nursery }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:bitter_milk }
+		hp_plot_message_effect = { KIND = bitter_milk }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:turn_nurses }
+		hp_plot_message_effect = { KIND = turn_nurses }
+	}
+	else_if = {
+		limit = {
+			scope:hp_plot_kind = flag:encourage_bully
+			exists = scope:hp_plot_bully
+		}
+		hp_plot_message_effect = { KIND = encourage_bully }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:poison_tongue }
+		hp_plot_message_effect = { KIND = poison_tongue }
+	}
+	else_if = {
+		limit = {
+			scope:hp_plot_kind = flag:sow_discord
+			exists = scope:hp_plot_sibling
+		}
+		hp_plot_message_effect = { KIND = sow_discord }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:garden_accident }
+		hp_plot_message_effect = { KIND = garden_accident }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:whispers }
+		hp_plot_message_effect = { KIND = whispers }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:ruined_gown }
+		hp_plot_message_effect = { KIND = ruined_gown }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:turn_maids }
+		hp_plot_message_effect = { KIND = turn_maids }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:steal_jewels }
+		hp_plot_message_effect = { KIND = steal_jewels }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:tainted_dish }
+		hp_plot_message_effect = { KIND = tainted_dish }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:accuse_infidelity }
+		hp_plot_message_effect = { KIND = accuse_infidelity }
+	}
+	else_if = {
+		limit = {
+			scope:hp_plot_kind = flag:frame_theft
+			NOT = { exists = scope:hp_plot_theft_event }
+		}
+		hp_plot_message_effect = { KIND = frame_theft }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:provoke }
+		hp_plot_message_effect = { KIND = provoke }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:expose_secret }
+		hp_plot_message_effect = { KIND = expose_secret }
+	}
+	else_if = {
+		limit = { scope:hp_plot_kind = flag:bitter_herbs }
+		hp_plot_message_effect = { KIND = bitter_herbs }
+	}
+}
+
+# A short message to the ruler about the victim (scope:hp_plot_victim)
+hp_plot_message_effect = {
+	scope:harem_liege = {
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_bad
+				title = hp_plot_msg_$KIND$
+				left_icon = scope:hp_plot_victim
+				custom_tooltip = hp_plot_msg_$KIND$_desc
+			}
+		}
+	}
+}
+
+### Hidden or caught ###
+
+# Root = the plotter. Done unnoticed: a hidden secret (a murder already left the game's own murder secret)
+hp_plot_hide_effect = {
+	if = {
+		limit = {
+			NOR = {
+				scope:hp_plot_kind = flag:murder_child
+				scope:hp_plot_kind = flag:murder_mother
+			}
+		}
+		add_secret = {
+			type = hp_secret_harem_plot
+			target = scope:hp_plot_victim
+		}
+		random_secret = {
+			type = hp_secret_harem_plot
+			limit = {
+				secret_target = scope:hp_plot_victim
+				NOT = { exists = var:hp_plot_liege }
+			}
+			hp_plot_mark_secret_effect = yes
+		}
+	}
+}
+
+# Root = the plotter, this = a plot's secret. Notes whose harem it was, who guards the victim, and the deed
+hp_plot_mark_secret_effect = {
+	set_variable = {
+		name = hp_plot_liege
+		value = scope:harem_liege
+	}
+	set_variable = {
+		name = hp_plot_guard
+		value = scope:hp_plot_guard
+	}
+	set_variable = {
+		name = hp_plot_kind
+		value = scope:hp_plot_kind
+	}
+}
+
+# Root = the plotter. Caught at once: the defender who saw it (scope:hp_plot_catcher) brings it out
+hp_plot_caught_effect = {
+	scope:hp_plot_defender ?= { save_scope_as = hp_plot_catcher }
+	# A murder: the game's murder secret is exposed, with all its consequences
+	if = {
+		limit = {
+			exists = scope:hp_plot_succeeded
+			OR = {
+				scope:hp_plot_kind = flag:murder_child
+				scope:hp_plot_kind = flag:murder_mother
+			}
+		}
+		save_scope_as = hp_plot_blamed
+		random_secret = {
+			type = secret_murder
+			limit = { secret_target = scope:hp_plot_victim }
+			if = {
+				limit = { exists = scope:hp_plot_catcher }
+				reveal_to = scope:hp_plot_catcher
+				expose_secret = scope:hp_plot_catcher
+			}
+			else = {
+				reveal_to = scope:harem_liege
+				expose_secret = scope:harem_liege
+			}
+		}
+	}
+	else = {
+		hp_plot_frame_effect = yes
+	}
+	hp_plot_exposed_effect = yes
+}
+
+# Root = the plotter. Frame a Rival: a sly plotter may lay the blame on another consort (scope:hp_plot_blamed is
+# whoever takes the blame). Framed, she walks free, but a deed that landed is still hers to hide.
+hp_plot_frame_effect = {
+	if = {
+		limit = {
+			hp_plot_can_frame_trigger = yes
+			scope:harem_liege = {
+				any_consort = {
+					hp_plot_scapegoat_trigger = {
+						LIEGE = scope:harem_liege
+						PLOTTER = root
+						VICTIM = scope:hp_plot_victim
+						GUARD = scope:hp_plot_guard
+					}
+				}
+			}
+		}
+		random = {
+			chance = hp_plot_frame_chance_value
+			scope:harem_liege = {
+				random_consort = {
+					limit = {
+						hp_plot_scapegoat_trigger = {
+							LIEGE = scope:harem_liege
+							PLOTTER = root
+							VICTIM = scope:hp_plot_victim
+							GUARD = scope:hp_plot_guard
+						}
+					}
+					weight = {
+						base = 1
+						modifier = {
+							add = 5
+							has_relation_rival = root
+						}
+						modifier = {
+							add = 3
+							var:favor >= favorite_consort_lower_limit
+						}
+					}
+					save_scope_as = hp_plot_scapegoat
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_plot_scapegoat }
+		scope:hp_plot_scapegoat = { save_scope_as = hp_plot_blamed }
+		if = {
+			limit = { exists = scope:hp_plot_succeeded }
+			hp_plot_hide_effect = yes
+		}
+	}
+	else = {
+		save_scope_as = hp_plot_blamed
+	}
+}
+
+# Exposed, at once or later. Scopes: harem_liege, hp_plot_blamed (who takes the blame), hp_plot_victim, hp_plot_guard,
+# hp_plot_kind; hp_plot_succeeded if the deed was done; hp_plot_catcher (who brought it out), hp_plot_later (exposed
+# afterwards) if any.
+hp_plot_exposed_effect = {
+	if = {
+		limit = { exists = scope:hp_plot_succeeded }
+		# Murder has the game's own consequences; for the rest the victim (or the mother) and the ruler turn on her
+		if = {
+			limit = {
+				NOR = {
+					scope:hp_plot_kind = flag:murder_child
+					scope:hp_plot_kind = flag:murder_mother
+				}
+			}
+			scope:hp_plot_guard = {
+				if = {
+					limit = {
+						is_alive = yes
+						NOT = { this = scope:hp_plot_blamed }
+					}
+					if = {
+						limit = { NOT = { this = scope:hp_plot_victim } }
+						add_opinion = {
+							target = scope:hp_plot_blamed
+							modifier = hp_plot_harmed_my_child_opinion
+						}
+					}
+					else = {
+						add_opinion = {
+							target = scope:hp_plot_blamed
+							modifier = hp_plot_harmed_me_opinion
+						}
+					}
+				}
+			}
+			scope:harem_liege = {
+				add_opinion = {
+					target = scope:hp_plot_blamed
+					modifier = hp_plot_plotted_in_harem_opinion
+				}
+			}
+		}
+		scope:hp_plot_blamed = {
+			if = {
+				limit = { has_variable = favor }
+				calyver_favor_medium_loss_effect = yes
+			}
+		}
+		# The ruler judges her
+		scope:harem_liege = {
+			if = {
+				limit = {
+					is_ai = no
+					scope:hp_plot_blamed = { is_alive = yes }
+				}
+				trigger_event = hp_harem_plot.0101
+			}
+		}
+	}
+	else = {
+		# A botched attempt: bad blood, no more
+		scope:hp_plot_guard = {
+			if = {
+				limit = {
+					is_alive = yes
+					NOT = { this = scope:hp_plot_blamed }
+				}
+				add_opinion = {
+					target = scope:hp_plot_blamed
+					modifier = hp_plot_attempted_harm_opinion
+				}
+			}
+		}
+		scope:harem_liege = {
+			add_opinion = {
+				target = scope:hp_plot_blamed
+				modifier = hp_plot_attempted_liege_opinion
+			}
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_generic_neutral
+					title = hp_plot_msg_caught_failed
+					left_icon = scope:hp_plot_blamed
+					right_icon = scope:hp_plot_victim
+					custom_tooltip = hp_plot_msg_caught_failed_desc
+				}
+			}
+		}
+	}
+}
+
+# Root = a plot's secret, from its on_expose (hp_secret_types.txt): the ruler learns of an old plot and judges her
+hp_plot_secret_exposed_effect = {
+	if = {
+		limit = {
+			exists = var:hp_plot_liege
+			var:hp_plot_liege = { is_alive = yes }
+			exists = scope:secret_target
+			scope:secret_owner = { is_alive = yes }
+		}
+		var:hp_plot_liege = { save_scope_as = harem_liege }
+		scope:secret_owner = { save_scope_as = hp_plot_blamed }
+		scope:secret_target = { save_scope_as = hp_plot_victim }
+		if = {
+			limit = { exists = var:hp_plot_guard }
+			var:hp_plot_guard = { save_scope_as = hp_plot_guard }
+		}
+		else = {
+			scope:secret_target = { save_scope_as = hp_plot_guard }
+		}
+		scope:secret_exposer ?= { save_scope_as = hp_plot_catcher }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = var:hp_plot_kind
+		}
+		save_scope_value_as = {
+			name = hp_plot_succeeded
+			value = yes
+		}
+		save_scope_value_as = {
+			name = hp_plot_later
+			value = yes
+		}
+		hp_plot_exposed_effect = yes
+	}
+	scope:secret_owner = { secret_exposed_owner_opinion_effects_effect = yes }
+}
+
+### Ending ###
+
+# Root = the plotter. The plot is over, whatever came of it: a year or two before the next
+hp_plot_end_effect = {
+	if = {
+		limit = { has_variable = hp_plot_active }
+		remove_variable = hp_plot_active
+	}
+	if = {
+		limit = { has_variable = hp_plot_kind }
+		remove_variable = hp_plot_kind
+	}
+	if = {
+		limit = { has_variable = hp_plot_target }
+		remove_variable = hp_plot_target
+	}
+	if = {
+		limit = { has_variable = hp_plot_vs_child }
+		remove_variable = hp_plot_vs_child
+	}
+	if = {
+		limit = { has_variable = hp_plot_liege }
+		remove_variable = hp_plot_liege
+	}
+	random_list = {
+		50 = {
+			set_variable = {
+				name = hp_plot_cooldown
+				years = 1
+			}
+		}
+		50 = {
+			set_variable = {
+				name = hp_plot_cooldown
+				years = 2
+			}
+		}
+	}
+}
+
+### The yearly look into old plots ###
+
+# Root = the plotter, scope:harem_liege saved. The victim's mother (or the victim) and the Chief Eunuch may come upon
+# one of her old plots; whoever has the sharper intrigue looks, and exposes it if they find it.
+hp_plot_yearly_discovery_effect = {
+	random_secret = {
+		limit = { hp_plot_secret_of_trigger = { LIEGE = scope:harem_liege } }
+		save_scope_as = hp_plot_check_secret
+	}
+	if = {
+		limit = { exists = scope:hp_plot_check_secret }
+		scope:hp_plot_check_secret = {
+			if = {
+				limit = {
+					exists = var:hp_plot_guard
+					var:hp_plot_guard = {
+						is_alive = yes
+						is_imprisoned = no
+						NOT = { this = root }
+					}
+				}
+				var:hp_plot_guard = { add_to_temporary_list = hp_plot_lookers }
+			}
+		}
+		scope:harem_liege = {
+			random_court_position_holder = {
+				type = chief_eunuch_court_position
+				limit = {
+					NOT = { this = root }
+					is_imprisoned = no
+				}
+				add_to_temporary_list = hp_plot_lookers
+			}
+		}
+		ordered_in_list = {
+			list = hp_plot_lookers
+			limit = {
+				NOT = { scope:hp_plot_check_secret = { is_known_by = prev } }
+			}
+			order_by = intrigue
+			save_scope_as = hp_plot_discoverer
+		}
+		if = {
+			limit = { exists = scope:hp_plot_discoverer }
+			random = {
+				chance = hp_plot_discovery_chance_value
+				# A murder's secret is the game's own: note the plot before it is exposed (and gone), to judge her after
+				scope:hp_plot_check_secret = {
+					if = {
+						limit = { secret_type = secret_murder }
+						save_scope_value_as = {
+							name = hp_plot_was_murder
+							value = yes
+						}
+						secret_target = { save_scope_as = hp_plot_victim }
+						if = {
+							limit = { exists = var:hp_plot_guard }
+							var:hp_plot_guard = { save_scope_as = hp_plot_guard }
+						}
+						else = {
+							secret_target = { save_scope_as = hp_plot_guard }
+						}
+						save_scope_value_as = {
+							name = hp_plot_kind
+							value = var:hp_plot_kind
+						}
+					}
+					reveal_to = scope:hp_plot_discoverer
+					expose_secret = scope:hp_plot_discoverer
+				}
+				# Its exposure has the game's own consequences; the harem's favor follows and the ruler judges her, as
+				# when caught at once (a plot secret does the same from its on_expose)
+				if = {
+					limit = { exists = scope:hp_plot_was_murder }
+					save_scope_as = hp_plot_blamed
+					scope:hp_plot_discoverer = { save_scope_as = hp_plot_catcher }
+					save_scope_value_as = {
+						name = hp_plot_succeeded
+						value = yes
+					}
+					save_scope_value_as = {
+						name = hp_plot_later
+						value = yes
+					}
+					hp_plot_exposed_effect = yes
+				}
+			}
+		}
+	}
+}
