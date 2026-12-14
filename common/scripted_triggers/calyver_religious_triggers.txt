@@ -372,7 +372,6 @@ relation_with_character_is_incestuous_in_rite_trigger = {
 		}
 	}
 }
-# Checked til here. Continue below
 trait_is_criminal_in_rite_trigger = {
 	OR = {
 		#KINSLAYER
