@@ -59,3 +59,11 @@ hp_child_edu_weight_trigger = {
 	exists = court_owner
 	is_child_of = court_owner
 }
+# Root = a child at scope:hp_care_liege's court who is not their harem child. One the player's household keeps
+# (hp_household_member_trigger: their own child whose other parent is not in the harem, or kin whose mother lives in
+# the harem, or an orphan); the care year judges them at the household's spending
+hp_care_kept_child_trigger = {
+	scope:hp_care_liege = { hp_favor_full_system_trigger = yes }
+	is_courtier_of = scope:hp_care_liege
+	hp_household_member_trigger = { LIEGE = scope:hp_care_liege }
+}

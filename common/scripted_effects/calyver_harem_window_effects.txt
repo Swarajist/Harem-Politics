@@ -1557,29 +1557,11 @@ calyver_update_harem_panel_effect = {
 		remove_variable = hp_harem_islamic
 	}
 
-	# The household's relatives: children under 16, and mother, aunts and sisters, unmarried and at court
+	# The household's relatives (hp_household_member_trigger): the keeper's children, and other kin under 16 or of the
+	# harem's sex, unmarried and at court
 	every_in_list = {
 		variable = hp_harem_relative_list
-		if = {
-			limit = { has_variable = hp_harem_relative }
-			remove_variable = hp_harem_relative
-		}
-		if = {
-			limit = { has_variable = hp_harem_rel_first }
-			remove_variable = hp_harem_rel_first
-		}
-		if = {
-			limit = { has_variable = hp_harem_rel_first_asc }
-			remove_variable = hp_harem_rel_first_asc
-		}
-		if = {
-			limit = { has_variable = hp_harem_rel_first_type }
-			remove_variable = hp_harem_rel_first_type
-		}
-		if = {
-			limit = { has_variable = hp_harem_rel_under_parent }
-			remove_variable = hp_harem_rel_under_parent
-		}
+		hp_harem_clear_relative_row_effect = yes
 	}
 	clear_variable_list = hp_harem_relative_list
 	every_courtier = {
@@ -1607,15 +1589,34 @@ calyver_update_harem_panel_effect = {
 			target = this
 		}
 	}
+	every_in_list = {
+		variable = hp_harem_relative_list
+		hp_harem_set_relative_row_effect = yes
+	}
 
-	# The first relative in each order carries the Household's Family divider
+	# The first of the Children and the first of the Family in each order carry their section's divider (the default
+	# order's: hp_harem_panel_type_list_effect)
 	ordered_in_list = {
 		variable = hp_harem_relative_list
+		limit = { is_child_of = scope:harem_liege }
+		order_by = hp_harem_relative_key
+		set_variable = hp_harem_kid_first
+	}
+	ordered_in_list = {
+		variable = hp_harem_relative_list
+		limit = { NOT = { is_child_of = scope:harem_liege } }
 		order_by = hp_harem_relative_key
 		set_variable = hp_harem_rel_first
 	}
 	ordered_in_list = {
 		variable = hp_harem_relative_list
+		limit = { is_child_of = scope:harem_liege }
+		order_by = hp_harem_relative_key_neg
+		set_variable = hp_harem_kid_first_asc
+	}
+	ordered_in_list = {
+		variable = hp_harem_relative_list
+		limit = { NOT = { is_child_of = scope:harem_liege } }
 		order_by = hp_harem_relative_key_neg
 		set_variable = hp_harem_rel_first_asc
 	}
@@ -2613,10 +2614,30 @@ calyver_harem_panel_consort_list_effect = {
 }
 
 # Root = the harem's keeper (scope:harem_liege), after hp_harem_relative_list is built. Refills hp_harem_by_type_list
-# (the Household's default order): each consort followed by their children under 16 in the household, eldest first,
-# then the other relatives. The first of those carries the Family divider (hp_harem_rel_first_type).
+# (the Household's default order): the consorts; then the Children section, each consort's children in the consorts'
+# order (eldest first) and then those whose other parent is not in the harem; then the Family. The first child and
+# the first of the Family carry their section's divider (hp_harem_kid_first_type, hp_harem_rel_first_type).
 hp_harem_panel_type_list_effect = {
 	clear_variable_list = hp_harem_by_type_list
+	set_local_variable = {
+		name = hp_harem_kid_seen
+		value = 0
+	}
+	ordered_consort = {
+		limit = {
+			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+			calyver_harem_not_leaving_trigger = yes
+		}
+		order_by = hp_harem_type_key
+		max = 100
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_by_type_list
+				target = prev
+			}
+		}
+	}
 	ordered_consort = {
 		limit = {
 			is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
@@ -2627,10 +2648,6 @@ hp_harem_panel_type_list_effect = {
 		check_range_bounds = no
 		save_scope_as = hp_harem_row_parent
 		scope:harem_liege = {
-			add_to_variable_list = {
-				name = hp_harem_by_type_list
-				target = scope:hp_harem_row_parent
-			}
 			ordered_in_list = {
 				variable = hp_harem_relative_list
 				limit = {
@@ -2641,6 +2658,7 @@ hp_harem_panel_type_list_effect = {
 				max = 100
 				check_range_bounds = no
 				set_variable = hp_harem_rel_under_parent
+				hp_harem_mark_first_kid_effect = yes
 				scope:harem_liege = {
 					add_to_variable_list = {
 						name = hp_harem_by_type_list
@@ -2653,7 +2671,24 @@ hp_harem_panel_type_list_effect = {
 	}
 	ordered_in_list = {
 		variable = hp_harem_relative_list
-		limit = { NOT = { has_variable = hp_harem_rel_under_parent } }
+		limit = {
+			is_child_of = scope:harem_liege
+			NOT = { has_variable = hp_harem_rel_under_parent }
+		}
+		order_by = age
+		max = 100
+		check_range_bounds = no
+		hp_harem_mark_first_kid_effect = yes
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_by_type_list
+				target = prev
+			}
+		}
+	}
+	ordered_in_list = {
+		variable = hp_harem_relative_list
+		limit = { NOT = { is_child_of = scope:harem_liege } }
 		order_by = hp_harem_relative_key
 		max = 100
 		check_range_bounds = no
@@ -2666,9 +2701,118 @@ hp_harem_panel_type_list_effect = {
 	}
 	ordered_in_list = {
 		variable = hp_harem_relative_list
-		limit = { NOT = { has_variable = hp_harem_rel_under_parent } }
+		limit = { NOT = { is_child_of = scope:harem_liege } }
 		order_by = hp_harem_relative_key
 		set_variable = hp_harem_rel_first_type
+	}
+}
+
+# Root = a child being added to hp_harem_by_type_list. The first one carries the Children divider.
+hp_harem_mark_first_kid_effect = {
+	if = {
+		limit = { local_var:hp_harem_kid_seen = 0 }
+		set_variable = hp_harem_kid_first_type
+		set_local_variable = {
+			name = hp_harem_kid_seen
+			value = 1
+		}
+	}
+}
+
+# Root = a relative in the household of scope:harem_liege, its list just rebuilt. What their row shows: for the keeper's
+# children their other parent (hp_harem_rel_parent); for other children their mother, else their father, else that
+# they are orphans (hp_harem_rel_orphan); and for all but the keeper, how the household keeps them (hp_kept: the care
+# bar at the household's spending, hp_kept_level_value) unless they are a harem child, whose mother's claim keeps them.
+hp_harem_set_relative_row_effect = {
+	if = {
+		limit = { is_child_of = scope:harem_liege }
+		random_parent = {
+			limit = { NOT = { this = scope:harem_liege } }
+			save_temporary_scope_as = hp_harem_row_other_parent
+		}
+		if = {
+			limit = { exists = scope:hp_harem_row_other_parent }
+			set_variable = {
+				name = hp_harem_rel_parent
+				value = scope:hp_harem_row_other_parent
+			}
+		}
+	}
+	else_if = {
+		limit = { is_adult = no }
+		if = {
+			limit = { mother ?= { is_alive = yes } }
+			mother = { save_temporary_scope_as = hp_harem_row_other_parent }
+		}
+		else_if = {
+			limit = { father ?= { is_alive = yes } }
+			father = { save_temporary_scope_as = hp_harem_row_other_parent }
+		}
+		if = {
+			limit = { exists = scope:hp_harem_row_other_parent }
+			set_variable = {
+				name = hp_harem_rel_parent
+				value = scope:hp_harem_row_other_parent
+			}
+		}
+		else = {
+			set_variable = hp_harem_rel_orphan
+		}
+	}
+	if = {
+		limit = {
+			NOT = { this = scope:harem_liege }
+			NOT = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
+		}
+		set_variable = hp_kept
+	}
+}
+
+# Root = a relative from the household's last list. Drops what their row showed.
+hp_harem_clear_relative_row_effect = {
+	if = {
+		limit = { has_variable = hp_harem_relative }
+		remove_variable = hp_harem_relative
+	}
+	if = {
+		limit = { has_variable = hp_harem_rel_first }
+		remove_variable = hp_harem_rel_first
+	}
+	if = {
+		limit = { has_variable = hp_harem_rel_first_asc }
+		remove_variable = hp_harem_rel_first_asc
+	}
+	if = {
+		limit = { has_variable = hp_harem_rel_first_type }
+		remove_variable = hp_harem_rel_first_type
+	}
+	if = {
+		limit = { has_variable = hp_harem_kid_first }
+		remove_variable = hp_harem_kid_first
+	}
+	if = {
+		limit = { has_variable = hp_harem_kid_first_asc }
+		remove_variable = hp_harem_kid_first_asc
+	}
+	if = {
+		limit = { has_variable = hp_harem_kid_first_type }
+		remove_variable = hp_harem_kid_first_type
+	}
+	if = {
+		limit = { has_variable = hp_harem_rel_under_parent }
+		remove_variable = hp_harem_rel_under_parent
+	}
+	if = {
+		limit = { has_variable = hp_harem_rel_parent }
+		remove_variable = hp_harem_rel_parent
+	}
+	if = {
+		limit = { has_variable = hp_harem_rel_orphan }
+		remove_variable = hp_harem_rel_orphan
+	}
+	if = {
+		limit = { has_variable = hp_kept }
+		remove_variable = hp_kept
 	}
 }
 

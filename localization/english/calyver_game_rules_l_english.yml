@@ -96,7 +96,7 @@
  setting_calyver_child_mortality_very_high_desc: "Twice the normal chance that a young child of your [harem|E] dies of illness"
  rule_calyver_harem_education: "#V Harem Politics:#! Harem Education"
  setting_calyver_harem_education_harem: "#high The Harem Decides"
- setting_calyver_harem_education_harem_desc: "Each mother in a [harem|E] is the [guardian|E] of her own children, up to 5 at a time, and chooses their [education_focus|E]. The ruler cannot pick their guardians, nor change their focus unless a Patriarch or Matriarch, Overseer, Scholar, Theologian, Administrator, Diplomat or August, or of a culture with the Storytellers tradition"
+ setting_calyver_harem_education_harem_desc: "Each mother in a [harem|E] is the [guardian|E] of her own children, up to 5 at a time, and chooses their [education_focus|E]. The ruler cannot pick their guardians, nor change their focus unless a Patriarch or Matriarch, Overseer, Scholar, Theologian, Administrator, Seducer, Diplomat or August, or of a culture with the Storytellers tradition"
  setting_calyver_harem_education_heir: "#high The Harem Decides, the Ruler Picks the Heir's Focus"
  setting_calyver_harem_education_heir_desc: "As The Harem Decides, but the ruler may always choose the [education_focus|E] of their [primary_heir|E]"
  setting_calyver_harem_education_father_focus: "#high The Harem Decides, the Ruler Picks the Focus"

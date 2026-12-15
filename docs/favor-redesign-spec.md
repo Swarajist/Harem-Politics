@@ -339,11 +339,12 @@ All are our own `hp_` modifiers, **with no fertility effects** (the tiers alread
 
 ## 11. The household and the UI
 
-- **Children stay in the household until 16.** At 16 they leave: no upkeep, no stake, no need. Grown children at
-  court no longer cost upkeep.
+- **Children stay in the household until 16.** At 16 the ruler's sons leave (daughters, for a woman's harem); a
+  child of the harem's sex stays while unmarried (§22c). Past 16 there is no upkeep, no stake, no need.
 - **A child away from court** (a ward elsewhere or a hostage) pauses: no stake, no need, no care year.
 - **A child whose mother is gone or outside the harem:** their stake goes unclaimed. Orphans are handled later.
-- **Harem tab:** minors are listed under their mother, each with a **care bar**.
+- **Household tab:** consorts, then a **Children** section, then a **Family** section (§22c). Harem children have a
+  **care bar**; everyone else in the household a **kept bar** at the household's spending.
 - **Children tab:** renamed **Adults**, listing only grown children. Each row can show which mother they back, their
   claim points, and their traits.
 
@@ -544,7 +545,7 @@ Strong.
 
 | Kind | Traits or conditions |
 |---|---|
-| Lifestyle | Family Hierarch (Patriarch/Matriarch), Overseer, Scholar, Theologian, Administrator, Diplomat, August |
+| Lifestyle | Family Hierarch (Patriarch/Matriarch), Overseer, Scholar, Theologian, Administrator, Seducer, Diplomat, August |
 | Culture | The Storytellers tradition (vanilla's better ward education) |
 
 ### Game rule: Harem Education
@@ -758,6 +759,32 @@ Nothing can select it today; every table that depends on spending already has it
   `can_be_granted_titles_by` (already overridden).
 - **Deliberate simplifications:** Mocked is −5 opinion from everyone (a modifier can't target harem members only);
   the base counts consorts, not every household member.
+
+## 22c. Household round (2026-12-15)
+
+- **Who lives in the household** (`hp_household_member_trigger`, `calyver_concubine_standing_triggers.txt`). The
+  harem's sex is the one opposite the ruler's; "mother" means the parent of that sex. Always unmarried, no one's
+  concubine, a courtier, and not a consort.
+  - The ruler's own children: under 16, and past 16 while unmarried if of the harem's sex.
+  - Other kin (`hp_household_kin_trigger`): close or extended family by blood; step family (a consort's child by
+    another, a consort of the ruler's parent, a child of a consort of the ruler's parent); and the children of a
+    step-sibling or step-child. They live there under 16 if their mother lives in the harem (a consort, or unmarried
+    kin living there) or they have no living parent; past 16 only if of the harem's sex.
+  - This replaces the old puberty rules (siblings before puberty; a parent, aunt or sibling of the harem's sex past it).
+- **Sections:** consorts, then Children (the ruler's own; in the default order grouped by their other parent in the
+  consorts' order, then those whose other parent is not in the harem), then Family. Each order has its own Children
+  and Family divider (`hp_harem_kid_first*`, `hp_harem_rel_first*`). Rows for the ruler's children name their other
+  parent; rows for other minors name their mother (else father), or "Orphan".
+- **Kept bar:** everyone in the household but the ruler and the harem children (`hp_kept`) shows how the household keeps
+  them: spending None Hardship, Low or Medium Ordinary, High or Lavish Pampered (`hp_kept_level_value`; never
+  Over-pampered, a step below a child whose mother passes on all she wins). Minors among them get the care year at that
+  level each birthday (`hp_care_kept_child_trigger`), with its conditions and their marks at 16. Adults: display only.
+- **Childbirth:** a concubine who dies carrying or within a week of bearing her keeper's child is elevated in death when
+  his rite has either elevating Concubine Mothers doctrine (the child's gender and recognition don't matter).
+- **Harem Keeper:** a eunuch gets the Keeper's own +10 only; the eunuch tradition's +30 (inside vanilla's
+  `general_aptitude_bonus`) no longer stacks (`hp_keeper_general_aptitude_bonus`, a copy without it).
+- **Focus:** Seducer joins the traits that let the ruler change a harem child's focus (Administrator was already there).
+- **Favor tooltip:** the bonus favor lines and the tier thresholds are gone.
 
 ---
 

@@ -3,5 +3,18 @@
 on_death = {
 	on_actions = {
 		calyver_concubine_standing_on_keeper_death
+		hp_concubine_standing_on_childbirth_death
+	}
+}
+
+# A concubine who dies carrying or just having borne her keeper's child is elevated in death (her traits are still hers
+# to change while she is about to die)
+hp_concubine_standing_on_childbirth_death = {
+	trigger = {
+		has_global_variable = calyver_concubine_standing_setup_done
+		has_trait = hp_concubine
+	}
+	effect = {
+		hp_concubine_childbirth_elevation_effect = yes
 	}
 }

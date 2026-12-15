@@ -29,7 +29,7 @@ hp_harem_keeper_court_position = {
 	aptitude_level_breakpoints = { 20 40 60 80 }
 
 	# How good is this character in this position? root scope is the holder of the court position
-	# Harem Politics: stewardship and intrigue, each at its fullest only at 40; a eunuch 10; and their diplomacy and intrigue
+	# Harem Politics: stewardship and intrigue, each at its fullest only at 40; a eunuch 10 (and not the eunuch tradition's 30 as well); and their diplomacy and intrigue
 	# against the Head of the Harem's, who will try them at every turn (so the aptitude moves with who heads the harem)
 	aptitude = {
 		value = 1
@@ -181,7 +181,7 @@ hp_harem_keeper_court_position = {
 		}
 
 		#add = court_position_aptitude_low_penalty_value
-		add = general_aptitude_bonus
+		add = hp_keeper_general_aptitude_bonus
 	}
 
 	# Is this an available position for this court? (root is court owner)

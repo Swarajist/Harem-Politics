@@ -447,41 +447,99 @@ calyver_harem_not_leaving_trigger = {
 	}
 }
 
-# Root = a courtier of scope:harem_liege. Family living in the harem, unmarried and no one's concubine: the keeper's
-# children until 16 (then they leave), siblings before puberty (10 for girls, 12 for boys), and, past it, a parent,
-# an aunt or uncle or a sibling of the harem's sex (the sex opposite the keeper's: women for a man's harem, men for a
-# woman's).
-# One who marries leaves the household (a consort of the keeper is listed as a consort instead).
+# Root = a courtier of scope:harem_liege. Family living in the harem, unmarried and no one's concubine
+# (hp_household_member_trigger). One who marries leaves the household (a consort of the keeper is listed as a consort
+# instead).
 calyver_harem_household_relative_trigger = {
+	hp_household_member_trigger = { LIEGE = scope:harem_liege }
+}
+
+# Root = a courtier of LIEGE. Who lives in LIEGE's harem besides the consorts. The harem's sex is the one opposite
+# LIEGE's (women for a man's harem, men for a woman's); "mother" below means the parent of the harem's sex.
+#	- LIEGE's own children: until 16, and past it while unmarried if of the harem's sex (the other sex leaves at 16)
+#	- any other kin (hp_household_kin_trigger: close, extended or step family): under 16 if their mother lives in the
+#	  harem (a consort of LIEGE, or unmarried kin living there) or they are orphans (no living parent); past 16 only
+#	  if of the harem's sex and unmarried
+hp_household_member_trigger = {
 	is_married = no
 	is_concubine = no
-	NOT = { this = scope:harem_liege }
-	NOT = { is_consort_of = scope:harem_liege }
+	NOT = { this = $LIEGE$ }
+	NOT = { is_consort_of = $LIEGE$ }
 	OR = {
-		# Their children until 16, sons and daughters alike
 		AND = {
-			is_child_of = scope:harem_liege
-			is_adult = no
+			is_child_of = $LIEGE$
+			OR = {
+				is_adult = no
+				hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+			}
 		}
 		AND = {
-			calyver_harem_before_puberty_trigger = yes
-			is_sibling_of = scope:harem_liege
-		}
-		AND = {
+			NOT = { is_child_of = $LIEGE$ }
+			hp_household_kin_trigger = { LIEGE = $LIEGE$ }
 			trigger_if = {
-				limit = { scope:harem_liege = { is_female = no } }
-				is_female = yes
+				limit = { is_adult = no }
+				OR = {
+					# Their mother lives in the harem
+					any_parent = {
+						is_alive = yes
+						hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+						OR = {
+							is_consort_of = $LIEGE$
+							AND = {
+								is_courtier_of = $LIEGE$
+								is_adult = yes
+								is_married = no
+								is_concubine = no
+								hp_household_kin_trigger = { LIEGE = $LIEGE$ }
+							}
+						}
+					}
+					# An orphan
+					NOT = {
+						any_parent = { is_alive = yes }
+					}
+				}
 			}
 			trigger_else = {
-				is_female = no
-			}
-			calyver_harem_before_puberty_trigger = no
-			OR = {
-				is_parent_of = scope:harem_liege
-				is_uncle_or_aunt_of = scope:harem_liege
-				is_sibling_of = scope:harem_liege
+				hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
 			}
 		}
+	}
+}
+
+# Root = a character. Of the harem's sex: the sex opposite LIEGE's.
+hp_harem_sex_trigger = {
+	trigger_if = {
+		limit = { $LIEGE$ = { is_female = no } }
+		is_female = yes
+	}
+	trigger_else = {
+		is_female = no
+	}
+}
+
+# Root = a character. Kin of LIEGE for the household: close or extended family by blood; step family (a step-child,
+# the child of one of LIEGE's consorts; a step-parent, a consort of LIEGE's parent; a step-sibling, the child of a
+# consort of LIEGE's parent); or the child of a step-sibling or step-child.
+hp_household_kin_trigger = {
+	OR = {
+		is_close_or_extended_family_of = $LIEGE$
+		hp_household_step_kin_trigger = { LIEGE = $LIEGE$ }
+		any_parent = {
+			hp_household_step_kin_trigger = { LIEGE = $LIEGE$ }
+		}
+	}
+}
+# Root = a character. LIEGE's step-child, step-parent or step-sibling.
+hp_household_step_kin_trigger = {
+	OR = {
+		any_parent = {
+			OR = {
+				is_consort_of = $LIEGE$
+				any_consort = { is_parent_of = $LIEGE$ }
+			}
+		}
+		any_consort = { is_parent_of = $LIEGE$ }
 	}
 }
 

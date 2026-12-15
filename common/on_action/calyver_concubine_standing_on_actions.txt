@@ -30,6 +30,14 @@ on_birth_child = {
 	}
 }
 
+# root = the mother. Remembered for a week, so a death in childbirth (vanilla's birth.3011 and its like, which fire
+# from on_birth_mother and kill her when their option is taken) can elevate her
+on_birth_mother = {
+	on_actions = {
+		hp_concubine_standing_on_birth_mother
+	}
+}
+
 # on_death fires while the character still counts as a living heir, so wait a day
 on_death = {
 	on_actions = {
@@ -169,6 +177,17 @@ calyver_concubine_standing_on_keeper_death = {
 		every_concubine = {
 			limit = { is_alive = yes }
 			calyver_end_concubinage_traits_effect = yes
+		}
+	}
+}
+hp_concubine_standing_on_birth_mother = {
+	trigger = {
+		has_trait = hp_concubine
+	}
+	effect = {
+		add_character_flag = {
+			flag = hp_recent_birth
+			days = 7
 		}
 	}
 }
