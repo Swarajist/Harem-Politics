@@ -2054,7 +2054,7 @@ imperial_concubine_status_aptitude_value = {
 			is_lowborn = yes
 		}
 		add = { 
-			value = -5
+			value = -10
 			desc = grand_consort_lowborn_description
 		}
 	}
