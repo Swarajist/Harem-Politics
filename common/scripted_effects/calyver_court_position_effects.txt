@@ -662,11 +662,11 @@ grand_consort_revoked_court_position_effect = {
 		}
 	}
 }
-# Checked til here. Continue below
 
 #Invalidated position
 grand_consort_invalidated_court_position_effect = {
 }
+# Checked til here. Continue below
 
 # Other Four Consorts effects
 high_consort_gained_court_position_effect = {
@@ -862,6 +862,21 @@ high_consort_gained_court_position_effect = {
 				}
 			}
 			clear_negative_consort_modifiers_effect = yes # They're no longer unfavored
+			hidden_effect = { # Notify relatives
+				every_close_family_member = {
+					limit = {
+						this != scope:liege
+						is_ai = no
+					}
+					send_interface_message = {
+						type = event_generic_good_text 
+						title = grand_consort_promotion_t 
+						right_icon = scope:employee
+						left_icon = scope:liege
+						custom_tooltip = $TITLE$_consort_promotion_toast_desc_hp
+					}
+				}
+			}
 			if = { # Newly appointed HC (true promotion)
 				limit = {
 					NOT = {
@@ -894,41 +909,25 @@ high_consort_gained_court_position_effect = {
 						}
 					}
 
-					hidden_effect = { # Notify relatives
+					hidden_effect = {
 						every_close_family_member = {
 							limit = {
 								this != scope:liege
-							}
-							if = {
-								limit = {
-									NOR = {
-										has_opinion_modifier = {
-											target = scope:liege
-											modifier = forced_family_concubine_marriage_opinion
-										}
-										has_opinion_modifier = {
-											target = scope:liege
-											modifier = thankful_consort_relative_opinion
-										}
+								hp_accepts_harems = yes
+								NOR = {
+									has_opinion_modifier = {
+										target = scope:liege
+										modifier = forced_family_concubine_marriage_opinion
 									}
-									hp_accepts_harems = yes
-								}
-								add_opinion = {
-									target = scope:liege
-									modifier = thankful_consort_relative_opinion
+									has_opinion_modifier = {
+										target = scope:liege
+										modifier = thankful_consort_relative_opinion
+									}
 								}
 							}
-							if = {
-								limit = {
-									is_ai = no
-								}
-								send_interface_message = {
-									type = event_generic_good_text 
-									title = grand_consort_promotion_t 
-									right_icon = scope:employee
-									left_icon = scope:liege
-									custom_tooltip = $TITLE$_consort_promotion_toast_desc_hp
-								}
+							add_opinion = {
+								target = scope:liege
+								modifier = thankful_consort_relative_opinion
 							}
 						}
 					}
@@ -1691,6 +1690,21 @@ imperial_concubine_gained_court_position_effect = {
 			}
 			clear_negative_consort_modifiers_effect = yes # They're no longer unfavored
 			add_character_flag = imperial_concubine_flag
+			hidden_effect = { # Notify relatives
+				every_close_family_member = {
+					limit = {
+						this != scope:liege
+						is_ai = no
+					}
+					send_interface_message = {
+						type = event_generic_good_text 
+						title = grand_consort_promotion_t 
+						right_icon = scope:employee
+						left_icon = scope:liege
+						custom_tooltip = imperial_concubine_promotion_toast_desc_hp
+					}
+				}
+			}
 			if = { # Newly appointed IC (true promotion)
 				limit = {
 					NOT = {
@@ -1723,42 +1737,26 @@ imperial_concubine_gained_court_position_effect = {
 						}
 					}
 
-					hidden_effect = { # Notify relatives
+					hidden_effect = {
 						every_close_family_member = {
 							limit = {
 								this != scope:liege
-							}
-							if = {
-								limit = {
-									NOR = {
-										has_opinion_modifier = {
-											target = scope:liege
-											modifier = forced_family_concubine_marriage_opinion
-										}
-										has_opinion_modifier = {
-											target = scope:liege
-											modifier = thankful_consort_relative_opinion
-										}
+								hp_accepts_harems = yes
+								NOR = {
+									has_opinion_modifier = {
+										target = scope:liege
+										modifier = forced_family_concubine_marriage_opinion
 									}
-									hp_accepts_harems = yes
-								}
-								add_opinion = {
-									target = scope:liege
-									modifier = thankful_consort_relative_opinion
-									opinion = 5
+									has_opinion_modifier = {
+										target = scope:liege
+										modifier = thankful_consort_relative_opinion
+									}
 								}
 							}
-							if = {
-								limit = {
-									is_ai = no
-								}
-								send_interface_message = {
-									type = event_generic_good_text 
-									title = grand_consort_promotion_t 
-									right_icon = scope:employee
-									left_icon = scope:liege
-									custom_tooltip = imperial_concubine_promotion_toast_desc_hp
-								}
+							add_opinion = {
+								target = scope:liege
+								modifier = thankful_consort_relative_opinion
+								opinion = 5
 							}
 						}
 					}
