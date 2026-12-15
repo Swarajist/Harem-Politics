@@ -767,7 +767,8 @@ Nothing can select it today; every table that depends on spending already has it
   concubine, a courtier, and not a consort.
   - The ruler's own children: under 16, and past 16 while unmarried if of the harem's sex.
   - Other kin (`hp_household_kin_trigger`): close or extended family by blood; step family (a consort's child by
-    another, a consort of the ruler's parent, a child of a consort of the ruler's parent); and the children of a
+    another; a step-parent, any spouse or concubine of the ruler's parent, now or before, even after the parent's death;
+    a step-parent's child); and the children of a
     step-sibling or step-child. They live there under 16 if their mother lives in the harem (a consort, or unmarried
     kin living there) or they are orphans (no living mother; the other parent may live); past 16 only if of the
     harem's sex.
@@ -792,6 +793,8 @@ Nothing can select it today; every table that depends on spending already has it
   `general_aptitude_bonus`) no longer stacks (`hp_keeper_general_aptitude_bonus`, a copy without it).
 - **Focus:** Seducer joins the traits that let the ruler change a harem child's focus (Administrator was already there).
 - **Favor tooltip:** the bonus favor lines and the tier thresholds are gone.
+- **Focus button:** greyed out in the Household row while the harem holds the child's focus (`hp_harem_focus_locked`);
+  the separate greyed guardian button for harem-educated children is gone.
 
 ---
 
