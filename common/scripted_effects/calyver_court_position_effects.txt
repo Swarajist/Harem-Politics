@@ -20,166 +20,173 @@ grand_consort_gained_court_position_effect = {
 				}
 				add_to_list = harem_members_list
 			}
-			every_in_list = {
-				list = harem_members_list
-				send_interface_toast = {
-					type = event_generic_bad
-					title = grand_consort_promotion_toast
-					right_icon = scope:grand_consort
-					left_icon = scope:liege
-					custom_tooltip = grand_consort_promotion_toast_desc_hp
-					
-					if = {
-						limit = {
-							scope:grand_consort = {
-								NOT = {
-									has_demoted_or_divorced_as_ps_opinion_trigger = {
-										TARGET = scope:liege
+			if = {
+				limit = {
+					any_in_list = {
+						list = harem_members_list
+						count >= 1
+					}
+				}
+				every_in_list = {
+					list = harem_members_list
+					send_interface_toast = {
+						type = event_generic_bad
+						title = grand_consort_promotion_toast
+						right_icon = scope:grand_consort
+						left_icon = scope:liege
+						custom_tooltip = grand_consort_promotion_toast_desc_hp
+
+						if = {
+							limit = {
+								scope:grand_consort = {
+									NOT = {
+										has_demoted_or_divorced_as_ps_opinion_trigger = {
+											TARGET = scope:liege
+										}
 									}
 								}
 							}
-						}
-						# Update their opinion
-						if = {
-							limit = {
-								NOR = {
-									has_any_good_relationship_with_character_trigger = { CHARACTER = scope:employee }
-
-									has_relation_soulmate = scope:liege
-								}
-								opinion = {
-									target = scope:employee
-									value <= low_positive_opinion
-								}
-							}
-							# Update the head of the harem's opinion on the Grand Consort
+							# Update their opinion
 							if = {
 								limit = {
-									OR = {
-										is_head_of_the_harem_trigger = {
-											LIEGE = scope:liege
-										}
-										is_high_consort_trigger = {
-											LIEGE = scope:liege
-										}
-										scope:liege.primary_spouse ?= this
-										AND = {
-											NOT = { is_consort_of = scope:liege }
-											trigger_if = {
-												limit = {
-													hp_accepts_harems = no
-												}
-												OR = {
-													has_trait = ambitious
-													has_trait = arrogant
-													has_trait = greedy
-												}
-											}
-											trigger_else = {
-												hp_accepts_harems = yes
-											}
-										}
-									}
-									OR = {
-										has_trait = craven
-										has_trait = paranoid
-										has_trait = shy
-	
-										harem_politics_evil_consort_trigger = yes
-
-										has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:employee }
-									}
-									NOT = { has_trait = trusting }
-								}
-								add_opinion = {
-									target = scope:employee
-									modifier = threatening_consort_opinion
-								}
-								add_opinion = { #Feeling the pressure
-									modifier = respect_opinion
-									opinion = -10
-									target = scope:liege
-								}
-							}
-							# Others will also update their opinion
-							else_if = {
-								limit = {
-									harem_politics_evil_consort_trigger = yes
-									trigger_if = {
-										limit = {
-											hp_accepts_harems = no
-										}
-										OR = {
-											has_trait = ambitious
-											has_trait = arrogant
-											has_trait = greedy
-										}
-									}
-									trigger_else = {
-										hp_accepts_harems = yes
-									}
 									NOR = {
-										is_head_of_the_harem_trigger = {
-											LIEGE = scope:liege
-										}
-										has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:liege }
+										has_any_good_relationship_with_character_trigger = { CHARACTER = scope:employee }
+
+										has_relation_soulmate = scope:liege
 									}
-								}
-								if = {
-									limit = {
-										is_consort_of = scope:liege
-										NOR = {
-											has_opinion_modifier = {
-												target = scope:employee
-												modifier = envy_consort_opinion
-											}
-											has_demoted_or_divorced_as_ps_opinion_trigger = {
-												TARGET = scope:liege
-											}
-										}
-									}
-									add_opinion = {
+									opinion = {
 										target = scope:employee
-										modifier = envy_consort_opinion
+										value <= low_positive_opinion
 									}
 								}
-								if = { # Your other relatives don't like you surpassing their authority
+								# Update the head of the harem's opinion on the Grand Consort
+								if = { # The Head, the PS, High Consorts and other relatives will feel threatened
 									limit = {
+										OR = {
+											is_head_of_the_harem_trigger = {
+												LIEGE = scope:liege
+											}
+											is_high_consort_trigger = {
+												LIEGE = scope:liege
+											}
+											scope:liege.primary_spouse ?= this
+											AND = {
+												NOT = { is_consort_of = scope:liege }
+												trigger_if = {
+													limit = {
+														hp_accepts_harems = no
+													}
+													OR = {
+														has_trait = ambitious
+														has_trait = arrogant
+														has_trait = greedy
+													}
+												}
+												trigger_else = {
+													hp_accepts_harems = yes
+												}
+											}
+										}
+									}
+									if = {
+										limit = {
+											OR = {
+												has_trait = craven
+												has_trait = paranoid
+												has_trait = shy
+			
+												harem_politics_evil_consort_trigger = yes
+
+												has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:employee }
+											}
+											NOT = { has_trait = trusting }
+										}
+										add_opinion = {
+											target = scope:employee
+											modifier = threatening_consort_opinion
+										}
+										add_opinion = { #Feeling the pressure
+											modifier = respect_opinion
+											opinion = -10
+											target = scope:liege
+										}
+									}
+								}
+								# Others will also update their opinion
+								else_if = {
+									limit = {
+										harem_politics_evil_consort_trigger = yes
+										trigger_if = {
+											limit = {
+												hp_accepts_harems = no
+											}
+											OR = {
+												has_trait = ambitious
+												has_trait = arrogant
+												has_trait = greedy
+											}
+										}
+										trigger_else = {
+											hp_accepts_harems = yes
+										}
 										NOT = {
-											is_consort_of = scope:liege
+											has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:liege }
 										}
 									}
-									add_opinion = {
-										modifier = respect_opinion
-										opinion = -10
-										target = scope:liege
+									if = {
+										limit = {
+											is_consort_of = scope:liege
+											NOR = {
+												has_opinion_modifier = {
+													target = scope:employee
+													modifier = envy_consort_opinion
+												}
+												has_demoted_or_divorced_as_ps_opinion_trigger = {
+													TARGET = scope:liege
+												}
+											}
+										}
+										add_opinion = {
+											target = scope:employee
+											modifier = envy_consort_opinion
+										}
 									}
-									add_opinion = {
-										target = scope:employee
-										modifier = threatening_consort_opinion
-										opinion = -5
+									else_if = { # Your other relatives don't like you surpassing their authority
+										limit = {
+											NOT = {
+												is_consort_of = scope:liege
+											}
+										}
+										add_opinion = {
+											modifier = respect_opinion
+											opinion = -10
+											target = scope:liege
+										}
+										add_opinion = {
+											target = scope:employee
+											modifier = threatening_consort_opinion
+											opinion = -10
+										}
 									}
 								}
 							}
-						}
-						if = {
-							limit = {
-								scope:employee = {
-									harem_politics_evil_consort_trigger = yes
+							if = {
+								limit = {
+									scope:employee = {
+										harem_politics_evil_consort_trigger = yes
+									}
+									is_consort_of = scope:liege
 								}
-								is_consort_of = scope:liege
-							}
-							stress_impact = {
-								craven = minor_stress_impact_gain
-								shy = minor_stress_impact_gain
-								paranoid = miniscule_stress_impact_gain
+								stress_impact = {
+									craven = minor_stress_impact_gain
+									paranoid = miniscule_stress_impact_gain
+								}
 							}
 						}
 					}
 				}
 			}
 		}
-
 		# Shared effects
 		if = {
 			limit = { 
@@ -266,7 +273,6 @@ grand_consort_gained_court_position_effect = {
 				}
 			}
 		}
-
 		# Effects for a secondary consort who isn't a demoted PS
 		if = {
 			limit = {
@@ -301,7 +307,6 @@ grand_consort_gained_court_position_effect = {
 					}
 				}
 			}
-
 			if = { # Newly appointed GC (true promotion)
 				limit = {
 					NOT = {
@@ -406,6 +411,7 @@ grand_consort_gained_court_position_effect = {
 	}
 }
 
+# Checked til here. Continue below
 #Basic effect for losing a court position
 grand_consort_revoked_court_position_effect = {
 	scope:employee = {
