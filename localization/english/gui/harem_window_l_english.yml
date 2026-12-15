@@ -161,6 +161,7 @@
  HP_SIDE_CHAMBERS_RULER: "@warning_icon! #N [Character.GetFirstNameNoTooltip] is a ruler.#!\n"
  HP_SIDE_CHAMBERS_IMPRISONED: "@warning_icon! #N [Character.GetFirstNameNoTooltip] is imprisoned.#!\n"
  HP_HAREM_FOCUS_SET_TT: "#T Education Focus#!\n[Character.GetFocus.GetName]\n\n#I Click to change it#!"
+ HP_HAREM_FOCUS_LOCKED_TT: "#T Education Focus#!\n[Character.GetFocus.GetName]\n\n#N The harem handles the education of the child: [Character.GetHerHis] mother chose this focus.#!"
  HP_HAREM_FOCUS_NONE_TT: "#T Education Focus#!\n#N None set#!\n\n#I Click to choose one#!"
  HP_HAREM_HAS_GUARDIAN_TT: "#T $educate_child_interaction$#!\n#N [Character.GetFirstNameNoTooltip] already has a [guardian|E].#!"
  HP_WORD_PRIMARY: "Primary Spouse"

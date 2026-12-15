@@ -3209,8 +3209,8 @@ types harem_types {
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/prison.dds" }
 					}
-					# Before adulthood: their education focus (as the character window draws it), and a guardian; a harem
-					# child's guardian is the harem's to choose
+					# Before adulthood: their education focus (as the character window draws it; greyed out while the
+					# harem holds it), and a guardian (none to choose for a child the harem educates)
 					hp_harem_focus_action = {
 						visible = "[And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) )]"
 					}
@@ -3230,15 +3230,6 @@ types harem_types {
 						{
 							enabled = no
 							tooltip = "HP_HAREM_HAS_GUARDIAN_TT"
-						}
-						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
-					}
-					hp_harem_action = {
-						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsAdult ) ), GetScriptedGui( 'hp_harem_education_by_harem' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
-						blockoverride "action_click"
-						{
-							enabled = no
-							tooltip = "HP_HAREM_EDUCATION_BY_HAREM_TT"
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
 					}
@@ -3295,8 +3286,8 @@ types harem_types {
 			parentanchor = center
 			size = { 32 32 }
 			onclick = "[OpenGameViewData( 'character_focus', Character.GetID )]"
-			enabled = "[Character.PlayerCanManageFocus]"
-			tooltip = "[SelectLocalization( Character.GetFocus.IsValid, 'HP_HAREM_FOCUS_SET_TT', 'HP_HAREM_FOCUS_NONE_TT' )]"
+			enabled = "[And( Character.PlayerCanManageFocus, Not( GetScriptedGui( 'hp_harem_focus_locked' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ) ) )]"
+			tooltip = "[SelectLocalization( GetScriptedGui( 'hp_harem_focus_locked' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), 'HP_HAREM_FOCUS_LOCKED_TT', SelectLocalization( Character.GetFocus.IsValid, 'HP_HAREM_FOCUS_SET_TT', 'HP_HAREM_FOCUS_NONE_TT' ) )]"
 
 			icon_round_button_base = {}
 

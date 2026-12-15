@@ -363,3 +363,11 @@ hp_care_cond_entitled = {
 	scope = character
 	is_shown = { has_character_modifier = hp_child_cond_entitled_modifier }
 }
+# Root = a child. Their education focus is the harem's (hp_harem_focus_locked_trigger): the Household's focus button is
+# greyed out
+hp_harem_focus_locked = {
+	scope = character
+	is_shown = {
+		hp_harem_focus_locked_trigger = yes
+	}
+}

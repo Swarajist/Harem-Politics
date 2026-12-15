@@ -523,27 +523,33 @@ hp_harem_sex_trigger = {
 }
 
 # Root = a character. Kin of LIEGE for the household: close or extended family by blood; step family (a step-child,
-# the child of one of LIEGE's consorts; a step-parent, a consort of LIEGE's parent; a step-sibling, the child of a
-# consort of LIEGE's parent); or the child of a step-sibling or step-child.
+# the child of one of LIEGE's consorts; a step-parent, a spouse or concubine of LIEGE's parent, now or before, even
+# after the parent's death; a step-sibling, the child of such a step-parent); or the child of a step-sibling or
+# step-child.
 hp_household_kin_trigger = {
 	OR = {
 		is_close_or_extended_family_of = $LIEGE$
 		hp_household_step_kin_trigger = { LIEGE = $LIEGE$ }
-		any_parent = {
-			hp_household_step_kin_trigger = { LIEGE = $LIEGE$ }
-		}
+		mother ?= { hp_household_step_kin_trigger = { LIEGE = $LIEGE$ } }
+		father ?= { hp_household_step_kin_trigger = { LIEGE = $LIEGE$ } }
 	}
 }
-# Root = a character. LIEGE's step-child, step-parent or step-sibling.
+# Root = a character. LIEGE's step-parent (calyver_is_parent_partner_for_trigger: a spouse, concubine, former spouse or
+# former concubine of LIEGE's parent), step-child or step-sibling.
 hp_household_step_kin_trigger = {
 	OR = {
-		any_parent = {
-			OR = {
-				is_consort_of = $LIEGE$
-				any_consort = { is_parent_of = $LIEGE$ }
-			}
-		}
-		any_consort = { is_parent_of = $LIEGE$ }
+		calyver_is_parent_partner_for_trigger = { CHARACTER = $LIEGE$ }
+		mother ?= { hp_household_step_parent_of_trigger = { LIEGE = $LIEGE$ } }
+		father ?= { hp_household_step_parent_of_trigger = { LIEGE = $LIEGE$ } }
+	}
+}
+# Root = a parent of someone. A consort of LIEGE (that someone is LIEGE's step-child) or LIEGE's step-parent (a
+# step-sibling).
+hp_household_step_parent_of_trigger = {
+	NOT = { this = $LIEGE$ }
+	OR = {
+		is_consort_of = $LIEGE$
+		calyver_is_parent_partner_for_trigger = { CHARACTER = $LIEGE$ }
 	}
 }
 
