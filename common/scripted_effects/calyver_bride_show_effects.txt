@@ -227,7 +227,7 @@ bride_show_ending_effect = {
 		}
 	}
 }
-# Checked til here. Continue below
+
 bride_show_relationship_effect = {
 	$FIRST_CONSORT$ = {
 		random_list = {
