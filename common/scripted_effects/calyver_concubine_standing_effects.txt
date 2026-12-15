@@ -661,9 +661,10 @@ calyver_raise_to_primary_spouse_effect = {
 		}
 	}
 }
-# Root = a concubine just about to die (on_death). One who dies carrying her keeper's child, or within days of bearing
-# it (flag hp_recent_birth, set on the birth), is elevated in death where her keeper's rite elevates concubine mothers
-# (either Concubine Mothers doctrine that elevates; the child's gender and recognition do not matter here).
+# Root = a concubine just about to die (on_death). One who dies within days of bearing her keeper's child (flag
+# hp_recent_birth, set on the birth), the child living and healthy, is elevated in death where her keeper's rite
+# elevates concubine mothers (either Concubine Mothers doctrine that elevates; the child's gender and recognition do
+# not matter here). Dying while still carrying the child does not count.
 hp_concubine_childbirth_elevation_effect = {
 	if = {
 		limit = {
@@ -675,19 +676,13 @@ hp_concubine_childbirth_elevation_effect = {
 					rite_has_parameter = concubine_mothers_elevated_gender
 				}
 			}
-			OR = {
-				AND = {
-					has_character_flag = hp_recent_birth
-					any_child = {
-						even_if_dead = yes
-						age < 1
-						is_child_of = root.concubinist
-					}
-				}
-				AND = {
-					is_pregnant = yes
-					pregnancy_assumed_father ?= root.concubinist
-				}
+			has_character_flag = hp_recent_birth
+			any_child = {
+				is_alive = yes
+				age < 1
+				is_child_of = root.concubinist
+				NOT = { has_trait = sickly }
+				NOT = { has_trait_with_flag = illness }
 			}
 		}
 		save_scope_as = cs_concubine

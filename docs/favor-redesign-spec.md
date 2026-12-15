@@ -769,18 +769,25 @@ Nothing can select it today; every table that depends on spending already has it
   - Other kin (`hp_household_kin_trigger`): close or extended family by blood; step family (a consort's child by
     another, a consort of the ruler's parent, a child of a consort of the ruler's parent); and the children of a
     step-sibling or step-child. They live there under 16 if their mother lives in the harem (a consort, or unmarried
-    kin living there) or they have no living parent; past 16 only if of the harem's sex.
+    kin living there) or they are orphans (no living mother; the other parent may live); past 16 only if of the
+    harem's sex.
   - This replaces the old puberty rules (siblings before puberty; a parent, aunt or sibling of the harem's sex past it).
 - **Sections:** consorts, then Children (the ruler's own; in the default order grouped by their other parent in the
   consorts' order, then those whose other parent is not in the harem), then Family. Each order has its own Children
   and Family divider (`hp_harem_kid_first*`, `hp_harem_rel_first*`). Rows for the ruler's children name their other
-  parent; rows for other minors name their mother (else father), or "Orphan".
-- **Kept bar:** everyone in the household but the ruler and the harem children (`hp_kept`) shows how the household keeps
-  them: spending None Hardship, Low or Medium Ordinary, High or Lavish Pampered (`hp_kept_level_value`; never
-  Over-pampered, a step below a child whose mother passes on all she wins). Minors among them get the care year at that
-  level each birthday (`hp_care_kept_child_trigger`), with its conditions and their marks at 16. Adults: display only.
-- **Childbirth:** a concubine who dies carrying or within a week of bearing her keeper's child is elevated in death when
-  his rite has either elevating Concubine Mothers doctrine (the child's gender and recognition don't matter).
+  parent; rows for other minors name their living mother, or "Orphan". Names are linked, as on the Adults tab; the
+  Adults tab no longer shows "backs her claim".
+- **Starting values:** a harem child's care starts on joining (birth, the window, or the next update) from the mother's
+  favor (Favored/Beloved Pampered, Neutral Ordinary, Unfavored Hardship, Forgotten Harsh), seeded into the care-year as
+  one month at that level's middle (`hp_care_start_effect`).
+- **Kept bar:** everyone else in the household but the ruler (`hp_kept`) has `var:hp_kept_bar`, starting at 52
+  (Ordinary) or 75 (Pampered) for the Head of the Harem, and moving a sixth of the gap a month toward the spending's
+  target: None Hardship, Low or Medium Ordinary, High or Lavish Pampered (`hp_kept_bar_value`; never Over-pampered).
+  It is dropped when they leave. Minors among them are judged each birthday where the bar stands
+  (`hp_care_kept_child_trigger`), with conditions and their marks at 16. Adults: display only.
+- **Childbirth:** a concubine who dies within a week of bearing her keeper's child, the child living and healthy (not
+  sickly or ill), is elevated in death when his rite has either elevating Concubine Mothers doctrine (the child's gender
+  and recognition don't matter). Dying while pregnant does not count.
 - **Harem Keeper:** a eunuch gets the Keeper's own +10 only; the eunuch tradition's +30 (inside vanilla's
   `general_aptitude_bonus`) no longer stacks (`hp_keeper_general_aptitude_bonus`, a copy without it).
 - **Focus:** Seducer joins the traits that let the ruler change a harem child's focus (Administrator was already there).

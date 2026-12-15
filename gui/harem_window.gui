@@ -2847,8 +2847,8 @@ types harem_types {
 		}
 	}
 
-	### Kept bar: how the household keeps one no consort claims for, on the care bar's five levels, at the household's
-	### spending (hp_kept_bar_value); no number
+	### Kept bar: how the household keeps one no consort claims for, on the care bar's five levels (var:hp_kept_bar,
+	### moving toward where the household's spending keeps them); no number
 	type hp_harem_kept_bar = widget {
 		size = { 90 8 }
 		tooltip = "HP_KEPT_TT"
@@ -2862,7 +2862,7 @@ types harem_types {
 			size = { 100% 100% }
 			min = 0
 			max = 100
-			value = "[GetPlayer.MakeScope.ScriptValue('hp_kept_bar_value')]"
+			value = "[Character.MakeScope.Var('hp_kept_bar').GetValue]"
 			progresstexture = "gfx/interface/progressbars/blank.dds"
 			noprogresstexture = "gfx/interface/progressbars/hp_care_dim.dds"
 
@@ -2972,7 +2972,7 @@ types harem_types {
 					text_single = {
 						text = "HP_HAREM_ROW_DETAILS"
 						default_format = "#low"
-						max_width = 150
+						max_width = 220
 						elide = right
 					}
 					expand = {}
@@ -3393,7 +3393,7 @@ types harem_types {
 				}
 				text_single = {
 					layoutpolicy_horizontal = expanding
-					text = "[SelectLocalization( Character.MakeScope.Var('hp_harem_backs').IsSet, 'HP_HAREM_CHILD_BACKS', 'HP_HAREM_CHILD_PARENT' )]"
+					text = "HP_HAREM_CHILD_PARENT"
 					default_format = "#low"
 					max_width = 300
 				}

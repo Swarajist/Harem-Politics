@@ -458,7 +458,8 @@ calyver_harem_household_relative_trigger = {
 # LIEGE's (women for a man's harem, men for a woman's); "mother" below means the parent of the harem's sex.
 #	- LIEGE's own children: until 16, and past it while unmarried if of the harem's sex (the other sex leaves at 16)
 #	- any other kin (hp_household_kin_trigger: close, extended or step family): under 16 if their mother lives in the
-#	  harem (a consort of LIEGE, or unmarried kin living there) or they are orphans (no living parent); past 16 only
+#	  harem (a consort of LIEGE, or unmarried kin living there) or they are orphans (no living mother, whether or not
+#	  the other parent lives); past 16 only
 #	  if of the harem's sex and unmarried
 hp_household_member_trigger = {
 	is_married = no
@@ -494,9 +495,12 @@ hp_household_member_trigger = {
 							}
 						}
 					}
-					# An orphan
+					# An orphan: no living mother (the other parent may live)
 					NOT = {
-						any_parent = { is_alive = yes }
+						any_parent = {
+							is_alive = yes
+							hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+						}
 					}
 				}
 			}

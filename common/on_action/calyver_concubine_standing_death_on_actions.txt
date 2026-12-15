@@ -7,7 +7,7 @@ on_death = {
 	}
 }
 
-# A concubine who dies carrying or just having borne her keeper's child is elevated in death (her traits are still hers
+# A concubine who dies just having borne her keeper's child, healthy and living, is elevated in death (her traits are still hers
 # to change while she is about to die)
 hp_concubine_standing_on_childbirth_death = {
 	trigger = {

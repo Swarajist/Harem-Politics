@@ -368,6 +368,9 @@ hp_favor_player_update_effect = {
 	hp_favor_zero_variable_effect = { NAME = hp_fav_unmet_total }
 	hp_favor_zero_variable_effect = { NAME = hp_fav_paid_total }
 
+	# Those the household keeps (kin no consort claims for): their kept bars
+	hp_kept_update_effect = yes
+
 	# 1. Every consort states her claim (and her harem children are marked with hp_fav_hkid)
 	every_consort = {
 		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
@@ -639,6 +642,7 @@ hp_favor_state_claim_effect = {
 			name = hp_fav_hkid
 			value = scope:harem_liege
 		}
+		hp_care_start_effect = yes # a child new to the harem
 		scope:hp_fav_claimant = {
 			change_variable = {
 				name = hp_fav_kids

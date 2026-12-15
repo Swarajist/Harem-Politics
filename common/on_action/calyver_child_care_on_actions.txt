@@ -6,6 +6,13 @@ on_birthday = {
 	}
 }
 
+# A harem child's care starts from their mother's favor at birth (hp_care_start_effect)
+on_birth_child = {
+	on_actions = {
+		hp_care_on_birth
+	}
+}
+
 # The education trait is settled two days after the 16th birthday
 on_16th_birthday = {
 	on_actions = {
@@ -96,6 +103,22 @@ hp_care_upbringing_migration = {
 				}
 			}
 			hp_care_strip_old_upbringing_effect = yes
+		}
+	}
+}
+hp_care_on_birth = {
+	trigger = {
+		exists = court_owner
+		court_owner = {
+			is_ai = no
+			hp_favor_full_system_trigger = yes
+		}
+	}
+	effect = {
+		court_owner = { save_scope_as = harem_liege }
+		if = {
+			limit = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
+			hp_care_start_effect = yes
 		}
 	}
 }

@@ -1561,6 +1561,7 @@ calyver_update_harem_panel_effect = {
 	# harem's sex, unmarried and at court
 	every_in_list = {
 		variable = hp_harem_relative_list
+		add_to_temporary_list = hp_harem_old_relatives
 		hp_harem_clear_relative_row_effect = yes
 	}
 	clear_variable_list = hp_harem_relative_list
@@ -1592,6 +1593,14 @@ calyver_update_harem_panel_effect = {
 	every_in_list = {
 		variable = hp_harem_relative_list
 		hp_harem_set_relative_row_effect = yes
+	}
+	every_in_list = {
+		list = hp_harem_old_relatives
+		limit = {
+			NOT = { has_variable = hp_harem_relative }
+			has_variable = hp_kept_bar
+		}
+		remove_variable = hp_kept_bar
 	}
 
 	# The first of the Children and the first of the Family in each order carry their section's divider (the default
@@ -1773,57 +1782,6 @@ calyver_update_harem_panel_effect = {
 	calyver_harem_panel_child_list_effect = { LIST = hp_harem_kids_by_opinion_list KEY = hp_harem_child_opinion_key KEY_NEG = hp_harem_child_opinion_key_neg }
 	calyver_harem_panel_children_by_parent_effect = { LIST = hp_harem_kids_by_parent_list PARENT_KEY = age CHILD_KEY = hp_harem_child_gender_key }
 	calyver_harem_panel_children_by_parent_effect = { LIST = hp_harem_kids_by_parent_list_asc PARENT_KEY = hp_harem_age_neg CHILD_KEY = hp_harem_child_gender_key_neg }
-	# Each row's "backs her claim": a grown child whose backing counts toward their mother's claim (the father's, for
-	# a female keeper), as hp_claim_pts_adult_backing counts it: heir, landed, a son who can inherit, a daughter
-	# married to a ruler; not disinherited, imprisoned or hostile to her
-	every_child = {
-		limit = { has_variable = hp_harem_backs }
-		remove_variable = hp_harem_backs
-	}
-	every_child = {
-		limit = {
-			is_alive = yes
-			is_adult = yes
-			is_imprisoned = no
-			NOT = { has_trait = disinherited }
-			OR = {
-				scope:harem_liege.player_heir ?= this
-				highest_held_title_tier >= tier_duchy
-				is_landed = yes
-				AND = {
-					is_female = no
-					character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
-				}
-				AND = {
-					is_female = yes
-					any_spouse = { is_landed = yes }
-				}
-			}
-		}
-		if = {
-			limit = { scope:harem_liege = { is_female = yes } }
-			father ?= { save_scope_as = hp_harem_backed_parent }
-		}
-		else = {
-			mother ?= { save_scope_as = hp_harem_backed_parent }
-		}
-		if = {
-			limit = {
-				exists = scope:hp_harem_backed_parent
-				scope:hp_harem_backed_parent = {
-					is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
-					has_variable = favor
-				}
-				NOR = {
-					has_relation_rival = scope:hp_harem_backed_parent
-					has_relation_nemesis = scope:hp_harem_backed_parent
-				}
-			}
-			set_variable = hp_harem_backs
-		}
-		clear_saved_scope = hp_harem_backed_parent
-	}
-
 	set_variable = {
 		name = hp_harem_num_spouses
 		value = 0
@@ -2720,9 +2678,10 @@ hp_harem_mark_first_kid_effect = {
 }
 
 # Root = a relative in the household of scope:harem_liege, its list just rebuilt. What their row shows: for the keeper's
-# children their other parent (hp_harem_rel_parent); for other children their mother, else their father, else that
-# they are orphans (hp_harem_rel_orphan); and for all but the keeper, how the household keeps them (hp_kept: the care
-# bar at the household's spending, hp_kept_level_value) unless they are a harem child, whose mother's claim keeps them.
+# children their other parent (hp_harem_rel_parent); for other children their living mother (the parent of the harem's
+# sex), else that they are orphans (hp_harem_rel_orphan); for all but the keeper, how the household keeps them (hp_kept,
+# with its kept bar started: hp_kept_start_effect) unless they are a harem child, whose care starts from their mother's
+# favor (hp_care_start_effect).
 hp_harem_set_relative_row_effect = {
 	if = {
 		limit = { is_child_of = scope:harem_liege }
@@ -2740,13 +2699,12 @@ hp_harem_set_relative_row_effect = {
 	}
 	else_if = {
 		limit = { is_adult = no }
-		if = {
-			limit = { mother ?= { is_alive = yes } }
-			mother = { save_temporary_scope_as = hp_harem_row_other_parent }
-		}
-		else_if = {
-			limit = { father ?= { is_alive = yes } }
-			father = { save_temporary_scope_as = hp_harem_row_other_parent }
+		random_parent = {
+			limit = {
+				is_alive = yes
+				hp_harem_sex_trigger = { LIEGE = scope:harem_liege }
+			}
+			save_temporary_scope_as = hp_harem_row_other_parent
 		}
 		if = {
 			limit = { exists = scope:hp_harem_row_other_parent }
@@ -2765,6 +2723,11 @@ hp_harem_set_relative_row_effect = {
 			NOT = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
 		}
 		set_variable = hp_kept
+		hp_kept_start_effect = yes
+	}
+	else_if = {
+		limit = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
+		hp_care_start_effect = yes
 	}
 }
 
