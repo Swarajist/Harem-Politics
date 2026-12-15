@@ -411,7 +411,6 @@ grand_consort_gained_court_position_effect = {
 	}
 }
 
-# Checked til here. Continue below
 #Basic effect for losing a court position
 grand_consort_revoked_court_position_effect = {
 	scope:employee = {
@@ -473,7 +472,6 @@ grand_consort_revoked_court_position_effect = {
 							}
 							stress_impact = {
 								craven = minor_stress_impact_loss
-								shy = minor_stress_impact_loss
 								paranoid = minor_stress_impact_loss
 							}
 						}
@@ -488,20 +486,20 @@ grand_consort_revoked_court_position_effect = {
 				}
 				if = {
 					limit = { 
-						has_trait = just
-						NOT = { has_imprisonment_reason = scope:employee }
+						has_trait = just	
 					}
-					stress_impact = {
-						just = minor_stress_impact_gain
+					if = {
+						limit = {
+							NOT = { has_imprisonment_reason = scope:employee }
+						}
+						stress_impact = {
+							just = minor_stress_impact_gain
+						}
 					}
-				}
-				else_if = {
-					limit = { 
-						has_trait = just
-						has_imprisonment_reason = scope:employee
-					}
-					stress_impact = {
-						just = minor_stress_impact_loss
+					else = {
+						stress_impact = {
+							just = minor_stress_impact_loss
+						}
 					}
 				}
 			}
@@ -534,7 +532,6 @@ grand_consort_revoked_court_position_effect = {
 					REASON = harem_demoted_decrease
 					TITLE = scope:dummy_gender
 				}
-				
 				# Victim is naturally angry for being demoted.
 				add_opinion = {
 					target = scope:liege
@@ -570,10 +567,7 @@ grand_consort_revoked_court_position_effect = {
 						OPINION = default_rival_opinion
 					}
 				}
-				else_if = {
-					limit = {
-						has_character_flag = block_rival_progress_effect_flag
-					}
+				else = {
 					remove_character_flag = block_rival_progress_effect_flag
 				}
 
@@ -668,6 +662,7 @@ grand_consort_revoked_court_position_effect = {
 		}
 	}
 }
+# Checked til here. Continue below
 
 #Invalidated position
 grand_consort_invalidated_court_position_effect = {
