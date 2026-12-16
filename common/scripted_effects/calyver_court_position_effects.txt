@@ -53,6 +53,10 @@ grand_consort_gained_court_position_effect = {
 										has_any_good_relationship_with_character_trigger = { CHARACTER = scope:employee }
 
 										has_relation_soulmate = scope:liege
+
+										has_demoted_or_divorced_as_ps_opinion_trigger = {
+											TARGET = scope:liege
+										}
 									}
 									opinion = {
 										target = scope:employee
@@ -136,13 +140,10 @@ grand_consort_gained_court_position_effect = {
 									if = {
 										limit = {
 											is_consort_of = scope:liege
-											NOR = {
+											NOT = {
 												has_opinion_modifier = {
 													target = scope:employee
 													modifier = envy_consort_opinion
-												}
-												has_demoted_or_divorced_as_ps_opinion_trigger = {
-													TARGET = scope:liege
 												}
 											}
 										}
@@ -175,7 +176,6 @@ grand_consort_gained_court_position_effect = {
 									scope:employee = {
 										harem_politics_evil_consort_trigger = yes
 									}
-									is_consort_of = scope:liege
 								}
 								stress_impact = {
 									craven = minor_stress_impact_gain
@@ -459,7 +459,6 @@ grand_consort_revoked_court_position_effect = {
 								scope:employee = {
 									harem_politics_evil_consort_trigger = yes
 								}
-								is_consort_of = scope:liege
 							}
 							stress_impact = {
 								craven = minor_stress_impact_loss
@@ -843,11 +842,9 @@ high_consort_gained_court_position_effect = {
 								scope:employee = {
 									harem_politics_evil_consort_trigger = yes
 								}
-								is_consort_of = scope:liege
 							}
 							stress_impact = {
 								craven = miniscule_stress_impact_gain
-								shy = miniscule_stress_impact_gain
 								paranoid = miniscule_stress_impact_gain
 							}
 						}
@@ -1066,11 +1063,9 @@ high_consort_revoked_court_position_effect = {
 								scope:employee = {
 									harem_politics_evil_consort_trigger = yes
 								}
-								is_consort_of = scope:liege
 							}
 							stress_impact = {
 								craven = minor_stress_impact_loss
-								shy = minor_stress_impact_loss
 								paranoid = minor_stress_impact_loss
 							}
 						}
@@ -1678,11 +1673,9 @@ imperial_concubine_gained_court_position_effect = {
 									has_relation_soulmate = scope:liege
 								}
 							}
-							is_consort_of = scope:liege
 						}
 						stress_impact = {
 							craven = miniscule_stress_impact_gain
-							shy = miniscule_stress_impact_gain
 							paranoid = miniscule_stress_impact_gain
 						}
 					}
@@ -1885,11 +1878,9 @@ imperial_concubine_revoked_court_position_effect = {
 										has_relation_soulmate = scope:liege
 									}
 								}
-								is_consort_of = scope:liege
 							}
 							stress_impact = {
 								craven = minor_stress_impact_loss
-								shy = minor_stress_impact_loss
 								paranoid = minor_stress_impact_loss
 							}
 						}
