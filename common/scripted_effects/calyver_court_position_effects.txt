@@ -1880,8 +1880,8 @@ imperial_concubine_revoked_court_position_effect = {
 								}
 							}
 							stress_impact = {
-								craven = minor_stress_impact_loss
-								paranoid = minor_stress_impact_loss
+								craven = miniscule_stress_impact_loss
+								paranoid = miniscule_stress_impact_loss
 							}
 						}
 					}
@@ -1897,8 +1897,8 @@ imperial_concubine_revoked_court_position_effect = {
 			# Stress impact
 			scope:liege = {
 				stress_impact = {
-					compassionate = minor_stress_impact_gain
-					forgiving = minor_stress_impact_gain
+					compassionate = miniscule_stress_impact_gain
+					forgiving = miniscule_stress_impact_gain
 				}
 				if = {
 					limit = { 
@@ -1906,7 +1906,7 @@ imperial_concubine_revoked_court_position_effect = {
 						NOT = { has_imprisonment_reason = scope:employee }
 					}
 					stress_impact = {
-						just = minor_stress_impact_gain
+						just = miniscule_stress_impact_gain
 					}
 				}
 				else_if = {
@@ -1915,7 +1915,7 @@ imperial_concubine_revoked_court_position_effect = {
 						has_imprisonment_reason = scope:employee
 					}
 					stress_impact = {
-						just = minor_stress_impact_loss
+						just = miniscule_stress_impact_loss
 					}
 				}
 			}
