@@ -657,7 +657,6 @@ grand_consort_revoked_court_position_effect = {
 #Invalidated position
 grand_consort_invalidated_court_position_effect = {
 }
-# Checked til here. Continue below
 
 # Other Four Consorts effects
 high_consort_gained_court_position_effect = {
@@ -680,153 +679,162 @@ high_consort_gained_court_position_effect = {
 				}
 				add_to_list = harem_members_list
 			}
-			every_in_list = {
-				list = harem_members_list
-				if = {
-					limit = {
-						scope:grand_consort = {
-							NOT = {
-								has_demoted_or_divorced_as_ps_opinion_trigger = {
-									TARGET = scope:liege
-								}
-							}
-						}
+			if = {
+				limit = {
+					any_in_list = {
+						list = harem_members_list
+						count >= 1
 					}
-					# Update their opinion
+				}
+				# Checked til here. Continue below
+				every_in_list = {
+					list = harem_members_list
 					if = {
 						limit = {
-							NOR = {
-								has_any_good_relationship_with_character_trigger = { CHARACTER = scope:employee }
-
-								has_relation_soulmate = scope:liege
-
-								has_demoted_or_divorced_as_ps_opinion_trigger = {
-									TARGET = scope:liege
+							scope:grand_consort = {
+								NOT = {
+									has_demoted_or_divorced_as_ps_opinion_trigger = {
+										TARGET = scope:liege
+									}
 								}
 							}
-							opinion = {
-								target = scope:employee
-								value <= low_positive_opinion
-							}
 						}
-						# Update the head of the harem's opinion on the Grand Consort
+						# Update their opinion
 						if = {
 							limit = {
-								OR = {
-									is_head_of_the_harem_trigger = {
-										LIEGE = scope:liege
-									}
-									is_high_consort_trigger = {
-										LIEGE = scope:liege
-									}
-									scope:liege.primary_spouse ?= this
-									AND = {
-										NOT = { is_consort_of = scope:liege }
-										trigger_if = {
-											limit = {
-												hp_accepts_harems = no
-											}
-											OR = {
-												has_trait = ambitious
-												has_trait = arrogant
-												has_trait = greedy
-											}
-										}
-										trigger_else = {
-											hp_accepts_harems = yes
-										}
-									}
-								}
-								OR = {
-									has_trait = craven
-									has_trait = paranoid
-									has_trait = shy
+								NOR = {
+									has_any_good_relationship_with_character_trigger = { CHARACTER = scope:employee }
 
-									harem_politics_evil_consort_trigger = yes
-									has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:employee }
+									has_relation_soulmate = scope:liege
+
+									has_demoted_or_divorced_as_ps_opinion_trigger = {
+										TARGET = scope:liege
+									}
 								}
-								NOT = { has_trait = trusting }
+								opinion = {
+									target = scope:employee
+									value <= low_positive_opinion
+								}
 							}
+							# Update the head of the harem's opinion on the Grand Consort
 							if = {
 								limit = {
-									scope:employee = {
-										OR = {
-											has_relation_lover = scope:liege
-											has_relation_soulmate = scope:liege
-
-											has_character_modifier = favored_consort_modifier
-											has_character_modifier = beloved_consort_modifier
-											has_character_modifier = favor_boost_modifier
+									OR = {
+										is_head_of_the_harem_trigger = {
+											LIEGE = scope:liege
+										}
+										is_high_consort_trigger = {
+											LIEGE = scope:liege
+										}
+										scope:liege.primary_spouse ?= this
+										AND = {
+											NOT = { is_consort_of = scope:liege }
+											trigger_if = {
+												limit = {
+													hp_accepts_harems = no
+												}
+												OR = {
+													has_trait = ambitious
+													has_trait = arrogant
+													has_trait = greedy
+												}
+											}
+											trigger_else = {
+												hp_accepts_harems = yes
+											}
 										}
 									}
-								}
-								add_opinion = {
-									target = scope:employee
-									modifier = threatening_consort_opinion
-									opinion = -10
-								}
-							}
-							else = {
-								add_opinion = {
-									target = scope:employee
-									modifier = threatening_consort_opinion
-									opinion = -5
-								}
-							}
-						}
-						# Others will also update their opinion
-						else_if = {
-							limit = {
-								is_consort_of = scope:liege
-								harem_politics_evil_consort_trigger = yes
-								trigger_if = {
-									limit = {
-										hp_accepts_harems = no
-									}
 									OR = {
-										has_trait = ambitious
-										has_trait = arrogant
-										has_trait = greedy
+										has_trait = craven
+										has_trait = paranoid
+										has_trait = shy
+
+										harem_politics_evil_consort_trigger = yes
+										has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:employee }
 									}
+									NOT = { has_trait = trusting }
 								}
-								trigger_else = {
-									hp_accepts_harems = yes
-								}
-								NOR = {
-									is_head_of_the_harem_trigger = {
-										LIEGE = scope:liege
+								if = {
+									limit = {
+										scope:employee = {
+											OR = {
+												has_relation_lover = scope:liege
+												has_relation_soulmate = scope:liege
+
+												has_character_modifier = favored_consort_modifier
+												has_character_modifier = beloved_consort_modifier
+												has_character_modifier = favor_boost_modifier
+											}
+										}
 									}
-									is_high_consort_trigger = {
-										LIEGE = scope:liege
-									}
-									has_opinion_modifier = {
-										target = scope:employee
-										modifier = envy_consort_opinion
-									}
-									has_opinion_modifier = {
+									add_opinion = {
 										target = scope:employee
 										modifier = threatening_consort_opinion
+										opinion = -10
 									}
-									has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:liege }
+								}
+								else = {
+									add_opinion = {
+										target = scope:employee
+										modifier = threatening_consort_opinion
+										opinion = -5
+									}
 								}
 							}
-							add_opinion = {
-								target = scope:employee
-								modifier = envy_consort_opinion
+							# Others will also update their opinion
+							else_if = {
+								limit = {
+									is_consort_of = scope:liege
+									harem_politics_evil_consort_trigger = yes
+									trigger_if = {
+										limit = {
+											hp_accepts_harems = no
+										}
+										OR = {
+											has_trait = ambitious
+											has_trait = arrogant
+											has_trait = greedy
+										}
+									}
+									trigger_else = {
+										hp_accepts_harems = yes
+									}
+									NOR = {
+										is_head_of_the_harem_trigger = {
+											LIEGE = scope:liege
+										}
+										is_high_consort_trigger = {
+											LIEGE = scope:liege
+										}
+										has_opinion_modifier = {
+											target = scope:employee
+											modifier = envy_consort_opinion
+										}
+										has_opinion_modifier = {
+											target = scope:employee
+											modifier = threatening_consort_opinion
+										}
+										has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:liege }
+									}
+								}
+								add_opinion = {
+									target = scope:employee
+									modifier = envy_consort_opinion
+								}
 							}
 						}
-					}
-					if = {
-						limit = {
-							scope:employee = {
-								harem_politics_evil_consort_trigger = yes
+						if = {
+							limit = {
+								scope:employee = {
+									harem_politics_evil_consort_trigger = yes
+								}
+								is_consort_of = scope:liege
 							}
-							is_consort_of = scope:liege
-						}
-						stress_impact = {
-							craven = miniscule_stress_impact_gain
-							shy = miniscule_stress_impact_gain
-							paranoid = miniscule_stress_impact_gain
+							stress_impact = {
+								craven = miniscule_stress_impact_gain
+								shy = miniscule_stress_impact_gain
+								paranoid = miniscule_stress_impact_gain
+							}
 						}
 					}
 				}
