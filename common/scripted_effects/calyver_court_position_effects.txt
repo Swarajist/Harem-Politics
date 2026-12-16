@@ -209,6 +209,22 @@ grand_consort_gained_court_position_effect = {
 				}
 			}
 			clear_negative_consort_modifiers_effect = yes # They're no longer unfavored
+			if = { # Promoting above a previous lower-rank demotion (IC or SS) clears old demoted state
+				limit = {
+					NOT = {
+						has_demoted_or_divorced_as_hc_opinion_trigger = {
+							TARGET = scope:liege
+						}
+					}
+					has_demoted_or_divorced_opinion_trigger = {
+						TARGET = scope:liege
+					}
+				}
+				clear_demoted_consort_modifiers_effect = yes
+				clear_consort_opinions_effect = {
+					TARGET = scope:liege
+				}
+			}
 			if = { # They weren't forced into concubinage or previously demoted
 				limit = {
 					NOR = {
@@ -216,7 +232,7 @@ grand_consort_gained_court_position_effect = {
 							target = scope:liege
 							modifier = forced_me_concubine_marriage_opinion
 						}
-						has_demoted_or_divorced_opinion_trigger = {
+						has_demoted_or_divorced_as_hc_opinion_trigger = {
 							TARGET = scope:liege
 						}
 					}
@@ -310,7 +326,7 @@ grand_consort_gained_court_position_effect = {
 			if = { # Newly appointed GC (true promotion)
 				limit = {
 					NOT = {
-						has_demoted_or_divorced_opinion_trigger = {
+						has_demoted_or_divorced_as_hc_opinion_trigger = {
 							TARGET = scope:liege
 						}
 					}
@@ -348,36 +364,7 @@ grand_consort_gained_court_position_effect = {
 				}
 				ranked_consort_event_appointment_effect = yes
 			}
-			else_if = { # Reinstatement (for previously demoted GC/SS)
-				limit = {
-					OR = {
-						has_opinion_modifier = {
-							modifier = demoted_me_as_gc
-							target = scope:liege
-						}
-						has_opinion_modifier = {
-							modifier = demoted_me_as_hc
-							target = scope:liege
-						}
-						has_opinion_modifier = {
-							modifier = demoted_me_as_ss
-							target = scope:liege
-						}
-
-						has_opinion_modifier = {
-							modifier = divorced_me_as_gc
-							target = scope:liege
-						}
-						has_opinion_modifier = {
-							modifier = divorced_me_as_hc
-							target = scope:liege
-						}
-						has_opinion_modifier = {
-							modifier = divorced_me_as_ss
-							target = scope:liege
-						}
-					}
-				}
+			else = { # Reinstatement (for previously demoted GC/HC)
 				if = { # From HC to GC is a quasi-promotion
 					limit = {
 						OR = {
@@ -387,6 +374,10 @@ grand_consort_gained_court_position_effect = {
 							}
 							has_opinion_modifier = {
 								modifier = divorced_me_as_hc
+								target = scope:liege
+							}
+							has_opinion_modifier = {
+								modifier = dismissed_me_as_hc
 								target = scope:liege
 							}
 						}
@@ -880,9 +871,20 @@ high_consort_gained_court_position_effect = {
 			if = { # Newly appointed HC (true promotion)
 				limit = {
 					NOT = {
+						has_demoted_or_divorced_as_hc_opinion_trigger = {
+							TARGET = scope:liege
+						}
+					}
+				}
+				if = { # Clear any old lower-rank demotion state (IC or SS)
+					limit = {
 						has_demoted_or_divorced_opinion_trigger = {
 							TARGET = scope:liege
 						}
+					}
+					clear_demoted_consort_modifiers_effect = yes
+					clear_consort_opinions_effect = {
+						TARGET = scope:liege
 					}
 				}
 				if = { # They weren't forced into concubinage
@@ -954,12 +956,7 @@ high_consort_gained_court_position_effect = {
 				add_prestige = { value = minor_prestige_gain }
 				ranked_consort_event_appointment_effect = yes
 			}
-			else_if = { # Reinstatement (for previously demoted HC)
-				limit = {
-					has_demoted_or_divorced_opinion_trigger = {
-						TARGET = scope:liege
-					}
-				}
+			else = { # Reinstatement (for previously demoted GC/HC)
 				if = { # From GC to HC is a quasi-demotion
 					limit = {
 						OR = {
@@ -969,6 +966,10 @@ high_consort_gained_court_position_effect = {
 							}
 							has_opinion_modifier = {
 								modifier = divorced_me_as_gc
+								target = scope:liege
+							}
+							has_opinion_modifier = {
+								modifier = dismissed_me_as_gc
 								target = scope:liege
 							}
 						}
@@ -1708,9 +1709,20 @@ imperial_concubine_gained_court_position_effect = {
 			if = { # Newly appointed IC (true promotion)
 				limit = {
 					NOT = {
+						has_demoted_or_divorced_as_ic_opinion_trigger = {
+							TARGET = scope:liege
+						}
+					}
+				}
+				if = { # Clear any old lower-rank demotion state (SS)
+					limit = {
 						has_demoted_or_divorced_opinion_trigger = {
 							TARGET = scope:liege
 						}
+					}
+					clear_demoted_consort_modifiers_effect = yes
+					clear_consort_opinions_effect = {
+						TARGET = scope:liege
 					}
 				}
 				if = { # They weren't forced into concubinage
@@ -1783,12 +1795,7 @@ imperial_concubine_gained_court_position_effect = {
 				add_prestige = { value = minor_prestige_gain }
 				ranked_consort_event_appointment_effect = yes
 			}
-			else_if = { # Reinstatement (for previously demoted IC)
-				limit = {
-					has_demoted_or_divorced_opinion_trigger = {
-						TARGET = scope:liege
-					}
-				}
+			else = { # Reinstatement (for previously demoted IC)
 				consort_reinstatement_effect = {
 					REINSTATOR = scope:liege
 					REINSTATED = scope:employee
