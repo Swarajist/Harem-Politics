@@ -51,10 +51,10 @@ high_consort_gained_court_position_effect = {
 									is_head_of_the_harem_trigger = {
 										LIEGE = scope:liege
 									}
+									scope:liege.primary_spouse ?= this
 									is_high_consort_trigger = {
 										LIEGE = scope:liege
 									}
-									scope:liege.primary_spouse ?= this
 									AND = {
 										NOT = { is_consort_of = scope:liege }
 										trigger_if = {
@@ -119,6 +119,7 @@ high_consort_gained_court_position_effect = {
 								}
 							}
 						}
+						# Checked til here. Continue below
 						# Others will also update their opinion
 						else_if = {
 							limit = {
