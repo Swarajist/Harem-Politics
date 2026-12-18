@@ -199,46 +199,30 @@ grand_consort_gained_court_position_effect = {
 		}
 	}
 	scope:employee = {
-		# Shared effects
-		if = { # They're not a demoted PS
+		if = { # Islamic Primary Spouse
 			limit = {
-				NOT = {
-					has_demoted_or_divorced_as_ps_opinion_trigger = {
-						TARGET = scope:liege
-					}
-				}
+				scope:liege.primary_spouse ?= scope:employee
 			}
-			clear_negative_consort_modifiers_effect = yes # They're no longer unfavored
-			if = { # Promoting above a previous lower-rank demotion (IC or SS) clears old demoted state
+			if = {
 				limit = {
 					NOT = {
-						has_demoted_or_divorced_as_hc_opinion_trigger = {
-							TARGET = scope:liege
-						}
-					}
-					has_demoted_or_divorced_opinion_trigger = {
-						TARGET = scope:liege
-					}
-				}
-				clear_demoted_consort_modifiers_effect = yes
-				clear_consort_opinions_effect = {
-					TARGET = scope:liege
-				}
-			}
-			if = { # They weren't forced into concubinage or previously demoted
-				limit = {
-					NOR = {
-						has_opinion_modifier = {
-							target = scope:liege
-							modifier = forced_me_concubine_marriage_opinion
-						}
-						has_demoted_or_divorced_as_hc_opinion_trigger = {
+						has_demoted_or_divorced_as_ps_opinion_trigger = {
 							TARGET = scope:liege
 						}
 					}
 				}
+				clear_negative_consort_modifiers_effect = yes # They're no longer unfavored
 				if = {
 					limit = {
+						NOR = {
+							has_opinion_modifier = {
+								target = scope:liege
+								modifier = forced_me_concubine_marriage_opinion
+							}
+							has_demoted_or_divorced_as_hc_opinion_trigger = {
+								TARGET = scope:liege
+							}
+						}
 						OR = {
 							has_trait = ambitious
 							has_trait = arrogant
@@ -251,153 +235,15 @@ grand_consort_gained_court_position_effect = {
 						modifier = thankful_consort_opinion
 					}
 				}
-				# Effects for a secondary consort
-				if = {
-					limit = {
-						trigger_if = {
-							limit = {
-								exists = scope:liege.primary_spouse
-							}
-							this != scope:liege.primary_spouse
-						}
-						trigger_else = {
-							NOT = { exists = scope:liege.primary_spouse }
-						}
-					}
-					hidden_effect = {
-						every_close_family_member = {
-							limit = {
-								NOR = {
-									has_opinion_modifier = {
-										target = scope:liege
-										modifier = forced_family_concubine_marriage_opinion
-									}
-									this = scope:liege
-									has_opinion_modifier = {
-										target = scope:liege
-										modifier = thankful_consort_relative_opinion
-									}
-								}
-								hp_accepts_harems = yes
-							}
-							add_opinion = {
-								target = scope:liege
-								modifier = thankful_consort_relative_opinion
-							}
-						}
-					}
-				}
-			}
-		}
-		# Effects for a secondary consort who isn't a demoted PS
-		if = {
-			limit = {
-				trigger_if = {
-					limit = {
-						exists = scope:liege.primary_spouse
-					}
-					scope:liege.primary_spouse != scope:employee
-				}
-				trigger_else = {
-					NOT = { exists = scope:liege.primary_spouse }
-				}
-				NOT = {
-					has_demoted_or_divorced_as_ps_opinion_trigger = {
-						TARGET = scope:liege
-					}
-				}
-			}
-			# Notify relatives
-			every_close_family_member = {
-				limit = {
-					this != scope:liege
-					is_ai = no
-				}
-				hidden_effect = {
-					send_interface_message = {
-						type = event_generic_good_text 
-						title = grand_consort_promotion_t 
-						right_icon = scope:employee
-						left_icon = scope:liege
-						desc = grand_consort_promotion_desc 
-					}
-				}
-			}
-			if = { # Newly appointed GC (true promotion)
-				limit = {
-					NOT = {
-						has_demoted_or_divorced_as_hc_opinion_trigger = {
-							TARGET = scope:liege
-						}
-					}
-				}
-				# Clan unity
-				add_house_unity_interaction_effect = {
-					CHARACTER = scope:liege
-					TARGET = scope:employee
-					VALUE = medium_unity_gain
-					DESC = clan_unity_promotion.desc
-					REVERSE_NON_HOUSE_TARGET = no
-				}
-				# House relations
-				calyver_house_relations_effect = {
-					ACTOR = scope:liege
-					RECIPIENT = scope:employee
-					VALUE = house_relation_improve_minor_value
-					REASON = harem_promoted_increase
-					TITLE = scope:dummy_gender
-				}
-				# Favor
-				calyver_favor_huge_gain_effect = yes
-				# Prestige
-				if = {
-					limit = { scope:liege.primary_title.tier = tier_kingdom }
-					add_prestige = { value = minor_prestige_gain }
-				}
-				else_if = {
-					limit = { scope:liege.primary_title.tier = tier_empire }
-					add_prestige = { value = medium_prestige_gain }
-				}
-				else_if = {
-					limit = { scope:liege.primary_title.tier > tier_empire }
-					add_prestige = { value = major_prestige_gain }
-				}
-				ranked_consort_event_appointment_effect = yes
-			}
-			else = { # Reinstatement (for previously demoted GC/HC)
-				if = { # From HC to GC is a quasi-promotion
-					limit = {
-						OR = {
-							has_opinion_modifier = {
-								modifier = demoted_me_as_hc
-								target = scope:liege
-							}
-							has_opinion_modifier = {
-								modifier = divorced_me_as_hc
-								target = scope:liege
-							}
-							has_opinion_modifier = {
-								modifier = dismissed_me_as_hc
-								target = scope:liege
-							}
-						}
-					}
-					save_scope_value_as = {
-						name = opinion
-						value = -5
-					}
-				}
-				consort_reinstatement_effect = {
-					REINSTATOR = scope:liege
-					REINSTATED = scope:employee
-				}
-			}
-		}
-		else_if = { # Effects for the primary spouse
-			limit = {
-				scope:liege.primary_spouse ?= scope:employee
 			}
 			calyver_favor_medium_gain_effect = yes
+		}
+		else = {
+			high_consort_employee_gained_effect = {
+				TITLE = grand
+				UNITY_GAIN = medium_unity_gain
+				IS_GC = yes
+			}
 		}
 	}
 }
@@ -657,6 +503,195 @@ grand_consort_revoked_court_position_effect = {
 grand_consort_invalidated_court_position_effect = {
 }
 
+# Shared employee-side gained effect for Grand Consort (non-PS) and High Consorts
+high_consort_employee_gained_effect = {
+	if = { # They're not a demoted PS
+		limit = {
+			NOT = {
+				has_demoted_or_divorced_as_ps_opinion_trigger = {
+					TARGET = scope:liege
+				}
+			}
+		}
+		clear_negative_consort_modifiers_effect = yes # They're no longer unfavored
+		hidden_effect = { # Notify relatives
+			every_close_family_member = {
+				limit = {
+					this != scope:liege
+					is_ai = no
+				}
+				send_interface_message = {
+					type = event_generic_good_text 
+					title = grand_consort_promotion_t 
+					right_icon = scope:employee
+					left_icon = scope:liege
+					custom_tooltip = $TITLE$_consort_promotion_toast_desc_hp
+				}
+			}
+		}
+		if = { # Newly appointed GC/HC (true promotion)
+			limit = {
+				NOT = {
+					has_demoted_or_divorced_as_hc_opinion_trigger = {
+						TARGET = scope:liege
+					}
+				}
+			}
+			if = { # Clear any old lower-rank demotion state (IC or SS)
+				limit = {
+					has_demoted_or_divorced_opinion_trigger = {
+						TARGET = scope:liege
+					}
+				}
+				clear_demoted_consort_modifiers_effect = yes
+				clear_consort_opinions_effect = {
+					TARGET = scope:liege
+				}
+			}
+			if = { # They weren't forced into concubinage
+				limit = {
+					NOT = {
+						has_opinion_modifier = {
+							target = scope:liege
+							modifier = forced_me_concubine_marriage_opinion
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_trait = ambitious
+							has_trait = arrogant
+							has_trait = greedy
+							hp_accepts_harems = yes
+						}
+					}
+					add_opinion = {
+						target = scope:liege
+						modifier = thankful_consort_opinion
+					}
+				}
+
+				hidden_effect = {
+					every_close_family_member = {
+						limit = {
+							this != scope:liege
+							hp_accepts_harems = yes
+							NOR = {
+								has_opinion_modifier = {
+									target = scope:liege
+									modifier = forced_family_concubine_marriage_opinion
+								}
+								has_opinion_modifier = {
+									target = scope:liege
+									modifier = thankful_consort_relative_opinion
+								}
+							}
+						}
+						add_opinion = {
+							target = scope:liege
+							modifier = thankful_consort_relative_opinion
+						}
+					}
+				}
+			}
+			# Clan unity
+			add_house_unity_interaction_effect = {
+				CHARACTER = scope:liege
+				TARGET = scope:employee
+				VALUE = $UNITY_GAIN$
+				DESC = clan_unity_promotion.desc
+				REVERSE_NON_HOUSE_TARGET = no
+			}
+			# House relations
+			calyver_house_relations_effect = {
+				ACTOR = scope:liege
+				RECIPIENT = scope:employee
+				VALUE = house_relation_improve_minor_value
+				REASON = harem_promoted_increase
+				TITLE = scope:dummy_gender
+			}
+			# Favor
+			calyver_favor_huge_gain_effect = yes
+			# Prestige
+			if = {
+				limit = { always = $IS_GC$ }
+				if = {
+					limit = { scope:liege.primary_title.tier = tier_kingdom }
+					add_prestige = { value = minor_prestige_gain }
+				}
+				else_if = {
+					limit = { scope:liege.primary_title.tier = tier_empire }
+					add_prestige = { value = medium_prestige_gain }
+				}
+				else_if = {
+					limit = { scope:liege.primary_title.tier > tier_empire }
+					add_prestige = { value = major_prestige_gain }
+				}
+			}
+			else = {
+				add_prestige = { value = minor_prestige_gain }
+			}
+			ranked_consort_event_appointment_effect = yes
+		}
+		else = { # Reinstatement (for previously demoted GC/HC)
+			if = {
+				limit = { always = $IS_GC$ }
+				if = { # From HC to GC is a quasi-promotion
+					limit = {
+						OR = {
+							has_opinion_modifier = {
+								modifier = demoted_me_as_hc
+								target = scope:liege
+							}
+							has_opinion_modifier = {
+								modifier = divorced_me_as_hc
+								target = scope:liege
+							}
+							has_opinion_modifier = {
+								modifier = dismissed_me_as_hc
+								target = scope:liege
+							}
+						}
+					}
+					save_scope_value_as = {
+						name = opinion
+						value = -5
+					}
+				}
+			}
+			else = {
+				if = { # From GC to HC is a quasi-demotion
+					limit = {
+						OR = {
+							has_opinion_modifier = {
+								modifier = demoted_me_as_gc
+								target = scope:liege
+							}
+							has_opinion_modifier = {
+								modifier = divorced_me_as_gc
+								target = scope:liege
+							}
+							has_opinion_modifier = {
+								modifier = dismissed_me_as_gc
+								target = scope:liege
+							}
+						}
+					}
+					save_scope_value_as = {
+						name = opinion
+						value = -15
+					}
+				}
+			}
+			consort_reinstatement_effect = {
+				REINSTATOR = scope:liege
+				REINSTATED = scope:employee
+			}
+		}
+	}
+}
+
 # Other Four Consorts effects
 high_consort_gained_court_position_effect = {
 	scope:liege = {
@@ -865,149 +900,12 @@ high_consort_gained_court_position_effect = {
 				just = minor_stress_impact_gain
 			}
 		}
-		# Checked til here. Continue below
 	}
 	scope:employee = {
-		if = { # They're not a demoted PS
-			limit = {
-				NOT = {
-					has_demoted_or_divorced_as_ps_opinion_trigger = {
-						TARGET = scope:liege
-					}
-				}
-			}
-			clear_negative_consort_modifiers_effect = yes # They're no longer unfavored
-			hidden_effect = { # Notify relatives
-				every_close_family_member = {
-					limit = {
-						this != scope:liege
-						is_ai = no
-					}
-					send_interface_message = {
-						type = event_generic_good_text 
-						title = grand_consort_promotion_t 
-						right_icon = scope:employee
-						left_icon = scope:liege
-						custom_tooltip = $TITLE$_consort_promotion_toast_desc_hp
-					}
-				}
-			}
-			if = { # Newly appointed HC (true promotion)
-				limit = {
-					NOT = {
-						has_demoted_or_divorced_as_hc_opinion_trigger = {
-							TARGET = scope:liege
-						}
-					}
-				}
-				if = { # Clear any old lower-rank demotion state (IC or SS)
-					limit = {
-						has_demoted_or_divorced_opinion_trigger = {
-							TARGET = scope:liege
-						}
-					}
-					clear_demoted_consort_modifiers_effect = yes
-					clear_consort_opinions_effect = {
-						TARGET = scope:liege
-					}
-				}
-				if = { # They weren't forced into concubinage
-					limit = {
-						NOT = {
-							has_opinion_modifier = {
-								target = scope:liege
-								modifier = forced_me_concubine_marriage_opinion
-							}
-						}
-					}
-					if = {
-						limit = {
-							OR = {
-								has_trait = ambitious
-								has_trait = arrogant
-								has_trait = greedy
-								hp_accepts_harems = yes
-							}
-						}
-						add_opinion = {
-							target = scope:liege
-							modifier = thankful_consort_opinion
-						}
-					}
-
-					hidden_effect = {
-						every_close_family_member = {
-							limit = {
-								this != scope:liege
-								hp_accepts_harems = yes
-								NOR = {
-									has_opinion_modifier = {
-										target = scope:liege
-										modifier = forced_family_concubine_marriage_opinion
-									}
-									has_opinion_modifier = {
-										target = scope:liege
-										modifier = thankful_consort_relative_opinion
-									}
-								}
-							}
-							add_opinion = {
-								target = scope:liege
-								modifier = thankful_consort_relative_opinion
-							}
-						}
-					}
-				}
-				# Clan unity
-				add_house_unity_interaction_effect = {
-					CHARACTER = scope:liege
-					TARGET = scope:employee
-					VALUE = minor_unity_gain
-					DESC = clan_unity_promotion.desc
-					REVERSE_NON_HOUSE_TARGET = no
-				}
-				# House relations
-				calyver_house_relations_effect = {
-					ACTOR = scope:liege
-					RECIPIENT = scope:employee
-					VALUE = house_relation_improve_minor_value
-					REASON = harem_promoted_increase
-					TITLE = scope:dummy_gender
-				}
-				# Favor
-				calyver_favor_huge_gain_effect = yes
-				# Prestige
-				add_prestige = { value = minor_prestige_gain }
-				ranked_consort_event_appointment_effect = yes
-			}
-			else = { # Reinstatement (for previously demoted GC/HC)
-				if = { # From GC to HC is a quasi-demotion
-					limit = {
-						OR = {
-							has_opinion_modifier = {
-								modifier = demoted_me_as_gc
-								target = scope:liege
-							}
-							has_opinion_modifier = {
-								modifier = divorced_me_as_gc
-								target = scope:liege
-							}
-							has_opinion_modifier = {
-								modifier = dismissed_me_as_gc
-								target = scope:liege
-							}
-						}
-					}
-					save_scope_value_as = {
-						name = opinion
-						value = -15
-					}
-				}
-				consort_reinstatement_effect = {
-					REINSTATOR = scope:liege
-					REINSTATED = scope:employee
-				}
-			}
+		high_consort_employee_gained_effect = {
+			TITLE = $TITLE$
+			UNITY_GAIN = minor_unity_gain
+			IS_GC = no
 		}
 	}
 }
