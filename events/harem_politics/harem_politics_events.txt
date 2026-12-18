@@ -29580,9 +29580,9 @@ harem_politics.0033 = {
 						save_scope_as = liege
 					}
 					high_consort_revoked_court_position_effect = {
-					TITLE = grand
-					IS_GC = yes
-				}
+						TITLE = grand
+						IS_GC = yes
+					}
 				}
 				else = {
 					calyver_favor_big_loss_effect = yes
