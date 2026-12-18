@@ -638,7 +638,6 @@ high_consort_employee_gained_effect = {
 					add_prestige = { value = medium_prestige_gain }
 				}
 			}
-			# Checked til here. Continue below
 			ranked_consort_event_appointment_effect = yes
 		}
 		else = { # Reinstatement (for previously demoted GC/HC)
@@ -916,6 +915,7 @@ high_consort_gained_court_position_effect = {
 		}
 	}
 }
+# Checked til here. Continue below
 high_consort_revoked_court_position_effect = {
 	scope:employee = {
 		if = {
