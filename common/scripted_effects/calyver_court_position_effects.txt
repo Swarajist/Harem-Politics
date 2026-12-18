@@ -421,6 +421,8 @@ high_consort_gained_court_position_effect = {
 
 #Basic effect for losing a court position
 grand_consort_revoked_court_position_effect = {
+# Unified effect for revoking a Grand Consort or High Consort court position
+high_consort_revoked_court_position_effect = {
 	scope:employee = {
 		if = {
 			limit = { # Cannot lose more favor if they had been demoted before
@@ -494,6 +496,8 @@ grand_consort_revoked_court_position_effect = {
 				if = {
 					limit = { 
 						has_trait = just	
+					limit = {
+						has_trait = just
 					}
 					if = {
 						limit = {
@@ -512,18 +516,37 @@ grand_consort_revoked_court_position_effect = {
 			}
 
 			# Effects for a secondary consort
+			# Islamic Primary Spouse (GC only) vs. secondary consorts / concubines
 			if = {
 				limit = {
 					trigger_if = {
 						limit = {
 							exists = scope:liege.primary_spouse
+					always = $IS_GC$
+					scope:liege.primary_spouse ?= scope:employee
+				}
+				# Favor loss
+				calyver_favor_medium_loss_effect = yes
+				if = {
+					limit = {
+						NOT = {
+							has_opinion_modifier = {
+								modifier = hate_opinion
+								target = scope:liege
+							}
 						}
 						this != scope:liege.primary_spouse
 					}
 					trigger_else = {
 						NOT = { exists = scope:liege.primary_spouse }
+					add_opinion = {
+						modifier = hate_opinion
+						target = scope:liege
+						opinion = -15
 					}
 				}
+			}
+			else = {
 				# If we're a clan this interaction affects unity
 				add_house_unity_interaction_effect = {
 					CHARACTER = scope:liege
@@ -531,6 +554,24 @@ grand_consort_revoked_court_position_effect = {
 					VALUE = medium_unity_loss
 					DESC = clan_unity_demotion.desc
 					REVERSE_NON_HOUSE_TARGET = no
+				if = {
+					limit = { always = $IS_GC$ }
+					add_house_unity_interaction_effect = {
+						CHARACTER = scope:liege
+						TARGET = scope:employee
+						VALUE = medium_unity_loss
+						DESC = clan_unity_demotion.desc
+						REVERSE_NON_HOUSE_TARGET = no
+					}
+				}
+				else = {
+					add_house_unity_interaction_effect = {
+						CHARACTER = scope:liege
+						TARGET = scope:employee
+						VALUE = minor_unity_loss
+						DESC = clan_unity_demotion.desc
+						REVERSE_NON_HOUSE_TARGET = no
+					}
 				}
 				calyver_house_relations_effect = {
 					ACTOR = scope:liege
@@ -543,6 +584,18 @@ grand_consort_revoked_court_position_effect = {
 				add_opinion = {
 					target = scope:liege
 					modifier = demoted_me_as_gc
+				if = {
+					limit = { always = $IS_GC$ }
+					add_opinion = {
+						target = scope:liege
+						modifier = demoted_me_as_gc
+					}
+				}
+				else = {
+					add_opinion = {
+						target = scope:liege
+						modifier = demoted_me_as_hc
+					}
 				}
 				# Favor impact
 				if = {
@@ -551,7 +604,11 @@ grand_consort_revoked_court_position_effect = {
 							has_character_flag = block_favor_progress_effect_flag
 						}
 					}	
+					}
 					calyver_favor_big_loss_effect = yes
+				}
+				else = {
+					remove_character_flag = block_favor_progress_effect_flag
 				}
 				# Demoted modifier
 				add_character_modifier = demoted_spouse_modifier
@@ -626,6 +683,7 @@ grand_consort_revoked_court_position_effect = {
 								right_icon = scope:employee
 								left_icon = scope:liege
 								desc = demoted_grand_consort_interface_desc
+								desc = demoted_$TITLE$_consort_interface_desc
 							}
 						}
 					}
@@ -634,6 +692,19 @@ grand_consort_revoked_court_position_effect = {
 				if = {
 					limit = { scope:liege.primary_title.tier = tier_kingdom }
 					add_prestige = { value = minor_prestige_loss }
+					limit = { always = $IS_GC$ }
+					if = {
+						limit = { scope:liege.primary_title.tier = tier_kingdom }
+						add_prestige = { value = minor_prestige_loss }
+					}
+					else_if = {
+						limit = { scope:liege.primary_title.tier = tier_empire }
+						add_prestige = { value = medium_prestige_loss }
+					}
+					else_if = {
+						limit = { scope:liege.primary_title.tier > tier_empire }
+						add_prestige = { value = major_prestige_loss }
+					}
 				}
 				else_if = {
 					limit = { scope:liege.primary_title.tier = tier_empire }
@@ -658,11 +729,18 @@ grand_consort_revoked_court_position_effect = {
 								target = scope:liege
 							}
 						}
+				else = {
+					if = {
+						limit = { scope:liege.primary_title.tier = tier_empire }
+						add_prestige = { value = minor_prestige_loss }
 					}
 					add_opinion = {
 						modifier = hate_opinion
 						target = scope:liege
 						opinion = -15
+					else_if = {
+						limit = { scope:liege.primary_title.tier > tier_empire }
+						add_prestige = { value = medium_prestige_loss }
 					}
 				}
 			}

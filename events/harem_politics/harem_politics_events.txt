@@ -3354,7 +3354,10 @@ harem_politics.0003 = {
 				root = {
 					save_scope_as = liege
 				}
-				grand_consort_revoked_court_position_effect = yes
+				high_consort_revoked_court_position_effect = {
+					TITLE = grand
+					IS_GC = yes
+				}
 			}
 			else = {
 				calyver_favor_big_loss_effect = yes
@@ -5455,7 +5458,10 @@ harem_politics.0005 = {
 				root = {
 					save_scope_as = liege
 				}
-				grand_consort_revoked_court_position_effect = yes
+				high_consort_revoked_court_position_effect = {
+					TITLE = grand
+					IS_GC = yes
+				}
 			}
 			else_if = {
 				limit = {
@@ -20576,7 +20582,10 @@ harem_politics.0021 = {
 				root = {
 					save_scope_as = liege
 				}
-				grand_consort_revoked_court_position_effect = yes
+				high_consort_revoked_court_position_effect = {
+					TITLE = grand
+					IS_GC = yes
+				}
 			}
 			else = {
 				calyver_favor_big_loss_effect = yes
@@ -22057,7 +22066,10 @@ harem_politics.0023 = {
 				root = {
 					save_scope_as = liege
 				}
-				grand_consort_revoked_court_position_effect = yes
+				high_consort_revoked_court_position_effect = {
+					TITLE = grand
+					IS_GC = yes
+				}
 			}
 			else = {
 				calyver_favor_big_loss_effect = yes
@@ -24717,7 +24729,10 @@ harem_politics.0027 = {
 				root = {
 					save_scope_as = liege
 				}
-				grand_consort_revoked_court_position_effect = yes
+				high_consort_revoked_court_position_effect = {
+					TITLE = grand
+					IS_GC = yes
+				}
 			}
 			else = {
 				calyver_favor_big_loss_effect = yes
@@ -29564,7 +29579,10 @@ harem_politics.0033 = {
 					root = {
 						save_scope_as = liege
 					}
-					grand_consort_revoked_court_position_effect = yes
+					high_consort_revoked_court_position_effect = {
+					TITLE = grand
+					IS_GC = yes
+				}
 				}
 				else = {
 					calyver_favor_big_loss_effect = yes
