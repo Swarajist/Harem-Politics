@@ -840,7 +840,6 @@ high_consort_gained_court_position_effect = {
 								}
 							}
 						}
-						# Checked til here. Continue below
 						if = {
 							limit = {
 								scope:employee = {
@@ -856,7 +855,7 @@ high_consort_gained_court_position_effect = {
 				}
 			}
 		}
-
+		# Shared effects
 		if = {
 			limit = { 
 				has_trait = just
@@ -866,6 +865,7 @@ high_consort_gained_court_position_effect = {
 				just = minor_stress_impact_gain
 			}
 		}
+		# Checked til here. Continue below
 	}
 	scope:employee = {
 		if = { # They're not a demoted PS
