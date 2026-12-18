@@ -23334,7 +23334,8 @@ consort_events.0043 = {
 				title = birth.3001.t
 				right_icon = scope:consort
 				scope:consort = {
-					end_pregnancy = yes
+					custom_tooltip = hp_pregnancy_ended_tt
+					hidden_effect = { end_pregnancy = yes }
 					pregnancy_cleanup_effect = yes
 					# Favor loss and opinion penalty
 					calyver_favor_minor_loss_effect = yes

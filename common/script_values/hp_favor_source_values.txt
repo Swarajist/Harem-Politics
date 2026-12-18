@@ -632,11 +632,12 @@ hp_fav_base_value = {
 # Cuts: a reduction that lowers both the gold paid and the favor produced (none yet; austerity, debt and regency are
 # meant to use it). Efficiency (the Keeper's discount) and waste change only the gold.
 calyver_harem_spending_cuts_factor = 1
-# The spending pot: every member's upkeep at the chosen level, as favor
+# The spending pot: every grown member's upkeep at the chosen level, as favor (the children's stakes join it through
+# those who claim for them, or unclaimed)
 hp_fav_spending_pot_value = {
 	value = calyver_harem_upkeep_spouses
 	add = calyver_harem_upkeep_concubines
-	add = calyver_harem_upkeep_relatives
+	add = calyver_harem_upkeep_kin_adults
 	multiply = calyver_harem_spending_multiplier
 	multiply = hp_fav_gold_to_favor
 	multiply = calyver_harem_spending_cuts_factor
@@ -1035,8 +1036,8 @@ hp_gift_taste_value = {
 	}
 }
 
-# Root = a ruler, scope:harem_liege. Their children at court under 16 whom no harem mother claims for this update (no
-# hp_fav_hkid): their stake goes into the pot unclaimed, and so to splendor
+# Root = a ruler, scope:harem_liege. Their children at court under 16, and the household's other minors, whom no one
+# in the harem claims for this update (no hp_fav_hkid): their stake goes into the pot unclaimed, and so to splendor
 hp_fav_unclaimed_kid_count = {
 	value = 0
 	every_child = {
@@ -1045,6 +1046,15 @@ hp_fav_unclaimed_kid_count = {
 			is_adult = no
 			is_courtier_of = scope:harem_liege
 			NOT = { hp_fav_marked_kid_trigger = yes }
+		}
+		add = 1
+	}
+	every_courtier = {
+		limit = {
+			is_adult = no
+			NOT = { is_child_of = scope:harem_liege }
+			NOT = { hp_fav_marked_kid_trigger = yes }
+			hp_household_member_trigger = { LIEGE = scope:harem_liege }
 		}
 		add = 1
 	}
@@ -1069,4 +1079,210 @@ hp_fav_tier_index_value = {
 		limit = { var:favor >= unfavored_consort_lower_limit }
 		value = 1
 	}
+}
+### The household's grown kin (hp_kin_claimant_trigger): they claim like consorts, and what they earn is their standing ###
+# Root = a ruler with the update's claimants listed (hp_fav_claimants): the consorts and the grown kin
+hp_fav_claimant_count = {
+	value = 0
+	every_in_list = {
+		variable = hp_fav_claimants
+		add = 1
+	}
+}
+
+# Claim points (root = a grown kin claimant, scope:harem_liege = the keeper). Kinship: his mother 6, grandmother 5, his
+# own daughter 4, sister or step-mother 3, aunt 2, any other kin 1
+hp_kin_claim_pts_kinship = {
+	value = 1
+	if = {
+		limit = { is_parent_of = scope:harem_liege }
+		value = 6
+	}
+	else_if = {
+		limit = { is_grandparent_of = scope:harem_liege }
+		value = 5
+	}
+	else_if = {
+		limit = { is_child_of = scope:harem_liege }
+		value = 4
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_sibling_of = scope:harem_liege
+				calyver_is_parent_partner_for_trigger = { CHARACTER = scope:harem_liege }
+			}
+		}
+		value = 3
+	}
+	else_if = {
+		limit = { is_uncle_or_aunt_of = scope:harem_liege }
+		value = 2
+	}
+}
+# Heading the harem (scope:harem_head, found by the update) 3
+hp_kin_claim_pts_head = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:harem_head
+			scope:harem_head = this
+		}
+		value = 3
+	}
+}
+# Elders command more: 50 and over 3, 35 and over 2, 25 and over 1
+hp_kin_claim_pts_age = {
+	value = 0
+	if = {
+		limit = { age >= 50 }
+		value = 3
+	}
+	else_if = {
+		limit = { age >= 35 }
+		value = 2
+	}
+	else_if = {
+		limit = { age >= 25 }
+		value = 1
+	}
+}
+# His regard for her: a point for every 20 of his opinion of her, from -4 to +4
+hp_kin_claim_pts_regard = {
+	value = 0
+	save_temporary_scope_as = hp_kin_regarded
+	add = "scope:harem_liege.opinion(scope:hp_kin_regarded)"
+	divide = 20
+	round = yes
+	min = -4
+	max = 4
+}
+# Her grown children by anyone (not the keeper himself): a duke or above 3, another ruler 2; at most 4
+hp_kin_claim_pts_grown = {
+	value = 0
+	every_child = {
+		limit = {
+			is_adult = yes
+			is_imprisoned = no
+			NOT = { this = scope:harem_liege }
+		}
+		add = {
+			value = 0
+			if = {
+				limit = { highest_held_title_tier >= tier_duchy }
+				value = 3
+			}
+			else_if = {
+				limit = { is_landed = yes }
+				value = 2
+			}
+		}
+	}
+	max = 4
+}
+# Root = a grown kin claimant with the groups stored this update (backing and health as a consort's). Their sum, at least 1
+hp_kin_stored_points_value = {
+	value = 5
+	add = var:hp_kin_pts_kin
+	add = var:hp_kin_pts_head
+	add = var:hp_kin_pts_age
+	add = var:hp_kin_pts_regard
+	add = var:hp_kin_pts_grown
+	add = var:hp_fav_pts_backing
+	add = var:hp_fav_pts_health
+	min = 1
+}
+# Root = a grown kin claimant. How hard her standing lets her press her children's part, as a consort's tier does
+hp_kin_kid_pressure = {
+	value = 1
+	if = {
+		limit = { var:hp_kept_earned >= beloved_consort_lower_limit }
+		value = 1.4
+	}
+	else_if = {
+		limit = { var:hp_kept_earned >= favorite_consort_lower_limit }
+		value = 1.2
+	}
+}
+# Root = a grown kin claimant with var:hp_fav_kids set. The children's part of her claim (none while she can't claim)
+hp_kin_kid_claim_value = {
+	value = 0
+	if = {
+		limit = {
+			is_imprisoned = no
+			is_courtier_of = scope:harem_liege
+			NOT = { has_trait = leper }
+		}
+		value = var:hp_fav_kids
+		multiply = scope:harem_liege.hp_fav_kid_stake
+		multiply = hp_kin_kid_pressure
+	}
+}
+
+# Root = a grown kin claimant with var:hp_kept_earned (0 to 964, earned as a consort's favor is). Where it sits on the
+# kept bar: the favor tiers (97, 290, 675, 868) become the care bands (20, 40, 65, 85)
+hp_kept_bar_from_earned_value = {
+	value = var:hp_kept_earned
+	if = {
+		limit = { var:hp_kept_earned < 97 }
+		multiply = 0.2062 # 20 / 97
+	}
+	else_if = {
+		limit = { var:hp_kept_earned < 290 }
+		subtract = 97
+		multiply = 0.1036 # 20 / 193
+		add = 20
+	}
+	else_if = {
+		limit = { var:hp_kept_earned < 675 }
+		subtract = 290
+		multiply = 0.0649 # 25 / 385
+		add = 40
+	}
+	else_if = {
+		limit = { var:hp_kept_earned < 868 }
+		subtract = 675
+		multiply = 0.1036 # 20 / 193
+		add = 65
+	}
+	else = {
+		subtract = 868
+		multiply = 0.1563 # 15 / 96
+		add = 85
+	}
+	min = 0
+	max = 100
+}
+# The other way: the standing a kept bar of scope:hp_kin_bar_src stands for
+hp_kept_earned_from_bar_value = {
+	value = scope:hp_kin_bar_src
+	if = {
+		limit = { scope:hp_kin_bar_src < 20 }
+		multiply = 4.85
+	}
+	else_if = {
+		limit = { scope:hp_kin_bar_src < 40 }
+		subtract = 20
+		multiply = 9.65
+		add = 97
+	}
+	else_if = {
+		limit = { scope:hp_kin_bar_src < 65 }
+		subtract = 40
+		multiply = 15.4
+		add = 290
+	}
+	else_if = {
+		limit = { scope:hp_kin_bar_src < 85 }
+		subtract = 65
+		multiply = 9.65
+		add = 675
+	}
+	else = {
+		subtract = 85
+		multiply = 6.4
+		add = 868
+	}
+	min = 0
+	max = hp_fav_cap
 }

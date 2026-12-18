@@ -131,3 +131,36 @@ hp_fav_marked_kid_trigger = {
 	has_variable = hp_fav_hkid
 	var:hp_fav_hkid = scope:harem_liege
 }
+### The household's grown kin: claimants like the consorts ###
+
+# Root = a character. A grown member of LIEGE's household (hp_household_member_trigger: unmarried kin of the harem's sex,
+# the keeper's own daughters among them) who claims a share of the pot as a consort does, for herself and for her
+# children in the household.
+hp_kin_claimant_trigger = {
+	is_adult = yes
+	is_courtier_of = $LIEGE$
+	is_valid_for_favor_system_trigger = { HAREM_LIEGE = $LIEGE$ }
+	hp_household_member_trigger = { LIEGE = $LIEGE$ }
+}
+
+# Root = a character. A minor of LIEGE's household whose mother (the parent of the harem's sex) is one of its grown kin
+# claimants: she claims their share, as a consort does for her children.
+hp_kin_child_trigger = {
+	is_alive = yes
+	is_adult = no
+	is_courtier_of = $LIEGE$
+	NOT = { hp_is_harem_child_trigger = { LIEGE = $LIEGE$ } }
+	hp_household_member_trigger = { LIEGE = $LIEGE$ }
+	any_parent = {
+		NOT = { this = $LIEGE$ }
+		hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+		hp_kin_claimant_trigger = { LIEGE = $LIEGE$ }
+	}
+}
+
+# Root = a grown kin claimant of scope:harem_liege. Kept Pampered or better: the children's part of her claim is paid
+# first, as for a Favored or Beloved consort
+hp_kin_top_standing_trigger = {
+	has_variable = hp_kept_earned
+	var:hp_kept_earned >= favorite_consort_lower_limit
+}

@@ -28,8 +28,9 @@ yearly_global_pulse = {
 	}
 }
 
-# A child of the ruler whose court they live at, or any child at a player's court; the care year runs for a harem child,
-# and for another child a player's household keeps (hp_care_kept_child_trigger), at the household's spending
+# A child of the ruler whose court they live at, or any child at a player's court; the care year runs for a harem child
+# (or a child the household's grown kin claim for, marked by the engine like one), and for another child a player's
+# household keeps (hp_care_kept_child_trigger), at the household's spending
 calyver_child_care_birthday = {
 	trigger = {
 		is_adult = no
@@ -43,9 +44,8 @@ calyver_child_care_birthday = {
 		court_owner = { save_scope_as = hp_care_liege }
 		if = {
 			limit = {
-				is_child_of = scope:hp_care_liege
 				OR = {
-					var:hp_fav_hkid ?= scope:hp_care_liege # set by the engine on a player harem's children
+					var:hp_fav_hkid ?= scope:hp_care_liege # set by the engine on the children a player's harem claims for
 					hp_is_harem_child_trigger = { LIEGE = scope:hp_care_liege }
 				}
 			}
@@ -117,7 +117,12 @@ hp_care_on_birth = {
 	effect = {
 		court_owner = { save_scope_as = harem_liege }
 		if = {
-			limit = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
+			limit = {
+				OR = {
+					hp_is_harem_child_trigger = { LIEGE = scope:harem_liege }
+					hp_kin_child_trigger = { LIEGE = scope:harem_liege }
+				}
+			}
 			hp_care_start_effect = yes
 		}
 	}

@@ -371,3 +371,10 @@ hp_harem_focus_locked = {
 		hp_harem_focus_locked_trigger = yes
 	}
 }
+# Root = a child of the household. Their parent of the harem's sex is one of its grown kin, who claims for them
+hp_harem_care_has_kin_parent = {
+	scope = character
+	is_shown = {
+		var:hp_harem_rel_parent ?= { has_variable = hp_kept_earned }
+	}
+}

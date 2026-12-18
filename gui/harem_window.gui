@@ -2794,7 +2794,7 @@ types harem_types {
 		progressbar = {
 			size = { 100% 100% }
 			min = 0
-			max = 1000
+			max = 964
 			value = "[Character.MakeScope.Var('favor').GetValue]"
 			progresstexture = "gfx/interface/progressbars/blank.dds"
 			noprogresstexture = "gfx/interface/progressbars/hp_favor_dim.dds"
@@ -2933,7 +2933,12 @@ types harem_types {
 					text_single = {
 						text = "[Character.GetFirstNameNoTooltip]"
 						using = Font_Size_Medium
-						max_width = 120
+						max_width = 110
+						elide = right
+					}
+					text_single = {
+						text = "[Character.Custom('consort_temperament_localization')]"
+						tooltip = "[Character.Custom('consort_temperament_tooltip_localization')]"
 					}
 					hp_harem_childhood_trait = { datacontext = "[GetTrait( 'rowdy' )]" }
 					hp_harem_childhood_trait = { datacontext = "[GetTrait( 'charming' )]" }
@@ -2972,7 +2977,7 @@ types harem_types {
 					text_single = {
 						text = "HP_HAREM_ROW_DETAILS"
 						default_format = "#low"
-						max_width = 220
+						max_width = 150
 						elide = right
 					}
 					expand = {}
@@ -2987,23 +2992,41 @@ types harem_types {
 				spacing = 3
 
 				widget = {
-					size = { 254 0 }
+					size = { 236 0 }
 				}
-				# The favor level starts where the bar does (254 - 150), so the icons line up down the list
+				# The favor level starts where the bar does (236 - 150), so the icons line up down the list
 				hbox = {
 					layoutpolicy_horizontal = expanding
-					widget = { size = { 104 0 } }
+					spacing = 3
+					widget = { size = { 83 0 } }
 					text_single = {
 						visible = "[And( Not( Character.MakeScope.Var('hp_kept').IsSet ), Not( And( Not( Character.IsAdult ), Or( Character.MakeScope.Var('hp_care_bar').IsSet, Character.MakeScope.Var('hp_care_level').IsSet ) ) ) )]"
 						text = "[Character.Custom('hp_consort_favor_named')]"
 					}
-					# A child's care level (set on each birthday)
+					# A child's care level (set on each birthday), with its icon
+					icon = {
+						visible = "[And( Not( Character.MakeScope.Var('hp_kept').IsSet ), And( Not( Character.IsAdult ), Character.MakeScope.Var('hp_care_level').IsSet ) )]"
+						size = { 22 22 }
+						texture = "gfx/interface/icons/hp_care_levels.dds"
+						framesize = { 64 64 }
+						frame = "[Add_int32( FixedPointToInt( Character.MakeScope.Var('hp_care_level').GetValue ), '(int32)1' )]"
+						tooltip = "HP_CARE_TT"
+					}
 					text_single = {
 						visible = "[And( Not( Character.MakeScope.Var('hp_kept').IsSet ), And( Not( Character.IsAdult ), Or( Character.MakeScope.Var('hp_care_bar').IsSet, Character.MakeScope.Var('hp_care_level').IsSet ) ) )]"
 						text = "HP_CARE_LEVEL_LABEL"
 						tooltip = "HP_CARE_TT"
 					}
-					# How the household keeps one no consort claims for (at its spending)
+					# How the household keeps the rest: a grown member's standing (she claims like a consort), or an
+					# orphan's keep at the household's spending
+					icon = {
+						visible = "[Character.MakeScope.Var('hp_kept').IsSet]"
+						size = { 22 22 }
+						texture = "gfx/interface/icons/hp_care_levels.dds"
+						framesize = { 64 64 }
+						frame = "[Add_int32( FixedPointToInt( Character.MakeScope.ScriptValue( 'hp_kept_level_from_bar_value' ) ), '(int32)1' )]"
+						tooltip = "HP_KEPT_TT"
+					}
 					text_single = {
 						visible = "[Character.MakeScope.Var('hp_kept').IsSet]"
 						text = "HP_KEPT_LEVEL_LABEL"
@@ -3049,7 +3072,7 @@ types harem_types {
 				# What you can do with them
 				hbox = {
 					layoutpolicy_horizontal = expanding
-					spacing = 2
+					spacing = 0
 
 					expand = {}
 					# Summon to Chambers (its cooldown greys it out)

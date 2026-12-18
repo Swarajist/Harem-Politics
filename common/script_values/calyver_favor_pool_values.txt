@@ -21,8 +21,8 @@ calyver_harem_upkeep_concubine = 0.15
 calyver_harem_upkeep_child = 0.1
 calyver_harem_upkeep_relative = 0.1
 
-# Root = a ruler. The household at Low spending: spouses and concubines at court, every child under 16 (grown children
-# have left the household), and the other harem members.
+# Root = a ruler. The household at Low spending: spouses and concubines at court, every child under 16, and the other
+# members of the household (its grown kin at a spouse's cost, its other children at a child's).
 calyver_harem_upkeep_base = {
 	value = calyver_harem_upkeep_spouses
 	add = calyver_harem_upkeep_concubines
@@ -57,14 +57,28 @@ calyver_harem_upkeep_child_count = {
 		add = 1
 	}
 }
+# The household's other children (hp_household_member_trigger: kin under 16), at a child's cost
 calyver_harem_upkeep_relative_count = {
 	value = 0
 	save_temporary_scope_as = hp_upkeep_ruler
 	every_courtier = {
 		limit = {
-			is_active_harem_member_trigger = { LIEGE = scope:hp_upkeep_ruler }
-			NOT = { is_consort_of = scope:hp_upkeep_ruler }
+			is_adult = no
 			NOT = { is_child_of = scope:hp_upkeep_ruler }
+			hp_household_member_trigger = { LIEGE = scope:hp_upkeep_ruler }
+		}
+		add = 1
+	}
+}
+# Its grown members (unmarried kin of the harem's sex, his own daughters among them), at a spouse's cost: they claim
+# like the consorts
+calyver_harem_upkeep_kin_adult_count = {
+	value = 0
+	save_temporary_scope_as = hp_upkeep_ruler
+	every_courtier = {
+		limit = {
+			is_adult = yes
+			hp_household_member_trigger = { LIEGE = scope:hp_upkeep_ruler }
 		}
 		add = 1
 	}
@@ -81,9 +95,17 @@ calyver_harem_upkeep_children = {
 	value = calyver_harem_upkeep_child_count
 	multiply = calyver_harem_upkeep_child
 }
-calyver_harem_upkeep_relatives = {
+calyver_harem_upkeep_kin_adults = {
+	value = calyver_harem_upkeep_kin_adult_count
+	multiply = calyver_harem_upkeep_spouse
+}
+calyver_harem_upkeep_kin_children = {
 	value = calyver_harem_upkeep_relative_count
 	multiply = calyver_harem_upkeep_relative
+}
+calyver_harem_upkeep_relatives = {
+	value = calyver_harem_upkeep_kin_children
+	add = calyver_harem_upkeep_kin_adults
 }
 # Root = a ruler. What the spending level multiplies the household by: x0 None, x1 Low, x2 Medium, x4 High, x8 Lavish.
 calyver_harem_spending_multiplier = {

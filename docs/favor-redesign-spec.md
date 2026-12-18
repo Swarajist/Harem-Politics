@@ -796,6 +796,37 @@ Nothing can select it today; every table that depends on spending already has it
 - **Focus button:** greyed out in the Household row while the harem holds the child's focus (`hp_harem_focus_locked`);
   the separate greyed guardian button for harem-educated children is gone.
 
+## 22d. The household's grown kin as claimants (2026-12-18)
+
+- **Who:** every grown member of the household (`hp_kin_claimant_trigger`: unmarried kin of the harem's sex at court,
+  the ruler's own daughters among them; valid as a consort is: alive, capable, not in another's prison).
+- **Cost and stake:** each costs a spouse's upkeep (0.3 at Low) and so brings a spouse's stake to the spending pot; she
+  counts as a member for the base (+6) and takes an even share of its floor. Children of the household other than the
+  ruler's cost a child's upkeep; their stakes come in through whoever claims for them, or unclaimed (to splendor).
+- **Claim:** as a consort's (points x1.5 x personality), from her own claim points: kinship (his mother 6, grandmother
+  5, his daughter 4, sister or step-mother 3, aunt 2, other 1), heading the harem 3, seniority (25+ 1, 35+ 2, 50+ 3),
+  his regard (his opinion of her / 20, -4 to +4), her grown children (duke+ 3, other ruler 2; max 4), backing at court
+  and health as a consort's. No Boost Favor. Her children in the household (`hp_fav_hkid`) bring their stakes and
+  are claimed for, pressed x1.2 at Pampered and x1.4 at Over-pampered, paid second at Pampered or better.
+- **Pay:** the same short-pot weighting and the same income (floor + received - passed on + relation); her mother
+  type passes her children their part. Her standing (`hp_kept_earned`, 0-964) moves toward twenty months of income as
+  earned favor does, and shows on her kept bar (favor tier lines 97/290/675/868 = care bands 20/40/65/85). It starts
+  from her kept bar, or her care bar if just grown (mid-Ordinary new, mid-Pampered for the Head).
+- **Effect:** an opinion of the ruler by her level: Harsh -20, Hardship -10, Pampered +10, Over-pampered +15
+  (`hp_kin_kept_poorly_opinion` / `_well_`), changed only when the level does; dropped when she stops claiming.
+- **Her children:** care like a harem child's (received/need, the birthday judgement); their care starts from her
+  kept level. Guardianship, focus and plots stay with the consorts' children.
+- **Orphans** (no one to claim): kept bar from spending as before (`hp_kept_update_effect`, now after the claims).
+- **Engine:** one claimant list per update (`hp_fav_claimants`); state claim and pay are split so kin reuse the
+  consort code (`hp_favor_claim_totals_effect`, `hp_favor_pay_share_effect`, `hp_favor_pay_tidy_effect`).
+- **Household tab:** Children = the ruler's children under 16; grown daughters move to the Family. The Family lists
+  each grown member (by kinship) followed by her children, then the children no one mothers. Rows show the
+  temperament icon beside the name, "Mother: <first name>", the care level icons (`hp_care_levels.dds`, five 64 px
+  frames) before the level word, and fit the window (right column 236, details 150).
+- **Also:** the favor label no longer calls a boosted consort Favorite; the favor bar runs 0-964 with bands coloured as
+  the tier icons; the miscarriage toast says "The pregnancy has ended" itself (vanilla's `end_pregnancy` has no
+  past-tense text).
+
 ---
 
 ## 23. Implementation notes

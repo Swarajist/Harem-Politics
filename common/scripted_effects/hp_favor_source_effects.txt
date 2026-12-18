@@ -337,9 +337,39 @@ hp_favor_player_update_effect = {
 		name = hp_fav_step
 		value = hp_fav_step_value
 	}
+	# Who claims a share this update: the consorts, and the household's grown kin (hp_kin_claimant_trigger). Kin who no
+	# longer claim lose what they kept for it.
+	every_in_list = {
+		variable = hp_fav_claimants
+		limit = {
+			has_variable = hp_kept_earned
+			NOT = { is_consort_of = scope:harem_liege }
+			NOT = { hp_kin_claimant_trigger = { LIEGE = scope:harem_liege } }
+		}
+		hp_kin_clear_effect = yes
+	}
+	clear_variable_list = hp_fav_claimants
+	every_consort = {
+		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_fav_claimants
+				target = prev
+			}
+		}
+	}
+	every_courtier = {
+		limit = { hp_kin_claimant_trigger = { LIEGE = scope:harem_liege } }
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_fav_claimants
+				target = prev
+			}
+		}
+	}
 	set_variable = {
 		name = hp_fav_members
-		value = hp_fav_member_count
+		value = hp_fav_claimant_count
 	}
 	set_variable = {
 		name = hp_fav_base
@@ -358,6 +388,10 @@ hp_favor_player_update_effect = {
 		limit = { has_variable = hp_fav_hkid }
 		remove_variable = hp_fav_hkid
 	}
+	every_courtier = {
+		limit = { has_variable = hp_fav_hkid }
+		remove_variable = hp_fav_hkid
+	}
 	hp_favor_zero_variable_effect = { NAME = hp_fav_kid_pot }
 	hp_favor_zero_variable_effect = { NAME = hp_fav_pri1_total }
 	hp_favor_zero_variable_effect = { NAME = hp_fav_pri2_total }
@@ -368,15 +402,21 @@ hp_favor_player_update_effect = {
 	hp_favor_zero_variable_effect = { NAME = hp_fav_unmet_total }
 	hp_favor_zero_variable_effect = { NAME = hp_fav_paid_total }
 
-	# Those the household keeps (kin no consort claims for): their kept bars
-	hp_kept_update_effect = yes
-
-	# 1. Every consort states her claim (and her harem children are marked with hp_fav_hkid)
-	every_consort = {
-		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
-		hp_favor_consort_setup_effect = yes
-		hp_favor_state_claim_effect = yes
+	# 1. Every claimant states her claim (and the children she claims for are marked with hp_fav_hkid)
+	every_in_list = {
+		variable = hp_fav_claimants
+		if = {
+			limit = { is_consort_of = scope:harem_liege }
+			hp_favor_consort_setup_effect = yes
+			hp_favor_state_claim_effect = yes
+		}
+		else = {
+			hp_kin_state_claim_effect = yes
+		}
 	}
+
+	# Those the household keeps without anyone to claim for them (orphans): their kept bars
+	hp_kept_update_effect = yes
 
 	# 2. The pot: half the base (the other half is shared evenly) and the spending. Above None the children's stakes join
 	# it, including those of children no harem mother claims for (they end up in splendor); at None a child's stake is
@@ -474,8 +514,8 @@ hp_favor_player_update_effect = {
 			limit = { has_variable = hp_fav_short }
 			remove_variable = hp_fav_short
 		}
-		every_consort = {
-			limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		every_in_list = {
+			variable = hp_fav_claimants
 			set_variable = {
 				name = hp_fav_got_reg
 				value = var:hp_fav_reg
@@ -483,10 +523,16 @@ hp_favor_player_update_effect = {
 		}
 	}
 
-	# 3. Paying out, the children's share, income, fade, shown favor
-	every_consort = {
-		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
-		hp_favor_pay_consort_effect = yes
+	# 3. Paying out, the children's share, income, fade, shown favor (for kin, their standing)
+	every_in_list = {
+		variable = hp_fav_claimants
+		if = {
+			limit = { is_consort_of = scope:harem_liege }
+			hp_favor_pay_consort_effect = yes
+		}
+		else = {
+			hp_kin_pay_effect = yes
+		}
 	}
 
 	# What the pot couldn't place goes to the harem's splendor
@@ -525,9 +571,9 @@ hp_favor_zero_variable_effect = {
 	}
 }
 
-# Root = a ruler whose regular claims exceed the pot (var:hp_fav_reg_pot). Each consort's share by weight, capped at her
-# demand; what the caps leave over is shared once more among those still short, by how short they are. One round of
-# that is exact: no one is filled past her demand and nothing is left while someone is short.
+# Root = a ruler whose regular claims exceed the pot (var:hp_fav_reg_pot). Each claimant's share by weight, capped at
+# her demand; what the caps leave over is shared once more among those still short, by how short they are. One round
+# of that is exact: no one is filled past her demand and nothing is left while someone is short.
 hp_favor_share_short_pot_effect = {
 	set_variable = {
 		name = hp_fav_reg_avg
@@ -539,11 +585,9 @@ hp_favor_share_short_pot_effect = {
 			}
 		}
 	}
-	every_consort = {
-		limit = {
-			is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege }
-			var:hp_fav_reg > 0
-		}
+	every_in_list = {
+		variable = hp_fav_claimants
+		limit = { var:hp_fav_reg > 0 }
 		set_variable = {
 			name = hp_fav_w
 			value = hp_fav_reg_weight
@@ -555,8 +599,8 @@ hp_favor_share_short_pot_effect = {
 			}
 		}
 	}
-	every_consort = {
-		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+	every_in_list = {
+		variable = hp_fav_claimants
 		set_variable = {
 			name = hp_fav_got_reg
 			value = 0
@@ -611,8 +655,8 @@ hp_favor_share_short_pot_effect = {
 				max = 1
 			}
 		}
-		every_consort = {
-			limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		every_in_list = {
+			variable = hp_fav_claimants
 			change_variable = {
 				name = hp_fav_got_reg
 				add = {
@@ -740,6 +784,12 @@ hp_favor_state_claim_effect = {
 			subtract = var:hp_fav_pri2
 		}
 	}
+	hp_favor_claim_totals_effect = yes
+}
+
+# Root = a claimant (scope:hp_fav_claimant) with her claim stated. Her parts join the update's totals, and her
+# children's stakes the pot.
+hp_favor_claim_totals_effect = {
 	scope:harem_liege = {
 		change_variable = {
 			name = hp_fav_pri1_total
@@ -774,6 +824,49 @@ hp_favor_state_claim_effect = {
 # Root = a consort of scope:harem_liege, her claim stated and var:hp_fav_got_reg set. What the pot pays her, what
 # reaches her children, her income, and where her favor now stands.
 hp_favor_pay_consort_effect = {
+	hp_favor_pay_share_effect = yes
+	# Earned favor closes part of the gap to the target (not capped first, so a target past 964 is reached at the same
+	# pace); the buckets fade on their own
+	change_variable = {
+		name = hp_fav_earned
+		add = {
+			value = var:hp_fav_target
+			subtract = var:hp_fav_earned
+			multiply = scope:harem_liege.var:hp_fav_step
+		}
+	}
+	set_variable = {
+		name = hp_fav_earned
+		value = {
+			value = var:hp_fav_earned
+			min = 0
+			max = hp_fav_cap
+		}
+	}
+	hp_favor_fade_buckets_effect = { MONTHS = scope:harem_liege.var:hp_fav_months }
+	set_variable = {
+		name = favor
+		value = hp_fav_shown_value
+	}
+	# The primary spouse can't fall below Unfavored, unless he imprisoned her
+	if = {
+		limit = {
+			scope:harem_liege.primary_spouse ?= this
+			var:favor < unfavored_consort_lower_limit
+			NOT = { is_imprisoned_by = scope:harem_liege }
+		}
+		hp_favor_primary_spouse_floor_effect = yes
+	}
+	hp_favor_jealousy_effect = yes
+	clear_favor_modifiers_effect = yes
+	add_favor_modifiers_effect = yes
+	hp_neglect_update_effect = yes
+	hp_favor_pay_tidy_effect = yes
+}
+
+# Root = a claimant of scope:harem_liege (a consort or grown kin), her claim stated and var:hp_fav_got_reg set. What
+# the pot pays her, what reaches her children, her income, and the target it sets (twenty months of it).
+hp_favor_pay_share_effect = {
 	save_scope_as = hp_fav_mother
 	set_variable = {
 		name = hp_fav_received
@@ -873,49 +966,313 @@ hp_favor_pay_consort_effect = {
 			min = 0
 		}
 	}
-	# Earned favor closes part of the gap to the target (not capped first, so a target past 964 is reached at the same
-	# pace); the buckets fade on their own
-	change_variable = {
-		name = hp_fav_earned
-		add = {
-			value = var:hp_fav_target
-			subtract = var:hp_fav_earned
-			multiply = scope:harem_liege.var:hp_fav_step
-		}
-	}
-	set_variable = {
-		name = hp_fav_earned
-		value = {
-			value = var:hp_fav_earned
-			min = 0
-			max = hp_fav_cap
-		}
-	}
-	hp_favor_fade_buckets_effect = { MONTHS = scope:harem_liege.var:hp_fav_months }
-	set_variable = {
-		name = favor
-		value = hp_fav_shown_value
-	}
-	# The primary spouse can't fall below Unfavored, unless he imprisoned her
-	if = {
-		limit = {
-			scope:harem_liege.primary_spouse ?= this
-			var:favor < unfavored_consort_lower_limit
-			NOT = { is_imprisoned_by = scope:harem_liege }
-		}
-		hp_favor_primary_spouse_floor_effect = yes
-	}
-	hp_favor_jealousy_effect = yes
-	clear_favor_modifiers_effect = yes
-	add_favor_modifiers_effect = yes
-	hp_neglect_update_effect = yes
-	# Working values not shown anywhere
+}
+
+# Root = a claimant just paid. Working values not shown anywhere
+hp_favor_pay_tidy_effect = {
 	remove_variable = hp_fav_got_reg
 	remove_variable = hp_fav_pri1
 	remove_variable = hp_fav_pri2
 	if = {
 		limit = { has_variable = hp_fav_w }
 		remove_variable = hp_fav_w
+	}
+}
+
+### The household's grown kin: they claim like consorts (hp_kin_claimant_trigger) ###
+
+# Root = a grown kin claimant of scope:harem_liege. Her standing (var:hp_kept_earned, on the scale of a consort's
+# favor) starts where her kept bar stood, or, for one just grown, her care bar; one new to the household starts in the
+# middle of Ordinary, the Head of the Harem in the middle of Pampered (hp_kept_start_effect).
+hp_kin_setup_effect = {
+	if = {
+		limit = { NOT = { has_variable = hp_kept_earned } }
+		if = {
+			limit = {
+				NOT = { has_variable = hp_kept_bar }
+				has_variable = hp_care_bar
+			}
+			set_variable = {
+				name = hp_kept_bar
+				value = var:hp_care_bar
+			}
+		}
+		hp_kept_start_effect = yes
+		save_temporary_scope_value_as = {
+			name = hp_kin_bar_src
+			value = var:hp_kept_bar
+		}
+		set_variable = {
+			name = hp_kept_earned
+			value = hp_kept_earned_from_bar_value
+		}
+	}
+	set_variable = {
+		name = hp_kin_liege
+		value = scope:harem_liege
+	}
+}
+
+# Root = a grown kin claimant of scope:harem_liege. As hp_favor_state_claim_effect for a consort: her children in the
+# household are marked, and her claim is stated from her own claim points (kinship, heading the harem, age, his regard,
+# her grown children, backing at court, health).
+hp_kin_state_claim_effect = {
+	save_scope_as = hp_fav_claimant
+	hp_kin_setup_effect = yes
+	set_variable = {
+		name = hp_fav_kids
+		value = 0
+	}
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = scope:harem_liege
+			NOT = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
+			hp_household_member_trigger = { LIEGE = scope:harem_liege }
+		}
+		set_variable = {
+			name = hp_fav_hkid
+			value = scope:harem_liege
+		}
+		if = {
+			limit = { has_variable = hp_kept_bar }
+			remove_variable = hp_kept_bar
+		}
+		hp_care_start_effect = yes # a child new to her claim
+		scope:hp_fav_claimant = {
+			change_variable = {
+				name = hp_fav_kids
+				add = 1
+			}
+		}
+	}
+	set_variable = {
+		name = hp_kin_pts_kin
+		value = hp_kin_claim_pts_kinship
+	}
+	set_variable = {
+		name = hp_kin_pts_head
+		value = hp_kin_claim_pts_head
+	}
+	set_variable = {
+		name = hp_kin_pts_age
+		value = hp_kin_claim_pts_age
+	}
+	set_variable = {
+		name = hp_kin_pts_regard
+		value = hp_kin_claim_pts_regard
+	}
+	set_variable = {
+		name = hp_kin_pts_grown
+		value = hp_kin_claim_pts_grown
+	}
+	set_variable = {
+		name = hp_fav_pts_backing
+		value = hp_claim_pts_backing
+	}
+	set_variable = {
+		name = hp_fav_pts_health
+		value = hp_claim_pts_health
+	}
+	set_variable = {
+		name = hp_fav_points
+		value = hp_kin_stored_points_value
+	}
+	set_variable = {
+		name = hp_mother_type
+		value = hp_mother_type_value
+	}
+	set_variable = {
+		name = hp_fav_claim
+		value = hp_fav_claim_value
+	}
+	set_variable = {
+		name = hp_fav_claim_kids
+		value = hp_kin_kid_claim_value
+	}
+	# No Boost Favor for kin; kept Pampered or better, her children's part is paid second, as a Favored consort's
+	set_variable = {
+		name = hp_fav_pri1
+		value = 0
+	}
+	set_variable = {
+		name = hp_fav_pri2
+		value = 0
+	}
+	if = {
+		limit = { hp_kin_top_standing_trigger = yes }
+		set_variable = {
+			name = hp_fav_pri2
+			value = var:hp_fav_claim_kids
+		}
+	}
+	set_variable = {
+		name = hp_fav_reg
+		value = {
+			value = var:hp_fav_claim
+			add = var:hp_fav_claim_kids
+			subtract = var:hp_fav_pri2
+		}
+	}
+	hp_favor_claim_totals_effect = yes
+}
+
+# Root = a grown kin claimant of scope:harem_liege, her claim stated and var:hp_fav_got_reg set. Paid as a consort is;
+# her standing closes part of the gap to the target as a consort's earned favor does, and shows on her kept bar.
+hp_kin_pay_effect = {
+	hp_favor_pay_share_effect = yes
+	change_variable = {
+		name = hp_kept_earned
+		add = {
+			value = var:hp_fav_target
+			subtract = var:hp_kept_earned
+			multiply = scope:harem_liege.var:hp_fav_step
+		}
+	}
+	set_variable = {
+		name = hp_kept_earned
+		value = {
+			value = var:hp_kept_earned
+			min = 0
+			max = hp_fav_cap
+		}
+	}
+	set_variable = {
+		name = hp_kept_bar
+		value = hp_kept_bar_from_earned_value
+	}
+	hp_kin_opinion_effect = yes
+	hp_favor_pay_tidy_effect = yes
+}
+
+# Root = a grown kin claimant of scope:harem_liege, her kept bar just set. How she is kept colours her view of him:
+# Harsh -20, Hardship -10, Pampered +10, Over-pampered +15; changed only when the level does
+hp_kin_opinion_effect = {
+	save_temporary_scope_value_as = {
+		name = hp_kin_new_level
+		value = hp_kept_level_from_bar_value
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = hp_kin_level }
+				NOT = { var:hp_kin_level = scope:hp_kin_new_level }
+			}
+		}
+		set_variable = {
+			name = hp_kin_level
+			value = scope:hp_kin_new_level
+		}
+		hp_kin_remove_opinions_effect = { KEEPER = scope:harem_liege }
+		if = {
+			limit = { scope:hp_kin_new_level = hp_care_level_harsh }
+			add_opinion = {
+				target = scope:harem_liege
+				modifier = hp_kin_kept_poorly_opinion
+				opinion = -20
+			}
+		}
+		else_if = {
+			limit = { scope:hp_kin_new_level = hp_care_level_hardship }
+			add_opinion = {
+				target = scope:harem_liege
+				modifier = hp_kin_kept_poorly_opinion
+				opinion = -10
+			}
+		}
+		else_if = {
+			limit = { scope:hp_kin_new_level = hp_care_level_pampered }
+			add_opinion = {
+				target = scope:harem_liege
+				modifier = hp_kin_kept_well_opinion
+				opinion = 10
+			}
+		}
+		else_if = {
+			limit = { scope:hp_kin_new_level = hp_care_level_overpampered }
+			add_opinion = {
+				target = scope:harem_liege
+				modifier = hp_kin_kept_well_opinion
+				opinion = 15
+			}
+		}
+	}
+}
+hp_kin_remove_opinions_effect = {
+	if = {
+		limit = {
+			has_opinion_modifier = {
+				modifier = hp_kin_kept_poorly_opinion
+				target = $KEEPER$
+			}
+		}
+		remove_opinion = {
+			target = $KEEPER$
+			modifier = hp_kin_kept_poorly_opinion
+		}
+	}
+	if = {
+		limit = {
+			has_opinion_modifier = {
+				modifier = hp_kin_kept_well_opinion
+				target = $KEEPER$
+			}
+		}
+		remove_opinion = {
+			target = $KEEPER$
+			modifier = hp_kin_kept_well_opinion
+		}
+	}
+}
+
+# Root = one who no longer claims as the household's grown kin (married, gone, a consort now). Drops her standing, her
+# claim's working values and her opinion of how she was kept; her kept bar stays while she is in the household.
+hp_kin_clear_effect = {
+	var:hp_kin_liege ?= {
+		save_temporary_scope_as = hp_kin_old_keeper
+	}
+	if = {
+		limit = { exists = scope:hp_kin_old_keeper }
+		hp_kin_remove_opinions_effect = { KEEPER = scope:hp_kin_old_keeper }
+	}
+	if = {
+		limit = { has_variable = hp_kin_liege }
+		remove_variable = hp_kin_liege
+	}
+	if = {
+		limit = { has_variable = hp_kept_earned }
+		remove_variable = hp_kept_earned
+	}
+	if = {
+		limit = { has_variable = hp_kin_level }
+		remove_variable = hp_kin_level
+	}
+	if = {
+		limit = { has_variable = hp_kin_pts_kin }
+		remove_variable = hp_kin_pts_kin
+		remove_variable = hp_kin_pts_head
+		remove_variable = hp_kin_pts_age
+		remove_variable = hp_kin_pts_regard
+		remove_variable = hp_kin_pts_grown
+		remove_variable = hp_fav_pts_backing
+		remove_variable = hp_fav_pts_health
+		remove_variable = hp_fav_points
+		remove_variable = hp_fav_claim
+		remove_variable = hp_fav_claim_kids
+		remove_variable = hp_fav_kids
+		remove_variable = hp_mother_type
+		remove_variable = hp_fav_reg
+	}
+	if = {
+		limit = { has_variable = hp_fav_received }
+		remove_variable = hp_fav_received
+		remove_variable = hp_fav_kids_won
+		remove_variable = hp_fav_kids_passed
+		remove_variable = hp_fav_floor
+		remove_variable = hp_fav_relation
+		remove_variable = hp_fav_income
+		remove_variable = hp_fav_target
 	}
 }
 
@@ -1665,6 +2022,10 @@ hp_favor_summon_effect = {
 
 # Root = a former consort (or one entering a new harem). Drops everything the favor sources kept on her.
 hp_favor_clear_source_variables_effect = {
+	if = {
+		limit = { has_variable = hp_kept_earned }
+		hp_kin_clear_effect = yes
+	}
 	if = {
 		limit = { has_variable = hp_fav_earned }
 		remove_variable = hp_fav_earned

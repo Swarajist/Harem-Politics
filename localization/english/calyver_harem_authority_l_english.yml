@@ -84,3 +84,6 @@
  hp_raised_primary_favor_tt: "[recipient.GetShortUINamePossessive|U] [favor|E] rises to at least 30 above any other [spouse|E]'s"
  hp_harem_keeper_not_the_head_tt: "Is not the Head of the Harem"
  hp_harem_keeper_aptitude_against_head: "[diplomacy|E] and [intrigue|E] against the Head of the Harem's"
+ hp_kin_kept_poorly_opinion: "Kept poorly in the household"
+ hp_kin_kept_well_opinion: "Kept in comfort in the household"
+ hp_neglect_bitter_opinion: "Raised above me while I was neglected"

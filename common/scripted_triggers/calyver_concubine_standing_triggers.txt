@@ -598,3 +598,9 @@ calyver_harem_too_few_spouses_trigger = {
 	hp_harem_live_spouses < hp_harem_expected_spouses
 	calyver_dharmashastra_spouses_enough_trigger = no # Dharmashastra: one spouse is enough
 }
+# Root = a member of scope:harem_liege's household. One of the Household tab's Children: the keeper's own child under
+# 16 (grown, a daughter of the harem's sex joins the Family)
+hp_harem_household_kid_trigger = {
+	is_adult = no
+	is_child_of = scope:harem_liege
+}

@@ -16,10 +16,7 @@ consort_favor_level = {
 	}
 	text = { #Favorite
 		trigger = {
-			OR = {
-				has_character_modifier = favored_consort_modifier
-				has_character_modifier = favor_boost_modifier
-			}
+			has_character_modifier = favored_consort_modifier
 		}
 		localization_key = favor_level_4
 	}
@@ -1971,12 +1968,7 @@ hp_consort_favor_named = {
 		localization_key = HP_FAVOR_NAMED_5
 	}
 	text = {
-		trigger = {
-			OR = {
-				has_character_modifier = favored_consort_modifier
-				has_character_modifier = favor_boost_modifier
-			}
-		}
+		trigger = { has_character_modifier = favored_consort_modifier }
 		localization_key = HP_FAVOR_NAMED_4
 	}
 	text = {
@@ -2008,12 +2000,7 @@ hp_consort_favor_icon = {
 		localization_key = HP_FAVOR_ICON_5
 	}
 	text = {
-		trigger = {
-			OR = {
-				has_character_modifier = favored_consort_modifier
-				has_character_modifier = favor_boost_modifier
-			}
-		}
+		trigger = { has_character_modifier = favored_consort_modifier }
 		localization_key = HP_FAVOR_ICON_4
 	}
 	text = {

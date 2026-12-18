@@ -4,3 +4,10 @@
 hp_neglect_bitter_opinion = {
 	opinion = -20
 }
+# The household's grown kin judge how they are kept (hp_kin_opinion_effect sets the value by their kept level)
+hp_kin_kept_poorly_opinion = {
+	opinion = -10
+}
+hp_kin_kept_well_opinion = {
+	opinion = 10
+}

@@ -156,12 +156,11 @@ hp_harem_spouse_order_key = {
 hp_harem_relative_key = {
 	value = age
 	if = {
-		limit = { is_child_of = scope:harem_liege }
-		add = 10000
-	}
-	else_if = {
 		limit = { is_adult = no }
-		add = 0
+		if = {
+			limit = { is_child_of = scope:harem_liege }
+			add = 10000
+		}
 	}
 	else_if = {
 		limit = { is_parent_of = scope:harem_liege }
@@ -175,6 +174,10 @@ hp_harem_relative_key = {
 		limit = { is_sibling_of = scope:harem_liege }
 		add = 2000
 	}
+	else_if = {
+		limit = { is_child_of = scope:harem_liege }
+		add = 1500
+	}
 	else = {
 		add = 1000
 	}
@@ -183,7 +186,7 @@ hp_harem_relative_key = {
 hp_harem_relative_key_neg = {
 	value = 0
 	if = {
-		limit = { is_child_of = scope:harem_liege }
+		limit = { hp_harem_household_kid_trigger = yes }
 		value = 10200
 		subtract = age
 	}
