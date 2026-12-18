@@ -119,7 +119,6 @@ high_consort_gained_court_position_effect = {
 								}
 							}
 						}
-						# Checked til here. Continue below
 						# Lower-ranked consorts may feel envy
 						else_if = {
 							limit = {
@@ -186,6 +185,7 @@ high_consort_gained_court_position_effect = {
 			}
 		}
 	}
+	# Checked til here. Continue below
 	scope:employee = {
 		if = { # Islamic Primary Spouse (GC only)
 			limit = {
