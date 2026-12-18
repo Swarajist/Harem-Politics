@@ -185,7 +185,6 @@ high_consort_gained_court_position_effect = {
 			}
 		}
 	}
-	# Checked til here. Continue below
 	scope:employee = {
 		if = { # Islamic Primary Spouse (GC only)
 			limit = {
@@ -432,6 +431,7 @@ high_consort_gained_court_position_effect = {
 		}
 	}
 }
+# Checked til here. Continue below
 
 #Basic effect for losing a court position
 grand_consort_revoked_court_position_effect = {
