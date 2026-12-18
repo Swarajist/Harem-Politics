@@ -685,7 +685,6 @@ high_consort_gained_court_position_effect = {
 						count >= 1
 					}
 				}
-				# Checked til here. Continue below
 				every_in_list = {
 					list = harem_members_list
 					if = { # If the HC wasn't a previously demoted PS
@@ -770,14 +769,18 @@ high_consort_gained_court_position_effect = {
 										add_opinion = {
 											target = scope:employee
 											modifier = threatening_consort_opinion
+										}
+										add_opinion = { #Feeling the pressure
+											modifier = respect_opinion
 											opinion = -10
+											target = scope:liege
 										}
 									}
 									else = {
 										add_opinion = {
 											target = scope:employee
 											modifier = threatening_consort_opinion
-											opinion = -5
+											opinion = -10
 										}
 									}
 								}
@@ -837,6 +840,7 @@ high_consort_gained_court_position_effect = {
 								}
 							}
 						}
+						# Checked til here. Continue below
 						if = {
 							limit = {
 								scope:employee = {
