@@ -572,26 +572,25 @@ high_consort_employee_gained_effect = {
 					}
 				}
 
-				hidden_effect = {
-					every_close_family_member = {
-						limit = {
-							this != scope:liege
-							hp_accepts_harems = yes
-							NOR = {
-								has_opinion_modifier = {
-									target = scope:liege
-									modifier = forced_family_concubine_marriage_opinion
-								}
-								has_opinion_modifier = {
-									target = scope:liege
-									modifier = thankful_consort_relative_opinion
-								}
+				every_close_family_member = {
+					limit = {
+						this != scope:liege
+						hp_accepts_harems = yes
+						NOR = {
+							has_opinion_modifier = {
+								target = scope:liege
+								modifier = forced_family_concubine_marriage_opinion
+							}
+							has_opinion_modifier = {
+								target = scope:liege
+								modifier = thankful_consort_relative_opinion
 							}
 						}
-						add_opinion = {
-							target = scope:liege
-							modifier = thankful_consort_relative_opinion
-						}
+					}
+					custom = all_close_family_members_of_kicked_characters
+					add_opinion = {
+						target = scope:liege
+						modifier = thankful_consort_relative_opinion
 					}
 				}
 			}
@@ -630,8 +629,16 @@ high_consort_employee_gained_effect = {
 				}
 			}
 			else = {
-				add_prestige = { value = minor_prestige_gain }
+				if = {
+					limit = { scope:liege.primary_title.tier = tier_empire }
+					add_prestige = { value = minor_prestige_gain }
+				}
+				else_if = {
+					limit = { scope:liege.primary_title.tier > tier_empire }
+					add_prestige = { value = medium_prestige_gain }
+				}
 			}
+			# Checked til here. Continue below
 			ranked_consort_event_appointment_effect = yes
 		}
 		else = { # Reinstatement (for previously demoted GC/HC)
