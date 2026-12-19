@@ -172,10 +172,19 @@ high_consort_gained_court_position_effect = {
 		}
 	}
 	scope:employee = {
-		if = { # Islamic Primary Spouse (GC only)
+		if = { # Islamic spouse (all wives are legally equal; GC is signaling / second-in-command, not a rank change)
 			limit = {
 				always = $IS_GC$
-				scope:liege.primary_spouse ?= scope:employee
+				OR = {
+					scope:liege.primary_spouse ?= scope:employee
+					AND = {
+						is_spouse_of = scope:liege
+						scope:liege = {
+							religion = religion:islam_religion
+							can_have_four_consorts_trigger = no
+						}
+					}
+				}
 			}
 			if = {
 				limit = {
@@ -510,11 +519,20 @@ high_consort_revoked_court_position_effect = {
 				}
 			}
 
-			# Islamic Primary Spouse (GC only) vs. secondary consorts / concubines
+			# Islamic spouse (GC only) vs. ranked consorts
 			if = {
 				limit = {
 					always = $IS_GC$
-					scope:liege.primary_spouse ?= scope:employee
+					OR = {
+						scope:liege.primary_spouse ?= scope:employee
+						AND = {
+							is_spouse_of = scope:liege
+							scope:liege = {
+								religion = religion:islam_religion
+								can_have_four_consorts_trigger = no
+							}
+						}
+					}
 				}
 				# Favor loss
 				calyver_favor_medium_loss_effect = yes
