@@ -710,7 +710,7 @@ high_consort_revoked_court_position_effect = {
 #Invalidated position
 high_consort_invalidated_court_position_effect = {
 }
-# Checked til here. Continue below
+
 ranked_consort_event_appointment_effect = {
 	hidden_effect = {
 		if = {
@@ -730,23 +730,21 @@ ranked_consort_event_appointment_effect = {
 						}
 						has_trait_with_flag = illness
 					}
-					trigger_if = {
-						limit = {
-							hp_accepts_harems = no
-						}
-						OR = {
-							has_trait = ambitious
-							has_trait = greedy
-							has_trait = arrogant
+					is_physically_able_adult = yes
+					OR = {
+						hp_accepts_harems = yes
+						has_trait = ambitious
+						has_trait = greedy
+						has_trait = arrogant
 
-							has_any_good_relationship_with_character_trigger = { CHARACTER = scope:liege }
-						}
+						has_any_good_relationship_with_character_trigger = { CHARACTER = scope:liege }
 					}
 					is_ranked_consort_trigger = {
 						LIEGE = scope:liege
 					}
 				}
 			}
+			# Checked til here. Continue below
 			scope:liege = {
 				random_list = {
 					# Consort Jia dances for the Emperor
@@ -990,8 +988,8 @@ ranked_consort_event_appointment_effect = {
 						modifier = {
 							scope:employee = {
 								has_opinion_modifier = {
-									modifier = forced_family_concubine_marriage_opinion
-									target = scope:actor
+									target = scope:liege
+									modifier = forced_me_concubine_marriage_opinion
 								}
 							}
 							add = 7

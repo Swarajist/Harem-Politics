@@ -1101,7 +1101,7 @@ is_imperial_concubine_trigger = {
 		limit = {
 			exists = $LIEGE$.primary_spouse
 		}
-		NOT = { this = $LIEGE$.primary_spouse }
+		this != $LIEGE$.primary_spouse
 	}
 }
 has_imperial_concubine_position_trigger = {
