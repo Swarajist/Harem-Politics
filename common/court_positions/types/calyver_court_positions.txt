@@ -1029,7 +1029,7 @@ grand_consort_court_position = {
 		}
 	}
 	on_court_position_invalidated = {
-		grand_consort_invalidated_court_position_effect = yes
+		high_consort_invalidated_court_position_effect = yes
 	}
 	on_court_position_vacated = {
 		court_position_vacated_event_effect = {

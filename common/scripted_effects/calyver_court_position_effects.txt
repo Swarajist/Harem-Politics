@@ -707,13 +707,10 @@ high_consort_revoked_court_position_effect = {
 		}
 	}
 }
-# Checked til here. Continue below
 #Invalidated position
-grand_consort_invalidated_court_position_effect = {
-}
-# Checked til here. Continue below
 high_consort_invalidated_court_position_effect = {
 }
+# Checked til here. Continue below
 ranked_consort_event_appointment_effect = {
 	hidden_effect = {
 		if = {
