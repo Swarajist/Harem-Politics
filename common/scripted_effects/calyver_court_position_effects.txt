@@ -688,9 +688,8 @@ high_consort_revoked_court_position_effect = {
 			}
 		}
 	}
-	# Checked til here. Continue below
 }
-
+# Checked til here. Continue below
 #Invalidated position
 grand_consort_invalidated_court_position_effect = {
 }
