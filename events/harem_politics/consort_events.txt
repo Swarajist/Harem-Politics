@@ -24131,36 +24131,6 @@ consort_events.0047 = {
 #############################
 ## Elevate to High Consort ##
 #############################
-scripted_trigger appointed_high_consort_trigger = {
-	NOR = {
-		has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:actor }
-		has_demoted_or_divorced_opinion_trigger = {
-			TARGET = scope:actor
-		}
-		has_opinion_modifier = {
-			modifier = reinstated_me_opinion
-			target = scope:actor
-		}
-		has_trait_with_flag = illness
-	}
-	trigger_if = {
-		limit = {
-			hp_accepts_harems = no
-		}
-		OR = {
-			has_trait = ambitious
-			has_trait = greedy
-			has_trait = arrogant
-			has_relation_lover = scope:actor
-			has_relation_soulmate = scope:actor
-			has_relation_best_friend = scope:actor
-			has_relation_friend = scope:actor
-		}
-	}
-	is_high_consort_trigger = {
-		LIEGE = root
-	}
-}
 scripted_effect appoint_to_ranked_consort_position_effect = {
 	add_character_flag = {
 		flag = appointed_rc_event_flag
@@ -24454,13 +24424,9 @@ consort_events.2001 = {
 	}
 	
 	trigger = {
-		scope:employee = {
-			appointed_high_consort_trigger = yes
-			NOT = {
-				has_trait = pregnant
-			}
+		valid_ranked_consort_appointment_event_trigger = {
+			IS_INTIMATE = yes
 		}
-		can_have_four_consorts_trigger = yes
 	}
 	
 	immediate = {
@@ -24518,10 +24484,9 @@ consort_events.2002 = {
 	}
 	
 	trigger = {
-		scope:employee = {
-			appointed_high_consort_trigger = yes
+		valid_ranked_consort_appointment_event_trigger = {
+			IS_INTIMATE = no
 		}
-		can_have_four_consorts_trigger = yes
 	}
 	
 	immediate = {
@@ -24595,6 +24560,17 @@ consort_events.2002 = {
 				}
 			}
 			1 = { # Intimacy
+				trigger = {
+					NOR = {
+						has_trait = eunuch
+						has_trait = celibate
+						has_trait = devoted
+						has_trait = pregnant
+					}
+					scope:employee = {
+						NOT = { has_trait = pregnant }
+					}
+				}
 				modifier = {
 					has_trait = lustful
 					add = 2
@@ -24739,13 +24715,9 @@ consort_events.2003 = {
 	}
 	
 	trigger = {
-		scope:employee = {
-			appointed_high_consort_trigger = yes
-			NOT = {
-				has_trait = pregnant
-			}
+		valid_ranked_consort_appointment_event_trigger = {
+			IS_INTIMATE = yes
 		}
-		can_have_four_consorts_trigger = yes
 	}
 	
 	immediate = {
@@ -24819,13 +24791,9 @@ consort_events.2004 = {
 	}
 	
 	trigger = {
-		scope:employee = {
-			appointed_high_consort_trigger = yes
-			NOT = {
-				has_trait = pregnant
-			}
+		valid_ranked_consort_appointment_event_trigger = {
+			IS_INTIMATE = yes
 		}
-		can_have_four_consorts_trigger = yes
 	}
 
 	immediate = {

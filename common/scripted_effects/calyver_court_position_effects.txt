@@ -715,33 +715,8 @@ ranked_consort_event_appointment_effect = {
 	hidden_effect = {
 		if = {
 			limit = {
-				scope:liege = {
-					can_have_four_consorts_trigger = yes
-				}
-				scope:employee = {
-					NOR = {
-						has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:liege }
-						has_demoted_or_divorced_opinion_trigger = {
-							TARGET = scope:liege
-						}
-						has_opinion_modifier = {
-							modifier = reinstated_me_opinion
-							target = scope:liege
-						}
-						has_trait_with_flag = illness
-					}
-					is_physically_able_adult = yes
-					OR = {
-						hp_accepts_harems = yes
-						has_trait = ambitious
-						has_trait = greedy
-						has_trait = arrogant
-
-						has_any_good_relationship_with_character_trigger = { CHARACTER = scope:liege }
-					}
-					is_ranked_consort_trigger = {
-						LIEGE = scope:liege
-					}
+				valid_ranked_consort_appointment_event_trigger = {
+					IS_INTIMATE = no
 				}
 			}
 			# Checked til here. Continue below
@@ -969,19 +944,6 @@ ranked_consort_event_appointment_effect = {
 						modifier = {
 							scope:employee = {
 								has_trait = chaste
-							}
-							add = 2
-						}
-						modifier = {
-							scope:employee = {
-								hp_accepts_harems = no
-								NOR = {
-									has_trait = ambitious
-									has_trait = greedy
-									has_trait = arrogant
-
-									has_any_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
-								}
 							}
 							add = 2
 						}

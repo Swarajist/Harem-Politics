@@ -2318,3 +2318,51 @@ harem_events_gossiping_consorts_trigger = {
 		harem_events_is_valid_older_consort_15_trigger = { CONSORT = scope:temporary_new_consort }
 	}
 }
+
+# Valid liege & ranked consort for post-appointment events (consort_events.2001-2004)
+# Expects scope:liege and scope:employee to be saved.
+# Set IS_INTIMATE = yes for events requiring physical intimacy (2001, 2003, 2004), or no for Tea & Poems (2002) and the outer gate.
+valid_ranked_consort_appointment_event_trigger = {
+	scope:liege ?= {
+		can_have_four_consorts_trigger = yes
+		is_available_healthy_adult = yes
+		trigger_if = {
+			limit = { always = $IS_INTIMATE$ }
+			NOR = {
+				has_trait = eunuch
+				has_trait = celibate
+				has_trait = devoted
+				has_trait = pregnant
+			}
+		}
+	}
+	scope:employee ?= {
+		is_physically_able_adult = yes
+		is_travelling = no
+		trigger_if = {
+			limit = { always = $IS_INTIMATE$ }
+			NOT = { has_trait = pregnant }
+		}
+		NOR = {
+			has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:liege }
+			has_demoted_or_divorced_opinion_trigger = {
+				TARGET = scope:liege
+			}
+			has_opinion_modifier = {
+				modifier = reinstated_me_opinion
+				target = scope:liege
+			}
+			has_trait_with_flag = illness
+		}
+		OR = {
+			has_trait = ambitious
+			has_trait = greedy
+			has_trait = arrogant
+			has_any_good_relationship_with_character_trigger = { CHARACTER = scope:liege }
+			hp_accepts_harems = yes
+		}
+		is_ranked_consort_trigger = {
+			LIEGE = scope:liege
+		}
+	}
+}
