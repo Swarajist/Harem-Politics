@@ -561,6 +561,9 @@ hp_favor_player_update_effect = {
 		limit = { has_variable = hp_fav_reg_avg }
 		remove_variable = hp_fav_reg_avg
 	}
+
+	# 4. Whether anyone takes the Head's seat, on the favor and standing just paid
+	hp_head_contest_effect = yes
 }
 
 # Root = anything. Sets variable NAME to 0.
@@ -1975,6 +1978,10 @@ hp_favor_clear_player_state_effect = {
 	if = {
 		limit = { has_variable = hp_harem_head }
 		remove_variable = hp_harem_head
+	}
+	if = {
+		limit = { has_variable = hp_head_seat }
+		remove_variable = hp_head_seat
 	}
 	calyver_favor_pool_clear_effect = yes
 	every_consort = {

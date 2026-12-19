@@ -554,7 +554,30 @@ calyver_rank_is_superior_trigger = {
 		}
 	}
 }
+# Harem Politics: who heads the harem. Custom decides (hp_head_by_custom_trigger), unless another has taken the seat
+# from the one custom gives it to (var:hp_head_seat on the keeper, set by hp_head_contest_effect at each favor update):
+# she heads it while she stays in the harem. Custom alone is asked while hp_head_custom_only is set.
 is_head_of_the_harem_trigger = {
+	trigger_if = {
+		limit = {
+			$LIEGE$ = {
+				NOT = { has_variable = hp_head_custom_only }
+				exists = var:hp_head_seat
+			}
+			$LIEGE$.var:hp_head_seat = {
+				is_alive = yes
+				is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+				NOT = { has_court_position = hp_harem_keeper_court_position }
+			}
+		}
+		this = $LIEGE$.var:hp_head_seat
+	}
+	trigger_else = {
+		hp_head_by_custom_trigger = { LIEGE = $LIEGE$ }
+	}
+}
+# Who heads the harem by the custom of the keeper's realm and faith
+hp_head_by_custom_trigger = {
 	is_active_harem_member_trigger = {
 		LIEGE = $LIEGE$
 	}

@@ -1,0 +1,110 @@
+﻿## Harem Politics: taking the Head of the Harem's seat ##
+
+# Root = a player's ruler, scope:harem_liege, at the end of the favor update (hp_favor_player_update_effect), with
+# scope:harem_head and harem_members_list from calyver_harem_find_head_effect. The member who stands highest takes the
+# seat from its holder when she stands far enough above her (hp_head_seat_to_beat_value); the one custom gives it to
+# takes it back when she stands level. Who holds it against custom is kept in var:hp_head_seat.
+hp_head_contest_effect = {
+	if = {
+		limit = { hp_head_contest_applies_trigger = yes }
+		# Who custom gives the seat to
+		set_variable = hp_head_custom_only
+		calyver_harem_pick_head_effect = { SAVE = hp_head_custom }
+		remove_variable = hp_head_custom_only
+
+		if = {
+			limit = { exists = scope:harem_head }
+			scope:harem_head = {
+				save_scope_as = hp_head_holder
+				save_scope_value_as = {
+					name = hp_head_holder_score
+					value = hp_head_seat_score_value
+				}
+			}
+			ordered_in_list = {
+				list = harem_members_list
+				limit = {
+					NOT = { this = scope:hp_head_holder }
+					hp_head_challenger_trigger = { LIEGE = scope:harem_liege }
+				}
+				order_by = hp_head_seat_score_value
+				save_scope_as = hp_head_challenger
+			}
+			if = {
+				limit = { exists = scope:hp_head_challenger }
+				save_scope_value_as = {
+					name = hp_head_need
+					value = hp_head_seat_to_beat_value
+				}
+				if = {
+					limit = {
+						scope:hp_head_challenger = { hp_head_seat_score_value >= scope:hp_head_need }
+					}
+					scope:hp_head_challenger = { save_scope_as = hp_head_new }
+				}
+			}
+		}
+
+		if = {
+			limit = { exists = scope:hp_head_new }
+			if = {
+				limit = {
+					exists = scope:hp_head_custom
+					scope:hp_head_new = scope:hp_head_custom
+				}
+				if = {
+					limit = { has_variable = hp_head_seat }
+					remove_variable = hp_head_seat
+				}
+			}
+			else = {
+				set_variable = {
+					name = hp_head_seat
+					value = scope:hp_head_new
+				}
+			}
+			scope:hp_head_new = { save_scope_as = harem_head }
+			set_variable = {
+				name = hp_harem_head
+				value = scope:hp_head_new
+			}
+			if = {
+				limit = {
+					exists = scope:hp_head_custom
+					scope:hp_head_new = scope:hp_head_custom
+				}
+				send_interface_message = {
+					type = event_generic_neutral
+					title = hp_head_seat_message
+					left_icon = scope:hp_head_new
+					right_icon = scope:hp_head_holder
+					custom_tooltip = hp_head_seat_retaken_desc
+				}
+			}
+			else = {
+				send_interface_message = {
+					type = event_generic_neutral
+					title = hp_head_seat_message
+					left_icon = scope:hp_head_new
+					right_icon = scope:hp_head_holder
+					custom_tooltip = hp_head_seat_taken_desc
+				}
+			}
+		}
+		# Custom's choice holds it again, or whoever held it against custom has gone: nothing to keep
+		else_if = {
+			limit = {
+				has_variable = hp_head_seat
+				OR = {
+					NOT = { exists = scope:harem_head }
+					NOT = { var:hp_head_seat = scope:harem_head }
+				}
+			}
+			remove_variable = hp_head_seat
+		}
+	}
+	else_if = {
+		limit = { has_variable = hp_head_seat }
+		remove_variable = hp_head_seat
+	}
+}

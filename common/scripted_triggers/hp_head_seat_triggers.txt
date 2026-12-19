@@ -1,0 +1,35 @@
+﻿## Harem Politics: taking the Head of the Harem's seat (hp_head_contest_effect) ##
+
+# Root = the keeper, scope:harem_liege. The seat can change hands: a player's harem, unless rank decides it outright
+# (the Four Consorts), or a wife of the overlord's family holds it by his prerogative.
+hp_head_contest_applies_trigger = {
+	is_ai = no
+	can_have_four_consorts_trigger = no
+	NOT = {
+		top_liege ?= { NOT = { this = scope:harem_liege } }
+		any_spouse = {
+			any_close_family_member = { this = scope:harem_liege.top_liege }
+		}
+	}
+	NOT = {
+		liege ?= { NOT = { this = scope:harem_liege } }
+		has_settled_harem_trigger = yes
+		NOT = { government_has_mechanic = administrative }
+		any_spouse = {
+			any_close_family_member = { this = scope:harem_liege.liege }
+		}
+	}
+}
+
+# Root = a member of LIEGE's harem. She may take the Head's seat: grown, free, not the Harem Keeper, and a consort or
+# one of the household's grown kin who stands in it.
+hp_head_challenger_trigger = {
+	is_adult = yes
+	is_imprisoned = no
+	is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+	NOT = { has_court_position = hp_harem_keeper_court_position }
+	OR = {
+		is_consort_of = $LIEGE$
+		has_variable = hp_kept_earned
+	}
+}

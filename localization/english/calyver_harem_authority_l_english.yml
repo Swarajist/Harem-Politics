@@ -60,8 +60,8 @@
  calyver_harem_authority.1002.d: "Settle it between yourselves."
 
  calyver_harem_authority.1003.t: "A Rising Star"
- calyver_harem_authority.1003.desc: "[rising_star.GetFirstName] is in your favor, and everyone in the harem knows it, [hp_head.GetFirstName] most of all. Your primary spouse's place has never looked less certain.\n\nIt has not escaped [hp_head.GetFirstName] that [hp_keeper.GetFirstName] has been unusually attentive to [rising_star.GetFirstName] of late: a better room, a seat nearer to you at table. A $hp_harem_keeper_court_position$ has every reason to prefer a new Head, still finding her feet, to an old one who knows all of [hp_keeper.GetHerHis] tricks."
- calyver_harem_authority.1003.a: "My primary spouse's place is not in question."
+ calyver_harem_authority.1003.desc: "[rising_star.GetFirstName] is in your favor, and everyone in the harem knows it, [hp_head.GetFirstName] most of all. Your primary spouse's hold on the harem has never looked less certain.\n\nIt has not escaped [hp_head.GetFirstName] that [hp_keeper.GetFirstName] has been unusually attentive to [rising_star.GetFirstName] of late: a better room, a seat nearer to you at table. A $hp_harem_keeper_court_position$ has every reason to prefer a new Head, still finding her feet, to an old one who knows all of [hp_keeper.GetHerHis] tricks."
+ calyver_harem_authority.1003.a: "My primary spouse heads this harem, and will go on heading it."
  calyver_harem_authority.1003.b: "Let her rise, if she can."
  calyver_harem_authority.1003.d: "I will not be drawn into this."
 

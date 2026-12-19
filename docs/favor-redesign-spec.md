@@ -827,6 +827,27 @@ Nothing can select it today; every table that depends on spending already has it
   the tier icons; the miscarriage toast says "The pregnancy has ended" itself (vanilla's `end_pregnancy` has no
   past-tense text).
 
+## 22e. The Head's seat changes hands; Household sections fold (2026-12-19)
+
+- **Custom, then contest:** custom still names the Head (the old hierarchy, now `hp_head_by_custom_trigger`). At each
+  favor update the member who stands highest takes the seat from whoever holds it when she stands far enough above
+  her (`hp_head_contest_effect`); who holds it against custom is kept in `var:hp_head_seat`, and
+  `is_head_of_the_harem_trigger` answers by it. The one custom names takes it back once she stands level.
+- **Standing on:** a consort's favor, a kinswoman's standing (`hp_kept_earned`), both 0-964; kin with none count as
+  482.
+- **Margins** (`hp_head_seat_margin_value`): consort over consort 50 (the primary spouse rule's margin; so a concubine
+  needs what a wife needs to become primary spouse); kinswoman over consort 100; consort over kinswoman by kinship:
+  his mother 200, grandmother 150, aunt or sister 100, other 50; kinswoman over kinswoman 50. The holder's command of
+  the harem adds half her effective Harem Authority (0-50).
+- **Who:** grown, free members of the harem (consorts of any rank, the household's grown kin who stand in it), not
+  the Harem Keeper. Who counts as a member at all is still the realm's custom (kin only where custom admits them).
+- **Not contested:** the Four Consorts (rank decides; China later) and a wife of the overlord's family.
+- **The primary spouse** keeps her title whoever heads the harem. The Rising Star quarrel now fires for a concubine
+  closing on her too.
+- **Household tab:** three headers, each shown only when it has someone: Consorts (always first), Young Children
+  (renamed from Children), Family. A triangle at each header's right folds its section (UI state:
+  `hp_hh_fold_consorts`, `_kids`, `_family`); rows of the Young Children carry `hp_harem_hh_kid`.
+
 ---
 
 ## 23. Implementation notes

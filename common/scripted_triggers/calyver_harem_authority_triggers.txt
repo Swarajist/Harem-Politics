@@ -59,8 +59,8 @@ calyver_harem_authority_leans_keeper_trigger = {
 	}
 }
 
-# Root = the ruler. The Head of the Harem holds her place as primary spouse, and another wife's favor is within reach of
-# hers: she could lose the title, and the harem with it.
+# Root = the ruler. The Head of the Harem holds her place as primary spouse, and another consort's favor is within reach
+# of hers: a wife could take the title, and a wife or concubine the harem (hp_head_contest_effect).
 calyver_harem_authority_seat_contested_trigger = {
 	exists = var:hp_auth_head_char
 	primary_spouse ?= { this = root.var:hp_auth_head_char }
@@ -71,7 +71,7 @@ calyver_harem_authority_seat_contested_trigger = {
 		}
 		has_variable = favor
 	}
-	any_spouse = {
+	any_consort = {
 		this != root.var:hp_auth_head_char
 		is_active_harem_member_trigger = { LIEGE = root }
 		has_variable = favor

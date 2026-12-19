@@ -175,6 +175,12 @@ calyver_harem_find_head_effect = {
 	}
 
 	# Tier 1: Find the head of the harem (1 center slot)
+	calyver_harem_pick_head_effect = { SAVE = harem_head }
+}
+
+# Root = a ruler, scope:harem_liege saved, after calyver_harem_find_head_effect has gathered harem_members_list. Saves its
+# Head as scope:$SAVE$, if it has one.
+calyver_harem_pick_head_effect = {
 	ordered_in_list = {
 		list = harem_members_list
 		limit = {
@@ -204,7 +210,7 @@ calyver_harem_find_head_effect = {
 		}
 		max = 1
 		min = 0
-		save_scope_as = harem_head
+		save_scope_as = $SAVE$
 	}
 }
 
@@ -2747,6 +2753,10 @@ hp_harem_mark_first_rel_effect = {
 # standing (hp_care_start_effect).
 hp_harem_set_relative_row_effect = {
 	if = {
+		limit = { hp_harem_household_kid_trigger = yes }
+		set_variable = hp_harem_hh_kid
+	}
+	if = {
 		limit = { is_child_of = scope:harem_liege }
 		random_parent = {
 			limit = { NOT = { this = scope:harem_liege } }
@@ -2836,6 +2846,10 @@ hp_harem_clear_relative_row_effect = {
 	if = {
 		limit = { has_variable = hp_harem_rel_under_parent }
 		remove_variable = hp_harem_rel_under_parent
+	}
+	if = {
+		limit = { has_variable = hp_harem_hh_kid }
+		remove_variable = hp_harem_hh_kid
 	}
 	if = {
 		limit = { has_variable = hp_harem_rel_parent }

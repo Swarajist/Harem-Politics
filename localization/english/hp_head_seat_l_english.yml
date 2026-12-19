@@ -1,0 +1,4 @@
+﻿l_english:
+ hp_head_seat_message: "The Head of the Harem"
+ hp_head_seat_taken_desc: "[hp_head_new.GetShortUIName|U] now heads your harem in [hp_head_holder.GetShortUIName]'s place: [hp_head_new.GetSheHe] stands so far above [hp_head_holder.GetHerHim] that the harem answers to [hp_head_new.GetHerHim] now."
+ hp_head_seat_retaken_desc: "[hp_head_new.GetShortUIName|U] has taken back [hp_head_new.GetHerHis] place at the head of your harem from [hp_head_holder.GetShortUIName]."

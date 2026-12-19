@@ -179,7 +179,7 @@ calyver_harem_authority.1003 = {
 
 	immediate = {
 		calyver_harem_authority_flashpoint_scopes_effect = yes
-		ordered_spouse = {
+		ordered_consort = {
 			limit = {
 				this != scope:hp_head
 				is_active_harem_member_trigger = { LIEGE = root }

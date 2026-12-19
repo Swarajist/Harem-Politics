@@ -1,0 +1,86 @@
+﻿## Harem Politics: taking the Head of the Harem's seat (hp_head_contest_effect) ##
+# Custom gives the seat to someone (hp_head_by_custom_trigger). Anyone else in the harem takes it from whoever holds it
+# by out-standing her by a margin: favor for a consort, standing for the household's grown kin, both on the same
+# 0-964 scale. The one custom gives it to takes it back as soon as she stands level again.
+
+# Root = a member of the harem, scope:harem_liege = its keeper. What she stands on: a consort's favor, a kinswoman's
+# standing; mid-Neutral for kin who claim nothing.
+hp_head_seat_score_value = {
+	value = hp_fav_tier_mid_neutral
+	if = {
+		limit = {
+			is_consort_of = scope:harem_liege
+			has_variable = favor
+		}
+		value = var:favor
+	}
+	else_if = {
+		limit = { has_variable = hp_kept_earned }
+		value = var:hp_kept_earned
+	}
+}
+
+# Root = the keeper, with scope:hp_head_holder (she holds the seat) and scope:hp_head_challenger. How far above the
+# holder the challenger must stand. Between consorts: a primary spouse's margin over a rival wife (50). A kinswoman
+# against a consort: 100. A consort against a kinswoman, by how close the kinswoman is to him: his mother 200, his
+# grandmother 150, an aunt or sister 100, other kin 50. Between kinswomen: 50.
+hp_head_seat_margin_value = {
+	value = calyver_primary_spouse_favor_margin
+	if = {
+		limit = { scope:hp_head_holder = { is_consort_of = scope:harem_liege } }
+		if = {
+			limit = { scope:hp_head_challenger = { NOT = { is_consort_of = scope:harem_liege } } }
+			value = 100
+		}
+	}
+	else_if = {
+		limit = { scope:hp_head_challenger = { is_consort_of = scope:harem_liege } }
+		if = {
+			limit = { scope:hp_head_holder = { is_parent_of = scope:harem_liege } }
+			value = 200
+		}
+		else_if = {
+			limit = { scope:hp_head_holder = { is_grandparent_of = scope:harem_liege } }
+			value = 150
+		}
+		else_if = {
+			limit = {
+				scope:hp_head_holder = {
+					OR = {
+						is_uncle_or_aunt_of = scope:harem_liege
+						is_sibling_of = scope:harem_liege
+					}
+				}
+			}
+			value = 100
+		}
+	}
+}
+
+# Root = the keeper, as above, with scope:hp_head_holder_score. What the challenger must reach: the holder's own, plus
+# the margin and half the harem's authority the holder commands (0 to 50); the one custom gives the seat to needs only
+# to stand level with her.
+hp_head_seat_to_beat_value = {
+	value = scope:hp_head_holder_score
+	if = {
+		limit = {
+			NAND = {
+				exists = scope:hp_head_custom
+				scope:hp_head_challenger = scope:hp_head_custom
+			}
+		}
+		add = hp_head_seat_margin_value
+		if = {
+			limit = {
+				has_variable = hp_auth_started
+				var:hp_auth_head_char ?= scope:hp_head_holder
+			}
+			add = {
+				value = hp_auth_head_effective
+				multiply = 0.5
+				min = 0
+				max = 50
+			}
+		}
+	}
+}
