@@ -180,7 +180,7 @@ is_active_harem_member_trigger = {
 					is_courtier_of = $LIEGE$
 				}
 			}
-			employs_ranked_consorts_trigger = no
+			employs_high_consort_court_position_trigger = no
 		}
 	}
 	# Islamic realms (when not Four Consorts)
@@ -199,13 +199,14 @@ is_active_harem_member_trigger = {
 		}
 		trigger_if = { # Your elders will manage the harem only if it's small
 			limit = {
-				$LIEGE$ = {
-					hp_is_sovereign_trigger = yes
+				NOR = {
+					is_parent_of = $LIEGE$
+					is_grandparent_of = $LIEGE$
 				}
 			}
-			OR = {
-				is_parent_of = $LIEGE$
-				is_grandparent_of = $LIEGE$
+			$LIEGE$ = {
+				hp_is_sovereign_trigger = yes
+				highest_held_title_tier >= tier_kingdom
 			}
 		}
 		trigger_else = { # Else, it would be more filial to let a consort manage the harem
