@@ -702,6 +702,10 @@ hp_favor_state_claim_effect = {
 		value = hp_claim_pts_rank
 	}
 	set_variable = {
+		name = hp_fav_pts_head
+		value = hp_claim_pts_head
+	}
+	set_variable = {
 		name = hp_fav_pts_age
 		value = hp_claim_pts_age
 	}
@@ -1056,7 +1060,7 @@ hp_kin_state_claim_effect = {
 	}
 	set_variable = {
 		name = hp_kin_pts_head
-		value = hp_kin_claim_pts_head
+		value = hp_claim_pts_head
 	}
 	set_variable = {
 		name = hp_kin_pts_age
@@ -2059,6 +2063,10 @@ hp_favor_clear_source_variables_effect = {
 		remove_variable = hp_fav_pts_backing
 		remove_variable = hp_fav_pts_health
 		remove_variable = hp_fav_pts_other
+		if = {
+			limit = { has_variable = hp_fav_pts_head }
+			remove_variable = hp_fav_pts_head
+		}
 		remove_variable = hp_fav_claim
 		remove_variable = hp_fav_claim_kids
 		remove_variable = hp_fav_kids

@@ -835,10 +835,15 @@ Nothing can select it today; every table that depends on spending already has it
   `is_head_of_the_harem_trigger` answers by it. The one custom names takes it back once she stands level.
 - **Standing on:** a consort's favor, a kinswoman's standing (`hp_kept_earned`), both 0-964; kin with none count as
   482.
-- **Margins** (`hp_head_seat_margin_value`): consort over consort 50 (the primary spouse rule's margin; so a concubine
-  needs what a wife needs to become primary spouse); kinswoman over consort 100; consort over kinswoman by kinship:
-  his mother 200, grandmother 150, aunt or sister 100, other 50; kinswoman over kinswoman 50. The holder's command of
-  the harem adds half her effective Harem Authority (0-50).
+- **Margins** (`hp_head_seat_margin_value`): consort over consort, and kinswoman over kinswoman, 50 (the primary
+  spouse rule's margin; so a concubine needs what a wife needs to become primary spouse); across the line, either
+  way, 200 (kin hold the seat hard and find it as hard to take). The holder's command of the harem adds half her
+  effective Harem Authority (0-50). Later: set kin Heads and consort Heads apart in what they do (mother vs spouse).
+- **Head's claim:** whoever heads the harem, consort or kin, claims +3 points (`hp_claim_pts_head`; a consort's
+  `hp_fav_pts_head`).
+- **Consort and kin at once:** none. The household's kin exclude consorts (`hp_household_member_trigger`), and a
+  kinswoman who becomes a consort drops her standing (`hp_favor_clear_source_variables_effect`) and starts afresh as a
+  consort, with no kinship points.
 - **Who:** grown, free members of the harem (consorts of any rank, the household's grown kin who stand in it), not
   the Harem Keeper. Who counts as a member at all is still the realm's custom (kin only where custom admits them).
 - **Not contested:** the Four Consorts (rank decides; China later) and a wife of the overlord's family.

@@ -21,39 +21,24 @@ hp_head_seat_score_value = {
 }
 
 # Root = the keeper, with scope:hp_head_holder (she holds the seat) and scope:hp_head_challenger. How far above the
-# holder the challenger must stand. Between consorts: a primary spouse's margin over a rival wife (50). A kinswoman
-# against a consort: 100. A consort against a kinswoman, by how close the kinswoman is to him: his mother 200, his
-# grandmother 150, an aunt or sister 100, other kin 50. Between kinswomen: 50.
+# holder the challenger must stand. Between two consorts, or two kinswomen: a primary spouse's margin over a rival wife
+# (50). Across the line, either way: 200 (kin hold the seat hard, and find it as hard to take).
 hp_head_seat_margin_value = {
 	value = calyver_primary_spouse_favor_margin
 	if = {
-		limit = { scope:hp_head_holder = { is_consort_of = scope:harem_liege } }
-		if = {
-			limit = { scope:hp_head_challenger = { NOT = { is_consort_of = scope:harem_liege } } }
-			value = 100
-		}
-	}
-	else_if = {
-		limit = { scope:hp_head_challenger = { is_consort_of = scope:harem_liege } }
-		if = {
-			limit = { scope:hp_head_holder = { is_parent_of = scope:harem_liege } }
-			value = 200
-		}
-		else_if = {
-			limit = { scope:hp_head_holder = { is_grandparent_of = scope:harem_liege } }
-			value = 150
-		}
-		else_if = {
-			limit = {
-				scope:hp_head_holder = {
-					OR = {
-						is_uncle_or_aunt_of = scope:harem_liege
-						is_sibling_of = scope:harem_liege
-					}
+		limit = {
+			OR = {
+				AND = {
+					scope:hp_head_holder = { is_consort_of = scope:harem_liege }
+					scope:hp_head_challenger = { NOT = { is_consort_of = scope:harem_liege } }
+				}
+				AND = {
+					scope:hp_head_holder = { NOT = { is_consort_of = scope:harem_liege } }
+					scope:hp_head_challenger = { is_consort_of = scope:harem_liege }
 				}
 			}
-			value = 100
 		}
+		value = 200
 	}
 }
 

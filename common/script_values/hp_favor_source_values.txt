@@ -432,6 +432,7 @@ hp_claim_pts_other = {
 hp_fav_stored_points_value = {
 	value = 5
 	add = var:hp_fav_pts_rank
+	add = var:hp_fav_pts_head
 	add = var:hp_fav_pts_age
 	add = var:hp_fav_pts_looks
 	add = var:hp_fav_pts_body
@@ -446,6 +447,7 @@ hp_fav_stored_points_value = {
 hp_claim_points = {
 	value = 5
 	add = hp_claim_pts_rank
+	add = hp_claim_pts_head
 	add = hp_claim_pts_age
 	add = hp_claim_pts_looks
 	add = hp_claim_pts_body
@@ -1120,8 +1122,8 @@ hp_kin_claim_pts_kinship = {
 		value = 2
 	}
 }
-# Heading the harem (scope:harem_head, found by the update) 3
-hp_kin_claim_pts_head = {
+# Heading the harem, consort or kin (scope:harem_head, found by the update) 3
+hp_claim_pts_head = {
 	value = 0
 	if = {
 		limit = {
