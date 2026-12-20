@@ -24575,6 +24575,10 @@ consort_events.2002 = {
 					has_trait = lustful
 					add = 2
 				}
+				modifier = {
+					is_attracted_to_gender_of = scope:employee
+					add = 1
+				}
 				had_sex_with_effect = {
 					CHARACTER = scope:employee
 					PREGNANCY_CHANCE = pregnancy_chance
