@@ -944,7 +944,7 @@ ranked_consort_event_appointment_effect = {
 					8 = {
 						modifier = {
 							has_character_flag = appointed_rc_event_flag
-							add = -2
+							add = -3
 						}
 						modifier = {
 							scope:employee = {
