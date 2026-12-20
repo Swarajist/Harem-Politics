@@ -832,7 +832,6 @@ ranked_consort_event_appointment_effect = {
 							days = { 4 8 }
 						}
 					}
-					# Checked til here. Continue below
 					# The Huaqing Pools
 					1 = {
 						trigger = {
@@ -864,9 +863,17 @@ ranked_consort_event_appointment_effect = {
 						}
 						modifier = { #Traits
 							add = 1
+							has_trait = seducer
+						}
+						modifier = { #Traits
+							add = 1
 							scope:employee = {
 								has_trait = lustful
 							}
+						}
+						modifier = { #Traits
+							add = 1
+							has_trait = lustful
 						}
 						modifier = { #Traits
 							add = -1
@@ -874,11 +881,16 @@ ranked_consort_event_appointment_effect = {
 								has_trait = craven
 							}
 						}
+						modifier = { #Traits
+							add = -1
+							has_trait = craven
+						}
 						trigger_event = {
 							id = consort_events.2003
 							days = { 4 8 }
 						}
 					}
+					# Checked til here. Continue below
 					# Noble Consort Hua shows her greed
 					1 = {
 						trigger = {
