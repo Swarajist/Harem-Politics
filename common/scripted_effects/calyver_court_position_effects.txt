@@ -890,7 +890,6 @@ ranked_consort_event_appointment_effect = {
 							days = { 4 8 }
 						}
 					}
-					# Checked til here. Continue below
 					# Noble Consort Hua shows her greed
 					1 = {
 						trigger = {
@@ -927,19 +926,19 @@ ranked_consort_event_appointment_effect = {
 							}
 						}
 						modifier = { #Traits
-							add = 1
+							add = 2
 							scope:employee = {
 								has_trait = greedy
 							}
 						}
 						modifier = { #Traits
-							add = 1
+							add = 2
 							scope:employee = {
 								has_trait = ambitious
 							}
 						}
 						modifier = { #Traits
-							add = 1
+							add = 2
 							scope:employee = {
 								has_trait = arrogant
 							}
@@ -959,12 +958,16 @@ ranked_consort_event_appointment_effect = {
 							scope:employee = {
 								has_imperial_concubine_position_trigger = yes
 							}
-							add = 2
+							add = 3
 						}
 						modifier = {
 							scope:employee = {
 								has_trait = shy
 							}
+							add = 1
+						}
+						modifier = {
+							has_trait = shy
 							add = 1
 						}
 						modifier = { #Traits
@@ -973,11 +976,19 @@ ranked_consort_event_appointment_effect = {
 								has_trait = craven
 							}
 						}
+						modifier = { #Traits
+							add = 1
+							has_trait = craven
+						}
 						modifier = {
 							scope:employee = {
 								has_trait = chaste
 							}
 							add = 2
+						}
+						modifier = {
+							has_trait = chaste
+							add = 3
 						}
 						modifier = {
 							scope:employee = {
@@ -988,17 +999,13 @@ ranked_consort_event_appointment_effect = {
 							}
 							add = 7
 						}
-						modifier = {
-							has_trait = chaste
-							add = 3
-						}
 					}
 				}
 			}
 		}
 	}
 }
-
+# Checked til here. Continue below
 # Nine Concubines effects
 imperial_concubine_gained_court_position_effect = {
 	scope:liege = {
