@@ -421,7 +421,7 @@ high_consort_validity_trigger = {
 				$EMPLOYER$ = { hp_accepts_polygamy = yes }
 			}
 			is_spouse_of = $EMPLOYER$
-			NOT = { this = $EMPLOYER$.primary_spouse }
+			this != $EMPLOYER$.primary_spouse
 		}
 		trigger_else = {
 			is_concubine_of = $EMPLOYER$
@@ -449,7 +449,7 @@ imperial_concubine_validity_trigger = {
 				$EMPLOYER$ = { hp_accepts_polygamy = yes }
 			}
 			is_spouse_of = $EMPLOYER$
-			NOT = { this = $EMPLOYER$.primary_spouse }
+			this != $EMPLOYER$.primary_spouse
 		}
 		trigger_else = {
 			is_concubine_of = $EMPLOYER$
