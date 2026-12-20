@@ -1,4 +1,4 @@
-# High Consorts (including Grand/Noble Consort) position effects #
+﻿# High Consorts (including Grand/Noble Consort) position effects #
 # Unified effect for gaining a Grand Consort or High Consort court position
 high_consort_gained_court_position_effect = {
 	scope:liege = {
