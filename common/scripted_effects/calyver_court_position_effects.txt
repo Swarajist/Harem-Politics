@@ -762,13 +762,13 @@ ranked_consort_event_appointment_effect = {
 							has_trait = lustful
 						}
 						modifier = { #Traits
-							add = -1
+							add = -0.5
 							scope:employee = {
 								has_trait = craven
 							}
 						}
 						modifier = { #Traits
-							add = -1
+							add = -0.5
 							has_trait = craven
 						}
 						modifier = { #Traits
@@ -880,13 +880,13 @@ ranked_consort_event_appointment_effect = {
 							has_trait = lustful
 						}
 						modifier = { #Traits
-							add = -1
+							add = -0.5
 							scope:employee = {
 								has_trait = craven
 							}
 						}
 						modifier = { #Traits
-							add = -1
+							add = -0.5
 							has_trait = craven
 						}
 						modifier = { #Traits
@@ -956,6 +956,16 @@ ranked_consort_event_appointment_effect = {
 							}
 						}
 						modifier = { #Traits
+							add = -0.5
+							scope:employee = {
+								has_trait = craven
+							}
+						}
+						modifier = { #Traits
+							add = -0.5
+							has_trait = craven
+						}
+						modifier = { #Traits
 							add = -1
 							has_trait = shy
 						}
@@ -991,13 +1001,13 @@ ranked_consort_event_appointment_effect = {
 							add = 1
 						}
 						modifier = { #Traits
-							add = 1
+							add = 0.5
 							scope:employee = {
 								has_trait = craven
 							}
 						}
 						modifier = { #Traits
-							add = 1
+							add = 0.5
 							has_trait = craven
 						}
 						modifier = {
