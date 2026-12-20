@@ -818,7 +818,7 @@ ranked_consort_event_appointment_effect = {
 							}
 						}
 						modifier = { #Traits
-							add = 1
+							add = 2
 							scope:employee = {
 								has_trait = chaste
 							}
@@ -984,11 +984,11 @@ ranked_consort_event_appointment_effect = {
 							scope:employee = {
 								has_trait = chaste
 							}
-							add = 2
+							add = 1
 						}
 						modifier = {
 							has_trait = chaste
-							add = 3
+							add = 2
 						}
 						modifier = {
 							scope:employee = {
