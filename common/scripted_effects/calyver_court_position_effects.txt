@@ -719,7 +719,6 @@ ranked_consort_event_appointment_effect = {
 					IS_INTIMATE = no
 				}
 			}
-			# Checked til here. Continue below
 			scope:liege = {
 				random_list = {
 					# Consort Jia dances for the Emperor
@@ -731,7 +730,7 @@ ranked_consort_event_appointment_effect = {
 									has_trait = chaste
 									has_trait = pregnant
 								}
-								age <= 50
+								age <= 40
 							}
 							NOR = {
 								has_trait = eunuch
@@ -754,15 +753,27 @@ ranked_consort_event_appointment_effect = {
 						}
 						modifier = { #Traits
 							add = 1
+							has_trait = seducer
+						}
+						modifier = { #Traits
+							add = 1
 							scope:employee = {
 								has_trait = lustful
 							}
+						}
+						modifier = { #Traits
+							add = 1
+							has_trait = lustful
 						}
 						modifier = { #Traits
 							add = -1
 							scope:employee = {
 								has_trait = craven
 							}
+						}
+						modifier = { #Traits
+							add = -1
+							has_trait = craven
 						}
 						trigger_event = {
 							id = consort_events.2001
@@ -788,9 +799,17 @@ ranked_consort_event_appointment_effect = {
 						}
 						modifier = { #Traits
 							add = 1
+							has_trait = lifestyle_poet
+						}
+						modifier = { #Traits
+							add = 2
 							scope:employee = {
 								has_trait = lifestyle_poet
 							}
+						}
+						modifier = { #Traits
+							add = -1
+							has_trait = shy
 						}
 						modifier = { #Traits
 							add = -1
@@ -813,6 +832,7 @@ ranked_consort_event_appointment_effect = {
 							days = { 4 8 }
 						}
 					}
+					# Checked til here. Continue below
 					# The Huaqing Pools
 					1 = {
 						trigger = {
