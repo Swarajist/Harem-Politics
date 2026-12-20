@@ -1,4 +1,4 @@
-﻿# High Consorts (including Grand/Noble Consort) position effects #
+# High Consorts (including Grand/Noble Consort) position effects #
 # Unified effect for gaining a Grand Consort or High Consort court position
 high_consort_gained_court_position_effect = {
 	scope:liege = {
@@ -772,7 +772,7 @@ ranked_consort_event_appointment_effect = {
 							has_trait = craven
 						}
 						modifier = { #Traits
-							add = -0.5
+							add = -1
 							has_trait = shy
 						}
 						modifier = {
@@ -814,6 +814,12 @@ ranked_consort_event_appointment_effect = {
 						modifier = { #Traits
 							add = -0.5
 							has_trait = shy
+						}
+						modifier = { #Traits
+							add = -1
+							scope:employee = {
+								has_trait = shy
+							}
 						}
 						modifier = { #Traits
 							add = 1
@@ -884,7 +890,7 @@ ranked_consort_event_appointment_effect = {
 							has_trait = craven
 						}
 						modifier = { #Traits
-							add = -0.5
+							add = -1
 							has_trait = shy
 						}
 						modifier = {
@@ -950,7 +956,7 @@ ranked_consort_event_appointment_effect = {
 							}
 						}
 						modifier = { #Traits
-							add = -0.5
+							add = -1
 							has_trait = shy
 						}
 						modifier = {

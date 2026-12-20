@@ -24568,12 +24568,25 @@ consort_events.2002 = {
 						has_trait = pregnant
 					}
 					scope:employee = {
-						NOT = { has_trait = pregnant }
+						NOR = {
+							has_trait = pregnant
+							has_trait = shy
+						}
 					}
 				}
 				modifier = {
 					has_trait = lustful
 					add = 2
+				}
+				modifier = {
+					has_trait = craven
+					add = -0.5
+				}
+				modifier = {
+					scope:employee = {
+						has_trait = craven
+					}
+					add = -0.5
 				}
 				modifier = {
 					is_attracted_to_gender_of = scope:employee
