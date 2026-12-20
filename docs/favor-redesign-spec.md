@@ -835,9 +835,8 @@ Nothing can select it today; every table that depends on spending already has it
   `is_head_of_the_harem_trigger` answers by it. The one custom names takes it back once she stands level.
 - **Standing on:** a consort's favor, a kinswoman's standing (`hp_kept_earned`), both 0-964; kin with none count as
   482.
-- **Margins** (`hp_head_seat_margin_value`): consort over consort, and kinswoman over kinswoman, 50 (the primary
-  spouse rule's margin; so a concubine needs what a wife needs to become primary spouse); across the line, either
-  way, 200 (kin hold the seat hard and find it as hard to take). The holder's command of the harem adds half her
+- **Margins** (`hp_head_seat_margin_value`): 50 (the primary spouse rule's margin; so a concubine needs what a wife
+  needs to become primary spouse), but 200 for a consort to push out a kinswoman (kin hold the seat hard). The holder's command of the harem adds half her
   effective Harem Authority (0-50). Later: set kin Heads and consort Heads apart in what they do (mother vs spouse).
 - **Head's claim:** whoever heads the harem, consort or kin, claims +3 points (`hp_claim_pts_head`; a consort's
   `hp_fav_pts_head`).
