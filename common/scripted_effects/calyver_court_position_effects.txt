@@ -821,16 +821,6 @@ ranked_consort_event_appointment_effect = {
 								has_trait = shy
 							}
 						}
-						modifier = { #Traits
-							add = 1
-							scope:employee = {
-								has_trait = chaste
-							}
-						}
-						modifier = {
-							has_trait = chaste
-							add = 3
-						}
 						modifier = {
 							add = 2
 							NOT = { is_attracted_to_gender_of = scope:employee }
@@ -1009,10 +999,6 @@ ranked_consort_event_appointment_effect = {
 						modifier = { #Traits
 							add = 0.5
 							has_trait = craven
-						}
-						modifier = {
-							has_trait = chaste
-							add = 2
 						}
 						modifier = {
 							scope:employee = {

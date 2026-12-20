@@ -24569,8 +24569,9 @@ consort_events.2002 = {
 					}
 					scope:employee = {
 						NOR = {
-							has_trait = pregnant
 							has_trait = shy
+							has_trait = chaste
+							has_trait = pregnant
 						}
 					}
 				}
