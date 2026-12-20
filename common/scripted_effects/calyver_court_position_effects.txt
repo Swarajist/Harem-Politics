@@ -772,7 +772,7 @@ ranked_consort_event_appointment_effect = {
 							has_trait = craven
 						}
 						modifier = {
-							factor = 0.5
+							add = -1
 							NOT = { is_attracted_to_gender_of = scope:employee }
 						}
 						trigger_event = {
@@ -886,7 +886,7 @@ ranked_consort_event_appointment_effect = {
 							has_trait = craven
 						}
 						modifier = {
-							factor = 0.5
+							add = -1
 							NOT = { is_attracted_to_gender_of = scope:employee }
 						}
 						trigger_event = {
@@ -948,7 +948,7 @@ ranked_consort_event_appointment_effect = {
 							}
 						}
 						modifier = {
-							factor = 0.5
+							add = -1
 							NOT = { is_attracted_to_gender_of = scope:employee }
 						}
 						trigger_event = {
@@ -1008,7 +1008,7 @@ ranked_consort_event_appointment_effect = {
 							add = 7
 						}
 						modifier = {
-							add = 3
+							add = 1
 							NOT = { is_attracted_to_gender_of = scope:employee }
 						}
 					}
