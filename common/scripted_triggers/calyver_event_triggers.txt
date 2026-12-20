@@ -2326,11 +2326,10 @@ valid_ranked_consort_appointment_event_trigger = {
 	scope:liege ?= {
 		can_have_four_consorts_trigger = yes
 		is_available_healthy_adult = yes
-		is_travelling = no
 		trigger_if = {
 			limit = { always = $IS_INTIMATE$ }
 			NOR = {
-				has_trait = eunuch
+				is_eunuch_trigger = yes
 				has_trait = celibate
 				has_trait = devoted
 				has_trait = pregnant
@@ -2338,8 +2337,7 @@ valid_ranked_consort_appointment_event_trigger = {
 		}
 	}
 	scope:employee ?= {
-		is_physically_able_adult = yes
-		is_travelling = no
+		is_available_healthy_adult = yes
 		trigger_if = {
 			limit = { always = $IS_INTIMATE$ }
 			NOT = { has_trait = pregnant }

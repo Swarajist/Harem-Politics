@@ -733,7 +733,7 @@ ranked_consort_event_appointment_effect = {
 								age <= 40
 							}
 							NOR = {
-								has_trait = eunuch
+								is_eunuch_trigger = yes
 								has_trait = celibate
 								has_trait = devoted
 								has_trait = pregnant
@@ -771,6 +771,10 @@ ranked_consort_event_appointment_effect = {
 							add = -1
 							has_trait = craven
 						}
+						modifier = {
+							factor = 0.5
+							NOT = { is_attracted_to_gender_of = scope:employee }
+						}
 						trigger_event = {
 							id = consort_events.2001
 							days = { 4 8 }
@@ -804,11 +808,11 @@ ranked_consort_event_appointment_effect = {
 							}
 						}
 						modifier = { #Traits
-							add = -1
+							add = -0.5
 							has_trait = shy
 						}
 						modifier = { #Traits
-							add = -1
+							add = -0.5
 							scope:employee = {
 								has_trait = shy
 							}
@@ -822,6 +826,10 @@ ranked_consort_event_appointment_effect = {
 						modifier = {
 							has_trait = chaste
 							add = 3
+						}
+						modifier = {
+							add = 2
+							NOT = { is_attracted_to_gender_of = scope:employee }
 						}
 						trigger_event = {
 							id = consort_events.2002
@@ -839,7 +847,7 @@ ranked_consort_event_appointment_effect = {
 								}
 							}
 							NOR = {
-								has_trait = eunuch
+								is_eunuch_trigger = yes
 								has_trait = celibate
 								has_trait = devoted
 								has_trait = pregnant
@@ -877,6 +885,10 @@ ranked_consort_event_appointment_effect = {
 							add = -1
 							has_trait = craven
 						}
+						modifier = {
+							factor = 0.5
+							NOT = { is_attracted_to_gender_of = scope:employee }
+						}
 						trigger_event = {
 							id = consort_events.2003
 							days = { 4 8 }
@@ -899,7 +911,7 @@ ranked_consort_event_appointment_effect = {
 								}
 							}
 							NOR = {
-								has_trait = eunuch
+								is_eunuch_trigger = yes
 								has_trait = celibate
 								has_trait = devoted
 								has_trait = pregnant
@@ -934,6 +946,10 @@ ranked_consort_event_appointment_effect = {
 							scope:employee = {
 								has_trait = arrogant
 							}
+						}
+						modifier = {
+							factor = 0.5
+							NOT = { is_attracted_to_gender_of = scope:employee }
 						}
 						trigger_event = {
 							id = consort_events.2004
@@ -990,6 +1006,10 @@ ranked_consort_event_appointment_effect = {
 								}
 							}
 							add = 7
+						}
+						modifier = {
+							add = 3
+							NOT = { is_attracted_to_gender_of = scope:employee }
 						}
 					}
 				}
