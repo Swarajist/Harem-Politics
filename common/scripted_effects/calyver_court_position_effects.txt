@@ -941,7 +941,7 @@ ranked_consort_event_appointment_effect = {
 						}
 					}
 					# Nothing
-					7 = {
+					8 = {
 						modifier = {
 							has_character_flag = appointed_rc_event_flag
 							add = -2
