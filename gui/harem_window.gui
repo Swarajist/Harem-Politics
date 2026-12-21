@@ -2718,6 +2718,12 @@ types harem_types {
 			}
 		}
 
+		# Harem Splendor (gui/hp_harem_splendor.gui): at the top, between the Head and the Keeper
+		hp_harem_splendor_widget = {
+			parentanchor = top|hcenter
+			position = { 0 8 }
+		}
+
 	}
 
 	type hp_harem_stat = hbox {
