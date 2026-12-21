@@ -182,7 +182,7 @@ is_active_harem_member_trigger = {
 					is_courtier_of = $LIEGE$
 				}
 			}
-			employs_ranked_consorts_trigger = no
+			employs_high_consort_court_position_trigger = no
 		}
 	}
 	# The general rule (first written for Islamic realms): every realm but the Four Consorts and the seniority realms below
@@ -204,13 +204,14 @@ is_active_harem_member_trigger = {
 		}
 		trigger_if = { # Your elders will manage the harem only if it's small
 			limit = {
-				$LIEGE$ = {
-					hp_is_sovereign_trigger = yes
+				NOR = {
+					is_parent_of = $LIEGE$
+					is_grandparent_of = $LIEGE$
 				}
 			}
-			OR = {
-				is_parent_of = $LIEGE$
-				is_grandparent_of = $LIEGE$
+			$LIEGE$ = {
+				hp_is_sovereign_trigger = yes
+				highest_held_title_tier >= tier_kingdom
 			}
 		}
 		trigger_else = { # Else, it would be more filial to let a consort manage the harem
@@ -425,7 +426,7 @@ high_consort_validity_trigger = {
 				$EMPLOYER$ = { hp_accepts_polygamy = yes }
 			}
 			is_spouse_of = $EMPLOYER$
-			NOT = { this = $EMPLOYER$.primary_spouse }
+			this != $EMPLOYER$.primary_spouse
 		}
 		trigger_else = {
 			is_concubine_of = $EMPLOYER$
@@ -453,7 +454,7 @@ imperial_concubine_validity_trigger = {
 				$EMPLOYER$ = { hp_accepts_polygamy = yes }
 			}
 			is_spouse_of = $EMPLOYER$
-			NOT = { this = $EMPLOYER$.primary_spouse }
+			this != $EMPLOYER$.primary_spouse
 		}
 		trigger_else = {
 			is_concubine_of = $EMPLOYER$
@@ -695,26 +696,6 @@ hp_head_by_custom_trigger = {
 				}
 				has_court_position = worthy_consort_court_position
 			}
-			# Imperial Concubine
-			trigger_else_if = {
-				limit = {
-					$LIEGE$ = {
-						employs_court_position = imperial_concubine_court_position
-					}
-				}
-				has_court_position = imperial_concubine_court_position
-			}
-			# Other spouses (if there's any)
-			trigger_else_if = {
-				limit = {
-					$LIEGE$ = {
-						any_spouse = {
-							is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
-						}
-					}
-				}
-				is_spouse_of = $LIEGE$
-			}
 			# Grandmother (only active if only unranked concubines exist)
 			trigger_else_if = {
 				limit = {
@@ -742,6 +723,26 @@ hp_head_by_custom_trigger = {
 				}
 				is_parent_of = $LIEGE$
 				NOT = { is_consort_of = $LIEGE$ }
+			}
+			# Imperial Concubine
+			trigger_else_if = {
+				limit = {
+					$LIEGE$ = {
+						employs_court_position = imperial_concubine_court_position
+					}
+				}
+				has_court_position = imperial_concubine_court_position
+			}
+			# Other spouses (if there's any)
+			trigger_else_if = {
+				limit = {
+					$LIEGE$ = {
+						any_spouse = {
+							is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+						}
+					}
+				}
+				is_spouse_of = $LIEGE$
 			}
 			trigger_else = {
 				always = no
@@ -1146,7 +1147,7 @@ is_imperial_concubine_trigger = {
 		limit = {
 			exists = $LIEGE$.primary_spouse
 		}
-		NOT = { this = $LIEGE$.primary_spouse }
+		this != $LIEGE$.primary_spouse
 	}
 }
 has_imperial_concubine_position_trigger = {

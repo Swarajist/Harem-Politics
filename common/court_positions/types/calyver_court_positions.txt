@@ -214,7 +214,7 @@ grand_consort_court_position = {
 				has_trait = humble
 			}
 			add = { 
-				value = 5
+				value = 10
 				desc = court_position_humble_trait
 			}
 		}
@@ -277,7 +277,7 @@ grand_consort_court_position = {
 				has_trait = lazy
 			}
 			add = { 
-				value = -20
+				value = -15
 				desc = court_position_lazy_trait
 			}
 		}
@@ -304,7 +304,7 @@ grand_consort_court_position = {
 				has_trait = arrogant
 			}
 			add = {
-				value = -5
+				value = -10
 				desc = court_position_arrogant_trait
 			}
 		}
@@ -612,13 +612,19 @@ grand_consort_court_position = {
 	}
 
 	on_court_position_received = {
-		grand_consort_gained_court_position_effect = yes
+		high_consort_gained_court_position_effect = {
+			TITLE = grand
+			IS_GC = yes
+		}
 	}
 	on_court_position_revoked = { 
-		grand_consort_revoked_court_position_effect = yes
+		high_consort_revoked_court_position_effect = {
+			TITLE = grand
+			IS_GC = yes
+		}
 	}
 	on_court_position_invalidated = {
-		grand_consort_invalidated_court_position_effect = yes
+		high_consort_invalidated_court_position_effect = yes
 	}
 	on_court_position_vacated = {
 		court_position_vacated_event_effect = {
@@ -627,31 +633,7 @@ grand_consort_court_position = {
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
-		value = 100
-		add = high_consort_shared_ai_position_score_value
-		scope:liege = {
-			if = {
-				limit = {
-					can_have_four_consorts_trigger = yes
-				}
-				add = 700
-			}
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 4
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					highest_held_title_tier >= tier_empire
-				}
-				add = 50
-			}
-		}
+		value = grand_consort_ai_position_score_value
 	}
 
 	ai_candidate_score = {
@@ -702,7 +684,6 @@ grand_consort_court_position = {
 		}
 	}
 }
-
 # The Four Consorts #
 # Pure Consort #
 pure_consort_court_position = {
@@ -802,7 +783,7 @@ pure_consort_court_position = {
 				has_trait = humble
 			}
 			add = { 
-				value = 20
+				value = 5
 				desc = court_position_humble_trait
 			}
 		}
@@ -856,7 +837,7 @@ pure_consort_court_position = {
 				has_trait = diligent
 			}
 			add = { 
-				value = 10
+				value = 15
 				desc = court_position_diligent_trait
 			}
 		}
@@ -865,7 +846,7 @@ pure_consort_court_position = {
 				has_trait = lazy
 			}
 			add = { 
-				value = -20
+				value = -15
 				desc = court_position_lazy_trait
 			}
 		}
@@ -892,7 +873,7 @@ pure_consort_court_position = {
 				has_trait = arrogant
 			}
 			add = {
-				value = -20
+				value = -5
 				desc = court_position_arrogant_trait
 			}
 		}
@@ -955,7 +936,7 @@ pure_consort_court_position = {
 				has_trait = craven
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_craven_trait
 			}
 		}
@@ -973,7 +954,7 @@ pure_consort_court_position = {
 				has_trait = honest
 			}
 			add = {
-				value = 10
+				value = 15
 				desc = court_position_honest_trait
 			}
 		}
@@ -991,7 +972,7 @@ pure_consort_court_position = {
 				has_trait = just
 			}
 			add = {
-				value = 10
+				value = 15
 				desc = court_position_just_trait
 			}
 		}
@@ -1073,7 +1054,7 @@ pure_consort_court_position = {
 				has_trait = lifestyle_poet
 			}
 			add = {
-				value = 15
+				value = 20
 				desc = court_position_poet_trait
 			}
 		}
@@ -1205,11 +1186,13 @@ pure_consort_court_position = {
 	on_court_position_received = {
 		high_consort_gained_court_position_effect = {
 			TITLE = pure
+			IS_GC = no
 		}
 	}
 	on_court_position_revoked = { 
 		high_consort_revoked_court_position_effect = {
 			TITLE = pure
+			IS_GC = no
 		}
 	}
 	on_court_position_invalidated = {
@@ -1330,7 +1313,7 @@ virtuous_consort_court_position = {
 				has_trait = patient
 			}
 			add = { 
-				value = 10
+				value = 15
 				desc = court_position_patient_trait
 			}
 		}
@@ -1348,7 +1331,7 @@ virtuous_consort_court_position = {
 				has_trait = calm
 			}
 			add = { 
-				value = 10
+				value = 15
 				desc = court_position_calm_trait
 			}
 		}
@@ -1375,7 +1358,7 @@ virtuous_consort_court_position = {
 				has_trait = sadistic
 			}
 			add = { 
-				value = -15
+				value = -20
 				desc = court_position_sadistic_trait
 			}
 		}
@@ -1384,7 +1367,7 @@ virtuous_consort_court_position = {
 				has_trait = vengeful
 			}
 			add = { 
-				value = -15
+				value = -20
 				desc = court_position_vengeful_trait
 			}
 		}
@@ -1402,7 +1385,7 @@ virtuous_consort_court_position = {
 				has_trait = lazy
 			}
 			add = { 
-				value = -20
+				value = -15
 				desc = court_position_lazy_trait
 			}
 		}
@@ -1420,7 +1403,7 @@ virtuous_consort_court_position = {
 				has_trait = generous
 			}
 			add = {
-				value = 10
+				value = 15
 				desc = court_position_generous_trait
 			}
 		}
@@ -1429,7 +1412,7 @@ virtuous_consort_court_position = {
 				has_trait = arrogant
 			}
 			add = {
-				value = -20
+				value = -15
 				desc = court_position_arrogant_trait
 			}
 		}
@@ -1456,7 +1439,7 @@ virtuous_consort_court_position = {
 				has_trait = forgiving
 			}
 			add = {
-				value = 10
+				value = 20
 				desc = court_position_forgiving_trait
 			}
 		}
@@ -1465,7 +1448,7 @@ virtuous_consort_court_position = {
 				has_trait = compassionate
 			}
 			add = {
-				value = 10
+				value = 20
 				desc = court_position_compassionate_trait
 			}
 		}
@@ -1492,7 +1475,7 @@ virtuous_consort_court_position = {
 				has_trait = craven
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_craven_trait
 			}
 		}
@@ -1555,7 +1538,7 @@ virtuous_consort_court_position = {
 				has_trait = temperate
 			}
 			add = {
-				value = 20
+				value = 15
 				desc = court_position_temperate_trait
 			}
 		}
@@ -1564,7 +1547,7 @@ virtuous_consort_court_position = {
 				has_trait = gluttonous
 			}
 			add = {
-				value = -20
+				value = -15
 				desc = court_position_gluttonous_trait
 			}
 		}
@@ -1601,7 +1584,7 @@ virtuous_consort_court_position = {
 				has_trait = reclusive
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_reclusive_trait
 			}
 		}
@@ -1742,11 +1725,13 @@ virtuous_consort_court_position = {
 	on_court_position_received = {
 		high_consort_gained_court_position_effect = {
 			TITLE = virtuous
+			IS_GC = no
 		}
 	}
 	on_court_position_revoked = { 
 		high_consort_revoked_court_position_effect = {
 			TITLE = virtuous
+			IS_GC = no
 		}
 	}
 	on_court_position_invalidated = {
@@ -1948,7 +1933,7 @@ worthy_consort_court_position = {
 				has_trait = greedy
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_greedy_trait
 			}
 		}
@@ -2029,7 +2014,7 @@ worthy_consort_court_position = {
 				has_trait = craven
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_craven_trait
 			}
 		}
@@ -2038,7 +2023,7 @@ worthy_consort_court_position = {
 				has_trait = paranoid
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_paranoid_trait
 			}
 		}
@@ -2101,7 +2086,7 @@ worthy_consort_court_position = {
 				has_trait = gluttonous
 			}
 			add = {
-				value = -10
+				value = -15
 				desc = court_position_gluttonous_trait
 			}
 		}
@@ -2138,7 +2123,7 @@ worthy_consort_court_position = {
 				has_trait = reclusive
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_reclusive_trait
 			}
 		}
@@ -2279,11 +2264,13 @@ worthy_consort_court_position = {
 	on_court_position_received = {
 		high_consort_gained_court_position_effect = {
 			TITLE = worthy
+			IS_GC = no
 		}
 	}
 	on_court_position_revoked = { 
 		high_consort_revoked_court_position_effect = {
 			TITLE = worthy
+			IS_GC = no
 		}
 	}
 	on_court_position_invalidated = {
@@ -2370,7 +2357,7 @@ imperial_concubine_court_position = {
 				has_trait = humble
 			}
 			add = { 
-				value = 20
+				value = 15
 				desc = court_position_humble_trait
 			}
 		}
@@ -2424,7 +2411,7 @@ imperial_concubine_court_position = {
 				has_trait = diligent
 			}
 			add = { 
-				value = 10
+				value = 15
 				desc = court_position_diligent_trait
 			}
 		}
@@ -2442,7 +2429,7 @@ imperial_concubine_court_position = {
 				has_trait = greedy
 			}
 			add = {
-				value = -10
+				value = -15
 				desc = court_position_greedy_trait
 			}
 		}
@@ -2460,7 +2447,7 @@ imperial_concubine_court_position = {
 				has_trait = arrogant
 			}
 			add = {
-				value = -20
+				value = -10
 				desc = court_position_arrogant_trait
 			}
 		}
@@ -2532,7 +2519,7 @@ imperial_concubine_court_position = {
 				has_trait = paranoid
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_paranoid_trait
 			}
 		}
@@ -2568,7 +2555,7 @@ imperial_concubine_court_position = {
 				has_trait = arbitrary
 			}
 			add = {
-				value = -15
+				value = -10
 				desc = court_position_arbitrary_trait
 			}
 		}
@@ -2577,7 +2564,7 @@ imperial_concubine_court_position = {
 				has_trait = impatient
 			}
 			add = {
-				value = -20
+				value = -10
 				desc = court_position_impatient_trait
 			}
 		}
@@ -2586,7 +2573,7 @@ imperial_concubine_court_position = {
 				has_trait = temperate
 			}
 			add = {
-				value = 20
+				value = 15
 				desc = court_position_temperate_trait
 			}
 		}
@@ -2595,7 +2582,7 @@ imperial_concubine_court_position = {
 				has_trait = gluttonous
 			}
 			add = {
-				value = -20
+				value = -15
 				desc = court_position_gluttonous_trait
 			}
 		}
@@ -2613,17 +2600,16 @@ imperial_concubine_court_position = {
 				has_trait = stubborn
 			}
 			add = {
-				value = -5
+				value = -10
 				desc = court_position_stubborn_trait
 			}
 		}
-
 		if = {
 			limit = {
 				has_trait = shrewd
 			}
 			add = {
-				value = 10
+				value = 15
 				desc = court_position_shrewd_trait
 			}
 		}
@@ -2632,7 +2618,7 @@ imperial_concubine_court_position = {
 				has_trait = reclusive
 			}
 			add = {
-				value = -10
+				value = -15
 				desc = court_position_reclusive_trait
 			}
 		}
@@ -2778,87 +2764,11 @@ imperial_concubine_court_position = {
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
-		value = 600
-		scope:liege = {
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 5
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 8
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 11
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					any_consort = {
-						is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-						count > 14
-					}
-				}
-				add = 50
-			}
-			if = {
-				limit = {
-					any_courtier = {
-						has_high_consort_position_trigger = yes
-					}
-				}
-				add = {
-					value = 50
-					if = {
-						limit = {
-							any_courtier = {
-								has_high_consort_position_trigger = yes
-								count > 1
-							}
-						}
-						add = 50
-					}
-					if = {
-						limit = {
-							any_courtier = {
-								has_high_consort_position_trigger = yes
-								count > 2
-							}
-						}
-						add = 50
-					}
-					if = {
-						limit = {
-							any_courtier = {
-								has_high_consort_position_trigger = yes
-								count > 3
-							}
-						}
-						add = 50
-					}
-				}
-			}
-		}
-		add = court_position_debt_considerations_value
+		value = imperial_concubine_ai_position_score_value
 	}
-	# Checked til here. Continue below
+
 	ai_candidate_score = {
-		value = 60
+		value = 50
 		add = scope:base_value
 		add = court_position_candidate_score_base_value
 		add = high_consort_candidate_aptitude_value

@@ -1,0 +1,130 @@
+﻿########################
+## Affinity doctrines ##
+########################
+
+doctrine_affinity_strict = {
+	doctrine_group_type = doctrine_affinity
+	index = 0
+	divergence = 0
+
+	piety_cost = {
+		value = faith_doctrine_cost_high
+		if = {
+			limit = { rite_has_doctrine = doctrine_affinity_strict }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_vertical }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_direct }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_unrestricted }
+			multiply = faith_changed_doctrine_cost_mult_three_step
+		}
+	}
+
+	parameters = {
+		affinity_strict_marriage
+		affinity_direct_lineal_forbidden
+		affinity_avunculate_forbidden
+		affinity_horizontal_forbidden
+	}
+}
+
+doctrine_affinity_vertical = {
+	doctrine_group_type = doctrine_affinity
+	index = 1
+	divergence = 2
+
+	piety_cost = {
+		value = faith_doctrine_cost_high
+		if = {
+			limit = { rite_has_doctrine = doctrine_affinity_vertical }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_strict }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_direct }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_unrestricted }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+
+	parameters = {
+		affinity_vertical_marriage
+		affinity_direct_lineal_forbidden
+		affinity_avunculate_forbidden
+	}
+}
+
+doctrine_affinity_direct = {
+	doctrine_group_type = doctrine_affinity
+	index = 2
+	divergence = 5
+
+	piety_cost = {
+		value = faith_doctrine_cost_high
+		if = {
+			limit = { rite_has_doctrine = doctrine_affinity_direct }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_strict }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_vertical }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_unrestricted }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+
+	parameters = {
+		affinity_direct_marriage
+		affinity_direct_lineal_forbidden
+	}
+}
+
+doctrine_affinity_unrestricted = {
+	doctrine_group_type = doctrine_affinity
+	index = 3
+	divergence = 20
+
+	piety_cost = {
+		value = faith_doctrine_cost_high
+		if = {
+			limit = { rite_has_doctrine = doctrine_affinity_unrestricted }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_direct }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_vertical }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_affinity_strict }
+			multiply = faith_changed_doctrine_cost_mult_three_step
+		}
+	}
+
+	parameters = {
+		affinity_unrestricted_marriage
+		affinity_unrestricted
+	}
+}

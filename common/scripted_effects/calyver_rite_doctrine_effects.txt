@@ -216,5 +216,50 @@ calyver_set_rite_marriage_doctrines_effect = {
 			change_rite_doctrine = doctrine_concubines_0
 		}
 	}
+	# Affinity (marrying in-laws and step-kin), by religion alone, apart from consanguinity: Christianity and dualism
+	# strict; Islam, Judaism, Yazidism and the Eastern faiths vertical; Shinto, Utaki and Kamuy direct; the Tengri,
+	# Magyar and Siberian faiths unrestricted; any other faith vertical
+	if = {
+		limit = {
+			NOR = {
+				rite_has_doctrine = doctrine_affinity_strict
+				rite_has_doctrine = doctrine_affinity_vertical
+				rite_has_doctrine = doctrine_affinity_direct
+				rite_has_doctrine = doctrine_affinity_unrestricted
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					rite_faith.religion = religion:tengrism_religion
+					rite_faith.religion = religion:magyar_religion
+					rite_faith.religion = religion:siberian_religion
+				}
+			}
+			add_rite_doctrine = doctrine_affinity_unrestricted
+		}
+		else_if = {
+			limit = {
+				OR = {
+					rite_faith.religion = religion:christianity_religion
+					rite_faith.religion = religion:dualism_religion
+				}
+			}
+			add_rite_doctrine = doctrine_affinity_strict
+		}
+		else_if = {
+			limit = {
+				OR = {
+					rite_faith.religion = religion:shintoism_religion
+					rite_faith.religion = religion:utaki_religion
+					rite_faith.religion = religion:kamuyism_religion
+				}
+			}
+			add_rite_doctrine = doctrine_affinity_direct
+		}
+		else = {
+			add_rite_doctrine = doctrine_affinity_vertical
+		}
+	}
 	calyver_set_rite_concubine_standing_doctrines_effect = yes
 }

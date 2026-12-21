@@ -52,7 +52,6 @@ bride_show_ending_effect = {
 				any_in_list = {
 					list = created_candidates_list
 					has_character_flag = created_bride_flag
-					count >= 1
 				}
 			}
 			every_in_list = {

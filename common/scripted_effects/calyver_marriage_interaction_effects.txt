@@ -5063,6 +5063,7 @@ new_primary_spouse_on_action_effect = {
 consort_reinstatement_effect = {
 	#Modifiers
 	clear_demoted_consort_modifiers_effect = yes
+	clear_negative_consort_modifiers_effect = yes
 	#Opinions
 	clear_consort_opinions_effect = {
 		TARGET = $REINSTATOR$
@@ -5083,6 +5084,7 @@ consort_reinstatement_effect = {
 		opinion = scope:opinion
 		target = $REINSTATOR$
 	}
+	clear_saved_scope = opinion
 	if = {
 		limit = {
 			OR = {
@@ -5097,31 +5099,105 @@ consort_reinstatement_effect = {
 			REASON = reinstated_reason
 		}
 	}
-	every_close_or_extended_family_member = {
+	if = {
 		limit = {
-			NOT = { this = $REINSTATOR$ }
-			hp_accepts_harems = yes
+			has_imperial_concubine_position_trigger = yes
 		}
-		custom = all_family_members
-		add_opinion = {
-			modifier = reinstated_relative_marriage_opinion
-			target = $REINSTATOR$
+		if = {
+			limit = {
+				NOT = {
+					has_opinion_modifier = {
+						target = $REINSTATOR$
+						modifier = forced_me_concubine_marriage_opinion
+					}
+				}
+			}
+			every_close_or_extended_family_member = {
+				limit = {
+					NOT = { this = $REINSTATOR$ }
+					hp_accepts_harems = yes
+					NOR = {
+						has_opinion_modifier = {
+							target = $REINSTATOR$
+							modifier = forced_family_concubine_marriage_opinion
+						}
+						has_opinion_modifier = {
+							target = $REINSTATOR$
+							modifier = reinstated_relative_marriage_opinion
+						}
+					}
+				}
+				custom = all_family_members
+				add_opinion = {
+					modifier = reinstated_relative_marriage_opinion
+					opinion = 5
+					target = $REINSTATOR$
+				}
+			}
+		}
+		# If we're a clan this interaction affects unity
+		add_house_unity_interaction_effect = {
+			CHARACTER = $REINSTATOR$
+			TARGET = $REINSTATED$
+			VALUE = miniscule_unity_gain
+			DESC = clan_unity_promotion.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+		calyver_house_relations_effect = {
+			ACTOR = $REINSTATOR$
+			RECIPIENT = $REINSTATED$
+			VALUE = 0.05
+			REASON = harem_reinstated_increase
+			TITLE = scope:dummy_gender
 		}
 	}
-	# If we're a clan this interaction affects unity
-	add_house_unity_interaction_effect = {
-		CHARACTER = $REINSTATOR$
-		TARGET = $REINSTATED$
-		VALUE = minor_unity_gain
-		DESC = clan_unity_promotion.desc
-		REVERSE_NON_HOUSE_TARGET = no
-	}
-	calyver_house_relations_effect = {
-		ACTOR = $REINSTATOR$
-		RECIPIENT = $REINSTATED$
-		VALUE = house_relation_improve_minor_value
-		REASON = harem_reinstated_increase
-		TITLE = scope:dummy_gender
+	else = {
+		if = {
+			limit = {
+				NOT = {
+					has_opinion_modifier = {
+						target = $REINSTATOR$
+						modifier = forced_me_concubine_marriage_opinion
+					}
+				}
+			}
+			every_close_or_extended_family_member = {
+				limit = {
+					NOT = { this = $REINSTATOR$ }
+					hp_accepts_harems = yes
+					NOR = {
+						has_opinion_modifier = {
+							target = $REINSTATOR$
+							modifier = forced_family_concubine_marriage_opinion
+						}
+						has_opinion_modifier = {
+							target = $REINSTATOR$
+							modifier = reinstated_relative_marriage_opinion
+						}
+					}
+				}
+				custom = all_family_members
+				add_opinion = {
+					modifier = reinstated_relative_marriage_opinion
+					target = $REINSTATOR$
+				}
+			}
+		}
+		# If we're a clan this interaction affects unity
+		add_house_unity_interaction_effect = {
+			CHARACTER = $REINSTATOR$
+			TARGET = $REINSTATED$
+			VALUE = minor_unity_gain
+			DESC = clan_unity_promotion.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+		calyver_house_relations_effect = {
+			ACTOR = $REINSTATOR$
+			RECIPIENT = $REINSTATED$
+			VALUE = house_relation_improve_minor_value
+			REASON = harem_reinstated_increase
+			TITLE = scope:dummy_gender
+		}
 	}
 }
 

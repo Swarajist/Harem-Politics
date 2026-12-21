@@ -25,3 +25,7 @@ hp_dharmashastra = {
 		}
 	}
 }
+doctrine_affinity = {
+	category = marriage
+	divergence = sequence
+}

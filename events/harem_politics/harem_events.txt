@@ -10783,7 +10783,7 @@ harem_events.2108 = {
 		random = {
 			chance = 50
 			add_character_modifier = {
-				modifier = unfilial_opinion_modifier
+				modifier = unfilial_modifier
 				years = 3
 			}
 		}

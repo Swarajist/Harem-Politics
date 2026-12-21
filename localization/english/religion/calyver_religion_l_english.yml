@@ -68,3 +68,30 @@
  doctrine_marriage_realm_celebration_disallowed_desc: "A Ruler's marriage is not the concern of the realm."
  doctrine_marriage_realm_celebration_first_name: "First Marriage"
  doctrine_marriage_realm_celebration_first_desc: "It is proper for the realm to celebrate such a significant event in the life of their ruler."
+
+ doctrine_affinity_name: "Affinity"
+
+ doctrine_affinity_strict_name: "Strict Affinity Taboo"
+ doctrine_affinity_strict_descriptive_name: "Forbidden Marriage by Affinity"
+ doctrine_affinity_strict_desc: "Marriage creates a sacred bond that binds not only spouses, but entire households. To lie with or wed an in-law, step-relative, or a relative's consort is a grave sin against [ROOT.Faith.HighGodName]."
+ doctrine_parameter_affinity_strict_marriage: "Marriage and sexual relations with all close affinity relations (in-laws, step-relatives, and relatives' current or former consorts) are forbidden and considered [incestuous|E]"
+
+ doctrine_affinity_vertical_name: "Horizontal Affinity Allowed"
+ doctrine_affinity_vertical_descriptive_name: "Vertical Affinity Taboo"
+ doctrine_affinity_vertical_desc: "Parents, grandparents, aunts, and uncles by marriage remain sacred as one's own elders, yet siblings-in-law and step-siblings may be wed to preserve household ties and care for widows."
+ doctrine_parameter_affinity_vertical_marriage: "Marriage with siblings-in-law, siblings' current or former consorts, and step-siblings is allowed; vertical affinity relations remain forbidden and [incestuous|E]"
+
+ doctrine_affinity_direct_name: "Direct Lineal Taboo"
+ doctrine_affinity_direct_descriptive_name: "$doctrine_affinity_direct_name$"
+ doctrine_affinity_direct_desc: "Only those standing directly in the place of parent, child, or their spouses are barred from one's bed; collateral relations by marriage carry no blood taboo."
+ doctrine_parameter_affinity_direct_marriage: "Only direct lineal affinity (step-parents, step-grandparents, step-children, step-grandchildren, and direct lineal in-laws) is forbidden and considered [incestuous|E]"
+
+ doctrine_affinity_unrestricted_name: "Unrestricted Affinity"
+ doctrine_affinity_unrestricted_descriptive_name: "$doctrine_affinity_unrestricted_name$"
+ doctrine_affinity_unrestricted_desc: "Laws of blood are one thing, but ties forged solely by marriage or concubinage do not bar any union."
+ doctrine_parameter_affinity_unrestricted_marriage: "Marriage and sexual relations with any affinity relations are allowed"
+
+ doctrine_parameter_affinity_direct_lineal_forbidden: ""
+ doctrine_parameter_affinity_avunculate_forbidden: ""
+ doctrine_parameter_affinity_horizontal_forbidden: ""
+ doctrine_parameter_affinity_unrestricted: ""

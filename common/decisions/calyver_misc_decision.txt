@@ -22,6 +22,7 @@ silkworm_goddess_ceremony_decision = {
 				primary_spouse ?= {
 					is_available_healthy_adult = yes
 					is_female = yes
+					is_courtier_of = root
 				}
 			}
 			custom_description = {
@@ -29,6 +30,7 @@ silkworm_goddess_ceremony_decision = {
 				mother ?= {
 					is_available_healthy_adult = yes
 					is_female = yes
+					is_courtier_of = root
 				}
 			}
 		}
@@ -66,7 +68,6 @@ silkworm_goddess_ceremony_decision = {
 			}
 		}
 	}
-
 	cost = {
 		gold = {
 			value = 0
@@ -92,7 +93,6 @@ silkworm_goddess_ceremony_decision = {
 					any_courtier = {
 						is_head_of_the_harem_trigger = { LIEGE = root }
 						is_available_healthy_adult = yes
-						is_courtier_of = root
 						is_female = yes
 						OR = {
 							is_parent_of = scope:ruler_scope
@@ -103,6 +103,12 @@ silkworm_goddess_ceremony_decision = {
 				random_courtier = {
 					limit = {
 						is_head_of_the_harem_trigger = { LIEGE = root }
+						is_available_healthy_adult = yes
+						is_female = yes
+						OR = {
+							is_parent_of = scope:ruler_scope
+							scope:ruler_scope.primary_spouse ?= this
+						}
 					}
 					save_scope_as = ritual_leader
 				}
@@ -134,7 +140,7 @@ silkworm_goddess_ceremony_decision = {
 			days = { 20 35 }
 		}
 	}
-	
+
 	ai_potential = { always = yes }
 
 	ai_check_interval = 36
@@ -186,6 +192,7 @@ silkworm_goddess_ceremony_decision = {
 		}
 	}
 }
+
 # Visit matriarch
 visit_matriarch_decision = {
 	title = visit_matriarch_decision
@@ -245,7 +252,7 @@ visit_matriarch_decision = {
 			}
 		}
 	}
-	
+
 	is_valid = {
 		OR = {
 			custom_description = {
@@ -269,7 +276,7 @@ visit_matriarch_decision = {
 	}
 
 	is_valid_showing_failures_only = {
-
+		is_available = yes
 		custom_tooltip = {
 			text = contagious_disease_bride_show
 			has_epidemic_disease_trigger = no
@@ -290,7 +297,7 @@ visit_matriarch_decision = {
 			days = { 7 14 }
 		}
 	}
-	
+
 	ai_potential = { always = yes }
 
 	ai_check_interval_by_tier = {
@@ -301,7 +308,7 @@ visit_matriarch_decision = {
 		empire = 36
 		hegemony = 36
 	}
-	
+
 	ai_will_do = {
 		base = 30
 		ai_value_modifier = {

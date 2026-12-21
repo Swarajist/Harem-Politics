@@ -89,7 +89,7 @@ thankful_consort_opinion = {
 thankful_consort_relative_opinion = {
 	opinion = 10
 	decaying = yes
-	years = 2	
+	years = 3
 }
 
 meddling_consort_opinion = {

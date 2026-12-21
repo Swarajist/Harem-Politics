@@ -486,45 +486,75 @@ imperial_concubine_prestige_salary_value = {
 		}
 	}
 }
-# Shared High Consort AI Position & Candidate Scoring #
-high_consort_shared_ai_position_score_value = {
+# Shared High Consort & Imperial Concubine AI Position Scoring #
+# Counts evaluated on scope:liege for the Harem Pyramid (Empress < HC < IC < UR, Ranked <= 50%)
+liege_high_consorts_count_value = {
 	value = 0
 	scope:liege = {
 		if = {
+			limit = { employs_court_position = grand_consort_court_position }
+			add = 1
+		}
+		if = {
+			limit = { employs_court_position = pure_consort_court_position }
+			add = 1
+		}
+		if = {
+			limit = { employs_court_position = virtuous_consort_court_position }
+			add = 1
+		}
+		if = {
+			limit = { employs_court_position = worthy_consort_court_position }
+			add = 1
+		}
+	}
+}
+
+liege_imperial_concubines_count_value = {
+	value = 0
+	scope:liege = {
+		every_court_position_holder = {
+			type = imperial_concubine_court_position
+			add = 1
+		}
+	}
+}
+
+liege_unranked_consorts_count_value = {
+	value = 0
+	scope:liege = {
+		every_consort = {
 			limit = {
-				any_consort = {
-					is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-					count > 5
+				is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
+				has_high_rank_consort_position_trigger = no
+				trigger_if = {
+					limit = {
+						exists = scope:liege.primary_spouse
+					}
+					this != scope:liege.primary_spouse
 				}
 			}
-			add = 50
+			add = 1
 		}
-		if = {
-			limit = {
-				any_consort = {
-					is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-					count > 7
-				}
-			}
-			add = 50
-		}
-		if = {
-			limit = {
-				any_consort = {
-					is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-					count > 9
-				}
-			}
-			add = 50
-		}
-		if = {
-			limit = {
-				highest_held_title_tier > tier_empire
-			}
-			add = 50
-		}
-		# There's no PS
-		if = {
+	}
+}
+
+# Positive margin U - (HC + IC): >= 2 guarantees R <= U (at most 50% ranked) after promoting 1 unranked consort
+liege_harem_unranked_margin_value = {
+	value = liege_unranked_consorts_count_value
+	subtract = liege_high_consorts_count_value
+	subtract = liege_imperial_concubines_count_value
+}
+
+# Margin IC - HC: >= 2 guarantees HC < IC strictly after hiring 1 additional High Consort; <= 0 triggers IC refill boost
+liege_ic_over_hc_margin_value = {
+	value = liege_imperial_concubines_count_value
+	subtract = liege_high_consorts_count_value
+}
+
+high_consort_ai_position_score_value = {
+	scope:liege = {
+		if = { # No active PS: the harem needs its head immediately
 			limit = {
 				OR = {
 					is_married = no
@@ -541,23 +571,145 @@ high_consort_shared_ai_position_score_value = {
 			}
 			add = 50
 		}
+		if = {
+			limit = { highest_held_title_tier > tier_empire }
+			add = 25
+		}
 	}
 	add = court_position_debt_considerations_value
 }
 
-other_four_consorts_ai_position_score_value = {
-	value = 700
-	add = high_consort_shared_ai_position_score_value
-	if = {
-		limit = {
-			scope:liege = {
-				any_consort = {
-					is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
-					count > 11
+grand_consort_ai_position_score_value = {
+	value = -100
+	scope:liege = {
+		if = { # China / Noble Consort
+			limit = {
+				can_have_four_consorts_trigger = yes
+			}
+			if = {
+				limit = {
+					trigger_if = { # #1 priority exception: always crown at least 1 HC (preferring Noble Consort) once the harem has 3+ concubines
+						limit = { liege_high_consorts_count_value = 0 }
+						liege_unranked_consorts_count_value >= 3
+					}
+					trigger_else = { # HC >= 1 already guaranteed: refill vacant NC once the strict pyramid supports another HC
+						liege_ic_over_hc_margin_value >= 2
+						liege_harem_unranked_margin_value >= 2
+					}
+				}
+				value = 650
+				if = {
+					limit = { highest_held_title_tier >= tier_empire }
+					add = 25
+				}
+				add = high_consort_ai_position_score_value
+				if = {
+					limit = { NOT = { employs_court_position = court_physician_court_position } }
+					max = 125
 				}
 			}
 		}
-		add = 50
+		else = { # Non-China Grand Consort (single ranked consort slot)
+			if = {
+				limit = {
+					liege_unranked_consorts_count_value >= 3
+				}
+				value = 250
+				if = {
+					limit = { liege_unranked_consorts_count_value >= 4 }
+					add = 75
+					if = {
+						limit = { liege_unranked_consorts_count_value >= 6 }
+						add = 50
+						if = {
+							limit = { liege_unranked_consorts_count_value >= 8 }
+							add = 50
+						}
+					}
+				}
+				if = {
+					limit = { highest_held_title_tier >= tier_empire }
+					add = 25
+				}
+				add = high_consort_ai_position_score_value
+				if = {
+					limit = { NOT = { employs_court_position = court_physician_court_position } }
+					max = 125
+				}
+			}
+		}
+	}
+}
+
+other_four_consorts_ai_position_score_value = {
+	value = -75
+	scope:liege = {
+		if = {
+			limit = {
+				trigger_if = { # Fallback when HC = 0 (strictly below NC's 750, so NC is always tried first)
+					limit = { liege_high_consorts_count_value = 0 }
+					liege_unranked_consorts_count_value >= 3
+				}
+				trigger_else = { # HC #2, #3, #4 require strict HC < IC and Ranked <= 50% (50-50 max)
+					liege_ic_over_hc_margin_value >= 2
+					liege_harem_unranked_margin_value >= 2
+				}
+			}
+			value = 550
+			if = { # Straddles Celestial 500 positions (550 -> 350 -> 250, yielding HC #3-#4 below Celestial 500 positions)
+				limit = { liege_high_consorts_count_value >= 2 }
+				subtract = 325
+				if = {
+					limit = { liege_high_consorts_count_value >= 3 }
+					subtract = 25
+				}
+			}
+			if = {
+				limit = { liege_unranked_consorts_count_value >= 10 }
+				add = 25
+			}
+			add = high_consort_ai_position_score_value
+			if = {
+				limit = { NOT = { employs_court_position = court_physician_court_position } }
+				max = 125
+			}
+		}
+	}
+}
+
+imperial_concubine_ai_position_score_value = {
+	value = -50
+	scope:liege = {
+		if = { # 50-50 Moderate Pyramid gate: Ranked <= Unranked after hiring (and at least 1 HC crowned first)
+			limit = {
+				liege_high_consorts_count_value >= 1
+				liege_harem_unranked_margin_value >= 2
+			}
+			value = 525
+			# Straddles Celestial 500 & standard 80-200 roles (475 -> 410 -> 345 -> ... -> -45; +50 refill boosts IC #1-#2 to 625-560)
+			every_court_position_holder = {
+				type = imperial_concubine_court_position
+				subtract = 65
+			}
+			# Refill boost when IC <= HC (HC >= 1 is already guaranteed by the outer if)
+			if = {
+				limit = {
+					liege_ic_over_hc_margin_value <= 0
+				}
+				add = 150
+			}
+			# Gentle nudge only for very large harems without pushing IC #3-#4 above 500
+			if = {
+				limit = { liege_unranked_consorts_count_value >= 18 }
+				add = 200
+			}
+			add = court_position_debt_considerations_value
+			# Always let Court Physician (150) be hired first; >0 avoids stalling if no physician candidate exists
+			if = {
+				limit = { NOT = { employs_court_position = court_physician_court_position } }
+				max = 100
+			}
+		}
 	}
 }
 
@@ -715,7 +867,7 @@ high_consort_candidate_personal_score_value = {
 		# Opinion
 		add = {
 			value = "scope:liege.opinion(scope:employee)"
-			multiply = 0.25
+			multiply = 0.2
 		}
 	}
 }
@@ -736,97 +888,128 @@ imperial_concubine_candidate_personal_score_value = {
 # Shared Ranked Consort Status & Background Aptitude   #
 ########################################################
 
-# Raw numeric helpers (NO desc inside so each tier can scale them in a single tooltip line)
-consort_dominant_house_raw_aptitude_value = {
-	value = 20
+# Raw numeric family standing bonus helpers (0, +5, or +10; NO desc inside so each tier renders as a single tooltip line)
+# +5 if a qualifying close relative is a vassal or sub-vassal of employer; +5 if a qualifying close relative is the consort's House Head.
+consort_empire_dominant_bonus_raw_value = {
+	value = 0
 	if = {
 		limit = {
+			exists = employer
 			any_close_family_member = {
+				this != root.employer
+				is_vassal_or_below_of = root.employer
+				OR = {
+					primary_title.tier >= tier_empire
+					AND = {
+						exists = root.house
+						house ?= {
+							this = root.house
+							is_dominant_family = yes
+						}
+					}
+				}
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			house ?= { exists = house_head }
+			any_close_family_member = {
+				this != root.employer
+				this = root.house.house_head
+				OR = {
+					primary_title.tier >= tier_empire
+					house ?= {
+						this = root.house
+						is_dominant_family = yes
+					}
+				}
+			}
+		}
+		add = 5
+	}
+}
+
+consort_kingdom_powerful_bonus_raw_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = employer
+			any_close_family_member = {
+				is_vassal_or_below_of = root.employer
+				OR = {
+					primary_title.tier >= tier_kingdom
+					is_councillor_of = root.employer
+					is_powerful_vassal_of = root.employer
+				}
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			exists = employer
+			house ?= { exists = house_head }
+			any_close_family_member = {
+				this = root.house.house_head
+				OR = {
+					primary_title.tier >= tier_kingdom
+					is_councillor_of = root.employer
+					is_powerful_vassal_of = root.employer
+				}
+			}
+		}
+		add = 5
+	}
+}
+
+consort_duchy_bonus_raw_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = employer
+			any_close_family_member = {
+				primary_title.tier >= tier_duchy
+				is_landed_or_landless_administrative = yes
+				is_vassal_or_below_of = root.employer
+			}
+		}
+		add = 5
+	}
+	if = {
+		limit = {
+			house ?= { exists = house_head }
+			any_close_family_member = {
+				primary_title.tier >= tier_duchy
+				is_landed_or_landless_administrative = yes
 				this = root.house.house_head
 			}
 		}
-		add = 10
-	}
-}
-
-consort_powerful_family_raw_aptitude_value = {
-	value = 15
-	if = {
-		limit = {
-			any_close_family_member = {
-				primary_title.tier >= tier_empire
-			}
-		}
-		add = 5
-	}
-	if = {
-		limit = {
-			any_close_family_member = {
-				primary_title.tier >= tier_kingdom
-			}
-		}
-		add = 5
-	}
-	if = {
-		limit = {
-			any_close_family_member = {
-				is_powerful_vassal_of = root.employer
-			}
-		}
 		add = 5
 	}
 }
 
-consort_duchy_family_raw_aptitude_value = {
-	value = 10
+consort_county_bonus_raw_value = {
+	value = 0
 	if = {
 		limit = {
+			exists = employer
 			any_close_family_member = {
-				is_vassal_of = root.employer
+				primary_title.tier >= tier_county
+				is_landed_or_landless_administrative = yes
+				is_vassal_or_below_of = root.employer
 			}
 		}
 		add = 5
 	}
 	if = {
 		limit = {
-			employer ?= {
-				government_has_mechanic = administrative
-			}
-			house ?= {
-				any_house_member = {
-					government_has_mechanic = administrative
-					top_liege ?= root.employer
-					this = root.house.house_head
-					is_close_family_of = root
-				}
-			}
-		}
-		add = 5
-	}
-}
-
-consort_county_family_raw_aptitude_value = {
-	value = 5
-	if = {
-		limit = {
+			house ?= { exists = house_head }
 			any_close_family_member = {
-				is_vassal_of = root.employer
-			}
-		}
-		add = 5
-	}
-	if = {
-		limit = {
-			employer ?= {
-				government_has_mechanic = administrative
-			}
-			house ?= {
-				any_house_member = {
-					government_has_mechanic = administrative
-					top_liege ?= root.employer
-					this = root.house.house_head
-					is_close_family_of = root
-				}
+				primary_title.tier >= tier_county
+				is_landed_or_landless_administrative = yes
+				this = root.house.house_head
 			}
 		}
 		add = 5
@@ -884,23 +1067,23 @@ high_consort_hierarchy_aptitude_value = {
 }
 
 consort_favored_raw_aptitude_value = {
-	value = 10
+	value = 15
 	if = {
 		limit = {
 			has_character_modifier = favor_boost_modifier
 		}
-		add = 10
+		add = 15
 	}
 	if = {
 		limit = {
 			has_character_modifier = beloved_consort_modifier
 		}
-		add = 10
+		add = 15
 	}
 }
 
 consort_unfavored_raw_aptitude_value = {
-	value = -10
+	value = -15
 	if = {
 		limit = {
 			OR = {	
@@ -908,7 +1091,7 @@ consort_unfavored_raw_aptitude_value = {
 				has_character_modifier = demoted_primary_spouse_modifier
 			}
 		}
-		add = -10
+		add = -15
 	}
 }
 
@@ -923,7 +1106,7 @@ consort_standard_favor_aptitude_value = {
 			desc = court_position_loved_consort
 		}
 	}
-	if = { #Unfavored consort
+	else_if = { #Unfavored consort
 		limit = {
 			OR = {
 				harem_politics_unfavored_consort_trigger = yes
@@ -963,54 +1146,6 @@ consort_standard_beauty_aptitude_value = {
 		}
 		add = { 
 			value = 10
-			desc = court_position_beauty_good_1_trait
-		}
-	}
-}
-
-grand_consort_beauty_aptitude_value = {
-	if = { #Beauty
-		limit = {
-			has_trait = beauty_good_3
-		}
-		add = { 
-			value = 30
-			if = {
-				limit = {
-					employer = { can_have_four_consorts_trigger = yes }
-				}
-				add = 10
-			}
-			desc = court_position_beauty_good_3_trait
-		}
-	}
-	else_if = { #Beauty
-		limit = {
-			has_trait = beauty_good_2
-		}
-		add = { 
-			value = 20
-			if = {
-				limit = {
-					employer = { can_have_four_consorts_trigger = yes }
-				}
-				add = 10
-			}
-			desc = court_position_beauty_good_2_trait
-		}
-	}
-	else_if = { #Beauty
-		limit = {
-			has_trait = beauty_good_1
-		}
-		add = { 
-			value = 10
-			if = {
-				limit = {
-					employer = { can_have_four_consorts_trigger = yes }
-				}
-				add = 10
-			}
 			desc = court_position_beauty_good_1_trait
 		}
 	}
@@ -1148,7 +1283,7 @@ consort_secondary_diplomacy_skill_aptitude_value = {
 	}
 	else_if = {
 		limit = {
-			diplomacy <= mediocre_skill_rating
+			diplomacy <= low_skill_rating
 		}
 		add = { #Diplomacy
 			value = diplomacy
@@ -1172,7 +1307,7 @@ consort_secondary_learning_skill_aptitude_value = {
 	}
 	else_if = {
 		limit = {
-			learning <= mediocre_skill_rating
+			learning <= low_skill_rating
 		}
 		add = { #Learning
 			value = learning
@@ -1196,7 +1331,7 @@ consort_secondary_stewardship_skill_aptitude_value = {
 	}
 	else_if = {
 		limit = {
-			stewardship <= mediocre_skill_rating
+			stewardship <= low_skill_rating
 		}
 		add = { #Stewardship
 			value = stewardship
@@ -1212,30 +1347,94 @@ consort_generalist_skills_aptitude_value = {
 	add = consort_secondary_stewardship_skill_aptitude_value
 }
 
-# Virtuous & Sinful Traits: Standard (max 15) vs. Virtuous Consort (max 30)
+# Virtuous & Sinful Traits (evaluated against employer's rite regardless of employee's faith/rite):
+# Standard (+5 per virtue, max 15; -5 per sin, up to 5) vs. Virtuous Consort (2x: +10 per virtue, max 30; -10 per sin)
+consort_employer_rite_virtues_raw_aptitude_value = {
+	value = 10
+	if = {
+		limit = {
+			num_virtuous_traits = {
+				target = root.employer.rite
+				value >= 2
+			}
+		}
+		add = 5
+		if = {
+			limit = {
+				num_virtuous_traits = {
+					target = root.employer.rite
+					value >= 3
+				}
+			}
+			add = 5
+		}
+	}
+}
+
+consort_employer_rite_sins_raw_aptitude_value = {
+	value = -10
+	if = {
+		limit = {
+			num_sinful_traits = {
+				target = root.employer.rite
+				value >= 2
+			}
+		}
+		add = -5
+		if = {
+			limit = {
+				num_sinful_traits = {
+					target = root.employer.rite
+					value >= 3
+				}
+			}
+			add = -5
+			if = {
+				limit = {
+					num_sinful_traits = {
+						target = root.employer.rite
+						value >= 4
+					}
+				}
+				add = -5
+				if = {
+					limit = {
+						num_sinful_traits = {
+							target = root.employer.rite
+							value >= 5
+						}
+					}
+					add = -5
+				}
+			}
+		}
+	}
+}
+
 consort_standard_virtues_and_sins_aptitude_value = {
 	if = { #Virtuous
 		limit = {
-			exists = employer
-			rite = root.employer.rite
-			num_virtuous_traits >= 1
+			employer ?= { exists = rite }
+			num_virtuous_traits = {
+				target = root.employer.rite
+				value >= 1
+			}
 		}
 		add = {
-			add = root.num_virtuous_traits
-			multiply = 5
-			max = 15
+			value = consort_employer_rite_virtues_raw_aptitude_value
 			desc = court_position_virtuous_consort
 		}
 	}
 	if = { #Sinful
 		limit = {
-			exists = employer
-			rite = root.employer.rite
-			num_sinful_traits >= 1
+			employer ?= { exists = rite }
+			num_sinful_traits = {
+				target = root.employer.rite
+				value >= 1
+			}
 		}
 		add = {
-			add = root.num_sinful_traits
-			multiply = -5
+			value = consort_employer_rite_sins_raw_aptitude_value
 			desc = court_position_sinful_consort
 		}
 	}
@@ -1244,26 +1443,31 @@ consort_standard_virtues_and_sins_aptitude_value = {
 virtuous_consort_virtues_and_sins_aptitude_value = {
 	if = { #Virtuous
 		limit = {
-			exists = employer
-			rite = root.employer.rite
-			num_virtuous_traits >= 1
+			employer ?= { exists = rite }
+			num_virtuous_traits = {
+				target = root.employer.rite
+				value >= 1
+			}
 		}
 		add = {
-			add = root.num_virtuous_traits
-			multiply = 10
-			max = 30
+			value = consort_employer_rite_virtues_raw_aptitude_value
+			multiply = 3
+			max = 50
 			desc = court_position_virtuous_consort
 		}
 	}
 	if = { #Sinful
 		limit = {
-			exists = employer
-			rite = root.employer.rite
-			num_sinful_traits >= 1
+			employer ?= { exists = rite }
+			num_sinful_traits = {
+				target = root.employer.rite
+				value >= 1
+			}
 		}
 		add = {
-			add = root.num_sinful_traits
-			multiply = -10
+			value = consort_employer_rite_sins_raw_aptitude_value
+			multiply = 3
+			min = -50
 			desc = court_position_sinful_consort
 		}
 	}
@@ -1276,9 +1480,27 @@ consort_shared_aptitude_footer_value = {
 	add = general_aptitude_bonus
 }
 
-# Tier 1: Grand Consort (Max 30 Lineage/Children/Favor) & Noble Consort in China (Max 50 Lineage, 40 Children/Favor)
+consort_rites_of_zhou_value = {
+	if = {
+		limit = {
+			employer ?= {
+				any_character_artifact = {
+					is_equipped = yes
+					has_variable = rites_of_zhou
+				}
+				culture = { has_cultural_tradition = tradition_cosmic_order }
+			}
+		}
+		add = {
+			value = 10
+			desc = rites_of_zhou_improve_court_aptitude_desc
+		}
+	}
+}
+
+# Tier 1: Grand Consort (Max 30 Lineage/Children/Favor) & Noble Consort in China (Max 60 Lineage, 40 Children/Favor)
 grand_consort_status_aptitude_value = {
-	if = { #Related to liege (30 GC / 50 NC)
+	if = { #Related to liege (30 GC / 60 NC)
 		limit = {
 			exists = employer
 			exists = employer.top_liege
@@ -1293,39 +1515,53 @@ grand_consort_status_aptitude_value = {
 				limit = {
 					employer = { can_have_four_consorts_trigger = yes }
 				}
-				add = 20
+				add = 30
 			}
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else_if = { #Related to dominant houses (20-30 GC / 40-50 NC)
+	else_if = { # Empire-tier / Dominant houses (20-25 GC / 40-50 NC)
 		limit = {
-			employer ?= {
-				government_has_mechanic = administrative
-				exists = house
-			}
-			house ?= {
-				this != root.employer.house
-				is_dominant_family = yes
-				any_house_member = {
-					top_liege ?= root.employer.top_liege
-					government_has_mechanic = administrative
+			OR = {
+				AND = {
+					employer ?= {
+						government_has_mechanic = administrative
+						exists = house
+					}
+					house ?= {
+						this != root.employer.house
+						is_dominant_family = yes
+						any_house_member = {
+							top_liege ?= root.employer.top_liege
+							government_has_mechanic = administrative
+						}
+					}
+				}
+				AND = {
+					exists = employer
+					any_close_family_member = {
+						primary_title.tier >= tier_empire
+						this != root.employer
+					}
 				}
 			}
 		}
 		add = { 
-			value = consort_dominant_house_raw_aptitude_value
+			value = 20
+			add = consort_empire_dominant_bonus_raw_value
 			if = {
 				limit = {
-					employer = { can_have_four_consorts_trigger = yes }
+					employer ?= { can_have_four_consorts_trigger = yes }
 				}
-				multiply = 2
+				add = 20
 			}
-			max = 50
+			else = {
+				max = 25
+			}
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else_if = { # Powerful families (15-30 GC / 27-40 NC)
+	else_if = { # Kingdom / Powerful vassal / Councillor (15-20 GC / 30-40 NC)
 		limit = {
 			exists = employer
 			any_close_family_member = {
@@ -1337,19 +1573,21 @@ grand_consort_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = consort_powerful_family_raw_aptitude_value
+			value = 15
+			add = consort_kingdom_powerful_bonus_raw_value
 			if = {
 				limit = {
 					employer = { can_have_four_consorts_trigger = yes }
 				}
-				multiply = 1.5
-				add = 5
+				add = 15
 			}
-			max = 40
+			else = {
+				max = 20
+			}
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else_if = { # Duchy-tier families (10-20 GC / 15-30 NC)
+	else_if = { # Duchy-tier families (10-15 GC / 20-30 NC)
 		limit = {
 			any_close_family_member = {
 				primary_title.tier >= tier_duchy
@@ -1357,17 +1595,21 @@ grand_consort_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = consort_duchy_family_raw_aptitude_value
+			value = 10
+			add = consort_duchy_bonus_raw_value
 			if = {
 				limit = {
 					employer = { can_have_four_consorts_trigger = yes }
 				}
-				multiply = 1.5
+				add = 10
+			}
+			else = {
+				max = 15
 			}
 			desc = grand_consort_good_family_description 
 		}
 	}
-	else_if = { # County-tier families (5-15 GC / 7.5-15 NC)
+	else_if = { # County-tier families (5-10 GC / 10-20 NC)
 		limit = {
 			any_close_family_member = {
 				primary_title.tier >= tier_county
@@ -1375,18 +1617,21 @@ grand_consort_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = consort_county_family_raw_aptitude_value
+			value = 5
+			add = consort_county_bonus_raw_value
 			if = {
 				limit = {
 					employer = { can_have_four_consorts_trigger = yes }
 				}
-				multiply = 1.5
+				add = 5
 			}
-			max = 15
+			else = {
+				max = 10
+			}
 			desc = grand_consort_decent_family_description 
 		}
 	}
-	else_if = { # Other landed or administrative family (5 GC / 7.5 NC)
+	else_if = { # Barony / Landless estate families (5 GC / 10 NC)
 		limit = {
 			any_close_family_member = {
 				is_landed_or_landless_administrative = yes
@@ -1398,9 +1643,9 @@ grand_consort_status_aptitude_value = {
 				limit = {
 					employer = { can_have_four_consorts_trigger = yes }
 				}
-				multiply = 1.5
+				add = 5
 			}
-			desc = grand_consort_decent_family_description
+			desc = grand_consort_decent_family_description 
 		}
 	}
 
@@ -1440,7 +1685,6 @@ grand_consort_status_aptitude_value = {
 			any_child = {
 				even_if_dead = yes
 				is_child_of = root.employer
-				count >= 1
 			}
 		}
 		add = {
@@ -1476,8 +1720,7 @@ grand_consort_status_aptitude_value = {
 			desc = court_position_loved_consort
 		}
 	}
-
-	if = { #Unfavored consort
+	else_if = { #Unfavored consort
 		limit = {
 			OR = {
 				harem_politics_unfavored_consort_trigger = yes
@@ -1501,38 +1744,72 @@ grand_consort_status_aptitude_value = {
 			is_bastard_child_trigger = yes
 		}
 		add = {
-			value = -20
+			value = -15
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				multiply = 2
+			}
 			desc = court_position_low_birth_consort
 		}
 	}
 
-	add = grand_consort_beauty_aptitude_value
+	if = { #Beauty
+		limit = {
+			has_trait = beauty_good_3
+		}
+		add = { 
+			value = 30
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				add = 10
+			}
+			desc = court_position_beauty_good_3_trait
+		}
+	}
+	else_if = { #Beauty
+		limit = {
+			has_trait = beauty_good_2
+		}
+		add = { 
+			value = 20
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				add = 10
+			}
+			desc = court_position_beauty_good_2_trait
+		}
+	}
+	else_if = { #Beauty
+		limit = {
+			has_trait = beauty_good_1
+		}
+		add = { 
+			value = 10
+			if = {
+				limit = {
+					employer = { can_have_four_consorts_trigger = yes }
+				}
+				add = 10
+			}
+			desc = court_position_beauty_good_1_trait
+		}
+	}
 	add = consort_standard_intellect_aptitude_value
 	add = consort_generalist_skills_aptitude_value
 	add = consort_standard_virtues_and_sins_aptitude_value
 	add = consort_shared_aptitude_footer_value
-
-	# Rites of Zhou (+10)
-	if = {
-		limit = {
-			employer ?= {
-				any_character_artifact = {
-					is_equipped = yes
-					has_variable = rites_of_zhou
-				}
-				culture = { has_cultural_tradition = tradition_cosmic_order }
-			}
-		}
-		add = {
-			value = 10
-			desc = rites_of_zhou_improve_court_aptitude_desc
-		}
-	}
+	add = consort_rites_of_zhou_value
 }
 
-# Tier 2: Other 3 High Consorts (Pure, Virtuous, Worthy) Status Aptitude (Max 40 Lineage, Max 30 Children/Favor)
+# Tier 2: Other 3 High Consorts (Pure, Virtuous, Worthy) Status Aptitude (Max 50 Lineage, Max 30 Children/Favor)
 other_high_consorts_status_aptitude_value = {
-	if = { #Related to liege (40)
+	if = { #Related to liege (50)
 		limit = {
 			exists = employer
 			exists = employer.top_liege
@@ -1542,32 +1819,43 @@ other_high_consorts_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = 40
+			value = 50
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else_if = { #Related to dominant houses (25-35)
+	else_if = { # Empire-tier / Dominant houses (35-45)
 		limit = {
-			employer ?= {
-				government_has_mechanic = administrative
-				exists = house
-			}
-			house ?= {
-				this != root.employer.house
-				is_dominant_family = yes
-				any_house_member = {
-					top_liege ?= root.employer.top_liege
-					government_has_mechanic = administrative
+			OR = {
+				AND = {
+					employer ?= {
+						government_has_mechanic = administrative
+						exists = house
+					}
+					house ?= {
+						this != root.employer.house
+						is_dominant_family = yes
+						any_house_member = {
+							top_liege ?= root.employer.top_liege
+							government_has_mechanic = administrative
+						}
+					}
+				}
+				AND = {
+					exists = employer
+					any_close_family_member = {
+						primary_title.tier >= tier_empire
+						this != root.employer
+					}
 				}
 			}
 		}
-		add = { 
-			value = consort_dominant_house_raw_aptitude_value
-			add = 5
+		add = {
+			value = 35
+			add = consort_empire_dominant_bonus_raw_value
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else_if = { # Powerful families (20-40)
+	else_if = { # Kingdom / Powerful vassal / Councillor (25-35)
 		limit = {
 			exists = employer
 			any_close_family_member = {
@@ -1579,17 +1867,8 @@ other_high_consorts_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = consort_powerful_family_raw_aptitude_value
-			add = 5
-			if = {
-				limit = {
-					any_close_family_member = {
-						is_powerful_vassal_of = root.employer
-					}
-				}
-				add = 5
-			}
-			max = 40
+			value = 25
+			add = consort_kingdom_powerful_bonus_raw_value
 			desc = grand_consort_prominent_family_description
 		}
 	}
@@ -1601,12 +1880,12 @@ other_high_consorts_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = consort_duchy_family_raw_aptitude_value
-			add = 5
+			value = 15
+			add = consort_duchy_bonus_raw_value
 			desc = grand_consort_good_family_description 
 		}
 	}
-	else_if = { # County-tier families (10-20)
+	else_if = { # County-tier families (5-15)
 		limit = {
 			any_close_family_member = {
 				primary_title.tier >= tier_county
@@ -1614,12 +1893,12 @@ other_high_consorts_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = consort_county_family_raw_aptitude_value
-			add = 5
+			value = 5
+			add = consort_county_bonus_raw_value
 			desc = grand_consort_decent_family_description 
 		}
 	}
-	else_if = { # Other landed or administrative family (5)
+	else_if = { # Barony / Landless estate families (5)
 		limit = {
 			any_close_family_member = {
 				is_landed_or_landless_administrative = yes
@@ -1627,7 +1906,7 @@ other_high_consorts_status_aptitude_value = {
 		}
 		add = { 
 			value = 5
-			desc = grand_consort_decent_family_description
+			desc = grand_consort_decent_family_description 
 		}
 	}
 
@@ -1638,7 +1917,7 @@ other_high_consorts_status_aptitude_value = {
 			is_lowborn = yes
 		}
 		add = { 
-			value = -15
+			value = -20
 			desc = grand_consort_lowborn_description
 		}
 	}
@@ -1649,7 +1928,6 @@ other_high_consorts_status_aptitude_value = {
 			any_child = {
 				even_if_dead = yes
 				is_child_of = root.employer
-				count >= 1
 			}
 		}
 		add = {
@@ -1674,28 +1952,12 @@ other_high_consorts_status_aptitude_value = {
 
 	add = consort_standard_beauty_aptitude_value
 	add = consort_shared_aptitude_footer_value
-
-	# Rites of Zhou (+10)
-	if = {
-		limit = {
-			employer ?= {
-				any_character_artifact = {
-					is_equipped = yes
-					has_variable = rites_of_zhou
-				}
-				culture = { has_cultural_tradition = tradition_cosmic_order }
-			}
-		}
-		add = {
-			value = 10
-			desc = rites_of_zhou_improve_court_aptitude_desc
-		}
-	}
+	add = consort_rites_of_zhou_value
 }
 
 # Tier 3: Imperial Concubine Status Aptitude (Max 30 Lineage, Max 30 Children/Favor, +20 Rites of Zhou)
 imperial_concubine_status_aptitude_value = {
-	if = { #Related to liege (30)
+	if = { #Related to liege (40)
 		limit = {
 			exists = employer
 			exists = employer.top_liege
@@ -1705,31 +1967,43 @@ imperial_concubine_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = 30
+			value = 40
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else_if = { #Related to dominant houses (20-30)
+	else_if = { # Empire-tier / Dominant houses (25-35)
 		limit = {
-			employer ?= {
-				government_has_mechanic = administrative
-				exists = house
-			}
-			house ?= {
-				this != root.employer.house
-				is_dominant_family = yes
-				any_house_member = {
-					top_liege ?= root.employer.top_liege
-					government_has_mechanic = administrative
+			OR = {
+				AND = {
+					employer ?= {
+						government_has_mechanic = administrative
+						exists = house
+					}
+					house ?= {
+						this != root.employer.house
+						is_dominant_family = yes
+						any_house_member = {
+							top_liege ?= root.employer.top_liege
+							government_has_mechanic = administrative
+						}
+					}
+				}
+				AND = {
+					exists = employer
+					any_close_family_member = {
+						primary_title.tier >= tier_empire
+						this != root.employer
+					}
 				}
 			}
 		}
-		add = { 
-			value = consort_dominant_house_raw_aptitude_value
+		add = {
+			value = 25
+			add = consort_empire_dominant_bonus_raw_value
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else_if = { # Powerful families (15-30)
+	else_if = { # Kingdom / Powerful vassal / Councillor (15-25)
 		limit = {
 			exists = employer
 			any_close_family_member = {
@@ -1741,11 +2015,12 @@ imperial_concubine_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = consort_powerful_family_raw_aptitude_value
+			value = 15
+			add = consort_kingdom_powerful_bonus_raw_value
 			desc = grand_consort_prominent_family_description
 		}
 	}
-	else_if = { # Duchy-tier families (10-20)
+	else_if = { # Duchy-tier families (10-15)
 		limit = {
 			any_close_family_member = {
 				primary_title.tier >= tier_duchy
@@ -1753,11 +2028,13 @@ imperial_concubine_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = consort_duchy_family_raw_aptitude_value
+			value = 10
+			add = consort_duchy_bonus_raw_value
+			max = 15
 			desc = grand_consort_good_family_description 
 		}
 	}
-	else_if = { # County-tier families (5-15)
+	else_if = { # County-tier families (5-10)
 		limit = {
 			any_close_family_member = {
 				primary_title.tier >= tier_county
@@ -1765,7 +2042,9 @@ imperial_concubine_status_aptitude_value = {
 			}
 		}
 		add = { 
-			value = consort_county_family_raw_aptitude_value
+			value = 5
+			add = consort_county_bonus_raw_value
+			max = 10
 			desc = grand_consort_decent_family_description 
 		}
 	}
@@ -1775,7 +2054,7 @@ imperial_concubine_status_aptitude_value = {
 			is_lowborn = yes
 		}
 		add = { 
-			value = -5
+			value = -10
 			desc = grand_consort_lowborn_description
 		}
 	}
@@ -1786,7 +2065,6 @@ imperial_concubine_status_aptitude_value = {
 			any_child = {
 				even_if_dead = yes
 				is_child_of = root.employer
-				count >= 1
 			}
 		}
 		add = {

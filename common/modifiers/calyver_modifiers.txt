@@ -40,7 +40,7 @@
 # }
 
 ## Others ##
-unfilial_opinion_modifier = {
+unfilial_modifier = {
 	icon = social_negative
 	general_opinion = -10
 	zealot_opinion = -10

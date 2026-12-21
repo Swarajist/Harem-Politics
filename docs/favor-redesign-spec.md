@@ -873,6 +873,18 @@ Nothing can select it today; every table that depends on spending already has it
   gone; Shower with Gifts sits beside Boost Favor. The Adults tab says whether a grown child of the harem's sex lives
   in the household, and if not why (married, a concubine, at another court).
 
+## 22g. Upstream merge (calyver's main to 12f9fca1, 2026-12-21)
+
+- Taken whole: the ranked consort rework (Grand Consort shares the High Consort effects with `IS_GC`; new AI hiring
+  pyramid; family-status and rite virtue aptitude; appointment-event trigger), the Four Consorts Head order and
+  seniority membership tweaks, the marriage AI's reluctance to send parents and grandparents away, the reinstatement
+  rework, the decision AI tweaks, `unfilial_modifier`, the thankful-relative opinion at 3 years, game rule comments.
+- Not taken: the fixes to vanilla's Keeper of the Harem (our Harem Keeper replaced it).
+- Affinity doctrines taken, but set by religion alone (`calyver_set_rite_marriage_doctrines_effect`), not from the
+  consanguinity doctrine: Christianity and dualism strict; Tengri, Magyar and Siberian unrestricted; Shinto, Utaki and
+  Kamuy direct; every other faith vertical.
+- The character window override (`gui/window_character.gui`) and its loc are removed: the Harem window covers it.
+
 ---
 
 ## 23. Implementation notes
