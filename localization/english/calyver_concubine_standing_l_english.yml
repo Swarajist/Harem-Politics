@@ -46,7 +46,7 @@
  trait_hp_concubine_pilegesh: "Pilegesh"
  trait_hp_concubine_frilla: "Frilla"
  trait_hp_concubine_qie: "Qiè"
- trait_hp_concubine_dasi: "Unchdasi"
+ trait_hp_concubine_dasi: "Dāsī"
  trait_hp_concubine_kanizak: "Kanīzak"
  trait_hp_concubine_nalozhnitsa: "Nalozhnitsa"
  trait_hp_concubine_pallake: "Pallakē"
@@ -55,7 +55,7 @@
 
  trait_hp_concubine_elevated: "Elevated Concubine"
  trait_hp_concubine_umm_walad: "Umm Walad"
- trait_hp_concubine_paswan: "Paswān"
+ trait_hp_concubine_paswan: "Unchdāsī"
  trait_hp_concubine_elevated_desc: "This [concubine|E] has borne a recognized child, and is raised above the others. An Elevated concubine cannot be given away, and the concubinage ends only with the keeper's life."
  trait_hp_concubine_elevated_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] has borne a recognized child, and is raised above the other [concubines|E]. [ROOT.GetCharacter.GetSheHe|U] cannot be given away, and [ROOT.GetCharacter.GetHerHis] concubinage ends only with [ROOT.GetCharacter.GetHerHis] keeper's life."
 

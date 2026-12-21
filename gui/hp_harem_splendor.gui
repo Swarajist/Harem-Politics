@@ -215,30 +215,18 @@ types hp_harem_splendor_types {
 					size = { 500 100 }
 					allow_outside = yes
 
-					hbox = {
+					# The bar (vanilla's progressbar, as for legitimacy): splendor out of 100
+					progressbar_standard = {
 						position = { 10 40 }
 						size = { 480 20 }
+						min = 0
+						max = 100
+						value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )]"
 
-						hbox = {
-							visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') ), '(int32)0' )]"
-							layoutpolicy_horizontal = expanding
-							layoutpolicy_vertical = expanding
-							layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )]"
-
-							background = {
-								texture = "gfx/interface/progressbars/progress_standard.dds"
-							}
-						}
-
-						hbox = {
-							visible = "[GreaterThan_int32( Subtract_int32( '(int32)100', FixedPointToInt( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') ) ), '(int32)0' )]"
-							layoutpolicy_horizontal = expanding
-							layoutpolicy_vertical = expanding
-							layoutstretchfactor_horizontal = "[Subtract_int32( '(int32)100', FixedPointToInt( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') ) )]"
-
-							background = {
-								texture = "gfx/interface/progressbars/progress_black.dds"
-							}
+						blockoverride "progress_textures"
+						{
+							progresstexture = "gfx/interface/progressbars/progress_standard.dds"
+							noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 						}
 					}
 
