@@ -1,92 +1,68 @@
 ﻿######################################################
-################## HAREM SPLENDOR ####################
+###################### SPLENDOR ######################
 ######################################################
-# A compact Harem Splendor button for the Harem window's banner (hp_harem_banner in gui/harem_window.gui), modelled on
+# A compact Splendor button for the Harem window's banner (hp_harem_banner in gui/harem_window.gui), modelled on
 # vanilla's legitimacy button (gui/hud.gui, legitimacy_button) and its tooltip (legitimacy_hud_tooltip).
-# Splendor has no engine data: everything reads the script values in common/script_values/calyver_favor_pool_values.txt,
-#   calyver_harem_splendor_value (0-100), _target (where it drifts, a point a month), _expected (0-100) and
-#   _level_difference (tens above or below the expected, -5 to 5: the hp_harem_splendor_below_N / above_N modifiers).
+# Splendor has no engine data: everything reads script values (common/script_values/calyver_favor_pool_values.txt):
+#   calyver_harem_splendor_value (0-100), _target (where it drifts, a point a month),
+#   hp_splendor_level / hp_splendor_expected_level (0-7, from 0, 10, 20, 30, 45, 60, 75 and 90), and
+#   calyver_harem_splendor_level_difference (level less expected level, -5 to 5: hp_harem_splendor_below_N / above_N).
 #
 # ICON PLACEHOLDERS (vanilla textures standing in until the splendor icons are made):
-#   1. Button level icon: gfx/interface/icons/legitimacy_types/levels/_default.dds (a 350x70 strip, five 70x70 frames:
-#      2+ below expected, 1 below, as expected, 1 above, 2+ above)
+#   1. Button level icon: gfx/interface/icons/legitimacy_types/levels/_default.dds (a 350x70 strip of five 70x70 frames;
+#      a splendor strip would have eight, one per level 0-7)
 #   2. Track header flat icon: gfx/interface/icons/legitimacy_types/flat/_default.dds (80x80)
 #   3. Flat icon inside the expected pin on the track: the same flat legitimacy icon (in each level marker below)
 
 types hp_harem_splendor_types {
-	### The button: the level against what is expected, with the value under it. Hover for the tooltip.
-	type hp_harem_splendor_widget = widget {
-		size = { 52 72 }
+	### The button: the level icon in a ring showing the way to the next level. Hover for the tooltip.
+	type hp_harem_splendor_widget = button_normal {
+		name = "hp_harem_splendor_button"
+		size = { 48 48 }
 
-		button_normal = {
-			name = "hp_harem_splendor_button"
-			parentanchor = top|hcenter
-			size = { 48 48 }
+		using = tooltip_below
 
-			using = tooltip_below
-
-			tooltipwidget = {
-				hp_harem_splendor_tooltip = {}
-			}
-
-			icon = {
-				texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
-				size = { 100% 100% }
-			}
-
-			icon = {
-				name = "progress_frame"
-				texture = "gfx/interface/progressbars/action_progress_frame.dds"
-				size = { 100% 100% }
-			}
-
-			# ICON PLACEHOLDER 1: the legitimacy level strip
-			icon = {
-				parentanchor = vcenter
-				position = { 6 0 }
-				size = { 36 36 }
-				texture = "gfx/interface/icons/legitimacy_types/levels/_default.dds"
-				framesize = { 70 70 }
-				frame = "[Select_int32( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)-1' ), '(int32)1', Select_int32( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), '(int32)2', Select_int32( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), '(int32)3', Select_int32( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)1' ), '(int32)4', '(int32)5' ) ) ) )]"
-			}
-
-			# Splendor out of 100
-			progresspie = {
-				name = "progress"
-				size = { 42 42 }
-				parentanchor = center
-				texture = "gfx/interface/progressbars/action_progress_thin_blue.dds"
-				framesize = { 128 128 }
-				frame = 2
-				min = 0
-				max = 100
-				value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )]"
-
-				modify_texture = {
-					texture = "gfx/interface/colors/blue.dds"
-					blend_mode = normal
-				}
-			}
+		tooltipwidget = {
+			hp_harem_splendor_tooltip = {}
 		}
 
-		# The value: green above the expected level, red below
-		widget = {
-			parentanchor = bottom|hcenter
-			size = { 44 22 }
-			alwaystransparent = yes
+		icon = {
+			texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
+			size = { 100% 100% }
+		}
 
-			background = {
-				using = Background_Area_Dark
-				using = Mask_Rough_Edges
-				alpha = 0.85
-			}
+		icon = {
+			name = "progress_frame"
+			texture = "gfx/interface/progressbars/action_progress_frame.dds"
+			size = { 100% 100% }
+		}
 
-			text_single = {
-				parentanchor = center
-				text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_VALUE_ABOVE', SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_VALUE_BELOW', 'HP_SPLENDOR_WIDGET_VALUE_EXPECTED' ) )]"
-				using = Font_Size_Medium
-				align = center|nobaseline
-				alwaystransparent = yes
+		# ICON PLACEHOLDER 1. As vanilla's: frame = IntToFrameIndex( level ), with no clamping (vanilla's 6- and 8-level
+		# legitimacy types use five-frame strips too)
+		icon = {
+			parentanchor = vcenter
+			position = { 6 0 }
+			size = { 36 36 }
+			texture = "gfx/interface/icons/legitimacy_types/levels/_default.dds"
+			framesize = { 70 70 }
+			frame = "[IntToFrameIndex( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_splendor_level') ) )]"
+		}
+
+		# The way from this level's threshold to the next (to 100 at the top level)
+		progresspie = {
+			name = "progress"
+			size = { 42 42 }
+			parentanchor = center
+			texture = "gfx/interface/progressbars/action_progress_thin_blue.dds"
+			framesize = { 128 128 }
+			frame = 2
+			min = "[Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)7' ), '(CFixedPoint)90', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)6' ), '(CFixedPoint)75', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)5' ), '(CFixedPoint)60', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)4' ), '(CFixedPoint)45', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)3' ), '(CFixedPoint)30', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)2' ), '(CFixedPoint)20', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)1' ), '(CFixedPoint)10', '(CFixedPoint)0' ) ) ) ) ) ) )]"
+			max = "[Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)7' ), '(CFixedPoint)100', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)6' ), '(CFixedPoint)90', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)5' ), '(CFixedPoint)75', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)4' ), '(CFixedPoint)60', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)3' ), '(CFixedPoint)45', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)2' ), '(CFixedPoint)30', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)1' ), '(CFixedPoint)20', '(CFixedPoint)10' ) ) ) ) ) ) )]"
+			value = "[GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')]"
+
+			modify_texture = {
+				texture = "gfx/interface/colors/blue.dds"
+				blend_mode = normal
 			}
 		}
 	}
@@ -103,7 +79,7 @@ types hp_harem_splendor_types {
 
 		blockoverride "concept_link"
 		{
-			text = "[harem|E]"
+			text = "[harem_splendor|E]"
 		}
 
 		blockoverride "subheading"
@@ -113,7 +89,7 @@ types hp_harem_splendor_types {
 				autoresize = yes
 				fontsize_min = 14
 				using = Font_Size_Small
-				text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_SUB_ABOVE', SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_SUB_BELOW', 'HP_SPLENDOR_WIDGET_SUB_EXPECTED' ) )]"
+				text = "HP_SPLENDOR_WIDGET_SUBTITLE"
 				default_format = "#weak"
 				fonttintcolor = "[TooltipInfo.GetTintColor]"
 				max_width = 400
@@ -133,7 +109,7 @@ types hp_harem_splendor_types {
 
 					proportional_icon = {
 						size = { 100% 100% }
-						visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+						visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 						texture = "gfx/interface/window_legend_chronicle/expected_legitimacy_decoration.dds"
 
 						using = Mask_Rough_Edges
@@ -146,7 +122,7 @@ types hp_harem_splendor_types {
 
 					proportional_icon = {
 						size = { 100% 100% }
-						visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+						visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 						texture = "gfx/interface/window_legend_chronicle/under_expected_legitimacy_decoration.dds"
 
 						using = Mask_Rough_Edges
@@ -172,7 +148,7 @@ types hp_harem_splendor_types {
 
 					cooltip_paragraph = {
 						text = "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_EFFECTS_NONE', 'HP_SPLENDOR_WIDGET_EFFECTS' )]"
-						max_width = 480
+						max_width = 500
 					}
 					expand = {
 						layoutpolicy_horizontal = expanding
@@ -183,29 +159,18 @@ types hp_harem_splendor_types {
 					size = { 0 15 }
 				}
 
-				# The monthly drift (calyver_harem_splendor_drift_effect), then what the target is made of
+				# The monthly change (calyver_harem_splendor_drift_effect); what the target is made of on hover
 				hbox = {
 					layoutpolicy_horizontal = expanding
+					tooltip = "HP_SPLENDOR_WIDGET_TARGET"
+					using = tooltip_se
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						text = "[SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target') ), 'HP_SPLENDOR_WIDGET_DRIFT_UP', SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target') ), 'HP_SPLENDOR_WIDGET_DRIFT_DOWN', 'HP_SPLENDOR_WIDGET_DRIFT_STEADY' ) )]"
+						text = "[SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target') ), 'HP_SPLENDOR_WIDGET_MONTHLY_UP', SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target') ), 'HP_SPLENDOR_WIDGET_MONTHLY_DOWN', 'HP_SPLENDOR_WIDGET_MONTHLY_STEADY' ) )]"
 						align = nobaseline
-						fonttintcolor = "[TooltipInfo.GetTintColor]"
 					}
 					expand = {}
-				}
-
-				hbox = {
-					layoutpolicy_horizontal = expanding
-
-					cooltip_paragraph = {
-						text = "HP_SPLENDOR_WIDGET_TARGET"
-						max_width = 480
-					}
-					expand = {
-						layoutpolicy_horizontal = expanding
-					}
 				}
 
 				spacer = {
@@ -242,29 +207,44 @@ types hp_harem_splendor_types {
 					}
 				}
 
-				# The track: 0 to 100 on 480 pixels, a level marker every ten (the current one lit) and the pin under the
-				# expected ten. Markers sit at x = 10 + 48 per level; their centre lines up with the bar's (y 40).
+				# The track, after vanilla's (hbox_complex_bar_progress under hbox_complex_bar_levels): a 480x20 bar at
+				# y 40, filled to the splendor; the level markers above it, centred at y 25 (15 above the bar's top, as
+				# vanilla's markers sit 10 up from a bar 30 down a 50-high frame), at x = 10 + 4.8 x their threshold; the
+				# expected pin hanging below the bar under the expected level's marker.
 				widget = {
-					size = { 500 92 }
+					size = { 500 100 }
 					allow_outside = yes
 
-					progressbar_standard = {
-						position = { 10 32 }
-						size = { 480 16 }
-						min = 0
-						max = 100
-						value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )]"
+					hbox = {
+						position = { 10 40 }
+						size = { 480 20 }
 
-						blockoverride "progress_textures"
-						{
-							progresstexture = "gfx/interface/progressbars/progress_standard.dds"
-							noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
+						hbox = {
+							visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') ), '(int32)0' )]"
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )]"
+
+							background = {
+								texture = "gfx/interface/progressbars/progress_standard.dds"
+							}
+						}
+
+						hbox = {
+							visible = "[GreaterThan_int32( Subtract_int32( '(int32)100', FixedPointToInt( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') ) ), '(int32)0' )]"
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							layoutstretchfactor_horizontal = "[Subtract_int32( '(int32)100', FixedPointToInt( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') ) )]"
+
+							background = {
+								texture = "gfx/interface/progressbars/progress_black.dds"
+							}
 						}
 					}
 
-					# Level 0 (0-9)
+					# Level 0: from 0
 					widget_level_marker_no_anchor = {
-						position = { 10 20 }
+						position = { 10 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -272,21 +252,21 @@ types hp_harem_splendor_types {
 
 						blockoverride "marker_addon"
 						{
-							# The expected pin
+							# The expected pin, hanging below the bar
 							widget = {
 								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)10' )]"
+								position = { -20 50 }
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level'), '(CFixedPoint)0' )]"
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
 								}
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
@@ -297,13 +277,13 @@ types hp_harem_splendor_types {
 
 									icon_flat_standard_red = {
 										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 								}
@@ -312,12 +292,12 @@ types hp_harem_splendor_types {
 
 						blockoverride "visible_active"
 						{
-							visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)10' )]"
+							visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)0' )]"
 						}
 
 						blockoverride "visible_inactive"
 						{
-							visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)10' ) )]"
+							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)0' ) )]"
 						}
 
 						blockoverride "marker_text"
@@ -326,9 +306,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 1 (10-19)
+					# Level 1: from 10
 					widget_level_marker_no_anchor = {
-						position = { 58 20 }
+						position = { 58 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -336,21 +316,30 @@ types hp_harem_splendor_types {
 
 						blockoverride "marker_addon"
 						{
-							# The expected pin
+							# The threshold line, from the marker through the bar (as vanilla's)
+							icon = {
+								texture = "gfx/interface/colors/white.dds"
+								using = Mask_Rough_Edges
+								position = { -4 20 }
+								size = { 8 40 }
+								alpha = 0.4
+							}
+
+							# The expected pin, hanging below the bar
 							widget = {
 								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)10' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)20' ) )]"
+								position = { -20 50 }
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level'), '(CFixedPoint)1' )]"
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
 								}
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
@@ -361,13 +350,13 @@ types hp_harem_splendor_types {
 
 									icon_flat_standard_red = {
 										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 								}
@@ -376,12 +365,12 @@ types hp_harem_splendor_types {
 
 						blockoverride "visible_active"
 						{
-							visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)10' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)20' ) )]"
+							visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)1' )]"
 						}
 
 						blockoverride "visible_inactive"
 						{
-							visible = "[Not( And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)10' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)20' ) ) )]"
+							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)1' ) )]"
 						}
 
 						blockoverride "marker_text"
@@ -390,9 +379,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 2 (20-29)
+					# Level 2: from 20
 					widget_level_marker_no_anchor = {
-						position = { 106 20 }
+						position = { 106 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -400,21 +389,30 @@ types hp_harem_splendor_types {
 
 						blockoverride "marker_addon"
 						{
-							# The expected pin
+							# The threshold line, from the marker through the bar (as vanilla's)
+							icon = {
+								texture = "gfx/interface/colors/white.dds"
+								using = Mask_Rough_Edges
+								position = { -4 20 }
+								size = { 8 40 }
+								alpha = 0.4
+							}
+
+							# The expected pin, hanging below the bar
 							widget = {
 								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)20' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)30' ) )]"
+								position = { -20 50 }
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level'), '(CFixedPoint)2' )]"
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
 								}
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
@@ -425,13 +423,13 @@ types hp_harem_splendor_types {
 
 									icon_flat_standard_red = {
 										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 								}
@@ -440,12 +438,12 @@ types hp_harem_splendor_types {
 
 						blockoverride "visible_active"
 						{
-							visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)20' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)30' ) )]"
+							visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)2' )]"
 						}
 
 						blockoverride "visible_inactive"
 						{
-							visible = "[Not( And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)20' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)30' ) ) )]"
+							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)2' ) )]"
 						}
 
 						blockoverride "marker_text"
@@ -454,9 +452,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 3 (30-39)
+					# Level 3: from 30
 					widget_level_marker_no_anchor = {
-						position = { 154 20 }
+						position = { 154 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -464,21 +462,30 @@ types hp_harem_splendor_types {
 
 						blockoverride "marker_addon"
 						{
-							# The expected pin
+							# The threshold line, from the marker through the bar (as vanilla's)
+							icon = {
+								texture = "gfx/interface/colors/white.dds"
+								using = Mask_Rough_Edges
+								position = { -4 20 }
+								size = { 8 40 }
+								alpha = 0.4
+							}
+
+							# The expected pin, hanging below the bar
 							widget = {
 								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)30' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)40' ) )]"
+								position = { -20 50 }
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level'), '(CFixedPoint)3' )]"
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
 								}
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
@@ -489,13 +496,13 @@ types hp_harem_splendor_types {
 
 									icon_flat_standard_red = {
 										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 								}
@@ -504,12 +511,12 @@ types hp_harem_splendor_types {
 
 						blockoverride "visible_active"
 						{
-							visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)30' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)40' ) )]"
+							visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)3' )]"
 						}
 
 						blockoverride "visible_inactive"
 						{
-							visible = "[Not( And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)30' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)40' ) ) )]"
+							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)3' ) )]"
 						}
 
 						blockoverride "marker_text"
@@ -518,9 +525,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 4 (40-49)
+					# Level 4: from 45
 					widget_level_marker_no_anchor = {
-						position = { 202 20 }
+						position = { 226 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -528,21 +535,30 @@ types hp_harem_splendor_types {
 
 						blockoverride "marker_addon"
 						{
-							# The expected pin
+							# The threshold line, from the marker through the bar (as vanilla's)
+							icon = {
+								texture = "gfx/interface/colors/white.dds"
+								using = Mask_Rough_Edges
+								position = { -4 20 }
+								size = { 8 40 }
+								alpha = 0.4
+							}
+
+							# The expected pin, hanging below the bar
 							widget = {
 								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)40' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)50' ) )]"
+								position = { -20 50 }
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level'), '(CFixedPoint)4' )]"
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
 								}
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
@@ -553,13 +569,13 @@ types hp_harem_splendor_types {
 
 									icon_flat_standard_red = {
 										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 								}
@@ -568,12 +584,12 @@ types hp_harem_splendor_types {
 
 						blockoverride "visible_active"
 						{
-							visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)40' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)50' ) )]"
+							visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)4' )]"
 						}
 
 						blockoverride "visible_inactive"
 						{
-							visible = "[Not( And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)40' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)50' ) ) )]"
+							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)4' ) )]"
 						}
 
 						blockoverride "marker_text"
@@ -582,9 +598,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 5 (50-59)
+					# Level 5: from 60
 					widget_level_marker_no_anchor = {
-						position = { 250 20 }
+						position = { 298 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -592,21 +608,30 @@ types hp_harem_splendor_types {
 
 						blockoverride "marker_addon"
 						{
-							# The expected pin
+							# The threshold line, from the marker through the bar (as vanilla's)
+							icon = {
+								texture = "gfx/interface/colors/white.dds"
+								using = Mask_Rough_Edges
+								position = { -4 20 }
+								size = { 8 40 }
+								alpha = 0.4
+							}
+
+							# The expected pin, hanging below the bar
 							widget = {
 								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)50' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)60' ) )]"
+								position = { -20 50 }
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level'), '(CFixedPoint)5' )]"
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
 								}
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
@@ -617,13 +642,13 @@ types hp_harem_splendor_types {
 
 									icon_flat_standard_red = {
 										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 								}
@@ -632,12 +657,12 @@ types hp_harem_splendor_types {
 
 						blockoverride "visible_active"
 						{
-							visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)50' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)60' ) )]"
+							visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)5' )]"
 						}
 
 						blockoverride "visible_inactive"
 						{
-							visible = "[Not( And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)50' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)60' ) ) )]"
+							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)5' ) )]"
 						}
 
 						blockoverride "marker_text"
@@ -646,9 +671,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 6 (60-69)
+					# Level 6: from 75
 					widget_level_marker_no_anchor = {
-						position = { 298 20 }
+						position = { 370 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -656,21 +681,30 @@ types hp_harem_splendor_types {
 
 						blockoverride "marker_addon"
 						{
-							# The expected pin
+							# The threshold line, from the marker through the bar (as vanilla's)
+							icon = {
+								texture = "gfx/interface/colors/white.dds"
+								using = Mask_Rough_Edges
+								position = { -4 20 }
+								size = { 8 40 }
+								alpha = 0.4
+							}
+
+							# The expected pin, hanging below the bar
 							widget = {
 								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)60' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)70' ) )]"
+								position = { -20 50 }
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level'), '(CFixedPoint)6' )]"
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
 								}
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
@@ -681,13 +715,13 @@ types hp_harem_splendor_types {
 
 									icon_flat_standard_red = {
 										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 								}
@@ -696,12 +730,12 @@ types hp_harem_splendor_types {
 
 						blockoverride "visible_active"
 						{
-							visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)60' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)70' ) )]"
+							visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)6' )]"
 						}
 
 						blockoverride "visible_inactive"
 						{
-							visible = "[Not( And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)60' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)70' ) ) )]"
+							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)6' ) )]"
 						}
 
 						blockoverride "marker_text"
@@ -710,9 +744,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 7 (70-79)
+					# Level 7: from 90
 					widget_level_marker_no_anchor = {
-						position = { 346 20 }
+						position = { 442 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -720,21 +754,30 @@ types hp_harem_splendor_types {
 
 						blockoverride "marker_addon"
 						{
-							# The expected pin
+							# The threshold line, from the marker through the bar (as vanilla's)
+							icon = {
+								texture = "gfx/interface/colors/white.dds"
+								using = Mask_Rough_Edges
+								position = { -4 20 }
+								size = { 8 40 }
+								alpha = 0.4
+							}
+
+							# The expected pin, hanging below the bar
 							widget = {
 								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)70' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)80' ) )]"
+								position = { -20 50 }
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level'), '(CFixedPoint)7' )]"
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
 								}
 
 								icon = {
 									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
@@ -745,13 +788,13 @@ types hp_harem_splendor_types {
 
 									icon_flat_standard_red = {
 										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
+										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
 										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
 									}
 								}
@@ -760,12 +803,12 @@ types hp_harem_splendor_types {
 
 						blockoverride "visible_active"
 						{
-							visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)70' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)80' ) )]"
+							visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)7' )]"
 						}
 
 						blockoverride "visible_inactive"
 						{
-							visible = "[Not( And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)70' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)80' ) ) )]"
+							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)7' ) )]"
 						}
 
 						blockoverride "marker_text"
@@ -773,202 +816,6 @@ types hp_harem_splendor_types {
 							raw_text = "7"
 						}
 					}
-
-					# Level 8 (80-89)
-					widget_level_marker_no_anchor = {
-						position = { 394 20 }
-
-						blockoverride "highlight_size" { size = { 48 48 } }
-						blockoverride "marker_size" { size = { 34 34 } }
-						blockoverride "marker_size_inactive" { size = { 26 26 } }
-
-						blockoverride "marker_addon"
-						{
-							# The expected pin
-							widget = {
-								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)80' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)90' ) )]"
-
-								icon = {
-									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
-									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
-								}
-
-								icon = {
-									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
-									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
-								}
-
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
-								widget = {
-									parentanchor = center
-									size = { 22 22 }
-
-									icon_flat_standard_red = {
-										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
-									}
-
-									icon_flat_standard = {
-										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
-									}
-								}
-							}
-						}
-
-						blockoverride "visible_active"
-						{
-							visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)80' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)90' ) )]"
-						}
-
-						blockoverride "visible_inactive"
-						{
-							visible = "[Not( And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)80' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)90' ) ) )]"
-						}
-
-						blockoverride "marker_text"
-						{
-							raw_text = "8"
-						}
-					}
-
-					# Level 9 (90-99)
-					widget_level_marker_no_anchor = {
-						position = { 442 20 }
-
-						blockoverride "highlight_size" { size = { 48 48 } }
-						blockoverride "marker_size" { size = { 34 34 } }
-						blockoverride "marker_size_inactive" { size = { 26 26 } }
-
-						blockoverride "marker_addon"
-						{
-							# The expected pin
-							widget = {
-								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)90' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)100' ) )]"
-
-								icon = {
-									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
-									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
-								}
-
-								icon = {
-									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
-									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
-								}
-
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
-								widget = {
-									parentanchor = center
-									size = { 22 22 }
-
-									icon_flat_standard_red = {
-										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
-									}
-
-									icon_flat_standard = {
-										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
-									}
-								}
-							}
-						}
-
-						blockoverride "visible_active"
-						{
-							visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)90' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)100' ) )]"
-						}
-
-						blockoverride "visible_inactive"
-						{
-							visible = "[Not( And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)90' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)100' ) ) )]"
-						}
-
-						blockoverride "marker_text"
-						{
-							raw_text = "9"
-						}
-					}
-
-					# Level 10 (100+)
-					widget_level_marker_no_anchor = {
-						position = { 490 20 }
-
-						blockoverride "highlight_size" { size = { 48 48 } }
-						blockoverride "marker_size" { size = { 34 34 } }
-						blockoverride "marker_size_inactive" { size = { 26 26 } }
-
-						blockoverride "marker_addon"
-						{
-							# The expected pin
-							widget = {
-								size = { 40 40 }
-								position = { -20 24 }
-								visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)100' )]"
-
-								icon = {
-									size = { 100% 100% }
-									visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
-									texture = "gfx/interface/window_legend_chronicle/pin_expected_legitimacy.dds"
-								}
-
-								icon = {
-									size = { 100% 100% }
-									visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
-									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
-								}
-
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
-								widget = {
-									parentanchor = center
-									size = { 22 22 }
-
-									icon_flat_standard_red = {
-										size = { 100% 100% }
-										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
-									}
-
-									icon_flat_standard = {
-										size = { 100% 100% }
-										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
-									}
-								}
-							}
-						}
-
-						blockoverride "visible_active"
-						{
-							visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)100' )]"
-						}
-
-						blockoverride "visible_inactive"
-						{
-							visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), '(CFixedPoint)100' ) )]"
-						}
-
-						blockoverride "marker_text"
-						{
-							raw_text = "10"
-						}
-					}
-				}
-
-				spacer = {
-					size = { 0 10 }
 				}
 
 				hbox = {
@@ -980,11 +827,10 @@ types hp_harem_splendor_types {
 
 						cooltip_paragraph = {
 							text = "HP_SPLENDOR_WIDGET_EXPECTATIONS"
-							max_width = 480
 						}
 
 						cooltip_paragraph = {
-							visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' )]"
+							visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 							text = "HP_SPLENDOR_WIDGET_BELOW_EXPECTATIONS"
 						}
 					}

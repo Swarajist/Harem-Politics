@@ -433,18 +433,77 @@ calyver_harem_splendor_expected = {
 	max = 100
 	round = yes
 }
-# Root = a ruler. Levels of splendor (tens) above (positive) or below the expected, from -5 to 5
+# Root = a ruler. Splendor levels (hp_splendor_level) above (positive) or below the expected level, from -5 to 5
 calyver_harem_splendor_level_difference = {
-	value = calyver_harem_splendor_value
-	divide = 10
-	floor = yes
-	subtract = {
-		value = calyver_harem_splendor_expected
-		divide = 10
-		floor = yes
-	}
+	value = hp_splendor_level
+	subtract = hp_splendor_expected_level
 	min = -5
 	max = 5
+}
+# Splendor levels 0-7 (gui/hp_harem_splendor.gui), reached at 0, 10, 20, 30, 45, 60, 75, 90 splendor (names HP_SPLENDOR_LEVEL_N)
+# Root = a ruler. The level of their harem's splendor as it stands
+hp_splendor_level = {
+	value = 0
+	if = {
+		limit = { calyver_harem_splendor_value >= 90 }
+		value = 7
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_value >= 75 }
+		value = 6
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_value >= 60 }
+		value = 5
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_value >= 45 }
+		value = 4
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_value >= 30 }
+		value = 3
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_value >= 20 }
+		value = 2
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_value >= 10 }
+		value = 1
+	}
+}
+# Root = a ruler. The level their rank and realm expect (calyver_harem_splendor_expected)
+hp_splendor_expected_level = {
+	value = 0
+	if = {
+		limit = { calyver_harem_splendor_expected >= 90 }
+		value = 7
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_expected >= 75 }
+		value = 6
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_expected >= 60 }
+		value = 5
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_expected >= 45 }
+		value = 4
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_expected >= 30 }
+		value = 3
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_expected >= 20 }
+		value = 2
+	}
+	else_if = {
+		limit = { calyver_harem_splendor_expected >= 10 }
+		value = 1
+	}
 }
 
 ### The Harem window's tabs ###

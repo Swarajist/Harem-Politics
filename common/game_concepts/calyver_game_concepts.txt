@@ -88,3 +88,9 @@ horizontal_affinity = {
 	parent = affinity
 	texture = "gfx/interface/icons/event_types/type_family.dds"
 }
+# Harem Splendor (calyver_harem_splendor_value, gui/hp_harem_splendor.gui)
+harem_splendor = {
+	alias = { splendor }
+	parent = harem
+	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+}

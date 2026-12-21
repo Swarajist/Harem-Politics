@@ -92,3 +92,5 @@
  game_concept_vertical_affinity_desc: "The Vertical Affinity of a character includes their\n$BULLET_WITH_TAB$Aunts and uncles by marriage (an aunt's or uncle's [consorts|E])\n$BULLET_WITH_TAB$Nieces and nephews by marriage\n$BULLET_WITH_TAB$A [consort|E]'s aunts and uncles\n$BULLET_WITH_TAB$A consort's nieces and nephews\n$BULLET_WITH_TAB$Step-aunts and step-uncles\n$BULLET_WITH_TAB$Step-nieces and step-nephews"
  game_concept_horizontal_affinity: "Horizontal Affinity"
  game_concept_horizontal_affinity_desc: "The Horizontal Affinity of a character includes their\n$BULLET_WITH_TAB$Siblings-in-law (a [consort|E]'s siblings)\n$BULLET_WITH_TAB$Siblings' [consorts|E]\n$BULLET_WITH_TAB$Step-siblings"
+ game_concept_harem_splendor: "Splendor"
+ game_concept_harem_splendor_desc: "How grand a ruler's [harem|E] appears. Splendor drifts a point a month toward what the harem's size, the quality of its [consorts|E], its condition and its spending support, and is measured in levels from 0 to 7. A ruler's rank and realm lead people to expect a certain level: each level above it gives [prestige|E] and [court_grandeur|E], each level below takes them."

@@ -1,23 +1,27 @@
 ﻿l_english:
- ### Harem Splendor: the button in the Harem window's banner and its tooltip (gui/hp_harem_splendor.gui) ###
- HP_SPLENDOR_WIDGET_VALUE_ABOVE: "#P [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|0]#!"
- HP_SPLENDOR_WIDGET_VALUE_BELOW: "#N [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|0]#!"
- HP_SPLENDOR_WIDGET_VALUE_EXPECTED: "#high [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|0]#!"
-
- HP_SPLENDOR_WIDGET_TITLE: "Harem Splendor"
- HP_SPLENDOR_WIDGET_SUB_ABOVE: "Splendor level: #P [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference')|0] above expected#!"
- HP_SPLENDOR_WIDGET_SUB_BELOW: "Splendor level: #N [Multiply_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)-1' )|0] below expected#!"
- HP_SPLENDOR_WIDGET_SUB_EXPECTED: "Splendor level: as expected"
+ ### Splendor: the button in the Harem window's banner and its tooltip (gui/hp_harem_splendor.gui) ###
+ HP_SPLENDOR_WIDGET_TITLE: "[GetPlayer.Custom('hp_splendor_level_name')] [GetPlayer.MakeScope.ScriptValue('hp_splendor_level')|V0]/7"
+ HP_SPLENDOR_WIDGET_SUBTITLE: "[harem_splendor|E] Level at [GetPlayer.GetPrimaryTitle.GetTierAsNameNoTooltip] Rank"
 
  HP_SPLENDOR_WIDGET_EFFECTS: "#S Effects:#!\n$EFFECT_LIST_BULLET$ Monthly @prestige_icon! [prestige|E]: [Multiply_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0.2' )|+=1]\n$EFFECT_LIST_BULLET$ [court_grandeur|E] baseline: [Multiply_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)2' )|+=0]"
  HP_SPLENDOR_WIDGET_EFFECTS_NONE: "#S Effects:#!\nNone: your [harem|E] is as splendid as your rank and realm lead people to expect."
 
- HP_SPLENDOR_WIDGET_DRIFT_UP: "#P +1#! a month toward #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target')|0]#!"
- HP_SPLENDOR_WIDGET_DRIFT_DOWN: "#N -1#! a month toward #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target')|0]#!"
- HP_SPLENDOR_WIDGET_DRIFT_STEADY: "Steady at #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target')|0]#!"
- HP_SPLENDOR_WIDGET_TARGET: "$EFFECT_LIST_BULLET$Size: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_size')|0]#! / 40 (spouses, concubines and children)\n$EFFECT_LIST_BULLET$Quality: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_quality')|0]#! / 30 (the consorts' beauty, birth and education)\n$EFFECT_LIST_BULLET$Condition: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_condition')|0]#! / 30 (a Keeper of the Harem, and few consorts out of favor)\n$EFFECT_LIST_BULLET$Household spending: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_spending_push')|0]#! (None -10, Low 0, Medium +10, High +20)\n$EFFECT_LIST_BULLET$Unplaced [Concept('consort_favor','favor')|E]: #V +[GetPlayer.MakeScope.ScriptValue('hp_fav_surplus_splendor_push')|0]#! (a point for every 3 the pool could not share out, at most 10)\n$EFFECT_LIST_BULLET$Tolerated concubinage: #V +[GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_tolerated_bonus')|0]#! (+25% where the [faith|E] tolerates [concubines|E])"
+ HP_SPLENDOR_WIDGET_MONTHLY_UP: "#P +1#!/month"
+ HP_SPLENDOR_WIDGET_MONTHLY_DOWN: "#N -1#!/month"
+ HP_SPLENDOR_WIDGET_MONTHLY_STEADY: "0/month"
+ HP_SPLENDOR_WIDGET_TARGET: "[harem_splendor|E] moves a point a month toward #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target')|0]#!:\n$EFFECT_LIST_BULLET$Size: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_size')|0]#! / 40 (spouses, concubines and children)\n$EFFECT_LIST_BULLET$Quality: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_quality')|0]#! / 30 (the consorts' beauty, birth and education)\n$EFFECT_LIST_BULLET$Condition: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_condition')|0]#! / 30 (a Keeper of the Harem, and few consorts out of favor)\n$EFFECT_LIST_BULLET$Household spending: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_spending_push')|0]#! (None -10, Low 0, Medium +10, High +20)\n$EFFECT_LIST_BULLET$Unplaced [Concept('consort_favor','favor')|E]: #V +[GetPlayer.MakeScope.ScriptValue('hp_fav_surplus_splendor_push')|0]#! (a point for every 3 the pool could not share out, at most 10)\n$EFFECT_LIST_BULLET$Tolerated concubinage: #V +[GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_tolerated_bonus')|0]#! (+25% where the [faith|E] tolerates [concubines|E])"
 
  HP_SPLENDOR_WIDGET_TRACK_TITLE: "Splendor [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|V0]/100"
 
- HP_SPLENDOR_WIDGET_EXPECTATIONS: "#S Expected Splendor:#! #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0]#!\nWhat your rank and realm lead people to expect of your [harem|E], as for [court_grandeur|E]: a quarter of your realm's size, and 5 more for a duchy, 10 for a kingdom, 20 for an empire and 50 for a hegemony. Each full ten of splendor above the expected ten gives [prestige|E] and [court_grandeur|E]; each ten below takes them, up to five either way."
+ HP_SPLENDOR_WIDGET_EXPECTATIONS: "#S Your Expected [harem_splendor|E]:#!\n$BULLET$Rank and realm: [GetPlayer.Custom('hp_splendor_expected_level_name')|V] #weak ([GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level')|0]/7)#!"
  HP_SPLENDOR_WIDGET_BELOW_EXPECTATIONS: "@warning_icon! #X Below the Splendor expected of your rank#!"
+
+ ### Splendor levels (hp_splendor_level_name, hp_splendor_expected_level_name) ###
+ HP_SPLENDOR_LEVEL_0: "Squalid"
+ HP_SPLENDOR_LEVEL_1: "Meagre"
+ HP_SPLENDOR_LEVEL_2: "Modest"
+ HP_SPLENDOR_LEVEL_3: "Respectable"
+ HP_SPLENDOR_LEVEL_4: "Graceful"
+ HP_SPLENDOR_LEVEL_5: "Opulent"
+ HP_SPLENDOR_LEVEL_6: "Resplendent"
+ HP_SPLENDOR_LEVEL_7: "Legendary"
