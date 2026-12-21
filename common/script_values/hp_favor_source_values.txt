@@ -1289,7 +1289,7 @@ hp_kept_earned_from_bar_value = {
 	max = hp_fav_cap
 }
 ### Tolerated concubinage (hp_tolerated_concubines_refresh_effect) ###
-# Root = a character. Their number of concubines, at most 20, when their rite tolerates concubinage; else 0
+# Root = a character. Their number of concubines, at most 100, when their rite tolerates concubinage; else 0
 hp_tolerated_concubines_tier_value = {
 	value = 0
 	if = {
@@ -1300,7 +1300,7 @@ hp_tolerated_concubines_tier_value = {
 			add = 1
 		}
 	}
-	max = 20
+	max = 100
 }
 # Root = a ruler. How many concubines they want (the AI's measure): DESIRED_CONCUBINES_PER_TIER where the faith allows
 # them without restraint (a count 1, a duke 2, a king 4, an emperor 6, a hegemon 8), one fewer where it only tolerates
@@ -1317,7 +1317,7 @@ hp_desired_concubines_value = {
 	min = 0
 }
 ### Tolerated Polygamy (hp_tolerated_spouses_refresh_effect) ###
-# Root = a character. Their number of spouses less one, at most 20, when their rite tolerates polygamy; else 0
+# Root = a character. Their number of spouses less one, at most 99, when their rite tolerates polygamy; else 0
 hp_tolerated_spouses_tier_value = {
 	value = 0
 	if = {
@@ -1330,7 +1330,7 @@ hp_tolerated_spouses_tier_value = {
 		subtract = 1
 	}
 	min = 0
-	max = 20
+	max = 99
 }
 # Root = a ruler. How many spouses they want (the AI's measure): where the faith holds polygamy lawful a count 2, a duke 3,
 # a king 4, an emperor 6, a hegemon 8; where it only tolerates it a count 1, a duke 2, a king 3, an emperor 4, a hegemon 5,
@@ -1390,4 +1390,39 @@ hp_spouses_wanted_value = {
 	every_spouse = {
 		subtract = 1
 	}
+}
+# Root = a character. The spouses they fall short of vanilla's expectation for their rank (DESIRED_SPOUSES_PER_TIER: a
+# baron or count 1, a duke 2, a king 3, an emperor 4), only where the rite holds polygamy lawful (spouse_piety_loss) and
+# Dharmashastra does not let one spouse suffice; at most 4 (hp_too_few_spouses_refresh_effect)
+hp_too_few_spouses_value = {
+	value = 0
+	if = {
+		limit = {
+			is_ruler = yes
+			is_adult = yes
+			rite ?= { rite_has_parameter = spouse_piety_loss }
+			calyver_dharmashastra_spouses_enough_trigger = no
+		}
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			value = 4
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			value = 3
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			value = 2
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_barony }
+			value = 1
+		}
+		every_spouse = {
+			subtract = 1
+		}
+	}
+	min = 0
+	max = 4
 }

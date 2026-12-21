@@ -61,26 +61,6 @@ calyver_dharmashastra_update_effect = {
 	}
 	remove_variable = hp_dharmashastra_modifiers
 	if = {
-		limit = { calyver_dharmashastra_spouse_shortfall_value >= 1 }
-		if = {
-			limit = { calyver_dharmashastra_spouse_shortfall_value = 1 }
-			add_character_modifier = hp_dharmashastra_spouses_enough_1
-		}
-		else_if = {
-			limit = { calyver_dharmashastra_spouse_shortfall_value = 2 }
-			add_character_modifier = hp_dharmashastra_spouses_enough_2
-		}
-		else_if = {
-			limit = { calyver_dharmashastra_spouse_shortfall_value = 3 }
-			add_character_modifier = hp_dharmashastra_spouses_enough_3
-		}
-		else_if = {
-			limit = { calyver_dharmashastra_spouse_shortfall_value = 4 }
-			add_character_modifier = hp_dharmashastra_spouses_enough_4
-		}
-		set_variable = hp_dharmashastra_modifiers
-	}
-	if = {
 		limit = { calyver_dharmashastra_co_wives_value >= 1 }
 		if = {
 			limit = { calyver_dharmashastra_co_wives_value = 1 }

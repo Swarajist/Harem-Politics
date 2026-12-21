@@ -2,7 +2,8 @@
 # after vanilla's last one. Redefines vanilla 1.21.1's disciple_relation_icon and disciple_relation_icon_small (gui/shared/
 # portraits.gui): the first loaded definition of a type wins, and this file sorts before portraits.gui in the same
 # folder. Vanilla's icon is kept as it was, inside a flowcontainer with ours after it. The character window's relation
-# row reuses disciple_relation_icon with its own "icon_template", which our icons follow too.
+# row reuses disciple_relation_icon with its own "icon_template", which our icons follow too. All six share one icon,
+# vanilla's family teardrop in dark blue (hp_affinity_relation.dds).
 
 types hp_portrait_relation_types
 {
@@ -27,7 +28,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_step_parent"
 			datacontext = "[GetRelation( 'hp_step_parent' )]"
-			texture = "gfx/interface/icons/portraits/hp_step_family.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -38,7 +39,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_step_child"
 			datacontext = "[GetRelation( 'hp_step_child' )]"
-			texture = "gfx/interface/icons/portraits/hp_step_family.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -49,7 +50,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_parent_concubine"
 			datacontext = "[GetRelation( 'hp_parent_concubine' )]"
-			texture = "gfx/interface/icons/portraits/hp_parent_concubine.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -60,7 +61,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_keeper_child"
 			datacontext = "[GetRelation( 'hp_keeper_child' )]"
-			texture = "gfx/interface/icons/portraits/hp_parent_concubine.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -71,7 +72,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_concubine_in_law"
 			datacontext = "[GetRelation( 'hp_concubine_in_law' )]"
-			texture = "gfx/interface/icons/portraits/hp_concubine_in_law.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -82,7 +83,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_keeper_parent"
 			datacontext = "[GetRelation( 'hp_keeper_parent' )]"
-			texture = "gfx/interface/icons/portraits/hp_concubine_in_law.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -112,7 +113,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_step_parent"
 			datacontext = "[GetRelation( 'hp_step_parent' )]"
-			texture = "gfx/interface/icons/portraits/hp_step_family_small.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -123,7 +124,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_step_child"
 			datacontext = "[GetRelation( 'hp_step_child' )]"
-			texture = "gfx/interface/icons/portraits/hp_step_family_small.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -134,7 +135,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_parent_concubine"
 			datacontext = "[GetRelation( 'hp_parent_concubine' )]"
-			texture = "gfx/interface/icons/portraits/hp_parent_concubine_small.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -145,7 +146,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_keeper_child"
 			datacontext = "[GetRelation( 'hp_keeper_child' )]"
-			texture = "gfx/interface/icons/portraits/hp_parent_concubine_small.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -156,7 +157,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_concubine_in_law"
 			datacontext = "[GetRelation( 'hp_concubine_in_law' )]"
-			texture = "gfx/interface/icons/portraits/hp_concubine_in_law_small.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
 			frame = 1
 
 			block "icon_template" {
@@ -167,7 +168,7 @@ types hp_portrait_relation_types
 		icon = {
 			name = "hp_keeper_parent"
 			datacontext = "[GetRelation( 'hp_keeper_parent' )]"
-			texture = "gfx/interface/icons/portraits/hp_concubine_in_law_small.dds"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
 			frame = 1
 
 			block "icon_template" {

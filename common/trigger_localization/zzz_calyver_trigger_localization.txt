@@ -23,3 +23,16 @@ calyver_incompatible_mothers_elevated_concubines_0_trigger = {
 	global_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_CONCUBINES
 	third_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_CONCUBINES
 }
+# Harem Politics: Concubine Mothers that cannot go with a Non-Marital Children doctrine (both directions use the same text)
+calyver_incompatible_mothers_elevated_bastardry_legitimization_trigger = {
+	global_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_LEGITIMIZATION
+	third_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_LEGITIMIZATION
+}
+calyver_incompatible_mothers_elevated_bastardry_all_trigger = {
+	global_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_LEGITIMIZATION
+	third_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_LEGITIMIZATION
+}
+calyver_incompatible_mothers_elevated_gender_bastardry_all_trigger = {
+	global_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_GENDER_AND_NO_LEGITIMIZATION
+	third_not = HP_CANNOT_HAVE_ELEVATED_MOTHERS_GENDER_AND_NO_LEGITIMIZATION
+}

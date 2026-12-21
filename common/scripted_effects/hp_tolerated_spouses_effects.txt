@@ -1,8 +1,7 @@
 ﻿## Harem Politics: Tolerated Polygamy ##
 
-# Root = a character. Their tier of the Tolerated Polygamy penalty (hp_tolerated_spouses_N): their number of spouses
-# less one, at most 20, when their rite tolerates polygamy; nothing otherwise. Changed only when the tier does
-# (var:hp_tols_tier).
+# Root = a character. Their tier of the Tolerated Polygamy penalty (hp_tolerated_spouses_N): their number of spouses less one when their rite tolerates polygamy, at most 99; nothing
+# otherwise. Changed only when the tier does (var:hp_tols_tier).
 hp_tolerated_spouses_refresh_effect = {
 	save_temporary_scope_value_as = {
 		name = hp_tols_tier
@@ -108,94 +107,761 @@ hp_tolerated_spouses_refresh_effect = {
 				limit = { scope:hp_tols_tier = 20 }
 				add_character_modifier = hp_tolerated_spouses_20
 			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 21 }
+				add_character_modifier = hp_tolerated_spouses_21
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 22 }
+				add_character_modifier = hp_tolerated_spouses_22
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 23 }
+				add_character_modifier = hp_tolerated_spouses_23
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 24 }
+				add_character_modifier = hp_tolerated_spouses_24
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 25 }
+				add_character_modifier = hp_tolerated_spouses_25
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 26 }
+				add_character_modifier = hp_tolerated_spouses_26
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 27 }
+				add_character_modifier = hp_tolerated_spouses_27
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 28 }
+				add_character_modifier = hp_tolerated_spouses_28
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 29 }
+				add_character_modifier = hp_tolerated_spouses_29
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 30 }
+				add_character_modifier = hp_tolerated_spouses_30
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 31 }
+				add_character_modifier = hp_tolerated_spouses_31
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 32 }
+				add_character_modifier = hp_tolerated_spouses_32
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 33 }
+				add_character_modifier = hp_tolerated_spouses_33
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 34 }
+				add_character_modifier = hp_tolerated_spouses_34
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 35 }
+				add_character_modifier = hp_tolerated_spouses_35
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 36 }
+				add_character_modifier = hp_tolerated_spouses_36
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 37 }
+				add_character_modifier = hp_tolerated_spouses_37
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 38 }
+				add_character_modifier = hp_tolerated_spouses_38
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 39 }
+				add_character_modifier = hp_tolerated_spouses_39
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 40 }
+				add_character_modifier = hp_tolerated_spouses_40
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 41 }
+				add_character_modifier = hp_tolerated_spouses_41
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 42 }
+				add_character_modifier = hp_tolerated_spouses_42
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 43 }
+				add_character_modifier = hp_tolerated_spouses_43
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 44 }
+				add_character_modifier = hp_tolerated_spouses_44
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 45 }
+				add_character_modifier = hp_tolerated_spouses_45
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 46 }
+				add_character_modifier = hp_tolerated_spouses_46
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 47 }
+				add_character_modifier = hp_tolerated_spouses_47
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 48 }
+				add_character_modifier = hp_tolerated_spouses_48
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 49 }
+				add_character_modifier = hp_tolerated_spouses_49
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 50 }
+				add_character_modifier = hp_tolerated_spouses_50
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 51 }
+				add_character_modifier = hp_tolerated_spouses_51
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 52 }
+				add_character_modifier = hp_tolerated_spouses_52
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 53 }
+				add_character_modifier = hp_tolerated_spouses_53
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 54 }
+				add_character_modifier = hp_tolerated_spouses_54
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 55 }
+				add_character_modifier = hp_tolerated_spouses_55
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 56 }
+				add_character_modifier = hp_tolerated_spouses_56
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 57 }
+				add_character_modifier = hp_tolerated_spouses_57
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 58 }
+				add_character_modifier = hp_tolerated_spouses_58
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 59 }
+				add_character_modifier = hp_tolerated_spouses_59
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 60 }
+				add_character_modifier = hp_tolerated_spouses_60
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 61 }
+				add_character_modifier = hp_tolerated_spouses_61
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 62 }
+				add_character_modifier = hp_tolerated_spouses_62
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 63 }
+				add_character_modifier = hp_tolerated_spouses_63
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 64 }
+				add_character_modifier = hp_tolerated_spouses_64
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 65 }
+				add_character_modifier = hp_tolerated_spouses_65
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 66 }
+				add_character_modifier = hp_tolerated_spouses_66
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 67 }
+				add_character_modifier = hp_tolerated_spouses_67
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 68 }
+				add_character_modifier = hp_tolerated_spouses_68
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 69 }
+				add_character_modifier = hp_tolerated_spouses_69
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 70 }
+				add_character_modifier = hp_tolerated_spouses_70
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 71 }
+				add_character_modifier = hp_tolerated_spouses_71
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 72 }
+				add_character_modifier = hp_tolerated_spouses_72
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 73 }
+				add_character_modifier = hp_tolerated_spouses_73
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 74 }
+				add_character_modifier = hp_tolerated_spouses_74
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 75 }
+				add_character_modifier = hp_tolerated_spouses_75
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 76 }
+				add_character_modifier = hp_tolerated_spouses_76
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 77 }
+				add_character_modifier = hp_tolerated_spouses_77
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 78 }
+				add_character_modifier = hp_tolerated_spouses_78
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 79 }
+				add_character_modifier = hp_tolerated_spouses_79
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 80 }
+				add_character_modifier = hp_tolerated_spouses_80
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 81 }
+				add_character_modifier = hp_tolerated_spouses_81
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 82 }
+				add_character_modifier = hp_tolerated_spouses_82
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 83 }
+				add_character_modifier = hp_tolerated_spouses_83
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 84 }
+				add_character_modifier = hp_tolerated_spouses_84
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 85 }
+				add_character_modifier = hp_tolerated_spouses_85
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 86 }
+				add_character_modifier = hp_tolerated_spouses_86
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 87 }
+				add_character_modifier = hp_tolerated_spouses_87
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 88 }
+				add_character_modifier = hp_tolerated_spouses_88
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 89 }
+				add_character_modifier = hp_tolerated_spouses_89
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 90 }
+				add_character_modifier = hp_tolerated_spouses_90
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 91 }
+				add_character_modifier = hp_tolerated_spouses_91
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 92 }
+				add_character_modifier = hp_tolerated_spouses_92
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 93 }
+				add_character_modifier = hp_tolerated_spouses_93
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 94 }
+				add_character_modifier = hp_tolerated_spouses_94
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 95 }
+				add_character_modifier = hp_tolerated_spouses_95
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 96 }
+				add_character_modifier = hp_tolerated_spouses_96
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 97 }
+				add_character_modifier = hp_tolerated_spouses_97
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 98 }
+				add_character_modifier = hp_tolerated_spouses_98
+			}
+			else_if = {
+				limit = { scope:hp_tols_tier = 99 }
+				add_character_modifier = hp_tolerated_spouses_99
+			}
 		}
 	}
 }
 
-# Root = a character. Drops whichever Tolerated Polygamy tier they carry
+# Root = a character. Drops whichever Tolerated Polygamy tier they carry (var:hp_tols_tier names it)
 hp_tolerated_spouses_remove_effect = {
 	if = {
 		limit = { has_variable = hp_tols_tier }
+		if = {
+			limit = { var:hp_tols_tier = 1 }
+			remove_character_modifier = hp_tolerated_spouses_1
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 2 }
+			remove_character_modifier = hp_tolerated_spouses_2
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 3 }
+			remove_character_modifier = hp_tolerated_spouses_3
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 4 }
+			remove_character_modifier = hp_tolerated_spouses_4
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 5 }
+			remove_character_modifier = hp_tolerated_spouses_5
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 6 }
+			remove_character_modifier = hp_tolerated_spouses_6
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 7 }
+			remove_character_modifier = hp_tolerated_spouses_7
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 8 }
+			remove_character_modifier = hp_tolerated_spouses_8
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 9 }
+			remove_character_modifier = hp_tolerated_spouses_9
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 10 }
+			remove_character_modifier = hp_tolerated_spouses_10
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 11 }
+			remove_character_modifier = hp_tolerated_spouses_11
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 12 }
+			remove_character_modifier = hp_tolerated_spouses_12
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 13 }
+			remove_character_modifier = hp_tolerated_spouses_13
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 14 }
+			remove_character_modifier = hp_tolerated_spouses_14
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 15 }
+			remove_character_modifier = hp_tolerated_spouses_15
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 16 }
+			remove_character_modifier = hp_tolerated_spouses_16
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 17 }
+			remove_character_modifier = hp_tolerated_spouses_17
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 18 }
+			remove_character_modifier = hp_tolerated_spouses_18
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 19 }
+			remove_character_modifier = hp_tolerated_spouses_19
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 20 }
+			remove_character_modifier = hp_tolerated_spouses_20
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 21 }
+			remove_character_modifier = hp_tolerated_spouses_21
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 22 }
+			remove_character_modifier = hp_tolerated_spouses_22
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 23 }
+			remove_character_modifier = hp_tolerated_spouses_23
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 24 }
+			remove_character_modifier = hp_tolerated_spouses_24
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 25 }
+			remove_character_modifier = hp_tolerated_spouses_25
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 26 }
+			remove_character_modifier = hp_tolerated_spouses_26
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 27 }
+			remove_character_modifier = hp_tolerated_spouses_27
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 28 }
+			remove_character_modifier = hp_tolerated_spouses_28
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 29 }
+			remove_character_modifier = hp_tolerated_spouses_29
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 30 }
+			remove_character_modifier = hp_tolerated_spouses_30
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 31 }
+			remove_character_modifier = hp_tolerated_spouses_31
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 32 }
+			remove_character_modifier = hp_tolerated_spouses_32
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 33 }
+			remove_character_modifier = hp_tolerated_spouses_33
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 34 }
+			remove_character_modifier = hp_tolerated_spouses_34
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 35 }
+			remove_character_modifier = hp_tolerated_spouses_35
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 36 }
+			remove_character_modifier = hp_tolerated_spouses_36
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 37 }
+			remove_character_modifier = hp_tolerated_spouses_37
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 38 }
+			remove_character_modifier = hp_tolerated_spouses_38
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 39 }
+			remove_character_modifier = hp_tolerated_spouses_39
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 40 }
+			remove_character_modifier = hp_tolerated_spouses_40
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 41 }
+			remove_character_modifier = hp_tolerated_spouses_41
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 42 }
+			remove_character_modifier = hp_tolerated_spouses_42
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 43 }
+			remove_character_modifier = hp_tolerated_spouses_43
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 44 }
+			remove_character_modifier = hp_tolerated_spouses_44
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 45 }
+			remove_character_modifier = hp_tolerated_spouses_45
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 46 }
+			remove_character_modifier = hp_tolerated_spouses_46
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 47 }
+			remove_character_modifier = hp_tolerated_spouses_47
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 48 }
+			remove_character_modifier = hp_tolerated_spouses_48
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 49 }
+			remove_character_modifier = hp_tolerated_spouses_49
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 50 }
+			remove_character_modifier = hp_tolerated_spouses_50
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 51 }
+			remove_character_modifier = hp_tolerated_spouses_51
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 52 }
+			remove_character_modifier = hp_tolerated_spouses_52
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 53 }
+			remove_character_modifier = hp_tolerated_spouses_53
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 54 }
+			remove_character_modifier = hp_tolerated_spouses_54
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 55 }
+			remove_character_modifier = hp_tolerated_spouses_55
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 56 }
+			remove_character_modifier = hp_tolerated_spouses_56
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 57 }
+			remove_character_modifier = hp_tolerated_spouses_57
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 58 }
+			remove_character_modifier = hp_tolerated_spouses_58
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 59 }
+			remove_character_modifier = hp_tolerated_spouses_59
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 60 }
+			remove_character_modifier = hp_tolerated_spouses_60
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 61 }
+			remove_character_modifier = hp_tolerated_spouses_61
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 62 }
+			remove_character_modifier = hp_tolerated_spouses_62
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 63 }
+			remove_character_modifier = hp_tolerated_spouses_63
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 64 }
+			remove_character_modifier = hp_tolerated_spouses_64
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 65 }
+			remove_character_modifier = hp_tolerated_spouses_65
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 66 }
+			remove_character_modifier = hp_tolerated_spouses_66
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 67 }
+			remove_character_modifier = hp_tolerated_spouses_67
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 68 }
+			remove_character_modifier = hp_tolerated_spouses_68
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 69 }
+			remove_character_modifier = hp_tolerated_spouses_69
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 70 }
+			remove_character_modifier = hp_tolerated_spouses_70
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 71 }
+			remove_character_modifier = hp_tolerated_spouses_71
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 72 }
+			remove_character_modifier = hp_tolerated_spouses_72
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 73 }
+			remove_character_modifier = hp_tolerated_spouses_73
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 74 }
+			remove_character_modifier = hp_tolerated_spouses_74
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 75 }
+			remove_character_modifier = hp_tolerated_spouses_75
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 76 }
+			remove_character_modifier = hp_tolerated_spouses_76
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 77 }
+			remove_character_modifier = hp_tolerated_spouses_77
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 78 }
+			remove_character_modifier = hp_tolerated_spouses_78
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 79 }
+			remove_character_modifier = hp_tolerated_spouses_79
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 80 }
+			remove_character_modifier = hp_tolerated_spouses_80
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 81 }
+			remove_character_modifier = hp_tolerated_spouses_81
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 82 }
+			remove_character_modifier = hp_tolerated_spouses_82
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 83 }
+			remove_character_modifier = hp_tolerated_spouses_83
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 84 }
+			remove_character_modifier = hp_tolerated_spouses_84
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 85 }
+			remove_character_modifier = hp_tolerated_spouses_85
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 86 }
+			remove_character_modifier = hp_tolerated_spouses_86
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 87 }
+			remove_character_modifier = hp_tolerated_spouses_87
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 88 }
+			remove_character_modifier = hp_tolerated_spouses_88
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 89 }
+			remove_character_modifier = hp_tolerated_spouses_89
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 90 }
+			remove_character_modifier = hp_tolerated_spouses_90
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 91 }
+			remove_character_modifier = hp_tolerated_spouses_91
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 92 }
+			remove_character_modifier = hp_tolerated_spouses_92
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 93 }
+			remove_character_modifier = hp_tolerated_spouses_93
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 94 }
+			remove_character_modifier = hp_tolerated_spouses_94
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 95 }
+			remove_character_modifier = hp_tolerated_spouses_95
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 96 }
+			remove_character_modifier = hp_tolerated_spouses_96
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 97 }
+			remove_character_modifier = hp_tolerated_spouses_97
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 98 }
+			remove_character_modifier = hp_tolerated_spouses_98
+		}
+		else_if = {
+			limit = { var:hp_tols_tier = 99 }
+			remove_character_modifier = hp_tolerated_spouses_99
+		}
 		remove_variable = hp_tols_tier
 	}
+}
+# Root = a character. Sets their Too Few Spouses modifier (hp_too_few_spouses_N) from hp_too_few_spouses_value
+hp_too_few_spouses_refresh_effect = {
 	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_1 }
-		remove_character_modifier = hp_tolerated_spouses_1
+		limit = { has_character_modifier = hp_too_few_spouses_1 }
+		remove_character_modifier = hp_too_few_spouses_1
 	}
 	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_2 }
-		remove_character_modifier = hp_tolerated_spouses_2
+		limit = { has_character_modifier = hp_too_few_spouses_2 }
+		remove_character_modifier = hp_too_few_spouses_2
 	}
 	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_3 }
-		remove_character_modifier = hp_tolerated_spouses_3
+		limit = { has_character_modifier = hp_too_few_spouses_3 }
+		remove_character_modifier = hp_too_few_spouses_3
 	}
 	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_4 }
-		remove_character_modifier = hp_tolerated_spouses_4
+		limit = { has_character_modifier = hp_too_few_spouses_4 }
+		remove_character_modifier = hp_too_few_spouses_4
 	}
 	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_5 }
-		remove_character_modifier = hp_tolerated_spouses_5
+		limit = { hp_too_few_spouses_value = 1 }
+		add_character_modifier = hp_too_few_spouses_1
 	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_6 }
-		remove_character_modifier = hp_tolerated_spouses_6
+	else_if = {
+		limit = { hp_too_few_spouses_value = 2 }
+		add_character_modifier = hp_too_few_spouses_2
 	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_7 }
-		remove_character_modifier = hp_tolerated_spouses_7
+	else_if = {
+		limit = { hp_too_few_spouses_value = 3 }
+		add_character_modifier = hp_too_few_spouses_3
 	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_8 }
-		remove_character_modifier = hp_tolerated_spouses_8
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_9 }
-		remove_character_modifier = hp_tolerated_spouses_9
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_10 }
-		remove_character_modifier = hp_tolerated_spouses_10
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_11 }
-		remove_character_modifier = hp_tolerated_spouses_11
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_12 }
-		remove_character_modifier = hp_tolerated_spouses_12
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_13 }
-		remove_character_modifier = hp_tolerated_spouses_13
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_14 }
-		remove_character_modifier = hp_tolerated_spouses_14
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_15 }
-		remove_character_modifier = hp_tolerated_spouses_15
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_16 }
-		remove_character_modifier = hp_tolerated_spouses_16
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_17 }
-		remove_character_modifier = hp_tolerated_spouses_17
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_18 }
-		remove_character_modifier = hp_tolerated_spouses_18
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_19 }
-		remove_character_modifier = hp_tolerated_spouses_19
-	}
-	if = {
-		limit = { has_character_modifier = hp_tolerated_spouses_20 }
-		remove_character_modifier = hp_tolerated_spouses_20
+	else_if = {
+		limit = { hp_too_few_spouses_value = 4 }
+		add_character_modifier = hp_too_few_spouses_4
 	}
 }

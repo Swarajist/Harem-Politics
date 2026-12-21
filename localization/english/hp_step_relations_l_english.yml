@@ -5,7 +5,7 @@
  hp_step_child: "Step-child"
  hp_parent_concubine: "Parent's Concubine"
  hp_keeper_child: "Keeper's Child"
- hp_concubine_in_law: "Concubine-in-law"
+ hp_concubine_in_law: "Child's Concubine"
  hp_keeper_parent: "Keeper's Parent"
 
  hp_step_parent_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] step-parent, a spouse or former spouse of a parent"

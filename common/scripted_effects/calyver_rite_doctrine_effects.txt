@@ -203,18 +203,27 @@ calyver_set_rite_marriage_doctrines_effect = {
 		if = {
 			# Krishnaism: Krishna's eight chief queens, the Ashtabharya (calyver_rite_polygamy_by_religion_effect); his
 			# other wives too were married, not kept
-			limit = { this = rite:krishnaism }
+			limit = {
+				this = rite:krishnaism
+				NOT = { rite_has_doctrine = doctrine_concubines_0 }
+			}
 			change_rite_doctrine = doctrine_concubines_0
 		}
 		else_if = {
 			# Islam: four wives, and concubines without number in law
-			limit = { rite_faith.religion = religion:islam_religion }
+			limit = {
+				rite_faith.religion = religion:islam_religion
+				calyver_rite_concubines_unrestricted_trigger = no
+			}
 			calyver_rite_concubines_setting_effect = { KIND = unrestricted HOW = change_rite_doctrine }
 		}
 		else_if = {
 			# Jainism: the householder's vow of contentment with his own wives counts a kept woman or a courtesan
 			# as a transgression (Tattvartha Sutra 7.28)
-			limit = { rite_faith = faith:jain_faith }
+			limit = {
+				rite_faith = faith:jain_faith
+				NOT = { rite_has_doctrine = doctrine_concubines_0 }
+			}
 			change_rite_doctrine = doctrine_concubines_0
 		}
 	}

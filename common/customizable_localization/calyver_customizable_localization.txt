@@ -2198,7 +2198,7 @@ hp_primary_spouse_word = {
 	text = {
 		trigger = {
 			court_owner ?= { is_female = no }
-			court_owner ?= { religion = religion:zoroastrian_religion }
+			court_owner ?= { religion = religion:zoroastrianism_religion }
 		}
 		localization_key = HP_WORD_PRIMARY_ZOROASTRIAN
 	}
@@ -2236,7 +2236,7 @@ hp_secondary_spouse_word = {
 	text = {
 		trigger = {
 			court_owner ?= { is_female = no }
-			court_owner ?= { religion = religion:zoroastrian_religion }
+			court_owner ?= { religion = religion:zoroastrianism_religion }
 		}
 		localization_key = HP_WORD_SECONDARY_ZOROASTRIAN
 	}
@@ -2373,7 +2373,43 @@ hp_step_relation_to_player = {
 		localization_key = HP_REL_CONCUBINE_IN_LAW
 	}
 	text = {
-		localization_key = ""
+		localization_key = HP_REL_NONE
 		fallback = yes
+	}
+}
+# Root = the player. The concubine's pronoun by the player's rite: "he" where women rule (Female Dominated), "he or she"
+# where the genders are equal, else "she" (Concubine Mothers doctrine texts)
+hp_concubine_subject = {
+	type = character
+
+	text = {
+		trigger = { rite ?= { rite_has_doctrine = doctrine_gender_female_dominated } }
+		localization_key = HP_CONCUBINE_SUBJECT_HE
+	}
+	text = {
+		trigger = { rite ?= { rite_has_doctrine = doctrine_gender_equal } }
+		localization_key = HP_CONCUBINE_SUBJECT_EITHER
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_CONCUBINE_SUBJECT_SHE
+	}
+}
+# Root = the player. Who the Concubine Mothers doctrines raise, by the player's rite: Fathers where women rule, Parents
+# where the genders are equal, else Mothers
+hp_elevated_parents_word = {
+	type = character
+
+	text = {
+		trigger = { rite ?= { rite_has_doctrine = doctrine_gender_female_dominated } }
+		localization_key = HP_ELEVATED_FATHERS
+	}
+	text = {
+		trigger = { rite ?= { rite_has_doctrine = doctrine_gender_equal } }
+		localization_key = HP_ELEVATED_PARENTS
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_ELEVATED_MOTHERS
 	}
 }

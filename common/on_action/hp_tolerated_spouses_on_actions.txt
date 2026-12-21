@@ -1,4 +1,4 @@
-﻿## Harem Politics: Tolerated Polygamy, kept up to date ##
+﻿## Harem Politics: Tolerated Polygamy and Too Few Spouses, kept up to date ##
 
 # root = the major partner, scope:spouse = the minor partner
 on_marriage = {
@@ -12,7 +12,7 @@ on_divorce = {
 		hp_tolerated_spouses_marriage
 	}
 }
-# Once a year for every playable ruler who is married or carries a tier (a faith that changed, a spouse dead)
+# Once a year for every playable ruler (a faith that changed, a spouse dead, a new rank)
 yearly_playable_pulse = {
 	on_actions = {
 		hp_tolerated_spouses_yearly
@@ -22,19 +22,24 @@ yearly_playable_pulse = {
 hp_tolerated_spouses_marriage = {
 	effect = {
 		hp_tolerated_spouses_refresh_effect = yes
+		hp_too_few_spouses_refresh_effect = yes
 		scope:spouse ?= {
 			hp_tolerated_spouses_refresh_effect = yes
+			hp_too_few_spouses_refresh_effect = yes
 		}
 	}
 }
 hp_tolerated_spouses_yearly = {
-	trigger = {
-		OR = {
-			is_married = yes
-			has_variable = hp_tols_tier
-		}
-	}
 	effect = {
-		hp_tolerated_spouses_refresh_effect = yes
+		if = {
+			limit = {
+				OR = {
+					is_married = yes
+					has_variable = hp_tols_tier
+				}
+			}
+			hp_tolerated_spouses_refresh_effect = yes
+		}
+		hp_too_few_spouses_refresh_effect = yes
 	}
 }

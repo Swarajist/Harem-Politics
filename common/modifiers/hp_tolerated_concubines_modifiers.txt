@@ -1,7 +1,7 @@
 ﻿## Harem Politics: Tolerated concubinage (doctrine_concubines_tolerated*) ##
 # A keeper whose rite tolerates concubinage pays for every concubine: piety, more for each one (0.1 x n^1.5 a month),
-# and the regard of the clergy and of zealots (-3 each, at most -60) and of his spouses (-2 each, at most -30). Tier n is
-# his number of concubines, from 1 to 20 (hp_tolerated_concubines_refresh_effect).
+# and the regard of the clergy and of zealots (-3 each) and of his spouses (-2 each), without a cap. Tier n is his
+# number of concubines, from 1 to 100 (hp_tolerated_concubines_refresh_effect).
 hp_tolerated_concubines_1 = {
 	icon = piety_negative
 	monthly_piety = -0.10
@@ -112,33 +112,593 @@ hp_tolerated_concubines_16 = {
 	monthly_piety = -6.40
 	clergy_opinion = -48
 	zealot_opinion = -48
-	spouse_opinion = -30
+	spouse_opinion = -32
 }
 hp_tolerated_concubines_17 = {
 	icon = piety_negative
 	monthly_piety = -7.01
 	clergy_opinion = -51
 	zealot_opinion = -51
-	spouse_opinion = -30
+	spouse_opinion = -34
 }
 hp_tolerated_concubines_18 = {
 	icon = piety_negative
 	monthly_piety = -7.64
 	clergy_opinion = -54
 	zealot_opinion = -54
-	spouse_opinion = -30
+	spouse_opinion = -36
 }
 hp_tolerated_concubines_19 = {
 	icon = piety_negative
 	monthly_piety = -8.28
 	clergy_opinion = -57
 	zealot_opinion = -57
-	spouse_opinion = -30
+	spouse_opinion = -38
 }
 hp_tolerated_concubines_20 = {
 	icon = piety_negative
 	monthly_piety = -8.94
 	clergy_opinion = -60
 	zealot_opinion = -60
-	spouse_opinion = -30
+	spouse_opinion = -40
+}
+hp_tolerated_concubines_21 = {
+	icon = piety_negative
+	monthly_piety = -9.62
+	clergy_opinion = -63
+	zealot_opinion = -63
+	spouse_opinion = -42
+}
+hp_tolerated_concubines_22 = {
+	icon = piety_negative
+	monthly_piety = -10.32
+	clergy_opinion = -66
+	zealot_opinion = -66
+	spouse_opinion = -44
+}
+hp_tolerated_concubines_23 = {
+	icon = piety_negative
+	monthly_piety = -11.03
+	clergy_opinion = -69
+	zealot_opinion = -69
+	spouse_opinion = -46
+}
+hp_tolerated_concubines_24 = {
+	icon = piety_negative
+	monthly_piety = -11.76
+	clergy_opinion = -72
+	zealot_opinion = -72
+	spouse_opinion = -48
+}
+hp_tolerated_concubines_25 = {
+	icon = piety_negative
+	monthly_piety = -12.50
+	clergy_opinion = -75
+	zealot_opinion = -75
+	spouse_opinion = -50
+}
+hp_tolerated_concubines_26 = {
+	icon = piety_negative
+	monthly_piety = -13.26
+	clergy_opinion = -78
+	zealot_opinion = -78
+	spouse_opinion = -52
+}
+hp_tolerated_concubines_27 = {
+	icon = piety_negative
+	monthly_piety = -14.03
+	clergy_opinion = -81
+	zealot_opinion = -81
+	spouse_opinion = -54
+}
+hp_tolerated_concubines_28 = {
+	icon = piety_negative
+	monthly_piety = -14.82
+	clergy_opinion = -84
+	zealot_opinion = -84
+	spouse_opinion = -56
+}
+hp_tolerated_concubines_29 = {
+	icon = piety_negative
+	monthly_piety = -15.62
+	clergy_opinion = -87
+	zealot_opinion = -87
+	spouse_opinion = -58
+}
+hp_tolerated_concubines_30 = {
+	icon = piety_negative
+	monthly_piety = -16.43
+	clergy_opinion = -90
+	zealot_opinion = -90
+	spouse_opinion = -60
+}
+hp_tolerated_concubines_31 = {
+	icon = piety_negative
+	monthly_piety = -17.26
+	clergy_opinion = -93
+	zealot_opinion = -93
+	spouse_opinion = -62
+}
+hp_tolerated_concubines_32 = {
+	icon = piety_negative
+	monthly_piety = -18.10
+	clergy_opinion = -96
+	zealot_opinion = -96
+	spouse_opinion = -64
+}
+hp_tolerated_concubines_33 = {
+	icon = piety_negative
+	monthly_piety = -18.96
+	clergy_opinion = -99
+	zealot_opinion = -99
+	spouse_opinion = -66
+}
+hp_tolerated_concubines_34 = {
+	icon = piety_negative
+	monthly_piety = -19.83
+	clergy_opinion = -102
+	zealot_opinion = -102
+	spouse_opinion = -68
+}
+hp_tolerated_concubines_35 = {
+	icon = piety_negative
+	monthly_piety = -20.71
+	clergy_opinion = -105
+	zealot_opinion = -105
+	spouse_opinion = -70
+}
+hp_tolerated_concubines_36 = {
+	icon = piety_negative
+	monthly_piety = -21.60
+	clergy_opinion = -108
+	zealot_opinion = -108
+	spouse_opinion = -72
+}
+hp_tolerated_concubines_37 = {
+	icon = piety_negative
+	monthly_piety = -22.51
+	clergy_opinion = -111
+	zealot_opinion = -111
+	spouse_opinion = -74
+}
+hp_tolerated_concubines_38 = {
+	icon = piety_negative
+	monthly_piety = -23.42
+	clergy_opinion = -114
+	zealot_opinion = -114
+	spouse_opinion = -76
+}
+hp_tolerated_concubines_39 = {
+	icon = piety_negative
+	monthly_piety = -24.36
+	clergy_opinion = -117
+	zealot_opinion = -117
+	spouse_opinion = -78
+}
+hp_tolerated_concubines_40 = {
+	icon = piety_negative
+	monthly_piety = -25.30
+	clergy_opinion = -120
+	zealot_opinion = -120
+	spouse_opinion = -80
+}
+hp_tolerated_concubines_41 = {
+	icon = piety_negative
+	monthly_piety = -26.25
+	clergy_opinion = -123
+	zealot_opinion = -123
+	spouse_opinion = -82
+}
+hp_tolerated_concubines_42 = {
+	icon = piety_negative
+	monthly_piety = -27.22
+	clergy_opinion = -126
+	zealot_opinion = -126
+	spouse_opinion = -84
+}
+hp_tolerated_concubines_43 = {
+	icon = piety_negative
+	monthly_piety = -28.20
+	clergy_opinion = -129
+	zealot_opinion = -129
+	spouse_opinion = -86
+}
+hp_tolerated_concubines_44 = {
+	icon = piety_negative
+	monthly_piety = -29.19
+	clergy_opinion = -132
+	zealot_opinion = -132
+	spouse_opinion = -88
+}
+hp_tolerated_concubines_45 = {
+	icon = piety_negative
+	monthly_piety = -30.19
+	clergy_opinion = -135
+	zealot_opinion = -135
+	spouse_opinion = -90
+}
+hp_tolerated_concubines_46 = {
+	icon = piety_negative
+	monthly_piety = -31.20
+	clergy_opinion = -138
+	zealot_opinion = -138
+	spouse_opinion = -92
+}
+hp_tolerated_concubines_47 = {
+	icon = piety_negative
+	monthly_piety = -32.22
+	clergy_opinion = -141
+	zealot_opinion = -141
+	spouse_opinion = -94
+}
+hp_tolerated_concubines_48 = {
+	icon = piety_negative
+	monthly_piety = -33.26
+	clergy_opinion = -144
+	zealot_opinion = -144
+	spouse_opinion = -96
+}
+hp_tolerated_concubines_49 = {
+	icon = piety_negative
+	monthly_piety = -34.30
+	clergy_opinion = -147
+	zealot_opinion = -147
+	spouse_opinion = -98
+}
+hp_tolerated_concubines_50 = {
+	icon = piety_negative
+	monthly_piety = -35.36
+	clergy_opinion = -150
+	zealot_opinion = -150
+	spouse_opinion = -100
+}
+hp_tolerated_concubines_51 = {
+	icon = piety_negative
+	monthly_piety = -36.42
+	clergy_opinion = -153
+	zealot_opinion = -153
+	spouse_opinion = -102
+}
+hp_tolerated_concubines_52 = {
+	icon = piety_negative
+	monthly_piety = -37.50
+	clergy_opinion = -156
+	zealot_opinion = -156
+	spouse_opinion = -104
+}
+hp_tolerated_concubines_53 = {
+	icon = piety_negative
+	monthly_piety = -38.58
+	clergy_opinion = -159
+	zealot_opinion = -159
+	spouse_opinion = -106
+}
+hp_tolerated_concubines_54 = {
+	icon = piety_negative
+	monthly_piety = -39.68
+	clergy_opinion = -162
+	zealot_opinion = -162
+	spouse_opinion = -108
+}
+hp_tolerated_concubines_55 = {
+	icon = piety_negative
+	monthly_piety = -40.79
+	clergy_opinion = -165
+	zealot_opinion = -165
+	spouse_opinion = -110
+}
+hp_tolerated_concubines_56 = {
+	icon = piety_negative
+	monthly_piety = -41.91
+	clergy_opinion = -168
+	zealot_opinion = -168
+	spouse_opinion = -112
+}
+hp_tolerated_concubines_57 = {
+	icon = piety_negative
+	monthly_piety = -43.03
+	clergy_opinion = -171
+	zealot_opinion = -171
+	spouse_opinion = -114
+}
+hp_tolerated_concubines_58 = {
+	icon = piety_negative
+	monthly_piety = -44.17
+	clergy_opinion = -174
+	zealot_opinion = -174
+	spouse_opinion = -116
+}
+hp_tolerated_concubines_59 = {
+	icon = piety_negative
+	monthly_piety = -45.32
+	clergy_opinion = -177
+	zealot_opinion = -177
+	spouse_opinion = -118
+}
+hp_tolerated_concubines_60 = {
+	icon = piety_negative
+	monthly_piety = -46.48
+	clergy_opinion = -180
+	zealot_opinion = -180
+	spouse_opinion = -120
+}
+hp_tolerated_concubines_61 = {
+	icon = piety_negative
+	monthly_piety = -47.64
+	clergy_opinion = -183
+	zealot_opinion = -183
+	spouse_opinion = -122
+}
+hp_tolerated_concubines_62 = {
+	icon = piety_negative
+	monthly_piety = -48.82
+	clergy_opinion = -186
+	zealot_opinion = -186
+	spouse_opinion = -124
+}
+hp_tolerated_concubines_63 = {
+	icon = piety_negative
+	monthly_piety = -50.00
+	clergy_opinion = -189
+	zealot_opinion = -189
+	spouse_opinion = -126
+}
+hp_tolerated_concubines_64 = {
+	icon = piety_negative
+	monthly_piety = -51.20
+	clergy_opinion = -192
+	zealot_opinion = -192
+	spouse_opinion = -128
+}
+hp_tolerated_concubines_65 = {
+	icon = piety_negative
+	monthly_piety = -52.40
+	clergy_opinion = -195
+	zealot_opinion = -195
+	spouse_opinion = -130
+}
+hp_tolerated_concubines_66 = {
+	icon = piety_negative
+	monthly_piety = -53.62
+	clergy_opinion = -198
+	zealot_opinion = -198
+	spouse_opinion = -132
+}
+hp_tolerated_concubines_67 = {
+	icon = piety_negative
+	monthly_piety = -54.84
+	clergy_opinion = -201
+	zealot_opinion = -201
+	spouse_opinion = -134
+}
+hp_tolerated_concubines_68 = {
+	icon = piety_negative
+	monthly_piety = -56.07
+	clergy_opinion = -204
+	zealot_opinion = -204
+	spouse_opinion = -136
+}
+hp_tolerated_concubines_69 = {
+	icon = piety_negative
+	monthly_piety = -57.32
+	clergy_opinion = -207
+	zealot_opinion = -207
+	spouse_opinion = -138
+}
+hp_tolerated_concubines_70 = {
+	icon = piety_negative
+	monthly_piety = -58.57
+	clergy_opinion = -210
+	zealot_opinion = -210
+	spouse_opinion = -140
+}
+hp_tolerated_concubines_71 = {
+	icon = piety_negative
+	monthly_piety = -59.83
+	clergy_opinion = -213
+	zealot_opinion = -213
+	spouse_opinion = -142
+}
+hp_tolerated_concubines_72 = {
+	icon = piety_negative
+	monthly_piety = -61.09
+	clergy_opinion = -216
+	zealot_opinion = -216
+	spouse_opinion = -144
+}
+hp_tolerated_concubines_73 = {
+	icon = piety_negative
+	monthly_piety = -62.37
+	clergy_opinion = -219
+	zealot_opinion = -219
+	spouse_opinion = -146
+}
+hp_tolerated_concubines_74 = {
+	icon = piety_negative
+	monthly_piety = -63.66
+	clergy_opinion = -222
+	zealot_opinion = -222
+	spouse_opinion = -148
+}
+hp_tolerated_concubines_75 = {
+	icon = piety_negative
+	monthly_piety = -64.95
+	clergy_opinion = -225
+	zealot_opinion = -225
+	spouse_opinion = -150
+}
+hp_tolerated_concubines_76 = {
+	icon = piety_negative
+	monthly_piety = -66.26
+	clergy_opinion = -228
+	zealot_opinion = -228
+	spouse_opinion = -152
+}
+hp_tolerated_concubines_77 = {
+	icon = piety_negative
+	monthly_piety = -67.57
+	clergy_opinion = -231
+	zealot_opinion = -231
+	spouse_opinion = -154
+}
+hp_tolerated_concubines_78 = {
+	icon = piety_negative
+	monthly_piety = -68.89
+	clergy_opinion = -234
+	zealot_opinion = -234
+	spouse_opinion = -156
+}
+hp_tolerated_concubines_79 = {
+	icon = piety_negative
+	monthly_piety = -70.22
+	clergy_opinion = -237
+	zealot_opinion = -237
+	spouse_opinion = -158
+}
+hp_tolerated_concubines_80 = {
+	icon = piety_negative
+	monthly_piety = -71.55
+	clergy_opinion = -240
+	zealot_opinion = -240
+	spouse_opinion = -160
+}
+hp_tolerated_concubines_81 = {
+	icon = piety_negative
+	monthly_piety = -72.90
+	clergy_opinion = -243
+	zealot_opinion = -243
+	spouse_opinion = -162
+}
+hp_tolerated_concubines_82 = {
+	icon = piety_negative
+	monthly_piety = -74.25
+	clergy_opinion = -246
+	zealot_opinion = -246
+	spouse_opinion = -164
+}
+hp_tolerated_concubines_83 = {
+	icon = piety_negative
+	monthly_piety = -75.62
+	clergy_opinion = -249
+	zealot_opinion = -249
+	spouse_opinion = -166
+}
+hp_tolerated_concubines_84 = {
+	icon = piety_negative
+	monthly_piety = -76.99
+	clergy_opinion = -252
+	zealot_opinion = -252
+	spouse_opinion = -168
+}
+hp_tolerated_concubines_85 = {
+	icon = piety_negative
+	monthly_piety = -78.37
+	clergy_opinion = -255
+	zealot_opinion = -255
+	spouse_opinion = -170
+}
+hp_tolerated_concubines_86 = {
+	icon = piety_negative
+	monthly_piety = -79.75
+	clergy_opinion = -258
+	zealot_opinion = -258
+	spouse_opinion = -172
+}
+hp_tolerated_concubines_87 = {
+	icon = piety_negative
+	monthly_piety = -81.15
+	clergy_opinion = -261
+	zealot_opinion = -261
+	spouse_opinion = -174
+}
+hp_tolerated_concubines_88 = {
+	icon = piety_negative
+	monthly_piety = -82.55
+	clergy_opinion = -264
+	zealot_opinion = -264
+	spouse_opinion = -176
+}
+hp_tolerated_concubines_89 = {
+	icon = piety_negative
+	monthly_piety = -83.96
+	clergy_opinion = -267
+	zealot_opinion = -267
+	spouse_opinion = -178
+}
+hp_tolerated_concubines_90 = {
+	icon = piety_negative
+	monthly_piety = -85.38
+	clergy_opinion = -270
+	zealot_opinion = -270
+	spouse_opinion = -180
+}
+hp_tolerated_concubines_91 = {
+	icon = piety_negative
+	monthly_piety = -86.81
+	clergy_opinion = -273
+	zealot_opinion = -273
+	spouse_opinion = -182
+}
+hp_tolerated_concubines_92 = {
+	icon = piety_negative
+	monthly_piety = -88.24
+	clergy_opinion = -276
+	zealot_opinion = -276
+	spouse_opinion = -184
+}
+hp_tolerated_concubines_93 = {
+	icon = piety_negative
+	monthly_piety = -89.69
+	clergy_opinion = -279
+	zealot_opinion = -279
+	spouse_opinion = -186
+}
+hp_tolerated_concubines_94 = {
+	icon = piety_negative
+	monthly_piety = -91.14
+	clergy_opinion = -282
+	zealot_opinion = -282
+	spouse_opinion = -188
+}
+hp_tolerated_concubines_95 = {
+	icon = piety_negative
+	monthly_piety = -92.59
+	clergy_opinion = -285
+	zealot_opinion = -285
+	spouse_opinion = -190
+}
+hp_tolerated_concubines_96 = {
+	icon = piety_negative
+	monthly_piety = -94.06
+	clergy_opinion = -288
+	zealot_opinion = -288
+	spouse_opinion = -192
+}
+hp_tolerated_concubines_97 = {
+	icon = piety_negative
+	monthly_piety = -95.53
+	clergy_opinion = -291
+	zealot_opinion = -291
+	spouse_opinion = -194
+}
+hp_tolerated_concubines_98 = {
+	icon = piety_negative
+	monthly_piety = -97.02
+	clergy_opinion = -294
+	zealot_opinion = -294
+	spouse_opinion = -196
+}
+hp_tolerated_concubines_99 = {
+	icon = piety_negative
+	monthly_piety = -98.50
+	clergy_opinion = -297
+	zealot_opinion = -297
+	spouse_opinion = -198
+}
+hp_tolerated_concubines_100 = {
+	icon = piety_negative
+	monthly_piety = -100.00
+	clergy_opinion = -300
+	zealot_opinion = -300
+	spouse_opinion = -200
 }

@@ -185,6 +185,7 @@ doctrine_polygamy_tolerated = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
@@ -216,6 +217,7 @@ doctrine_polygamy_tolerated_25 = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
@@ -247,6 +249,7 @@ doctrine_polygamy_tolerated_50 = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
@@ -278,6 +281,7 @@ doctrine_polygamy_tolerated_100 = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
@@ -308,6 +312,7 @@ doctrine_polygamy_tolerated_islam = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
@@ -348,6 +353,7 @@ doctrine_polygamy_lawful = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
 		spouse_piety_loss
@@ -388,6 +394,7 @@ doctrine_polygamy_lawful_25 = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
 		spouse_piety_loss
@@ -428,6 +435,7 @@ doctrine_polygamy_lawful_50 = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
 		spouse_piety_loss
@@ -468,6 +476,7 @@ doctrine_polygamy_lawful_100 = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
 		spouse_piety_loss
@@ -507,6 +516,7 @@ doctrine_polygamy_lawful_islam = {
 		}
 	}
 	parameters = {
+		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
 		spouse_piety_loss
@@ -544,9 +554,9 @@ doctrine_polygamy_ashtabharya = {
 		}
 	}
 	parameters = {
+		hp_eight_spouses_only
 		allows_polygamy
 		hp_polygamy_lawful
-		hp_eight_spouses_only
 		spouse_piety_loss
 	}
 	special_parameters = {
@@ -1122,7 +1132,7 @@ doctrine_concubines_0 = {
 
 # Harem Politics: concubinage is forbidden, tolerated or unrestricted. No number caps it but the money a larger harem
 # costs; the cap game rule (hp_concubine_cap) only sets how far it can technically go. Under Tolerated every concubine
-# costs piety, more with each one, and the regard of the devout and of one's spouses (hp_tolerated_concubines_refresh_effect),
+# costs piety, more with each one, and the regard of the devout and of one's spouses, uncapped (hp_tolerated_concubines_refresh_effect),
 # but the harem gains splendor a quarter faster (calyver_harem_splendor_tolerated_bonus).
 doctrine_concubines_tolerated = {
 	is_shown = {
@@ -1145,6 +1155,7 @@ doctrine_concubines_tolerated = {
 		}
 	}
 	parameters = {
+		hp_allows_concubines_loc
 		allows_concubinage
 		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
@@ -1180,6 +1191,7 @@ doctrine_concubines_unrestricted = {
 		}
 	}
 	parameters = {
+		hp_allows_concubines_loc
 		doctrine_concubines_unrestricted
 		allows_concubinage
 	}
@@ -1209,6 +1221,7 @@ doctrine_concubines_tolerated_250 = {
 		}
 	}
 	parameters = {
+		hp_allows_concubines_loc
 		allows_concubinage
 		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
@@ -1244,6 +1257,7 @@ doctrine_concubines_unrestricted_250 = {
 		}
 	}
 	parameters = {
+		hp_allows_concubines_loc
 		doctrine_concubines_unrestricted
 		allows_concubinage
 	}
@@ -1273,6 +1287,7 @@ doctrine_concubines_tolerated_500 = {
 		}
 	}
 	parameters = {
+		hp_allows_concubines_loc
 		allows_concubinage
 		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
@@ -1308,6 +1323,7 @@ doctrine_concubines_unrestricted_500 = {
 		}
 	}
 	parameters = {
+		hp_allows_concubines_loc
 		doctrine_concubines_unrestricted
 		allows_concubinage
 	}
@@ -1337,6 +1353,7 @@ doctrine_concubines_tolerated_999 = {
 		}
 	}
 	parameters = {
+		hp_allows_concubines_loc
 		allows_concubinage
 		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
@@ -1372,6 +1389,7 @@ doctrine_concubines_unrestricted_999 = {
 		}
 	}
 	parameters = {
+		hp_allows_concubines_loc
 		doctrine_concubines_unrestricted
 		allows_concubinage
 	}
@@ -1936,26 +1954,6 @@ doctrine_concubine_mothers_not_elevated = {
 # Elevated only by a child of the gender the keeper's faith favors (either, where it holds the genders equal)
 doctrine_concubine_mothers_elevated_gender = {
 	doctrine_group_type = doctrine_concubine_mothers_type
-	name = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					exists = this
-					any_faith_rite = { rite_has_doctrine = doctrine_gender_female_dominated }
-					NOT = { any_faith_rite = { NOT = { rite_has_doctrine = doctrine_gender_female_dominated } } }
-				}
-				desc = doctrine_concubine_mothers_elevated_gender_fathers_name
-			}
-			triggered_desc = {
-				trigger = {
-					exists = this
-					any_faith_rite = { rite_has_doctrine = doctrine_gender_female_dominated }
-				}
-				desc = doctrine_concubine_mothers_elevated_gender_parents_name
-			}
-			desc = doctrine_concubine_mothers_elevated_gender_name
-		}
-	}
 	index = 1
 	divergence = 5
 
@@ -1972,10 +1970,15 @@ doctrine_concubine_mothers_elevated_gender = {
 			text = calyver_incompatible_mothers_elevated_gender_concubines_0_trigger
 			NOT = { doctrine:doctrine_concubines_0 = { is_in_list = selected_doctrines } }
 		}
+		custom_description = {
+			text = calyver_incompatible_mothers_elevated_gender_bastardry_all_trigger
+			NOT = { doctrine:doctrine_bastardry_all = { is_in_list = selected_doctrines } }
+		}
 	}
 
 	parameters = {
 		concubine_mothers_elevated_gender
+		hp_elevated_not_given_away
 		hp_set_aside_elevated_piety_cost
 		hp_elevated_marriage_cynical_lustful
 		hp_elevated_concubinage_cynical_lustful
@@ -1985,26 +1988,6 @@ doctrine_concubine_mothers_elevated_gender = {
 # Elevated by any child
 doctrine_concubine_mothers_elevated = {
 	doctrine_group_type = doctrine_concubine_mothers_type
-	name = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					exists = this
-					any_faith_rite = { rite_has_doctrine = doctrine_gender_female_dominated }
-					NOT = { any_faith_rite = { NOT = { rite_has_doctrine = doctrine_gender_female_dominated } } }
-				}
-				desc = doctrine_concubine_mothers_elevated_fathers_name
-			}
-			triggered_desc = {
-				trigger = {
-					exists = this
-					any_faith_rite = { rite_has_doctrine = doctrine_gender_female_dominated }
-				}
-				desc = doctrine_concubine_mothers_elevated_parents_name
-			}
-			desc = doctrine_concubine_mothers_elevated_name
-		}
-	}
 	index = 2
 	divergence = 10
 
@@ -2021,10 +2004,19 @@ doctrine_concubine_mothers_elevated = {
 			text = calyver_incompatible_mothers_elevated_concubines_0_trigger
 			NOT = { doctrine:doctrine_concubines_0 = { is_in_list = selected_doctrines } }
 		}
+		custom_description = {
+			text = calyver_incompatible_mothers_elevated_bastardry_legitimization_trigger
+			NOT = { doctrine:doctrine_bastardry_legitimization = { is_in_list = selected_doctrines } }
+		}
+		custom_description = {
+			text = calyver_incompatible_mothers_elevated_bastardry_all_trigger
+			NOT = { doctrine:doctrine_bastardry_all = { is_in_list = selected_doctrines } }
+		}
 	}
 
 	parameters = {
 		concubine_mothers_elevated
+		hp_elevated_not_given_away
 		hp_set_aside_elevated_piety_cost
 		hp_elevated_marriage_cynical_lustful
 		hp_elevated_concubinage_cynical_lustful

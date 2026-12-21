@@ -7,15 +7,17 @@
 
  #doctrine_parameter_number_of_consorts_0: "Rulers, regardless of [gender_law|E], are not allowed to take any [concubines|E]" 
  # Harem Politics: no faith caps concubines by number any more (hp_concubine_cap only bounds it)
- doctrine_parameter_number_of_consorts: "[rulers|E], if allowed by [gender_law|E], can have [concubines|E]"
+ doctrine_parameter_number_of_consorts: ""
+ doctrine_parameter_hp_allows_concubines_loc: "[rulers|E], if allowed by [gender_law|E], can have several [concubines|E]"
  doctrine_parameter_number_of_consorts_zero_loc: "Rulers, regardless of [gender_law|E], are not allowed to take any [concubines|E]"
 
  # Harem Politics: Tolerated and Lawful Polygamy (no number but hp_spouse_cap; Islam four, Ashtabharya eight)
- doctrine_spouse_parameter_multiple_spouses: "[rulers|E], if allowed by [gender_law|E], can have several [spouses|E]"
+ doctrine_spouse_parameter_multiple_spouses: ""
+ doctrine_parameter_hp_allows_polygamy_loc: "[rulers|E], if allowed by [gender_law|E], can have several [spouses|E]"
  doctrine_polygamy_tolerated_name: "Tolerated Polygamy"
  doctrine_polygamy_tolerated_desc: "Taking more than one [spouse|E] is not forbidden, but it is not admired either: the devout count each one past the first against a ruler, and more with every one."
- doctrine_parameter_doctrine_polygamy_tolerated: "Every [spouse|E] past the first costs monthly [piety|E], each one more than the last: #N -0.2#! for a second, #N -1.0#! for a fourth, #N -2.8#! for a sixth"
- doctrine_parameter_hp_polygamy_tolerated: "Every [spouse|E] past the first costs #N -5#! [opinion|E] with the clergy and zealots (at most #N -60#!) and #N -5#! with one's [spouses|E] (at most #N -50#!)"
+ doctrine_parameter_doctrine_polygamy_tolerated: "Every [spouse|E] past the first incurs a progressively higher monthly [piety|E] cost."
+ doctrine_parameter_hp_polygamy_tolerated: "Every [spouse|E] past the first costs [opinion|E] with the clergy, zealots and with one's [spouses|E]"
  doctrine_polygamy_lawful_name: "Lawful Polygamy"
  doctrine_polygamy_lawful_desc: "The law gives a ruler as many [spouses|E] as he can wed and keep, and the faithful think it no shame."
  doctrine_parameter_hp_polygamy_lawful: ""
@@ -114,8 +116,8 @@
  doctrine_concubines_tolerated_name: "Tolerated"
  doctrine_concubines_tolerated_desc: "Keeping [concubines|E] is not forbidden, but it is not admired either: the devout count each one against a ruler, and more with every one."
  doctrine_parameter_hp_concubines_tolerated_splendor: "#P +25%#! Harem Splendor gain"
- doctrine_parameter_doctrine_concubines_tolerated: "Every [concubine|E] costs monthly [piety|E], each one more than the last: #N -0.1#! for one, #N -0.8#! for four, #N -3.2#! for ten"
- doctrine_parameter_hp_concubines_tolerated: "Every [concubine|E] costs #N -3#! [opinion|E] with the clergy and zealots (at most #N -60#!) and #N -2#! with one's [spouses|E] (at most #N -30#!)"
+ doctrine_parameter_doctrine_concubines_tolerated: "Every [concubine|E] incurs a progressively higher monthly [piety|E] cost"
+ doctrine_parameter_hp_concubines_tolerated: "Every [concubine|E] costs [opinion|E] with the clergy, zealots and with one's [spouses|E]"
  doctrine_concubines_unrestricted_name: "Unrestricted"
  doctrine_concubines_unrestricted_desc: "A ruler may keep as many [concubines|E] as he can provide for."
  doctrine_parameter_doctrine_concubines_unrestricted: ""

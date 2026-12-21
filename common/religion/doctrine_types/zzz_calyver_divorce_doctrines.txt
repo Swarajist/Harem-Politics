@@ -1,7 +1,7 @@
 ﻿## Harem Politics: a former spouse as a concubine, by Divorce ##
 # Overrides two vanilla doctrines (20_doctrines.txt, 1.21.1) by key; each is vanilla plus one parameter.
-# Must be Approved and Always Allowed bar taking a former spouse back as a concubine (hp_no_former_spouse_concubinage,
-# calyver_kin_partner_allowed_trigger). The Side Chambers allow it (calyver_concubine_standing_doctrines.txt); Disallowed
+# Must be Approved and Always Allowed bar taking a former spouse back as a concubine (hp_no_former_spouse_concubinage
+# shows the rule that take_concubine_ex_spouse_faith in calyver_marriage_triggers.txt enforces). The Side Chambers allow it (calyver_concubine_standing_doctrines.txt); Disallowed
 # leaves no former spouses to take.
 # Overridden entries keep their vanilla place in the doctrine database, so the faith window order is unchanged.
 

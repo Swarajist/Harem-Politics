@@ -33,4 +33,7 @@ NCharacter = {
 	# Harem Politics: how many concubines an AI ruler wants where its faith allows them without restraint
 	# (Unrestricted), by tier from unlanded to hegemony; Tolerated wants one fewer (hp_desired_concubines_value)
 	DESIRED_CONCUBINES_PER_TIER = { 0 0 1 2 4 6 8 }
+	# Harem Politics: vanilla's Too Few Spouses piety is charged by script instead, only where the faith holds polygamy
+	# lawful (hp_too_few_spouses_refresh_effect), so Tolerated Polygamy never asks for more spouses
+	PIETY_LOSS_PER_MISSING_SPOUSE = 0
 }

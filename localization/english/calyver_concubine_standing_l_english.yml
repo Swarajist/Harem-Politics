@@ -15,7 +15,6 @@
  doctrine_divorce_side_chambers_name: "Always Allowed (Revocable)"
  doctrine_divorce_side_chambers_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. Divorce is always allowed, and a [spouse|E] who falls from favor may instead be set aside as a [concubine|E]."
  doctrine_parameter_hp_no_former_spouse_concubinage: "A former [spouse|E] cannot be made to serve as a [concubine|E]"
- hp_no_former_spouse_concubinage_tt: "Is not a former [spouse|E]: the [faith|E]'s Divorce doctrine lets only the Side Chambers take one back as a [concubine|E]"
  doctrine_parameter_divorce_side_chambers: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E]"
 
  ### Concubine Mothers ###
@@ -23,13 +22,14 @@
  doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station."
  doctrine_parameter_concubine_mothers_not_elevated: ""
 
- doctrine_concubine_mothers_elevated_gender_name: "Elevated Mothers (Favored Gender)"
- doctrine_concubine_mothers_elevated_gender_desc: "A [concubine|E] who bears her keeper a child of the favored gender is raised above the others, as the mother of a prince rose at the Ottoman and Chinese courts, where 'the mother is honored through her son'."
- doctrine_parameter_concubine_mothers_elevated_gender: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper who stands as a full heir and is of the gender the keeper's [faith|E] favors (either, if it holds them equal). An Elevated concubine cannot be given away"
+ doctrine_concubine_mothers_elevated_gender_name: "Elevated [GetPlayer.Custom('hp_elevated_parents_word')] (Favored)"
+ doctrine_concubine_mothers_elevated_gender_desc: "A [concubine|E] who bears a child of the favored gender is raised above the others."
+ doctrine_parameter_concubine_mothers_elevated_gender: "A [concubine|E] becomes #V Elevated#! once [GetPlayer.Custom('hp_concubine_subject')] has a child of favored gender who can inherit"
 
- doctrine_concubine_mothers_elevated_name: "Elevated Mothers (Any Child)"
- doctrine_concubine_mothers_elevated_desc: "A [concubine|E] who bears her keeper a recognized child is raised above the others, like the [Glossary('Umm Walad', 'UMM_WALAD_GLOSS')] of Islamic law, or the mother honored through her son at the Chinese court."
- doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once she has a child by her keeper, son or daughter, who stands as a full heir. An Elevated concubine cannot be given away"
+ doctrine_concubine_mothers_elevated_name: "Elevated [GetPlayer.Custom('hp_elevated_parents_word')] (Any)"
+ doctrine_concubine_mothers_elevated_desc: "A [concubine|E] who bears a recognized child is raised above the others."
+ doctrine_parameter_hp_elevated_not_given_away: "An Elevated [concubine|E] cannot be given away to another ruler"
+ doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once [GetPlayer.Custom('hp_concubine_subject')] has a child of any gender who can inherit"
  doctrine_parameter_hp_set_aside_elevated_piety_cost: "Setting aside an #V Elevated#! [concubine|E] costs [piety|E]"
 
  ### Consanguinity: a parent's partner ###
@@ -51,8 +51,8 @@
 
  trait_hp_concubine_elevated: "Elevated Concubine"
  trait_hp_concubine_umm_walad: "Umm Walad"
- trait_hp_concubine_elevated_desc: "This [concubine|E] has borne a recognized child, and is raised above the others. She cannot be given away, and her concubinage ends with her keeper's life."
- trait_hp_concubine_elevated_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] has borne a recognized child, and is raised above the other [concubines|E]. She cannot be given away, and her concubinage ends with her keeper's life."
+ trait_hp_concubine_elevated_desc: "This [concubine|E] has borne a recognized child, and is raised above the others. An Elevated concubine cannot be given away, and the concubinage ends only with the keeper's life."
+ trait_hp_concubine_elevated_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] has borne a recognized child, and is raised above the other [concubines|E]. [ROOT.GetCharacter.GetSheHe|U] cannot be given away, and [ROOT.GetCharacter.GetHerHis] concubinage ends only with [ROOT.GetCharacter.GetHerHis] keeper's life."
 
  trait_hp_child_of_concubine_legitimized: "Child of Concubine ([legitimized|E])"
  trait_hp_shu_child_legitimized: "Shu Child ([legitimized|E])"
@@ -75,8 +75,8 @@
 
  trait_hp_former_concubine_elevated: "Former Elevated Concubine"
  trait_hp_former_concubine_umm_walad: "Freed Umm Walad"
- trait_hp_former_concubine_elevated_desc: "This character was an Elevated [concubine|E], who bore her keeper a recognized child, as his concubine or later as his [spouse|E]. Where the [rite|E] honors mothers, anyone else who marries her or takes her as a concubine pays [piety|E] for it."
- trait_hp_former_concubine_elevated_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was an Elevated [concubine|E], who bore her keeper a recognized child, as his concubine or later as his [spouse|E]. Where the [rite|E] honors mothers, anyone else who marries her or takes her as a concubine pays [piety|E] for it."
+ trait_hp_former_concubine_elevated_desc: "This character was an Elevated [concubine|E], who bore the keeper a recognized child, as a concubine or later as a [spouse|E]."
+ trait_hp_former_concubine_elevated_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was an Elevated [concubine|E], who bore [ROOT.GetCharacter.GetHerHis] keeper a recognized child, as a concubine or later as a [spouse|E]."
 
  trait_hp_frillubarn: "Frillubarn"
 
@@ -88,7 +88,7 @@
  hp_concubine_elevated_message: "Concubine Elevated"
  hp_concubine_elevated_childbirth_message_desc: "[cs_concubine.GetShortUIName] has died giving birth to your healthy child, and is raised above your other [concubines|E] in death."
  hp_concubine_elevated_message_desc: "[cs_concubine.GetShortUIName] has borne you a recognized child, and is raised above your other [concubines|E]."
- hp_elevated_concubine_cannot_be_given_away: "Is not an #V Elevated#! [concubine|E]: a concubine who has borne her keeper a recognized child cannot be given away"
+ hp_elevated_concubine_cannot_be_given_away: "Is not an #V Elevated#! [concubine|E]: a concubine who has borne the keeper a recognized child cannot be given away"
  demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Always Allowed (Revocable)#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
  hp_event_concubine_taker_mourning: "Is not in mourning"
  hp_elevated_marriage_cynical_lustful_tt: "Is [GetTrait('cynical').GetName( GetPlayer )] or [GetTrait('lustful').GetName( GetPlayer )]: Elevated Mothers lets no one else marry another keeper's #V Elevated#! [concubine|E]"
@@ -99,6 +99,9 @@
  HP_CANNOT_HAVE_FAVORED_STANDING_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_bastardry_favored').GetBaseName] Non-Marital Children and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
  HP_CANNOT_HAVE_REVOCABLE_DIVORCE_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_divorce_side_chambers').GetBaseName] Divorce and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
  HP_CANNOT_HAVE_ELEVATED_MOTHERS_GENDER_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_concubine_mothers_elevated_gender').GetBaseName] Concubine Mothers and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
+ HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_LEGITIMIZATION: "A Faith cannot have both [GetDoctrineType('doctrine_concubine_mothers_elevated').GetBaseName] Concubine Mothers and [GetDoctrineType('doctrine_bastardry_legitimization').GetBaseName] Non-Marital Children"
+ HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_LEGITIMIZATION: "A Faith cannot have both [GetDoctrineType('doctrine_concubine_mothers_elevated').GetBaseName] Concubine Mothers and [GetDoctrineType('doctrine_bastardry_all').GetBaseName] Non-Marital Children"
+ HP_CANNOT_HAVE_ELEVATED_MOTHERS_GENDER_AND_NO_LEGITIMIZATION: "A Faith cannot have both [GetDoctrineType('doctrine_concubine_mothers_elevated_gender').GetBaseName] Concubine Mothers and [GetDoctrineType('doctrine_bastardry_all').GetBaseName] Non-Marital Children"
  HP_CANNOT_HAVE_ELEVATED_MOTHERS_AND_NO_CONCUBINES: "A Faith cannot have both [GetDoctrineType('doctrine_concubine_mothers_elevated').GetBaseName] Concubine Mothers and [GetDoctrineType('doctrine_concubines_0').GetBaseName] Concubinage"
  hp_concubine_cannot_hold_land: "Is not a [concubine|E]: a concubine cannot hold land"
  hp_auto_primary_spouse_message: "New Primary Spouse"
@@ -107,9 +110,11 @@
  hp_must_be_out_of_favor_to_part: "Is [unfavored|E] or [forgotten|E]: a [consort|E] in favor cannot be sent away"
  HP_HAREM_BUTTON_TT: "#T [GetPlayer.Custom('harem_uppercase_localization')]#!\nCheck the hierarchies in [GetPlayer.Custom('your_harem_lowercase_localization')], and visit [GetPlayer.Custom('your_consorts_localization')]."
  HP_HAREM_BUTTON_LOCKED_TT: "#T [GetPlayer.Custom('harem_uppercase_localization')]#!\n#N You have too few [consorts|E] at your court: you need at least 3#!"
- doctrine_concubine_mothers_elevated_gender_fathers_name: "Elevated Fathers (Favored Gender)"
- doctrine_concubine_mothers_elevated_gender_parents_name: "Elevated Parents (Favored Gender)"
- doctrine_concubine_mothers_elevated_fathers_name: "Elevated Fathers (Any Child)"
- doctrine_concubine_mothers_elevated_parents_name: "Elevated Parents (Any Child)"
  trait_hp_concubine_elevated_by_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] has borne a recognized child, and [ROOT.GetCharacter.MakeScope.Var('hp_elevated_by').GetCharacter.GetShortUIName] raised [ROOT.GetCharacter.GetHerHim] above the other [concubines|E]. [ROOT.GetCharacter.GetSheHe|U] cannot be given away, and [ROOT.GetCharacter.GetHerHis] concubinage ends with [ROOT.GetCharacter.GetHerHis] keeper's life."
- trait_hp_former_concubine_elevated_by_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was raised above the other [concubines|E] by [ROOT.GetCharacter.MakeScope.Var('hp_elevated_by').GetCharacter.GetShortUIName], having borne a recognized child. Where the [rite|E] honors mothers, anyone else who marries [ROOT.GetCharacter.GetHerHim] or takes [ROOT.GetCharacter.GetHerHim] as a concubine pays [piety|E] for it."
+ trait_hp_former_concubine_elevated_by_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] was raised above the other [concubines|E] by [ROOT.GetCharacter.MakeScope.Var('hp_elevated_by').GetCharacter.GetShortUIName], having borne a recognized child."
+ HP_CONCUBINE_SUBJECT_HE: "he"
+ HP_CONCUBINE_SUBJECT_EITHER: "he or she"
+ HP_CONCUBINE_SUBJECT_SHE: "she"
+ HP_ELEVATED_FATHERS: "Fathers"
+ HP_ELEVATED_PARENTS: "Parents"
+ HP_ELEVATED_MOTHERS: "Mothers"

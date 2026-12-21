@@ -30,6 +30,14 @@ on_concubinage = {
 	}
 }
 
+# Once a year for every playable ruler: a player's family is checked again (a save from before the relations,
+# or a link no hook caught)
+yearly_playable_pulse = {
+	on_actions = {
+		hp_step_relations_yearly
+	}
+}
+
 # root = the newborn, scope:mother, scope:father (family father), scope:real_father
 on_birth_child = {
 	on_actions = {
@@ -93,5 +101,13 @@ hp_step_relations_on_birth = {
 	}
 	effect = {
 		hp_step_relations_newborn_effect = yes
+	}
+}
+hp_step_relations_yearly = {
+	trigger = {
+		is_ai = no
+	}
+	effect = {
+		hp_step_relations_update_player_family_effect = yes
 	}
 }

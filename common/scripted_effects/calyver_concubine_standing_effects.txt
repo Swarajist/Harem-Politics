@@ -350,6 +350,10 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			limit = {
 				NOT = { rite_has_doctrine = doctrine_concubines_0 }
 				rite_faith.religion = religion:islam_religion
+				NOR = {
+					rite_has_doctrine = doctrine_bastardry_legitimization
+					rite_has_doctrine = doctrine_bastardry_all
+				}
 			}
 			add_rite_doctrine = doctrine_concubine_mothers_elevated
 		}
@@ -357,6 +361,7 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			# Elsewhere a concubine rose through a son (China: "the mother is honored through her son")
 			limit = {
 				NOT = { rite_has_doctrine = doctrine_concubines_0 }
+				NOT = { rite_has_doctrine = doctrine_bastardry_all }
 			}
 			add_rite_doctrine = doctrine_concubine_mothers_elevated_gender
 		}

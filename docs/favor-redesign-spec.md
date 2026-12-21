@@ -1,4 +1,4 @@
-# Harem Politics: favor and harem-children redesign (spec)
+﻿# Harem Politics: favor and harem-children redesign (spec)
 
 Status: agreed design, being built. Branch `favor-overhaul`. Last consolidated 2026-12-15 (build round).
 Numbers marked *(tune)* are starting values to check in simulation and play.
@@ -937,6 +937,14 @@ Nothing can select it today; every table that depends on spending already has it
 - **Removed:** the Consanguinity parent's-partner rule (Cynical/Lustful bullets); the Affinity doctrines cover it.
 - **Affinity names:** Strict / Vertical / Lineal Affinity Taboo, No Affinity Taboo (one name in list and tooltip).
 - **Step relations** use `special_guest` so a courtier shows as "Step-parent" rather than "Courtier and Step-parent".
+
+- **Follow-up (same day):** Tolerated opinion costs uncapped (tiers to 100 concubines / 99 extra spouses); the "can have
+  several" line is a parameter listed first so the costs come last. Vanilla's Too Few Spouses charge is off
+  (`PIETY_LOSS_PER_MISSING_SPOUSE = 0`); `hp_too_few_spouses_N` charges it only under Lawful Polygamy/Ashtabharya
+  (Dharmashastra with a spouse exempt), so Tolerated never asks for spouses. Concubine Mothers: Elevated (Any) excludes
+  Legitimization; both Elevated options exclude No Legitimization; "cannot be given away" is its own point (Offer
+  Concubine); Fathers/Mothers/Parents and he/she follow the player's rite. Step relations share a dark blue teardrop;
+  Concubine-in-law renamed Child's Concubine; player families are rechecked yearly.
 
 ---
 

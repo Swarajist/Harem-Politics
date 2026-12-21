@@ -184,23 +184,12 @@ calyver_is_others_elevated_concubine_for_trigger = {
 
 # Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them. $MODE$ = marriage or concubinage.
 # $CHARACTER$'s rite decides, each rule with its own doctrine parameter per MODE:
-#	A former spouse as a concubine: Divorce (zzz_calyver_divorce_doctrines.txt). Must be Approved and Always Allowed
-#		forbid it; the Side Chambers allow it.
 #	Another keeper's Elevated concubine: Concubine Mothers. Either Elevated Mothers allows it only to the Cynical or
 #		Lustful; No Elevation allows it.
 # The Cynical or Lustful lose piety experience for it on marriage or concubinage (calyver_kin_partner_devotion_charge_effect).
-# A parent's or child's partner is the Affinity doctrines' rule (calyver_affinity_doctrines.txt).
+# A parent's or child's partner is the Affinity doctrines' rule (calyver_affinity_doctrines.txt); a former spouse as a
+# concubine is Divorce's (take_concubine_ex_spouse_faith in calyver_marriage_triggers.txt).
 calyver_kin_partner_allowed_trigger = {
-	trigger_if = {
-		limit = {
-			$CHARACTER$.rite ?= { rite_has_parameter = hp_no_former_spouse_$MODE$ }
-			any_former_spouse = { this = $CHARACTER$ }
-		}
-		custom_tooltip = {
-			text = hp_no_former_spouse_$MODE$_tt
-			always = no
-		}
-	}
 	trigger_if = {
 		limit = {
 			calyver_is_others_elevated_concubine_for_trigger = { CHARACTER = $CHARACTER$ }
