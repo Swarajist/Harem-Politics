@@ -66,6 +66,165 @@ types hp_harem_splendor_types {
 		}
 	}
 
+	### The monthly breakdown, laid out as vanilla's value breakdown tooltip (gui/shared/value_breakdown.gui,
+	### widget_value_breakdown_tooltip) for monthly legitimacy: the total as its header, then a line per source
+	type hp_splendor_monthly_tooltip = widget {
+		alwaystransparent = no
+		using = DefaultTooltipBackground
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 20 10 }
+			margin_bottom = 17
+			spacing = 5
+
+			text_label_left = {
+				layoutpolicy_horizontal = expanding
+				text = "HP_SPL_BD_TITLE"
+				default_format = "#T"
+			}
+
+			# Size and condition: hover for its parts (hp_spl_harem_term's descs)
+			hp_splendor_breakdown_row = {
+				blockoverride "row_name" { text = "HP_SPL_BD_HAREM" }
+				blockoverride "row_value"
+				{
+					text = "HP_SPL_BD_HAREM_VALUE"
+					using = tooltip_below
+					tooltipwidget = {
+						widget_value_breakdown_tooltip = {
+							datacontext = "[GuiScope.SetRoot( GetPlayer.MakeScope ).GetScriptValueBreakdown( 'hp_spl_harem_term' )]"
+
+							blockoverride "header_text"
+							{
+								text = "HP_SPL_BD_HAREM"
+							}
+						}
+					}
+				}
+			}
+
+			# The legacy: hover for the kin, top earners first
+			hp_splendor_breakdown_row = {
+				blockoverride "row_name" { text = "HP_SPL_BD_LEGACY" }
+				blockoverride "row_value"
+				{
+					text = "HP_SPL_BD_LEGACY_VALUE"
+					using = tooltip_below
+					tooltipwidget = {
+						hp_splendor_legacy_tooltip = {}
+					}
+				}
+			}
+
+			hp_splendor_breakdown_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_tolerated_bonus'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_SPL_BD_TOLERATED" }
+				blockoverride "row_value" { text = "HP_SPL_BD_TOLERATED_VALUE" }
+			}
+
+			hp_splendor_breakdown_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_decay'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_SPL_BD_DECAY" }
+				blockoverride "row_value" { text = "HP_SPL_BD_DECAY_VALUE" }
+			}
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				margin_top = 4
+				text = "HP_SPL_BD_SETTLES"
+				default_format = "#weak"
+			}
+		}
+	}
+
+	# A line of the breakdown: its name, and its value at the right (as vanilla's value_breakdown item)
+	type hp_splendor_breakdown_row = hbox {
+		layoutpolicy_horizontal = expanding
+
+		text_multi = {
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			min_width = 180
+			max_width = 275
+			margin_right = 10
+			fonttintcolor = "[TooltipInfo.GetTintColor]"
+			block "row_name" {}
+		}
+
+		text_single = {
+			align = right
+			fonttintcolor = "[TooltipInfo.GetTintColor]"
+			block "row_value" {}
+		}
+	}
+
+	### The legacy's kin, as vanilla's Vassal Taxes breakdown: the ten who add most, top first (var list
+	### hp_spl_legacy_kin), the rest folded into one line
+	type hp_splendor_legacy_tooltip = widget {
+		alwaystransparent = no
+		using = DefaultTooltipBackground
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 20 10 }
+			margin_bottom = 17
+			spacing = 5
+
+			text_label_left = {
+				layoutpolicy_horizontal = expanding
+				text = "HP_SPL_BD_LEGACY"
+				default_format = "#T"
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 5
+				datamodel = "[GetPlayer.MakeScope.GetList('hp_spl_legacy_kin')]"
+
+				item = {
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						datacontext = "[Scope.GetCharacter]"
+						visible = "[GreaterThan_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'hp_kin', Character.MakeScope ).ScriptValue( 'hp_spl_legacy_kin_share' ), '(CFixedPoint)0' )]"
+
+						text_multi = {
+							layoutpolicy_horizontal = expanding
+							autoresize = yes
+							min_width = 180
+							max_width = 275
+							margin_right = 10
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+							text = "HP_SPL_KIN_NAME"
+						}
+
+						text_single = {
+							align = right
+							fonttintcolor = "[TooltipInfo.GetTintColor]"
+							text = "[GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'hp_kin', Character.MakeScope ).ScriptValue( 'hp_spl_legacy_kin_share' )|+=2]"
+						}
+					}
+				}
+			}
+
+			hp_splendor_breakdown_row = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_others_count'), '(CFixedPoint)0' )]"
+				blockoverride "row_name"
+				{
+					text = "HP_SPL_KIN_OTHERS"
+					default_format = "#weak"
+				}
+				blockoverride "row_value" { text = "HP_SPL_KIN_OTHERS_VALUE" }
+			}
+
+			text_single = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_kin_count'), '(CFixedPoint)0' )]"
+				text = "NONE"
+				default_format = "#weak"
+			}
+		}
+	}
+
 	### The tooltip, after legitimacy_hud_tooltip
 	type hp_harem_splendor_tooltip = object_tooltip_pop_out
 	{
@@ -158,33 +317,13 @@ types hp_harem_splendor_types {
 					size = { 0 15 }
 				}
 
-				# The net monthly change (hp_spl_monthly_change), its breakdown on hover in vanilla's value breakdown
-				# tooltip, as monthly legitimacy's: the harem and the legacy lines each open their parts in turn
+				# The net monthly change (hp_spl_monthly_change); hover for its breakdown (hp_splendor_monthly_tooltip)
 				hbox = {
-					datacontext = "[GuiScope.SetRoot( GetPlayer.MakeScope ).GetScriptValueBreakdown( 'hp_spl_monthly_change' )]"
 					layoutpolicy_horizontal = expanding
 					using = tooltip_se
 
-					tooltip_visible = "[ValueBreakdown.HasTooltip]"
 					tooltipwidget = {
-						widget_value_breakdown_tooltip = {
-							datacontext = "[GuiScope.SetRoot( GetPlayer.MakeScope ).GetScriptValueBreakdown( 'hp_spl_monthly_change' )]"
-
-							blockoverride "header_text"
-							{
-								text = "HP_SPL_BD_TITLE"
-							}
-
-							blockoverride "footer"
-							{
-								text_single = {
-									layoutpolicy_horizontal = expanding
-									margin_top = 6
-									text = "HP_SPL_BD_SETTLES"
-									default_format = "#weak"
-								}
-							}
-						}
+						hp_splendor_monthly_tooltip = {}
 					}
 
 					text_single = {
@@ -236,18 +375,114 @@ types hp_harem_splendor_types {
 					size = { 510 100 }
 					allow_outside = yes
 
-					# The bar (vanilla's progressbar, as for legitimacy): splendor out of 2000, the last threshold (full past it)
-					progressbar_standard = {
+					# The bar, splendor out of 2000 (the last threshold; full past it), as vanilla's court grandeur bar
+					# (window_court_amenities.gui) against its baseline: the expected Splendor. Under the standard fill
+					# (to whichever is lower), a red fill to the expected value when short of it, a green one to the
+					# current value when past it; a divider at the expected value, a glow at the current one.
+					widget = {
 						position = { 10 40 }
 						size = { 480 20 }
-						min = 0
-						max = 2000
-						value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )]"
+						tooltip = "HP_SPLENDOR_BAR_TT"
+						using = tooltip_se
 
-						blockoverride "progress_textures"
-						{
-							progresstexture = "gfx/interface/progressbars/progress_standard.dds"
-							noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
+						progressbar_standard = {
+							size = { 100% 100% }
+							min = 0
+							max = 2000
+							visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') )]"
+							value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') )]"
+
+							blockoverride "progress_textures"
+							{
+								progresstexture = "gfx/interface/progressbars/progress_grandeur_decrease.dds"
+								noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
+							}
+						}
+
+						progressbar_standard = {
+							size = { 100% 100% }
+							min = 0
+							max = 2000
+							visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') ) )]"
+							value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )]"
+
+							blockoverride "progress_textures"
+							{
+								progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
+								noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
+							}
+						}
+
+						progressbar_standard = {
+							size = { 100% 100% }
+							min = 0
+							max = 2000
+							value = "[FixedPointToFloat( Select_CFixedPoint( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') ), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') ) )]"
+
+							blockoverride "progress_textures"
+							{
+								progresstexture = "gfx/interface/progressbars/progress_standard.dds"
+								noprogresstexture = "gfx/interface/progressbars/blank.dds"
+							}
+						}
+
+						# The divider at the expected value
+						progressbar = {
+							size = { 100% 100% }
+							min = 0
+							max = 2000
+							value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') )]"
+							progresstexture = "gfx/interface/progressbars/blank.dds"
+							noprogresstexture = "gfx/interface/progressbars/blank.dds"
+							visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), '(CFixedPoint)2000' )]"
+
+							marker = {
+								name = "expected_value"
+								widget = {
+									icon = {
+										size = { 10 34 }
+										position = { -5 -7 }
+										texture = "gfx/interface/window_roco_grandeur/grandeur_bar_base_level.dds"
+									}
+								}
+							}
+						}
+
+						# The glow at the current value: blue at the expected value, green past it, red short of it
+						progressbar = {
+							size = { 100% 100% }
+							min = 0
+							max = 2000
+							value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )]"
+							progresstexture = "gfx/interface/progressbars/blank.dds"
+							noprogresstexture = "gfx/interface/progressbars/blank.dds"
+
+							marker = {
+								name = "current_value"
+								widget = {
+									icon = {
+										size = { 18 26 }
+										position = { -14 -3 }
+										texture = "gfx/interface/progressbars/progressbar_center_glow.dds"
+										color = { 0.80 0.96 0.82 0.9 }
+										visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') )]"
+									}
+									icon = {
+										size = { 18 26 }
+										position = { -14 -3 }
+										texture = "gfx/interface/progressbars/progressbar_center_glow.dds"
+										color = { 0.96 0.76 0.76 0.9 }
+										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') )]"
+									}
+									icon = {
+										size = { 18 26 }
+										position = { -14 -3 }
+										texture = "gfx/interface/progressbars/progressbar_center_glow.dds"
+										color = { 0.75 0.89 0.97 0.9 }
+										visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') )]"
+									}
+								}
+							}
 						}
 					}
 

@@ -962,7 +962,7 @@ Agreed with the user; built as the skeleton, tasks and positions to follow.
     education) + 0.5 per young child of the ruler at court. Condition (-1..1): average of consorts (Beloved 1, Favored
     0.8, Neutral 0.4, Unfavored -0.5, Forgotten -1) and those children (care: Harsh -0.6, Hardship -0.3, Ordinary 0.3,
     Pampered 0.6, Over-pampered 0.5). A large harem neglected loses in proportion to its size.
-  - **Legacy term:** descendants (children full, grandchildren 1/2, further 1/4), siblings and step-siblings. Harem-sex
+  - **Legacy term:** children (full), grandchildren (1/2), siblings and step-siblings. Harem-sex
     kin: the higher of their own standing and their spouse's; other-sex kin: their own. Standing: baron 0.5, count 1,
     duke 2, king 4, emperor 6, hegemon 8; a landless noble 0.3 per rank of their domicile (main building 1-6).
   - Household spending, the Keeper of the Harem and unplaced favor are no longer factors.
@@ -973,11 +973,15 @@ Agreed with the user; built as the skeleton, tasks and positions to follow.
 - **To come:** council-like tasks for the Head of the Harem and the Harem Keeper (one active each, the first of each
   available from the start: the Keeper's is the income/spending task, the Head's another), one new per level; the
   Master of Entertainments court position (level 6). Other positions undecided. Authority to be revisited.
-- **Widget (2026-12-21).** The monthly change opens vanilla's value breakdown (GetScriptValueBreakdown on
-  hp_spl_monthly_change, whose descs make the lines): "From size and condition" and "From legacy", each opening its
-  parts (consorts by favor and children by care, each part = its members' scores x the average worth, so they sum to
-  size x condition; kin by relation), then Tolerated Concubinage and Decay. No formulas shown. The level markers on the
-  track have tooltips as vanilla's (level, threshold, its effects against the expected level).
+- **Widget (2026-12-21).** The monthly change opens a breakdown laid out as vanilla's monthly legitimacy (the total as
+  header, a line per source with the Splendor icon): "From size and condition" and "From legacy" have underlined
+  values that open their own. Size and condition: vanilla's value breakdown of hp_spl_harem_term, whose descs name the
+  parts (consorts by favor and children by care, each = its members' scores x the average worth, so they sum to size x
+  condition). Legacy: as vanilla's Vassal Taxes, the ten kin who add most, top first (var list hp_spl_legacy_kin,
+  refreshed monthly and when the Harem window opens), the rest as "Other Kin (n)". No formulas shown. (The engine's
+  breakdown shows one layer only: nested descs are not listed, hence the hand-built tooltip.) The level markers have
+  tooltips as vanilla's. The bar colours the stretch to the expected Splendor as vanilla's court grandeur bar does its
+  baseline: red short of it, green past it, a divider at the expected value and a glow at the current one.
 - **Icons:** gfx/interface/icons/hp_splendor (eight-frame level strip, flat, text icon @hp_splendor_icon!) and
   modifiers/hp_splendor_{positive,negative,mixed}, built from the user's peony sheet by
   ck3tools/hp_icons/build_splendor_icons.py (interior lines traced in seams_traced.py).

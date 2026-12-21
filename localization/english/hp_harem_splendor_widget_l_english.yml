@@ -8,7 +8,7 @@
 
  HP_SPLENDOR_WIDGET_MONTHLY: "@hp_splendor_icon! #underline [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+=1]/month#!"
 
- HP_SPL_BD_TITLE: "Monthly Splendor"
+ HP_SPL_BD_TITLE: "#underline [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+=1]#!/month"
  HP_SPL_BD_SETTLES: "Settles near [GetPlayer.MakeScope.ScriptValue('hp_spl_equilibrium')|0] Splendor"
 
  ### Splendor's track: each level marker's tooltip, after vanilla's LEGITIMACY_TRACK_TOOLTIP ###
@@ -30,6 +30,10 @@
  HP_SPLENDOR_TRACK_EFFECTS_7: "#S Effects:#!\n$EFFECT_LIST_BULLET$ Monthly @prestige_icon! [prestige|E]: [Multiply_CFixedPoint( Select_CFixedPoint( LessThan_CFixedPoint( Subtract_CFixedPoint( '(CFixedPoint)7', GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ), '(CFixedPoint)-5' ), '(CFixedPoint)-5', Subtract_CFixedPoint( '(CFixedPoint)7', GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) ), '(CFixedPoint)0.2' )|+=1]\n$EFFECT_LIST_BULLET$ [court_grandeur|E] baseline: [Multiply_CFixedPoint( Select_CFixedPoint( LessThan_CFixedPoint( Subtract_CFixedPoint( '(CFixedPoint)7', GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ), '(CFixedPoint)-5' ), '(CFixedPoint)-5', Subtract_CFixedPoint( '(CFixedPoint)7', GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) ), '(CFixedPoint)2' )|+=0]"
  HP_SPLENDOR_TRACK_EXPECTED: "\n\n#weak The level expected of your rank and realm#!"
  HP_SPLENDOR_TRACK_NOT_EXPECTED: ""
+
+ HP_SPLENDOR_BAR_TT: "#T Splendor [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|V0]#!\nExpected of your rank and realm: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0]#!\n[SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') ), 'HP_SPLENDOR_BAR_TT_BELOW', 'HP_SPLENDOR_BAR_TT_ABOVE' )]"
+ HP_SPLENDOR_BAR_TT_BELOW: "#N [Subtract_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )|0]#! short of it"
+ HP_SPLENDOR_BAR_TT_ABOVE: "#P [Subtract_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected') )|0]#! past it"
 
  HP_SPLENDOR_WIDGET_TRACK_TITLE: "Splendor [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|V0]/[GetPlayer.MakeScope.ScriptValue('hp_splendor_next_threshold')|V0]"
 
@@ -59,10 +63,12 @@
  HP_SPL_BD_HARDSHIP: "Children in Hardship"
  HP_SPL_BD_HARSH: "Children with a Harsh Childhood"
  HP_SPL_BD_LEGACY: "From legacy"
- HP_SPL_BD_CHILDREN: "Children"
- HP_SPL_BD_GRANDCHILDREN: "Grandchildren"
- HP_SPL_BD_DESCENDANTS: "Great-grandchildren and Beyond"
- HP_SPL_BD_SIBLINGS: "Siblings"
- HP_SPL_BD_STEP_SIBLINGS: "Step-siblings"
  HP_SPL_BD_TOLERATED: "Tolerated Concubinage"
  HP_SPL_BD_DECAY: "Decay"
+ HP_SPL_BD_HAREM_VALUE: "@hp_splendor_icon! #underline [GetPlayer.MakeScope.ScriptValue('hp_spl_harem_term')|+=1]#!"
+ HP_SPL_BD_LEGACY_VALUE: "@hp_splendor_icon! #underline [GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_term')|+=1]#!"
+ HP_SPL_BD_TOLERATED_VALUE: "@hp_splendor_icon! [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_tolerated_bonus')|+=1]"
+ HP_SPL_BD_DECAY_VALUE: "@hp_splendor_icon! [Multiply_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_decay'), '(CFixedPoint)-1' )|+=1]"
+ HP_SPL_KIN_NAME: "[Character.GetUIName] #weak ([Character.GetRelationToString( GetPlayer )])#!"
+ HP_SPL_KIN_OTHERS: "Other Kin ([GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_others_count')|0])"
+ HP_SPL_KIN_OTHERS_VALUE: "[GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_others')|+=2]"

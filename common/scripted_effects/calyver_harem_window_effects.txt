@@ -1538,6 +1538,7 @@ calyver_update_harem_list_effect = {
 
 # Root = the harem's keeper, scope:harem_liege saved. The Consorts and Children tabs and the banner.
 calyver_update_harem_panel_effect = {
+	hp_spl_legacy_list_effect = yes
 	# A consort who joined without being valued (before the harem ran on favor, or before this window existed)
 	every_consort = {
 		limit = { NOT = { has_variable = favor } }

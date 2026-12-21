@@ -343,6 +343,7 @@ calyver_household_monthly_effect = {
 # below 0
 calyver_harem_splendor_drift_effect = {
 	calyver_harem_splendor_init_effect = yes
+	hp_spl_legacy_list_effect = yes
 	change_variable = {
 		name = hp_harem_splendor
 		add = hp_spl_monthly_change
@@ -370,5 +371,42 @@ calyver_harem_splendor_init_effect = {
 			value = hp_spl_equilibrium
 		}
 		set_variable = hp_splendor_stock
+	}
+}
+# Root = a ruler. The ten kin who add most to the legacy, top first (var list hp_spl_legacy_kin, for the Splendor
+# breakdown in gui/hp_harem_splendor.gui; the rest are folded into one line: hp_spl_legacy_others)
+hp_spl_legacy_list_effect = {
+	clear_variable_list = hp_spl_legacy_kin
+	every_child = {
+		add_to_temporary_list = hp_spl_kin_tmp
+		every_child = {
+			add_to_temporary_list = hp_spl_kin_tmp
+		}
+	}
+	every_sibling = {
+		add_to_temporary_list = hp_spl_kin_tmp
+	}
+	every_relation = {
+		type = hp_step_parent
+		every_child = {
+			limit = {
+				NOT = { this = root }
+				NOT = { is_sibling_of = root }
+			}
+			add_to_temporary_list = hp_spl_kin_tmp
+		}
+	}
+	ordered_in_list = {
+		list = hp_spl_kin_tmp
+		limit = { hp_spl_legacy_share > 0 }
+		order_by = hp_spl_legacy_share
+		max = 10
+		check_range_bounds = no
+		root = {
+			add_to_variable_list = {
+				name = hp_spl_legacy_kin
+				target = prev
+			}
+		}
 	}
 }
