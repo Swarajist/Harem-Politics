@@ -170,7 +170,7 @@ doctrine_polygamy_tolerated = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 3
-	divergence = 15
+	divergence = 50
 	name = doctrine_polygamy_tolerated_name
 	desc = doctrine_polygamy_tolerated_desc
 
@@ -203,7 +203,7 @@ doctrine_polygamy_tolerated_250 = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 4
-	divergence = 15
+	divergence = 50
 	name = doctrine_polygamy_tolerated_name
 	desc = doctrine_polygamy_tolerated_desc
 
@@ -236,7 +236,7 @@ doctrine_polygamy_tolerated_500 = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 5
-	divergence = 15
+	divergence = 50
 	name = doctrine_polygamy_tolerated_name
 	desc = doctrine_polygamy_tolerated_desc
 
@@ -269,7 +269,7 @@ doctrine_polygamy_tolerated_999 = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 6
-	divergence = 15
+	divergence = 50
 	name = doctrine_polygamy_tolerated_name
 	desc = doctrine_polygamy_tolerated_desc
 
@@ -301,7 +301,7 @@ doctrine_polygamy_tolerated_islam = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 7
-	divergence = 15
+	divergence = 50
 	name = doctrine_polygamy_tolerated_name
 	desc = doctrine_polygamy_tolerated_desc
 
@@ -334,7 +334,7 @@ doctrine_polygamy_lawful = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 8
-	divergence = 30
+	divergence = 60
 	name = doctrine_polygamy_lawful_name
 	desc = doctrine_polygamy_lawful_desc
 
@@ -369,7 +369,7 @@ doctrine_polygamy_lawful_250 = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 9
-	divergence = 30
+	divergence = 60
 	name = doctrine_polygamy_lawful_name
 	desc = doctrine_polygamy_lawful_desc
 
@@ -404,7 +404,7 @@ doctrine_polygamy_lawful_500 = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 10
-	divergence = 30
+	divergence = 60
 	name = doctrine_polygamy_lawful_name
 	desc = doctrine_polygamy_lawful_desc
 
@@ -439,7 +439,7 @@ doctrine_polygamy_lawful_999 = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 11
-	divergence = 30
+	divergence = 60
 	name = doctrine_polygamy_lawful_name
 	desc = doctrine_polygamy_lawful_desc
 
@@ -473,7 +473,7 @@ doctrine_polygamy_lawful_islam = {
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 12
-	divergence = 30
+	divergence = 60
 	name = doctrine_polygamy_lawful_name
 	desc = doctrine_polygamy_lawful_desc
 
@@ -1077,7 +1077,7 @@ doctrine_concubines_tolerated = {
 	}
 	doctrine_group_type = doctrine_concubinage_type
 	index = 1
-	divergence = 10
+	divergence = 50
 	name = doctrine_concubines_tolerated_name
 	desc = doctrine_concubines_tolerated_desc
 
@@ -1110,7 +1110,7 @@ doctrine_concubines_unrestricted = {
 	}
 	doctrine_group_type = doctrine_concubinage_type
 	index = 2
-	divergence = 20
+	divergence = 60
 	name = doctrine_concubines_unrestricted_name
 	desc = doctrine_concubines_unrestricted_desc
 
@@ -1144,7 +1144,7 @@ doctrine_concubines_tolerated_250 = {
 	}
 	doctrine_group_type = doctrine_concubinage_type
 	index = 3
-	divergence = 10
+	divergence = 50
 	name = doctrine_concubines_tolerated_name
 	desc = doctrine_concubines_tolerated_desc
 
@@ -1177,7 +1177,7 @@ doctrine_concubines_unrestricted_250 = {
 	}
 	doctrine_group_type = doctrine_concubinage_type
 	index = 4
-	divergence = 20
+	divergence = 60
 	name = doctrine_concubines_unrestricted_name
 	desc = doctrine_concubines_unrestricted_desc
 
@@ -1211,7 +1211,7 @@ doctrine_concubines_tolerated_500 = {
 	}
 	doctrine_group_type = doctrine_concubinage_type
 	index = 5
-	divergence = 10
+	divergence = 50
 	name = doctrine_concubines_tolerated_name
 	desc = doctrine_concubines_tolerated_desc
 
@@ -1244,7 +1244,7 @@ doctrine_concubines_unrestricted_500 = {
 	}
 	doctrine_group_type = doctrine_concubinage_type
 	index = 6
-	divergence = 20
+	divergence = 60
 	name = doctrine_concubines_unrestricted_name
 	desc = doctrine_concubines_unrestricted_desc
 
@@ -1278,7 +1278,7 @@ doctrine_concubines_tolerated_999 = {
 	}
 	doctrine_group_type = doctrine_concubinage_type
 	index = 7
-	divergence = 10
+	divergence = 50
 	name = doctrine_concubines_tolerated_name
 	desc = doctrine_concubines_tolerated_desc
 
@@ -1311,7 +1311,7 @@ doctrine_concubines_unrestricted_999 = {
 	}
 	doctrine_group_type = doctrine_concubinage_type
 	index = 8
-	divergence = 20
+	divergence = 60
 	name = doctrine_concubines_unrestricted_name
 	desc = doctrine_concubines_unrestricted_desc
 
@@ -1889,6 +1889,7 @@ doctrine_concubine_mothers_not_elevated = {
 
 	parameters = {
 		concubine_mothers_not_elevated
+		hp_elevated_no_penalty
 	}
 }
 

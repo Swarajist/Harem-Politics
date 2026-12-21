@@ -2,10 +2,12 @@
  ### Dharmashastra ###
  hp_dharmashastra_name: "Dharmashastra"
  hp_special_doctrine_dharmashastra_name: "Dharmashastra"
- hp_special_doctrine_dharmashastra_desc: "Marriage follows the law books of the Brahmins, first among them the Laws of Manu: a wife is taken from one's own station, and a second wife wants a reason."
- doctrine_parameter_hp_dharmashastra_no_lowborn_spouse: "One born to a [house|E] may not marry a [lowborn|E]; a lowborn may only be taken as a [concubine|E]"
+ hp_special_doctrine_dharmashastra_desc: "Marriage follows the law books of the Brahmins, first among them the Laws of Manu."
+ doctrine_parameter_hp_dharmashastra_no_lowborn_spouse: "One born to a [house|E] may not marry a [lowborn|E]"
 
- hp_dharmashastra_lowborn_spouse_tt: "Is not [lowborn|E]: under the Dharmashastra one born to a [house|E] may only take a lowborn as a [concubine|E]"
+ doctrine_parameter_hp_dharmashastra_lowborn_concubines: "Only a [lowborn|E], or one of another [faith|E], may be taken as a [concubine|E]"
+ hp_dharmashastra_lowborn_concubine_tt: "Is [lowborn|E] or of another [faith|E]: under the Dharmashastra no one else may be taken as a [concubine|E]"
+ hp_dharmashastra_lowborn_spouse_tt: "Is not [lowborn|E]: under the Dharmashastra one born to a [house|E] may not marry a lowborn"
  hp_dharmashastra_spouses_enough_1: "One Spouse Suffices"
  hp_dharmashastra_spouses_enough_1_desc: "From [GetDoctrineType('hp_special_doctrine_dharmashastra').GetDescriptiveName( GetPlayer.GetFaith )]: it asks no more [spouses|E] of a ruler than they need, and this gives back the [piety|E] lost for having too few."
  hp_dharmashastra_spouses_enough_2: "One Spouse Suffices"

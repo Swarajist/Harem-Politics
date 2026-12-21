@@ -2,795 +2,1093 @@
 # A ruler whose rite tolerates polygamy pays for every spouse past the first: piety, more for each one (0.2 x n^1.5 a
 # month), the regard of the clergy, of zealots and of his spouses (-5 each), without a cap, and 5% of Spiritual
 # Fulfillment gain (at most all of it). Tier n is his number of spouses less one, from 1 to 99
-# (hp_tolerated_spouses_refresh_effect).
+# (hp_tolerated_spouses_refresh_effect). The opinions are their own modifier
+# (hp_tolerated_spouses_disapproval_N) so the tooltip lists them after piety and fulfillment.
 hp_tolerated_spouses_1 = {
 	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.05
 	monthly_piety = -0.20
+	character_spiritual_fulfillment_gain_mult = -0.05
+}
+hp_tolerated_spouses_2 = {
+	icon = piety_negative
+	monthly_piety = -0.57
+	character_spiritual_fulfillment_gain_mult = -0.10
+}
+hp_tolerated_spouses_3 = {
+	icon = piety_negative
+	monthly_piety = -1.04
+	character_spiritual_fulfillment_gain_mult = -0.15
+}
+hp_tolerated_spouses_4 = {
+	icon = piety_negative
+	monthly_piety = -1.60
+	character_spiritual_fulfillment_gain_mult = -0.20
+}
+hp_tolerated_spouses_5 = {
+	icon = piety_negative
+	monthly_piety = -2.24
+	character_spiritual_fulfillment_gain_mult = -0.25
+}
+hp_tolerated_spouses_6 = {
+	icon = piety_negative
+	monthly_piety = -2.94
+	character_spiritual_fulfillment_gain_mult = -0.30
+}
+hp_tolerated_spouses_7 = {
+	icon = piety_negative
+	monthly_piety = -3.70
+	character_spiritual_fulfillment_gain_mult = -0.35
+}
+hp_tolerated_spouses_8 = {
+	icon = piety_negative
+	monthly_piety = -4.53
+	character_spiritual_fulfillment_gain_mult = -0.40
+}
+hp_tolerated_spouses_9 = {
+	icon = piety_negative
+	monthly_piety = -5.40
+	character_spiritual_fulfillment_gain_mult = -0.45
+}
+hp_tolerated_spouses_10 = {
+	icon = piety_negative
+	monthly_piety = -6.32
+	character_spiritual_fulfillment_gain_mult = -0.50
+}
+hp_tolerated_spouses_11 = {
+	icon = piety_negative
+	monthly_piety = -7.30
+	character_spiritual_fulfillment_gain_mult = -0.55
+}
+hp_tolerated_spouses_12 = {
+	icon = piety_negative
+	monthly_piety = -8.31
+	character_spiritual_fulfillment_gain_mult = -0.60
+}
+hp_tolerated_spouses_13 = {
+	icon = piety_negative
+	monthly_piety = -9.37
+	character_spiritual_fulfillment_gain_mult = -0.65
+}
+hp_tolerated_spouses_14 = {
+	icon = piety_negative
+	monthly_piety = -10.48
+	character_spiritual_fulfillment_gain_mult = -0.70
+}
+hp_tolerated_spouses_15 = {
+	icon = piety_negative
+	monthly_piety = -11.62
+	character_spiritual_fulfillment_gain_mult = -0.75
+}
+hp_tolerated_spouses_16 = {
+	icon = piety_negative
+	monthly_piety = -12.80
+	character_spiritual_fulfillment_gain_mult = -0.80
+}
+hp_tolerated_spouses_17 = {
+	icon = piety_negative
+	monthly_piety = -14.02
+	character_spiritual_fulfillment_gain_mult = -0.85
+}
+hp_tolerated_spouses_18 = {
+	icon = piety_negative
+	monthly_piety = -15.27
+	character_spiritual_fulfillment_gain_mult = -0.90
+}
+hp_tolerated_spouses_19 = {
+	icon = piety_negative
+	monthly_piety = -16.56
+	character_spiritual_fulfillment_gain_mult = -0.95
+}
+hp_tolerated_spouses_20 = {
+	icon = piety_negative
+	monthly_piety = -17.89
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_21 = {
+	icon = piety_negative
+	monthly_piety = -19.25
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_22 = {
+	icon = piety_negative
+	monthly_piety = -20.64
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_23 = {
+	icon = piety_negative
+	monthly_piety = -22.06
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_24 = {
+	icon = piety_negative
+	monthly_piety = -23.52
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_25 = {
+	icon = piety_negative
+	monthly_piety = -25.00
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_26 = {
+	icon = piety_negative
+	monthly_piety = -26.51
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_27 = {
+	icon = piety_negative
+	monthly_piety = -28.06
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_28 = {
+	icon = piety_negative
+	monthly_piety = -29.63
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_29 = {
+	icon = piety_negative
+	monthly_piety = -31.23
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_30 = {
+	icon = piety_negative
+	monthly_piety = -32.86
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_31 = {
+	icon = piety_negative
+	monthly_piety = -34.52
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_32 = {
+	icon = piety_negative
+	monthly_piety = -36.20
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_33 = {
+	icon = piety_negative
+	monthly_piety = -37.91
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_34 = {
+	icon = piety_negative
+	monthly_piety = -39.65
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_35 = {
+	icon = piety_negative
+	monthly_piety = -41.41
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_36 = {
+	icon = piety_negative
+	monthly_piety = -43.20
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_37 = {
+	icon = piety_negative
+	monthly_piety = -45.01
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_38 = {
+	icon = piety_negative
+	monthly_piety = -46.85
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_39 = {
+	icon = piety_negative
+	monthly_piety = -48.71
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_40 = {
+	icon = piety_negative
+	monthly_piety = -50.60
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_41 = {
+	icon = piety_negative
+	monthly_piety = -52.51
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_42 = {
+	icon = piety_negative
+	monthly_piety = -54.44
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_43 = {
+	icon = piety_negative
+	monthly_piety = -56.39
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_44 = {
+	icon = piety_negative
+	monthly_piety = -58.37
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_45 = {
+	icon = piety_negative
+	monthly_piety = -60.37
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_46 = {
+	icon = piety_negative
+	monthly_piety = -62.40
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_47 = {
+	icon = piety_negative
+	monthly_piety = -64.44
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_48 = {
+	icon = piety_negative
+	monthly_piety = -66.51
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_49 = {
+	icon = piety_negative
+	monthly_piety = -68.60
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_50 = {
+	icon = piety_negative
+	monthly_piety = -70.71
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_51 = {
+	icon = piety_negative
+	monthly_piety = -72.84
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_52 = {
+	icon = piety_negative
+	monthly_piety = -75.00
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_53 = {
+	icon = piety_negative
+	monthly_piety = -77.17
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_54 = {
+	icon = piety_negative
+	monthly_piety = -79.36
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_55 = {
+	icon = piety_negative
+	monthly_piety = -81.58
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_56 = {
+	icon = piety_negative
+	monthly_piety = -83.81
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_57 = {
+	icon = piety_negative
+	monthly_piety = -86.07
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_58 = {
+	icon = piety_negative
+	monthly_piety = -88.34
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_59 = {
+	icon = piety_negative
+	monthly_piety = -90.64
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_60 = {
+	icon = piety_negative
+	monthly_piety = -92.95
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_61 = {
+	icon = piety_negative
+	monthly_piety = -95.29
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_62 = {
+	icon = piety_negative
+	monthly_piety = -97.64
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_63 = {
+	icon = piety_negative
+	monthly_piety = -100.01
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_64 = {
+	icon = piety_negative
+	monthly_piety = -102.40
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_65 = {
+	icon = piety_negative
+	monthly_piety = -104.81
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_66 = {
+	icon = piety_negative
+	monthly_piety = -107.24
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_67 = {
+	icon = piety_negative
+	monthly_piety = -109.68
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_68 = {
+	icon = piety_negative
+	monthly_piety = -112.15
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_69 = {
+	icon = piety_negative
+	monthly_piety = -114.63
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_70 = {
+	icon = piety_negative
+	monthly_piety = -117.13
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_71 = {
+	icon = piety_negative
+	monthly_piety = -119.65
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_72 = {
+	icon = piety_negative
+	monthly_piety = -122.19
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_73 = {
+	icon = piety_negative
+	monthly_piety = -124.74
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_74 = {
+	icon = piety_negative
+	monthly_piety = -127.31
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_75 = {
+	icon = piety_negative
+	monthly_piety = -129.90
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_76 = {
+	icon = piety_negative
+	monthly_piety = -132.51
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_77 = {
+	icon = piety_negative
+	monthly_piety = -135.13
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_78 = {
+	icon = piety_negative
+	monthly_piety = -137.78
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_79 = {
+	icon = piety_negative
+	monthly_piety = -140.43
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_80 = {
+	icon = piety_negative
+	monthly_piety = -143.11
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_81 = {
+	icon = piety_negative
+	monthly_piety = -145.80
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_82 = {
+	icon = piety_negative
+	monthly_piety = -148.51
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_83 = {
+	icon = piety_negative
+	monthly_piety = -151.23
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_84 = {
+	icon = piety_negative
+	monthly_piety = -153.97
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_85 = {
+	icon = piety_negative
+	monthly_piety = -156.73
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_86 = {
+	icon = piety_negative
+	monthly_piety = -159.51
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_87 = {
+	icon = piety_negative
+	monthly_piety = -162.30
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_88 = {
+	icon = piety_negative
+	monthly_piety = -165.10
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_89 = {
+	icon = piety_negative
+	monthly_piety = -167.92
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_90 = {
+	icon = piety_negative
+	monthly_piety = -170.76
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_91 = {
+	icon = piety_negative
+	monthly_piety = -173.62
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_92 = {
+	icon = piety_negative
+	monthly_piety = -176.49
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_93 = {
+	icon = piety_negative
+	monthly_piety = -179.37
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_94 = {
+	icon = piety_negative
+	monthly_piety = -182.27
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_95 = {
+	icon = piety_negative
+	monthly_piety = -185.19
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_96 = {
+	icon = piety_negative
+	monthly_piety = -188.12
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_97 = {
+	icon = piety_negative
+	monthly_piety = -191.07
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_98 = {
+	icon = piety_negative
+	monthly_piety = -194.03
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_99 = {
+	icon = piety_negative
+	monthly_piety = -197.01
+	character_spiritual_fulfillment_gain_mult = -1.00
+}
+hp_tolerated_spouses_disapproval_1 = {
+	icon = social_negative
 	clergy_opinion = -5
 	zealot_opinion = -5
 	spouse_opinion = -5
 }
-hp_tolerated_spouses_2 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.10
-	monthly_piety = -0.57
+hp_tolerated_spouses_disapproval_2 = {
+	icon = social_negative
 	clergy_opinion = -10
 	zealot_opinion = -10
 	spouse_opinion = -10
 }
-hp_tolerated_spouses_3 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.15
-	monthly_piety = -1.04
+hp_tolerated_spouses_disapproval_3 = {
+	icon = social_negative
 	clergy_opinion = -15
 	zealot_opinion = -15
 	spouse_opinion = -15
 }
-hp_tolerated_spouses_4 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.20
-	monthly_piety = -1.60
+hp_tolerated_spouses_disapproval_4 = {
+	icon = social_negative
 	clergy_opinion = -20
 	zealot_opinion = -20
 	spouse_opinion = -20
 }
-hp_tolerated_spouses_5 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.25
-	monthly_piety = -2.24
+hp_tolerated_spouses_disapproval_5 = {
+	icon = social_negative
 	clergy_opinion = -25
 	zealot_opinion = -25
 	spouse_opinion = -25
 }
-hp_tolerated_spouses_6 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.30
-	monthly_piety = -2.94
+hp_tolerated_spouses_disapproval_6 = {
+	icon = social_negative
 	clergy_opinion = -30
 	zealot_opinion = -30
 	spouse_opinion = -30
 }
-hp_tolerated_spouses_7 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.35
-	monthly_piety = -3.70
+hp_tolerated_spouses_disapproval_7 = {
+	icon = social_negative
 	clergy_opinion = -35
 	zealot_opinion = -35
 	spouse_opinion = -35
 }
-hp_tolerated_spouses_8 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.40
-	monthly_piety = -4.53
+hp_tolerated_spouses_disapproval_8 = {
+	icon = social_negative
 	clergy_opinion = -40
 	zealot_opinion = -40
 	spouse_opinion = -40
 }
-hp_tolerated_spouses_9 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.45
-	monthly_piety = -5.40
+hp_tolerated_spouses_disapproval_9 = {
+	icon = social_negative
 	clergy_opinion = -45
 	zealot_opinion = -45
 	spouse_opinion = -45
 }
-hp_tolerated_spouses_10 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.50
-	monthly_piety = -6.32
+hp_tolerated_spouses_disapproval_10 = {
+	icon = social_negative
 	clergy_opinion = -50
 	zealot_opinion = -50
 	spouse_opinion = -50
 }
-hp_tolerated_spouses_11 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.55
-	monthly_piety = -7.30
+hp_tolerated_spouses_disapproval_11 = {
+	icon = social_negative
 	clergy_opinion = -55
 	zealot_opinion = -55
 	spouse_opinion = -55
 }
-hp_tolerated_spouses_12 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.60
-	monthly_piety = -8.31
+hp_tolerated_spouses_disapproval_12 = {
+	icon = social_negative
 	clergy_opinion = -60
 	zealot_opinion = -60
 	spouse_opinion = -60
 }
-hp_tolerated_spouses_13 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.65
-	monthly_piety = -9.37
+hp_tolerated_spouses_disapproval_13 = {
+	icon = social_negative
 	clergy_opinion = -65
 	zealot_opinion = -65
 	spouse_opinion = -65
 }
-hp_tolerated_spouses_14 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.70
-	monthly_piety = -10.48
+hp_tolerated_spouses_disapproval_14 = {
+	icon = social_negative
 	clergy_opinion = -70
 	zealot_opinion = -70
 	spouse_opinion = -70
 }
-hp_tolerated_spouses_15 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.75
-	monthly_piety = -11.62
+hp_tolerated_spouses_disapproval_15 = {
+	icon = social_negative
 	clergy_opinion = -75
 	zealot_opinion = -75
 	spouse_opinion = -75
 }
-hp_tolerated_spouses_16 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.80
-	monthly_piety = -12.80
+hp_tolerated_spouses_disapproval_16 = {
+	icon = social_negative
 	clergy_opinion = -80
 	zealot_opinion = -80
 	spouse_opinion = -80
 }
-hp_tolerated_spouses_17 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.85
-	monthly_piety = -14.02
+hp_tolerated_spouses_disapproval_17 = {
+	icon = social_negative
 	clergy_opinion = -85
 	zealot_opinion = -85
 	spouse_opinion = -85
 }
-hp_tolerated_spouses_18 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.90
-	monthly_piety = -15.27
+hp_tolerated_spouses_disapproval_18 = {
+	icon = social_negative
 	clergy_opinion = -90
 	zealot_opinion = -90
 	spouse_opinion = -90
 }
-hp_tolerated_spouses_19 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -0.95
-	monthly_piety = -16.56
+hp_tolerated_spouses_disapproval_19 = {
+	icon = social_negative
 	clergy_opinion = -95
 	zealot_opinion = -95
 	spouse_opinion = -95
 }
-hp_tolerated_spouses_20 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -17.89
+hp_tolerated_spouses_disapproval_20 = {
+	icon = social_negative
 	clergy_opinion = -100
 	zealot_opinion = -100
 	spouse_opinion = -100
 }
-hp_tolerated_spouses_21 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -19.25
+hp_tolerated_spouses_disapproval_21 = {
+	icon = social_negative
 	clergy_opinion = -105
 	zealot_opinion = -105
 	spouse_opinion = -105
 }
-hp_tolerated_spouses_22 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -20.64
+hp_tolerated_spouses_disapproval_22 = {
+	icon = social_negative
 	clergy_opinion = -110
 	zealot_opinion = -110
 	spouse_opinion = -110
 }
-hp_tolerated_spouses_23 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -22.06
+hp_tolerated_spouses_disapproval_23 = {
+	icon = social_negative
 	clergy_opinion = -115
 	zealot_opinion = -115
 	spouse_opinion = -115
 }
-hp_tolerated_spouses_24 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -23.52
+hp_tolerated_spouses_disapproval_24 = {
+	icon = social_negative
 	clergy_opinion = -120
 	zealot_opinion = -120
 	spouse_opinion = -120
 }
-hp_tolerated_spouses_25 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -25.00
+hp_tolerated_spouses_disapproval_25 = {
+	icon = social_negative
 	clergy_opinion = -125
 	zealot_opinion = -125
 	spouse_opinion = -125
 }
-hp_tolerated_spouses_26 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -26.51
+hp_tolerated_spouses_disapproval_26 = {
+	icon = social_negative
 	clergy_opinion = -130
 	zealot_opinion = -130
 	spouse_opinion = -130
 }
-hp_tolerated_spouses_27 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -28.06
+hp_tolerated_spouses_disapproval_27 = {
+	icon = social_negative
 	clergy_opinion = -135
 	zealot_opinion = -135
 	spouse_opinion = -135
 }
-hp_tolerated_spouses_28 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -29.63
+hp_tolerated_spouses_disapproval_28 = {
+	icon = social_negative
 	clergy_opinion = -140
 	zealot_opinion = -140
 	spouse_opinion = -140
 }
-hp_tolerated_spouses_29 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -31.23
+hp_tolerated_spouses_disapproval_29 = {
+	icon = social_negative
 	clergy_opinion = -145
 	zealot_opinion = -145
 	spouse_opinion = -145
 }
-hp_tolerated_spouses_30 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -32.86
+hp_tolerated_spouses_disapproval_30 = {
+	icon = social_negative
 	clergy_opinion = -150
 	zealot_opinion = -150
 	spouse_opinion = -150
 }
-hp_tolerated_spouses_31 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -34.52
+hp_tolerated_spouses_disapproval_31 = {
+	icon = social_negative
 	clergy_opinion = -155
 	zealot_opinion = -155
 	spouse_opinion = -155
 }
-hp_tolerated_spouses_32 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -36.20
+hp_tolerated_spouses_disapproval_32 = {
+	icon = social_negative
 	clergy_opinion = -160
 	zealot_opinion = -160
 	spouse_opinion = -160
 }
-hp_tolerated_spouses_33 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -37.91
+hp_tolerated_spouses_disapproval_33 = {
+	icon = social_negative
 	clergy_opinion = -165
 	zealot_opinion = -165
 	spouse_opinion = -165
 }
-hp_tolerated_spouses_34 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -39.65
+hp_tolerated_spouses_disapproval_34 = {
+	icon = social_negative
 	clergy_opinion = -170
 	zealot_opinion = -170
 	spouse_opinion = -170
 }
-hp_tolerated_spouses_35 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -41.41
+hp_tolerated_spouses_disapproval_35 = {
+	icon = social_negative
 	clergy_opinion = -175
 	zealot_opinion = -175
 	spouse_opinion = -175
 }
-hp_tolerated_spouses_36 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -43.20
+hp_tolerated_spouses_disapproval_36 = {
+	icon = social_negative
 	clergy_opinion = -180
 	zealot_opinion = -180
 	spouse_opinion = -180
 }
-hp_tolerated_spouses_37 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -45.01
+hp_tolerated_spouses_disapproval_37 = {
+	icon = social_negative
 	clergy_opinion = -185
 	zealot_opinion = -185
 	spouse_opinion = -185
 }
-hp_tolerated_spouses_38 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -46.85
+hp_tolerated_spouses_disapproval_38 = {
+	icon = social_negative
 	clergy_opinion = -190
 	zealot_opinion = -190
 	spouse_opinion = -190
 }
-hp_tolerated_spouses_39 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -48.71
+hp_tolerated_spouses_disapproval_39 = {
+	icon = social_negative
 	clergy_opinion = -195
 	zealot_opinion = -195
 	spouse_opinion = -195
 }
-hp_tolerated_spouses_40 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -50.60
+hp_tolerated_spouses_disapproval_40 = {
+	icon = social_negative
 	clergy_opinion = -200
 	zealot_opinion = -200
 	spouse_opinion = -200
 }
-hp_tolerated_spouses_41 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -52.51
+hp_tolerated_spouses_disapproval_41 = {
+	icon = social_negative
 	clergy_opinion = -205
 	zealot_opinion = -205
 	spouse_opinion = -205
 }
-hp_tolerated_spouses_42 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -54.44
+hp_tolerated_spouses_disapproval_42 = {
+	icon = social_negative
 	clergy_opinion = -210
 	zealot_opinion = -210
 	spouse_opinion = -210
 }
-hp_tolerated_spouses_43 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -56.39
+hp_tolerated_spouses_disapproval_43 = {
+	icon = social_negative
 	clergy_opinion = -215
 	zealot_opinion = -215
 	spouse_opinion = -215
 }
-hp_tolerated_spouses_44 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -58.37
+hp_tolerated_spouses_disapproval_44 = {
+	icon = social_negative
 	clergy_opinion = -220
 	zealot_opinion = -220
 	spouse_opinion = -220
 }
-hp_tolerated_spouses_45 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -60.37
+hp_tolerated_spouses_disapproval_45 = {
+	icon = social_negative
 	clergy_opinion = -225
 	zealot_opinion = -225
 	spouse_opinion = -225
 }
-hp_tolerated_spouses_46 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -62.40
+hp_tolerated_spouses_disapproval_46 = {
+	icon = social_negative
 	clergy_opinion = -230
 	zealot_opinion = -230
 	spouse_opinion = -230
 }
-hp_tolerated_spouses_47 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -64.44
+hp_tolerated_spouses_disapproval_47 = {
+	icon = social_negative
 	clergy_opinion = -235
 	zealot_opinion = -235
 	spouse_opinion = -235
 }
-hp_tolerated_spouses_48 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -66.51
+hp_tolerated_spouses_disapproval_48 = {
+	icon = social_negative
 	clergy_opinion = -240
 	zealot_opinion = -240
 	spouse_opinion = -240
 }
-hp_tolerated_spouses_49 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -68.60
+hp_tolerated_spouses_disapproval_49 = {
+	icon = social_negative
 	clergy_opinion = -245
 	zealot_opinion = -245
 	spouse_opinion = -245
 }
-hp_tolerated_spouses_50 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -70.71
+hp_tolerated_spouses_disapproval_50 = {
+	icon = social_negative
 	clergy_opinion = -250
 	zealot_opinion = -250
 	spouse_opinion = -250
 }
-hp_tolerated_spouses_51 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -72.84
+hp_tolerated_spouses_disapproval_51 = {
+	icon = social_negative
 	clergy_opinion = -255
 	zealot_opinion = -255
 	spouse_opinion = -255
 }
-hp_tolerated_spouses_52 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -75.00
+hp_tolerated_spouses_disapproval_52 = {
+	icon = social_negative
 	clergy_opinion = -260
 	zealot_opinion = -260
 	spouse_opinion = -260
 }
-hp_tolerated_spouses_53 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -77.17
+hp_tolerated_spouses_disapproval_53 = {
+	icon = social_negative
 	clergy_opinion = -265
 	zealot_opinion = -265
 	spouse_opinion = -265
 }
-hp_tolerated_spouses_54 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -79.36
+hp_tolerated_spouses_disapproval_54 = {
+	icon = social_negative
 	clergy_opinion = -270
 	zealot_opinion = -270
 	spouse_opinion = -270
 }
-hp_tolerated_spouses_55 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -81.58
+hp_tolerated_spouses_disapproval_55 = {
+	icon = social_negative
 	clergy_opinion = -275
 	zealot_opinion = -275
 	spouse_opinion = -275
 }
-hp_tolerated_spouses_56 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -83.81
+hp_tolerated_spouses_disapproval_56 = {
+	icon = social_negative
 	clergy_opinion = -280
 	zealot_opinion = -280
 	spouse_opinion = -280
 }
-hp_tolerated_spouses_57 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -86.07
+hp_tolerated_spouses_disapproval_57 = {
+	icon = social_negative
 	clergy_opinion = -285
 	zealot_opinion = -285
 	spouse_opinion = -285
 }
-hp_tolerated_spouses_58 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -88.34
+hp_tolerated_spouses_disapproval_58 = {
+	icon = social_negative
 	clergy_opinion = -290
 	zealot_opinion = -290
 	spouse_opinion = -290
 }
-hp_tolerated_spouses_59 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -90.64
+hp_tolerated_spouses_disapproval_59 = {
+	icon = social_negative
 	clergy_opinion = -295
 	zealot_opinion = -295
 	spouse_opinion = -295
 }
-hp_tolerated_spouses_60 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -92.95
+hp_tolerated_spouses_disapproval_60 = {
+	icon = social_negative
 	clergy_opinion = -300
 	zealot_opinion = -300
 	spouse_opinion = -300
 }
-hp_tolerated_spouses_61 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -95.29
+hp_tolerated_spouses_disapproval_61 = {
+	icon = social_negative
 	clergy_opinion = -305
 	zealot_opinion = -305
 	spouse_opinion = -305
 }
-hp_tolerated_spouses_62 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -97.64
+hp_tolerated_spouses_disapproval_62 = {
+	icon = social_negative
 	clergy_opinion = -310
 	zealot_opinion = -310
 	spouse_opinion = -310
 }
-hp_tolerated_spouses_63 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -100.01
+hp_tolerated_spouses_disapproval_63 = {
+	icon = social_negative
 	clergy_opinion = -315
 	zealot_opinion = -315
 	spouse_opinion = -315
 }
-hp_tolerated_spouses_64 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -102.40
+hp_tolerated_spouses_disapproval_64 = {
+	icon = social_negative
 	clergy_opinion = -320
 	zealot_opinion = -320
 	spouse_opinion = -320
 }
-hp_tolerated_spouses_65 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -104.81
+hp_tolerated_spouses_disapproval_65 = {
+	icon = social_negative
 	clergy_opinion = -325
 	zealot_opinion = -325
 	spouse_opinion = -325
 }
-hp_tolerated_spouses_66 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -107.24
+hp_tolerated_spouses_disapproval_66 = {
+	icon = social_negative
 	clergy_opinion = -330
 	zealot_opinion = -330
 	spouse_opinion = -330
 }
-hp_tolerated_spouses_67 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -109.68
+hp_tolerated_spouses_disapproval_67 = {
+	icon = social_negative
 	clergy_opinion = -335
 	zealot_opinion = -335
 	spouse_opinion = -335
 }
-hp_tolerated_spouses_68 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -112.15
+hp_tolerated_spouses_disapproval_68 = {
+	icon = social_negative
 	clergy_opinion = -340
 	zealot_opinion = -340
 	spouse_opinion = -340
 }
-hp_tolerated_spouses_69 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -114.63
+hp_tolerated_spouses_disapproval_69 = {
+	icon = social_negative
 	clergy_opinion = -345
 	zealot_opinion = -345
 	spouse_opinion = -345
 }
-hp_tolerated_spouses_70 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -117.13
+hp_tolerated_spouses_disapproval_70 = {
+	icon = social_negative
 	clergy_opinion = -350
 	zealot_opinion = -350
 	spouse_opinion = -350
 }
-hp_tolerated_spouses_71 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -119.65
+hp_tolerated_spouses_disapproval_71 = {
+	icon = social_negative
 	clergy_opinion = -355
 	zealot_opinion = -355
 	spouse_opinion = -355
 }
-hp_tolerated_spouses_72 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -122.19
+hp_tolerated_spouses_disapproval_72 = {
+	icon = social_negative
 	clergy_opinion = -360
 	zealot_opinion = -360
 	spouse_opinion = -360
 }
-hp_tolerated_spouses_73 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -124.74
+hp_tolerated_spouses_disapproval_73 = {
+	icon = social_negative
 	clergy_opinion = -365
 	zealot_opinion = -365
 	spouse_opinion = -365
 }
-hp_tolerated_spouses_74 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -127.31
+hp_tolerated_spouses_disapproval_74 = {
+	icon = social_negative
 	clergy_opinion = -370
 	zealot_opinion = -370
 	spouse_opinion = -370
 }
-hp_tolerated_spouses_75 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -129.90
+hp_tolerated_spouses_disapproval_75 = {
+	icon = social_negative
 	clergy_opinion = -375
 	zealot_opinion = -375
 	spouse_opinion = -375
 }
-hp_tolerated_spouses_76 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -132.51
+hp_tolerated_spouses_disapproval_76 = {
+	icon = social_negative
 	clergy_opinion = -380
 	zealot_opinion = -380
 	spouse_opinion = -380
 }
-hp_tolerated_spouses_77 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -135.13
+hp_tolerated_spouses_disapproval_77 = {
+	icon = social_negative
 	clergy_opinion = -385
 	zealot_opinion = -385
 	spouse_opinion = -385
 }
-hp_tolerated_spouses_78 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -137.78
+hp_tolerated_spouses_disapproval_78 = {
+	icon = social_negative
 	clergy_opinion = -390
 	zealot_opinion = -390
 	spouse_opinion = -390
 }
-hp_tolerated_spouses_79 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -140.43
+hp_tolerated_spouses_disapproval_79 = {
+	icon = social_negative
 	clergy_opinion = -395
 	zealot_opinion = -395
 	spouse_opinion = -395
 }
-hp_tolerated_spouses_80 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -143.11
+hp_tolerated_spouses_disapproval_80 = {
+	icon = social_negative
 	clergy_opinion = -400
 	zealot_opinion = -400
 	spouse_opinion = -400
 }
-hp_tolerated_spouses_81 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -145.80
+hp_tolerated_spouses_disapproval_81 = {
+	icon = social_negative
 	clergy_opinion = -405
 	zealot_opinion = -405
 	spouse_opinion = -405
 }
-hp_tolerated_spouses_82 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -148.51
+hp_tolerated_spouses_disapproval_82 = {
+	icon = social_negative
 	clergy_opinion = -410
 	zealot_opinion = -410
 	spouse_opinion = -410
 }
-hp_tolerated_spouses_83 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -151.23
+hp_tolerated_spouses_disapproval_83 = {
+	icon = social_negative
 	clergy_opinion = -415
 	zealot_opinion = -415
 	spouse_opinion = -415
 }
-hp_tolerated_spouses_84 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -153.97
+hp_tolerated_spouses_disapproval_84 = {
+	icon = social_negative
 	clergy_opinion = -420
 	zealot_opinion = -420
 	spouse_opinion = -420
 }
-hp_tolerated_spouses_85 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -156.73
+hp_tolerated_spouses_disapproval_85 = {
+	icon = social_negative
 	clergy_opinion = -425
 	zealot_opinion = -425
 	spouse_opinion = -425
 }
-hp_tolerated_spouses_86 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -159.51
+hp_tolerated_spouses_disapproval_86 = {
+	icon = social_negative
 	clergy_opinion = -430
 	zealot_opinion = -430
 	spouse_opinion = -430
 }
-hp_tolerated_spouses_87 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -162.30
+hp_tolerated_spouses_disapproval_87 = {
+	icon = social_negative
 	clergy_opinion = -435
 	zealot_opinion = -435
 	spouse_opinion = -435
 }
-hp_tolerated_spouses_88 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -165.10
+hp_tolerated_spouses_disapproval_88 = {
+	icon = social_negative
 	clergy_opinion = -440
 	zealot_opinion = -440
 	spouse_opinion = -440
 }
-hp_tolerated_spouses_89 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -167.92
+hp_tolerated_spouses_disapproval_89 = {
+	icon = social_negative
 	clergy_opinion = -445
 	zealot_opinion = -445
 	spouse_opinion = -445
 }
-hp_tolerated_spouses_90 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -170.76
+hp_tolerated_spouses_disapproval_90 = {
+	icon = social_negative
 	clergy_opinion = -450
 	zealot_opinion = -450
 	spouse_opinion = -450
 }
-hp_tolerated_spouses_91 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -173.62
+hp_tolerated_spouses_disapproval_91 = {
+	icon = social_negative
 	clergy_opinion = -455
 	zealot_opinion = -455
 	spouse_opinion = -455
 }
-hp_tolerated_spouses_92 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -176.49
+hp_tolerated_spouses_disapproval_92 = {
+	icon = social_negative
 	clergy_opinion = -460
 	zealot_opinion = -460
 	spouse_opinion = -460
 }
-hp_tolerated_spouses_93 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -179.37
+hp_tolerated_spouses_disapproval_93 = {
+	icon = social_negative
 	clergy_opinion = -465
 	zealot_opinion = -465
 	spouse_opinion = -465
 }
-hp_tolerated_spouses_94 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -182.27
+hp_tolerated_spouses_disapproval_94 = {
+	icon = social_negative
 	clergy_opinion = -470
 	zealot_opinion = -470
 	spouse_opinion = -470
 }
-hp_tolerated_spouses_95 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -185.19
+hp_tolerated_spouses_disapproval_95 = {
+	icon = social_negative
 	clergy_opinion = -475
 	zealot_opinion = -475
 	spouse_opinion = -475
 }
-hp_tolerated_spouses_96 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -188.12
+hp_tolerated_spouses_disapproval_96 = {
+	icon = social_negative
 	clergy_opinion = -480
 	zealot_opinion = -480
 	spouse_opinion = -480
 }
-hp_tolerated_spouses_97 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -191.07
+hp_tolerated_spouses_disapproval_97 = {
+	icon = social_negative
 	clergy_opinion = -485
 	zealot_opinion = -485
 	spouse_opinion = -485
 }
-hp_tolerated_spouses_98 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -194.03
+hp_tolerated_spouses_disapproval_98 = {
+	icon = social_negative
 	clergy_opinion = -490
 	zealot_opinion = -490
 	spouse_opinion = -490
 }
-hp_tolerated_spouses_99 = {
-	icon = piety_negative
-	character_spiritual_fulfillment_gain_mult = -1.00
-	monthly_piety = -197.01
+hp_tolerated_spouses_disapproval_99 = {
+	icon = social_negative
 	clergy_opinion = -495
 	zealot_opinion = -495
 	spouse_opinion = -495

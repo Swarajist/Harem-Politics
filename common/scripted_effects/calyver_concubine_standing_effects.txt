@@ -346,6 +346,11 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			}
 		}
 		if = {
+			# Hinduism: a concubine bore children of lower standing and was not raised by them (Dharmashastra)
+			limit = { rite_faith.religion = religion:hinduism_religion }
+			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
+		}
+		else_if = {
 			# Islam: any child the master acknowledged made his concubine an umm walad, a daughter as much as a son
 			limit = {
 				NOT = { rite_has_doctrine = doctrine_concubines_0 }
@@ -493,14 +498,23 @@ calyver_event_make_concubine_effect = {
 }
 
 # Root = who has just married or taken scope:hp_kin_partner as a concubine. Where root's rite bars another keeper's
-# Elevated concubine (Elevated Mothers), taking one costs piety experience: the Cynical or Lustful who may, and anyone who
-# got there by a route that skips calyver_kin_partner_allowed_trigger. $MODE$ = marriage or concubinage.
+# Elevated concubine (Elevated Mothers), or a lineal or vertical affinity relation (Affinity), taking one costs piety
+# experience: the Cynical or Lustful who may, and anyone who got there by a route that skips the bans (a liege marrying
+# a courtier). Charged once, even when both rules apply. $MODE$ = marriage or concubinage.
 # Under concubinage root is already the keeper, so an Elevated concubine counts unless root kept her before.
 calyver_kin_partner_devotion_charge_effect = {
 	save_temporary_scope_as = hp_kin_partner_taker
 	if = {
 		limit = {
 			OR = {
+				AND = {
+					rite ?= { rite_has_parameter = affinity_direct_lineal_forbidden }
+					calyver_has_direct_lineal_affinity_trigger = { CHARACTER = scope:hp_kin_partner }
+				}
+				AND = {
+					rite ?= { rite_has_parameter = affinity_avunculate_forbidden }
+					calyver_has_avunculate_affinity_trigger = { CHARACTER = scope:hp_kin_partner }
+				}
 				AND = {
 					rite ?= { rite_has_parameter = hp_elevated_cynical_lustful }
 					scope:hp_kin_partner = {

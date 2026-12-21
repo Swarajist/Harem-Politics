@@ -551,6 +551,13 @@ marry_off_interaction = {
 			scope:secondary_recipient = { hp_ai_spouses_enough_trigger = yes }
 			desc = HP_AI_SPOUSES_ENOUGH_REASON
 		}
+		# Harem Politics: the sender marrying for themselves (Find Spouse) is worth less with every spouse they already have
+		modifier = {
+			scope:secondary_actor = scope:actor
+			scope:secondary_actor = { is_married = yes }
+			add = scope:secondary_actor.hp_existing_marriages_accept_value
+			desc = HP_EXISTING_MARRIAGES_REASON
+		}
 	}
 
 	send_option = {

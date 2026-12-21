@@ -20,6 +20,7 @@
  ### Concubine Mothers ###
  doctrine_concubine_mothers_not_elevated_name: "No Elevation"
  doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station."
+ doctrine_parameter_hp_elevated_no_penalty: "An #V Elevated#! [concubine|E] can be married or taken as a concubine by anyone, with no penalty"
  doctrine_parameter_concubine_mothers_not_elevated: ""
 
  doctrine_concubine_mothers_elevated_gender_name: "Elevated [GetPlayer.Custom('hp_elevated_parents_word')] (Favored)"

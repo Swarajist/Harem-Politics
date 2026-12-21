@@ -2,6 +2,8 @@
 # A special rite doctrine. Every Hindu rite but Kalikula Shaktism (a Kaula tradition set against Vedic orthodoxy) holds it:
 # calyver_set_rite_marriage_doctrines_effect adds it at game start, and the yearly rite pulse to rites made or loaded later.
 #	hp_dharmashastra_no_lowborn_spouse:  one born to a house may not marry a lowborn (calyver_dharmashastra_marriage_allowed_trigger)
+#	hp_dharmashastra_lowborn_concubines: only a lowborn or one of another faith may be taken as a concubine
+#	                                     (calyver_dharmashastra_concubine_allowed_trigger)
 
 hp_special_doctrine_dharmashastra = {
 	doctrine_group_type = hp_dharmashastra
@@ -9,5 +11,6 @@ hp_special_doctrine_dharmashastra = {
 
 	parameters = {
 		hp_dharmashastra_no_lowborn_spouse
+		hp_dharmashastra_lowborn_concubines
 	}
 }

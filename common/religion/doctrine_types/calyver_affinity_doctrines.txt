@@ -1,6 +1,27 @@
 ﻿########################
 ## Affinity doctrines ##
 ########################
+# Never held: read first so the game meets the display parameters in this order, and lists each doctrine's points the
+# same way (what is forbidden, the Cynical/Lustful exception, what is allowed)
+doctrine_affinity_point_order = {
+	is_shown = {
+		always = no
+	}
+	visible = no
+	doctrine_group_type = doctrine_affinity
+	index = 9
+
+	parameters = {
+		hp_affinity_all_forbidden
+		hp_affinity_lineal_vertical_forbidden
+		hp_affinity_lineal_forbidden
+		hp_affinity_cynical_lustful_lineal_vertical
+		hp_affinity_cynical_lustful_lineal
+		affinity_vertical_marriage
+		affinity_direct_marriage
+		affinity_unrestricted
+	}
+}
 
 doctrine_affinity_strict = {
 	doctrine_group_type = doctrine_affinity
@@ -28,6 +49,8 @@ doctrine_affinity_strict = {
 	}
 
 	parameters = {
+		hp_affinity_all_forbidden
+		hp_affinity_cynical_lustful_lineal_vertical
 		affinity_direct_lineal_forbidden
 		affinity_avunculate_forbidden
 		affinity_horizontal_forbidden
@@ -60,9 +83,11 @@ doctrine_affinity_vertical = {
 	}
 
 	parameters = {
+		hp_affinity_lineal_vertical_forbidden
+		hp_affinity_cynical_lustful_lineal_vertical
+		affinity_vertical_marriage
 		affinity_direct_lineal_forbidden
 		affinity_avunculate_forbidden
-		affinity_vertical_marriage
 	}
 }
 
@@ -92,8 +117,10 @@ doctrine_affinity_direct = {
 	}
 
 	parameters = {
-		affinity_direct_lineal_forbidden
+		hp_affinity_lineal_forbidden
+		hp_affinity_cynical_lustful_lineal
 		affinity_direct_marriage
+		affinity_direct_lineal_forbidden
 	}
 }
 

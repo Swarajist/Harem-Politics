@@ -301,6 +301,29 @@ calyver_has_avunculate_affinity_trigger = {
 	}
 }
 
+# Root and CHARACTER: two characters whose tie is a lineal or vertical affinity that RITE forbids. False (the ban is
+# waived) when either of them holds RITE and is Cynical or Lustful; they pay Devotion for it on marriage or concubinage
+# (calyver_kin_partner_devotion_charge_effect). The horizontal ban has no such exception.
+calyver_affinity_not_waived_trigger = {
+	$RITE$ = { save_temporary_scope_as = affinity_waiver_rite }
+	NOR = {
+		AND = {
+			rite = scope:affinity_waiver_rite
+			OR = {
+				has_trait = cynical
+				has_trait = lustful
+			}
+		}
+		$CHARACTER$ = {
+			rite = scope:affinity_waiver_rite
+			OR = {
+				has_trait = cynical
+				has_trait = lustful
+			}
+		}
+	}
+}
+
 # Horizontal affinity: siblings-in-law, siblings' (former) consorts, consorts' siblings, step-siblings
 calyver_has_horizontal_affinity_trigger = {
 	save_temporary_scope_as = affinity_char_1
@@ -361,10 +384,12 @@ relation_with_character_is_incestuous_in_rite_trigger = {
 		AND = {
 			$RITE$ = { rite_has_parameter = affinity_direct_lineal_forbidden }
 			calyver_has_direct_lineal_affinity_trigger = { CHARACTER = $CHARACTER$ }
+			calyver_affinity_not_waived_trigger = { CHARACTER = $CHARACTER$ RITE = $RITE$ }
 		}
 		AND = {
 			$RITE$ = { rite_has_parameter = affinity_avunculate_forbidden }
 			calyver_has_avunculate_affinity_trigger = { CHARACTER = $CHARACTER$ }
+			calyver_affinity_not_waived_trigger = { CHARACTER = $CHARACTER$ RITE = $RITE$ }
 		}
 		AND = {
 			$RITE$ = { rite_has_parameter = affinity_horizontal_forbidden }

@@ -210,6 +210,7 @@ calyver_kin_partner_allowed_trigger = {
 # Root = a potential concubine. $TAKER$ = who would keep her. The concubine-standing rules for taking someone as a concubine.
 calyver_concubine_standing_allows_taking_trigger = {
 	calyver_kin_partner_allowed_trigger = { CHARACTER = $TAKER$ MODE = concubinage }
+	calyver_dharmashastra_concubine_allowed_trigger = { CHARACTER = $TAKER$ }
 }
 
 # Root = the potential concubine, for event options. The rules of make_concubine_interaction that an event does not already check.

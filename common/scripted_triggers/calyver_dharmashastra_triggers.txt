@@ -25,3 +25,17 @@ calyver_dharmashastra_marriage_allowed_trigger = {
 		}
 	}
 }
+# Root = a potential concubine. $CHARACTER$ = who would keep them. Under Dharmashastra only a lowborn, or one of another
+# faith, may be taken as a concubine.
+calyver_dharmashastra_concubine_allowed_trigger = {
+	trigger_if = {
+		limit = { $CHARACTER$.rite ?= { rite_has_parameter = hp_dharmashastra_lowborn_concubines } }
+		custom_tooltip = {
+			text = hp_dharmashastra_lowborn_concubine_tt
+			OR = {
+				is_lowborn = yes
+				NOT = { faith = $CHARACTER$.faith }
+			}
+		}
+	}
+}
