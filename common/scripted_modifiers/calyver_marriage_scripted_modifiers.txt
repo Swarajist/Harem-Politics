@@ -1,4 +1,24 @@
 ﻿marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
+	# Harem Politics: an AI who has the spouses they want takes no more, on either side (hp_desired_spouses_value)
+	modifier = {
+		add = -1000
+		OR = {
+			scope:secondary_recipient = { hp_ai_spouses_enough_trigger = yes }
+			AND = {
+				scope:puppet_or_actor = scope:secondary_actor
+				scope:secondary_actor = { hp_ai_spouses_enough_trigger = yes }
+			}
+		}
+		desc = HP_AI_SPOUSES_ENOUGH_REASON
+	}
+	# Harem Politics: one marrying for themselves (Find Spouse, or Arrange Marriage for oneself) is worth less with every
+	# spouse they already have; a relative's match is not affected
+	modifier = {
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:secondary_actor = { is_married = yes }
+		add = scope:secondary_actor.hp_existing_marriages_accept_value
+		desc = HP_EXISTING_MARRIAGES_REASON
+	}
 	modifier = {
 		scope:puppet_or_actor = { has_character_modifier = abandoned_marriage_modifier }
 		scope:puppet_or_actor = scope:secondary_actor

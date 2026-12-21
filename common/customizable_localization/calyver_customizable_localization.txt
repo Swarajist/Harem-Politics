@@ -2203,6 +2203,13 @@ hp_primary_spouse_word = {
 		localization_key = HP_WORD_PRIMARY_ZOROASTRIAN
 	}
 	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:hinduism_religion }
+		}
+		localization_key = HP_WORD_PRIMARY_HINDU
+	}
+	text = {
 		fallback = yes
 		localization_key = HP_WORD_PRIMARY
 	}
@@ -2239,6 +2246,13 @@ hp_secondary_spouse_word = {
 			court_owner ?= { religion = religion:zoroastrianism_religion }
 		}
 		localization_key = HP_WORD_SECONDARY_ZOROASTRIAN
+	}
+	text = {
+		trigger = {
+			court_owner ?= { is_female = no }
+			court_owner ?= { religion = religion:hinduism_religion }
+		}
+		localization_key = HP_WORD_SECONDARY_HINDU
 	}
 	text = {
 		fallback = yes

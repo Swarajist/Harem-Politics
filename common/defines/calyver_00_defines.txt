@@ -33,6 +33,9 @@ NCharacter = {
 	# Harem Politics: how many concubines an AI ruler wants, by tier from unlanded to hegemony, the Unrestricted wants of
 	# hp_ai_concubines_unrestricted_table (the mod's own value, hp_desired_concubines_value, sets them per faith)
 	DESIRED_CONCUBINES_PER_TIER = { 0 1 2 4 8 15 30 }
+}
+
+NReligion = {
 	# Harem Politics: vanilla's Too Few Spouses piety is charged by script instead, only in an Islamic faith that allows
 	# polygamy (hp_too_few_spouses_refresh_effect)
 	PIETY_LOSS_PER_MISSING_SPOUSE = 0

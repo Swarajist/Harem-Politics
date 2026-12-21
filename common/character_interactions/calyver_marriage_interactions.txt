@@ -544,20 +544,6 @@ marry_off_interaction = {
 		}
 
 		marriage_ai_accept_modifier = yes
-
-		# Harem Politics: an AI who has the spouses they want takes no more (hp_desired_spouses_value)
-		modifier = {
-			add = -1000
-			scope:secondary_recipient = { hp_ai_spouses_enough_trigger = yes }
-			desc = HP_AI_SPOUSES_ENOUGH_REASON
-		}
-		# Harem Politics: the sender marrying for themselves (Find Spouse) is worth less with every spouse they already have
-		modifier = {
-			scope:secondary_actor = scope:actor
-			scope:secondary_actor = { is_married = yes }
-			add = scope:secondary_actor.hp_existing_marriages_accept_value
-			desc = HP_EXISTING_MARRIAGES_REASON
-		}
 	}
 
 	send_option = {
@@ -3283,6 +3269,8 @@ demote_spouse_interaction = {
 			scope:puppet_or_actor.rite ?= { rite_has_parameter = divorce_side_chambers }
 			text = demote_spouse_marriage_inviolable
 		}
+		# Harem Politics: the Side Chambers make a concubine, so the Dharmashastra's rule for concubines holds
+		scope:recipient = { calyver_dharmashastra_concubine_allowed_trigger = { CHARACTER = scope:puppet_or_actor } }
 		scope:puppet_or_actor = {			
 			# Independent kings and emperors can take ex-spouses as concubines
 			custom_tooltip = {

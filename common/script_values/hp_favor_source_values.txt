@@ -1560,15 +1560,11 @@ hp_ai_spouses_rule_factor = {
 		value = 2
 	}
 }
-# Root = one marrying for themselves (Find Spouse). Each spouse they already have makes another match worth less to the
-# other side: -5 x spouses squared (one -5, two -20, three -45, four -80, six -180)
+# Root = one marrying for themselves (Find Spouse, or Arrange Marriage for oneself). Each spouse they already have makes
+# another match worth less to the other side: -30 a spouse (one -30, two -60, four -120)
 hp_existing_marriages_accept_value = {
-	value = 0
-	every_spouse = {
-		add = 1
-	}
-	multiply = hp_existing_marriages_spouse_count
-	multiply = -5
+	value = hp_existing_marriages_spouse_count
+	multiply = -30
 }
 # Root = a character. How many spouses they have
 hp_existing_marriages_spouse_count = {

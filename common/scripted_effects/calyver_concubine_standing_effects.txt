@@ -381,6 +381,7 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 # Not given to:
 #	Islam: a free wife could not be reduced to a concubine. Judaism: marriage ended only by a bill of divorce.
 #	Christianity: no divorce to begin with. Confucianism and Taoism: the Tang Code punished making a wife a concubine with two years' penal servitude.
+#	Hinduism: a wife is taken from one's own station, and the Dharmashastra keeps the highborn from serving as concubines.
 calyver_set_rite_default_divorce_effect = {
 	if = {
 		limit = {
@@ -392,6 +393,7 @@ calyver_set_rite_default_divorce_effect = {
 				rite_faith.religion = religion:christianity_religion
 				rite_faith.religion = religion:confucianism_religion
 				rite_faith.religion = religion:taoism_religion
+				rite_faith.religion = religion:hinduism_religion
 			}
 		}
 		change_rite_doctrine = doctrine_divorce_side_chambers
