@@ -41,6 +41,22 @@ hp_concubine = {
 				trigger = { is_female = yes concubinist ?= { culture = { has_cultural_parameter = dishu_system } } }
 				desc = trait_hp_concubine_qie
 			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { religion = religion:hinduism_religion } }
+				desc = trait_hp_concubine_dasi
+			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { religion = religion:zoroastrianism_religion } }
+				desc = trait_hp_concubine_kanizak
+			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { religion = religion:slavic_religion } }
+				desc = trait_hp_concubine_nalozhnitsa
+			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { religion = religion:hellenism_religion } }
+				desc = trait_hp_concubine_pallake
+			}
 			desc = trait_hp_concubine
 		}
 	}
@@ -87,6 +103,10 @@ hp_concubine_elevated = {
 			triggered_desc = {
 				trigger = { is_female = yes concubinist ?= { religion = religion:islam_religion } }
 				desc = trait_hp_concubine_umm_walad
+			}
+			triggered_desc = {
+				trigger = { is_female = yes concubinist ?= { religion = religion:hinduism_religion } }
+				desc = trait_hp_concubine_paswan
 			}
 			desc = trait_hp_concubine_elevated
 		}

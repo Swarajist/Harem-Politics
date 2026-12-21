@@ -400,6 +400,19 @@ calyver_set_rite_default_divorce_effect = {
 	}
 }
 
+# Root = rite. Game start only, so a faith that reforms away from it is never switched back.
+# Hinduism: a son born of a concubine (a dasiputra) took a share only if his father granted it (Yajnavalkya 2.133-134),
+# so Hindu rites hold Legitimization in place of vanilla's Equal Standing.
+calyver_set_rite_default_bastardry_effect = {
+	if = {
+		limit = {
+			rite_faith.religion = religion:hinduism_religion
+			rite_has_doctrine = doctrine_bastardry_none
+		}
+		change_rite_doctrine = doctrine_bastardry_legitimization
+	}
+}
+
 # Gives existing concubines their trait and brings every household up to date. Runs once, at game start or on the first
 # quarterly pulse of a save that predates this feature.
 calyver_concubine_standing_setup_effect = {
@@ -411,6 +424,7 @@ calyver_concubine_standing_setup_effect = {
 		every_faith = {
 			every_faith_rite = {
 				calyver_set_rite_default_divorce_effect = yes
+				calyver_set_rite_default_bastardry_effect = yes
 			}
 		}
 	}
