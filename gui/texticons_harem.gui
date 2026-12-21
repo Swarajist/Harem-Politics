@@ -70,3 +70,13 @@ texticon = { # Harem Authority
 		fontsize = 16
 	}
 }
+texticon = { # Splendor (gui/hp_harem_splendor.gui), as vanilla's legitimacy_icon
+	icon = hp_splendor_icon
+	iconsize = {
+		texture = "gfx/interface/icons/hp_splendor/hp_splendor.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+		uv = { 0.05 0.05 1 1 }
+	}
+}

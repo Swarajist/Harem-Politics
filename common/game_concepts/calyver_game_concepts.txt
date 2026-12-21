@@ -92,5 +92,5 @@ horizontal_affinity = {
 harem_splendor = {
 	alias = { splendor }
 	parent = harem
-	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+	texture = "gfx/interface/icons/hp_splendor/hp_splendor.dds"
 }

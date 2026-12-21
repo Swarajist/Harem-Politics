@@ -9,11 +9,10 @@
 #   hp_splendor_next_threshold, and calyver_harem_splendor_level_difference (level less expected level, -5 to 5;
 #   below zero it gives hp_harem_splendor_below_N).
 #
-# ICON PLACEHOLDERS (vanilla textures standing in until the splendor icons are made):
-#   1. Button level icon: gfx/interface/icons/legitimacy_types/levels/_default.dds (a 350x70 strip of five 70x70 frames;
-#      a splendor strip would have eight, one per level 0-7)
-#   2. Track header flat icon: gfx/interface/icons/legitimacy_types/flat/_default.dds (80x80)
-#   3. Flat icon inside the expected pin on the track: the same flat legitimacy icon (in each level marker below)
+# Icons (gfx/interface/icons/hp_splendor, built by ck3tools/hp_icons/build_splendor_icons.py from the peony sheet),
+# after vanilla legitimacy's:
+#   hp_splendor_levels.dds: the button's level icon, eight 70x70 frames, one per level 0-7
+#   hp_splendor_flat.dds: the flat icon (80x80) in the track header and inside the expected pin
 
 types hp_harem_splendor_types {
 	### The button: the level icon in a ring showing the way to the next level. Hover for the tooltip.
@@ -38,13 +37,12 @@ types hp_harem_splendor_types {
 			size = { 100% 100% }
 		}
 
-		# ICON PLACEHOLDER 1. As vanilla's: frame = IntToFrameIndex( level ), with no clamping (vanilla's 6- and 8-level
-		# legitimacy types use five-frame strips too)
+		# The level icon: frame = IntToFrameIndex( level ), as vanilla's
 		icon = {
 			parentanchor = vcenter
 			position = { 6 0 }
 			size = { 36 36 }
-			texture = "gfx/interface/icons/legitimacy_types/levels/_default.dds"
+			texture = "gfx/interface/icons/hp_splendor/hp_splendor_levels.dds"
 			framesize = { 70 70 }
 			frame = "[IntToFrameIndex( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_splendor_level') ) )]"
 		}
@@ -160,11 +158,34 @@ types hp_harem_splendor_types {
 					size = { 0 15 }
 				}
 
-				# The net monthly change (hp_spl_monthly_change), its breakdown on hover, as vanilla's monthly legitimacy
+				# The net monthly change (hp_spl_monthly_change), its breakdown on hover in vanilla's value breakdown
+				# tooltip, as monthly legitimacy's: the harem and the legacy lines each open their parts in turn
 				hbox = {
+					datacontext = "[GuiScope.SetRoot( GetPlayer.MakeScope ).GetScriptValueBreakdown( 'hp_spl_monthly_change' )]"
 					layoutpolicy_horizontal = expanding
-					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_tolerated_bonus'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_MONTHLY_TT', 'HP_SPLENDOR_WIDGET_MONTHLY_TT_TOLERATED' )]"
 					using = tooltip_se
+
+					tooltip_visible = "[ValueBreakdown.HasTooltip]"
+					tooltipwidget = {
+						widget_value_breakdown_tooltip = {
+							datacontext = "[GuiScope.SetRoot( GetPlayer.MakeScope ).GetScriptValueBreakdown( 'hp_spl_monthly_change' )]"
+
+							blockoverride "header_text"
+							{
+								text = "HP_SPL_BD_TITLE"
+							}
+
+							blockoverride "footer"
+							{
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									margin_top = 6
+									text = "HP_SPL_BD_SETTLES"
+									default_format = "#weak"
+								}
+							}
+						}
+					}
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
@@ -195,10 +216,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# ICON PLACEHOLDER 2: the legitimacy flat icon
 					icon_flat_standard = {
 						size = { 30 30 }
-						texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+						texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 					}
 
 					text_single = {
@@ -259,7 +279,6 @@ types hp_harem_splendor_types {
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
 								widget = {
 									parentanchor = center
 									size = { 22 22 }
@@ -267,13 +286,13 @@ types hp_harem_splendor_types {
 									icon_flat_standard_red = {
 										size = { 100% 100% }
 										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
 										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 								}
 							}
@@ -287,6 +306,12 @@ types hp_harem_splendor_types {
 						blockoverride "visible_inactive"
 						{
 							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)0' ) )]"
+						}
+
+						blockoverride "marker_tooltip"
+						{
+							tooltip = "HP_SPLENDOR_TRACK_TOOLTIP_0"
+							using = tooltip_se
 						}
 
 						blockoverride "marker_text"
@@ -332,7 +357,6 @@ types hp_harem_splendor_types {
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
 								widget = {
 									parentanchor = center
 									size = { 22 22 }
@@ -340,13 +364,13 @@ types hp_harem_splendor_types {
 									icon_flat_standard_red = {
 										size = { 100% 100% }
 										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
 										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 								}
 							}
@@ -360,6 +384,12 @@ types hp_harem_splendor_types {
 						blockoverride "visible_inactive"
 						{
 							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)1' ) )]"
+						}
+
+						blockoverride "marker_tooltip"
+						{
+							tooltip = "HP_SPLENDOR_TRACK_TOOLTIP_1"
+							using = tooltip_se
 						}
 
 						blockoverride "marker_text"
@@ -405,7 +435,6 @@ types hp_harem_splendor_types {
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
 								widget = {
 									parentanchor = center
 									size = { 22 22 }
@@ -413,13 +442,13 @@ types hp_harem_splendor_types {
 									icon_flat_standard_red = {
 										size = { 100% 100% }
 										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
 										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 								}
 							}
@@ -433,6 +462,12 @@ types hp_harem_splendor_types {
 						blockoverride "visible_inactive"
 						{
 							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)2' ) )]"
+						}
+
+						blockoverride "marker_tooltip"
+						{
+							tooltip = "HP_SPLENDOR_TRACK_TOOLTIP_2"
+							using = tooltip_se
 						}
 
 						blockoverride "marker_text"
@@ -478,7 +513,6 @@ types hp_harem_splendor_types {
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
 								widget = {
 									parentanchor = center
 									size = { 22 22 }
@@ -486,13 +520,13 @@ types hp_harem_splendor_types {
 									icon_flat_standard_red = {
 										size = { 100% 100% }
 										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
 										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 								}
 							}
@@ -506,6 +540,12 @@ types hp_harem_splendor_types {
 						blockoverride "visible_inactive"
 						{
 							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)3' ) )]"
+						}
+
+						blockoverride "marker_tooltip"
+						{
+							tooltip = "HP_SPLENDOR_TRACK_TOOLTIP_3"
+							using = tooltip_se
 						}
 
 						blockoverride "marker_text"
@@ -551,7 +591,6 @@ types hp_harem_splendor_types {
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
 								widget = {
 									parentanchor = center
 									size = { 22 22 }
@@ -559,13 +598,13 @@ types hp_harem_splendor_types {
 									icon_flat_standard_red = {
 										size = { 100% 100% }
 										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
 										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 								}
 							}
@@ -579,6 +618,12 @@ types hp_harem_splendor_types {
 						blockoverride "visible_inactive"
 						{
 							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)4' ) )]"
+						}
+
+						blockoverride "marker_tooltip"
+						{
+							tooltip = "HP_SPLENDOR_TRACK_TOOLTIP_4"
+							using = tooltip_se
 						}
 
 						blockoverride "marker_text"
@@ -624,7 +669,6 @@ types hp_harem_splendor_types {
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
 								widget = {
 									parentanchor = center
 									size = { 22 22 }
@@ -632,13 +676,13 @@ types hp_harem_splendor_types {
 									icon_flat_standard_red = {
 										size = { 100% 100% }
 										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
 										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 								}
 							}
@@ -652,6 +696,12 @@ types hp_harem_splendor_types {
 						blockoverride "visible_inactive"
 						{
 							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)5' ) )]"
+						}
+
+						blockoverride "marker_tooltip"
+						{
+							tooltip = "HP_SPLENDOR_TRACK_TOOLTIP_5"
+							using = tooltip_se
 						}
 
 						blockoverride "marker_text"
@@ -697,7 +747,6 @@ types hp_harem_splendor_types {
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
 								widget = {
 									parentanchor = center
 									size = { 22 22 }
@@ -705,13 +754,13 @@ types hp_harem_splendor_types {
 									icon_flat_standard_red = {
 										size = { 100% 100% }
 										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
 										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 								}
 							}
@@ -725,6 +774,12 @@ types hp_harem_splendor_types {
 						blockoverride "visible_inactive"
 						{
 							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)6' ) )]"
+						}
+
+						blockoverride "marker_tooltip"
+						{
+							tooltip = "HP_SPLENDOR_TRACK_TOOLTIP_6"
+							using = tooltip_se
 						}
 
 						blockoverride "marker_text"
@@ -770,7 +825,6 @@ types hp_harem_splendor_types {
 									texture = "gfx/interface/window_legend_chronicle/pin_under_expected_legitimacy.dds"
 								}
 
-								# ICON PLACEHOLDER 3: the legitimacy flat icon
 								widget = {
 									parentanchor = center
 									size = { 22 22 }
@@ -778,13 +832,13 @@ types hp_harem_splendor_types {
 									icon_flat_standard_red = {
 										size = { 100% 100% }
 										visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 
 									icon_flat_standard = {
 										size = { 100% 100% }
 										visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') ) )]"
-										texture = "gfx/interface/icons/legitimacy_types/flat/_default.dds"
+										texture = "gfx/interface/icons/hp_splendor/hp_splendor_flat.dds"
 									}
 								}
 							}
@@ -798,6 +852,12 @@ types hp_harem_splendor_types {
 						blockoverride "visible_inactive"
 						{
 							visible = "[Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)7' ) )]"
+						}
+
+						blockoverride "marker_tooltip"
+						{
+							tooltip = "HP_SPLENDOR_TRACK_TOOLTIP_7"
+							using = tooltip_se
 						}
 
 						blockoverride "marker_text"

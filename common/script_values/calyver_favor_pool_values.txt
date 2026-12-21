@@ -403,10 +403,159 @@ hp_spl_condition = {
 		divide = hp_spl_member_count
 	}
 }
-# Root = a ruler. Size x condition: a large harem kept well earns much, a large one neglected loses as much
+# Root = a ruler. The average worth of the harem's members (hp_spl_size / hp_spl_member_count). Each member's score
+# times this is their share of size x condition, so the parts below add up to it
+hp_spl_avg_worth = {
+	value = 0
+	if = {
+		limit = { hp_spl_member_count > 0 }
+		value = hp_spl_size
+		divide = hp_spl_member_count
+	}
+}
+# Root = a ruler. The share of size x condition from Beloved consorts
+hp_spl_harem_beloved = {
+	value = 0
+	every_consort = {
+		limit = {
+			is_courtier_of = root
+			hp_spl_consort_score >= 1
+		}
+		add = hp_spl_consort_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. The share of size x condition from Favored consorts
+hp_spl_harem_favored = {
+	value = 0
+	every_consort = {
+		limit = {
+			is_courtier_of = root
+			hp_spl_consort_score = 0.8
+		}
+		add = hp_spl_consort_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. The share of size x condition from consorts with no favor either way
+hp_spl_harem_neutral = {
+	value = 0
+	every_consort = {
+		limit = {
+			is_courtier_of = root
+			hp_spl_consort_score = 0.4
+		}
+		add = hp_spl_consort_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. The share of size x condition from Unfavored consorts
+hp_spl_harem_unfavored = {
+	value = 0
+	every_consort = {
+		limit = {
+			is_courtier_of = root
+			hp_spl_consort_score = -0.5
+		}
+		add = hp_spl_consort_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. The share of size x condition from Forgotten consorts
+hp_spl_harem_forgotten = {
+	value = 0
+	every_consort = {
+		limit = {
+			is_courtier_of = root
+			hp_spl_consort_score <= -1
+		}
+		add = hp_spl_consort_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. The share of size x condition from Over-pampered children
+hp_spl_harem_overpampered = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = root
+			hp_spl_child_score = 0.5
+		}
+		add = hp_spl_child_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. The share of size x condition from Pampered children
+hp_spl_harem_pampered = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = root
+			hp_spl_child_score = 0.6
+		}
+		add = hp_spl_child_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. The share of size x condition from children in ordinary care
+hp_spl_harem_ordinary = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = root
+			hp_spl_child_score = 0.3
+		}
+		add = hp_spl_child_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. The share of size x condition from children raised in hardship
+hp_spl_harem_hardship = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = root
+			hp_spl_child_score = -0.3
+		}
+		add = hp_spl_child_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. The share of size x condition from harshly raised children
+hp_spl_harem_harsh = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = root
+			hp_spl_child_score = -0.6
+		}
+		add = hp_spl_child_score
+	}
+	multiply = hp_spl_avg_worth
+}
+# Root = a ruler. Size x condition (hp_spl_size x hp_spl_condition), by its parts: a large harem kept well earns much,
+# a large one neglected loses as much
 hp_spl_harem_term = {
-	value = hp_spl_size
-	multiply = hp_spl_condition
+	value = hp_spl_harem_beloved
+	add = hp_spl_harem_favored
+	add = hp_spl_harem_neutral
+	add = hp_spl_harem_unfavored
+	add = hp_spl_harem_forgotten
+	add = hp_spl_harem_overpampered
+	add = hp_spl_harem_pampered
+	add = hp_spl_harem_ordinary
+	add = hp_spl_harem_hardship
+	add = hp_spl_harem_harsh
 }
 
 # Root = a character with a domicile. Its rank: the level of its main building (1-6)
@@ -541,34 +690,48 @@ hp_spl_kin_value = {
 		}
 	}
 }
-# Root = a ruler. The legacy: descendants (children full, grandchildren half, further down a quarter), siblings and
-# step-siblings (the children of a step-parent who are not siblings), by hp_spl_kin_value
-hp_spl_legacy_term = {
+# Root = a ruler. The legacy's parts, by hp_spl_kin_value: children (full)
+hp_spl_legacy_children = {
 	value = 0
 	every_child = {
 		add = hp_spl_kin_value
+	}
+}
+# Root = a ruler. Grandchildren (half)
+hp_spl_legacy_grandchildren = {
+	value = 0
+	every_child = {
 		every_child = {
-			add = {
-				value = hp_spl_kin_value
-				multiply = 0.5
-			}
+			add = hp_spl_kin_value
+		}
+	}
+	multiply = 0.5
+}
+# Root = a ruler. Great- and great-great-grandchildren (a quarter)
+hp_spl_legacy_descendants = {
+	value = 0
+	every_child = {
+		every_child = {
 			every_child = {
-				add = {
-					value = hp_spl_kin_value
-					multiply = 0.25
-				}
+				add = hp_spl_kin_value
 				every_child = {
-					add = {
-						value = hp_spl_kin_value
-						multiply = 0.25
-					}
+					add = hp_spl_kin_value
 				}
 			}
 		}
 	}
+	multiply = 0.25
+}
+# Root = a ruler. Siblings
+hp_spl_legacy_siblings = {
+	value = 0
 	every_sibling = {
 		add = hp_spl_kin_value
 	}
+}
+# Root = a ruler. Step-siblings: the children of a step-parent who are not siblings
+hp_spl_legacy_step_siblings = {
+	value = 0
 	every_relation = {
 		type = hp_step_parent
 		every_child = {
@@ -579,6 +742,15 @@ hp_spl_legacy_term = {
 			add = hp_spl_kin_value
 		}
 	}
+}
+# Root = a ruler. The legacy: descendants (children full, grandchildren half, further down a quarter), siblings and
+# step-siblings
+hp_spl_legacy_term = {
+	value = hp_spl_legacy_children
+	add = hp_spl_legacy_grandchildren
+	add = hp_spl_legacy_descendants
+	add = hp_spl_legacy_siblings
+	add = hp_spl_legacy_step_siblings
 }
 # Root = a ruler. Splendor earned this month: the harem and its legacy, a quarter more where the rite tolerates
 # concubinage (hp_concubines_tolerated_splendor) and the earnings are positive
@@ -611,10 +783,139 @@ hp_spl_decay = {
 	value = calyver_harem_splendor_value
 	multiply = 0.02
 }
-# Root = a ruler. The net change this month
+# Root = a ruler. The net change this month (hp_spl_monthly_gain less hp_spl_decay), built for the engine's breakdown
+# (gui/hp_harem_splendor.gui): a line for the harem and one for the legacy, each with its parts on hover, then the
+# Tolerated bonus and the decay
 hp_spl_monthly_change = {
-	value = hp_spl_monthly_gain
-	subtract = hp_spl_decay
+	value = 0
+	add = {
+		desc = HP_SPL_BD_HAREM
+		value = 0
+		if = {
+			limit = { hp_spl_harem_beloved != 0 }
+			add = {
+				value = hp_spl_harem_beloved
+				desc = HP_SPL_BD_BELOVED
+			}
+		}
+		if = {
+			limit = { hp_spl_harem_favored != 0 }
+			add = {
+				value = hp_spl_harem_favored
+				desc = HP_SPL_BD_FAVORED
+			}
+		}
+		if = {
+			limit = { hp_spl_harem_neutral != 0 }
+			add = {
+				value = hp_spl_harem_neutral
+				desc = HP_SPL_BD_NEUTRAL
+			}
+		}
+		if = {
+			limit = { hp_spl_harem_unfavored != 0 }
+			add = {
+				value = hp_spl_harem_unfavored
+				desc = HP_SPL_BD_UNFAVORED
+			}
+		}
+		if = {
+			limit = { hp_spl_harem_forgotten != 0 }
+			add = {
+				value = hp_spl_harem_forgotten
+				desc = HP_SPL_BD_FORGOTTEN
+			}
+		}
+		if = {
+			limit = { hp_spl_harem_overpampered != 0 }
+			add = {
+				value = hp_spl_harem_overpampered
+				desc = HP_SPL_BD_OVERPAMPERED
+			}
+		}
+		if = {
+			limit = { hp_spl_harem_pampered != 0 }
+			add = {
+				value = hp_spl_harem_pampered
+				desc = HP_SPL_BD_PAMPERED
+			}
+		}
+		if = {
+			limit = { hp_spl_harem_ordinary != 0 }
+			add = {
+				value = hp_spl_harem_ordinary
+				desc = HP_SPL_BD_ORDINARY
+			}
+		}
+		if = {
+			limit = { hp_spl_harem_hardship != 0 }
+			add = {
+				value = hp_spl_harem_hardship
+				desc = HP_SPL_BD_HARDSHIP
+			}
+		}
+		if = {
+			limit = { hp_spl_harem_harsh != 0 }
+			add = {
+				value = hp_spl_harem_harsh
+				desc = HP_SPL_BD_HARSH
+			}
+		}
+	}
+	add = {
+		desc = HP_SPL_BD_LEGACY
+		value = 0
+		if = {
+			limit = { hp_spl_legacy_children != 0 }
+			add = {
+				value = hp_spl_legacy_children
+				desc = HP_SPL_BD_CHILDREN
+			}
+		}
+		if = {
+			limit = { hp_spl_legacy_grandchildren != 0 }
+			add = {
+				value = hp_spl_legacy_grandchildren
+				desc = HP_SPL_BD_GRANDCHILDREN
+			}
+		}
+		if = {
+			limit = { hp_spl_legacy_descendants != 0 }
+			add = {
+				value = hp_spl_legacy_descendants
+				desc = HP_SPL_BD_DESCENDANTS
+			}
+		}
+		if = {
+			limit = { hp_spl_legacy_siblings != 0 }
+			add = {
+				value = hp_spl_legacy_siblings
+				desc = HP_SPL_BD_SIBLINGS
+			}
+		}
+		if = {
+			limit = { hp_spl_legacy_step_siblings != 0 }
+			add = {
+				value = hp_spl_legacy_step_siblings
+				desc = HP_SPL_BD_STEP_SIBLINGS
+			}
+		}
+	}
+	if = {
+		limit = { calyver_harem_splendor_tolerated_bonus != 0 }
+		add = {
+			value = calyver_harem_splendor_tolerated_bonus
+			desc = HP_SPL_BD_TOLERATED
+		}
+	}
+	if = {
+		limit = { hp_spl_decay != 0 }
+		add = {
+			value = hp_spl_decay
+			multiply = -1
+			desc = HP_SPL_BD_DECAY
+		}
+	}
 }
 # Root = a ruler. Where Splendor settles if nothing changes: 50 months of earnings
 hp_spl_equilibrium = {

@@ -973,6 +973,14 @@ Agreed with the user; built as the skeleton, tasks and positions to follow.
 - **To come:** council-like tasks for the Head of the Harem and the Harem Keeper (one active each, the first of each
   available from the start: the Keeper's is the income/spending task, the Head's another), one new per level; the
   Master of Entertainments court position (level 6). Other positions undecided. Authority to be revisited.
+- **Widget (2026-12-21).** The monthly change opens vanilla's value breakdown (GetScriptValueBreakdown on
+  hp_spl_monthly_change, whose descs make the lines): "From size and condition" and "From legacy", each opening its
+  parts (consorts by favor and children by care, each part = its members' scores x the average worth, so they sum to
+  size x condition; kin by relation), then Tolerated Concubinage and Decay. No formulas shown. The level markers on the
+  track have tooltips as vanilla's (level, threshold, its effects against the expected level).
+- **Icons:** gfx/interface/icons/hp_splendor (eight-frame level strip, flat, text icon @hp_splendor_icon!) and
+  modifiers/hp_splendor_{positive,negative,mixed}, built from the user's peony sheet by
+  ck3tools/hp_icons/build_splendor_icons.py (interior lines traced in seams_traced.py).
 
 ---
 
