@@ -1,0 +1,25 @@
+﻿l_english:
+ ### Step-family relations (common/scripted_relations/hp_step_relations.txt) ###
+ # The relation name has no character context, so the names are neutral; the reasons are gendered.
+ hp_step_parent: "Step-parent"
+ hp_step_child: "Step-child"
+ hp_parent_concubine: "Parent's Concubine"
+ hp_keeper_child: "Keeper's Child"
+ hp_concubine_in_law: "Concubine-in-law"
+ hp_keeper_parent: "Keeper's Parent"
+
+ hp_step_parent_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] step-parent, a spouse or former spouse of a parent"
+ hp_step_child_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] step-child, the child of a spouse or former spouse"
+ hp_parent_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] parent"
+ hp_keeper_child_desc: "This is a child of [CHARACTER.GetShortUINamePossessiveNoTooltip] keeper, past or present"
+ hp_concubine_in_law_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] child"
+ hp_keeper_parent_desc: "This is a parent of [CHARACTER.GetShortUINamePossessiveNoTooltip] keeper, past or present"
+
+ # Reasons: CHARACTER = relation owner, TARGET_CHARACTER = target, TARGET_CHARACTER_2 = the parent or child who links them.
+ # The _corresponding variants are read from the other side, so CHARACTER and TARGET_CHARACTER swap.
+ hp_step_parent_reason: "[TARGET_CHARACTER.GetShortUIName|U] married [CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
+ hp_step_parent_reason_corresponding: "[CHARACTER.GetShortUIName|U] married [TARGET_CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
+ hp_parent_concubine_reason: "[TARGET_CHARACTER.GetShortUIName|U] became a concubine of [CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
+ hp_parent_concubine_reason_corresponding: "[CHARACTER.GetShortUIName|U] became a concubine of [TARGET_CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
+ hp_concubine_in_law_reason: "[TARGET_CHARACTER.GetShortUIName|U] became a concubine of [CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'daughter', 'son' )], [TARGET_CHARACTER_2.GetShortUIName]."
+ hp_concubine_in_law_reason_corresponding: "[CHARACTER.GetShortUIName|U] became a concubine of [TARGET_CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'daughter', 'son' )], [TARGET_CHARACTER_2.GetShortUIName]."

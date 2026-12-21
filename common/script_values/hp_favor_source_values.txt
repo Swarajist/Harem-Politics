@@ -1288,3 +1288,17 @@ hp_kept_earned_from_bar_value = {
 	min = 0
 	max = hp_fav_cap
 }
+### Tolerated concubinage (hp_tolerated_concubines_refresh_effect) ###
+# Root = a character. Their number of concubines, at most 20, when their rite tolerates concubinage; else 0
+hp_tolerated_concubines_tier_value = {
+	value = 0
+	if = {
+		limit = {
+			rite ?= { rite_has_parameter = hp_concubines_tolerated }
+		}
+		every_concubine = {
+			add = 1
+		}
+	}
+	max = 20
+}

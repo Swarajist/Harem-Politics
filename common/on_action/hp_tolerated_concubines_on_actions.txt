@@ -1,0 +1,37 @@
+﻿## Harem Politics: Tolerated concubinage, kept up to date ##
+
+# root = the concubinist, scope:concubine = the concubine
+on_concubinage = {
+	on_actions = {
+		hp_tolerated_concubines_refresh
+	}
+}
+# root = the concubinist
+on_concubinage_end = {
+	on_actions = {
+		hp_tolerated_concubines_refresh
+	}
+}
+# Once a year for every playable ruler who keeps concubines or carries a tier (a faith that changed, a concubine gone)
+yearly_playable_pulse = {
+	on_actions = {
+		hp_tolerated_concubines_yearly
+	}
+}
+
+hp_tolerated_concubines_refresh = {
+	effect = {
+		hp_tolerated_concubines_refresh_effect = yes
+	}
+}
+hp_tolerated_concubines_yearly = {
+	trigger = {
+		OR = {
+			any_concubine = { }
+			has_variable = hp_tol_tier
+		}
+	}
+	effect = {
+		hp_tolerated_concubines_refresh_effect = yes
+	}
+}

@@ -26,10 +26,35 @@ calyver_set_rite_marriage_doctrines_effect = {
 			add_rite_doctrine = hp_special_doctrine_dharmashastra
 		}
 	}
-	# A save from before the 3-concubine tier became the 4 tier (doctrine_concubines_3 is kept hidden for it)
+	# A save from before Tolerated and Unrestricted: the retired numbered tiers move over, 30 and up to Unrestricted, the
+	# smaller ones by religion (but never to Forbidden: the rite allowed concubines)
 	if = {
-		limit = { rite_has_doctrine = doctrine_concubines_3 }
-		change_rite_doctrine = doctrine_concubines_4
+		limit = { calyver_rite_has_old_concubine_tier_trigger = yes }
+		if = {
+			limit = {
+				OR = {
+					rite_has_doctrine = doctrine_concubines_30
+					rite_has_doctrine = doctrine_concubines_50
+					rite_has_doctrine = doctrine_concubines_100
+					rite_has_doctrine = doctrine_concubines_130
+				}
+			}
+			calyver_rite_concubines_setting_effect = { KIND = unrestricted HOW = change_rite_doctrine }
+		}
+		else = {
+			calyver_rite_concubines_by_religion_effect = { FORBID = no HOW = change_rite_doctrine }
+		}
+	}
+	# Tolerated or Unrestricted in a cap variant other than the game rule's (hp_concubine_cap)
+	if = {
+		limit = { calyver_rite_concubine_cap_mismatch_trigger = yes }
+		if = {
+			limit = { calyver_rite_concubines_tolerated_trigger = yes }
+			calyver_rite_concubines_setting_effect = { KIND = tolerated HOW = change_rite_doctrine }
+		}
+		else = {
+			calyver_rite_concubines_setting_effect = { KIND = unrestricted HOW = change_rite_doctrine }
+		}
 	}
 	if = {
 		limit = {
@@ -37,17 +62,7 @@ calyver_set_rite_marriage_doctrines_effect = {
 		}
 		if = {
 			limit = {
-				NOR = {
-					rite_has_doctrine = doctrine_concubines_0
-					rite_has_doctrine = doctrine_concubines_4
-					rite_has_doctrine = doctrine_concubines_5
-					rite_has_doctrine = doctrine_concubines_8
-					rite_has_doctrine = doctrine_concubines_10
-					rite_has_doctrine = doctrine_concubines_30
-					rite_has_doctrine = doctrine_concubines_50
-					rite_has_doctrine = doctrine_concubines_100
-					rite_has_doctrine = doctrine_concubines_130
-				}
+				calyver_rite_has_concubinage_setting_trigger = no
 			}
 			add_rite_doctrine = doctrine_concubines_0
 		}
@@ -94,17 +109,7 @@ calyver_set_rite_marriage_doctrines_effect = {
 		}
 		if = {
 			limit = {
-				NOR = {
-					rite_has_doctrine = doctrine_concubines_0
-					rite_has_doctrine = doctrine_concubines_4
-					rite_has_doctrine = doctrine_concubines_5
-					rite_has_doctrine = doctrine_concubines_8
-					rite_has_doctrine = doctrine_concubines_10
-					rite_has_doctrine = doctrine_concubines_30
-					rite_has_doctrine = doctrine_concubines_50
-					rite_has_doctrine = doctrine_concubines_100
-					rite_has_doctrine = doctrine_concubines_130
-				}
+				calyver_rite_has_concubinage_setting_trigger = no
 			}
 			if = {
 				limit = {
@@ -113,10 +118,10 @@ calyver_set_rite_marriage_doctrines_effect = {
 						has_game_rule = calyver_harem_concubinage_10
 					}
 				}
-				add_rite_doctrine = doctrine_concubines_10
+				calyver_rite_concubines_setting_effect = { KIND = unrestricted HOW = add_rite_doctrine }
 			}
 			else = {
-				add_rite_doctrine = doctrine_concubines_4
+				calyver_rite_concubines_by_religion_effect = { FORBID = no HOW = add_rite_doctrine }
 			}
 		}
 		if = {
@@ -159,29 +164,19 @@ calyver_set_rite_marriage_doctrines_effect = {
 		}
 		if = {
 			limit = {
-				NOR = {
-					rite_has_doctrine = doctrine_concubines_0
-					rite_has_doctrine = doctrine_concubines_4
-					rite_has_doctrine = doctrine_concubines_5
-					rite_has_doctrine = doctrine_concubines_8
-					rite_has_doctrine = doctrine_concubines_10
-					rite_has_doctrine = doctrine_concubines_30
-					rite_has_doctrine = doctrine_concubines_50
-					rite_has_doctrine = doctrine_concubines_100
-					rite_has_doctrine = doctrine_concubines_130
-				}
+				calyver_rite_has_concubinage_setting_trigger = no
 			}
 			if = {
 				limit = {
 					has_game_rule = calyver_harem_polygamy
 				}
-				add_rite_doctrine = doctrine_concubines_4
+				calyver_rite_concubines_by_religion_effect = { FORBID = yes HOW = add_rite_doctrine }
 			}
 			else_if = {
 				limit = {
 					has_game_rule = calyver_harem_polygamy_10
 				}
-				add_rite_doctrine = doctrine_concubines_10
+				calyver_rite_concubines_setting_effect = { KIND = unrestricted HOW = add_rite_doctrine }
 			}
 			else = {
 				add_rite_doctrine = doctrine_concubines_0
@@ -204,9 +199,9 @@ calyver_set_rite_marriage_doctrines_effect = {
 			change_rite_doctrine = doctrine_concubines_0
 		}
 		else_if = {
-			# Islam: four wives, and concubines without number in law; 30 keeps big harems possible without making them common
+			# Islam: four wives, and concubines without number in law
 			limit = { rite_faith.religion = religion:islam_religion }
-			change_rite_doctrine = doctrine_concubines_30
+			calyver_rite_concubines_setting_effect = { KIND = unrestricted HOW = change_rite_doctrine }
 		}
 		else_if = {
 			# Jainism: the householder's vow of contentment with his own wives counts a kept woman or a courtesan
@@ -262,4 +257,43 @@ calyver_set_rite_marriage_doctrines_effect = {
 		}
 	}
 	calyver_set_rite_concubine_standing_doctrines_effect = yes
+}
+
+# Root is a rite. Gives it (HOW = add_rite_doctrine or change_rite_doctrine) the concubinage setting KIND (tolerated or
+# unrestricted) in the cap variant of the game rule in play (hp_concubine_cap)
+calyver_rite_concubines_setting_effect = {
+	if = {
+		limit = { has_game_rule = hp_concubine_cap_999 }
+		$HOW$ = doctrine_concubines_$KIND$_999
+	}
+	else_if = {
+		limit = { has_game_rule = hp_concubine_cap_500 }
+		$HOW$ = doctrine_concubines_$KIND$_500
+	}
+	else_if = {
+		limit = { has_game_rule = hp_concubine_cap_250 }
+		$HOW$ = doctrine_concubines_$KIND$_250
+	}
+	else = {
+		$HOW$ = doctrine_concubines_$KIND$
+	}
+}
+
+# Root is a rite. Concubinage by its religion: unrestricted for Islam, the Chinese faiths and the steppe faiths;
+# forbidden for Christianity, Judaism, dualism and Jainism (only with FORBID = yes, else tolerated); tolerated elsewhere
+calyver_rite_concubines_by_religion_effect = {
+	if = {
+		limit = { calyver_rite_concubines_unrestricted_by_religion_trigger = yes }
+		calyver_rite_concubines_setting_effect = { KIND = unrestricted HOW = $HOW$ }
+	}
+	else_if = {
+		limit = {
+			always = $FORBID$
+			calyver_rite_concubines_forbidden_by_religion_trigger = yes
+		}
+		$HOW$ = doctrine_concubines_0
+	}
+	else = {
+		calyver_rite_concubines_setting_effect = { KIND = tolerated HOW = $HOW$ }
+	}
 }

@@ -885,6 +885,34 @@ Nothing can select it today; every table that depends on spending already has it
   Kamuy direct; every other faith vertical.
 - The character window override (`gui/window_character.gui`) and its loc are removed: the Harem window covers it.
 
+## 22h. Concubinage settings, step relations, portrait icons (2026-12-21)
+
+- **Concubinage Type** is now Forbidden (`doctrine_concubines_0`), Tolerated or Unrestricted. The numbered tiers
+  (4–130, legacy 3) are hidden and moved over by `calyver_set_rite_marriage_doctrines_effect`: 30 and up to
+  Unrestricted, smaller ones by religion (never to Forbidden). The cap is technical only: game rule `hp_concubine_cap`
+  (100 default, 250, 500, 999), each a doctrine variant (`doctrine_concubines_tolerated[_250|_500|_999]`, same for
+  unrestricted); only the rule's variant is shown, and a rite on another variant is moved onto it.
+- **By religion at start:** Forbidden for Christianity, Judaism, dualism, Jainism (polygamous faiths under the Managed
+  Harem rule); Unrestricted for Islam, Confucianism, Taoism, Tengri, Magyar and Siberian faiths; Tolerated elsewhere. The
+  Expanded rules give Unrestricted; Standard/Expanded Polygamy forbid concubines. Krishnaism and Jainism keep their own.
+- **Tolerated penalty** (no free allowance; `hp_tolerated_concubines_N`, N = concubines, at most 20): piety
+  -0.1 x N^1.5 a month, clergy and zealot opinion -3 x N (at most -30), spouse opinion -2 x N (at most -30). Refreshed
+  on concubinage start and end, every month for a player, and yearly for any ruler with concubines.
+- **AI:** vanilla's desire (DESIRED_CONCUBINES_PER_TIER: a duke 1, a king 2, an emperor 3) already gates every AI path,
+  so the cap doesn't let the AI hoard; under Tolerated a non-Lustful AI wants one fewer
+  (`hp_ai_tolerated_concubines_enough_trigger`).
+- **Ecumenical Council:** debates and proposes the three settings (the rule's variant).
+- **Concubine Mothers** doctrine names read Fathers when every rite of the faith is female-dominated, Parents when its
+  rites differ.
+- **Elevated concubines** remember who raised them (`var:hp_elevated_by`), named in the Elevated and Former Elevated
+  descriptions; a new keeper clears it.
+- **Step relations** (scripted relations, `hp_step_relations.txt`): Step-parent/Step-child, Parent's Concubine/Keeper's
+  Child, Concubine-in-law/Keeper's Parent. Set only where a player's family is involved (marriage, concubinage, birth,
+  game start, player change); they persist after the parent's death. Shown as portrait relation icons (redefined
+  `disciple_relation_icon[_small]`, `gui/shared/00_hp_portrait_relations.gui`) and as the relation line of Household rows.
+- **Favor on portraits:** the consort's favor tier icon beside the Guelph/Ghibelline icons (redefined
+  `container_guelph_ghibelline_group_icons`, `gui/shared/00_hp_portrait_favor.gui`), using the existing tier icons.
+
 ---
 
 ## 23. Implementation notes

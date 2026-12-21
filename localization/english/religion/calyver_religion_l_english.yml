@@ -34,7 +34,7 @@
 
  doctrine_concubinage_type_name: "Concubinage Type"
  
- doctrine_concubines_0_name: "Disallowed"
+ doctrine_concubines_0_name: "Forbidden"
  doctrine_concubines_0_desc: "Marriage is holy and it is therefore improper to go outside the bonds of it."
 
  doctrine_concubines_4_name: "Tetrabinage"
@@ -95,3 +95,10 @@
  doctrine_parameter_affinity_avunculate_forbidden: ""
  doctrine_parameter_affinity_horizontal_forbidden: ""
  doctrine_parameter_affinity_unrestricted: ""
+ doctrine_concubines_tolerated_name: "Tolerated"
+ doctrine_concubines_tolerated_desc: "Keeping [concubines|E] is not forbidden, but it is not admired either: the devout count each one against a ruler, and more with every one."
+ doctrine_parameter_doctrine_concubines_tolerated: "Every [concubine|E] costs [piety|E] and the regard of the clergy, zealots and one's [spouses|E], each one more than the last"
+ doctrine_parameter_hp_concubines_tolerated: ""
+ doctrine_concubines_unrestricted_name: "Unrestricted"
+ doctrine_concubines_unrestricted_desc: "A ruler may keep as many [concubines|E] as he can provide for."
+ doctrine_parameter_doctrine_concubines_unrestricted: "No limit on [concubines|E] but what a larger harem costs"

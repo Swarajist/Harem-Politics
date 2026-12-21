@@ -410,3 +410,24 @@ hp_harem_child_hh_away = {
 		NOT = { is_courtier_of = scope:liege }
 	}
 }
+# Root = a member of the household. Holds one of the step-family relations (hp_step_relations.txt) toward a player, who
+# then sees it in the row instead of vanilla's family relation
+hp_harem_has_step_relation = {
+	scope = character
+	is_shown = {
+		OR = {
+			any_relation = {
+				type = hp_step_child
+				is_ai = no
+			}
+			any_relation = {
+				type = hp_keeper_child
+				is_ai = no
+			}
+			any_relation = {
+				type = hp_keeper_parent
+				is_ai = no
+			}
+		}
+	}
+}

@@ -97,6 +97,10 @@ hp_concubine_elevated = {
 				trigger = { NOT = { exists = this } }
 				desc = trait_hp_concubine_elevated_desc
 			}
+			triggered_desc = {
+				trigger = { has_variable = hp_elevated_by }
+				desc = trait_hp_concubine_elevated_by_character_desc
+			}
 			desc = trait_hp_concubine_elevated_character_desc
 		}
 	}
@@ -177,6 +181,10 @@ hp_former_concubine_elevated = {
 			triggered_desc = {
 				trigger = { NOT = { exists = this } }
 				desc = trait_hp_former_concubine_elevated_desc
+			}
+			triggered_desc = {
+				trigger = { has_variable = hp_elevated_by }
+				desc = trait_hp_former_concubine_elevated_by_character_desc
 			}
 			desc = trait_hp_former_concubine_elevated_character_desc
 		}

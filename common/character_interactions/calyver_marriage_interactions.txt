@@ -933,6 +933,10 @@ ai_make_concubine_interaction = {
 	ai_will_do = {
 		base = 0
 
+		modifier = { # Harem Politics: content with fewer under Tolerated concubinage
+			factor = 0
+			scope:actor = { hp_ai_tolerated_concubines_enough_trigger = yes }
+		}
 		modifier = { # Basic Filtering
 			add = 100
 			scope:actor = {

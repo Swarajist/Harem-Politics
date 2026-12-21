@@ -584,20 +584,19 @@ activity_ecumenical_council = {
 						trigger_event = ecumenical_council_events.0050
 					}
 					else_if = {
-						# Harem Politics: concubinage tiers
+						# Harem Politics: concubinage settings (Forbidden, Tolerated, Unrestricted; one variant per hp_concubine_cap rule)
 						limit = {
 							OR = {
 								scope:ec_debate_topic_3 = doctrine:doctrine_concubines
 								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_0
-								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_3 # legacy tier, older saves
-								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_4
-								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_5
-								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_8
-								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_10
-								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_30
-								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_50
-								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_100
-								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_130
+								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_tolerated
+								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_tolerated_250
+								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_tolerated_500
+								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_tolerated_999
+								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_unrestricted
+								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_unrestricted_250
+								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_unrestricted_500
+								scope:ec_debate_topic_3 = doctrine:doctrine_concubines_unrestricted_999
 							}
 						}
 						trigger_event = calyver_ecumenical_council.0001

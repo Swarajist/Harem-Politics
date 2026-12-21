@@ -1,0 +1,97 @@
+﻿## Harem Politics: step-family relations for player families (hp_step_relation_effects.txt) ##
+# Appended to vanilla on_actions through on_actions lists, so nothing vanilla or other mod files define is overwritten.
+
+## Vanilla ##
+# No scopes; once the host leaves the lobby, so the players are known
+on_game_start_after_lobby = {
+	on_actions = {
+		hp_step_relations_game_start
+	}
+}
+
+# root = the new player character, scope:previous_player_character = the old one
+on_player_character_change = {
+	on_actions = {
+		hp_step_relations_player_change
+	}
+}
+
+# root = major partner, scope:spouse = minor partner (not fired for historical marriages)
+on_marriage = {
+	on_actions = {
+		hp_step_relations_on_marriage
+	}
+}
+
+# root = the concubinist, scope:concubine = the concubine
+on_concubinage = {
+	on_actions = {
+		hp_step_relations_on_concubinage
+	}
+}
+
+# root = the newborn, scope:mother, scope:father (family father), scope:real_father
+on_birth_child = {
+	on_actions = {
+		hp_step_relations_on_birth
+	}
+}
+
+## Harem Politics ##
+hp_step_relations_game_start = {
+	effect = {
+		every_player = {
+			hp_step_relations_update_player_family_effect = yes
+		}
+	}
+}
+
+hp_step_relations_player_change = {
+	effect = {
+		hp_step_relations_update_player_family_effect = yes
+	}
+}
+
+hp_step_relations_on_marriage = {
+	effect = {
+		# Marrying a step-relative replaces the step link
+		hp_step_relations_supersede_effect = { OTHER = scope:spouse }
+		# A player's children gain a step-parent
+		if = {
+			limit = { is_ai = no }
+			hp_step_relations_new_partner_effect = { PARTNER = scope:spouse }
+		}
+		if = {
+			limit = { scope:spouse = { is_ai = no } }
+			scope:spouse = {
+				hp_step_relations_new_partner_effect = { PARTNER = root }
+			}
+		}
+	}
+}
+
+hp_step_relations_on_concubinage = {
+	effect = {
+		# Taking a step-relative as a concubine replaces the step link
+		hp_step_relations_supersede_effect = { OTHER = scope:concubine }
+		# A player's children gain a parent's concubine
+		if = {
+			limit = { is_ai = no }
+			hp_step_relations_new_partner_effect = { PARTNER = scope:concubine }
+		}
+		# A player's child took a concubine: the concubine becomes the player's concubine-in-law
+		every_parent = {
+			limit = { is_ai = no }
+			hp_step_relations_link_child_concubine_effect = { CHILD = root CONCUBINE = scope:concubine }
+		}
+	}
+}
+
+hp_step_relations_on_birth = {
+	trigger = {
+		any_parent = { is_ai = no }
+	}
+	effect = {
+		hp_step_relations_newborn_effect = yes
+	}
+}

@@ -2321,3 +2321,59 @@ hp_matron_authority_word = {
 		localization_key = HP_WORD_PATRON
 	}
 }
+# Root = a member of the player's household with a step-family relation toward the player (hp_harem_has_step_relation)
+hp_step_relation_to_player = {
+	type = character
+
+	text = {
+		trigger = {
+			is_female = yes
+			any_relation = {
+				type = hp_step_child
+				is_ai = no
+			}
+		}
+		localization_key = HP_REL_STEP_MOTHER
+	}
+	text = {
+		trigger = {
+			any_relation = {
+				type = hp_step_child
+				is_ai = no
+			}
+		}
+		localization_key = HP_REL_STEP_FATHER
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			any_relation = {
+				type = hp_keeper_child
+				is_ai = no
+			}
+		}
+		localization_key = HP_REL_FATHERS_CONCUBINE
+	}
+	text = {
+		trigger = {
+			any_relation = {
+				type = hp_keeper_child
+				is_ai = no
+			}
+		}
+		localization_key = HP_REL_MOTHERS_CONCUBINE
+	}
+	text = {
+		trigger = {
+			any_relation = {
+				type = hp_keeper_parent
+				is_ai = no
+			}
+		}
+		localization_key = HP_REL_CONCUBINE_IN_LAW
+	}
+	text = {
+		localization_key = ""
+		fallback = yes
+	}
+}

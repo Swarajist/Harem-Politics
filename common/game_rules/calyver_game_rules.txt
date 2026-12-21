@@ -214,3 +214,20 @@ calyver_harem_child_titles = {
 	calyver_harem_child_titles_allowed = {
 	}
 }
+# How far Tolerated and Unrestricted concubinage can technically go: no faith caps concubines but the money a larger
+# harem costs; this only bounds it (the doctrine variant of each cap, calyver_rite_concubines_setting_effect)
+hp_concubine_cap = {
+	categories = {
+		harem_politics faith tweaks
+	}
+
+	default = hp_concubine_cap_100
+	hp_concubine_cap_100 = {
+	}
+	hp_concubine_cap_250 = {
+	}
+	hp_concubine_cap_500 = {
+	}
+	hp_concubine_cap_999 = {
+	}
+}

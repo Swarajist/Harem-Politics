@@ -222,6 +222,10 @@ calyver_update_concubine_standing_effect = {
 			save_scope_as = cs_concubine
 			remove_trait = hp_concubine
 			add_trait = hp_concubine_elevated
+			set_variable = {
+				name = hp_elevated_by
+				value = scope:cs_parent
+			}
 			scope:cs_parent = {
 				if = {
 					limit = { is_ai = no }
@@ -251,6 +255,10 @@ calyver_update_concubine_standing_effect = {
 			}
 			remove_trait = hp_former_concubine
 			add_trait = hp_former_concubine_elevated
+			set_variable = {
+				name = hp_elevated_by
+				value = scope:cs_parent
+			}
 		}
 	}
 }
@@ -279,6 +287,11 @@ calyver_on_concubinage_standing_effect = {
 		if = {
 			limit = { has_trait = hp_former_concubine_elevated }
 			remove_trait = hp_former_concubine_elevated
+		}
+		# Who elevated her before has no say over her new keeper's harem
+		if = {
+			limit = { has_variable = hp_elevated_by }
+			remove_variable = hp_elevated_by
 		}
 		if = {
 			limit = { NOT = { has_trait = hp_concubine } }
@@ -688,6 +701,10 @@ hp_concubine_childbirth_elevation_effect = {
 		save_scope_as = cs_concubine
 		remove_trait = hp_concubine
 		add_trait = hp_concubine_elevated
+		set_variable = {
+			name = hp_elevated_by
+			value = root.concubinist
+		}
 		concubinist = {
 			if = {
 				limit = { is_ai = no }

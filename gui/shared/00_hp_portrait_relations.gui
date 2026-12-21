@@ -1,0 +1,178 @@
+﻿# Harem Politics: the step-family relations (common/scripted_relations/hp_step_relations.txt) as portrait relation icons,
+# after vanilla's last one. Redefines vanilla 1.21.1's disciple_relation_icon and disciple_relation_icon_small (gui/shared/
+# portraits.gui): the first loaded definition of a type wins, and this file sorts before portraits.gui in the same
+# folder. Vanilla's icon is kept as it was, inside a flowcontainer with ours after it. The character window's relation
+# row reuses disciple_relation_icon with its own "icon_template", which our icons follow too.
+
+types hp_portrait_relation_types
+{
+	type disciple_relation_icon = flowcontainer
+	{
+		ignoreinvisible = yes
+
+		# Vanilla 1.21.1, unchanged
+		icon = {
+			name = "disciple"
+
+			datacontext = "[GetRelation( 'disciple' )]"
+
+			texture = "gfx/interface/icons/portraits/disciple.dds"
+			frame = 2
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Normal_Size
+			}
+		}
+
+		icon = {
+			name = "hp_step_parent"
+			datacontext = "[GetRelation( 'hp_step_parent' )]"
+			texture = "gfx/interface/icons/portraits/hp_step_family.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Normal_Size
+			}
+		}
+
+		icon = {
+			name = "hp_step_child"
+			datacontext = "[GetRelation( 'hp_step_child' )]"
+			texture = "gfx/interface/icons/portraits/hp_step_family.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Normal_Size
+			}
+		}
+
+		icon = {
+			name = "hp_parent_concubine"
+			datacontext = "[GetRelation( 'hp_parent_concubine' )]"
+			texture = "gfx/interface/icons/portraits/hp_parent_concubine.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Normal_Size
+			}
+		}
+
+		icon = {
+			name = "hp_keeper_child"
+			datacontext = "[GetRelation( 'hp_keeper_child' )]"
+			texture = "gfx/interface/icons/portraits/hp_parent_concubine.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Normal_Size
+			}
+		}
+
+		icon = {
+			name = "hp_concubine_in_law"
+			datacontext = "[GetRelation( 'hp_concubine_in_law' )]"
+			texture = "gfx/interface/icons/portraits/hp_concubine_in_law.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Normal_Size
+			}
+		}
+
+		icon = {
+			name = "hp_keeper_parent"
+			datacontext = "[GetRelation( 'hp_keeper_parent' )]"
+			texture = "gfx/interface/icons/portraits/hp_concubine_in_law.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Normal_Size
+			}
+		}
+	}
+
+	type disciple_relation_icon_small = flowcontainer
+	{
+		ignoreinvisible = yes
+
+		# Vanilla 1.21.1, unchanged
+		icon = {
+			name = "disciple"
+
+			datacontext = "[GetRelation( 'disciple' )]"
+
+			texture = "gfx/interface/icons/portraits/disciple_small.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Small_Size
+			}
+		}
+
+		icon = {
+			name = "hp_step_parent"
+			datacontext = "[GetRelation( 'hp_step_parent' )]"
+			texture = "gfx/interface/icons/portraits/hp_step_family_small.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Small_Size
+			}
+		}
+
+		icon = {
+			name = "hp_step_child"
+			datacontext = "[GetRelation( 'hp_step_child' )]"
+			texture = "gfx/interface/icons/portraits/hp_step_family_small.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Small_Size
+			}
+		}
+
+		icon = {
+			name = "hp_parent_concubine"
+			datacontext = "[GetRelation( 'hp_parent_concubine' )]"
+			texture = "gfx/interface/icons/portraits/hp_parent_concubine_small.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Small_Size
+			}
+		}
+
+		icon = {
+			name = "hp_keeper_child"
+			datacontext = "[GetRelation( 'hp_keeper_child' )]"
+			texture = "gfx/interface/icons/portraits/hp_parent_concubine_small.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Small_Size
+			}
+		}
+
+		icon = {
+			name = "hp_concubine_in_law"
+			datacontext = "[GetRelation( 'hp_concubine_in_law' )]"
+			texture = "gfx/interface/icons/portraits/hp_concubine_in_law_small.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Small_Size
+			}
+		}
+
+		icon = {
+			name = "hp_keeper_parent"
+			datacontext = "[GetRelation( 'hp_keeper_parent' )]"
+			texture = "gfx/interface/icons/portraits/hp_concubine_in_law_small.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Small_Size
+			}
+		}
+	}
+}

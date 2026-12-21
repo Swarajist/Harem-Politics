@@ -8,29 +8,142 @@ calyver_rite_needs_marriage_doctrine_setup_trigger = {
 		AND = {
 			rite_has_doctrine = doctrine_monogamy
 			OR = {
-				NOR = {
-					rite_has_doctrine = doctrine_concubines_0
-					rite_has_doctrine = doctrine_concubines_4
-					rite_has_doctrine = doctrine_concubines_5
-					rite_has_doctrine = doctrine_concubines_8
-					rite_has_doctrine = doctrine_concubines_10
-					rite_has_doctrine = doctrine_concubines_30
-					rite_has_doctrine = doctrine_concubines_50
-					rite_has_doctrine = doctrine_concubines_100
-					rite_has_doctrine = doctrine_concubines_130
-				}
+				calyver_rite_has_concubinage_setting_trigger = no
 				NOR = {
 					rite_has_doctrine = doctrine_marriage_realm_celebration_disallowed
 					rite_has_doctrine = doctrine_marriage_realm_celebration_first
 				}
 			}
 		}
-		# A save from before the 3-concubine tier became the 4 tier
-		rite_has_doctrine = doctrine_concubines_3
+		# A save from before Tolerated and Unrestricted, or a cap variant other than the game rule's
+		calyver_rite_has_old_concubine_tier_trigger = yes
+		calyver_rite_concubine_cap_mismatch_trigger = yes
 		# A Hindu rite without its Laws of Manu variant (a save from before them, or a rite made later)
 		AND = {
 			calyver_rite_should_have_dharmashastra_trigger = yes
 			calyver_rite_has_right_dharmashastra_trigger = no
 		}
+	}
+}
+# Root is a rite. Its concubinage is Tolerated or Unrestricted (any cap variant, hp_concubine_cap)
+calyver_rite_concubines_tolerated_trigger = {
+	OR = {
+		rite_has_doctrine = doctrine_concubines_tolerated
+		rite_has_doctrine = doctrine_concubines_tolerated_250
+		rite_has_doctrine = doctrine_concubines_tolerated_500
+		rite_has_doctrine = doctrine_concubines_tolerated_999
+	}
+}
+calyver_rite_concubines_unrestricted_trigger = {
+	OR = {
+		rite_has_doctrine = doctrine_concubines_unrestricted
+		rite_has_doctrine = doctrine_concubines_unrestricted_250
+		rite_has_doctrine = doctrine_concubines_unrestricted_500
+		rite_has_doctrine = doctrine_concubines_unrestricted_999
+	}
+}
+# Root is a rite. It holds one of the retired numbered concubinage tiers (a save from before Tolerated/Unrestricted)
+calyver_rite_has_old_concubine_tier_trigger = {
+	OR = {
+		rite_has_doctrine = doctrine_concubines_3
+		rite_has_doctrine = doctrine_concubines_4
+		rite_has_doctrine = doctrine_concubines_5
+		rite_has_doctrine = doctrine_concubines_8
+		rite_has_doctrine = doctrine_concubines_10
+		rite_has_doctrine = doctrine_concubines_30
+		rite_has_doctrine = doctrine_concubines_50
+		rite_has_doctrine = doctrine_concubines_100
+		rite_has_doctrine = doctrine_concubines_130
+	}
+}
+# Root is a rite. It holds some concubinage setting
+calyver_rite_has_concubinage_setting_trigger = {
+	OR = {
+		rite_has_doctrine = doctrine_concubines_0
+		calyver_rite_concubines_tolerated_trigger = yes
+		calyver_rite_concubines_unrestricted_trigger = yes
+		calyver_rite_has_old_concubine_tier_trigger = yes
+	}
+}
+# Root is a rite. A Tolerated or Unrestricted variant that doesn't match the cap game rule in play
+calyver_rite_concubine_cap_mismatch_trigger = {
+	OR = {
+		AND = {
+			has_game_rule = hp_concubine_cap_100
+			OR = {
+				rite_has_doctrine = doctrine_concubines_tolerated_250
+				rite_has_doctrine = doctrine_concubines_tolerated_500
+				rite_has_doctrine = doctrine_concubines_tolerated_999
+				rite_has_doctrine = doctrine_concubines_unrestricted_250
+				rite_has_doctrine = doctrine_concubines_unrestricted_500
+				rite_has_doctrine = doctrine_concubines_unrestricted_999
+			}
+		}
+		AND = {
+			has_game_rule = hp_concubine_cap_250
+			OR = {
+				rite_has_doctrine = doctrine_concubines_tolerated
+				rite_has_doctrine = doctrine_concubines_tolerated_500
+				rite_has_doctrine = doctrine_concubines_tolerated_999
+				rite_has_doctrine = doctrine_concubines_unrestricted
+				rite_has_doctrine = doctrine_concubines_unrestricted_500
+				rite_has_doctrine = doctrine_concubines_unrestricted_999
+			}
+		}
+		AND = {
+			has_game_rule = hp_concubine_cap_500
+			OR = {
+				rite_has_doctrine = doctrine_concubines_tolerated
+				rite_has_doctrine = doctrine_concubines_tolerated_250
+				rite_has_doctrine = doctrine_concubines_tolerated_999
+				rite_has_doctrine = doctrine_concubines_unrestricted
+				rite_has_doctrine = doctrine_concubines_unrestricted_250
+				rite_has_doctrine = doctrine_concubines_unrestricted_999
+			}
+		}
+		AND = {
+			has_game_rule = hp_concubine_cap_999
+			OR = {
+				rite_has_doctrine = doctrine_concubines_tolerated
+				rite_has_doctrine = doctrine_concubines_tolerated_250
+				rite_has_doctrine = doctrine_concubines_tolerated_500
+				rite_has_doctrine = doctrine_concubines_unrestricted
+				rite_has_doctrine = doctrine_concubines_unrestricted_250
+				rite_has_doctrine = doctrine_concubines_unrestricted_500
+			}
+		}
+	}
+}
+# Root is a rite. By religion, where concubinage stands at the start (calyver_set_rite_concubinage_effect): forbidden
+# for Christianity, Judaism, dualism and Jainism; unrestricted for Islam, the Chinese faiths and the steppe faiths;
+# tolerated elsewhere
+calyver_rite_concubines_forbidden_by_religion_trigger = {
+	OR = {
+		rite_faith.religion = religion:christianity_religion
+		rite_faith.religion = religion:judaism_religion
+		rite_faith.religion = religion:dualism_religion
+		rite_faith.religion = religion:jainism_religion
+	}
+}
+calyver_rite_concubines_unrestricted_by_religion_trigger = {
+	OR = {
+		rite_faith.religion = religion:islam_religion
+		rite_faith.religion = religion:confucianism_religion
+		rite_faith.religion = religion:taoism_religion
+		rite_faith.religion = religion:tengrism_religion
+		rite_faith.religion = religion:magyar_religion
+		rite_faith.religion = religion:siberian_religion
+	}
+}
+# Root = an AI ruler. Under Tolerated concubinage the AI is content with one concubine fewer than vanilla's desire for
+# its tier (DESIRED_CONCUBINES_PER_TIER: a duke 1, a king 2, an emperor 3), unless Lustful. Vanilla's desire already
+# keeps it from hoarding where concubines are unrestricted.
+hp_ai_tolerated_concubines_enough_trigger = {
+	is_ai = yes
+	rite ?= { rite_has_parameter = hp_concubines_tolerated }
+	NOT = { has_trait = lustful }
+	number_of_concubines >= {
+		value = number_of_desired_concubines
+		subtract = 1
 	}
 }

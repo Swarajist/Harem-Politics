@@ -1,0 +1,123 @@
+﻿# Harem Politics: a consort's favor tier on her portrait, beside the Guelph/Ghibelline icons.
+# Redefines vanilla 1.21.1's container_guelph_ghibelline_group_icons (gui/shared/portraits.gui). The first loaded
+# definition of a type wins, and this file sorts before portraits.gui in the same folder.
+# Vanilla's container is kept verbatim inside a vertical flowcontainer, with the favor icon below it, so the two
+# never overlap and the favor icon is not hidden by vanilla's Guelph-only visibility.
+# Covers portrait_status_icons (shoulders/torso/body portraits, character window, events, interactions, tooltips);
+# the small head portraits use their own Guelph block in portrait_status_icons_small, left unchanged.
+
+types hp_portrait_favor_types
+{
+	type container_guelph_ghibelline_group_icons = flowcontainer {
+		name = "hp_guelph_ghibelline_and_favor_icons"
+		visible = "[Or( And( HasDlcFeature( 'silk_and_silver' ), GetSituation( 'guelph_ghibelline' ).IsParticipant( Character.Self ) ), Character.MakeScope.Var('favor').IsSet )]"
+		direction = vertical
+		ignoreinvisible = yes
+
+		# Vanilla 1.21.1, unchanged
+		container = {
+			name = "container_guelph_ghibelline_group_icons"
+			visible = "[And( HasDlcFeature( 'silk_and_silver' ), GetSituation( 'guelph_ghibelline' ).IsParticipant( Character.Self ) )]"
+			datacontext = "[Character]"
+			datacontext = "[GetSituation('guelph_ghibelline')]"
+			ignoreinvisible = yes
+
+			icon = {
+				name = "guelph_leader"
+				visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'guelph_leader' ).Self )]"
+				size = { 20 20 }
+
+				texture = "gfx/interface/icons/portraits/guelph_leader.dds"
+
+				tooltip = "FRAME_GUELPH_LEADER"
+			}
+
+			icon = {
+				name = "guelph_member"
+				visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'guelph_member' ).Self )]"
+				size = { 20 20 }
+
+				texture = "gfx/interface/icons/portraits/guelph_member.dds"
+
+				tooltip = "FRAME_GUELPH_MEMBER"
+			}
+
+			icon = {
+				name = "ghibelline_leader"
+				visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'ghibelline_leader' ).Self )]"
+				size = { 20 20 }
+
+				texture = "gfx/interface/icons/portraits/ghibelline_leader.dds"
+
+				tooltip = "FRAME_GHIBELLINE_LEADER"
+			}
+
+			icon = {
+				name = "ghibelline_member"
+				visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'ghibelline_member' ).Self )]"
+				size = { 20 20 }
+
+				texture = "gfx/interface/icons/portraits/ghibelline_member.dds"
+
+				tooltip = "FRAME_GHIBELLINE_MEMBER"
+			}	
+		}
+
+		# HP: favor tier, one icon; bands match the *_consort_lower_limit script values behind the tier modifiers
+		container = {
+			name = "hp_portrait_favor_icon"
+			visible = "[Character.MakeScope.Var('favor').IsSet]"
+			ignoreinvisible = yes
+
+			icon = {
+				name = "hp_favor_beloved"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)868' )]"
+				size = { 20 20 }
+
+				texture = "gfx/interface/icons/favor_levels/hp_favor_beloved_icon.dds"
+
+				tooltip = "HP_HAREM_FAVOR_TT"
+			}
+
+			icon = {
+				name = "hp_favor_favorite"
+				visible = "[And( GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)675' ), LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)868' ) )]"
+				size = { 20 20 }
+
+				texture = "gfx/interface/icons/favor_levels/hp_favor_favorite_icon.dds"
+
+				tooltip = "HP_HAREM_FAVOR_TT"
+			}
+
+			icon = {
+				name = "hp_favor_neutral"
+				visible = "[And( GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)290' ), LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)675' ) )]"
+				size = { 20 20 }
+
+				texture = "gfx/interface/icons/house_relation_levels/default_house_relation_level_neutral_rendered_icon.dds"
+
+				tooltip = "HP_HAREM_FAVOR_TT"
+			}
+
+			icon = {
+				name = "hp_favor_unfavored"
+				visible = "[And( GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)97' ), LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)290' ) )]"
+				size = { 20 20 }
+
+				texture = "gfx/interface/icons/house_relation_levels/default_house_relation_level_quarrel_rendered_icon.dds"
+
+				tooltip = "HP_HAREM_FAVOR_TT"
+			}
+
+			icon = {
+				name = "hp_favor_forgotten"
+				visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)97' )]"
+				size = { 20 20 }
+
+				texture = "gfx/interface/icons/favor_levels/hp_favor_forgotten_icon.dds"
+
+				tooltip = "HP_HAREM_FAVOR_TT"
+			}
+		}
+	}
+}

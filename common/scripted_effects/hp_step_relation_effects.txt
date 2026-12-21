@@ -1,0 +1,231 @@
+﻿## Harem Politics: step-family scripted relations (hp_step_relations.txt) ##
+# hp_step_parent <-> hp_step_child:			the target is or was married to the owner's parent
+# hp_parent_concubine <-> hp_keeper_child:	the target is or was a concubine of the owner's parent
+# hp_concubine_in_law <-> hp_keeper_parent:	the target is or was a concubine of the owner's child
+# Hooks are in hp_step_relations_on_actions.txt and only run for player families, to keep saves small.
+# Every effect checks has_relation first, so running one twice is harmless.
+# Parameters are always saved scopes (never this/prev), since they get passed into other scopes.
+
+# Scope: a child. Relates them to one partner of one of their parents.
+# PARENT = the parent (may be dead), PARTNER = a current or former spouse or concubine of that parent.
+# A spouse becomes a step-parent; a concubine becomes a parent's concubine unless also a spouse at some point.
+hp_step_relations_link_parent_partner_effect = {
+	save_temporary_scope_as = hp_sr_owner
+	if = {
+		limit = {
+			$PARTNER$ = {
+				is_alive = yes
+				NOR = {
+					this = scope:hp_sr_owner
+					is_parent_of = scope:hp_sr_owner
+					is_child_of = scope:hp_sr_owner
+				}
+			}
+			# Once the two are or were consorts themselves the step link is superseded
+			NOR = {
+				is_spouse_of = $PARTNER$
+				is_concubine_of = $PARTNER$
+				$PARTNER$ = { is_concubine_of = scope:hp_sr_owner }
+				any_former_spouse = { even_if_dead = yes this = $PARTNER$ }
+				any_former_concubine = { even_if_dead = yes this = $PARTNER$ }
+				any_former_concubinist = { even_if_dead = yes this = $PARTNER$ }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					$PARENT$ = { any_spouse = { this = $PARTNER$ } }
+					$PARENT$ = { any_former_spouse = { this = $PARTNER$ } }
+					$PARTNER$ = { any_spouse = { even_if_dead = yes this = $PARENT$ } }
+					$PARTNER$ = { any_former_spouse = { even_if_dead = yes this = $PARENT$ } }
+				}
+			}
+			# Step-parent wins over parent's concubine
+			if = {
+				limit = { has_relation_hp_parent_concubine = $PARTNER$ }
+				remove_relation_hp_parent_concubine = $PARTNER$
+			}
+			if = {
+				limit = { NOT = { has_relation_hp_step_parent = $PARTNER$ } }
+				set_relation_hp_step_parent = {
+					target = $PARTNER$
+					reason = hp_step_parent_reason
+					involved_character = $PARENT$
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_relation_hp_step_parent = $PARTNER$ }
+				NOT = { has_relation_hp_parent_concubine = $PARTNER$ }
+				OR = {
+					$PARENT$ = { any_concubine = { this = $PARTNER$ } }
+					$PARENT$ = { any_former_concubine = { this = $PARTNER$ } }
+					$PARTNER$ = { any_former_concubinist = { even_if_dead = yes this = $PARENT$ } }
+				}
+			}
+			set_relation_hp_parent_concubine = {
+				target = $PARTNER$
+				reason = hp_parent_concubine_reason
+				involved_character = $PARENT$
+			}
+		}
+	}
+}
+
+# Scope: a child. PARENT = one of their parents (may be dead).
+# Relates the child to every living current or former spouse and concubine of that parent.
+hp_step_relations_link_parent_partners_effect = {
+	save_temporary_scope_as = hp_sr_child
+	$PARENT$ = {
+		every_spouse = {
+			save_temporary_scope_as = hp_sr_partner
+			scope:hp_sr_child = {
+				hp_step_relations_link_parent_partner_effect = { PARENT = $PARENT$ PARTNER = scope:hp_sr_partner }
+			}
+		}
+		every_former_spouse = {
+			save_temporary_scope_as = hp_sr_partner
+			scope:hp_sr_child = {
+				hp_step_relations_link_parent_partner_effect = { PARENT = $PARENT$ PARTNER = scope:hp_sr_partner }
+			}
+		}
+		every_concubine = {
+			save_temporary_scope_as = hp_sr_partner
+			scope:hp_sr_child = {
+				hp_step_relations_link_parent_partner_effect = { PARENT = $PARENT$ PARTNER = scope:hp_sr_partner }
+			}
+		}
+		every_former_concubine = {
+			save_temporary_scope_as = hp_sr_partner
+			scope:hp_sr_child = {
+				hp_step_relations_link_parent_partner_effect = { PARENT = $PARENT$ PARTNER = scope:hp_sr_partner }
+			}
+		}
+	}
+}
+
+# Scope: a parent. CHILD = their child (may be dead), CONCUBINE = a current or former concubine of that child.
+hp_step_relations_link_child_concubine_effect = {
+	save_temporary_scope_as = hp_sr_owner
+	if = {
+		limit = {
+			$CONCUBINE$ = {
+				is_alive = yes
+				NOR = {
+					this = scope:hp_sr_owner
+					is_child_of = scope:hp_sr_owner
+				}
+			}
+			NOT = { has_relation_hp_concubine_in_law = $CONCUBINE$ }
+			# Once the two are or were consorts themselves the in-law link is superseded
+			NOR = {
+				is_spouse_of = $CONCUBINE$
+				is_concubine_of = $CONCUBINE$
+				$CONCUBINE$ = { is_concubine_of = scope:hp_sr_owner }
+				any_former_spouse = { even_if_dead = yes this = $CONCUBINE$ }
+				any_former_concubine = { even_if_dead = yes this = $CONCUBINE$ }
+				any_former_concubinist = { even_if_dead = yes this = $CONCUBINE$ }
+			}
+		}
+		set_relation_hp_concubine_in_law = {
+			target = $CONCUBINE$
+			reason = hp_concubine_in_law_reason
+			involved_character = $CHILD$
+		}
+	}
+}
+
+# Scope: a character. Relates them to every living partner of their parents, dead parents included.
+hp_step_relations_update_child_effect = {
+	save_temporary_scope_as = hp_sr_kid
+	every_parent = {
+		even_if_dead = yes
+		save_temporary_scope_as = hp_sr_parent
+		scope:hp_sr_kid = {
+			hp_step_relations_link_parent_partners_effect = { PARENT = scope:hp_sr_parent }
+		}
+	}
+}
+
+# Scope: a character. Relates them to every living current or former concubine of their children, dead children included.
+hp_step_relations_update_keeper_effect = {
+	save_temporary_scope_as = hp_sr_keeper
+	every_child = {
+		even_if_dead = yes
+		save_temporary_scope_as = hp_sr_kept_child
+		every_concubine = {
+			save_temporary_scope_as = hp_sr_concubine
+			scope:hp_sr_keeper = {
+				hp_step_relations_link_child_concubine_effect = { CHILD = scope:hp_sr_kept_child CONCUBINE = scope:hp_sr_concubine }
+			}
+		}
+		every_former_concubine = {
+			save_temporary_scope_as = hp_sr_concubine
+			scope:hp_sr_keeper = {
+				hp_step_relations_link_child_concubine_effect = { CHILD = scope:hp_sr_kept_child CONCUBINE = scope:hp_sr_concubine }
+			}
+		}
+	}
+}
+
+# Scope: a player character (game start, or the player switched to them).
+# Them to their parents' partners and their children's concubines; their living children to their own partners.
+hp_step_relations_update_player_family_effect = {
+	save_temporary_scope_as = hp_sr_player
+	hp_step_relations_update_child_effect = yes
+	hp_step_relations_update_keeper_effect = yes
+	every_child = {
+		hp_step_relations_link_parent_partners_effect = { PARENT = scope:hp_sr_player }
+	}
+}
+
+# Scope: a player who just married or took a concubine. PARTNER = the new spouse or concubine (a saved scope).
+# Relates the player's living children to the newcomer.
+hp_step_relations_new_partner_effect = {
+	save_temporary_scope_as = hp_sr_new_partner_parent
+	every_child = {
+		hp_step_relations_link_parent_partner_effect = { PARENT = scope:hp_sr_new_partner_parent PARTNER = $PARTNER$ }
+	}
+}
+
+# Scope: a newborn. Relates them to the other partners of each player parent.
+hp_step_relations_newborn_effect = {
+	save_temporary_scope_as = hp_sr_newborn
+	every_parent = {
+		limit = { is_ai = no }
+		save_temporary_scope_as = hp_sr_newborn_parent
+		scope:hp_sr_newborn = {
+			hp_step_relations_link_parent_partners_effect = { PARENT = scope:hp_sr_newborn_parent }
+		}
+	}
+}
+
+# Scope: one of two characters who just became consorts of each other. OTHER = the other one.
+# Drops any step-family link between them; the corresponding side goes with it.
+hp_step_relations_supersede_effect = {
+	if = {
+		limit = { has_relation_hp_step_parent = $OTHER$ }
+		remove_relation_hp_step_parent = $OTHER$
+	}
+	if = {
+		limit = { has_relation_hp_step_child = $OTHER$ }
+		remove_relation_hp_step_child = $OTHER$
+	}
+	if = {
+		limit = { has_relation_hp_parent_concubine = $OTHER$ }
+		remove_relation_hp_parent_concubine = $OTHER$
+	}
+	if = {
+		limit = { has_relation_hp_keeper_child = $OTHER$ }
+		remove_relation_hp_keeper_child = $OTHER$
+	}
+	if = {
+		limit = { has_relation_hp_concubine_in_law = $OTHER$ }
+		remove_relation_hp_concubine_in_law = $OTHER$
+	}
+	if = {
+		limit = { has_relation_hp_keeper_parent = $OTHER$ }
+		remove_relation_hp_keeper_parent = $OTHER$
+	}
+}

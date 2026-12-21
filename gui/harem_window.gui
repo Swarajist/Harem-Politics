@@ -2979,7 +2979,7 @@ types harem_types {
 					}
 					text_single = {
 						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsLocalPlayer ) ), Not( GetScriptedGui( 'hp_harem_is_head' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) )]"
-						text = "[Character.GetRelationToString( GetPlayer )]"
+						text = "[SelectLocalization( GetScriptedGui( 'hp_harem_has_step_relation' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), 'HP_HAREM_STEP_RELATION', 'HP_HAREM_VANILLA_RELATION' )]"
 						default_format = "#low"
 						max_width = 150
 						elide = right
