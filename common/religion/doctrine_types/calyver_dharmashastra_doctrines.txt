@@ -11,10 +11,3 @@ hp_special_doctrine_dharmashastra = {
 		hp_dharmashastra_no_lowborn_spouse
 	}
 }
-
-# Retired: Krishnaism's own variant. Kept only so older saves load; calyver_set_rite_marriage_doctrines_effect moves a
-# rite holding it onto hp_special_doctrine_dharmashastra.
-hp_special_doctrine_dharmashastra_krishnaism = {
-	doctrine_group_type = hp_dharmashastra
-	icon = "hp_dharmashastra"
-}

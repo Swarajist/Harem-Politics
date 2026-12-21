@@ -23,7 +23,7 @@ hp_shower_with_gifts_interaction = {
 
 	is_valid_showing_failures_only = {
 		scope:recipient = { is_imprisoned = no }
-		scope:actor.gold >= hp_gift_cost_modest
+		scope:actor = { gold >= hp_gift_cost_modest }
 	}
 
 	send_options_exclusive = yes

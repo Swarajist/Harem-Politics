@@ -502,7 +502,7 @@ calyver_kin_partner_devotion_charge_effect = {
 		limit = {
 			OR = {
 				AND = {
-					rite ?= { rite_has_parameter = hp_elevated_$MODE$_cynical_lustful }
+					rite ?= { rite_has_parameter = hp_elevated_cynical_lustful }
 					scope:hp_kin_partner = {
 						NOT = { is_parent_of = scope:hp_kin_partner_taker }
 						OR = {

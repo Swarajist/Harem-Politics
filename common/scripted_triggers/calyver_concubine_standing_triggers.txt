@@ -193,7 +193,7 @@ calyver_kin_partner_allowed_trigger = {
 	trigger_if = {
 		limit = {
 			calyver_is_others_elevated_concubine_for_trigger = { CHARACTER = $CHARACTER$ }
-			$CHARACTER$.rite ?= { rite_has_parameter = hp_elevated_$MODE$_cynical_lustful }
+			$CHARACTER$.rite ?= { rite_has_parameter = hp_elevated_cynical_lustful }
 		}
 		custom_tooltip = {
 			text = hp_elevated_$MODE$_cynical_lustful_tt

@@ -28,7 +28,6 @@ doctrine_affinity_strict = {
 	}
 
 	parameters = {
-		affinity_strict_marriage
 		affinity_direct_lineal_forbidden
 		affinity_avunculate_forbidden
 		affinity_horizontal_forbidden
@@ -61,9 +60,9 @@ doctrine_affinity_vertical = {
 	}
 
 	parameters = {
-		affinity_vertical_marriage
 		affinity_direct_lineal_forbidden
 		affinity_avunculate_forbidden
+		affinity_vertical_marriage
 	}
 }
 
@@ -93,8 +92,8 @@ doctrine_affinity_direct = {
 	}
 
 	parameters = {
-		affinity_direct_marriage
 		affinity_direct_lineal_forbidden
+		affinity_direct_marriage
 	}
 }
 
@@ -124,7 +123,6 @@ doctrine_affinity_unrestricted = {
 	}
 
 	parameters = {
-		affinity_unrestricted_marriage
 		affinity_unrestricted
 	}
 }

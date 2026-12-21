@@ -71,3 +71,20 @@ hp_harem_authority = {
 	parent = harem
 	texture = "gfx/interface/icons/modifiers/council_mixed.dds"
 }
+# Relations by marriage or concubinage (the Affinity doctrines, calyver_affinity_doctrines.txt)
+affinity = {
+	parent = family
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+}
+lineal_affinity = {
+	parent = affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+}
+vertical_affinity = {
+	parent = affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+}
+horizontal_affinity = {
+	parent = affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+}

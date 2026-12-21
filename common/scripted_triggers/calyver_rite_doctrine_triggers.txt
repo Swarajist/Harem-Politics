@@ -18,14 +18,13 @@ calyver_rite_needs_marriage_doctrine_setup_trigger = {
 		# A save from before Tolerated and Unrestricted, or a cap variant other than the game rule's
 		calyver_rite_has_old_concubine_tier_trigger = yes
 		calyver_rite_concubine_cap_mismatch_trigger = yes
-		# A save from before Tolerated and Lawful Polygamy (or Ashtabharya), or a variant that doesn't fit the faith or the rule
+		# A save from before Tolerated and Lawful Polygamy, or a variant that doesn't fit the faith or the game rule
 		calyver_rite_has_old_polygamy_tier_trigger = yes
-		rite_has_doctrine = doctrine_polygamy_ashtabharya
 		calyver_rite_polygamy_variant_mismatch_trigger = yes
 		# A Hindu rite without its Laws of Manu variant (a save from before them, or a rite made later)
 		AND = {
 			calyver_rite_should_have_dharmashastra_trigger = yes
-			calyver_rite_has_right_dharmashastra_trigger = no
+			calyver_rite_has_dharmashastra_trigger = no
 		}
 	}
 }
@@ -180,7 +179,6 @@ calyver_rite_has_old_polygamy_tier_trigger = {
 calyver_rite_has_marriage_setting_trigger = {
 	OR = {
 		rite_has_doctrine = doctrine_monogamy
-		rite_has_doctrine = doctrine_polygamy_ashtabharya
 		calyver_rite_polygamy_tolerated_trigger = yes
 		calyver_rite_polygamy_lawful_trigger = yes
 		calyver_rite_has_old_polygamy_tier_trigger = yes

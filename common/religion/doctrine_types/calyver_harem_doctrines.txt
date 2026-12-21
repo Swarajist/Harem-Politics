@@ -189,6 +189,7 @@ doctrine_polygamy_tolerated = {
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
+		hp_polygamy_tolerated_fulfillment
 	}
 	special_parameters = {
 		number_of_spouses = 100
@@ -221,6 +222,7 @@ doctrine_polygamy_tolerated_250 = {
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
+		hp_polygamy_tolerated_fulfillment
 	}
 	special_parameters = {
 		number_of_spouses = 250
@@ -253,6 +255,7 @@ doctrine_polygamy_tolerated_500 = {
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
+		hp_polygamy_tolerated_fulfillment
 	}
 	special_parameters = {
 		number_of_spouses = 500
@@ -285,6 +288,7 @@ doctrine_polygamy_tolerated_999 = {
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
+		hp_polygamy_tolerated_fulfillment
 	}
 	special_parameters = {
 		number_of_spouses = 999
@@ -316,6 +320,7 @@ doctrine_polygamy_tolerated_islam = {
 		allows_polygamy
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
+		hp_polygamy_tolerated_fulfillment
 	}
 	special_parameters = {
 		number_of_spouses = 4
@@ -340,12 +345,7 @@ doctrine_polygamy_lawful = {
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = {
-				OR = {
-					calyver_rite_polygamy_tolerated_trigger = yes
-					rite_has_doctrine = doctrine_polygamy_ashtabharya
-				}
-			}
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
 			multiply = faith_changed_doctrine_cost_mult_one_step
 		}
 		else = {
@@ -380,12 +380,7 @@ doctrine_polygamy_lawful_250 = {
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = {
-				OR = {
-					calyver_rite_polygamy_tolerated_trigger = yes
-					rite_has_doctrine = doctrine_polygamy_ashtabharya
-				}
-			}
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
 			multiply = faith_changed_doctrine_cost_mult_one_step
 		}
 		else = {
@@ -420,12 +415,7 @@ doctrine_polygamy_lawful_500 = {
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = {
-				OR = {
-					calyver_rite_polygamy_tolerated_trigger = yes
-					rite_has_doctrine = doctrine_polygamy_ashtabharya
-				}
-			}
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
 			multiply = faith_changed_doctrine_cost_mult_one_step
 		}
 		else = {
@@ -460,12 +450,7 @@ doctrine_polygamy_lawful_999 = {
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = {
-				OR = {
-					calyver_rite_polygamy_tolerated_trigger = yes
-					rite_has_doctrine = doctrine_polygamy_ashtabharya
-				}
-			}
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
 			multiply = faith_changed_doctrine_cost_mult_one_step
 		}
 		else = {
@@ -499,12 +484,7 @@ doctrine_polygamy_lawful_islam = {
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = {
-				OR = {
-					calyver_rite_polygamy_tolerated_trigger = yes
-					rite_has_doctrine = doctrine_polygamy_ashtabharya
-				}
-			}
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
 			multiply = faith_changed_doctrine_cost_mult_one_step
 		}
 		else = {
@@ -518,44 +498,6 @@ doctrine_polygamy_lawful_islam = {
 	}
 	special_parameters = {
 		number_of_spouses = 4
-	}
-}
-
-# Retired: Krishnaism's eight-spouse Lawful Polygamy. Kept only so older saves load; calyver_set_rite_marriage_doctrines_effect
-# moves a rite holding it onto Lawful Polygamy.
-doctrine_polygamy_ashtabharya = {
-	is_shown = {
-		always = no
-	}
-	doctrine_group_type = doctrine_marriage_type
-	index = 13
-	divergence = 30
-
-	piety_cost = {
-		value = faith_doctrine_cost_mid
-		if = {
-			limit = { rite_has_doctrine = doctrine_polygamy_ashtabharya }
-			multiply = faith_unchanged_doctrine_cost_mult
-		}
-		else_if = {
-			limit = {
-				OR = {
-					calyver_rite_polygamy_tolerated_trigger = yes
-					calyver_rite_polygamy_lawful_trigger = yes
-				}
-			}
-			multiply = faith_changed_doctrine_cost_mult_one_step
-		}
-		else = {
-			multiply = faith_changed_doctrine_cost_mult_two_step
-		}
-	}
-	parameters = {
-		allows_polygamy
-		hp_polygamy_lawful
-	}
-	special_parameters = {
-		number_of_spouses = 8
 	}
 }
 
@@ -1155,6 +1097,7 @@ doctrine_concubines_tolerated = {
 		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
 		hp_concubines_tolerated
+		hp_concubines_tolerated_fulfillment
 	}
 	special_parameters = {
 		number_of_consorts = 100
@@ -1221,6 +1164,7 @@ doctrine_concubines_tolerated_250 = {
 		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
 		hp_concubines_tolerated
+		hp_concubines_tolerated_fulfillment
 	}
 	special_parameters = {
 		number_of_consorts = 250
@@ -1287,6 +1231,7 @@ doctrine_concubines_tolerated_500 = {
 		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
 		hp_concubines_tolerated
+		hp_concubines_tolerated_fulfillment
 	}
 	special_parameters = {
 		number_of_consorts = 500
@@ -1353,6 +1298,7 @@ doctrine_concubines_tolerated_999 = {
 		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
 		hp_concubines_tolerated
+		hp_concubines_tolerated_fulfillment
 	}
 	special_parameters = {
 		number_of_consorts = 999
@@ -1946,6 +1892,25 @@ doctrine_concubine_mothers_not_elevated = {
 	}
 }
 
+# Never held: read before the two Elevated doctrines so the game meets their parameters in this order, and lists
+# each doctrine's points the same way (the Elevated rule first)
+doctrine_concubine_mothers_point_order = {
+	is_shown = {
+		always = no
+	}
+	visible = no
+	doctrine_group_type = doctrine_concubine_mothers_type
+	index = 9
+
+	parameters = {
+		concubine_mothers_elevated_gender
+		concubine_mothers_elevated
+		hp_elevated_not_given_away
+		hp_set_aside_elevated_piety_cost
+		hp_elevated_cynical_lustful
+	}
+}
+
 # Elevated only by a child of the gender the keeper's faith favors (either, where it holds the genders equal)
 doctrine_concubine_mothers_elevated_gender = {
 	doctrine_group_type = doctrine_concubine_mothers_type
@@ -1975,8 +1940,7 @@ doctrine_concubine_mothers_elevated_gender = {
 		concubine_mothers_elevated_gender
 		hp_elevated_not_given_away
 		hp_set_aside_elevated_piety_cost
-		hp_elevated_marriage_cynical_lustful
-		hp_elevated_concubinage_cynical_lustful
+		hp_elevated_cynical_lustful
 	}
 }
 
@@ -2013,8 +1977,7 @@ doctrine_concubine_mothers_elevated = {
 		concubine_mothers_elevated
 		hp_elevated_not_given_away
 		hp_set_aside_elevated_piety_cost
-		hp_elevated_marriage_cynical_lustful
-		hp_elevated_concubinage_cynical_lustful
+		hp_elevated_cynical_lustful
 	}
 }
 

@@ -24,19 +24,18 @@
 
  doctrine_concubine_mothers_elevated_gender_name: "Elevated [GetPlayer.Custom('hp_elevated_parents_word')] (Favored)"
  doctrine_concubine_mothers_elevated_gender_desc: "A [concubine|E] who bears a child of the favored gender is raised above the others."
- doctrine_parameter_concubine_mothers_elevated_gender: "A [concubine|E] becomes #V Elevated#! once [GetPlayer.Custom('hp_concubine_subject')] has a child of favored gender who can inherit"
+ doctrine_parameter_concubine_mothers_elevated_gender: "A [concubine|E] becomes #V Elevated#! once [GetPlayer.Custom('hp_concubine_subject')] bears a child of favored gender who can inherit"
 
  doctrine_concubine_mothers_elevated_name: "Elevated [GetPlayer.Custom('hp_elevated_parents_word')] (Any)"
  doctrine_concubine_mothers_elevated_desc: "A [concubine|E] who bears a recognized child is raised above the others."
  doctrine_parameter_hp_elevated_not_given_away: "An Elevated [concubine|E] cannot be given away to another ruler"
- doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once [GetPlayer.Custom('hp_concubine_subject')] has a child of any gender who can inherit"
+ doctrine_parameter_concubine_mothers_elevated: "A [concubine|E] becomes #V Elevated#! once [GetPlayer.Custom('hp_concubine_subject')] bears a child of any gender who can inherit"
  doctrine_parameter_hp_set_aside_elevated_piety_cost: "Setting aside an #V Elevated#! [concubine|E] costs [piety|E]"
 
  ### Consanguinity: a parent's partner ###
 
  ### Concubine Mothers: another keeper's Elevated concubine ###
- doctrine_parameter_hp_elevated_marriage_cynical_lustful: "Only the [GetTrait('cynical').GetName( GetPlayer )] or [GetTrait('lustful').GetName( GetPlayer )] may marry another keeper's #V Elevated#! [concubine|E], and it costs them a high amount of [Concept('piety_level','Devotion')|E]"
- doctrine_parameter_hp_elevated_concubinage_cynical_lustful: "Only the [GetTrait('cynical').GetName( GetPlayer )] or [GetTrait('lustful').GetName( GetPlayer )] may take another keeper's #V Elevated#! [concubine|E] as their own, and it costs them a high amount of [Concept('piety_level','Devotion')|E]"
+ doctrine_parameter_hp_elevated_cynical_lustful: "Only the [GetTrait('cynical').GetName( GetPlayer )] or [GetTrait('lustful').GetName( GetPlayer )] may marry another keeper's #V Elevated#! [concubine|E] or take them as their own, and it costs them a high amount of [Concept('piety_level','Devotion')|E]"
 
  UMM_WALAD_GLOSS: "#bold Umm walad#! ('mother of the child') was the status Islamic law gave to an enslaved concubine who bore her master a child he acknowledged. The child was born free and legitimate, with the same rights as a wife's children. The mother could no longer be sold or given away, and became free when her master died."
 

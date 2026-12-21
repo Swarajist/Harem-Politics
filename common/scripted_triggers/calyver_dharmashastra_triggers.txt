@@ -6,17 +6,9 @@ calyver_rite_should_have_dharmashastra_trigger = {
 	NOT = { this = rite:kalikula_shaktism }
 }
 
-# Root = a rite. It holds the Dharmashastra (not the retired Krishnaism variant).
-calyver_rite_has_right_dharmashastra_trigger = {
-	rite_has_doctrine = hp_special_doctrine_dharmashastra
-}
-
-# Root = a rite. It holds either Dharmashastra variant (the retired Krishnaism one in an older save).
+# Root = a rite. It holds the Dharmashastra.
 calyver_rite_has_dharmashastra_trigger = {
-	OR = {
-		rite_has_doctrine = hp_special_doctrine_dharmashastra
-		rite_has_doctrine = hp_special_doctrine_dharmashastra_krishnaism
-	}
+	rite_has_doctrine = hp_special_doctrine_dharmashastra
 }
 
 # Root = a potential spouse. $CHARACTER$ = who would marry them. Under Dharmashastra one born to a house may not marry a

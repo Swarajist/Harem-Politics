@@ -2,19 +2,13 @@
 # Root is a rite. Moves a rite from the vanilla marriage doctrines (hidden by the mod) onto the
 # Harem Politics marriage and concubinage tiers. Used at game start and for rites that appear mid-game.
 calyver_set_rite_marriage_doctrines_effect = {
-	# Hindu rites hold the Laws of Manu (a rite on the retired Krishnaism variant moves to it)
+	# Hindu rites hold the Laws of Manu
 	if = {
 		limit = {
 			calyver_rite_should_have_dharmashastra_trigger = yes
-			calyver_rite_has_right_dharmashastra_trigger = no
+			calyver_rite_has_dharmashastra_trigger = no
 		}
-		if = {
-			limit = { calyver_rite_has_dharmashastra_trigger = yes }
-			change_rite_doctrine = hp_special_doctrine_dharmashastra
-		}
-		else = {
-			add_rite_doctrine = hp_special_doctrine_dharmashastra
-		}
+		add_rite_doctrine = hp_special_doctrine_dharmashastra
 	}
 	# A save from before Tolerated and Unrestricted: the retired numbered tiers move over, 30 and up to Unrestricted, the
 	# smaller ones by religion (but never to Forbidden: the rite allowed concubines)
@@ -36,14 +30,9 @@ calyver_set_rite_marriage_doctrines_effect = {
 		}
 	}
 	# A save from before Tolerated and Lawful Polygamy: the retired numbered tiers move over, four by religion and the
-	# larger ones to Lawful (so do Ashtabharya, retired)
+	# larger ones to Lawful
 	if = {
-		limit = {
-			OR = {
-				calyver_rite_has_old_polygamy_tier_trigger = yes
-				rite_has_doctrine = doctrine_polygamy_ashtabharya
-			}
-		}
+		limit = { calyver_rite_has_old_polygamy_tier_trigger = yes }
 		if = {
 			limit = { rite_has_doctrine = doctrine_polygamy_4 }
 			calyver_rite_polygamy_by_religion_effect = { LAWFUL = no HOW = change_rite_doctrine }
