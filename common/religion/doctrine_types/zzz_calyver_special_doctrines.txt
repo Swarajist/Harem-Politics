@@ -1,5 +1,6 @@
 ﻿# Harem Politics: vanilla special doctrine overridden by key (40_doctrines_special.txt, 1.21.1).
-# Only change: a display parameter for the Muslim concubine rule.
+# Only changes: display parameters for the Muslim concubine rule and the four-spouse limit (the Islamic variants of
+# Tolerated and Lawful Polygamy, calyver_harem_doctrines.txt, are shown only to faiths that hold this doctrine).
 
 special_doctrine_is_islamic_faith = {
 	doctrine_group_type = is_islamic_faith
@@ -9,6 +10,7 @@ special_doctrine_is_islamic_faith = {
 		islamic_syncretic_recipient
 		amber_prayer_beads
 		hp_muslim_concubinage # Harem Politics: shows the rule in can_be_taken_as_muslim_concubine_trigger
+		hp_four_spouses_only # Harem Politics: shows the cap of doctrine_polygamy_tolerated_islam and doctrine_polygamy_lawful_islam
 	}
 
 	special_parameters = {

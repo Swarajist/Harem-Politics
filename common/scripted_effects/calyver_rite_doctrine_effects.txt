@@ -45,6 +45,34 @@ calyver_set_rite_marriage_doctrines_effect = {
 			calyver_rite_concubines_by_religion_effect = { FORBID = no HOW = change_rite_doctrine }
 		}
 	}
+	# A save from before Tolerated and Lawful Polygamy: the retired numbered tiers move over. Krishnaism's eight to
+	# Ashtabharya, four by religion, and the larger ones to Lawful.
+	if = {
+		limit = { calyver_rite_has_old_polygamy_tier_trigger = yes }
+		if = {
+			limit = {
+				OR = {
+					rite_has_doctrine = doctrine_polygamy_4
+					rite_has_doctrine = hp_special_doctrine_dharmashastra_krishnaism
+				}
+			}
+			calyver_rite_polygamy_by_religion_effect = { LAWFUL = no HOW = change_rite_doctrine }
+		}
+		else = {
+			calyver_rite_polygamy_setting_effect = { KIND = lawful HOW = change_rite_doctrine }
+		}
+	}
+	# Tolerated or Lawful Polygamy in a variant that doesn't fit the faith or the cap game rule (hp_spouse_cap)
+	if = {
+		limit = { calyver_rite_polygamy_variant_mismatch_trigger = yes }
+		if = {
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
+			calyver_rite_polygamy_setting_effect = { KIND = tolerated HOW = change_rite_doctrine }
+		}
+		else = {
+			calyver_rite_polygamy_setting_effect = { KIND = lawful HOW = change_rite_doctrine }
+		}
+	}
 	# Tolerated or Unrestricted in a cap variant other than the game rule's (hp_concubine_cap)
 	if = {
 		limit = { calyver_rite_concubine_cap_mismatch_trigger = yes }
@@ -82,17 +110,7 @@ calyver_set_rite_marriage_doctrines_effect = {
 		}
 		if= {
 			limit = {
-				NOR = {
-					rite_has_doctrine = doctrine_monogamy
-					rite_has_doctrine = doctrine_polygamy_4
-					rite_has_doctrine = doctrine_polygamy_5
-					rite_has_doctrine = doctrine_polygamy_8
-					rite_has_doctrine = doctrine_polygamy_10
-					rite_has_doctrine = doctrine_polygamy_15
-					rite_has_doctrine = doctrine_polygamy_25
-					rite_has_doctrine = doctrine_polygamy_50
-					rite_has_doctrine = doctrine_polygamy_100
-				}
+				calyver_rite_has_marriage_setting_trigger = no
 			}
 			if = {
 				limit = {
@@ -101,7 +119,7 @@ calyver_set_rite_marriage_doctrines_effect = {
 						has_game_rule = calyver_harem_concubinage_10
 					}
 				}
-				change_rite_doctrine = doctrine_polygamy_4
+				calyver_rite_polygamy_setting_effect = { KIND = tolerated HOW = change_rite_doctrine }
 			}
 			else = {
 				change_rite_doctrine = doctrine_monogamy
@@ -140,26 +158,16 @@ calyver_set_rite_marriage_doctrines_effect = {
 		}
 		if= {
 			limit = {
-				NOR = {
-					rite_has_doctrine = doctrine_monogamy
-					rite_has_doctrine = doctrine_polygamy_4
-					rite_has_doctrine = doctrine_polygamy_5
-					rite_has_doctrine = doctrine_polygamy_8
-					rite_has_doctrine = doctrine_polygamy_10
-					rite_has_doctrine = doctrine_polygamy_15
-					rite_has_doctrine = doctrine_polygamy_25
-					rite_has_doctrine = doctrine_polygamy_50
-					rite_has_doctrine = doctrine_polygamy_100
-				}
+				calyver_rite_has_marriage_setting_trigger = no
 			}
 			if = {
 				limit = {
 					has_game_rule = calyver_expanded_polygamy
 				}
-				change_rite_doctrine = doctrine_polygamy_10
+				calyver_rite_polygamy_by_religion_effect = { LAWFUL = yes HOW = change_rite_doctrine }
 			}
 			else = {
-				change_rite_doctrine = doctrine_polygamy_4
+				calyver_rite_polygamy_by_religion_effect = { LAWFUL = no HOW = change_rite_doctrine }
 			}
 		}
 		if = {
@@ -193,9 +201,9 @@ calyver_set_rite_marriage_doctrines_effect = {
 		}
 		# Rites with their own marriage customs, whatever the polygamy game rule
 		if = {
-			# Krishnaism: Krishna's eight chief queens, the Ashtabharya; his other wives too were married, not kept
+			# Krishnaism: Krishna's eight chief queens, the Ashtabharya (calyver_rite_polygamy_by_religion_effect); his
+			# other wives too were married, not kept
 			limit = { this = rite:krishnaism }
-			change_rite_doctrine = doctrine_polygamy_8
 			change_rite_doctrine = doctrine_concubines_0
 		}
 		else_if = {
@@ -207,7 +215,6 @@ calyver_set_rite_marriage_doctrines_effect = {
 			# Jainism: the householder's vow of contentment with his own wives counts a kept woman or a courtesan
 			# as a transgression (Tattvartha Sutra 7.28)
 			limit = { rite_faith = faith:jain_faith }
-			change_rite_doctrine = doctrine_polygamy_4
 			change_rite_doctrine = doctrine_concubines_0
 		}
 	}
@@ -295,5 +302,52 @@ calyver_rite_concubines_by_religion_effect = {
 	}
 	else = {
 		calyver_rite_concubines_setting_effect = { KIND = tolerated HOW = $HOW$ }
+	}
+}
+
+# Root is a rite. Gives it (HOW = add_rite_doctrine or change_rite_doctrine) the polygamy setting KIND (tolerated or
+# lawful): the Islamic variant, capped at four, in a faith with the Teachings of the Prophet; else the cap variant of the
+# game rule in play (hp_spouse_cap)
+calyver_rite_polygamy_setting_effect = {
+	if = {
+		limit = { calyver_rite_islamic_spouses_trigger = yes }
+		$HOW$ = doctrine_polygamy_$KIND$_islam
+	}
+	else_if = {
+		limit = { has_game_rule = hp_spouse_cap_100 }
+		$HOW$ = doctrine_polygamy_$KIND$_100
+	}
+	else_if = {
+		limit = { has_game_rule = hp_spouse_cap_50 }
+		$HOW$ = doctrine_polygamy_$KIND$_50
+	}
+	else_if = {
+		limit = { has_game_rule = hp_spouse_cap_25 }
+		$HOW$ = doctrine_polygamy_$KIND$_25
+	}
+	else = {
+		$HOW$ = doctrine_polygamy_$KIND$
+	}
+}
+
+# Root is a rite of a faith that practises polygamy. Its polygamy by religion: Ashtabharya for Krishnaism; tolerated for
+# Judaism, Jainism, Buddhism and Shinto (LAWFUL = yes makes every one lawful); lawful elsewhere, Islam's capped at four
+calyver_rite_polygamy_by_religion_effect = {
+	if = {
+		limit = { rite_has_doctrine = hp_special_doctrine_dharmashastra_krishnaism }
+		$HOW$ = doctrine_polygamy_ashtabharya
+	}
+	else_if = {
+		limit = {
+			always = $LAWFUL$
+		}
+		calyver_rite_polygamy_setting_effect = { KIND = lawful HOW = $HOW$ }
+	}
+	else_if = {
+		limit = { calyver_rite_polygamy_tolerated_by_religion_trigger = yes }
+		calyver_rite_polygamy_setting_effect = { KIND = tolerated HOW = $HOW$ }
+	}
+	else = {
+		calyver_rite_polygamy_setting_effect = { KIND = lawful HOW = $HOW$ }
 	}
 }

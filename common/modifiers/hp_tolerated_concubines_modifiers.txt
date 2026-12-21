@@ -1,6 +1,6 @@
 ﻿## Harem Politics: Tolerated concubinage (doctrine_concubines_tolerated*) ##
-# A keeper whose rite tolerates concubinage pays for every concubine, more for each one: piety (0.1 x n^1.5 a month),
-# the regard of the clergy and of zealots (-3 each, at most -30) and of his spouses (-2 each, at most -30). Tier n is
+# A keeper whose rite tolerates concubinage pays for every concubine: piety, more for each one (0.1 x n^1.5 a month),
+# and the regard of the clergy and of zealots (-3 each, at most -60) and of his spouses (-2 each, at most -30). Tier n is
 # his number of concubines, from 1 to 20 (hp_tolerated_concubines_refresh_effect).
 hp_tolerated_concubines_1 = {
 	icon = piety_negative
@@ -75,70 +75,70 @@ hp_tolerated_concubines_10 = {
 hp_tolerated_concubines_11 = {
 	icon = piety_negative
 	monthly_piety = -3.65
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -33
+	zealot_opinion = -33
 	spouse_opinion = -22
 }
 hp_tolerated_concubines_12 = {
 	icon = piety_negative
 	monthly_piety = -4.16
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -36
+	zealot_opinion = -36
 	spouse_opinion = -24
 }
 hp_tolerated_concubines_13 = {
 	icon = piety_negative
 	monthly_piety = -4.69
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -39
+	zealot_opinion = -39
 	spouse_opinion = -26
 }
 hp_tolerated_concubines_14 = {
 	icon = piety_negative
 	monthly_piety = -5.24
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -42
+	zealot_opinion = -42
 	spouse_opinion = -28
 }
 hp_tolerated_concubines_15 = {
 	icon = piety_negative
 	monthly_piety = -5.81
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -45
+	zealot_opinion = -45
 	spouse_opinion = -30
 }
 hp_tolerated_concubines_16 = {
 	icon = piety_negative
 	monthly_piety = -6.40
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -48
+	zealot_opinion = -48
 	spouse_opinion = -30
 }
 hp_tolerated_concubines_17 = {
 	icon = piety_negative
 	monthly_piety = -7.01
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -51
+	zealot_opinion = -51
 	spouse_opinion = -30
 }
 hp_tolerated_concubines_18 = {
 	icon = piety_negative
 	monthly_piety = -7.64
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -54
+	zealot_opinion = -54
 	spouse_opinion = -30
 }
 hp_tolerated_concubines_19 = {
 	icon = piety_negative
 	monthly_piety = -8.28
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -57
+	zealot_opinion = -57
 	spouse_opinion = -30
 }
 hp_tolerated_concubines_20 = {
 	icon = piety_negative
 	monthly_piety = -8.94
-	clergy_opinion = -30
-	zealot_opinion = -30
+	clergy_opinion = -60
+	zealot_opinion = -60
 	spouse_opinion = -30
 }

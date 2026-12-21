@@ -395,6 +395,7 @@ calyver_harem_splendor_target = {
 	add = calyver_harem_splendor_condition
 	add = calyver_harem_splendor_spending_push
 	add = hp_fav_surplus_splendor_push
+	add = calyver_harem_splendor_tolerated_bonus
 	min = 0
 	max = 100
 	round = yes
@@ -460,5 +461,20 @@ hp_harem_children_count = {
 	every_in_list = {
 		variable = hp_harem_kids_by_age_list
 		add = 1
+	}
+}
+# Root = a ruler. Where their rite tolerates concubinage (hp_concubines_tolerated_splendor), the harem's splendor grows a
+# quarter more: +25% of what size, quality, condition, spending and surplus add up to (never a loss)
+calyver_harem_splendor_tolerated_bonus = {
+	value = 0
+	if = {
+		limit = { rite ?= { rite_has_parameter = hp_concubines_tolerated_splendor } }
+		value = calyver_harem_splendor_size
+		add = calyver_harem_splendor_quality
+		add = calyver_harem_splendor_condition
+		add = calyver_harem_splendor_spending_push
+		add = hp_fav_surplus_splendor_push
+		multiply = 0.25
+		min = 0
 	}
 }

@@ -578,7 +578,7 @@ bride_show.2000 = {
 			random = {
 				chance = 10
 				modifier = {
-					number_of_concubines < number_of_desired_concubines
+					number_of_concubines < hp_desired_concubines_value
 					add = 60
 				}
 				modifier = {
@@ -1406,7 +1406,7 @@ bride_show.3003 = {
 				add = -20
 			}
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = -15
 			}
 			modifier = {
@@ -1508,7 +1508,7 @@ bride_show.3003 = {
 				add = -20
 			}
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = -15
 			}
 			modifier = {
@@ -1646,7 +1646,7 @@ bride_show.3003 = {
 				add = 20
 			}
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 15
 			}
 			modifier = {
@@ -1680,7 +1680,7 @@ bride_show.3003 = {
 				multiplier = 0.2
 			}
 			modifier = {
-				number_of_concubines >= number_of_desired_concubines
+				number_of_concubines >= hp_desired_concubines_value
 				any_consort = {
 					can_have_children_with = { CHARACTER = root }
 					can_have_children = yes
@@ -1688,7 +1688,7 @@ bride_show.3003 = {
 				factor = 0.5
 			}
 			modifier = {
-				number_of_concubines > number_of_desired_concubines
+				number_of_concubines > hp_desired_concubines_value
 				factor = 0.5
 			}
 			modifier = {
@@ -2643,7 +2643,7 @@ bride_show.3005 = {
 			# Number of concubines
 			modifier = { #More likely if root doesn't have enough spouses
 				add = 30
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 			}
 
 			# Sender
@@ -2770,7 +2770,7 @@ bride_show.3005 = {
 				add = -10
 			}
 			modifier = {
-				number_of_concubines >= number_of_desired_concubines
+				number_of_concubines >= hp_desired_concubines_value
 				any_consort = {
 					can_have_children_with = { CHARACTER = root }
 					can_have_children = yes
@@ -2778,7 +2778,7 @@ bride_show.3005 = {
 				factor = 0.5
 			}
 			modifier = {
-				number_of_concubines > number_of_desired_concubines
+				number_of_concubines > hp_desired_concubines_value
 				factor = 0.5
 			}
 			modifier = {
@@ -2967,7 +2967,7 @@ bride_show.3005 = {
 			# Number of concubines
 			modifier = {
 				add = 15
-				number_of_concubines >= number_of_desired_concubines
+				number_of_concubines >= hp_desired_concubines_value
 			}
 
 			# Sender

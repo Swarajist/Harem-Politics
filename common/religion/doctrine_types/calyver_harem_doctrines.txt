@@ -10,44 +10,12 @@ doctrine_monogamy = {
 			limit = { rite_has_doctrine = doctrine_monogamy }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
-
-		# Harem Politics: half a step per tier moved
-		if = {
-			limit = {
-				OR = {
-					rite_has_doctrine = doctrine_polygamy
-					rite_has_doctrine = doctrine_polygamy_4
-				}
-			}
-			multiply = faith_changed_doctrine_cost_mult_point_five_step
-		}
-		if = {
-			limit = { rite_has_doctrine = doctrine_polygamy_5 }
+		else_if = {
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
 			multiply = faith_changed_doctrine_cost_mult_one_step
 		}
-		if = {
-			limit = { rite_has_doctrine = doctrine_polygamy_8 }
-			multiply = faith_changed_doctrine_cost_mult_one_point_five_step
-		}
-		if = {
-			limit = { rite_has_doctrine = doctrine_polygamy_10 }
+		else = {
 			multiply = faith_changed_doctrine_cost_mult_two_step
-		}
-		if = {
-			limit = { rite_has_doctrine = doctrine_polygamy_15 }
-			multiply = faith_changed_doctrine_cost_mult_two_point_five_step
-		}
-		if = {
-			limit = { rite_has_doctrine = doctrine_polygamy_25 }
-			multiply = faith_changed_doctrine_cost_mult_three_step
-		}
-		if = {
-			limit = { rite_has_doctrine = doctrine_polygamy_50 }
-			multiply = faith_changed_doctrine_cost_mult_three_point_five_step
-		}
-		if = {
-			limit = { rite_has_doctrine = doctrine_polygamy_100 }
-			multiply = faith_changed_doctrine_cost_mult_four_step
 		}
 	}
 	parameters = {
@@ -190,9 +158,408 @@ doctrine_concubines = {
 ########################
 ## Marriage doctrines ##
 ########################
-doctrine_polygamy_4 = {
+# Harem Politics: marriage is monogamous, polygamy tolerated, or polygamy lawful. No number caps the spouses of either
+# polygamy but the spouse cap game rule (hp_spouse_cap), which only sets how far it can technically go; an Islamic faith
+# is held to four by the Teachings of the Prophet (hp_four_spouses_only), and Ashtabharya, Krishnaism's own, to eight.
+# Under Tolerated every spouse past the first costs piety, more with each one, and the regard of the devout and of one's
+# other spouses (hp_tolerated_spouses_refresh_effect).
+doctrine_polygamy_tolerated = {
+	is_shown = {
+		has_game_rule = hp_spouse_cap_10
+		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
+	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 3
+	divergence = 15
+	name = doctrine_polygamy_tolerated_name
+	desc = doctrine_polygamy_tolerated_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		doctrine_polygamy_tolerated
+		hp_polygamy_tolerated
+	}
+	special_parameters = {
+		number_of_spouses = 10
+	}
+}
+
+doctrine_polygamy_tolerated_25 = {
+	is_shown = {
+		has_game_rule = hp_spouse_cap_25
+		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 4
+	divergence = 15
+	name = doctrine_polygamy_tolerated_name
+	desc = doctrine_polygamy_tolerated_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		doctrine_polygamy_tolerated
+		hp_polygamy_tolerated
+	}
+	special_parameters = {
+		number_of_spouses = 25
+	}
+}
+
+doctrine_polygamy_tolerated_50 = {
+	is_shown = {
+		has_game_rule = hp_spouse_cap_50
+		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 5
+	divergence = 15
+	name = doctrine_polygamy_tolerated_name
+	desc = doctrine_polygamy_tolerated_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		doctrine_polygamy_tolerated
+		hp_polygamy_tolerated
+	}
+	special_parameters = {
+		number_of_spouses = 50
+	}
+}
+
+doctrine_polygamy_tolerated_100 = {
+	is_shown = {
+		has_game_rule = hp_spouse_cap_100
+		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 6
+	divergence = 15
+	name = doctrine_polygamy_tolerated_name
+	desc = doctrine_polygamy_tolerated_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		doctrine_polygamy_tolerated
+		hp_polygamy_tolerated
+	}
+	special_parameters = {
+		number_of_spouses = 100
+	}
+}
+
+doctrine_polygamy_tolerated_islam = {
+	is_shown = {
+		has_doctrine = special_doctrine_is_islamic_faith
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 7
+	divergence = 15
+	name = doctrine_polygamy_tolerated_name
+	desc = doctrine_polygamy_tolerated_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_tolerated_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		doctrine_polygamy_tolerated
+		hp_polygamy_tolerated
+	}
+	special_parameters = {
+		number_of_spouses = 4
+	}
+}
+
+doctrine_polygamy_lawful = {
+	is_shown = {
+		has_game_rule = hp_spouse_cap_10
+		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 8
+	divergence = 30
+	name = doctrine_polygamy_lawful_name
+	desc = doctrine_polygamy_lawful_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_lawful_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = {
+				OR = {
+					calyver_rite_polygamy_tolerated_trigger = yes
+					rite_has_doctrine = doctrine_polygamy_ashtabharya
+				}
+			}
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		hp_polygamy_lawful
+		spouse_piety_loss
+	}
+	special_parameters = {
+		number_of_spouses = 10
+	}
+}
+
+doctrine_polygamy_lawful_25 = {
+	is_shown = {
+		has_game_rule = hp_spouse_cap_25
+		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 9
+	divergence = 30
+	name = doctrine_polygamy_lawful_name
+	desc = doctrine_polygamy_lawful_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_lawful_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = {
+				OR = {
+					calyver_rite_polygamy_tolerated_trigger = yes
+					rite_has_doctrine = doctrine_polygamy_ashtabharya
+				}
+			}
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		hp_polygamy_lawful
+		spouse_piety_loss
+	}
+	special_parameters = {
+		number_of_spouses = 25
+	}
+}
+
+doctrine_polygamy_lawful_50 = {
+	is_shown = {
+		has_game_rule = hp_spouse_cap_50
+		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 10
+	divergence = 30
+	name = doctrine_polygamy_lawful_name
+	desc = doctrine_polygamy_lawful_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_lawful_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = {
+				OR = {
+					calyver_rite_polygamy_tolerated_trigger = yes
+					rite_has_doctrine = doctrine_polygamy_ashtabharya
+				}
+			}
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		hp_polygamy_lawful
+		spouse_piety_loss
+	}
+	special_parameters = {
+		number_of_spouses = 50
+	}
+}
+
+doctrine_polygamy_lawful_100 = {
+	is_shown = {
+		has_game_rule = hp_spouse_cap_100
+		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 11
+	divergence = 30
+	name = doctrine_polygamy_lawful_name
+	desc = doctrine_polygamy_lawful_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_lawful_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = {
+				OR = {
+					calyver_rite_polygamy_tolerated_trigger = yes
+					rite_has_doctrine = doctrine_polygamy_ashtabharya
+				}
+			}
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		hp_polygamy_lawful
+		spouse_piety_loss
+	}
+	special_parameters = {
+		number_of_spouses = 100
+	}
+}
+
+doctrine_polygamy_lawful_islam = {
+	is_shown = {
+		has_doctrine = special_doctrine_is_islamic_faith
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 12
+	divergence = 30
+	name = doctrine_polygamy_lawful_name
+	desc = doctrine_polygamy_lawful_desc
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { calyver_rite_polygamy_lawful_trigger = yes }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = {
+				OR = {
+					calyver_rite_polygamy_tolerated_trigger = yes
+					rite_has_doctrine = doctrine_polygamy_ashtabharya
+				}
+			}
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		hp_polygamy_lawful
+		spouse_piety_loss
+	}
+	special_parameters = {
+		number_of_spouses = 4
+	}
+}
+
+doctrine_polygamy_ashtabharya = {
+	is_shown = {
+		any_faith_rite = { rite_has_doctrine = hp_special_doctrine_dharmashastra_krishnaism }
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 13
+	divergence = 30
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_polygamy_ashtabharya }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = {
+				OR = {
+					calyver_rite_polygamy_tolerated_trigger = yes
+					calyver_rite_polygamy_lawful_trigger = yes
+				}
+			}
+			multiply = faith_changed_doctrine_cost_mult_one_step
+		}
+		else = {
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+	parameters = {
+		allows_polygamy
+		hp_polygamy_lawful
+		hp_eight_spouses_only
+		spouse_piety_loss
+	}
+	special_parameters = {
+		number_of_spouses = 8
+	}
+}
+
+doctrine_polygamy_4 = {
+	is_shown = {
+		always = no
+	}
+	doctrine_group_type = doctrine_marriage_type
+	index = 23
 	divergence = 30
 
 	piety_cost = {
@@ -253,8 +620,11 @@ doctrine_polygamy_4 = {
 }
 
 doctrine_polygamy_5 = {
+	is_shown = {
+		always = no
+	}
 	doctrine_group_type = doctrine_marriage_type
-	index = 4
+	index = 24
 	divergence = 30
 
 	piety_cost = {
@@ -312,8 +682,11 @@ doctrine_polygamy_5 = {
 }
 
 doctrine_polygamy_8 = {
+	is_shown = {
+		always = no
+	}
 	doctrine_group_type = doctrine_marriage_type
-	index = 5
+	index = 25
 	divergence = 60
 
 	piety_cost = {
@@ -372,8 +745,11 @@ doctrine_polygamy_8 = {
 }
 
 doctrine_polygamy_10 = {
+	is_shown = {
+		always = no
+	}
 	doctrine_group_type = doctrine_marriage_type
-	index = 6
+	index = 26
 	divergence = 60
 
 	piety_cost = {
@@ -433,8 +809,11 @@ doctrine_polygamy_10 = {
 }
 
 doctrine_polygamy_15 = {
+	is_shown = {
+		always = no
+	}
 	doctrine_group_type = doctrine_marriage_type
-	index = 7
+	index = 27
 	divergence = 60
 
 	piety_cost = {
@@ -497,8 +876,11 @@ doctrine_polygamy_15 = {
 }
 
 doctrine_polygamy_25 = {
+	is_shown = {
+		always = no
+	}
 	doctrine_group_type = doctrine_marriage_type
-	index = 8
+	index = 28
 	divergence = 60
 
 	piety_cost = {
@@ -560,8 +942,11 @@ doctrine_polygamy_25 = {
 }
 
 doctrine_polygamy_50 = {
+	is_shown = {
+		always = no
+	}
 	doctrine_group_type = doctrine_marriage_type
-	index = 9
+	index = 29
 	divergence = 60
 
 	piety_cost = {
@@ -622,8 +1007,11 @@ doctrine_polygamy_50 = {
 }
 
 doctrine_polygamy_100 = {
+	is_shown = {
+		always = no
+	}
 	doctrine_group_type = doctrine_marriage_type
-	index = 10
+	index = 30
 	divergence = 60
 
 	piety_cost = {
@@ -734,7 +1122,8 @@ doctrine_concubines_0 = {
 
 # Harem Politics: concubinage is forbidden, tolerated or unrestricted. No number caps it but the money a larger harem
 # costs; the cap game rule (hp_concubine_cap) only sets how far it can technically go. Under Tolerated every concubine
-# costs piety and the regard of the devout and of one's spouses, more with each one (hp_tolerated_concubines_refresh_effect).
+# costs piety, more with each one, and the regard of the devout and of one's spouses (hp_tolerated_concubines_refresh_effect),
+# but the harem gains splendor a quarter faster (calyver_harem_splendor_tolerated_bonus).
 doctrine_concubines_tolerated = {
 	is_shown = {
 		has_game_rule = hp_concubine_cap_100
@@ -756,9 +1145,10 @@ doctrine_concubines_tolerated = {
 		}
 	}
 	parameters = {
+		allows_concubinage
+		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
 		hp_concubines_tolerated
-		allows_concubinage
 	}
 	special_parameters = {
 		number_of_consorts = 100
@@ -819,9 +1209,10 @@ doctrine_concubines_tolerated_250 = {
 		}
 	}
 	parameters = {
+		allows_concubinage
+		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
 		hp_concubines_tolerated
-		allows_concubinage
 	}
 	special_parameters = {
 		number_of_consorts = 250
@@ -882,9 +1273,10 @@ doctrine_concubines_tolerated_500 = {
 		}
 	}
 	parameters = {
+		allows_concubinage
+		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
 		hp_concubines_tolerated
-		allows_concubinage
 	}
 	special_parameters = {
 		number_of_consorts = 500
@@ -945,9 +1337,10 @@ doctrine_concubines_tolerated_999 = {
 		}
 	}
 	parameters = {
+		allows_concubinage
+		hp_concubines_tolerated_splendor
 		doctrine_concubines_tolerated
 		hp_concubines_tolerated
-		allows_concubinage
 	}
 	special_parameters = {
 		number_of_consorts = 999

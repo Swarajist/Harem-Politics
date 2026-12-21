@@ -18,6 +18,9 @@ calyver_rite_needs_marriage_doctrine_setup_trigger = {
 		# A save from before Tolerated and Unrestricted, or a cap variant other than the game rule's
 		calyver_rite_has_old_concubine_tier_trigger = yes
 		calyver_rite_concubine_cap_mismatch_trigger = yes
+		# A save from before Tolerated and Lawful Polygamy, or a variant that doesn't fit the faith or the game rule
+		calyver_rite_has_old_polygamy_tier_trigger = yes
+		calyver_rite_polygamy_variant_mismatch_trigger = yes
 		# A Hindu rite without its Laws of Manu variant (a save from before them, or a rite made later)
 		AND = {
 			calyver_rite_should_have_dharmashastra_trigger = yes
@@ -135,15 +138,147 @@ calyver_rite_concubines_unrestricted_by_religion_trigger = {
 		rite_faith.religion = religion:siberian_religion
 	}
 }
-# Root = an AI ruler. Under Tolerated concubinage the AI is content with one concubine fewer than vanilla's desire for
-# its tier (DESIRED_CONCUBINES_PER_TIER: a duke 1, a king 2, an emperor 3), unless Lustful. Vanilla's desire already
-# keeps it from hoarding where concubines are unrestricted.
+# Root = an AI ruler. It has the concubines it wants (hp_desired_concubines_value)
 hp_ai_tolerated_concubines_enough_trigger = {
 	is_ai = yes
-	rite ?= { rite_has_parameter = hp_concubines_tolerated }
-	NOT = { has_trait = lustful }
-	number_of_concubines >= {
-		value = number_of_desired_concubines
-		subtract = 1
+	number_of_concubines >= hp_desired_concubines_value
+}
+# Root is a rite. Its marriage is Tolerated or Lawful Polygamy (any cap variant, hp_spouse_cap, or the Islamic one).
+# Ashtabharya is Lawful Polygamy of its own (rite_has_doctrine = doctrine_polygamy_ashtabharya).
+calyver_rite_polygamy_tolerated_trigger = {
+	OR = {
+		rite_has_doctrine = doctrine_polygamy_tolerated
+		rite_has_doctrine = doctrine_polygamy_tolerated_25
+		rite_has_doctrine = doctrine_polygamy_tolerated_50
+		rite_has_doctrine = doctrine_polygamy_tolerated_100
+		rite_has_doctrine = doctrine_polygamy_tolerated_islam
 	}
+}
+calyver_rite_polygamy_lawful_trigger = {
+	OR = {
+		rite_has_doctrine = doctrine_polygamy_lawful
+		rite_has_doctrine = doctrine_polygamy_lawful_25
+		rite_has_doctrine = doctrine_polygamy_lawful_50
+		rite_has_doctrine = doctrine_polygamy_lawful_100
+		rite_has_doctrine = doctrine_polygamy_lawful_islam
+	}
+}
+# Root is a rite. It holds one of the retired numbered polygamy tiers (a save from before Tolerated/Lawful Polygamy)
+calyver_rite_has_old_polygamy_tier_trigger = {
+	OR = {
+		rite_has_doctrine = doctrine_polygamy_4
+		rite_has_doctrine = doctrine_polygamy_5
+		rite_has_doctrine = doctrine_polygamy_8
+		rite_has_doctrine = doctrine_polygamy_10
+		rite_has_doctrine = doctrine_polygamy_15
+		rite_has_doctrine = doctrine_polygamy_25
+		rite_has_doctrine = doctrine_polygamy_50
+		rite_has_doctrine = doctrine_polygamy_100
+	}
+}
+# Root is a rite. It holds some marriage setting
+calyver_rite_has_marriage_setting_trigger = {
+	OR = {
+		rite_has_doctrine = doctrine_monogamy
+		rite_has_doctrine = doctrine_polygamy_ashtabharya
+		calyver_rite_polygamy_tolerated_trigger = yes
+		calyver_rite_polygamy_lawful_trigger = yes
+		calyver_rite_has_old_polygamy_tier_trigger = yes
+	}
+}
+# Root is a rite. Its faith holds the Teachings of the Prophet, which keep it to four spouses
+calyver_rite_islamic_spouses_trigger = {
+	rite_faith = { has_doctrine = special_doctrine_is_islamic_faith }
+}
+# Root is a rite. A Tolerated or Lawful Polygamy variant that doesn't fit: the Islamic one outside an Islamic faith, a
+# general one inside one, or a cap variant other than the game rule's (hp_spouse_cap)
+calyver_rite_polygamy_variant_mismatch_trigger = {
+	OR = {
+		AND = {
+			calyver_rite_islamic_spouses_trigger = yes
+			OR = {
+				rite_has_doctrine = doctrine_polygamy_tolerated
+				rite_has_doctrine = doctrine_polygamy_tolerated_25
+				rite_has_doctrine = doctrine_polygamy_tolerated_50
+				rite_has_doctrine = doctrine_polygamy_tolerated_100
+				rite_has_doctrine = doctrine_polygamy_lawful
+				rite_has_doctrine = doctrine_polygamy_lawful_25
+				rite_has_doctrine = doctrine_polygamy_lawful_50
+				rite_has_doctrine = doctrine_polygamy_lawful_100
+			}
+		}
+		AND = {
+			calyver_rite_islamic_spouses_trigger = no
+			OR = {
+				rite_has_doctrine = doctrine_polygamy_tolerated_islam
+				rite_has_doctrine = doctrine_polygamy_lawful_islam
+			}
+		}
+		AND = {
+			calyver_rite_islamic_spouses_trigger = no
+			OR = {
+				AND = {
+					has_game_rule = hp_spouse_cap_10
+					OR = {
+						rite_has_doctrine = doctrine_polygamy_tolerated_25
+						rite_has_doctrine = doctrine_polygamy_tolerated_50
+						rite_has_doctrine = doctrine_polygamy_tolerated_100
+						rite_has_doctrine = doctrine_polygamy_lawful_25
+						rite_has_doctrine = doctrine_polygamy_lawful_50
+						rite_has_doctrine = doctrine_polygamy_lawful_100
+					}
+				}
+				AND = {
+					has_game_rule = hp_spouse_cap_25
+					OR = {
+						rite_has_doctrine = doctrine_polygamy_tolerated
+						rite_has_doctrine = doctrine_polygamy_tolerated_50
+						rite_has_doctrine = doctrine_polygamy_tolerated_100
+						rite_has_doctrine = doctrine_polygamy_lawful
+						rite_has_doctrine = doctrine_polygamy_lawful_50
+						rite_has_doctrine = doctrine_polygamy_lawful_100
+					}
+				}
+				AND = {
+					has_game_rule = hp_spouse_cap_50
+					OR = {
+						rite_has_doctrine = doctrine_polygamy_tolerated
+						rite_has_doctrine = doctrine_polygamy_tolerated_25
+						rite_has_doctrine = doctrine_polygamy_tolerated_100
+						rite_has_doctrine = doctrine_polygamy_lawful
+						rite_has_doctrine = doctrine_polygamy_lawful_25
+						rite_has_doctrine = doctrine_polygamy_lawful_100
+					}
+				}
+				AND = {
+					has_game_rule = hp_spouse_cap_100
+					OR = {
+						rite_has_doctrine = doctrine_polygamy_tolerated
+						rite_has_doctrine = doctrine_polygamy_tolerated_25
+						rite_has_doctrine = doctrine_polygamy_tolerated_50
+						rite_has_doctrine = doctrine_polygamy_lawful
+						rite_has_doctrine = doctrine_polygamy_lawful_25
+						rite_has_doctrine = doctrine_polygamy_lawful_50
+					}
+				}
+			}
+		}
+	}
+}
+# Root is a rite. By religion, how polygamy stands at the start for a faith that practises it
+# (calyver_rite_polygamy_by_religion_effect): tolerated for Judaism, Jainism, Buddhism and Shinto, whose law permits
+# more than one wife without praising it; lawful elsewhere
+calyver_rite_polygamy_tolerated_by_religion_trigger = {
+	OR = {
+		rite_faith.religion = religion:judaism_religion
+		rite_faith.religion = religion:jainism_religion
+		rite_faith.religion = religion:buddhism_religion
+		rite_faith.religion = religion:shintoism_religion
+	}
+}
+# Root = an AI character. It has the spouses it wants (hp_desired_spouses_value), so it seeks no more
+hp_ai_spouses_enough_trigger = {
+	is_ai = yes
+	is_married = yes
+	hp_spouses_wanted_value <= 0
 }

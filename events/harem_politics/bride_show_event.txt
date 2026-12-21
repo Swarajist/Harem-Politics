@@ -2779,10 +2779,10 @@ bride_show.0005 = {
 			}
 			modifier = { # More likely if root doesn't have enough concubines
 				add = 20
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 			}
 			modifier = {
-				number_of_concubines >= number_of_desired_concubines
+				number_of_concubines >= hp_desired_concubines_value
 				any_consort = {
 					can_have_children_with = { CHARACTER = root }
 					can_have_children = yes
@@ -2790,7 +2790,7 @@ bride_show.0005 = {
 				factor = 0.5
 			}
 			modifier = {
-				number_of_concubines > number_of_desired_concubines
+				number_of_concubines > hp_desired_concubines_value
 				factor = 0.5
 			}
 			modifier = {

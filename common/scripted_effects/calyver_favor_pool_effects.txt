@@ -337,6 +337,7 @@ calyver_household_monthly_effect = {
 	}
 	calyver_harem_spending_revert_check_effect = yes
 	hp_tolerated_concubines_refresh_effect = yes
+	hp_tolerated_spouses_refresh_effect = yes
 	# A spending change made since the last tick is now locked in for a year
 	if = {
 		limit = { has_variable = hp_harem_spending_pending }

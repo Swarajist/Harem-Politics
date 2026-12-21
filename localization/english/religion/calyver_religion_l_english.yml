@@ -6,7 +6,23 @@
  doctrine_parameter_allows_royal_concubine_prestige_penalty_offset: ""
 
  #doctrine_parameter_number_of_consorts_0: "Rulers, regardless of [gender_law|E], are not allowed to take any [concubines|E]" 
+ # Harem Politics: no faith caps concubines by number any more (hp_concubine_cap only bounds it)
+ doctrine_parameter_number_of_consorts: "[rulers|E], if allowed by [gender_law|E], can have [concubines|E]"
  doctrine_parameter_number_of_consorts_zero_loc: "Rulers, regardless of [gender_law|E], are not allowed to take any [concubines|E]"
+
+ # Harem Politics: Tolerated and Lawful Polygamy (no number but hp_spouse_cap; Islam four, Ashtabharya eight)
+ doctrine_spouse_parameter_multiple_spouses: "[rulers|E], if allowed by [gender_law|E], can have several [spouses|E]"
+ doctrine_polygamy_tolerated_name: "Tolerated Polygamy"
+ doctrine_polygamy_tolerated_desc: "Taking more than one [spouse|E] is not forbidden, but it is not admired either: the devout count each one past the first against a ruler, and more with every one."
+ doctrine_parameter_doctrine_polygamy_tolerated: "Every [spouse|E] past the first costs monthly [piety|E], each one more than the last: #N -0.2#! for a second, #N -1.0#! for a fourth, #N -2.8#! for a sixth"
+ doctrine_parameter_hp_polygamy_tolerated: "Every [spouse|E] past the first costs #N -5#! [opinion|E] with the clergy and zealots (at most #N -60#!) and #N -5#! with one's [spouses|E] (at most #N -50#!)"
+ doctrine_polygamy_lawful_name: "Lawful Polygamy"
+ doctrine_polygamy_lawful_desc: "The law gives a ruler as many [spouses|E] as he can wed and keep, and the faithful think it no shame."
+ doctrine_parameter_hp_polygamy_lawful: ""
+ doctrine_polygamy_ashtabharya_name: "Ashtabharya"
+ doctrine_polygamy_ashtabharya_desc: "Krishna wed eight chief queens, the Ashtabharya, and none of them envied another. A ruler may take as many [spouses|E], and they are honored as his queens."
+ doctrine_parameter_hp_eight_spouses_only: "[rulers|E], if allowed by [gender_law|E], can have up to #V 8#! [spouses|E] only"
+ doctrine_parameter_hp_four_spouses_only: "[rulers|E], if allowed by [gender_law|E], can have up to #V 4#! [spouses|E] only"
 
  doctrine_polygamy_4_name: "Tetragamous"
  doctrine_polygamy_4_desc: "$doctrine_polygamy_desc$"
@@ -72,21 +88,21 @@
  doctrine_affinity_name: "Affinity"
 
  doctrine_affinity_strict_name: "Strict Affinity Taboo"
- doctrine_affinity_strict_descriptive_name: "Forbidden Marriage by Affinity"
+ doctrine_affinity_strict_descriptive_name: "$doctrine_affinity_strict_name$"
  doctrine_affinity_strict_desc: "Marriage creates a sacred bond that binds not only spouses, but entire households. To lie with or wed an in-law, step-relative, or a relative's consort is a grave sin against [ROOT.Faith.HighGodName]."
  doctrine_parameter_affinity_strict_marriage: "Marriage and sexual relations with all close affinity relations (in-laws, step-relatives, and relatives' current or former consorts) are forbidden and considered [incestuous|E]"
 
- doctrine_affinity_vertical_name: "Horizontal Affinity Allowed"
- doctrine_affinity_vertical_descriptive_name: "Vertical Affinity Taboo"
+ doctrine_affinity_vertical_name: "Vertical Affinity Taboo"
+ doctrine_affinity_vertical_descriptive_name: "$doctrine_affinity_vertical_name$"
  doctrine_affinity_vertical_desc: "Parents, grandparents, aunts, and uncles by marriage remain sacred as one's own elders, yet siblings-in-law and step-siblings may be wed to preserve household ties and care for widows."
  doctrine_parameter_affinity_vertical_marriage: "Marriage with siblings-in-law, siblings' current or former consorts, and step-siblings is allowed; vertical affinity relations remain forbidden and [incestuous|E]"
 
- doctrine_affinity_direct_name: "Direct Lineal Taboo"
+ doctrine_affinity_direct_name: "Lineal Affinity Taboo"
  doctrine_affinity_direct_descriptive_name: "$doctrine_affinity_direct_name$"
  doctrine_affinity_direct_desc: "Only those standing directly in the place of parent, child, or their spouses are barred from one's bed; collateral relations by marriage carry no blood taboo."
  doctrine_parameter_affinity_direct_marriage: "Only direct lineal affinity (step-parents, step-grandparents, step-children, step-grandchildren, and direct lineal in-laws) is forbidden and considered [incestuous|E]"
 
- doctrine_affinity_unrestricted_name: "Unrestricted Affinity"
+ doctrine_affinity_unrestricted_name: "No Affinity Taboo"
  doctrine_affinity_unrestricted_descriptive_name: "$doctrine_affinity_unrestricted_name$"
  doctrine_affinity_unrestricted_desc: "Laws of blood are one thing, but ties forged solely by marriage or concubinage do not bar any union."
  doctrine_parameter_affinity_unrestricted_marriage: "Marriage and sexual relations with any affinity relations are allowed"
@@ -97,8 +113,9 @@
  doctrine_parameter_affinity_unrestricted: ""
  doctrine_concubines_tolerated_name: "Tolerated"
  doctrine_concubines_tolerated_desc: "Keeping [concubines|E] is not forbidden, but it is not admired either: the devout count each one against a ruler, and more with every one."
- doctrine_parameter_doctrine_concubines_tolerated: "Every [concubine|E] costs [piety|E] and the regard of the clergy, zealots and one's [spouses|E], each one more than the last"
- doctrine_parameter_hp_concubines_tolerated: ""
+ doctrine_parameter_hp_concubines_tolerated_splendor: "#P +25%#! Harem Splendor gain"
+ doctrine_parameter_doctrine_concubines_tolerated: "Every [concubine|E] costs monthly [piety|E], each one more than the last: #N -0.1#! for one, #N -0.8#! for four, #N -3.2#! for ten"
+ doctrine_parameter_hp_concubines_tolerated: "Every [concubine|E] costs #N -3#! [opinion|E] with the clergy and zealots (at most #N -60#!) and #N -2#! with one's [spouses|E] (at most #N -30#!)"
  doctrine_concubines_unrestricted_name: "Unrestricted"
  doctrine_concubines_unrestricted_desc: "A ruler may keep as many [concubines|E] as he can provide for."
- doctrine_parameter_doctrine_concubines_unrestricted: "No limit on [concubines|E] but what a larger harem costs"
+ doctrine_parameter_doctrine_concubines_unrestricted: ""

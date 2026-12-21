@@ -1302,3 +1302,92 @@ hp_tolerated_concubines_tier_value = {
 	}
 	max = 20
 }
+# Root = a ruler. How many concubines they want (the AI's measure): DESIRED_CONCUBINES_PER_TIER where the faith allows
+# them without restraint (a count 1, a duke 2, a king 4, an emperor 6, a hegemon 8), one fewer where it only tolerates
+# them unless they are Lustful; none where it forbids them
+hp_desired_concubines_value = {
+	value = number_of_desired_concubines
+	if = {
+		limit = {
+			rite ?= { rite_has_parameter = hp_concubines_tolerated }
+			NOT = { has_trait = lustful }
+		}
+		subtract = 1
+	}
+	min = 0
+}
+### Tolerated Polygamy (hp_tolerated_spouses_refresh_effect) ###
+# Root = a character. Their number of spouses less one, at most 20, when their rite tolerates polygamy; else 0
+hp_tolerated_spouses_tier_value = {
+	value = 0
+	if = {
+		limit = {
+			rite ?= { rite_has_parameter = hp_polygamy_tolerated }
+		}
+		every_spouse = {
+			add = 1
+		}
+		subtract = 1
+	}
+	min = 0
+	max = 20
+}
+# Root = a ruler. How many spouses they want (the AI's measure): where the faith holds polygamy lawful a count 2, a duke 3,
+# a king 4, an emperor 6, a hegemon 8; where it only tolerates it a count 1, a duke 2, a king 3, an emperor 4, a hegemon 5,
+# one more if Lustful; else 1. The faith's own cap still binds (an Islamic faith 4, Ashtabharya 8).
+hp_desired_spouses_value = {
+	value = 1
+	if = {
+		limit = { rite ?= { rite_has_parameter = hp_polygamy_lawful } }
+		if = {
+			limit = { highest_held_title_tier >= tier_hegemony }
+			value = 8
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_empire }
+			value = 6
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			value = 4
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			value = 3
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_county }
+			value = 2
+		}
+	}
+	else_if = {
+		limit = { rite ?= { rite_has_parameter = hp_polygamy_tolerated } }
+		if = {
+			limit = { highest_held_title_tier >= tier_hegemony }
+			value = 5
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_empire }
+			value = 4
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			value = 3
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			value = 2
+		}
+		if = {
+			limit = { has_trait = lustful }
+			add = 1
+		}
+	}
+}
+# Root = a character. How many more spouses they want (hp_desired_spouses_value less their spouses); 0 or less when content
+hp_spouses_wanted_value = {
+	value = hp_desired_spouses_value
+	every_spouse = {
+		subtract = 1
+	}
+}

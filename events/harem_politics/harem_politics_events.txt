@@ -10187,7 +10187,7 @@ harem_politics.0009 = {
 	weight_multiplier = {
 		base = 1
 		modifier = {
-			number_of_concubines < number_of_desired_concubines
+			number_of_concubines < hp_desired_concubines_value
 			add = 0.1
 		}
 		#The GC
@@ -10374,7 +10374,7 @@ harem_politics.0009 = {
 			}
 
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 20
 			}
 
@@ -10537,7 +10537,7 @@ harem_politics.0010 = {
 	weight_multiplier = {
 		base = 1
 		modifier = {
-			number_of_concubines < number_of_desired_concubines
+			number_of_concubines < hp_desired_concubines_value
 			add = 0.1
 		}
 		#The GC
@@ -10681,7 +10681,7 @@ harem_politics.0010 = {
 			}
 
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 20
 			}
 
@@ -17438,7 +17438,7 @@ harem_politics.0017 = {
 			age >= 45
 		}
 		modifier = {
-			number_of_concubines < number_of_desired_concubines
+			number_of_concubines < hp_desired_concubines_value
 			add = 0.1
 		}
 		#The GC
@@ -17569,7 +17569,7 @@ harem_politics.0017 = {
 			}
 
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 20
 			}
 
@@ -18579,7 +18579,7 @@ harem_politics.0019 = {
 			}
 			
 			modifier = { #Harem size
-				number_of_concubines <= number_of_desired_concubines
+				number_of_concubines <= hp_desired_concubines_value
 				add = -10
 			}
 
@@ -27518,7 +27518,7 @@ harem_politics.0030 = {
 			}
 			modifier = { #Consorts
 				OR = {
-					number_of_concubines < number_of_desired_concubines
+					number_of_concubines < hp_desired_concubines_value
 					AND = {
 						primary_title.tier >= 5
 						any_spouse = {
@@ -27718,7 +27718,7 @@ harem_politics.0030 = {
 			}
 			modifier = { #Consorts
 				OR = {
-					number_of_concubines < number_of_desired_concubines
+					number_of_concubines < hp_desired_concubines_value
 					AND = {
 						primary_title.tier >= 5
 						any_spouse = {
@@ -27881,7 +27881,7 @@ harem_politics.0030 = {
 			}
 			modifier = { #Consorts
 				OR = {
-					number_of_concubines < number_of_desired_concubines
+					number_of_concubines < hp_desired_concubines_value
 					AND = {
 						primary_title.tier >= 5
 						any_spouse = {
@@ -29288,7 +29288,7 @@ harem_politics.0032 = {
 			stress_level >= 2
 		}
 		modifier = {
-			number_of_concubines < number_of_desired_concubines
+			number_of_concubines < hp_desired_concubines_value
 			add = 0.1
 		}
 		#The GC
@@ -29531,7 +29531,7 @@ harem_politics.0032 = {
 				has_trait = arrogant
 			}
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 20
 			}
 			modifier = {
@@ -33392,7 +33392,7 @@ harem_politics.0037 = {
 		}
 
 		modifier = {
-			number_of_concubines < number_of_desired_concubines
+			number_of_concubines < hp_desired_concubines_value
 			add = 0.15
 		}
 		modifier = {
@@ -33544,7 +33544,7 @@ harem_politics.0037 = {
 				add = -35
 			}
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 15
 			}
 			modifier = {
@@ -33956,7 +33956,7 @@ harem_politics.0038 = {
 				add = 10
 			}
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 20
 			}
 
@@ -34076,7 +34076,7 @@ harem_politics.0038 = {
 				add = 10
 			}
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 20
 			}
 
@@ -34196,7 +34196,7 @@ harem_politics.0038 = {
 				add = 10
 			}
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 20
 			}
 
@@ -35768,7 +35768,7 @@ harem_politics.1042 = {
 
 		modifier = { # No. of consorts
 			add = 0.1
-			number_of_concubines < number_of_desired_concubines
+			number_of_concubines < hp_desired_concubines_value
 		}
 		# The GC
 		# High aptitude
@@ -36035,7 +36035,7 @@ harem_politics.0042 = {
 				add = -25
 			}
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 10
 			}
 			modifier = {
@@ -36184,7 +36184,7 @@ harem_politics.0043 = {
 		}
 
 		modifier = { # Number of concubines
-			number_of_concubines < number_of_desired_concubines
+			number_of_concubines < hp_desired_concubines_value
 			add = 0.1
 		}
 		#The GC
@@ -36284,7 +36284,7 @@ harem_politics.0043 = {
 			}
 
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 25
 			}
 
@@ -39223,7 +39223,7 @@ harem_politics.0047 = {
 			}
 
 			modifier = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				add = 25
 			}
 			modifier = {

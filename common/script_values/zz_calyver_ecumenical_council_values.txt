@@ -1,6 +1,6 @@
-﻿# Harem Politics: ecumenical council support for the rite-level marriage and concubinage tiers.
+﻿# Harem Politics: ecumenical council support for the rite-level marriage and concubinage settings.
 # Vanilla 1.21 hard-codes doctrine_monogamy/polygamy/concubines, which Harem Politics hides. These two
-# script values are vanilla copies with the marriage entries swapped for the Harem Politics tiers.
+# script values are vanilla copies with the marriage entries swapped for the Harem Politics settings.
 # Loaded after pam_values.txt (zz_ prefix), so these definitions win. Re-diff against pam_values.txt on game updates.
 
 ecumenical_council_doctrine_desire_core_value = {
@@ -16,7 +16,7 @@ ecumenical_council_doctrine_desire_core_value = {
 
 	switch = {
 		trigger = scope:ec_desire_target
-		# Harem Politics marriage + concubinage tiers
+		# Harem Politics marriage + concubinage settings
 		doctrine:doctrine_monogamy = {
 			# A chaste ruler favours monogamy; a ruler with several spouses or a lustful one does not.
 			if = {
@@ -38,206 +38,18 @@ ecumenical_council_doctrine_desire_core_value = {
 				add = -100
 			}
 		}
-		doctrine:doctrine_polygamy_4 = {
-			if = {
-				limit = {
-					the_christian_church_radical_change_allowed_trigger = yes
-					OR = {
-						has_trait = lustful
-						any_personal_tenet = { tenet_has_virtue = lustful }
-						rite = { trait_is_virtue_rite = lustful }
-					}
-				}
-				add = {
-					value = 100
-					subtract = 0
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_trait = chaste
-						any_spouse = { count <= 1 }
-					}
-				}
-				add = -50
-			}
-		}
-		doctrine:doctrine_polygamy_5 = {
-			if = {
-				limit = {
-					the_christian_church_radical_change_allowed_trigger = yes
-					OR = {
-						has_trait = lustful
-						any_personal_tenet = { tenet_has_virtue = lustful }
-						rite = { trait_is_virtue_rite = lustful }
-					}
-				}
-				add = {
-					value = 100
-					subtract = 5
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_trait = chaste
-						any_spouse = { count <= 1 }
-					}
-				}
-				add = -50
-			}
-		}
-		doctrine:doctrine_polygamy_8 = {
-			if = {
-				limit = {
-					the_christian_church_radical_change_allowed_trigger = yes
-					OR = {
-						has_trait = lustful
-						any_personal_tenet = { tenet_has_virtue = lustful }
-						rite = { trait_is_virtue_rite = lustful }
-					}
-				}
-				add = {
-					value = 100
-					subtract = 10
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_trait = chaste
-						any_spouse = { count <= 1 }
-					}
-				}
-				add = -50
-			}
-		}
-		doctrine:doctrine_polygamy_10 = {
-			if = {
-				limit = {
-					the_christian_church_radical_change_allowed_trigger = yes
-					OR = {
-						has_trait = lustful
-						any_personal_tenet = { tenet_has_virtue = lustful }
-						rite = { trait_is_virtue_rite = lustful }
-					}
-				}
-				add = {
-					value = 100
-					subtract = 15
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_trait = chaste
-						any_spouse = { count <= 1 }
-					}
-				}
-				add = -50
-			}
-		}
-		doctrine:doctrine_polygamy_15 = {
-			if = {
-				limit = {
-					the_christian_church_radical_change_allowed_trigger = yes
-					OR = {
-						has_trait = lustful
-						any_personal_tenet = { tenet_has_virtue = lustful }
-						rite = { trait_is_virtue_rite = lustful }
-					}
-				}
-				add = {
-					value = 100
-					subtract = 30
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_trait = chaste
-						any_spouse = { count <= 2 }
-					}
-				}
-				add = -50
-			}
-		}
-		doctrine:doctrine_polygamy_25 = {
-			if = {
-				limit = {
-					the_christian_church_radical_change_allowed_trigger = yes
-					OR = {
-						has_trait = lustful
-						any_personal_tenet = { tenet_has_virtue = lustful }
-						rite = { trait_is_virtue_rite = lustful }
-					}
-				}
-				add = {
-					value = 100
-					subtract = 45
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_trait = chaste
-						any_spouse = { count <= 3 }
-					}
-				}
-				add = -50
-			}
-		}
-		doctrine:doctrine_polygamy_50 = {
-			if = {
-				limit = {
-					the_christian_church_radical_change_allowed_trigger = yes
-					OR = {
-						has_trait = lustful
-						any_personal_tenet = { tenet_has_virtue = lustful }
-						rite = { trait_is_virtue_rite = lustful }
-					}
-				}
-				add = {
-					value = 100
-					subtract = 60
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_trait = chaste
-						any_spouse = { count <= 4 }
-					}
-				}
-				add = -50
-			}
-		}
-		doctrine:doctrine_polygamy_100 = {
-			if = {
-				limit = {
-					the_christian_church_radical_change_allowed_trigger = yes
-					OR = {
-						has_trait = lustful
-						any_personal_tenet = { tenet_has_virtue = lustful }
-						rite = { trait_is_virtue_rite = lustful }
-					}
-				}
-				add = {
-					value = 100
-					subtract = 75
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_trait = chaste
-						any_spouse = { count <= 5 }
-					}
-				}
-				add = -50
-			}
-		}
+		# Tolerated and Lawful Polygamy: every hp_spouse_cap variant and the Islamic one share one desire value.
+		# Ashtabharya has no entry: the council doesn't debate it.
+		doctrine:doctrine_polygamy_tolerated = { add = calyver_ec_polygamy_tolerated_desire_value }
+		doctrine:doctrine_polygamy_tolerated_25 = { add = calyver_ec_polygamy_tolerated_desire_value }
+		doctrine:doctrine_polygamy_tolerated_50 = { add = calyver_ec_polygamy_tolerated_desire_value }
+		doctrine:doctrine_polygamy_tolerated_100 = { add = calyver_ec_polygamy_tolerated_desire_value }
+		doctrine:doctrine_polygamy_tolerated_islam = { add = calyver_ec_polygamy_tolerated_desire_value }
+		doctrine:doctrine_polygamy_lawful = { add = calyver_ec_polygamy_lawful_desire_value }
+		doctrine:doctrine_polygamy_lawful_25 = { add = calyver_ec_polygamy_lawful_desire_value }
+		doctrine:doctrine_polygamy_lawful_50 = { add = calyver_ec_polygamy_lawful_desire_value }
+		doctrine:doctrine_polygamy_lawful_100 = { add = calyver_ec_polygamy_lawful_desire_value }
+		doctrine:doctrine_polygamy_lawful_islam = { add = calyver_ec_polygamy_lawful_desire_value }
 		doctrine:doctrine_concubines_0 = {
 			# A chaste ruler without concubines is happy to see concubinage gone.
 			if = {
@@ -2691,10 +2503,102 @@ calyver_ec_concubines_unrestricted_desire_value = {
 	}
 }
 
+# Harem Politics: desire for Tolerated Polygamy (several spouses allowed, but each past the first costs piety).
+# Same reasoning as the old low tiers (4-8): lustful rulers want it, chaste rulers and those with at most one spouse do not;
+# a chaste or zealous believer whose faith holds Monogamy also stands by it.
+calyver_ec_polygamy_tolerated_desire_value = {
+	value = 0
+	if = {
+		limit = {
+			the_christian_church_radical_change_allowed_trigger = yes
+			OR = {
+				has_trait = lustful
+				any_personal_tenet = { tenet_has_virtue = lustful }
+				rite = { trait_is_virtue_rite = lustful }
+			}
+		}
+		add = {
+			value = 100
+			subtract = 10
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_trait = chaste
+				any_spouse = { count <= 1 }
+			}
+		}
+		add = -50
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = chaste
+				has_trait = zealous
+			}
+			NOT = { has_trait = lustful }
+			rite = { rite_has_doctrine = doctrine_monogamy }
+		}
+		add = -25
+	}
+}
+
+# Harem Politics: desire for Lawful Polygamy (several spouses with no penalty).
+# Same reasoning as the old high tiers (10-100); a ruler who already has several spouses also wants the Tolerated penalty
+# gone, and a chaste or zealous believer whose faith holds Monogamy resists it more than Tolerated.
+calyver_ec_polygamy_lawful_desire_value = {
+	value = 0
+	if = {
+		limit = {
+			the_christian_church_radical_change_allowed_trigger = yes
+			OR = {
+				has_trait = lustful
+				any_personal_tenet = { tenet_has_virtue = lustful }
+				rite = { trait_is_virtue_rite = lustful }
+			}
+		}
+		add = {
+			value = 100
+			subtract = 30
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_trait = chaste
+				any_spouse = { count <= 1 }
+			}
+		}
+		add = -50
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = chaste
+				has_trait = zealous
+			}
+			NOT = { has_trait = lustful }
+			rite = { rite_has_doctrine = doctrine_monogamy }
+		}
+		add = -50
+	}
+	if = {
+		limit = {
+			the_christian_church_radical_change_allowed_trigger = yes
+			NOT = { has_trait = chaste }
+			any_spouse = { count >= 2 }
+		}
+		add = 25
+	}
+}
+
 activity_doctrine_pick_score = {
 	value = -1000
 	scope:doctrine = { save_temporary_scope_as = ec_pick_candidate }
-	# Harem Politics: marriage and concubinage tiers replace vanilla monogamy/polygamy/concubines
+	# Harem Politics: marriage and concubinage settings replace vanilla monogamy/polygamy/concubines
+	# Marriage: Monogamy < Tolerated < Lawful Polygamy; Tolerated/Lawful targets use the variant calyver_rite_polygamy_setting_effect
+	# would give (Islamic, else hp_spouse_cap). Ashtabharya is left out, so a rite holding it never gets the marriage debate.
 	if = {
 		limit = {
 			scope:ec_pick_candidate = doctrine:doctrine_monogamy
@@ -2703,21 +2607,45 @@ activity_doctrine_pick_score = {
 		add = 1000
 		add = {
 			value = 0
-			doctrine:doctrine_polygamy_4 = { save_temporary_scope_as = ec_desire_target }
+			if = {
+				limit = { faith.main_rite = { calyver_rite_islamic_spouses_trigger = yes } }
+				doctrine:doctrine_polygamy_tolerated_islam = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_100 }
+				doctrine:doctrine_polygamy_tolerated_100 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_50 }
+				doctrine:doctrine_polygamy_tolerated_50 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_25 }
+				doctrine:doctrine_polygamy_tolerated_25 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else = {
+				doctrine:doctrine_polygamy_tolerated = { save_temporary_scope_as = ec_desire_target }
+			}
 			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_5 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_8 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_10 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_15 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_25 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_50 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_100 = { save_temporary_scope_as = ec_desire_target }
+			if = {
+				limit = { faith.main_rite = { calyver_rite_islamic_spouses_trigger = yes } }
+				doctrine:doctrine_polygamy_lawful_islam = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_100 }
+				doctrine:doctrine_polygamy_lawful_100 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_50 }
+				doctrine:doctrine_polygamy_lawful_50 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_25 }
+				doctrine:doctrine_polygamy_lawful_25 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else = {
+				doctrine:doctrine_polygamy_lawful = { save_temporary_scope_as = ec_desire_target }
+			}
 			add = ecumenical_council_doctrine_pick_step_desire_value
 			doctrine:doctrine_monogamy = { save_temporary_scope_as = ec_desire_target }
 			subtract = ecumenical_council_doctrine_desire_core_value
@@ -2725,225 +2653,109 @@ activity_doctrine_pick_score = {
 	}
 	if = {
 		limit = {
-			scope:ec_pick_candidate = doctrine:doctrine_polygamy_4
-			faith.main_rite = { rite_has_doctrine = doctrine_polygamy_4 }
+			OR = {
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated }
+				}
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_25
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_25 }
+				}
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_50
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_50 }
+				}
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_100
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_100 }
+				}
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_islam
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_islam }
+				}
+			}
 		}
 		add = 1000
 		add = {
 			value = 0
 			doctrine:doctrine_monogamy = { save_temporary_scope_as = ec_desire_target }
 			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_5 = { save_temporary_scope_as = ec_desire_target }
+			if = {
+				limit = { faith.main_rite = { calyver_rite_islamic_spouses_trigger = yes } }
+				doctrine:doctrine_polygamy_lawful_islam = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_100 }
+				doctrine:doctrine_polygamy_lawful_100 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_50 }
+				doctrine:doctrine_polygamy_lawful_50 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_25 }
+				doctrine:doctrine_polygamy_lawful_25 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else = {
+				doctrine:doctrine_polygamy_lawful = { save_temporary_scope_as = ec_desire_target }
+			}
 			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_8 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_10 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_15 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_25 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_50 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_100 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_4 = { save_temporary_scope_as = ec_desire_target }
+			scope:ec_pick_candidate = { save_temporary_scope_as = ec_desire_target }
 			subtract = ecumenical_council_doctrine_desire_core_value
 		}
 	}
 	if = {
 		limit = {
-			scope:ec_pick_candidate = doctrine:doctrine_polygamy_5
-			faith.main_rite = { rite_has_doctrine = doctrine_polygamy_5 }
+			OR = {
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful }
+				}
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_25
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_25 }
+				}
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_50
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_50 }
+				}
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_100
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_100 }
+				}
+				AND = {
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_islam
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_islam }
+				}
+			}
 		}
 		add = 1000
 		add = {
 			value = 0
 			doctrine:doctrine_monogamy = { save_temporary_scope_as = ec_desire_target }
 			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_4 = { save_temporary_scope_as = ec_desire_target }
+			if = {
+				limit = { faith.main_rite = { calyver_rite_islamic_spouses_trigger = yes } }
+				doctrine:doctrine_polygamy_tolerated_islam = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_100 }
+				doctrine:doctrine_polygamy_tolerated_100 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_50 }
+				doctrine:doctrine_polygamy_tolerated_50 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else_if = {
+				limit = { has_game_rule = hp_spouse_cap_25 }
+				doctrine:doctrine_polygamy_tolerated_25 = { save_temporary_scope_as = ec_desire_target }
+			}
+			else = {
+				doctrine:doctrine_polygamy_tolerated = { save_temporary_scope_as = ec_desire_target }
+			}
 			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_8 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_10 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_15 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_25 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_50 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_100 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_5 = { save_temporary_scope_as = ec_desire_target }
-			subtract = ecumenical_council_doctrine_desire_core_value
-		}
-	}
-	if = {
-		limit = {
-			scope:ec_pick_candidate = doctrine:doctrine_polygamy_8
-			faith.main_rite = { rite_has_doctrine = doctrine_polygamy_8 }
-		}
-		add = 1000
-		add = {
-			value = 0
-			doctrine:doctrine_monogamy = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_4 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_5 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_10 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_15 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_25 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_50 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_100 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_8 = { save_temporary_scope_as = ec_desire_target }
-			subtract = ecumenical_council_doctrine_desire_core_value
-		}
-	}
-	if = {
-		limit = {
-			scope:ec_pick_candidate = doctrine:doctrine_polygamy_10
-			faith.main_rite = { rite_has_doctrine = doctrine_polygamy_10 }
-		}
-		add = 1000
-		add = {
-			value = 0
-			doctrine:doctrine_monogamy = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_4 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_5 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_8 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_15 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_25 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_50 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_100 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_10 = { save_temporary_scope_as = ec_desire_target }
-			subtract = ecumenical_council_doctrine_desire_core_value
-		}
-	}
-	if = {
-		limit = {
-			scope:ec_pick_candidate = doctrine:doctrine_polygamy_15
-			faith.main_rite = { rite_has_doctrine = doctrine_polygamy_15 }
-		}
-		add = 1000
-		add = {
-			value = 0
-			doctrine:doctrine_monogamy = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_4 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_5 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_8 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_10 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_25 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_50 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_100 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_15 = { save_temporary_scope_as = ec_desire_target }
-			subtract = ecumenical_council_doctrine_desire_core_value
-		}
-	}
-	if = {
-		limit = {
-			scope:ec_pick_candidate = doctrine:doctrine_polygamy_25
-			faith.main_rite = { rite_has_doctrine = doctrine_polygamy_25 }
-		}
-		add = 1000
-		add = {
-			value = 0
-			doctrine:doctrine_monogamy = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_4 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_5 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_8 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_10 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_15 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_50 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_100 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_25 = { save_temporary_scope_as = ec_desire_target }
-			subtract = ecumenical_council_doctrine_desire_core_value
-		}
-	}
-	if = {
-		limit = {
-			scope:ec_pick_candidate = doctrine:doctrine_polygamy_50
-			faith.main_rite = { rite_has_doctrine = doctrine_polygamy_50 }
-		}
-		add = 1000
-		add = {
-			value = 0
-			doctrine:doctrine_monogamy = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_4 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_5 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_8 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_10 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_15 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_25 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_100 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_50 = { save_temporary_scope_as = ec_desire_target }
-			subtract = ecumenical_council_doctrine_desire_core_value
-		}
-	}
-	if = {
-		limit = {
-			scope:ec_pick_candidate = doctrine:doctrine_polygamy_100
-			faith.main_rite = { rite_has_doctrine = doctrine_polygamy_100 }
-		}
-		add = 1000
-		add = {
-			value = 0
-			doctrine:doctrine_monogamy = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_4 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_5 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_8 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_10 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_15 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_25 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_50 = { save_temporary_scope_as = ec_desire_target }
-			add = ecumenical_council_doctrine_pick_step_desire_value
-			doctrine:doctrine_polygamy_100 = { save_temporary_scope_as = ec_desire_target }
+			scope:ec_pick_candidate = { save_temporary_scope_as = ec_desire_target }
 			subtract = ecumenical_council_doctrine_desire_core_value
 		}
 	}

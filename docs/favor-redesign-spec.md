@@ -913,6 +913,31 @@ Nothing can select it today; every table that depends on spending already has it
 - **Favor on portraits:** the consort's favor tier icon beside the Guelph/Ghibelline icons (redefined
   `container_guelph_ghibelline_group_icons`, `gui/shared/00_hp_portrait_favor.gui`), using the existing tier icons.
 
+## 22i. Spouse laws, doctrine texts, AI desire (2026-12-21)
+
+- **Marriage:** Monogamy / Tolerated Polygamy / Lawful Polygamy (`doctrine_polygamy_tolerated*`, `doctrine_polygamy_lawful*`).
+  The numbered tiers are hidden and migrated (Krishnaism's 8 to Ashtabharya, 4 by religion, larger to Lawful).
+  - No number but the **Spouse Cap** game rule (`hp_spouse_cap` 10 default, 25, 50, 100) via doctrine variants.
+  - An Islamic faith gets `_islam` variants capped at 4, shown only where the faith holds the Teachings of the Prophet,
+    which now carry the bullet "can have up to 4 Spouses only" (`hp_four_spouses_only`).
+  - Ashtabharya (`doctrine_polygamy_ashtabharya`): Krishnaism's lawful polygamy capped at 8, its own option.
+  - By religion at the start: Tolerated for Judaism, Jainism, Buddhism, Shinto; Lawful for other polygamous faiths;
+    concubinist faiths under the Managed/Expanded Harem rules get Tolerated; Expanded Polygamy makes all Lawful.
+  - Tolerated: every spouse past the first costs piety -0.2 x m^1.5 a month, clergy and zealots -5 each (at most -60),
+    spouses -5 each (at most -50) (`hp_tolerated_spouses_N`). Lawful keeps vanilla's Too Few Spouses piety.
+  - AI wants (`hp_desired_spouses_value`): Lawful count 2 / duke 3 / king 4 / emperor 6 / hegemon 8; Tolerated 1 / 2 / 3 /
+    4 / 5 (+1 Lustful). An AI at its number arranges no marriage for itself and refuses one offered to it.
+  - The alliance problem of many marriages needs its own solution (deferred).
+- **Concubinage texts:** "can have Concubines" (no number); Unrestricted shows no limit line; Tolerated lists +25% Harem
+  Splendor gain, then the piety cost, then the opinion cost (clergy and zealots now at most -60).
+- **AI concubine desire:** Unrestricted (the define) count 1 / duke 2 / king 4 / emperor 6 / hegemon 8; Tolerated one fewer
+  unless Lustful (`hp_desired_concubines_value`, used by every AI check).
+- **Divorce:** Must be Approved and Always Allowed bar taking a former spouse back as a concubine
+  (`hp_no_former_spouse_concubinage`); only the Side Chambers allow it.
+- **Removed:** the Consanguinity parent's-partner rule (Cynical/Lustful bullets); the Affinity doctrines cover it.
+- **Affinity names:** Strict / Vertical / Lineal Affinity Taboo, No Affinity Taboo (one name in list and tooltip).
+- **Step relations** use `special_guest` so a courtier shows as "Step-parent" rather than "Courtier and Step-parent".
+
 ---
 
 ## 23. Implementation notes

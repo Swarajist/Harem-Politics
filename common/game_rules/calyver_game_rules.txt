@@ -231,3 +231,20 @@ hp_concubine_cap = {
 	hp_concubine_cap_999 = {
 	}
 }
+# How far Tolerated and Lawful Polygamy can technically go: neither caps spouses by number; this only bounds it (the
+# doctrine variant of each cap, calyver_rite_polygamy_setting_effect). An Islamic faith keeps four, Ashtabharya eight.
+hp_spouse_cap = {
+	categories = {
+		harem_politics faith tweaks difficulty
+	}
+
+	default = hp_spouse_cap_10
+	hp_spouse_cap_10 = {
+	}
+	hp_spouse_cap_25 = {
+	}
+	hp_spouse_cap_50 = {
+	}
+	hp_spouse_cap_100 = {
+	}
+}

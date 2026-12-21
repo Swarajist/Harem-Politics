@@ -460,13 +460,13 @@ demand_concubine_interaction = {
 		modifier = {
 			add = 40
 			scope:actor = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 			}
 		}
 		modifier = {
 			add = -50
 			scope:actor = {
-				number_of_concubines >= number_of_desired_concubines
+				number_of_concubines >= hp_desired_concubines_value
 				OR = {
 					any_child = {
 						character_gender_can_inherit_from_trigger = { CHARACTER = scope:actor }

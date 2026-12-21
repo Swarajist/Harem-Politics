@@ -315,6 +315,11 @@ marry_off_interaction = {
 		}
 		marriage_interaction_non_loyal_diarchs_refuse_secondary_marriage_trigger = { TARGET = puppet_or_actor }
 		marriage_interaction_non_loyal_diarchs_refuse_secondary_marriage_trigger = { TARGET = recipient }
+		# Harem Politics: an AI arranges no further marriage for one who has the spouses they want (hp_desired_spouses_value)
+		trigger_if = {
+			limit = { scope:actor = { is_ai = yes } }
+			scope:secondary_actor = { hp_ai_spouses_enough_trigger = no }
+		}
 	}
 
 	has_valid_target_showing_failures_only = {
@@ -539,6 +544,13 @@ marry_off_interaction = {
 		}
 
 		marriage_ai_accept_modifier = yes
+
+		# Harem Politics: an AI who has the spouses they want takes no more (hp_desired_spouses_value)
+		modifier = {
+			add = -1000
+			scope:secondary_recipient = { hp_ai_spouses_enough_trigger = yes }
+			desc = HP_AI_SPOUSES_ENOUGH_REASON
+		}
 	}
 
 	send_option = {
@@ -940,7 +952,7 @@ ai_make_concubine_interaction = {
 		modifier = { # Basic Filtering
 			add = 100
 			scope:actor = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 			}
 			scope:recipient = {
 				can_have_children_with = { CHARACTER = scope:actor } # Only if you can have kids since this is about fertility and genetic traits
@@ -1068,7 +1080,7 @@ ai_make_concubine_interaction = {
 			scope:actor = {
 				any_concubine = {
 					sex_opposite_of = scope:actor
-					count >= scope:actor.number_of_desired_concubines
+					count >= scope:actor.hp_desired_concubines_value
 				}
 			}
 			factor = 0.5
@@ -1346,7 +1358,7 @@ dismiss_concubine_interaction = {
 		modifier = { # Number of concubines
 			add = -50
 			scope:puppet_or_actor = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 			}
 		}
 		modifier = { # Influential children
@@ -2413,7 +2425,7 @@ offer_concubine = {
 				if = {
 					limit = {
 						scope:recipient = {
-							number_of_concubines < number_of_desired_concubines
+							number_of_concubines < hp_desired_concubines_value
 						}
 					}
 					add = 25
@@ -2430,7 +2442,7 @@ offer_concubine = {
 				if = {
 					limit = {
 						scope:recipient = {
-							number_of_concubines < number_of_desired_concubines
+							number_of_concubines < hp_desired_concubines_value
 						}
 					}
 					add = 50
@@ -2484,7 +2496,7 @@ offer_concubine = {
 				}
 			}
 			scope:recipient = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 			}
 			scope:secondary_recipient = {
 				trigger_if = {
@@ -2539,7 +2551,7 @@ offer_concubine = {
 					is_consort_of = scope:puppet_or_actor
 					AND = {
 						can_become_concubine_of_character_trigger = { CHARACTER = scope:puppet_or_actor }
-						scope:puppet_or_actor = { number_of_concubines < number_of_desired_concubines }
+						scope:puppet_or_actor = { number_of_concubines < hp_desired_concubines_value }
 					}
 				}
 			}
@@ -2828,7 +2840,7 @@ offer_concubine = {
 					target = scope:puppet_or_actor
 					value > 0
 				}
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 				is_player_heir_of = scope:puppet_or_actor
 			}
 			add = 25
@@ -2840,7 +2852,7 @@ offer_concubine = {
 					target = scope:puppet_or_actor
 					value > 0
 				}
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 			}
 			add = 25
 		}
@@ -4193,7 +4205,7 @@ request_concubine_interaction = {
 		modifier = {
 			add = 25
 			scope:puppet_or_actor = {
-				number_of_concubines < number_of_desired_concubines
+				number_of_concubines < hp_desired_concubines_value
 			}
 		}
 		modifier = {

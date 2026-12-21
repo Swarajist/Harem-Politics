@@ -487,25 +487,15 @@ calyver_event_make_concubine_effect = {
 	}
 }
 
-# Root = who has just married or taken scope:hp_kin_partner as a concubine. Where root's rite bars a parent's partner
-# (Consanguinity) or another keeper's Elevated concubine (Elevated Mothers), taking one costs piety experience: the
-# Cynical or Lustful who may, and anyone who got there by a route that skips calyver_kin_partner_allowed_trigger.
-# Charged once, even when both rules apply. $MODE$ = marriage or concubinage.
+# Root = who has just married or taken scope:hp_kin_partner as a concubine. Where root's rite bars another keeper's
+# Elevated concubine (Elevated Mothers), taking one costs piety experience: the Cynical or Lustful who may, and anyone who
+# got there by a route that skips calyver_kin_partner_allowed_trigger. $MODE$ = marriage or concubinage.
 # Under concubinage root is already the keeper, so an Elevated concubine counts unless root kept her before.
 calyver_kin_partner_devotion_charge_effect = {
 	save_temporary_scope_as = hp_kin_partner_taker
 	if = {
 		limit = {
 			OR = {
-				AND = {
-					rite ?= {
-						OR = {
-							rite_has_parameter = hp_parent_partner_$MODE$_forbidden
-							rite_has_parameter = hp_parent_partner_$MODE$_cynical_lustful
-						}
-					}
-					scope:hp_kin_partner = { calyver_is_parent_partner_for_trigger = { CHARACTER = scope:hp_kin_partner_taker } }
-				}
 				AND = {
 					rite ?= { rite_has_parameter = hp_elevated_$MODE$_cynical_lustful }
 					scope:hp_kin_partner = {

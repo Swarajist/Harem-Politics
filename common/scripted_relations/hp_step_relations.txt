@@ -1,5 +1,6 @@
 ﻿## Harem Politics: step-family relations (set in hp_step_relation_effects.txt) ##
-# Shown on the character so a player can see why affinity rules stop them taking someone as a consort.
+# Shown on the character so a player can see why affinity rules stop them taking someone as a consort. special_guest
+# names them in place of "Courtier", as vanilla does for a ward or wet nurse.
 # Only player families get them. They outlive the parent who linked the two, and are only dropped
 # when the two become consorts of each other. A step-parent link replaces a parent's-concubine link.
 
@@ -8,6 +9,7 @@ hp_step_parent = {
 	corresponding = hp_step_child
 	opposites = { hp_parent_concubine hp_keeper_child }
 	opinion = 0
+	special_guest = yes
 }
 
 # Owner -> target: the owner is or was married to the target's parent
@@ -15,28 +17,33 @@ hp_step_child = {
 	corresponding = hp_step_parent
 	opposites = { hp_parent_concubine hp_keeper_child }
 	opinion = 0
+	special_guest = yes
 }
 
 # Owner -> target: the target is or was a concubine of the owner's parent
 hp_parent_concubine = {
 	corresponding = hp_keeper_child
 	opinion = 0
+	special_guest = yes
 }
 
 # Owner -> target: the owner is or was a concubine of the target's parent
 hp_keeper_child = {
 	corresponding = hp_parent_concubine
 	opinion = 0
+	special_guest = yes
 }
 
 # Owner -> target: the target is or was a concubine of the owner's child
 hp_concubine_in_law = {
 	corresponding = hp_keeper_parent
 	opinion = 0
+	special_guest = yes
 }
 
 # Owner -> target: the owner is or was a concubine of the target's child
 hp_keeper_parent = {
 	corresponding = hp_concubine_in_law
 	opinion = 0
+	special_guest = yes
 }
