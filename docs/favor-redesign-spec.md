@@ -953,6 +953,27 @@ Nothing can select it today; every table that depends on spending already has it
   Ashtabharya retired. Too Few Spouses only in an Islamic faith that allows polygamy (Teachings of the Prophet bullet).
   Groups renamed Marriage Law / Concubinage Law; Tolerated concubinage costs spouses -3 each like the clergy.
 
+## 22j. Splendor overhaul: the skeleton (2026-12-21)
+
+Agreed with the user; built as the skeleton, tasks and positions to follow.
+- **Stock, uncapped (like legitimacy).** Each month: + earnings, - 2% of the stock. Settles near 50 x earnings.
+- **Earnings = harem term + legacy term** (+25% where the rite tolerates concubinage and the harem term is positive).
+  - **Harem term = size x condition.** Size: each consort at court by worth (1, from 0.5 to 3 by beauty, birth,
+    education) + 0.5 per young child of the ruler at court. Condition (-1..1): average of consorts (Beloved 1, Favored
+    0.8, Neutral 0.4, Unfavored -0.5, Forgotten -1) and those children (care: Harsh -0.6, Hardship -0.3, Ordinary 0.3,
+    Pampered 0.6, Over-pampered 0.5). A large harem neglected loses in proportion to its size.
+  - **Legacy term:** descendants (children full, grandchildren 1/2, further 1/4), siblings and step-siblings. Harem-sex
+    kin: the higher of their own standing and their spouse's; other-sex kin: their own. Standing: baron 0.5, count 1,
+    duke 2, king 4, emperor 6, hegemon 8; a landless noble 0.3 per rank of their domicile (main building 1-6).
+  - Household spending, the Keeper of the Harem and unplaced favor are no longer factors.
+- **Levels 0-7 on one scale for every rank:** 0, 100, 250, 450, 700, 1000, 1400, 2000. Counts can't afford the top.
+- **Expected:** rank base (count 100, duke 250, king 450, emperor 700, hegemon 1000) + 2 per county of the realm, as a
+  level. Below it, prestige and court grandeur per level (hp_harem_splendor_below_N); above it, no flat bonus.
+- **Succession:** the heir starts with half the stock. Old saves and new rulers start at the settling point.
+- **To come:** council-like tasks for the Head of the Harem and the Harem Keeper (one active each, the first of each
+  available from the start: the Keeper's is the income/spending task, the Head's another), one new per level; the
+  Master of Entertainments court position (level 6). Other positions undecided. Authority to be revisited.
+
 ---
 
 ## 23. Implementation notes

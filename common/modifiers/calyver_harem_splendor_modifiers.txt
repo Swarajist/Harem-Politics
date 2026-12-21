@@ -1,4 +1,5 @@
 ﻿## Harem Politics: Harem Splendor against what is expected (calyver_harem_splendor_update_effect) ##
+# Only the below_N tiers are applied now; levels above expected open tasks and positions instead.
 
 hp_harem_splendor_below_5 = {
 	icon = prestige_negative

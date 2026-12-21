@@ -4,9 +4,10 @@
 # A compact Splendor button for the Harem window's banner (hp_harem_banner in gui/harem_window.gui), modelled on
 # vanilla's legitimacy button (gui/hud.gui, legitimacy_button) and its tooltip (legitimacy_hud_tooltip).
 # Splendor has no engine data: everything reads script values (common/script_values/calyver_favor_pool_values.txt):
-#   calyver_harem_splendor_value (0-100), _target (where it drifts, a point a month),
-#   hp_splendor_level / hp_splendor_expected_level (0-7, from 0, 10, 20, 30, 45, 60, 75 and 90), and
-#   calyver_harem_splendor_level_difference (level less expected level, -5 to 5: hp_harem_splendor_below_N / above_N).
+#   calyver_harem_splendor_value (the stock, uncapped), hp_spl_monthly_change (net a month) and its parts,
+#   hp_splendor_level / hp_splendor_expected_level (0-7, from 0, 100, 250, 450, 700, 1000, 1400 and 2000),
+#   hp_splendor_next_threshold, and calyver_harem_splendor_level_difference (level less expected level, -5 to 5;
+#   below zero it gives hp_harem_splendor_below_N).
 #
 # ICON PLACEHOLDERS (vanilla textures standing in until the splendor icons are made):
 #   1. Button level icon: gfx/interface/icons/legitimacy_types/levels/_default.dds (a 350x70 strip of five 70x70 frames;
@@ -48,7 +49,7 @@ types hp_harem_splendor_types {
 			frame = "[IntToFrameIndex( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_splendor_level') ) )]"
 		}
 
-		# The way from this level's threshold to the next (to 100 at the top level)
+		# The way from this level's threshold to the next (hp_splendor_next_threshold); full at the top level
 		progresspie = {
 			name = "progress"
 			size = { 42 42 }
@@ -56,8 +57,8 @@ types hp_harem_splendor_types {
 			texture = "gfx/interface/progressbars/action_progress_thin_blue.dds"
 			framesize = { 128 128 }
 			frame = 2
-			min = "[Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)7' ), '(CFixedPoint)90', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)6' ), '(CFixedPoint)75', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)5' ), '(CFixedPoint)60', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)4' ), '(CFixedPoint)45', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)3' ), '(CFixedPoint)30', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)2' ), '(CFixedPoint)20', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)1' ), '(CFixedPoint)10', '(CFixedPoint)0' ) ) ) ) ) ) )]"
-			max = "[Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)7' ), '(CFixedPoint)100', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)6' ), '(CFixedPoint)90', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)5' ), '(CFixedPoint)75', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)4' ), '(CFixedPoint)60', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)3' ), '(CFixedPoint)45', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)2' ), '(CFixedPoint)30', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)1' ), '(CFixedPoint)20', '(CFixedPoint)10' ) ) ) ) ) ) )]"
+			min = "[Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)7' ), '(CFixedPoint)0', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)6' ), '(CFixedPoint)1400', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)5' ), '(CFixedPoint)1000', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)4' ), '(CFixedPoint)700', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)3' ), '(CFixedPoint)450', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)2' ), '(CFixedPoint)250', Select_CFixedPoint( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)1' ), '(CFixedPoint)100', '(CFixedPoint)0' ) ) ) ) ) ) )]"
+			max = "[GetPlayer.MakeScope.ScriptValue('hp_splendor_next_threshold')]"
 			value = "[GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')]"
 
 			modify_texture = {
@@ -142,12 +143,12 @@ types hp_harem_splendor_types {
 				layoutpolicy_horizontal = expanding
 				margin_right = 10
 
-				# What this level gives or takes (hp_harem_splendor_below_N / above_N)
+				# What being below the expected level takes (hp_harem_splendor_below_N); above or at it, nothing yet
 				hbox = {
 					layoutpolicy_horizontal = expanding
 
 					cooltip_paragraph = {
-						text = "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_EFFECTS_NONE', 'HP_SPLENDOR_WIDGET_EFFECTS' )]"
+						text = "[SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_EFFECTS', 'HP_SPLENDOR_WIDGET_EFFECTS_NONE' )]"
 						max_width = 500
 					}
 					expand = {
@@ -159,15 +160,15 @@ types hp_harem_splendor_types {
 					size = { 0 15 }
 				}
 
-				# The monthly change (calyver_harem_splendor_drift_effect); what the target is made of on hover
+				# The net monthly change (hp_spl_monthly_change), its breakdown on hover, as vanilla's monthly legitimacy
 				hbox = {
 					layoutpolicy_horizontal = expanding
-					tooltip = "HP_SPLENDOR_WIDGET_TARGET"
+					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_tolerated_bonus'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_MONTHLY_TT', 'HP_SPLENDOR_WIDGET_MONTHLY_TT_TOLERATED' )]"
 					using = tooltip_se
 
 					text_single = {
 						layoutpolicy_horizontal = expanding
-						text = "[SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target') ), 'HP_SPLENDOR_WIDGET_MONTHLY_UP', SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target') ), 'HP_SPLENDOR_WIDGET_MONTHLY_DOWN', 'HP_SPLENDOR_WIDGET_MONTHLY_STEADY' ) )]"
+						text = "HP_SPLENDOR_WIDGET_MONTHLY"
 						align = nobaseline
 					}
 					expand = {}
@@ -209,18 +210,18 @@ types hp_harem_splendor_types {
 
 				# The track, after vanilla's (hbox_complex_bar_progress under hbox_complex_bar_levels): a 480x20 bar at
 				# y 40, filled to the splendor; the level markers above it, centred at y 25 (15 above the bar's top, as
-				# vanilla's markers sit 10 up from a bar 30 down a 50-high frame), at x = 10 + 4.8 x their threshold; the
+				# vanilla's markers sit 10 up from a bar 30 down a 50-high frame), at x = 10 + 480 x threshold / 2000; the
 				# expected pin hanging below the bar under the expected level's marker.
 				widget = {
-					size = { 500 100 }
+					size = { 510 100 }
 					allow_outside = yes
 
-					# The bar (vanilla's progressbar, as for legitimacy): splendor out of 100
+					# The bar (vanilla's progressbar, as for legitimacy): splendor out of 2000, the last threshold (full past it)
 					progressbar_standard = {
 						position = { 10 40 }
 						size = { 480 20 }
 						min = 0
-						max = 100
+						max = 2000
 						value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value') )]"
 
 						blockoverride "progress_textures"
@@ -294,9 +295,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 1: from 10
+					# Level 1: from 100
 					widget_level_marker_no_anchor = {
-						position = { 58 5 }
+						position = { 34 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -367,9 +368,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 2: from 20
+					# Level 2: from 250
 					widget_level_marker_no_anchor = {
-						position = { 106 5 }
+						position = { 70 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -440,9 +441,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 3: from 30
+					# Level 3: from 450
 					widget_level_marker_no_anchor = {
-						position = { 154 5 }
+						position = { 118 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -513,9 +514,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 4: from 45
+					# Level 4: from 700
 					widget_level_marker_no_anchor = {
-						position = { 226 5 }
+						position = { 178 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -586,9 +587,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 5: from 60
+					# Level 5: from 1000
 					widget_level_marker_no_anchor = {
-						position = { 298 5 }
+						position = { 250 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -659,9 +660,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 6: from 75
+					# Level 6: from 1400
 					widget_level_marker_no_anchor = {
-						position = { 370 5 }
+						position = { 346 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }
@@ -732,9 +733,9 @@ types hp_harem_splendor_types {
 						}
 					}
 
-					# Level 7: from 90
+					# Level 7: from 2000
 					widget_level_marker_no_anchor = {
-						position = { 442 5 }
+						position = { 490 5 }
 
 						blockoverride "highlight_size" { size = { 48 48 } }
 						blockoverride "marker_size" { size = { 34 34 } }

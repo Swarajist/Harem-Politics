@@ -1998,6 +1998,21 @@ hp_favor_clear_player_state_effect = {
 
 # Root = the new player character; scope:previous_player_character the old one (on_player_character_change).
 hp_favor_player_change_effect = {
+	# Splendor: an heir takes up half of what the harem they inherit held
+	if = {
+		limit = {
+			NOT = { has_variable = hp_splendor_stock }
+			scope:previous_player_character ?= { has_variable = hp_splendor_stock }
+		}
+		set_variable = {
+			name = hp_harem_splendor
+			value = {
+				value = scope:previous_player_character.var:hp_harem_splendor
+				multiply = 0.5
+			}
+		}
+		set_variable = hp_splendor_stock
+	}
 	scope:previous_player_character ?= {
 		if = {
 			limit = { is_ai = yes }

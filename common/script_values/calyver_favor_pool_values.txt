@@ -244,27 +244,13 @@ hp_raised_primary_favor_floor = {
 	add = hp_raised_primary_favor_margin
 }
 
-### Harem Splendor (0 to 100): size, quality and condition of a player's harem ###
-# Root = a ruler. Size, up to 40: spouses 4 each, concubines 1.5, children (as for upkeep) 1.
-calyver_harem_splendor_size = {
-	value = 0
-	every_spouse = {
-		limit = { is_courtier_of = root }
-		add = 4
-	}
-	every_concubine = {
-		limit = { is_courtier_of = root }
-		add = 1.5
-	}
-	every_child = {
-		limit = {
-			is_alive = yes
-			is_adult = no
-		}
-		add = 1
-	}
-	max = 40
-}
+### Splendor: an uncapped stock, like legitimacy (calyver_harem_splendor_drift_effect) ###
+# Each month a player's harem earns Splendor (hp_spl_monthly_gain) and loses 2% of what it holds (hp_spl_decay), so it
+# settles near 50 months of earnings. Earnings: the harem itself (size x condition, hp_spl_harem_term) and its legacy
+# (kin who married or rose well, hp_spl_legacy_term). Levels 0-7 on one scale for every rank (hp_splendor_level); the
+# level expected scales with rank and realm size (hp_splendor_expected_level). Below it, prestige and court grandeur
+# suffer (hp_harem_splendor_below_N).
+
 # Root = a consort. Her worth to the harem's splendor: beauty, birth and education.
 calyver_harem_splendor_consort_quality = {
 	value = 5
@@ -309,129 +295,369 @@ calyver_harem_splendor_consort_quality = {
 		add = 3
 	}
 }
-# Root = a ruler. Number of consorts at court
-calyver_harem_splendor_consort_count = {
+# Root = a consort. Her weight in the harem's size: 1 for an ordinary consort, from 0.5 to 3
+# by beauty, birth and education (calyver_harem_splendor_consort_quality)
+hp_spl_consort_worth = {
+	value = calyver_harem_splendor_consort_quality
+	subtract = 5
+	divide = 10
+	add = 1
+	min = 0.5
+	max = 3
+}
+# Root = a consort. How well kept she is, for the harem's condition: Beloved 1, Favored 0.8, Neutral 0.4,
+# Unfavored -0.5, Forgotten -1
+hp_spl_consort_score = {
+	value = 0.4
+	if = {
+		limit = { has_character_modifier = beloved_consort_modifier }
+		value = 1
+	}
+	else_if = {
+		limit = { has_character_modifier = favored_consort_modifier }
+		value = 0.8
+	}
+	else_if = {
+		limit = { has_character_modifier = unfavored_consort_modifier }
+		value = -0.5
+	}
+	else_if = {
+		limit = { has_character_modifier = forgotten_consort_modifier }
+		value = -1
+	}
+}
+# Root = a young child of the household. How well kept, for the harem's condition, by their care (var:hp_care_level):
+# Harsh -0.6, Hardship -0.3, Ordinary 0.3, Pampered 0.6, Over-pampered 0.5
+hp_spl_child_score = {
+	value = 0.3
+	if = {
+		limit = { has_variable = hp_care_level }
+		if = {
+			limit = { var:hp_care_level = hp_care_level_harsh }
+			value = -0.6
+		}
+		else_if = {
+			limit = { var:hp_care_level = hp_care_level_hardship }
+			value = -0.3
+		}
+		else_if = {
+			limit = { var:hp_care_level = hp_care_level_pampered }
+			value = 0.6
+		}
+		else_if = {
+			limit = { var:hp_care_level = hp_care_level_overpampered }
+			value = 0.5
+		}
+	}
+}
+# Root = a ruler. The harem's size: each consort at court by worth (hp_spl_consort_worth), each young child of theirs
+# at court 0.5
+hp_spl_size = {
+	value = 0
+	every_consort = {
+		limit = { is_courtier_of = root }
+		add = hp_spl_consort_worth
+	}
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = root
+		}
+		add = 0.5
+	}
+}
+# Root = a ruler. Members counted in the condition: consorts at court and young children of theirs at court
+hp_spl_member_count = {
 	value = 0
 	every_consort = {
 		limit = { is_courtier_of = root }
 		add = 1
 	}
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = root
+		}
+		add = 1
+	}
 }
-# Root = a ruler. Quality, up to 30: the consorts' average worth
-calyver_harem_splendor_quality = {
+# Root = a ruler. The harem's condition, -1 to 1: how well its members are kept on average
+hp_spl_condition = {
 	value = 0
 	if = {
-		limit = { calyver_harem_splendor_consort_count > 0 }
+		limit = { hp_spl_member_count > 0 }
 		every_consort = {
 			limit = { is_courtier_of = root }
-			add = calyver_harem_splendor_consort_quality
+			add = hp_spl_consort_score
 		}
-		divide = calyver_harem_splendor_consort_count
-		multiply = 1.15
-	}
-	min = 0
-	max = 30
-}
-# Root = a ruler. Condition, up to 30: a Keeper of the Harem (10), and harmony (20) less 3 for each Forgotten and 1.5
-# for each Unfavored consort.
-calyver_harem_splendor_condition = {
-	value = 20
-	if = {
-		limit = { employs_court_position = hp_harem_keeper_court_position }
-		add = 10
-	}
-	every_consort = {
-		limit = {
-			is_courtier_of = root
-			has_character_modifier = forgotten_consort_modifier
+		every_child = {
+			limit = {
+				is_alive = yes
+				is_adult = no
+				is_courtier_of = root
+			}
+			add = hp_spl_child_score
 		}
-		add = -3
-	}
-	every_consort = {
-		limit = {
-			is_courtier_of = root
-			has_character_modifier = unfavored_consort_modifier
-		}
-		add = -1.5
-	}
-	min = 0
-	max = 30
-}
-# Root = a ruler. Household spending does not change splendor at once: it raises or lowers the level it drifts toward.
-calyver_harem_splendor_spending_push = {
-	value = -10
-	if = {
-		limit = { calyver_harem_spending_level = 1 }
-		value = 0
-	}
-	else_if = {
-		limit = { calyver_harem_spending_level = 2 }
-		value = 10
-	}
-	else_if = {
-		limit = { calyver_harem_spending_level = 3 }
-		value = 20
-	}
-	else_if = {
-		limit = { calyver_harem_spending_level >= 4 }
-		value = 30
+		divide = hp_spl_member_count
 	}
 }
-# Root = a ruler. Favor the pot couldn't place this update (var:hp_fav_surplus) adds to the harem's splendor: a point for
-# every 3, at most 10
-hp_fav_surplus_splendor_push = {
+# Root = a ruler. Size x condition: a large harem kept well earns much, a large one neglected loses as much
+hp_spl_harem_term = {
+	value = hp_spl_size
+	multiply = hp_spl_condition
+}
+
+# Root = a character with a domicile. Its rank: the level of its main building (1-6)
+hp_spl_domicile_rank = {
 	value = 0
 	if = {
-		limit = { has_variable = hp_fav_surplus }
-		value = var:hp_fav_surplus
-		divide = 3
-		max = 10
+		limit = {
+			domicile ?= {
+				OR = {
+					has_domicile_building_or_higher = yurt_main_06
+					has_domicile_building_or_higher = merchant_company_main_06
+					has_domicile_building_or_higher = japanese_manor_main_06
+				}
+			}
+		}
+		value = 6
+	}
+	else_if = {
+		limit = {
+			domicile ?= {
+				OR = {
+					has_domicile_building_or_higher = estate_main_05
+					has_domicile_building_or_higher = east_asian_estate_main_05
+					has_domicile_building_or_higher = yurt_main_05
+					has_domicile_building_or_higher = merchant_company_main_05
+					has_domicile_building_or_higher = japanese_manor_main_05
+				}
+			}
+		}
+		value = 5
+	}
+	else_if = {
+		limit = {
+			domicile ?= {
+				OR = {
+					has_domicile_building_or_higher = estate_main_04
+					has_domicile_building_or_higher = east_asian_estate_main_04
+					has_domicile_building_or_higher = camp_main_04
+					has_domicile_building_or_higher = yurt_main_04
+					has_domicile_building_or_higher = merchant_company_main_04
+					has_domicile_building_or_higher = japanese_manor_main_04
+					has_domicile_building_or_higher = ecclesiastical_domicile_main_04
+				}
+			}
+		}
+		value = 4
+	}
+	else_if = {
+		limit = {
+			domicile ?= {
+				OR = {
+					has_domicile_building_or_higher = estate_main_03
+					has_domicile_building_or_higher = east_asian_estate_main_03
+					has_domicile_building_or_higher = camp_main_03
+					has_domicile_building_or_higher = yurt_main_03
+					has_domicile_building_or_higher = merchant_company_main_03
+					has_domicile_building_or_higher = japanese_manor_main_03
+					has_domicile_building_or_higher = ecclesiastical_domicile_main_03
+				}
+			}
+		}
+		value = 3
+	}
+	else_if = {
+		limit = {
+			domicile ?= {
+				OR = {
+					has_domicile_building_or_higher = estate_main_02
+					has_domicile_building_or_higher = east_asian_estate_main_02
+					has_domicile_building_or_higher = camp_main_02
+					has_domicile_building_or_higher = yurt_main_02
+					has_domicile_building_or_higher = merchant_company_main_02
+					has_domicile_building_or_higher = japanese_manor_main_02
+					has_domicile_building_or_higher = ecclesiastical_domicile_main_02
+				}
+			}
+		}
+		value = 2
+	}
+	else_if = {
+		limit = { exists = domicile }
+		value = 1
 	}
 }
-# Root = a ruler. The splendor their harem drifts toward, a point a month (calyver_harem_splendor_drift_effect)
-calyver_harem_splendor_target = {
-	value = calyver_harem_splendor_size
-	add = calyver_harem_splendor_quality
-	add = calyver_harem_splendor_condition
-	add = calyver_harem_splendor_spending_push
-	add = hp_fav_surplus_splendor_push
-	add = calyver_harem_splendor_tolerated_bonus
-	min = 0
-	max = 100
-	round = yes
+# Root = a character. Their own standing, for the legacy: by the rank of their highest title (baron 0.5, count 1, duke 2,
+# king 4, emperor 6, hegemon 8), else 0.3 for each rank of their domicile (a landless noble)
+hp_spl_standing = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_hegemony }
+		value = 8
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		value = 6
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		value = 4
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		value = 2
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		value = 1
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		value = 0.5
+	}
+	else_if = {
+		limit = { exists = domicile }
+		value = hp_spl_domicile_rank
+		multiply = 0.3
+	}
 }
-# Root = a ruler. Harem Splendor as it stands (the target, until it has been measured once)
+# Root = a kin of the ruler (root). What they bring the harem's legacy: of the harem's sex, the standing of the one they
+# married or their own, whichever is higher; of the other sex, their own standing
+hp_spl_kin_value = {
+	value = 0
+	if = {
+		limit = { is_alive = yes }
+		value = hp_spl_standing
+		if = {
+			limit = {
+				hp_harem_sex_trigger = { LIEGE = root }
+				primary_spouse ?= { hp_spl_standing > prev.hp_spl_standing }
+			}
+			value = primary_spouse.hp_spl_standing
+		}
+	}
+}
+# Root = a ruler. The legacy: descendants (children full, grandchildren half, further down a quarter), siblings and
+# step-siblings (the children of a step-parent who are not siblings), by hp_spl_kin_value
+hp_spl_legacy_term = {
+	value = 0
+	every_child = {
+		add = hp_spl_kin_value
+		every_child = {
+			add = {
+				value = hp_spl_kin_value
+				multiply = 0.5
+			}
+			every_child = {
+				add = {
+					value = hp_spl_kin_value
+					multiply = 0.25
+				}
+				every_child = {
+					add = {
+						value = hp_spl_kin_value
+						multiply = 0.25
+					}
+				}
+			}
+		}
+	}
+	every_sibling = {
+		add = hp_spl_kin_value
+	}
+	every_relation = {
+		type = hp_step_parent
+		every_child = {
+			limit = {
+				NOT = { this = root }
+				NOT = { is_sibling_of = root }
+			}
+			add = hp_spl_kin_value
+		}
+	}
+}
+# Root = a ruler. Splendor earned this month: the harem and its legacy, a quarter more where the rite tolerates
+# concubinage (hp_concubines_tolerated_splendor) and the earnings are positive
+hp_spl_monthly_gain = {
+	value = hp_spl_harem_term
+	add = hp_spl_legacy_term
+	if = {
+		limit = {
+			rite ?= { rite_has_parameter = hp_concubines_tolerated_splendor }
+			hp_spl_harem_term > 0
+		}
+		multiply = 1.25
+	}
+}
+# Root = a ruler. The part of the monthly gain from the Tolerated bonus (for the breakdown)
+calyver_harem_splendor_tolerated_bonus = {
+	value = 0
+	if = {
+		limit = {
+			rite ?= { rite_has_parameter = hp_concubines_tolerated_splendor }
+			hp_spl_harem_term > 0
+		}
+		value = hp_spl_harem_term
+		add = hp_spl_legacy_term
+		multiply = 0.25
+	}
+}
+# Root = a ruler. Splendor lost this month: 2% of what is held
+hp_spl_decay = {
+	value = calyver_harem_splendor_value
+	multiply = 0.02
+}
+# Root = a ruler. The net change this month
+hp_spl_monthly_change = {
+	value = hp_spl_monthly_gain
+	subtract = hp_spl_decay
+}
+# Root = a ruler. Where Splendor settles if nothing changes: 50 months of earnings
+hp_spl_equilibrium = {
+	value = hp_spl_monthly_gain
+	multiply = 50
+	min = 0
+}
+# Root = a ruler. Splendor as it stands (where it would settle, until it has been measured once)
 calyver_harem_splendor_value = {
-	value = calyver_harem_splendor_target
+	value = hp_spl_equilibrium
 	if = {
 		limit = { has_variable = hp_harem_splendor }
 		value = var:hp_harem_splendor
 	}
-	round = yes
 }
-# Root = a ruler. The splendor their rank and realm lead people to expect, as for court grandeur
-# (court_grandeur_minimum_expected_value): a quarter of the realm's size, plus a baseline by rank.
+# Root = a ruler. The Splendor their rank and realm lead people to expect: by rank (count 100, duke 250, king 450,
+# emperor 700, hegemon 1000) and 2 for each county of the realm
 calyver_harem_splendor_expected = {
-	value = sub_realm_size
-	divide = 4
+	value = 0
 	if = {
 		limit = { highest_held_title_tier >= tier_hegemony }
-		add = 50
+		value = 1000
 	}
 	else_if = {
 		limit = { highest_held_title_tier = tier_empire }
-		add = 20
+		value = 700
 	}
 	else_if = {
 		limit = { highest_held_title_tier = tier_kingdom }
-		add = 10
+		value = 450
 	}
 	else_if = {
 		limit = { highest_held_title_tier = tier_duchy }
-		add = 5
+		value = 250
 	}
-	max = 100
-	round = yes
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		value = 100
+	}
+	add = {
+		value = sub_realm_size
+		multiply = 2
+	}
 }
 # Root = a ruler. Splendor levels (hp_splendor_level) above (positive) or below the expected level, from -5 to 5
 calyver_harem_splendor_level_difference = {
@@ -440,36 +666,43 @@ calyver_harem_splendor_level_difference = {
 	min = -5
 	max = 5
 }
-# Splendor levels 0-7 (gui/hp_harem_splendor.gui), reached at 0, 10, 20, 30, 45, 60, 75, 90 splendor (names HP_SPLENDOR_LEVEL_N)
-# Root = a ruler. The level of their harem's splendor as it stands
+# Splendor levels 0-7 (gui/hp_harem_splendor.gui), reached at 0, 100, 250, 450, 700, 1000, 1400, 2000 Splendor at every rank (names HP_SPLENDOR_LEVEL_N)
+hp_splendor_threshold_1 = 100
+hp_splendor_threshold_2 = 250
+hp_splendor_threshold_3 = 450
+hp_splendor_threshold_4 = 700
+hp_splendor_threshold_5 = 1000
+hp_splendor_threshold_6 = 1400
+hp_splendor_threshold_7 = 2000
+# Root = a ruler. The level of their harem's Splendor as it stands
 hp_splendor_level = {
 	value = 0
 	if = {
-		limit = { calyver_harem_splendor_value >= 90 }
+		limit = { calyver_harem_splendor_value >= 2000 }
 		value = 7
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_value >= 75 }
+		limit = { calyver_harem_splendor_value >= 1400 }
 		value = 6
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_value >= 60 }
+		limit = { calyver_harem_splendor_value >= 1000 }
 		value = 5
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_value >= 45 }
+		limit = { calyver_harem_splendor_value >= 700 }
 		value = 4
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_value >= 30 }
+		limit = { calyver_harem_splendor_value >= 450 }
 		value = 3
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_value >= 20 }
+		limit = { calyver_harem_splendor_value >= 250 }
 		value = 2
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_value >= 10 }
+		limit = { calyver_harem_splendor_value >= 100 }
 		value = 1
 	}
 }
@@ -477,32 +710,64 @@ hp_splendor_level = {
 hp_splendor_expected_level = {
 	value = 0
 	if = {
-		limit = { calyver_harem_splendor_expected >= 90 }
+		limit = { calyver_harem_splendor_expected >= 2000 }
 		value = 7
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_expected >= 75 }
+		limit = { calyver_harem_splendor_expected >= 1400 }
 		value = 6
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_expected >= 60 }
+		limit = { calyver_harem_splendor_expected >= 1000 }
 		value = 5
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_expected >= 45 }
+		limit = { calyver_harem_splendor_expected >= 700 }
 		value = 4
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_expected >= 30 }
+		limit = { calyver_harem_splendor_expected >= 450 }
 		value = 3
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_expected >= 20 }
+		limit = { calyver_harem_splendor_expected >= 250 }
 		value = 2
 	}
 	else_if = {
-		limit = { calyver_harem_splendor_expected >= 10 }
+		limit = { calyver_harem_splendor_expected >= 100 }
 		value = 1
+	}
+}
+# Root = a ruler. Splendor needed for the next level (the last threshold at level 7), for the widget's bar
+hp_splendor_next_threshold = {
+	value = 2000
+	if = {
+		limit = { hp_splendor_level = 0 }
+		value = 100
+	}
+	else_if = {
+		limit = { hp_splendor_level = 1 }
+		value = 250
+	}
+	else_if = {
+		limit = { hp_splendor_level = 2 }
+		value = 450
+	}
+	else_if = {
+		limit = { hp_splendor_level = 3 }
+		value = 700
+	}
+	else_if = {
+		limit = { hp_splendor_level = 4 }
+		value = 1000
+	}
+	else_if = {
+		limit = { hp_splendor_level = 5 }
+		value = 1400
+	}
+	else_if = {
+		limit = { hp_splendor_level = 6 }
+		value = 2000
 	}
 }
 
@@ -520,20 +785,5 @@ hp_harem_children_count = {
 	every_in_list = {
 		variable = hp_harem_kids_by_age_list
 		add = 1
-	}
-}
-# Root = a ruler. Where their rite tolerates concubinage (hp_concubines_tolerated_splendor), the harem's splendor grows a
-# quarter more: +25% of what size, quality, condition, spending and surplus add up to (never a loss)
-calyver_harem_splendor_tolerated_bonus = {
-	value = 0
-	if = {
-		limit = { rite ?= { rite_has_parameter = hp_concubines_tolerated_splendor } }
-		value = calyver_harem_splendor_size
-		add = calyver_harem_splendor_quality
-		add = calyver_harem_splendor_condition
-		add = calyver_harem_splendor_spending_push
-		add = hp_fav_surplus_splendor_push
-		multiply = 0.25
-		min = 0
 	}
 }

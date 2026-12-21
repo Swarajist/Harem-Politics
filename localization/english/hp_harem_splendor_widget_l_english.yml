@@ -4,16 +4,17 @@
  HP_SPLENDOR_WIDGET_SUBTITLE: "[harem_splendor|E] Level at [GetPlayer.GetPrimaryTitle.GetTierAsNameNoTooltip] Rank"
 
  HP_SPLENDOR_WIDGET_EFFECTS: "#S Effects:#!\n$EFFECT_LIST_BULLET$ Monthly @prestige_icon! [prestige|E]: [Multiply_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0.2' )|+=1]\n$EFFECT_LIST_BULLET$ [court_grandeur|E] baseline: [Multiply_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)2' )|+=0]"
- HP_SPLENDOR_WIDGET_EFFECTS_NONE: "#S Effects:#!\nNone: your [harem|E] is as splendid as your rank and realm lead people to expect."
+ HP_SPLENDOR_WIDGET_EFFECTS_NONE: "#S Effects:#!\nNone"
 
- HP_SPLENDOR_WIDGET_MONTHLY_UP: "#P +1#!/month"
- HP_SPLENDOR_WIDGET_MONTHLY_DOWN: "#N -1#!/month"
- HP_SPLENDOR_WIDGET_MONTHLY_STEADY: "0/month"
- HP_SPLENDOR_WIDGET_TARGET: "[harem_splendor|E] moves a point a month toward #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_target')|0]#!:\n$EFFECT_LIST_BULLET$Size: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_size')|0]#! / 40 (spouses, concubines and children)\n$EFFECT_LIST_BULLET$Quality: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_quality')|0]#! / 30 (the consorts' beauty, birth and education)\n$EFFECT_LIST_BULLET$Condition: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_condition')|0]#! / 30 (a Keeper of the Harem, and few consorts out of favor)\n$EFFECT_LIST_BULLET$Household spending: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_spending_push')|0]#! (None -10, Low 0, Medium +10, High +20)\n$EFFECT_LIST_BULLET$Unplaced [Concept('consort_favor','favor')|E]: #V +[GetPlayer.MakeScope.ScriptValue('hp_fav_surplus_splendor_push')|0]#! (a point for every 3 the pool could not share out, at most 10)\n$EFFECT_LIST_BULLET$Tolerated concubinage: #V +[GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_tolerated_bonus')|0]#! (+25% where the [faith|E] tolerates [concubines|E])"
+ HP_SPLENDOR_WIDGET_MONTHLY: "#underline [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+=1]/month#!"
+ HP_SPLENDOR_WIDGET_MONTHLY_TT_GAIN: "#T Monthly [harem_splendor|E]#!\n$EFFECT_LIST_BULLET$Harem: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_size')|1]#! size × #V [GetPlayer.MakeScope.ScriptValue('hp_spl_condition')|=+2]#! condition = [GetPlayer.MakeScope.ScriptValue('hp_spl_harem_term')|+=1]\n$EFFECT_LIST_BULLET$Legacy: [GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_term')|+=1]"
+ HP_SPLENDOR_WIDGET_MONTHLY_TT_DECAY: "$EFFECT_LIST_BULLET$Decay (2%): [Multiply_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_decay'), '(CFixedPoint)-1' )|+=1]\n\nSettles near #V [GetPlayer.MakeScope.ScriptValue('hp_spl_equilibrium')|0]#!"
+ HP_SPLENDOR_WIDGET_MONTHLY_TT: "$HP_SPLENDOR_WIDGET_MONTHLY_TT_GAIN$\n$HP_SPLENDOR_WIDGET_MONTHLY_TT_DECAY$"
+ HP_SPLENDOR_WIDGET_MONTHLY_TT_TOLERATED: "$HP_SPLENDOR_WIDGET_MONTHLY_TT_GAIN$\n$EFFECT_LIST_BULLET$Tolerated concubinage: [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_tolerated_bonus')|+=1]\n$HP_SPLENDOR_WIDGET_MONTHLY_TT_DECAY$"
 
- HP_SPLENDOR_WIDGET_TRACK_TITLE: "Splendor [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|V0]/100"
+ HP_SPLENDOR_WIDGET_TRACK_TITLE: "Splendor [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|V0]/[GetPlayer.MakeScope.ScriptValue('hp_splendor_next_threshold')|V0]"
 
- HP_SPLENDOR_WIDGET_EXPECTATIONS: "#S Your Expected [harem_splendor|E]:#!\n$BULLET$Rank and realm: [GetPlayer.Custom('hp_splendor_expected_level_name')|V] #weak ([GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level')|0]/7)#!"
+ HP_SPLENDOR_WIDGET_EXPECTATIONS: "#S Your Expected [harem_splendor|E]:#!\n$BULLET$Rank and realm: [GetPlayer.Custom('hp_splendor_expected_level_name')|V] #weak ([GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level')|0]/7, [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0] Splendor)#!"
  HP_SPLENDOR_WIDGET_BELOW_EXPECTATIONS: "@warning_icon! #X Below the Splendor expected of your rank#!"
 
  ### Splendor levels (hp_splendor_level_name, hp_splendor_expected_level_name) ###

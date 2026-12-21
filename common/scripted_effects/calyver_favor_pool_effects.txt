@@ -39,6 +39,7 @@ calyver_favor_pool_clear_effect = {
 	remove_variable = hp_harem_upkeep_amount
 	calyver_harem_splendor_clear_modifiers_effect = yes
 	remove_variable = hp_harem_splendor
+	remove_variable = hp_splendor_stock
 	remove_variable = hp_harem_splendor_expected
 	remove_variable = hp_harem_splendor_difference
 }
@@ -206,13 +207,7 @@ calyver_harem_spending_revert_check_effect = {
 
 # Root = a player ruler. Sets the Harem Splendor modifier from splendor as it stands against what is expected.
 calyver_harem_splendor_update_effect = {
-	if = {
-		limit = { NOT = { has_variable = hp_harem_splendor } }
-		set_variable = {
-			name = hp_harem_splendor
-			value = calyver_harem_splendor_target
-		}
-	}
+	calyver_harem_splendor_init_effect = yes
 	set_variable = {
 		name = hp_harem_splendor_expected
 		value = calyver_harem_splendor_expected
@@ -241,26 +236,6 @@ calyver_harem_splendor_update_effect = {
 	else_if = {
 		limit = { var:hp_harem_splendor_difference = -1 }
 		add_character_modifier = hp_harem_splendor_below_1
-	}
-	else_if = {
-		limit = { var:hp_harem_splendor_difference = 1 }
-		add_character_modifier = hp_harem_splendor_above_1
-	}
-	else_if = {
-		limit = { var:hp_harem_splendor_difference = 2 }
-		add_character_modifier = hp_harem_splendor_above_2
-	}
-	else_if = {
-		limit = { var:hp_harem_splendor_difference = 3 }
-		add_character_modifier = hp_harem_splendor_above_3
-	}
-	else_if = {
-		limit = { var:hp_harem_splendor_difference = 4 }
-		add_character_modifier = hp_harem_splendor_above_4
-	}
-	else_if = {
-		limit = { var:hp_harem_splendor_difference = 5 }
-		add_character_modifier = hp_harem_splendor_above_5
 	}
 }
 
@@ -364,27 +339,36 @@ calyver_household_monthly_effect = {
 	calyver_harem_authority_monthly_effect = yes
 }
 
-# Root = a player ruler. Splendor moves a point a month toward its target.
+# Root = a player ruler. Splendor's monthly change: what the harem earns, less 2% decay (hp_spl_monthly_change), never
+# below 0
 calyver_harem_splendor_drift_effect = {
+	calyver_harem_splendor_init_effect = yes
+	change_variable = {
+		name = hp_harem_splendor
+		add = hp_spl_monthly_change
+	}
 	if = {
-		limit = { NOT = { has_variable = hp_harem_splendor } }
+		limit = { var:hp_harem_splendor < 0 }
 		set_variable = {
 			name = hp_harem_splendor
-			value = calyver_harem_splendor_target
+			value = 0
 		}
 	}
-	else_if = {
-		limit = { var:hp_harem_splendor < calyver_harem_splendor_target }
-		change_variable = {
-			name = hp_harem_splendor
-			add = 1
+}
+
+# Root = a player ruler. A harem measured for the first time (or under the old 0-100 meter) starts where it would settle
+calyver_harem_splendor_init_effect = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = hp_harem_splendor }
+				NOT = { has_variable = hp_splendor_stock }
+			}
 		}
-	}
-	else_if = {
-		limit = { var:hp_harem_splendor > calyver_harem_splendor_target }
-		change_variable = {
+		set_variable = {
 			name = hp_harem_splendor
-			add = -1
+			value = hp_spl_equilibrium
 		}
+		set_variable = hp_splendor_stock
 	}
 }
