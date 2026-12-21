@@ -30,10 +30,10 @@
 NCharacter = {
 	# Harem Politics: Harem Splendor replaces the prestige lost for too few concubines (calyver_harem_splendor_expected)
 	PRESTIGE_LOSS_PER_MISSING_CONCUBINE = 0
-	# Harem Politics: how many concubines an AI ruler wants where its faith allows them without restraint
-	# (Unrestricted), by tier from unlanded to hegemony; Tolerated wants one fewer (hp_desired_concubines_value)
-	DESIRED_CONCUBINES_PER_TIER = { 0 0 1 2 4 6 8 }
-	# Harem Politics: vanilla's Too Few Spouses piety is charged by script instead, only where the faith holds polygamy
-	# lawful (hp_too_few_spouses_refresh_effect), so Tolerated Polygamy never asks for more spouses
+	# Harem Politics: how many concubines an AI ruler wants, by tier from unlanded to hegemony, the Unrestricted wants of
+	# hp_ai_concubines_unrestricted_table (the mod's own value, hp_desired_concubines_value, sets them per faith)
+	DESIRED_CONCUBINES_PER_TIER = { 0 1 2 4 8 15 30 }
+	# Harem Politics: vanilla's Too Few Spouses piety is charged by script instead, only in an Islamic faith that allows
+	# polygamy (hp_too_few_spouses_refresh_effect)
 	PIETY_LOSS_PER_MISSING_SPOUSE = 0
 }

@@ -245,12 +245,12 @@ hp_harem_live_children = {
 		add = 1
 	}
 }
-# The spouses a ruler's faith expects of their rank (vanilla's Too Few Spouses: an empire 4, a kingdom 3, a duchy
-# 2, else 1), where the faith takes piety for too few
+# The spouses a ruler's faith expects of their rank (Too Few Spouses: an empire 4, a kingdom 3, a duchy 2, else 1),
+# where the faith takes piety for too few (hp_expects_spouses_trigger)
 hp_harem_expected_spouses = {
 	value = 0
 	if = {
-		limit = { faith = { has_doctrine_parameter = spouse_piety_loss } }
+		limit = { hp_expects_spouses_trigger = yes }
 		if = {
 			limit = { highest_held_title_tier >= tier_empire }
 			value = 4

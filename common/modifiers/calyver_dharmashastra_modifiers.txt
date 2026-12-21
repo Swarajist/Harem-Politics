@@ -1,4 +1,4 @@
-﻿## Harem Politics: Dharmashastra (calyver_dharmashastra_update_effect) ##
+﻿## Harem Politics: Dharmashastra's retired rules, kept so calyver_dharmashastra_update_effect can clear them from older saves ##
 
 # Gives back vanilla's Too Few Spouses piety (0.5 a month per missing spouse) to a ruler who has a spouse
 hp_dharmashastra_spouses_enough_1 = {

@@ -946,6 +946,13 @@ Nothing can select it today; every table that depends on spending already has it
   Concubine); Fathers/Mothers/Parents and he/she follow the player's rite. Step relations share a dark blue teardrop;
   Concubine-in-law renamed Child's Concubine; player families are rechecked yearly.
 
+- **Second follow-up:** AI wants by rank (baron/count/duke/king/emperor/hegemon): concubines Unrestricted 1/2/4/8/15/30,
+  Tolerated 0/1/2/5/9/18 (Lustful: Unrestricted); spouses Lawful 1/2/4/8/15/30, Tolerated 1/1/2/4/8/15 (Lustful: Lawful).
+  Game rules AI Concubines / AI Spouses scale them x0.5 / x1 / x1.5 / x2. Spouse Cap now 100 (default) / 250 / 500 / 999.
+  Dharmashastra keeps only the lowborn-spouse rule; Krishnaism uses it too. Hindus Tolerated, Krishnaism Lawful;
+  Ashtabharya retired. Too Few Spouses only in an Islamic faith that allows polygamy (Teachings of the Prophet bullet).
+  Groups renamed Marriage Law / Concubinage Law; Tolerated concubinage costs spouses -3 each like the clergy.
+
 ---
 
 ## 23. Implementation notes

@@ -1302,18 +1302,36 @@ hp_tolerated_concubines_tier_value = {
 	}
 	max = 100
 }
-# Root = a ruler. How many concubines they want (the AI's measure): DESIRED_CONCUBINES_PER_TIER where the faith allows
-# them without restraint (a count 1, a duke 2, a king 4, an emperor 6, a hegemon 8), one fewer where it only tolerates
-# them unless they are Lustful; none where it forbids them
+# Root = a ruler. How many concubines they want (the AI's measure), by rank (hp_ai_concubines_*_table): the Unrestricted
+# number where the faith allows them freely, or where it only tolerates them and they are Lustful; the Tolerated number
+# where it tolerates them; vanilla's desire (DESIRED_CONCUBINES_PER_TIER) where only their culture allows them. Scaled by
+# the AI Concubines game rule.
 hp_desired_concubines_value = {
 	value = number_of_desired_concubines
 	if = {
 		limit = {
-			rite ?= { rite_has_parameter = hp_concubines_tolerated }
-			NOT = { has_trait = lustful }
+			rite ?= {
+				OR = {
+					rite_has_parameter = doctrine_concubines_unrestricted
+					rite_has_parameter = hp_concubines_tolerated
+				}
+			}
 		}
-		subtract = 1
+		if = {
+			limit = {
+				OR = {
+					rite ?= { rite_has_parameter = doctrine_concubines_unrestricted }
+					has_trait = lustful
+				}
+			}
+			value = hp_ai_concubines_unrestricted_table
+		}
+		else = {
+			value = hp_ai_concubines_tolerated_table
+		}
 	}
+	multiply = hp_ai_concubines_rule_factor
+	round = yes
 	min = 0
 }
 ### Tolerated Polygamy (hp_tolerated_spouses_refresh_effect) ###
@@ -1332,57 +1350,30 @@ hp_tolerated_spouses_tier_value = {
 	min = 0
 	max = 99
 }
-# Root = a ruler. How many spouses they want (the AI's measure): where the faith holds polygamy lawful a count 2, a duke 3,
-# a king 4, an emperor 6, a hegemon 8; where it only tolerates it a count 1, a duke 2, a king 3, an emperor 4, a hegemon 5,
-# one more if Lustful; else 1. The faith's own cap still binds (an Islamic faith 4, Ashtabharya 8).
+# Root = a ruler. How many spouses they want (the AI's measure), by rank (hp_ai_spouses_*_table): the Lawful number where
+# the faith holds polygamy lawful, or where it only tolerates it and they are Lustful; the Tolerated number where it
+# tolerates it; else 1. Scaled by the AI Spouses game rule, never below 1. The faith's own cap still binds (Islam 4).
 hp_desired_spouses_value = {
 	value = 1
 	if = {
-		limit = { rite ?= { rite_has_parameter = hp_polygamy_lawful } }
-		if = {
-			limit = { highest_held_title_tier >= tier_hegemony }
-			value = 8
+		limit = {
+			OR = {
+				rite ?= { rite_has_parameter = hp_polygamy_lawful }
+				AND = {
+					rite ?= { rite_has_parameter = hp_polygamy_tolerated }
+					has_trait = lustful
+				}
+			}
 		}
-		else_if = {
-			limit = { highest_held_title_tier = tier_empire }
-			value = 6
-		}
-		else_if = {
-			limit = { highest_held_title_tier = tier_kingdom }
-			value = 4
-		}
-		else_if = {
-			limit = { highest_held_title_tier = tier_duchy }
-			value = 3
-		}
-		else_if = {
-			limit = { highest_held_title_tier = tier_county }
-			value = 2
-		}
+		value = hp_ai_spouses_lawful_table
 	}
 	else_if = {
 		limit = { rite ?= { rite_has_parameter = hp_polygamy_tolerated } }
-		if = {
-			limit = { highest_held_title_tier >= tier_hegemony }
-			value = 5
-		}
-		else_if = {
-			limit = { highest_held_title_tier = tier_empire }
-			value = 4
-		}
-		else_if = {
-			limit = { highest_held_title_tier = tier_kingdom }
-			value = 3
-		}
-		else_if = {
-			limit = { highest_held_title_tier = tier_duchy }
-			value = 2
-		}
-		if = {
-			limit = { has_trait = lustful }
-			add = 1
-		}
+		value = hp_ai_spouses_tolerated_table
 	}
+	multiply = hp_ai_spouses_rule_factor
+	round = yes
+	min = 1
 }
 # Root = a character. How many more spouses they want (hp_desired_spouses_value less their spouses); 0 or less when content
 hp_spouses_wanted_value = {
@@ -1392,16 +1383,15 @@ hp_spouses_wanted_value = {
 	}
 }
 # Root = a character. The spouses they fall short of vanilla's expectation for their rank (DESIRED_SPOUSES_PER_TIER: a
-# baron or count 1, a duke 2, a king 3, an emperor 4), only where the rite holds polygamy lawful (spouse_piety_loss) and
-# Dharmashastra does not let one spouse suffice; at most 4 (hp_too_few_spouses_refresh_effect)
+# baron or count 1, a duke 2, a king 3, an emperor 4), only where an Islamic faith expects them (hp_expects_spouses_trigger);
+# at most 4 (hp_too_few_spouses_refresh_effect)
 hp_too_few_spouses_value = {
 	value = 0
 	if = {
 		limit = {
 			is_ruler = yes
 			is_adult = yes
-			rite ?= { rite_has_parameter = spouse_piety_loss }
-			calyver_dharmashastra_spouses_enough_trigger = no
+			hp_expects_spouses_trigger = yes
 		}
 		if = {
 			limit = { highest_held_title_tier >= tier_empire }
@@ -1425,4 +1415,148 @@ hp_too_few_spouses_value = {
 	}
 	min = 0
 	max = 4
+}
+### AI wants by rank (hp_desired_concubines_value, hp_desired_spouses_value) ###
+# Root = a ruler. Concubines wanted where they are unrestricted: baron 1, count 2, duke 4, king 8, emperor 15, hegemon 30
+hp_ai_concubines_unrestricted_table = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_hegemony }
+		value = 30
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		value = 15
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		value = 8
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		value = 4
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		value = 2
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		value = 1
+	}
+}
+# Root = a ruler. Concubines wanted where they are tolerated: baron 0, count 1, duke 2, king 5, emperor 9, hegemon 18
+hp_ai_concubines_tolerated_table = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_hegemony }
+		value = 18
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		value = 9
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		value = 5
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		value = 2
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		value = 1
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		value = 0
+	}
+}
+# Root = a ruler. Spouses wanted where polygamy is lawful: baron 1, count 2, duke 4, king 8, emperor 15, hegemon 30
+hp_ai_spouses_lawful_table = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_hegemony }
+		value = 30
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		value = 15
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		value = 8
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		value = 4
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		value = 2
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		value = 1
+	}
+}
+# Root = a ruler. Spouses wanted where polygamy is tolerated: baron 1, count 1, duke 2, king 4, emperor 8, hegemon 15
+hp_ai_spouses_tolerated_table = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_hegemony }
+		value = 15
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		value = 8
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		value = 4
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		value = 2
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		value = 1
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_barony }
+		value = 1
+	}
+}
+# The AI Concubines and AI Spouses game rules as a factor on the tables
+hp_ai_concubines_rule_factor = {
+	value = 1
+	if = {
+		limit = { has_game_rule = hp_ai_concubines_low }
+		value = 0.5
+	}
+	else_if = {
+		limit = { has_game_rule = hp_ai_concubines_high }
+		value = 1.5
+	}
+	else_if = {
+		limit = { has_game_rule = hp_ai_concubines_enormous }
+		value = 2
+	}
+}
+hp_ai_spouses_rule_factor = {
+	value = 1
+	if = {
+		limit = { has_game_rule = hp_ai_spouses_low }
+		value = 0.5
+	}
+	else_if = {
+		limit = { has_game_rule = hp_ai_spouses_high }
+		value = 1.5
+	}
+	else_if = {
+		limit = { has_game_rule = hp_ai_spouses_enormous }
+		value = 2
+	}
 }

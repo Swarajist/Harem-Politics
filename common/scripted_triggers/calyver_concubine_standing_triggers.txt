@@ -567,14 +567,13 @@ calyver_harem_visit_blocked_trigger = {
 	}
 }
 
-# Root = a ruler. Fewer spouses than their faith expects of their rank: vanilla's Too Few Spouses piety penalty
+# Root = a ruler. Fewer spouses than their faith expects of their rank: the Too Few Spouses piety penalty
 calyver_harem_too_few_spouses_trigger = {
 	is_adult = yes
 	allowed_more_spouses = yes
 	NOT = { has_government = landless_adventurer_government }
 	hp_harem_expected_spouses > 0
 	hp_harem_live_spouses < hp_harem_expected_spouses
-	calyver_dharmashastra_spouses_enough_trigger = no # Dharmashastra: one spouse is enough
 }
 # Root = a member of scope:harem_liege's household. One of the Household tab's Children: the keeper's own child under
 # 16 (grown, a daughter of the harem's sex joins the Family)

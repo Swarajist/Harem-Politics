@@ -1,6 +1,6 @@
 ﻿## Harem Politics: Too Few Spouses (hp_too_few_spouses_refresh_effect) ##
 # Vanilla's charge (PIETY_LOSS_PER_MISSING_SPOUSE) is off; this charges the same 0.5 piety a month for each spouse a
-# ruler falls short of DESIRED_SPOUSES_PER_TIER, only where the rite holds polygamy lawful (spouse_piety_loss).
+# ruler falls short of DESIRED_SPOUSES_PER_TIER, only where an Islamic faith expects them (hp_expects_spouses_trigger).
 hp_too_few_spouses_1 = {
 	icon = piety_negative
 	monthly_piety = -0.5

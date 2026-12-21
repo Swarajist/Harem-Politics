@@ -160,12 +160,12 @@ doctrine_concubines = {
 ########################
 # Harem Politics: marriage is monogamous, polygamy tolerated, or polygamy lawful. No number caps the spouses of either
 # polygamy but the spouse cap game rule (hp_spouse_cap), which only sets how far it can technically go; an Islamic faith
-# is held to four by the Teachings of the Prophet (hp_four_spouses_only), and Ashtabharya, Krishnaism's own, to eight.
+# is held to four by the Teachings of the Prophet (hp_four_spouses_only).
 # Under Tolerated every spouse past the first costs piety, more with each one, and the regard of the devout and of one's
 # other spouses (hp_tolerated_spouses_refresh_effect).
 doctrine_polygamy_tolerated = {
 	is_shown = {
-		has_game_rule = hp_spouse_cap_10
+		has_game_rule = hp_spouse_cap_100
 		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
 	}
 	doctrine_group_type = doctrine_marriage_type
@@ -191,13 +191,13 @@ doctrine_polygamy_tolerated = {
 		hp_polygamy_tolerated
 	}
 	special_parameters = {
-		number_of_spouses = 10
+		number_of_spouses = 100
 	}
 }
 
-doctrine_polygamy_tolerated_25 = {
+doctrine_polygamy_tolerated_250 = {
 	is_shown = {
-		has_game_rule = hp_spouse_cap_25
+		has_game_rule = hp_spouse_cap_250
 		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
 	}
 	doctrine_group_type = doctrine_marriage_type
@@ -223,13 +223,13 @@ doctrine_polygamy_tolerated_25 = {
 		hp_polygamy_tolerated
 	}
 	special_parameters = {
-		number_of_spouses = 25
+		number_of_spouses = 250
 	}
 }
 
-doctrine_polygamy_tolerated_50 = {
+doctrine_polygamy_tolerated_500 = {
 	is_shown = {
-		has_game_rule = hp_spouse_cap_50
+		has_game_rule = hp_spouse_cap_500
 		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
 	}
 	doctrine_group_type = doctrine_marriage_type
@@ -255,13 +255,13 @@ doctrine_polygamy_tolerated_50 = {
 		hp_polygamy_tolerated
 	}
 	special_parameters = {
-		number_of_spouses = 50
+		number_of_spouses = 500
 	}
 }
 
-doctrine_polygamy_tolerated_100 = {
+doctrine_polygamy_tolerated_999 = {
 	is_shown = {
-		has_game_rule = hp_spouse_cap_100
+		has_game_rule = hp_spouse_cap_999
 		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
 	}
 	doctrine_group_type = doctrine_marriage_type
@@ -287,7 +287,7 @@ doctrine_polygamy_tolerated_100 = {
 		hp_polygamy_tolerated
 	}
 	special_parameters = {
-		number_of_spouses = 100
+		number_of_spouses = 999
 	}
 }
 
@@ -324,7 +324,7 @@ doctrine_polygamy_tolerated_islam = {
 
 doctrine_polygamy_lawful = {
 	is_shown = {
-		has_game_rule = hp_spouse_cap_10
+		has_game_rule = hp_spouse_cap_100
 		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
 	}
 	doctrine_group_type = doctrine_marriage_type
@@ -356,16 +356,15 @@ doctrine_polygamy_lawful = {
 		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
-		spouse_piety_loss
 	}
 	special_parameters = {
-		number_of_spouses = 10
+		number_of_spouses = 100
 	}
 }
 
-doctrine_polygamy_lawful_25 = {
+doctrine_polygamy_lawful_250 = {
 	is_shown = {
-		has_game_rule = hp_spouse_cap_25
+		has_game_rule = hp_spouse_cap_250
 		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
 	}
 	doctrine_group_type = doctrine_marriage_type
@@ -397,16 +396,15 @@ doctrine_polygamy_lawful_25 = {
 		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
-		spouse_piety_loss
 	}
 	special_parameters = {
-		number_of_spouses = 25
+		number_of_spouses = 250
 	}
 }
 
-doctrine_polygamy_lawful_50 = {
+doctrine_polygamy_lawful_500 = {
 	is_shown = {
-		has_game_rule = hp_spouse_cap_50
+		has_game_rule = hp_spouse_cap_500
 		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
 	}
 	doctrine_group_type = doctrine_marriage_type
@@ -438,16 +436,15 @@ doctrine_polygamy_lawful_50 = {
 		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
-		spouse_piety_loss
 	}
 	special_parameters = {
-		number_of_spouses = 50
+		number_of_spouses = 500
 	}
 }
 
-doctrine_polygamy_lawful_100 = {
+doctrine_polygamy_lawful_999 = {
 	is_shown = {
-		has_game_rule = hp_spouse_cap_100
+		has_game_rule = hp_spouse_cap_999
 		NOT = { has_doctrine = special_doctrine_is_islamic_faith }
 	}
 	doctrine_group_type = doctrine_marriage_type
@@ -479,10 +476,9 @@ doctrine_polygamy_lawful_100 = {
 		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
-		spouse_piety_loss
 	}
 	special_parameters = {
-		number_of_spouses = 100
+		number_of_spouses = 999
 	}
 }
 
@@ -519,16 +515,17 @@ doctrine_polygamy_lawful_islam = {
 		hp_allows_polygamy_loc
 		allows_polygamy
 		hp_polygamy_lawful
-		spouse_piety_loss
 	}
 	special_parameters = {
 		number_of_spouses = 4
 	}
 }
 
+# Retired: Krishnaism's eight-spouse Lawful Polygamy. Kept only so older saves load; calyver_set_rite_marriage_doctrines_effect
+# moves a rite holding it onto Lawful Polygamy.
 doctrine_polygamy_ashtabharya = {
 	is_shown = {
-		any_faith_rite = { rite_has_doctrine = hp_special_doctrine_dharmashastra_krishnaism }
+		always = no
 	}
 	doctrine_group_type = doctrine_marriage_type
 	index = 13
@@ -554,10 +551,8 @@ doctrine_polygamy_ashtabharya = {
 		}
 	}
 	parameters = {
-		hp_eight_spouses_only
 		allows_polygamy
 		hp_polygamy_lawful
-		spouse_piety_loss
 	}
 	special_parameters = {
 		number_of_spouses = 8

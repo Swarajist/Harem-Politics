@@ -22,8 +22,7 @@
  doctrine_polygamy_lawful_desc: "The law gives a ruler as many [spouses|E] as he can wed and keep, and the faithful think it no shame."
  doctrine_parameter_hp_polygamy_lawful: ""
  doctrine_polygamy_ashtabharya_name: "Ashtabharya"
- doctrine_polygamy_ashtabharya_desc: "Krishna wed eight chief queens, the Ashtabharya, and none of them envied another. A ruler may take as many [spouses|E], and they are honored as his queens."
- doctrine_parameter_hp_eight_spouses_only: "[rulers|E], if allowed by [gender_law|E], can have up to #V 8#! [spouses|E] only"
+ doctrine_parameter_hp_too_few_spouses: "Where polygamy is allowed, having too few [spouses|E] for one's rank costs [piety|E]"
  doctrine_parameter_hp_four_spouses_only: "[rulers|E], if allowed by [gender_law|E], can have up to #V 4#! [spouses|E] only"
 
  doctrine_polygamy_4_name: "Tetragamous"
@@ -50,7 +49,8 @@
  doctrine_polygamy_100_name: "Hekatogamous"
  doctrine_polygamy_100_desc: "If each marriage is holy, then more marriages equals more holiness. Why should we stop?"
 
- doctrine_concubinage_type_name: "Concubinage Type"
+ doctrine_concubinage_type_name: "Concubinage Law"
+ doctrine_marriage_type_name: "Marriage Law"
  
  doctrine_concubines_0_name: "Forbidden"
  doctrine_concubines_0_desc: "Marriage is holy and it is therefore improper to go outside the bonds of it."

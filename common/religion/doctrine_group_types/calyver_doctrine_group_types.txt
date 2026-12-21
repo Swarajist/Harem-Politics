@@ -21,7 +21,6 @@ hp_dharmashastra = {
 	is_available_on_create = {
 		OR = {
 			has_doctrine = hp_special_doctrine_dharmashastra
-			has_doctrine = hp_special_doctrine_dharmashastra_krishnaism
 		}
 	}
 }

@@ -18,8 +18,9 @@ calyver_rite_needs_marriage_doctrine_setup_trigger = {
 		# A save from before Tolerated and Unrestricted, or a cap variant other than the game rule's
 		calyver_rite_has_old_concubine_tier_trigger = yes
 		calyver_rite_concubine_cap_mismatch_trigger = yes
-		# A save from before Tolerated and Lawful Polygamy, or a variant that doesn't fit the faith or the game rule
+		# A save from before Tolerated and Lawful Polygamy (or Ashtabharya), or a variant that doesn't fit the faith or the rule
 		calyver_rite_has_old_polygamy_tier_trigger = yes
+		rite_has_doctrine = doctrine_polygamy_ashtabharya
 		calyver_rite_polygamy_variant_mismatch_trigger = yes
 		# A Hindu rite without its Laws of Manu variant (a save from before them, or a rite made later)
 		AND = {
@@ -143,23 +144,22 @@ hp_ai_tolerated_concubines_enough_trigger = {
 	is_ai = yes
 	number_of_concubines >= hp_desired_concubines_value
 }
-# Root is a rite. Its marriage is Tolerated or Lawful Polygamy (any cap variant, hp_spouse_cap, or the Islamic one).
-# Ashtabharya is Lawful Polygamy of its own (rite_has_doctrine = doctrine_polygamy_ashtabharya).
+# Root is a rite. Its marriage is Tolerated or Lawful Polygamy (any cap variant, hp_spouse_cap, or the Islamic one)
 calyver_rite_polygamy_tolerated_trigger = {
 	OR = {
 		rite_has_doctrine = doctrine_polygamy_tolerated
-		rite_has_doctrine = doctrine_polygamy_tolerated_25
-		rite_has_doctrine = doctrine_polygamy_tolerated_50
-		rite_has_doctrine = doctrine_polygamy_tolerated_100
+		rite_has_doctrine = doctrine_polygamy_tolerated_250
+		rite_has_doctrine = doctrine_polygamy_tolerated_500
+		rite_has_doctrine = doctrine_polygamy_tolerated_999
 		rite_has_doctrine = doctrine_polygamy_tolerated_islam
 	}
 }
 calyver_rite_polygamy_lawful_trigger = {
 	OR = {
 		rite_has_doctrine = doctrine_polygamy_lawful
-		rite_has_doctrine = doctrine_polygamy_lawful_25
-		rite_has_doctrine = doctrine_polygamy_lawful_50
-		rite_has_doctrine = doctrine_polygamy_lawful_100
+		rite_has_doctrine = doctrine_polygamy_lawful_250
+		rite_has_doctrine = doctrine_polygamy_lawful_500
+		rite_has_doctrine = doctrine_polygamy_lawful_999
 		rite_has_doctrine = doctrine_polygamy_lawful_islam
 	}
 }
@@ -198,13 +198,13 @@ calyver_rite_polygamy_variant_mismatch_trigger = {
 			calyver_rite_islamic_spouses_trigger = yes
 			OR = {
 				rite_has_doctrine = doctrine_polygamy_tolerated
-				rite_has_doctrine = doctrine_polygamy_tolerated_25
-				rite_has_doctrine = doctrine_polygamy_tolerated_50
-				rite_has_doctrine = doctrine_polygamy_tolerated_100
+				rite_has_doctrine = doctrine_polygamy_tolerated_250
+				rite_has_doctrine = doctrine_polygamy_tolerated_500
+				rite_has_doctrine = doctrine_polygamy_tolerated_999
 				rite_has_doctrine = doctrine_polygamy_lawful
-				rite_has_doctrine = doctrine_polygamy_lawful_25
-				rite_has_doctrine = doctrine_polygamy_lawful_50
-				rite_has_doctrine = doctrine_polygamy_lawful_100
+				rite_has_doctrine = doctrine_polygamy_lawful_250
+				rite_has_doctrine = doctrine_polygamy_lawful_500
+				rite_has_doctrine = doctrine_polygamy_lawful_999
 			}
 		}
 		AND = {
@@ -218,47 +218,47 @@ calyver_rite_polygamy_variant_mismatch_trigger = {
 			calyver_rite_islamic_spouses_trigger = no
 			OR = {
 				AND = {
-					has_game_rule = hp_spouse_cap_10
-					OR = {
-						rite_has_doctrine = doctrine_polygamy_tolerated_25
-						rite_has_doctrine = doctrine_polygamy_tolerated_50
-						rite_has_doctrine = doctrine_polygamy_tolerated_100
-						rite_has_doctrine = doctrine_polygamy_lawful_25
-						rite_has_doctrine = doctrine_polygamy_lawful_50
-						rite_has_doctrine = doctrine_polygamy_lawful_100
-					}
-				}
-				AND = {
-					has_game_rule = hp_spouse_cap_25
-					OR = {
-						rite_has_doctrine = doctrine_polygamy_tolerated
-						rite_has_doctrine = doctrine_polygamy_tolerated_50
-						rite_has_doctrine = doctrine_polygamy_tolerated_100
-						rite_has_doctrine = doctrine_polygamy_lawful
-						rite_has_doctrine = doctrine_polygamy_lawful_50
-						rite_has_doctrine = doctrine_polygamy_lawful_100
-					}
-				}
-				AND = {
-					has_game_rule = hp_spouse_cap_50
-					OR = {
-						rite_has_doctrine = doctrine_polygamy_tolerated
-						rite_has_doctrine = doctrine_polygamy_tolerated_25
-						rite_has_doctrine = doctrine_polygamy_tolerated_100
-						rite_has_doctrine = doctrine_polygamy_lawful
-						rite_has_doctrine = doctrine_polygamy_lawful_25
-						rite_has_doctrine = doctrine_polygamy_lawful_100
-					}
-				}
-				AND = {
 					has_game_rule = hp_spouse_cap_100
 					OR = {
+						rite_has_doctrine = doctrine_polygamy_tolerated_250
+						rite_has_doctrine = doctrine_polygamy_tolerated_500
+						rite_has_doctrine = doctrine_polygamy_tolerated_999
+						rite_has_doctrine = doctrine_polygamy_lawful_250
+						rite_has_doctrine = doctrine_polygamy_lawful_500
+						rite_has_doctrine = doctrine_polygamy_lawful_999
+					}
+				}
+				AND = {
+					has_game_rule = hp_spouse_cap_250
+					OR = {
 						rite_has_doctrine = doctrine_polygamy_tolerated
-						rite_has_doctrine = doctrine_polygamy_tolerated_25
-						rite_has_doctrine = doctrine_polygamy_tolerated_50
+						rite_has_doctrine = doctrine_polygamy_tolerated_500
+						rite_has_doctrine = doctrine_polygamy_tolerated_999
 						rite_has_doctrine = doctrine_polygamy_lawful
-						rite_has_doctrine = doctrine_polygamy_lawful_25
-						rite_has_doctrine = doctrine_polygamy_lawful_50
+						rite_has_doctrine = doctrine_polygamy_lawful_500
+						rite_has_doctrine = doctrine_polygamy_lawful_999
+					}
+				}
+				AND = {
+					has_game_rule = hp_spouse_cap_500
+					OR = {
+						rite_has_doctrine = doctrine_polygamy_tolerated
+						rite_has_doctrine = doctrine_polygamy_tolerated_250
+						rite_has_doctrine = doctrine_polygamy_tolerated_999
+						rite_has_doctrine = doctrine_polygamy_lawful
+						rite_has_doctrine = doctrine_polygamy_lawful_250
+						rite_has_doctrine = doctrine_polygamy_lawful_999
+					}
+				}
+				AND = {
+					has_game_rule = hp_spouse_cap_999
+					OR = {
+						rite_has_doctrine = doctrine_polygamy_tolerated
+						rite_has_doctrine = doctrine_polygamy_tolerated_250
+						rite_has_doctrine = doctrine_polygamy_tolerated_500
+						rite_has_doctrine = doctrine_polygamy_lawful
+						rite_has_doctrine = doctrine_polygamy_lawful_250
+						rite_has_doctrine = doctrine_polygamy_lawful_500
 					}
 				}
 			}
@@ -266,10 +266,15 @@ calyver_rite_polygamy_variant_mismatch_trigger = {
 	}
 }
 # Root is a rite. By religion, how polygamy stands at the start for a faith that practises it
-# (calyver_rite_polygamy_by_religion_effect): tolerated for Judaism, Jainism, Buddhism and Shinto, whose law permits
-# more than one wife without praising it; lawful elsewhere
+# (calyver_rite_polygamy_by_religion_effect): tolerated for Hinduism (the Dharmashastra wants a reason for a second wife;
+# not Krishnaism, whose god wed many), Judaism, Jainism, Buddhism and Shinto, whose law permits more than one wife
+# without praising it; lawful elsewhere
 calyver_rite_polygamy_tolerated_by_religion_trigger = {
 	OR = {
+		AND = {
+			rite_faith.religion = religion:hinduism_religion
+			NOT = { this = rite:krishnaism }
+		}
 		rite_faith.religion = religion:judaism_religion
 		rite_faith.religion = religion:jainism_religion
 		rite_faith.religion = religion:buddhism_religion
@@ -281,4 +286,10 @@ hp_ai_spouses_enough_trigger = {
 	is_ai = yes
 	is_married = yes
 	hp_spouses_wanted_value <= 0
+}
+# Root = a character. Their faith expects spouses of their rank (Too Few Spouses, hp_too_few_spouses_value): an Islamic
+# faith (Teachings of the Prophet) whose rite allows polygamy
+hp_expects_spouses_trigger = {
+	faith = { has_doctrine = special_doctrine_is_islamic_faith }
+	rite ?= { rite_has_parameter = allows_polygamy }
 }

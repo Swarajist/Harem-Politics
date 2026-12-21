@@ -223,15 +223,15 @@ scripted_effect calyver_ec_save_polygamy_family_effect = {
 		doctrine:$FAMILY$_islam = { save_scope_as = $FAMILY$ }
 	}
 	else_if = {
-		limit = { has_game_rule = hp_spouse_cap_100 }
+		limit = { has_game_rule = hp_spouse_cap_999 }
 		doctrine:$FAMILY$_100 = { save_scope_as = $FAMILY$ }
 	}
 	else_if = {
-		limit = { has_game_rule = hp_spouse_cap_50 }
+		limit = { has_game_rule = hp_spouse_cap_500 }
 		doctrine:$FAMILY$_50 = { save_scope_as = $FAMILY$ }
 	}
 	else_if = {
-		limit = { has_game_rule = hp_spouse_cap_25 }
+		limit = { has_game_rule = hp_spouse_cap_250 }
 		doctrine:$FAMILY$_25 = { save_scope_as = $FAMILY$ }
 	}
 	else = {

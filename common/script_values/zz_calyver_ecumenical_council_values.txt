@@ -41,14 +41,14 @@ ecumenical_council_doctrine_desire_core_value = {
 		# Tolerated and Lawful Polygamy: every hp_spouse_cap variant and the Islamic one share one desire value.
 		# Ashtabharya has no entry: the council doesn't debate it.
 		doctrine:doctrine_polygamy_tolerated = { add = calyver_ec_polygamy_tolerated_desire_value }
-		doctrine:doctrine_polygamy_tolerated_25 = { add = calyver_ec_polygamy_tolerated_desire_value }
-		doctrine:doctrine_polygamy_tolerated_50 = { add = calyver_ec_polygamy_tolerated_desire_value }
-		doctrine:doctrine_polygamy_tolerated_100 = { add = calyver_ec_polygamy_tolerated_desire_value }
+		doctrine:doctrine_polygamy_tolerated_250 = { add = calyver_ec_polygamy_tolerated_desire_value }
+		doctrine:doctrine_polygamy_tolerated_500 = { add = calyver_ec_polygamy_tolerated_desire_value }
+		doctrine:doctrine_polygamy_tolerated_999 = { add = calyver_ec_polygamy_tolerated_desire_value }
 		doctrine:doctrine_polygamy_tolerated_islam = { add = calyver_ec_polygamy_tolerated_desire_value }
 		doctrine:doctrine_polygamy_lawful = { add = calyver_ec_polygamy_lawful_desire_value }
-		doctrine:doctrine_polygamy_lawful_25 = { add = calyver_ec_polygamy_lawful_desire_value }
-		doctrine:doctrine_polygamy_lawful_50 = { add = calyver_ec_polygamy_lawful_desire_value }
-		doctrine:doctrine_polygamy_lawful_100 = { add = calyver_ec_polygamy_lawful_desire_value }
+		doctrine:doctrine_polygamy_lawful_250 = { add = calyver_ec_polygamy_lawful_desire_value }
+		doctrine:doctrine_polygamy_lawful_500 = { add = calyver_ec_polygamy_lawful_desire_value }
+		doctrine:doctrine_polygamy_lawful_999 = { add = calyver_ec_polygamy_lawful_desire_value }
 		doctrine:doctrine_polygamy_lawful_islam = { add = calyver_ec_polygamy_lawful_desire_value }
 		doctrine:doctrine_concubines_0 = {
 			# A chaste ruler without concubines is happy to see concubinage gone.
@@ -2612,16 +2612,16 @@ activity_doctrine_pick_score = {
 				doctrine:doctrine_polygamy_tolerated_islam = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_100 }
-				doctrine:doctrine_polygamy_tolerated_100 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_999 }
+				doctrine:doctrine_polygamy_tolerated_999 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_50 }
-				doctrine:doctrine_polygamy_tolerated_50 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_500 }
+				doctrine:doctrine_polygamy_tolerated_500 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_25 }
-				doctrine:doctrine_polygamy_tolerated_25 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_250 }
+				doctrine:doctrine_polygamy_tolerated_250 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else = {
 				doctrine:doctrine_polygamy_tolerated = { save_temporary_scope_as = ec_desire_target }
@@ -2632,16 +2632,16 @@ activity_doctrine_pick_score = {
 				doctrine:doctrine_polygamy_lawful_islam = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_100 }
-				doctrine:doctrine_polygamy_lawful_100 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_999 }
+				doctrine:doctrine_polygamy_lawful_999 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_50 }
-				doctrine:doctrine_polygamy_lawful_50 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_500 }
+				doctrine:doctrine_polygamy_lawful_500 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_25 }
-				doctrine:doctrine_polygamy_lawful_25 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_250 }
+				doctrine:doctrine_polygamy_lawful_250 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else = {
 				doctrine:doctrine_polygamy_lawful = { save_temporary_scope_as = ec_desire_target }
@@ -2659,16 +2659,16 @@ activity_doctrine_pick_score = {
 					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated }
 				}
 				AND = {
-					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_25
-					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_25 }
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_250
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_250 }
 				}
 				AND = {
-					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_50
-					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_50 }
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_500
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_500 }
 				}
 				AND = {
-					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_100
-					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_100 }
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_999
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_tolerated_999 }
 				}
 				AND = {
 					scope:ec_pick_candidate = doctrine:doctrine_polygamy_tolerated_islam
@@ -2686,16 +2686,16 @@ activity_doctrine_pick_score = {
 				doctrine:doctrine_polygamy_lawful_islam = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_100 }
-				doctrine:doctrine_polygamy_lawful_100 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_999 }
+				doctrine:doctrine_polygamy_lawful_999 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_50 }
-				doctrine:doctrine_polygamy_lawful_50 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_500 }
+				doctrine:doctrine_polygamy_lawful_500 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_25 }
-				doctrine:doctrine_polygamy_lawful_25 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_250 }
+				doctrine:doctrine_polygamy_lawful_250 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else = {
 				doctrine:doctrine_polygamy_lawful = { save_temporary_scope_as = ec_desire_target }
@@ -2713,16 +2713,16 @@ activity_doctrine_pick_score = {
 					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful }
 				}
 				AND = {
-					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_25
-					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_25 }
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_250
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_250 }
 				}
 				AND = {
-					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_50
-					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_50 }
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_500
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_500 }
 				}
 				AND = {
-					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_100
-					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_100 }
+					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_999
+					faith.main_rite = { rite_has_doctrine = doctrine_polygamy_lawful_999 }
 				}
 				AND = {
 					scope:ec_pick_candidate = doctrine:doctrine_polygamy_lawful_islam
@@ -2740,16 +2740,16 @@ activity_doctrine_pick_score = {
 				doctrine:doctrine_polygamy_tolerated_islam = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_100 }
-				doctrine:doctrine_polygamy_tolerated_100 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_999 }
+				doctrine:doctrine_polygamy_tolerated_999 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_50 }
-				doctrine:doctrine_polygamy_tolerated_50 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_500 }
+				doctrine:doctrine_polygamy_tolerated_500 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else_if = {
-				limit = { has_game_rule = hp_spouse_cap_25 }
-				doctrine:doctrine_polygamy_tolerated_25 = { save_temporary_scope_as = ec_desire_target }
+				limit = { has_game_rule = hp_spouse_cap_250 }
+				doctrine:doctrine_polygamy_tolerated_250 = { save_temporary_scope_as = ec_desire_target }
 			}
 			else = {
 				doctrine:doctrine_polygamy_tolerated = { save_temporary_scope_as = ec_desire_target }

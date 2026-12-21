@@ -6,18 +6,12 @@ calyver_rite_should_have_dharmashastra_trigger = {
 	NOT = { this = rite:kalikula_shaktism }
 }
 
-# Root = a rite. It holds the Dharmashastra variant it should: Krishnaism its own, other Hindu rites the plain one.
+# Root = a rite. It holds the Dharmashastra (not the retired Krishnaism variant).
 calyver_rite_has_right_dharmashastra_trigger = {
-	trigger_if = {
-		limit = { this = rite:krishnaism }
-		rite_has_doctrine = hp_special_doctrine_dharmashastra_krishnaism
-	}
-	trigger_else = {
-		rite_has_doctrine = hp_special_doctrine_dharmashastra
-	}
+	rite_has_doctrine = hp_special_doctrine_dharmashastra
 }
 
-# Root = a rite. It holds either Dharmashastra variant.
+# Root = a rite. It holds either Dharmashastra variant (the retired Krishnaism one in an older save).
 calyver_rite_has_dharmashastra_trigger = {
 	OR = {
 		rite_has_doctrine = hp_special_doctrine_dharmashastra
@@ -38,10 +32,4 @@ calyver_dharmashastra_marriage_allowed_trigger = {
 			is_lowborn = no
 		}
 	}
-}
-
-# Root = a ruler. Dharmashastra spares them vanilla's Too Few Spouses piety penalty once they have a spouse.
-calyver_dharmashastra_spouses_enough_trigger = {
-	rite ?= { rite_has_parameter = hp_dharmashastra_one_spouse_enough }
-	any_spouse = { count >= 1 }
 }

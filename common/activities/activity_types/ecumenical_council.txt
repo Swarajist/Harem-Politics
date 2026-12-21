@@ -572,14 +572,14 @@ activity_ecumenical_council = {
 							OR = {
 								scope:ec_debate_topic_3 = doctrine:doctrine_monogamy
 								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_tolerated
-								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_tolerated_25
-								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_tolerated_50
-								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_tolerated_100
+								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_tolerated_250
+								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_tolerated_500
+								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_tolerated_999
 								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_tolerated_islam
 								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_lawful
-								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_lawful_25
-								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_lawful_50
-								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_lawful_100
+								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_lawful_250
+								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_lawful_500
+								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_lawful_999
 								scope:ec_debate_topic_3 = doctrine:doctrine_polygamy_lawful_islam
 							}
 						}

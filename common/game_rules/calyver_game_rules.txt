@@ -232,19 +232,51 @@ hp_concubine_cap = {
 	}
 }
 # How far Tolerated and Lawful Polygamy can technically go: neither caps spouses by number; this only bounds it (the
-# doctrine variant of each cap, calyver_rite_polygamy_setting_effect). An Islamic faith keeps four, Ashtabharya eight.
+# doctrine variant of each cap, calyver_rite_polygamy_setting_effect). An Islamic faith keeps four.
 hp_spouse_cap = {
 	categories = {
 		harem_politics faith tweaks difficulty
 	}
 
-	default = hp_spouse_cap_10
-	hp_spouse_cap_10 = {
-	}
-	hp_spouse_cap_25 = {
-	}
-	hp_spouse_cap_50 = {
-	}
+	default = hp_spouse_cap_100
 	hp_spouse_cap_100 = {
+	}
+	hp_spouse_cap_250 = {
+	}
+	hp_spouse_cap_500 = {
+	}
+	hp_spouse_cap_999 = {
+	}
+}
+# How many concubines and spouses AI rulers seek (hp_desired_concubines_value, hp_desired_spouses_value): Low halves the
+# default wants, High adds half again, Enormous doubles them. The faith's caps still bind.
+hp_ai_concubines = {
+	categories = {
+		harem_politics difficulty
+	}
+
+	default = hp_ai_concubines_default
+	hp_ai_concubines_low = {
+	}
+	hp_ai_concubines_default = {
+	}
+	hp_ai_concubines_high = {
+	}
+	hp_ai_concubines_enormous = {
+	}
+}
+hp_ai_spouses = {
+	categories = {
+		harem_politics difficulty
+	}
+
+	default = hp_ai_spouses_default
+	hp_ai_spouses_low = {
+	}
+	hp_ai_spouses_default = {
+	}
+	hp_ai_spouses_high = {
+	}
+	hp_ai_spouses_enormous = {
 	}
 }
