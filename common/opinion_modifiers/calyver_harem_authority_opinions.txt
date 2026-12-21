@@ -26,3 +26,16 @@ hp_auth_slighted_opinion = {
 	years = 5
 	stacking = no
 }
+# Set aside as Head of the Harem for a wife of the overlord's blood (hp_head_seat.0001)
+hp_head_displaced_opinion = {
+	opinion = -25
+	decaying = yes
+	years = 10
+}
+# The overlord: his daughter or sister was let be passed over as Head of the Harem (hp_head_seat.0001); lifted if she
+# comes to head it (hp_overlord_kin_slight_check_effect)
+hp_overlord_kin_slighted_opinion = {
+	opinion = -50
+	decaying = yes
+	years = 25
+}

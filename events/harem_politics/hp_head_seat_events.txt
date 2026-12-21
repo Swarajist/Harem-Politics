@@ -1,0 +1,117 @@
+﻿namespace = hp_head_seat
+
+# Harem Politics: a wife of the overlord's blood (his daughter or sister, hp_overlord_kin_trigger) lives in the harem
+# but does not head it, and word has reached him. From the harem's random events (harem_random_event_effect); not again
+# for five years. The keeper raises her, and the seat is settled on her for five years; or he lets the Head stand, and
+# the overlord holds it against him until she heads the harem.
+hp_head_seat.0001 = {
+	type = character_event
+	title = hp_head_seat.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hp_kin_wife = { is_child_of = scope:hp_overlord } }
+				desc = hp_head_seat.0001.desc_daughter
+			}
+			desc = hp_head_seat.0001.desc_sister
+		}
+		desc = hp_head_seat.0001.desc
+	}
+	theme = family
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = scope:hp_kin_wife
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:hp_cur_head
+		animation = worry
+	}
+	lower_right_portrait = scope:hp_overlord
+
+	trigger = {
+		hp_overlord_kin_slight_trigger = yes
+	}
+
+	immediate = {
+		add_character_flag = {
+			flag = hp_overlord_kin_event_cooldown
+			years = 5
+		}
+		liege = { save_scope_as = hp_overlord }
+		var:hp_harem_head = { save_scope_as = hp_cur_head }
+		random_spouse = {
+			limit = {
+				is_courtier_of = root
+				NOT = { this = root.var:hp_harem_head }
+				hp_overlord_kin_trigger = { KEEPER = root }
+				is_active_harem_member_trigger = { LIEGE = root }
+			}
+			save_scope_as = hp_kin_wife
+		}
+	}
+
+	# She shall head the harem: the Head is set aside, and loses what she had with you
+	option = {
+		name = hp_head_seat.0001.a
+		set_variable = {
+			name = hp_head_seat
+			value = scope:hp_kin_wife
+		}
+		set_variable = {
+			name = hp_harem_head
+			value = scope:hp_kin_wife
+		}
+		set_variable = {
+			name = hp_head_seat_locked
+			value = 1
+			years = 5
+		}
+		custom_tooltip = hp_head_seat.0001.a.tt
+		scope:hp_cur_head = {
+			add_opinion = {
+				target = root
+				modifier = hp_head_displaced_opinion
+			}
+			if = {
+				limit = { has_relation_soulmate = root }
+				remove_relation_soulmate = root
+			}
+			else_if = {
+				limit = { has_relation_lover = root }
+				remove_relation_lover = root
+			}
+			else = {
+				set_relation_grudge = {
+					target = root
+					reason = hp_grudge_displaced_head
+				}
+			}
+		}
+		hp_overlord_kin_slight_clear_effect = yes
+	}
+
+	# The Head keeps her seat: the overlord takes it ill
+	option = {
+		name = hp_head_seat.0001.b
+		scope:hp_overlord = {
+			add_opinion = {
+				target = root
+				modifier = hp_overlord_kin_slighted_opinion
+			}
+			set_relation_grudge = {
+				target = root
+				reason = hp_grudge_kin_slighted
+			}
+		}
+		set_variable = {
+			name = hp_overlord_slighted_kin
+			value = scope:hp_kin_wife
+		}
+		set_variable = {
+			name = hp_overlord_slighted_by
+			value = scope:hp_overlord
+		}
+		custom_tooltip = hp_head_seat.0001.b.tt
+	}
+}

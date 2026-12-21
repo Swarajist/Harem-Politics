@@ -3122,6 +3122,17 @@ types harem_types {
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/designate_favorite.dds" }
 					}
+					# Shower with Gifts (greyed out when you can't afford even modest ones)
+					hp_harem_action = {
+						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), Character.IsPlayerInteractionShown( 'hp_shower_with_gifts_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'hp_shower_with_gifts_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'hp_shower_with_gifts_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'hp_shower_with_gifts_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_gold.dds" }
+					}
 					widget = { size = { 4 0 } }
 					# Promote (concubines): marry them yourself; greyed out at your spouse limit
 					hp_harem_action = {
@@ -3233,18 +3244,6 @@ types harem_types {
 							tooltip = "HP_HAREM_ALREADY_LOVERS_TT"
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/icon_scheme_romance.dds" }
-					}
-					widget = { size = { 4 0 } }
-					# Imprison
-					hp_harem_action = {
-						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), Character.IsPlayerInteractionShown( 'imprison_interaction' ) )]"
-						blockoverride "action_click"
-						{
-							onclick = "[Character.OpenPlayerInteraction( 'imprison_interaction' )]"
-							enabled = "[Character.IsPlayerInteractionValid( 'imprison_interaction' )]"
-							tooltip = "[Character.GetPlayerInteractionTooltip( 'imprison_interaction' )]"
-						}
-						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/prison.dds" }
 					}
 					# Before adulthood: their education focus (as the character window draws it; greyed out while the
 					# harem holds it), and a guardian (none to choose for a child the harem educates)
@@ -3448,6 +3447,12 @@ types harem_types {
 					layoutpolicy_horizontal = expanding
 					text = "HP_HAREM_CHILD_PARENT"
 					default_format = "#low"
+					max_width = 300
+				}
+				text_single = {
+					visible = "[GetScriptedGui( 'hp_harem_sex_child' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					text = "HP_HAREM_CHILD_HH"
 					max_width = 300
 				}
 				expand = {}

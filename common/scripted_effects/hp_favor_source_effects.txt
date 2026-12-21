@@ -562,8 +562,10 @@ hp_favor_player_update_effect = {
 		remove_variable = hp_fav_reg_avg
 	}
 
-	# 4. Whether anyone takes the Head's seat, on the favor and standing just paid
+	# 4. Whether anyone takes the Head's seat, on the favor and standing just paid; the overlord's grievance lifts if
+	# the kinswoman he took up heads it now
 	hp_head_contest_effect = yes
+	hp_overlord_kin_slight_check_effect = yes
 }
 
 # Root = anything. Sets variable NAME to 0.

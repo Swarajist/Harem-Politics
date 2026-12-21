@@ -87,3 +87,6 @@
  hp_kin_kept_poorly_opinion: "Kept poorly in the household"
  hp_kin_kept_well_opinion: "Kept in comfort in the household"
  hp_neglect_bitter_opinion: "Raised above me while I was neglected"
+ hp_summon_pregnant_tt: "[recipient.GetFirstNameNoTooltip] is with child"
+ hp_summon_indisposed_tt: "[recipient.GetFirstNameNoTooltip] is ill or wounded"
+ hp_summon_away_tt: "[recipient.GetFirstNameNoTooltip] is not where you are"

@@ -1,24 +1,11 @@
 ﻿## Harem Politics: taking the Head of the Harem's seat (hp_head_contest_effect) ##
 
 # Root = the keeper, scope:harem_liege. The seat can change hands: a player's harem, unless rank decides it outright
-# (the Four Consorts), or a wife of the overlord's family holds it by his prerogative.
+# (the Four Consorts) or he settled it himself in the last five years (hp_head_seat_locked, from hp_head_seat.0001).
 hp_head_contest_applies_trigger = {
 	is_ai = no
 	can_have_four_consorts_trigger = no
-	NOT = {
-		top_liege ?= { NOT = { this = scope:harem_liege } }
-		any_spouse = {
-			any_close_family_member = { this = scope:harem_liege.top_liege }
-		}
-	}
-	NOT = {
-		liege ?= { NOT = { this = scope:harem_liege } }
-		has_settled_harem_trigger = yes
-		NOT = { government_has_mechanic = administrative }
-		any_spouse = {
-			any_close_family_member = { this = scope:harem_liege.liege }
-		}
-	}
+	NOT = { has_variable = hp_head_seat_locked }
 }
 
 # Root = a member of LIEGE's harem. She may take the Head's seat: grown, free, not the Harem Keeper, and a consort or
@@ -31,5 +18,33 @@ hp_head_challenger_trigger = {
 	OR = {
 		is_consort_of = $LIEGE$
 		has_variable = hp_kept_earned
+	}
+}
+# Root = a character. A daughter or sister (full or half) of KEEPER's liege
+hp_overlord_kin_trigger = {
+	OR = {
+		is_child_of = $KEEPER$.liege
+		is_sibling_of = $KEEPER$.liege
+	}
+}
+
+# Root = a player's ruler with a liege. A wife of his liege's blood (hp_overlord_kin_trigger) lives in the harem but does
+# not head it, and whoever does is no such kin; not within five years of the last time (hp_head_seat.0001)
+hp_overlord_kin_slight_trigger = {
+	is_ai = no
+	can_have_four_consorts_trigger = no
+	NOT = { has_character_flag = hp_overlord_kin_event_cooldown }
+	exists = liege
+	NOT = { liege = this }
+	exists = var:hp_harem_head
+	var:hp_harem_head = {
+		is_alive = yes
+		NOT = { hp_overlord_kin_trigger = { KEEPER = root } }
+	}
+	any_spouse = {
+		is_courtier_of = root
+		NOT = { this = root.var:hp_harem_head }
+		hp_overlord_kin_trigger = { KEEPER = root }
+		is_active_harem_member_trigger = { LIEGE = root }
 	}
 }

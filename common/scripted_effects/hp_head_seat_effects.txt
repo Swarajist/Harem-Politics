@@ -108,3 +108,59 @@ hp_head_contest_effect = {
 		remove_variable = hp_head_seat
 	}
 }
+# Root = a player's ruler, after the seat is settled at the favor update. The overlord's kinswoman he let be passed over
+# (hp_head_seat.0001) heads the harem after all: the overlord lets it go (hp_overlord_kin_slighted_opinion is lifted).
+# Once she is gone from the harem nothing is kept; his opinion fades on its own.
+hp_overlord_kin_slight_check_effect = {
+	if = {
+		limit = { has_variable = hp_overlord_slighted_kin }
+		if = {
+			limit = {
+				var:hp_overlord_slighted_kin = {
+					OR = {
+						is_alive = no
+						NOT = { is_spouse_of = root }
+					}
+				}
+			}
+			remove_variable = hp_overlord_slighted_kin
+			if = {
+				limit = { has_variable = hp_overlord_slighted_by }
+				remove_variable = hp_overlord_slighted_by
+			}
+		}
+		else_if = {
+			limit = {
+				exists = var:hp_harem_head
+				var:hp_overlord_slighted_kin = { this = root.var:hp_harem_head }
+			}
+			hp_overlord_kin_slight_clear_effect = yes
+		}
+	}
+}
+
+# Root = the keeper. Lifts the overlord's grievance over a passed-over kinswoman, if he holds one.
+hp_overlord_kin_slight_clear_effect = {
+	if = {
+		limit = { has_variable = hp_overlord_slighted_by }
+		var:hp_overlord_slighted_by = {
+			if = {
+				limit = {
+					has_opinion_modifier = {
+						modifier = hp_overlord_kin_slighted_opinion
+						target = root
+					}
+				}
+				remove_opinion = {
+					modifier = hp_overlord_kin_slighted_opinion
+					target = root
+				}
+			}
+		}
+		remove_variable = hp_overlord_slighted_by
+	}
+	if = {
+		limit = { has_variable = hp_overlord_slighted_kin }
+		remove_variable = hp_overlord_slighted_kin
+	}
+}

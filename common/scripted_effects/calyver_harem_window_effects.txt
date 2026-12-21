@@ -2474,6 +2474,15 @@ harem_random_event_effect = {
 						days = { 5 14 }
 					}
 				}
+				20 = { # A wife of the overlord's blood does not head the harem
+					trigger = {
+						hp_overlord_kin_slight_trigger = yes
+					}
+					trigger_event = {
+						id = hp_head_seat.0001
+						days = { 5 14 }
+					}
+				}
 				1 = { # Fallback event
 					trigger = {
 						NOT = {

@@ -378,3 +378,35 @@ hp_harem_care_has_kin_parent = {
 		var:hp_harem_rel_parent ?= { has_variable = hp_kept_earned }
 	}
 }
+# Root = a grown child of scope:liege. Of the harem's sex: may live in the household while unmarried (Adults tab)
+hp_harem_sex_child = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		hp_harem_sex_trigger = { LIEGE = scope:liege }
+	}
+}
+# Root = as above. Lives in the household (hp_household_member_trigger), at the keeper's court
+hp_harem_child_in_household = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		is_courtier_of = scope:liege
+		hp_household_member_trigger = { LIEGE = scope:liege }
+	}
+}
+hp_harem_child_hh_married = {
+	scope = character
+	is_shown = { is_married = yes }
+}
+hp_harem_child_hh_concubine = {
+	scope = character
+	is_shown = { is_concubine = yes }
+}
+hp_harem_child_hh_away = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		NOT = { is_courtier_of = scope:liege }
+	}
+}

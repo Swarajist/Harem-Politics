@@ -852,6 +852,27 @@ Nothing can select it today; every table that depends on spending already has it
   (renamed from Children), Family. A triangle at each header's right folds its section (UI state:
   `hp_hh_fold_consorts`, `_kids`, `_family`); rows of the Young Children carry `hp_harem_hh_kid`.
 
+## 22f. General harem rules; the overlord's kin; row buttons (2026-12-21)
+
+- **General first, Islamic flavour later:** the rules first written for Islamic realms now apply to every harem realm
+  except the Four Consorts (Chinese system) and the seniority realms (dishu, mystical ancestors, ancestor-worship rites),
+  which keep the author's rules. Kin are harem members (`is_active_harem_member_trigger`) and the custom order is
+  Mother > Grandmother > Aunts > Elder Sisters > Primary Spouse > Secondary Spouses > Younger Sisters > Daughters.
+  Aunts and sisters are no longer Islam-only in `is_eligible_harem_member_trigger`; a faith with no dominant gender
+  takes kin of the harem's sex.
+- **Daughters:** an unmarried grown daughter is a harem member: Head by custom only as the last fallback, but she can
+  take the seat through the contest (50 over a consort), and a consort needs 200 to push her out, as for any kin.
+- **The overlord's kin:** a wife of the overlord's family no longer keeps the seat out of the contest (custom still
+  names her first). `hp_head_seat.0001` "A Matter of Precedence", in the harem's random events (weight 20), fires when a
+  wife who is the liege's daughter or sister (full or half) lives in the harem but doesn't head it, and the Head is no
+  such kin; once in 5 years. Raise her: the seat is hers and fixed for 5 years (`hp_head_seat_locked`); the old Head
+  -25 opinion (decays over 10 years) and loses her lover or soulmate tie with him, or takes a grudge if she had neither.
+  Keep the Head: the liege -50 (decays over 25 years) and a grudge; the opinion is lifted if the kinswoman heads the
+  harem later (`hp_overlord_kin_slight_check_effect`).
+- **Row buttons:** Summon to Chambers stays shown and greys out (pregnant, ill or wounded, not with you); Imprison is
+  gone; Shower with Gifts sits beside Boost Favor. The Adults tab says whether a grown child of the harem's sex lives
+  in the household, and if not why (married, a concubine, at another court).
+
 ---
 
 ## 23. Implementation notes

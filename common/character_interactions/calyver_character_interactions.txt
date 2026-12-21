@@ -1184,16 +1184,32 @@ summon_to_chambers_interaction = {
 			is_consort_of = scope:puppet_or_actor
 			is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:puppet_or_actor }
 			is_imprisoned = no
-			NOR = {
-				has_trait = pregnant
-				has_any_illness = yes
-				has_any_debilitating_illness = yes
-				has_wounds_trigger =  yes
-			}
-			location ?= scope:puppet_or_actor.location
 		}
 	}
 	is_valid_showing_failures_only = {
+		# She can't come to you while with child, ill, wounded or away (shown greyed out, not hidden)
+		custom_tooltip = {
+			text = hp_summon_pregnant_tt
+			scope:recipient = {
+				NOT = { has_trait = pregnant }
+			}
+		}
+		custom_tooltip = {
+			text = hp_summon_indisposed_tt
+			scope:recipient = {
+				NOR = {
+					has_any_illness = yes
+					has_any_debilitating_illness = yes
+					has_wounds_trigger = yes
+				}
+			}
+		}
+		custom_tooltip = {
+			text = hp_summon_away_tt
+			scope:recipient = {
+				location ?= scope:puppet_or_actor.location
+			}
+		}
 		scope:puppet_or_actor = {
 			is_available = yes
 			is_physically_able = yes
