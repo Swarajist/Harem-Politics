@@ -298,6 +298,7 @@ calyver_update_harem_list_effect = {
 			}
 		}
 	}
+	hp_officer_tasks_note_head_effect = yes
 	# Authority in the harem: the seats as they are now (the bar in the banner)
 	if = {
 		limit = { calyver_harem_authority_active_trigger = yes }

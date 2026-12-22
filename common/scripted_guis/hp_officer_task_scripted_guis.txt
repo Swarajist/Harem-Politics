@@ -1,0 +1,152 @@
+﻿## Harem Politics: the officers' options in the Harem window's banner (hp_officer_task_effects.txt) ##
+# Shown = chosen, so the button is lit. A chosen task can always be set down, whatever it lacks
+
+hp_head_task_decorum = {
+	scope = character
+	is_shown = { var:hp_head_task ?= flag:decorum }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = { var:hp_head_task ?= flag:decorum }
+			}
+			hp_head_task_ready_trigger = { LEVEL = 0 }
+		}
+	}
+	effect = {
+		hp_head_task_pick_effect = { TASK = decorum }
+	}
+}
+
+hp_head_task_wellness = {
+	scope = character
+	is_shown = { var:hp_head_task ?= flag:wellness }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = { var:hp_head_task ?= flag:wellness }
+			}
+			hp_head_task_ready_trigger = { LEVEL = 1 }
+		}
+	}
+	effect = {
+		hp_head_task_pick_effect = { TASK = wellness }
+	}
+}
+
+hp_head_task_beauties = {
+	scope = character
+	is_shown = { var:hp_head_task ?= flag:beauties }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = { var:hp_head_task ?= flag:beauties }
+			}
+			hp_head_task_ready_trigger = { LEVEL = 2 }
+		}
+	}
+	effect = {
+		hp_head_task_pick_effect = { TASK = beauties }
+	}
+}
+
+hp_head_task_grace = {
+	scope = character
+	is_shown = { var:hp_head_task ?= flag:grace }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = { var:hp_head_task ?= flag:grace }
+			}
+			hp_head_task_ready_trigger = { LEVEL = 3 }
+		}
+	}
+	effect = {
+		hp_head_task_pick_effect = { TASK = grace }
+	}
+}
+
+hp_head_task_teach = {
+	scope = character
+	is_shown = { var:hp_head_task ?= flag:teach }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = { var:hp_head_task ?= flag:teach }
+			}
+			hp_head_task_ready_trigger = { LEVEL = 4 }
+		}
+	}
+	effect = {
+		hp_head_task_pick_effect = { TASK = teach }
+	}
+}
+
+hp_keeper_task_ear = {
+	scope = character
+	is_shown = { var:hp_keeper_task ?= flag:ear }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = { var:hp_keeper_task ?= flag:ear }
+			}
+			hp_keeper_task_ready_trigger = { LEVEL = 1 }
+		}
+	}
+	effect = {
+		hp_keeper_task_pick_effect = { TASK = ear }
+	}
+}
+
+hp_keeper_task_guard = {
+	scope = character
+	is_shown = { var:hp_keeper_task ?= flag:guard }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = { var:hp_keeper_task ?= flag:guard }
+			}
+			hp_keeper_task_ready_trigger = { LEVEL = 2 }
+		}
+	}
+	effect = {
+		hp_keeper_task_pick_effect = { TASK = guard }
+	}
+}
+
+hp_keeper_task_flatter = {
+	scope = character
+	is_shown = { var:hp_keeper_task ?= flag:flatter }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = { var:hp_keeper_task ?= flag:flatter }
+			}
+			hp_keeper_task_ready_trigger = { LEVEL = 3 }
+		}
+	}
+	effect = {
+		hp_keeper_task_pick_effect = { TASK = flatter }
+	}
+}
+
+hp_keeper_task_endow = {
+	scope = character
+	is_shown = { var:hp_keeper_task ?= flag:endow }
+	is_valid = {
+		trigger_if = {
+			limit = {
+				NOT = { var:hp_keeper_task ?= flag:endow }
+			}
+			hp_keeper_task_ready_trigger = { LEVEL = 4 }
+		}
+	}
+	effect = {
+		hp_keeper_task_pick_effect = { TASK = endow }
+	}
+}
+
+# Harem Splendor is measured for the player: its widget in the Harem window
+hp_harem_splendor_shown = {
+	scope = character
+	is_shown = { hp_splendor_applies_trigger = yes }
+}

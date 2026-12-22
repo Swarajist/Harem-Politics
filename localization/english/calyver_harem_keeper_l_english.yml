@@ -28,7 +28,6 @@
  HP_HAREM_EXPAND_RANK_TT: "Expand"
  HP_HAREM_EXPAND_RANK_FEW_TT: "Expand\n#weak With more than four, the Head of the Harem counted#!"
  HP_HAREM_COLLAPSE_RANK_TT: "Collapse"
- HP_HAREM_DUMMY_TT: "#weak Not yet in use#!"
  HP_HAREM_KEEPER_TASK_COST_DESC: "The household's keep"
  hp_harem_spending_locked_tt: "Household spending was changed less than a year ago: #V [GetPlayer.MakeScope.Var('hp_harem_spending_lock_months').GetValue|0]#! more months"
 
@@ -48,5 +47,8 @@
  hp_harem_keeper_task_spending_medium_desc: "#T Household Spending#!\nThe household is kept well. Somewhat more [Concept('consort_favor','favor')|E] than at Low, for twice the cost."
  hp_harem_keeper_task_spending_medium.tt: "Household spending becomes #high Medium#!: more [Concept('consort_favor','favor')|E] is shared out."
  hp_harem_keeper_task_spending_high: "High"
- hp_harem_keeper_task_spending_high_desc: "#T Household Spending#!\nThe household is kept lavishly. A little more [Concept('consort_favor','favor')|E] than at Medium, for twice the cost again."
- hp_harem_keeper_task_spending_high.tt: "Household spending becomes #high High#!: the most [Concept('consort_favor','favor')|E] is shared out."
+ hp_harem_keeper_task_spending_high_desc: "#T Household Spending#!\nThe household is kept richly. A little more [Concept('consort_favor','favor')|E] than at Medium, for twice the cost again."
+ hp_harem_keeper_task_spending_high.tt: "Household spending becomes #high High#!: much more [Concept('consort_favor','favor')|E] is shared out."
+ hp_harem_keeper_task_spending_lavish: "Lavish"
+ hp_harem_keeper_task_spending_lavish_desc: "#T Household Spending#!\nNothing is spared. A little more [Concept('consort_favor','favor')|E] than at High, for twice the cost once more, and the harem's own part of Baseline [harem_splendor|E] is half as large again as at Low."
+ hp_harem_keeper_task_spending_lavish.tt: "Household spending becomes #high Lavish#!: the most [Concept('consort_favor','favor')|E] is shared out."

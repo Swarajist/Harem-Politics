@@ -1,0 +1,128 @@
+﻿## Harem Politics: the decisions Harem Splendor opens (spec section 22k). Players only: the AI's harems have no Splendor ##
+
+# Level 3: a fete in the harem, every five years; what it is for is chosen in hp_splendor.0002
+hp_harem_fete_decision = {
+	title = hp_harem_fete_decision
+	desc = hp_harem_fete_decision_desc
+	selection_tooltip = hp_harem_fete_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_social.dds"
+	}
+	sort_order = 121
+	cooldown = { years = 5 }
+	confirm_text = hp_harem_fete_decision_confirm
+	ai_check_interval = 0
+
+	is_shown = {
+		is_ai = no
+		hp_splendor_applies_trigger = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = hp_officer_task_needs_level_3_tt
+			hp_splendor_level >= 3
+		}
+		custom_tooltip = {
+			text = hp_harem_fete_needs_consort_tt
+			any_consort = { is_alive = yes }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		custom_tooltip = {
+			text = mourning_bride_show
+			NOT = { has_character_modifier = mourner_modifier }
+		}
+	}
+
+	# A quarter less with a Master of Entertainments
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = { has_treasury = no }
+				add = medium_gold_value
+			}
+			if = {
+				limit = { employs_court_position = hp_entertainments_court_position }
+				multiply = 0.75
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = { has_treasury = yes }
+				add = medium_treasury_value
+			}
+			if = {
+				limit = { employs_court_position = hp_entertainments_court_position }
+				multiply = 0.75
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = hp_harem_fete_decision_effect_tt
+		trigger_event = hp_splendor.0002
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Level 7: a work of art made in the harem, once in a ruler's life
+hp_harem_masterpiece_decision = {
+	title = hp_harem_masterpiece_decision
+	desc = hp_harem_masterpiece_decision_desc
+	selection_tooltip = hp_harem_masterpiece_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_smith.dds"
+	}
+	sort_order = 121
+	confirm_text = hp_harem_masterpiece_decision_confirm
+	ai_check_interval = 0
+
+	is_shown = {
+		is_ai = no
+		hp_splendor_applies_trigger = yes
+		NOT = { has_character_flag = hp_harem_masterpiece_made }
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = hp_officer_task_needs_level_7_tt
+			hp_splendor_level >= 7
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = { has_treasury = no }
+				add = major_gold_value
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = { has_treasury = yes }
+				add = major_treasury_value
+			}
+		}
+	}
+
+	effect = {
+		add_character_flag = hp_harem_masterpiece_made
+		hp_harem_masterpiece_effect = yes
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

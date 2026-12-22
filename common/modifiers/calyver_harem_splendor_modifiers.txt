@@ -1,5 +1,5 @@
 ﻿## Harem Politics: Harem Splendor against what is expected (calyver_harem_splendor_update_effect) ##
-# Only the below_N tiers are applied now; levels above expected open tasks and positions instead.
+# And the rewards of each level reached, whatever is expected (hp_splendor_rewards_N, each with all those below it).
 
 hp_harem_splendor_below_5 = {
 	icon = hp_splendor_negative
@@ -59,4 +59,69 @@ hp_harem_splendor_above_5 = {
 	icon = hp_splendor_positive
 	monthly_prestige = 1
 	court_grandeur_baseline_add = 10
+}
+
+### The rewards of the level itself (quoted in HP_SPLENDOR_GIVES_N) ###
+
+hp_splendor_rewards_1 = {
+	icon = hp_splendor_positive
+	spouse_opinion = 5
+	close_relative_opinion = 5
+}
+
+hp_splendor_rewards_2 = {
+	icon = hp_splendor_positive
+	spouse_opinion = 5
+	close_relative_opinion = 5
+	stress_loss_mult = 0.1
+}
+
+hp_splendor_rewards_3 = {
+	icon = hp_splendor_positive
+	spouse_opinion = 5
+	close_relative_opinion = 5
+	stress_loss_mult = 0.1
+	courtier_opinion = 5
+}
+
+hp_splendor_rewards_4 = {
+	icon = hp_splendor_positive
+	spouse_opinion = 5
+	close_relative_opinion = 5
+	stress_loss_mult = 0.1
+	courtier_opinion = 5
+	independent_ruler_opinion = 5
+}
+
+hp_splendor_rewards_5 = {
+	icon = hp_splendor_positive
+	spouse_opinion = 5
+	close_relative_opinion = 5
+	stress_loss_mult = 0.1
+	courtier_opinion = 5
+	independent_ruler_opinion = 5
+	monthly_dynasty_prestige = 0.15
+}
+
+hp_splendor_rewards_6 = {
+	icon = hp_splendor_positive
+	spouse_opinion = 5
+	close_relative_opinion = 5
+	stress_loss_mult = 0.1
+	courtier_opinion = 5
+	independent_ruler_opinion = 5
+	monthly_dynasty_prestige = 0.15
+	monthly_prestige_gain_mult = 0.05
+}
+
+hp_splendor_rewards_7 = {
+	icon = hp_splendor_positive
+	spouse_opinion = 5
+	close_relative_opinion = 5
+	stress_loss_mult = 0.1
+	courtier_opinion = 5
+	independent_ruler_opinion = 5
+	monthly_dynasty_prestige = 0.3
+	monthly_prestige_gain_mult = 0.05
+	same_faith_opinion = 5
 }

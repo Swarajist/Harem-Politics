@@ -44,7 +44,7 @@ hp_test_favor_report_decision = {
 	ai_check_interval = 0
 }
 
-# Steps household spending one level up, Lavish (the reserved level) included, then back to None
+# Steps household spending one level up, Lavish included, then back to None
 hp_test_cycle_spending_decision = {
 	decision_group_type = debug
 	picture = {

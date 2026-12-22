@@ -535,7 +535,7 @@ hp_favor_player_update_effect = {
 		}
 	}
 
-	# What the pot couldn't place: recorded for the test readout (Splendor no longer takes it)
+	# What the pot couldn't place: it goes to show (hp_spl_surplus_term)
 	set_variable = {
 		name = hp_fav_surplus
 		value = {
@@ -1998,7 +1998,7 @@ hp_favor_clear_player_state_effect = {
 
 # Root = the new player character; scope:previous_player_character the old one (on_player_character_change).
 hp_favor_player_change_effect = {
-	# Splendor: an heir takes up half of what the harem they inherit held
+	# Splendor: an heir takes up what the harem they inherit held, with its endowment, and it does not fall for six months
 	if = {
 		limit = {
 			NOT = { has_variable = hp_splendor_stock }
@@ -2006,12 +2006,22 @@ hp_favor_player_change_effect = {
 		}
 		set_variable = {
 			name = hp_harem_splendor
-			value = {
-				value = scope:previous_player_character.var:hp_harem_splendor
-				multiply = 0.5
-			}
+			value = scope:previous_player_character.var:hp_harem_splendor
 		}
 		set_variable = hp_splendor_stock
+		set_variable = {
+			name = hp_spl_grace
+			days = 180
+		}
+		if = {
+			limit = {
+				scope:previous_player_character = { has_variable = hp_spl_endowment }
+			}
+			set_variable = {
+				name = hp_spl_endowment
+				value = scope:previous_player_character.var:hp_spl_endowment
+			}
+		}
 	}
 	scope:previous_player_character ?= {
 		if = {

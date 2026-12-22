@@ -1,9 +1,20 @@
 ﻿l_english:
  ### Household spending ###
  ### Harem Splendor ###
- HP_HAREM_STAT_SPLENDOR: "Splendor"
- HP_HAREM_STAT_SPLENDOR_VALUE: "[GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|0] ([GetPlayer.Custom('hp_splendor_level_name')])"
- HP_HAREM_STAT_SPLENDOR_TT: "#T Splendor#!\nHow grand your [harem|E] appears. Each month its Splendor drifts #V 10#! toward its Baseline.\n\nBaseline: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline')|0]#!\n$EFFECT_LIST_BULLET$[hp_harem_size_condition|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_harem_term')|+0]#!\n$EFFECT_LIST_BULLET$[hp_splendor_legacy|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_term')|+0]#!\n$EFFECT_LIST_BULLET$Tolerated doctrines: #V [Add_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_tolerated_concubinage'), GetPlayer.MakeScope.ScriptValue('hp_spl_tolerated_polygamy') )|+0]#!\n\nThis month: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+0]#!"
+ hp_splendor_rewards_1: "Harem Splendor: $HP_SPLENDOR_LEVEL_1$"
+ hp_splendor_rewards_1_desc: "What the splendor of this ruler's harem brings them"
+ hp_splendor_rewards_2: "Harem Splendor: $HP_SPLENDOR_LEVEL_2$"
+ hp_splendor_rewards_2_desc: "What the splendor of this ruler's harem brings them"
+ hp_splendor_rewards_3: "Harem Splendor: $HP_SPLENDOR_LEVEL_3$"
+ hp_splendor_rewards_3_desc: "What the splendor of this ruler's harem brings them"
+ hp_splendor_rewards_4: "Harem Splendor: $HP_SPLENDOR_LEVEL_4$"
+ hp_splendor_rewards_4_desc: "What the splendor of this ruler's harem brings them"
+ hp_splendor_rewards_5: "Harem Splendor: $HP_SPLENDOR_LEVEL_5$"
+ hp_splendor_rewards_5_desc: "What the splendor of this ruler's harem brings them"
+ hp_splendor_rewards_6: "Harem Splendor: $HP_SPLENDOR_LEVEL_6$"
+ hp_splendor_rewards_6_desc: "What the splendor of this ruler's harem brings them"
+ hp_splendor_rewards_7: "Harem Splendor: $HP_SPLENDOR_LEVEL_7$"
+ hp_splendor_rewards_7_desc: "What the splendor of this ruler's harem brings them"
  hp_harem_splendor_below_5: "Harem Splendor: 5 Below Expected"
  hp_harem_splendor_below_5_desc: "The harem of this ruler falls short of what their rank and realm lead people to expect"
  hp_harem_splendor_below_4: "Harem Splendor: 4 Below Expected"

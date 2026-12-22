@@ -1,0 +1,7 @@
+﻿## Harem Politics: what Harem Splendor brings (spec section 22k) ##
+
+# Present a Jariya: 30 (40 with the harem's graces), gone in some ten years
+hp_presented_jariya_opinion = {
+	monthly_change = 0.25
+	decaying = yes
+}

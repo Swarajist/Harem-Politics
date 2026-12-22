@@ -1,6 +1,6 @@
 ﻿## Harem Politics: the Harem Keeper, who keeps the household and its purse ##
 # This mod's own office, beside vanilla's Keeper of the Harem (00_celestial_court_positions.txt, left as it is): it has
-# the Keeper's icon and court art, and this mod's events look for it rather than vanilla's. Its four tasks are the
+# the Keeper's icon and court art, and this mod's events look for it rather than vanilla's. Its five tasks are the
 # spending levels (calyver_harem_keeper_tasks.txt): each sets the level and carries the household's cost as its own
 # monthly cost. Without a Keeper spending is None; with one but no task, Low (calyver_household events).
 # Only players have one: the AI's harems are abstracted.

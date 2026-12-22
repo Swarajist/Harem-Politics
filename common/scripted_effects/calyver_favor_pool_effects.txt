@@ -44,6 +44,11 @@ calyver_favor_pool_clear_effect = {
 	remove_variable = hp_harem_splendor_difference
 	clear_variable_list = hp_spl_legacy_kin
 	clear_variable_list = hp_spl_legacy_kin_all
+	clear_variable_list = hp_spl_household_kin
+	clear_variable_list = hp_spl_members
+	remove_variable = hp_spl_endowment
+	remove_variable = hp_spl_grace
+	hp_officer_tasks_clear_effect = yes
 }
 
 # Root = a ruler. Puts household spending at $LEVEL$ (0 None, 1 Low, 2 Medium, 3 High, 4 Lavish). It takes effect at
@@ -207,7 +212,8 @@ calyver_harem_spending_revert_check_effect = {
 	calyver_harem_upkeep_update_effect = yes
 }
 
-# Root = a player ruler. Sets the Harem Splendor modifier from splendor as it stands against what is expected.
+# Root = a player ruler. Sets the Harem Splendor modifiers: splendor as it stands against what is expected, and the
+# rewards of the level itself. None for a ruler no harem is expected of (hp_splendor_applies_trigger).
 calyver_harem_splendor_update_effect = {
 	calyver_harem_splendor_init_effect = yes
 	set_variable = {
@@ -235,9 +241,61 @@ calyver_harem_splendor_update_effect = {
 		limit = { var:hp_harem_splendor_difference = -1 }
 		add_character_modifier = hp_harem_splendor_below_1
 	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 1 }
+		add_character_modifier = hp_harem_splendor_above_1
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 2 }
+		add_character_modifier = hp_harem_splendor_above_2
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 3 }
+		add_character_modifier = hp_harem_splendor_above_3
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 4 }
+		add_character_modifier = hp_harem_splendor_above_4
+	}
+	else_if = {
+		limit = { var:hp_harem_splendor_difference = 5 }
+		add_character_modifier = hp_harem_splendor_above_5
+	}
+	# The level's own rewards, whatever is expected
+	if = {
+		limit = { hp_splendor_applies_trigger = yes }
+		if = {
+			limit = { hp_splendor_level >= 7 }
+			add_character_modifier = hp_splendor_rewards_7
+		}
+		else_if = {
+			limit = { hp_splendor_level >= 6 }
+			add_character_modifier = hp_splendor_rewards_6
+		}
+		else_if = {
+			limit = { hp_splendor_level >= 5 }
+			add_character_modifier = hp_splendor_rewards_5
+		}
+		else_if = {
+			limit = { hp_splendor_level >= 4 }
+			add_character_modifier = hp_splendor_rewards_4
+		}
+		else_if = {
+			limit = { hp_splendor_level >= 3 }
+			add_character_modifier = hp_splendor_rewards_3
+		}
+		else_if = {
+			limit = { hp_splendor_level >= 2 }
+			add_character_modifier = hp_splendor_rewards_2
+		}
+		else_if = {
+			limit = { hp_splendor_level >= 1 }
+			add_character_modifier = hp_splendor_rewards_1
+		}
+	}
 }
 
-# Root = a ruler. Drops the Harem Splendor modifier.
+# Root = a ruler. Drops the Harem Splendor modifiers.
 calyver_harem_splendor_clear_modifiers_effect = {
 	if = {
 		limit = { has_character_modifier = hp_harem_splendor_below_5 }
@@ -278,6 +336,34 @@ calyver_harem_splendor_clear_modifiers_effect = {
 	if = {
 		limit = { has_character_modifier = hp_harem_splendor_above_5 }
 		remove_character_modifier = hp_harem_splendor_above_5
+	}
+	if = {
+		limit = { has_character_modifier = hp_splendor_rewards_1 }
+		remove_character_modifier = hp_splendor_rewards_1
+	}
+	if = {
+		limit = { has_character_modifier = hp_splendor_rewards_2 }
+		remove_character_modifier = hp_splendor_rewards_2
+	}
+	if = {
+		limit = { has_character_modifier = hp_splendor_rewards_3 }
+		remove_character_modifier = hp_splendor_rewards_3
+	}
+	if = {
+		limit = { has_character_modifier = hp_splendor_rewards_4 }
+		remove_character_modifier = hp_splendor_rewards_4
+	}
+	if = {
+		limit = { has_character_modifier = hp_splendor_rewards_5 }
+		remove_character_modifier = hp_splendor_rewards_5
+	}
+	if = {
+		limit = { has_character_modifier = hp_splendor_rewards_6 }
+		remove_character_modifier = hp_splendor_rewards_6
+	}
+	if = {
+		limit = { has_character_modifier = hp_splendor_rewards_7 }
+		remove_character_modifier = hp_splendor_rewards_7
 	}
 }
 
@@ -335,6 +421,7 @@ calyver_household_monthly_effect = {
 	calyver_harem_splendor_drift_effect = yes
 	calyver_harem_upkeep_update_effect = yes
 	calyver_harem_authority_monthly_effect = yes
+	hp_officer_tasks_monthly_effect = yes
 }
 
 # Root = a player ruler. Splendor's monthly drift toward the Baseline (hp_spl_monthly_change), never below 0. The
@@ -373,14 +460,64 @@ calyver_harem_splendor_init_effect = {
 		set_variable = hp_splendor_stock
 	}
 }
-# Scope: a ruler (not root: the Harem window's refresh runs this from interactions, which have none). Gathers the kin
-# who add to the legacy, each once however they are related: var list hp_spl_legacy_kin_all (all of them, read by
-# hp_spl_legacy_term) and hp_spl_legacy_kin (the ten who add most, top first, for the Splendor breakdown in
-# gui/hp_harem_splendor.gui; the rest are folded into one line: hp_spl_legacy_others)
+# Scope: a ruler (not root: the Harem window's refresh runs this from interactions, which have none). Gathers the
+# household's grown relatives (var list hp_spl_household_kin), everyone who brings the harem points, most first
+# (hp_spl_members, the Splendor panel's list), and the kin who add to the legacy, each once however they are related:
+# var list hp_spl_legacy_kin_all (all of them, read by hp_spl_legacy_term) and hp_spl_legacy_kin (the ten who add most,
+# top first, for the Splendor breakdown in gui/hp_harem_splendor.gui; the rest are folded into one line:
+# hp_spl_legacy_others)
 hp_spl_legacy_list_effect = {
 	save_temporary_scope_as = hp_spl_ruler
 	clear_variable_list = hp_spl_legacy_kin_all
 	clear_variable_list = hp_spl_legacy_kin
+	clear_variable_list = hp_spl_household_kin
+	clear_variable_list = hp_spl_members
+	# The household's grown relatives (hp_spl_harem_adults)
+	every_courtier = {
+		limit = {
+			is_adult = yes
+			hp_household_member_trigger = { LIEGE = scope:hp_spl_ruler }
+		}
+		scope:hp_spl_ruler = {
+			add_to_variable_list = {
+				name = hp_spl_household_kin
+				target = prev
+			}
+		}
+		if = {
+			limit = { NOT = { is_in_list = hp_spl_members_tmp } }
+			add_to_temporary_list = hp_spl_members_tmp
+		}
+	}
+	# With the consorts and young children at court, everyone who brings points
+	every_consort = {
+		limit = {
+			is_courtier_of = scope:hp_spl_ruler
+			NOT = { is_in_list = hp_spl_members_tmp }
+		}
+		add_to_temporary_list = hp_spl_members_tmp
+	}
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = scope:hp_spl_ruler
+			NOT = { is_in_list = hp_spl_members_tmp }
+		}
+		add_to_temporary_list = hp_spl_members_tmp
+	}
+	ordered_in_list = {
+		list = hp_spl_members_tmp
+		order_by = hp_spl_member_points
+		max = 200
+		check_range_bounds = no
+		scope:hp_spl_ruler = {
+			add_to_variable_list = {
+				name = hp_spl_members
+				target = prev
+			}
+		}
+	}
 	# Children and grandchildren (a child who is also a grandchild, or a grandchild of two of the children, once)
 	every_child = {
 		limit = { NOT = { is_in_list = hp_spl_kin_tmp } }

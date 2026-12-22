@@ -1,0 +1,211 @@
+﻿## Harem Politics: the Master of Entertainments (spec section 22k) ##
+# From Splendor level 6. Eases the ruler's mind and adds to the court's grandeur; a fete costs a quarter less and brings
+# half as much Splendor again (hp_harem_fete_decision, hp_splendor.0002). Once filled, the post stays if Splendor falls.
+
+hp_entertainments_court_position = {
+	sort_order = 372
+	max_available_positions = 1
+	minimum_rank = duchy
+	skill = diplomacy
+
+	court_position_asset = {
+		trigger = { culture_has_east_asian_heritage_pillar_trigger = yes }
+		animation = guqin_active
+		background = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
+	}
+
+	court_position_asset = {
+		trigger = { culture_has_mena_heritage_pillar_trigger = yes }
+		animation = qanun_active
+		background = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_mena.dds"
+	}
+
+	court_position_asset = {
+		animation = lute_active
+		background = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_western.dds"
+	}
+
+	opinion = {
+		value = regular_court_position_opinion
+	}
+
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	aptitude = {
+		value = 1
+		add = {
+			value = diplomacy
+			multiply = 2.5
+			max = 50
+			desc = court_position_skill_diplomacy
+		}
+		if = {
+			limit = { has_trait = gregarious }
+			add = {
+				value = 30
+				desc = court_position_gregarious_trait
+			}
+		}
+		if = {
+			limit = { has_trait = lifestyle_reveler }
+			add = {
+				value = 15
+				desc = court_position_reveler_1_trait
+			}
+		}
+		if = {
+			limit = { has_trait = lifestyle_poet }
+			add = {
+				value = 10
+				desc = court_position_poet_trait
+			}
+		}
+		if = {
+			limit = { has_trait = shy }
+			add = {
+				value = -10
+				desc = court_position_shy_trait
+			}
+		}
+		if = {
+			limit = { has_trait = incapable }
+			multiply = {
+				value = 0
+				desc = court_position_incapable_trait
+			}
+		}
+		add = court_position_aptitude_low_penalty_value
+		add = general_aptitude_bonus
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	is_shown = {
+		is_ai = no
+		is_adult = yes
+		has_settled_harem_trigger = yes
+		NOT = { has_game_rule = consort_favor_off }
+		OR = {
+			employs_court_position = hp_entertainments_court_position
+			hp_splendor_level >= 6
+		}
+	}
+
+	valid_position = {
+		highest_held_title_tier >= tier_duchy
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			custom_tooltip = {
+				text = none_does_not_have_a_full_time_job
+				trigger_if = {
+					limit = { NOT = { has_court_position = hp_entertainments_court_position } }
+					court_position_does_not_already_have_a_job_trigger = yes
+				}
+			}
+		}
+	}
+
+	revoke_cost = { # root is the liege, no other scopes are passed here!
+		prestige = {
+			value = minor_court_position_prestige_revoke_cost
+		}
+	}
+
+	salary = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = minor_court_position_salary
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = minor_court_position_salary
+			}
+		}
+		prestige = {
+			value = minor_court_position_prestige_salary
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = minor_court_position_salary
+		}
+		prestige = {
+			value = minor_court_position_prestige_salary
+		}
+		round = no
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			stress_loss_mult = 0.02
+			court_grandeur_baseline_add = 1
+		}
+		poor = {
+			stress_loss_mult = 0.04
+			court_grandeur_baseline_add = 1
+		}
+		average = {
+			stress_loss_mult = 0.06
+			court_grandeur_baseline_add = 2
+		}
+		good = {
+			stress_loss_mult = 0.08
+			court_grandeur_baseline_add = 3
+		}
+		excellent = {
+			stress_loss_mult = 0.1
+			court_grandeur_baseline_add = 4
+		}
+	}
+
+	custom_employer_modifier_description = hp_entertainments_employer_desc
+
+	on_court_position_received = {
+		basic_gained_court_position_effect = yes
+	}
+	on_court_position_revoked = {
+		basic_revoked_court_position_effect = yes
+	}
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+	}
+	on_court_position_vacated = {
+		court_position_vacated_event_effect = {
+			COURT_POSITION_TYPE = hp_entertainments_court_position
+		}
+	}
+
+	# The AI's harems have no Splendor: it never keeps one
+	ai_position_score = {
+		value = -1000
+	}
+	ai_candidate_score = {
+		value = 50
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+	}
+}

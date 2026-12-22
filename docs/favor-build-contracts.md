@@ -45,8 +45,8 @@ another part.
 - `hp_harem_child_mother_effect = { LIEGE = <ruler> }`: root = a child; saves its other parent (mother for a male
   LIEGE, father for a female one) as `scope:hp_child_mother`, if any.
 - `hp_mother_type_value` (root = a consort): 1 Nurturing, 2 Balanced, 3 Self-serving, 4 Neglectful, 5 Kingmaker.
-- `calyver_harem_spending_level` (root = ruler, existing): 0 None, 1 Low, 2 Medium, 3 High, 4 Lavish (reserved, never
-  set yet). Handle 4 in every spending table (spec section 20).
+- `calyver_harem_spending_level` (root = ruler, existing): 0 None, 1 Low, 2 Medium, 3 High, 4 Lavish (from
+  Splendor level 5). Handle 4 in every spending table (spec section 20).
 - Favor tier limits (existing): `forgotten_consort_lower_limit` 0, `unfavored_consort_lower_limit` 97,
   `neutral_consort_lower_limit` 290, `favorite_consort_lower_limit` 675, `beloved_consort_lower_limit` 868.
   Tier modifiers (existing): `forgotten_consort_modifier`, `unfavored_consort_modifier`, `favored_consort_modifier`,
@@ -76,7 +76,7 @@ Claim-point group values for tooltips (root = consort, `scope:harem_liege` set):
 `hp_claim_pts_novelty`, `hp_claim_pts_backing`, `hp_claim_pts_health`, `hp_claim_pts_other`.
 
 On the **ruler**: `hp_fav_pot` (whole pot this update), `hp_fav_base` (base after war/stress), `hp_fav_surplus`
-(what the pot could not place; it no longer feeds Splendor), `hp_fav_short` (set when claims exceeded the pot).
+(what the pot could not place; up to 100 of it feeds Splendor), `hp_fav_short` (set when claims exceeded the pot).
 
 On each **harem child** (player harems), added every update by the engine:
 

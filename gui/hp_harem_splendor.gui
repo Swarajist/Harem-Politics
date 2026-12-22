@@ -8,7 +8,10 @@
 #   parts, hp_spl_monthly_change (the drift a month),
 #   hp_splendor_level / hp_splendor_expected_level (0-7, from 0, 100, 250, 450, 700, 1000, 1400 and 2000),
 #   hp_splendor_next_threshold, and calyver_harem_splendor_level_difference (level less expected level, -5 to 5;
-#   below zero it gives hp_harem_splendor_below_N).
+#   below zero it gives hp_harem_splendor_below_N, above it hp_harem_splendor_above_N). Each level also has rewards of
+#   its own (hp_splendor_rewards_N).
+# Clicking the button opens the Splendor panel (hp_harem_splendor_panel_view, over the Harem window; GUI variable
+# hp_harem_splendor_panel).
 #
 # Icons (gfx/interface/icons/hp_splendor, built by ck3tools/hp_icons/build_splendor_icons.py from the peony sheet),
 # after vanilla legitimacy's:
@@ -20,6 +23,7 @@ types hp_harem_splendor_types {
 	type hp_harem_splendor_widget = button_normal {
 		name = "hp_harem_splendor_button"
 		size = { 48 48 }
+		onclick = "[GetVariableSystem.Toggle( 'hp_harem_splendor_panel' )]"
 
 		using = tooltip_below
 
@@ -103,6 +107,31 @@ types hp_harem_splendor_types {
 						}
 					}
 				}
+			}
+
+			# What spending and the Head's Maintain Decorum make of it, the favor to spare and the endowment
+			hp_splendor_breakdown_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_spending_part'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_SPL_BD_SPENDING" }
+				blockoverride "row_value" { text = "HP_SPL_BD_SPENDING_VALUE" }
+			}
+
+			hp_splendor_breakdown_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_decorum_part'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_SPL_BD_DECORUM" }
+				blockoverride "row_value" { text = "HP_SPL_BD_DECORUM_VALUE" }
+			}
+
+			hp_splendor_breakdown_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_surplus_term'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_SPL_BD_SURPLUS" }
+				blockoverride "row_value" { text = "HP_SPL_BD_SURPLUS_VALUE" }
+			}
+
+			hp_splendor_breakdown_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_endowment_term'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_SPL_BD_ENDOWMENT" }
+				blockoverride "row_value" { text = "HP_SPL_BD_ENDOWMENT_VALUE" }
 			}
 
 			# The legacy: hover for the kin, top earners first
@@ -219,6 +248,13 @@ types hp_harem_splendor_types {
 				blockoverride "row_value" { text = "HP_SPL_KIN_OTHERS_VALUE" }
 			}
 
+			# What the cap on the legacy takes (hp_spl_legacy_over_cap)
+			hp_splendor_breakdown_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_over_cap'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_SPL_KIN_CAP" }
+				blockoverride "row_value" { text = "HP_SPL_KIN_CAP_VALUE" }
+			}
+
 			text_single = {
 				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_kin_count'), '(CFixedPoint)0' )]"
 				text = "NONE"
@@ -302,12 +338,29 @@ types hp_harem_splendor_types {
 				layoutpolicy_horizontal = expanding
 				margin_right = 10
 
-				# What being below the expected level takes (hp_harem_splendor_below_N); above or at it, nothing yet
+				# What being below or above the expected level takes or gives (hp_harem_splendor_below_N, _above_N)
 				hbox = {
 					layoutpolicy_horizontal = expanding
 
 					cooltip_paragraph = {
-						text = "[SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_EFFECTS', 'HP_SPLENDOR_WIDGET_EFFECTS_NONE' )]"
+						text = "[SelectLocalization( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_EFFECTS', 'HP_SPLENDOR_WIDGET_EFFECTS_NONE' )]"
+						max_width = 500
+					}
+					expand = {
+						layoutpolicy_horizontal = expanding
+					}
+				}
+
+				spacer = {
+					size = { 0 15 }
+				}
+
+				# What its level gives, whatever is expected (hp_splendor_rewards_N)
+				hbox = {
+					layoutpolicy_horizontal = expanding
+
+					cooltip_paragraph = {
+						text = "[GetPlayer.Custom('hp_splendor_rewards_held')]"
 						max_width = 500
 					}
 					expand = {
@@ -1120,11 +1173,273 @@ types hp_harem_splendor_types {
 							visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level') )]"
 							text = "HP_SPLENDOR_WIDGET_BELOW_EXPECTATIONS"
 						}
+
+						cooltip_paragraph = {
+							visible = "[Not( GetVariableSystem.Exists( 'hp_harem_splendor_panel' ) )]"
+							text = "HP_SPLENDOR_WIDGET_CLICK"
+						}
 					}
 					expand = {
 						layoutpolicy_horizontal = expanding
 					}
 				}
+			}
+		}
+	}
+
+	### Splendor in words: the level's name over the stock and its change this month (the Overview, the panel)
+	type hp_splendor_summary = vbox {
+		spacing = 2
+
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			text = "HP_SPLENDOR_NAME"
+			align = nobaseline
+		}
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			text = "HP_SPLENDOR_NOW"
+			align = nobaseline
+		}
+	}
+
+	### A level in the panel: its icon, its name and threshold, what it gives and what it opens; faded until reached
+	type hp_splendor_level_row = hbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 6 4 }
+		spacing = 10
+
+		icon = {
+			size = { 38 38 }
+			texture = "gfx/interface/icons/hp_splendor/hp_splendor_levels.dds"
+			framesize = { 70 70 }
+			block "level_frame" {}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = nobaseline
+				block "level_name" {}
+			}
+			text_multi = {
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				min_width = 440
+				max_width = 440
+				block "level_text" {}
+			}
+		}
+	}
+
+	### The Splendor panel, over the whole Harem window: where Splendor stands, what each level gives and opens, and what
+	### each member of the harem brings (var list hp_spl_members, hp_spl_member_points)
+	type hp_harem_splendor_panel_view = widget {
+		size = { 100% 100% }
+		alwaystransparent = no
+
+		background = {
+			texture = "gfx/interface/skinned/tile_window_background.dds"
+			spriteType = Corneredtiled
+			spriteborder = { 18 0 }
+			texture_density = 2
+			margin_left = -23
+
+			modify_texture = {
+				texture = "gfx/interface/component_overlay/overlay_effect.dds"
+				blend_mode = overlay
+			}
+		}
+
+		vbox = {
+			using = Window_Margins
+			margin_top = 0
+			margin_right = 14
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+
+				blockoverride "header_text"
+				{
+					text = "HP_SPLENDOR_PANEL_TITLE"
+				}
+
+				blockoverride "button_close"
+				{
+					onclick = "[GetVariableSystem.Clear( 'hp_harem_splendor_panel' )]"
+				}
+			}
+
+			# Where it stands
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 14 6 }
+				spacing = 12
+
+				hp_harem_splendor_widget = {}
+				hp_splendor_summary = {}
+				expand = {}
+
+				# The Baseline; hover for its breakdown
+				text_single = {
+					text = "HP_SPLENDOR_WIDGET_BASELINE"
+					align = nobaseline
+					alwaystransparent = no
+					using = tooltip_below
+
+					tooltipwidget = {
+						hp_splendor_baseline_tooltip = {}
+					}
+				}
+			}
+
+			# What is expected, and what being off it gives or takes
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 14 4 }
+				spacing = 4
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					text = "HP_SPLENDOR_PANEL_EXPECTED"
+					align = nobaseline
+				}
+				text_multi = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					min_width = 500
+					max_width = 500
+					text = "[SelectLocalization( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0' ), 'HP_SPLENDOR_WIDGET_EFFECTS', 'HP_SPLENDOR_WIDGET_EFFECTS_NONE' )]"
+				}
+			}
+
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+
+				blockoverride "scrollbox_background" {}
+				blockoverride "scrollbox_margins"
+				{
+					margin_right = 22
+					margin_bottom = 6
+				}
+
+				blockoverride "scrollbox_content"
+				{
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 6
+
+						hp_harem_section = {
+							blockoverride "section_text" { text = "HP_SPLENDOR_PANEL_LEVELS" }
+						}
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 2
+
+							hp_splendor_level_row = {
+								alpha = "[Select_float( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)0' ), '(float)0.5', '(float)1.0' )]"
+								blockoverride "level_frame" { frame = 1 }
+								blockoverride "level_name" { text = "HP_SPLENDOR_PANEL_LEVEL_0" }
+								blockoverride "level_text" { text = "HP_SPLENDOR_PANEL_TEXT_0" }
+							}
+							hp_splendor_level_row = {
+								alpha = "[Select_float( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)1' ), '(float)0.5', '(float)1.0' )]"
+								blockoverride "level_frame" { frame = 2 }
+								blockoverride "level_name" { text = "HP_SPLENDOR_PANEL_LEVEL_1" }
+								blockoverride "level_text" { text = "HP_SPLENDOR_PANEL_TEXT_1" }
+							}
+							hp_splendor_level_row = {
+								alpha = "[Select_float( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)2' ), '(float)0.5', '(float)1.0' )]"
+								blockoverride "level_frame" { frame = 3 }
+								blockoverride "level_name" { text = "HP_SPLENDOR_PANEL_LEVEL_2" }
+								blockoverride "level_text" { text = "HP_SPLENDOR_PANEL_TEXT_2" }
+							}
+							hp_splendor_level_row = {
+								alpha = "[Select_float( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)3' ), '(float)0.5', '(float)1.0' )]"
+								blockoverride "level_frame" { frame = 4 }
+								blockoverride "level_name" { text = "HP_SPLENDOR_PANEL_LEVEL_3" }
+								blockoverride "level_text" { text = "HP_SPLENDOR_PANEL_TEXT_3" }
+							}
+							hp_splendor_level_row = {
+								alpha = "[Select_float( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)4' ), '(float)0.5', '(float)1.0' )]"
+								blockoverride "level_frame" { frame = 5 }
+								blockoverride "level_name" { text = "HP_SPLENDOR_PANEL_LEVEL_4" }
+								blockoverride "level_text" { text = "HP_SPLENDOR_PANEL_TEXT_4" }
+							}
+							hp_splendor_level_row = {
+								alpha = "[Select_float( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)5' ), '(float)0.5', '(float)1.0' )]"
+								blockoverride "level_frame" { frame = 6 }
+								blockoverride "level_name" { text = "HP_SPLENDOR_PANEL_LEVEL_5" }
+								blockoverride "level_text" { text = "HP_SPLENDOR_PANEL_TEXT_5" }
+							}
+							hp_splendor_level_row = {
+								alpha = "[Select_float( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)6' ), '(float)0.5', '(float)1.0' )]"
+								blockoverride "level_frame" { frame = 7 }
+								blockoverride "level_name" { text = "HP_SPLENDOR_PANEL_LEVEL_6" }
+								blockoverride "level_text" { text = "HP_SPLENDOR_PANEL_TEXT_6" }
+							}
+							hp_splendor_level_row = {
+								alpha = "[Select_float( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_splendor_level'), '(CFixedPoint)7' ), '(float)0.5', '(float)1.0' )]"
+								blockoverride "level_frame" { frame = 8 }
+								blockoverride "level_name" { text = "HP_SPLENDOR_PANEL_LEVEL_7" }
+								blockoverride "level_text" { text = "HP_SPLENDOR_PANEL_TEXT_7" }
+							}
+						}
+
+						hp_harem_section = {
+							alwaystransparent = no
+							tooltip = "HP_SPLENDOR_PANEL_MEMBERS_TT"
+							blockoverride "section_text" { text = "HP_SPLENDOR_PANEL_MEMBERS" }
+						}
+
+						text_single = {
+							visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_spl_members') )]"
+							text = "HP_SPLENDOR_PANEL_NO_MEMBERS"
+							default_format = "#weak"
+						}
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 3
+							margin = { 10 0 }
+							datamodel = "[GetPlayer.MakeScope.GetList('hp_spl_members')]"
+
+							item = {
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									datacontext = "[Scope.GetCharacter]"
+
+									text_single = {
+										layoutpolicy_horizontal = expanding
+										max_width = 400
+										text = "HP_SPL_KIN_NAME"
+										align = nobaseline
+									}
+									expand = {}
+									text_single = {
+										text = "[Character.MakeScope.ScriptValue('hp_spl_member_points')|+=0]"
+										align = nobaseline
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+
+			text_single = {
+				margin_top = 6
+				margin_bottom = 8
+				text = "HP_SPLENDOR_PANEL_STORES"
+				tooltip = "HP_SPLENDOR_PANEL_STORES_TT"
+				align = nobaseline
+				alwaystransparent = no
 			}
 		}
 	}

@@ -1,8 +1,7 @@
 ﻿## Harem Politics: household spending, upkeep and the favor pool (player harems) ##
 
-# Root = a ruler. Household spending: 0 None, 1 Low, 2 Medium, 3 High (set by the Harem Keeper's tasks), 4 Lavish
-# (reserved: nothing sets it yet; docs/favor-redesign-spec.md section 20). Without a Keeper it is None; with one but none
-# of their tasks, Low.
+# Root = a ruler. Household spending: 0 None, 1 Low, 2 Medium, 3 High, 4 Lavish, set by the Harem Keeper's tasks
+# (Lavish needs Splendor level 5 to choose). Without a Keeper it is None; with one but none of their tasks, Low.
 calyver_harem_spending_level = {
 	value = 0
 	if = {
@@ -246,11 +245,15 @@ hp_raised_primary_favor_floor = {
 
 ### Splendor: an uncapped stock, like legitimacy (calyver_harem_splendor_drift_effect) ###
 # A player's harem has a Baseline Splendor (calyver_harem_splendor_baseline), and each month its Splendor drifts toward
-# it by hp_spl_drift_rate, as court grandeur drifts toward its baseline. The Baseline: the harem itself (size x
-# condition, hp_spl_harem_term) and its legacy (kin who married or rose well, hp_spl_legacy_term), in points
-# (hp_spl_points), a quarter more for each Tolerated doctrine. Levels 0-7 on one scale for every rank (hp_splendor_level); the
-# level expected scales with rank and realm size (hp_splendor_expected_level). Below it, prestige and court grandeur
-# suffer (hp_harem_splendor_below_N).
+# it, quickly up and slowly down (hp_spl_rise_rate, hp_spl_fall_rate). Every member of the harem adds points and none
+# takes any (hp_spl_consort_points, hp_spl_child_points, hp_spl_adult_points: hp_spl_harem_term); how the household spends
+# and the Head's decorum multiply them, a quarter more of that for each Tolerated doctrine; the favor the household could
+# not place (hp_spl_surplus_term), the legacy (kin who married or rose well, hp_spl_legacy_term) and the endowment
+# (hp_spl_endowment_term) come on top. Levels 0-7 on one scale for every rank (hp_splendor_level); the level expected
+# scales with rank and realm size (hp_splendor_expected_level): below it prestige and court grandeur suffer, above it
+# they gain (hp_harem_splendor_below_N, _above_N). Each level reached also has rewards of its own, whatever is expected
+# (hp_splendor_rewards_N), and opens the officers' tasks (hp_officer_task_values.txt).
+# A ruler whose faith has no harems and who has fewer than two consorts has none of it (hp_splendor_applies_trigger).
 # None of these values reads root: the Harem window's refresh runs them from character interactions, which have none.
 # The ruler is this (prev inside their lists); the kin values take the ruler as prev.
 
@@ -297,8 +300,12 @@ calyver_harem_splendor_consort_quality = {
 		limit = { has_education_rank_3_trigger = yes }
 		add = 3
 	}
+	if = { # Taught by the Head of the Harem (Instill Grace)
+		limit = { has_character_modifier = hp_harem_graces_modifier }
+		add = 3
+	}
 }
-# Root = a consort. Her weight in the harem's size: 1 for an ordinary consort, from 0.5 to 3
+# Root = a consort. What they are worth to the harem: 1 for an ordinary consort, from 0.5 to 3
 # by beauty, birth and education (calyver_harem_splendor_consort_quality)
 hp_spl_consort_worth = {
 	value = calyver_harem_splendor_consort_quality
@@ -308,159 +315,262 @@ hp_spl_consort_worth = {
 	min = 0.5
 	max = 3
 }
-# Root = a consort. How well kept she is, for the harem's condition: Beloved 1, Favored 0.8, Neutral 0.4,
-# Unfavored -0.5, Forgotten -1
+# Root = a consort. How well kept they are, as a share of their points: Beloved 1.5, Favored 1.25, Neutral 1, Unfavored
+# 0.5, Forgotten 0
 hp_spl_consort_score = {
-	value = 0.4
+	value = 1
 	if = {
 		limit = { has_character_modifier = beloved_consort_modifier }
-		value = 1
+		value = 1.5
 	}
 	else_if = {
 		limit = { has_character_modifier = favored_consort_modifier }
-		value = 0.8
+		value = 1.25
 	}
 	else_if = {
 		limit = { has_character_modifier = unfavored_consort_modifier }
-		value = -0.5
+		value = 0.5
 	}
 	else_if = {
 		limit = { has_character_modifier = forgotten_consort_modifier }
-		value = -1
+		value = 0
 	}
 }
-# Root = a young child of the household. How well kept, for the harem's condition, by their care (var:hp_care_level):
-# Harsh -0.6, Hardship -0.3, Ordinary 0.3, Pampered 0.6, Over-pampered 0.5
+# The points an ordinary Neutral consort brings, and a child in ordinary care
+hp_spl_points_consort = 30
+hp_spl_points_child = 10
+# Root = a consort. What they bring to the harem's Splendor
+hp_spl_consort_points = {
+	value = hp_spl_points_consort
+	multiply = hp_spl_consort_worth
+	multiply = hp_spl_consort_score
+}
+# Root = a young child of the household. How well kept, as a share of their points, by their care (var:hp_care_level):
+# Pampered 1.5, Over-pampered 1.25, Ordinary 1, Hardship 0.5, Harsh 0
 hp_spl_child_score = {
-	value = 0.3
+	value = 1
 	if = {
 		limit = { has_variable = hp_care_level }
 		if = {
 			limit = { var:hp_care_level = hp_care_level_harsh }
-			value = -0.6
+			value = 0
 		}
 		else_if = {
 			limit = { var:hp_care_level = hp_care_level_hardship }
-			value = -0.3
+			value = 0.5
 		}
 		else_if = {
 			limit = { var:hp_care_level = hp_care_level_pampered }
-			value = 0.6
+			value = 1.5
 		}
 		else_if = {
 			limit = { var:hp_care_level = hp_care_level_overpampered }
-			value = 0.5
+			value = 1.25
 		}
 	}
 }
-# Root = a ruler. The harem's size: each consort at court by worth (hp_spl_consort_worth), each young child of theirs
-# at court 0.5
-hp_spl_size = {
+# Root = a young child of the household. What they bring to the harem's Splendor
+hp_spl_child_points = {
+	value = hp_spl_points_child
+	multiply = hp_spl_child_score
+}
+# Root = a grown relative of the household. What they bring to the harem's Splendor, by how they are kept
+# (var:hp_kept_bar): Harsh 0, Hardship 5, Ordinary 10, Pampered 15, Over-pampered 12
+hp_spl_adult_points = {
+	value = 10
+	if = {
+		limit = { has_variable = hp_kept_bar }
+		if = {
+			limit = { hp_kept_level_from_bar_value = hp_care_level_harsh }
+			value = 0
+		}
+		else_if = {
+			limit = { hp_kept_level_from_bar_value = hp_care_level_hardship }
+			value = 5
+		}
+		else_if = {
+			limit = { hp_kept_level_from_bar_value = hp_care_level_pampered }
+			value = 15
+		}
+		else_if = {
+			limit = { hp_kept_level_from_bar_value = hp_care_level_overpampered }
+			value = 12
+		}
+	}
+}
+# Root = a member of the harem at court (var list hp_spl_members, the Splendor panel's list). What they bring to it
+hp_spl_member_points = {
 	value = 0
-	every_consort = {
-		limit = { is_courtier_of = prev }
-		add = hp_spl_consort_worth
-	}
-	every_child = {
+	if = {
 		limit = {
-			is_alive = yes
-			is_adult = no
-			is_courtier_of = prev
+			OR = {
+				is_married = yes
+				is_concubine = yes
+			}
 		}
-		add = 0.5
+		value = hp_spl_consort_points
+	}
+	else_if = {
+		limit = { is_adult = no }
+		value = hp_spl_child_points
+	}
+	else = {
+		value = hp_spl_adult_points
 	}
 }
-# Root = a ruler. Members counted in the condition: consorts at court and young children of theirs at court
-hp_spl_member_count = {
-	value = 0
-	every_consort = {
-		limit = { is_courtier_of = prev }
-		add = 1
-	}
-	every_child = {
-		limit = {
-			is_alive = yes
-			is_adult = no
-			is_courtier_of = prev
-		}
-		add = 1
-	}
-}
-# Baseline Splendor for each unit of the harem's size x condition and of the legacy's standing
-hp_spl_points = 50
-# Root = a ruler. The average worth of the harem's members (hp_spl_size / hp_spl_member_count), in points. The
-# harem's condition (-1 to 1) is the average of its members' scores, so each member's score times this is their share of
-# size x condition, and the parts below add up to it. 0 with no members (the size is 0 then)
-hp_spl_avg_worth = {
-	value = hp_spl_size
-	divide = {
-		value = hp_spl_member_count
-		min = 1
-	}
-	multiply = hp_spl_points
-}
-# Root = a ruler. The share of size x condition from Beloved consorts
+# Root = a ruler. The points from Beloved consorts
 hp_spl_harem_beloved = {
 	value = 0
 	every_consort = {
 		limit = {
 			is_courtier_of = prev
-			hp_spl_consort_score >= 1
+			hp_spl_consort_score = 1.5
 		}
-		add = hp_spl_consort_score
+		add = hp_spl_consort_points
 	}
-	multiply = hp_spl_avg_worth
 }
-# Root = a ruler. The share of size x condition from Favored consorts
+# Root = a ruler. The points from Favored consorts
 hp_spl_harem_favored = {
 	value = 0
 	every_consort = {
 		limit = {
 			is_courtier_of = prev
-			hp_spl_consort_score = 0.8
+			hp_spl_consort_score = 1.25
 		}
-		add = hp_spl_consort_score
+		add = hp_spl_consort_points
 	}
-	multiply = hp_spl_avg_worth
 }
-# Root = a ruler. The share of size x condition from consorts with no favor either way
+# Root = a ruler. The points from consorts with no favor either way
 hp_spl_harem_neutral = {
 	value = 0
 	every_consort = {
 		limit = {
 			is_courtier_of = prev
-			hp_spl_consort_score = 0.4
+			hp_spl_consort_score = 1
 		}
-		add = hp_spl_consort_score
+		add = hp_spl_consort_points
 	}
-	multiply = hp_spl_avg_worth
 }
-# Root = a ruler. The share of size x condition from Unfavored consorts
+# Root = a ruler. The points from Unfavored consorts
 hp_spl_harem_unfavored = {
 	value = 0
 	every_consort = {
 		limit = {
 			is_courtier_of = prev
-			hp_spl_consort_score = -0.5
+			hp_spl_consort_score = 0.5
 		}
-		add = hp_spl_consort_score
+		add = hp_spl_consort_points
 	}
-	multiply = hp_spl_avg_worth
 }
-# Root = a ruler. The share of size x condition from Forgotten consorts
+# Root = a ruler. The points from Forgotten consorts (none: they are listed so the player sees it)
 hp_spl_harem_forgotten = {
 	value = 0
 	every_consort = {
 		limit = {
 			is_courtier_of = prev
-			hp_spl_consort_score <= -1
+			hp_spl_consort_score = 0
 		}
-		add = hp_spl_consort_score
+		add = hp_spl_consort_points
 	}
-	multiply = hp_spl_avg_worth
 }
-# Root = a ruler. The share of size x condition from Over-pampered children
+# Root = a ruler. The points from every consort at court
+hp_spl_consort_term = {
+	value = 0
+	every_consort = {
+		limit = { is_courtier_of = prev }
+		add = hp_spl_consort_points
+	}
+}
+# Root = a ruler. How many consorts at court add points (the Forgotten add none)
+hp_spl_consort_count = {
+	value = 0
+	every_consort = {
+		limit = {
+			is_courtier_of = prev
+			hp_spl_consort_score > 0
+		}
+		add = 1
+	}
+}
+# Root = a ruler. How many consorts count in full: twice a harem usual for their rank (baron 4, count 6, duke 10, king 18,
+# emperor 32, hegemon 62). Those beyond it count half (hp_spl_harem_crowding)
+hp_spl_consort_cap = {
+	value = 4
+	if = {
+		limit = { highest_held_title_tier >= tier_hegemony }
+		value = 62
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		value = 32
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		value = 18
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		value = 10
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_county }
+		value = 6
+	}
+}
+# Root = a ruler. What a crowded harem loses: half an average consort's points for each one beyond hp_spl_consort_cap.
+# One more, kept at all well, still never lowers the total
+hp_spl_harem_crowding = {
+	value = 0
+	if = {
+		limit = { hp_spl_consort_count > hp_spl_consort_cap }
+		value = hp_spl_consort_count
+		subtract = hp_spl_consort_cap
+		divide = hp_spl_consort_count
+		multiply = hp_spl_consort_term
+		multiply = -0.5
+	}
+}
+# Root = a ruler. The points from Over-pampered children
 hp_spl_harem_overpampered = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = prev
+			hp_spl_child_score = 1.25
+		}
+		add = hp_spl_child_points
+	}
+}
+# Root = a ruler. The points from Pampered children
+hp_spl_harem_pampered = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = prev
+			hp_spl_child_score = 1.5
+		}
+		add = hp_spl_child_points
+	}
+}
+# Root = a ruler. The points from children in ordinary care
+hp_spl_harem_ordinary = {
+	value = 0
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = prev
+			hp_spl_child_score = 1
+		}
+		add = hp_spl_child_points
+	}
+}
+# Root = a ruler. The points from children raised in hardship
+hp_spl_harem_hardship = {
 	value = 0
 	every_child = {
 		limit = {
@@ -469,53 +579,10 @@ hp_spl_harem_overpampered = {
 			is_courtier_of = prev
 			hp_spl_child_score = 0.5
 		}
-		add = hp_spl_child_score
+		add = hp_spl_child_points
 	}
-	multiply = hp_spl_avg_worth
 }
-# Root = a ruler. The share of size x condition from Pampered children
-hp_spl_harem_pampered = {
-	value = 0
-	every_child = {
-		limit = {
-			is_alive = yes
-			is_adult = no
-			is_courtier_of = prev
-			hp_spl_child_score = 0.6
-		}
-		add = hp_spl_child_score
-	}
-	multiply = hp_spl_avg_worth
-}
-# Root = a ruler. The share of size x condition from children in ordinary care
-hp_spl_harem_ordinary = {
-	value = 0
-	every_child = {
-		limit = {
-			is_alive = yes
-			is_adult = no
-			is_courtier_of = prev
-			hp_spl_child_score = 0.3
-		}
-		add = hp_spl_child_score
-	}
-	multiply = hp_spl_avg_worth
-}
-# Root = a ruler. The share of size x condition from children raised in hardship
-hp_spl_harem_hardship = {
-	value = 0
-	every_child = {
-		limit = {
-			is_alive = yes
-			is_adult = no
-			is_courtier_of = prev
-			hp_spl_child_score = -0.3
-		}
-		add = hp_spl_child_score
-	}
-	multiply = hp_spl_avg_worth
-}
-# Root = a ruler. The share of size x condition from harshly raised children
+# Root = a ruler. The points from harshly raised children
 hp_spl_harem_harsh = {
 	value = 0
 	every_child = {
@@ -523,22 +590,35 @@ hp_spl_harem_harsh = {
 			is_alive = yes
 			is_adult = no
 			is_courtier_of = prev
-			hp_spl_child_score = -0.6
+			hp_spl_child_score = 0
 		}
-		add = hp_spl_child_score
+		add = hp_spl_child_points
 	}
-	multiply = hp_spl_avg_worth
 }
-# Root = a ruler. Size x condition in points, by its parts (each its members' scores x hp_spl_avg_worth): a large harem
-# kept well adds much, a large one neglected takes as much. The descs make its breakdown (gui/hp_harem_splendor.gui); a
-# part is added while it has a member, so the breakdown lists no empty lines
+# Root = a ruler. The points from the household's grown relatives (var list hp_spl_household_kin, gathered by
+# hp_spl_legacy_list_effect; one who has since left, married or died is passed over)
+hp_spl_harem_adults = {
+	value = 0
+	every_in_list = {
+		variable = hp_spl_household_kin
+		limit = {
+			is_alive = yes
+			is_courtier_of = prev
+			is_married = no
+			is_concubine = no
+		}
+		add = hp_spl_adult_points
+	}
+}
+# Root = a ruler. The harem itself, before spending: every member's points. The descs make its breakdown
+# (gui/hp_harem_splendor.gui); a part is added while it has a member, so the breakdown lists no empty lines
 hp_spl_harem_term = {
 	value = 0
 	if = {
 		limit = {
 			any_consort = {
 				is_courtier_of = prev
-				hp_spl_consort_score >= 1
+				hp_spl_consort_score = 1.5
 			}
 		}
 		add = {
@@ -550,7 +630,7 @@ hp_spl_harem_term = {
 		limit = {
 			any_consort = {
 				is_courtier_of = prev
-				hp_spl_consort_score = 0.8
+				hp_spl_consort_score = 1.25
 			}
 		}
 		add = {
@@ -562,7 +642,7 @@ hp_spl_harem_term = {
 		limit = {
 			any_consort = {
 				is_courtier_of = prev
-				hp_spl_consort_score = 0.4
+				hp_spl_consort_score = 1
 			}
 		}
 		add = {
@@ -574,7 +654,7 @@ hp_spl_harem_term = {
 		limit = {
 			any_consort = {
 				is_courtier_of = prev
-				hp_spl_consort_score = -0.5
+				hp_spl_consort_score = 0.5
 			}
 		}
 		add = {
@@ -586,7 +666,7 @@ hp_spl_harem_term = {
 		limit = {
 			any_consort = {
 				is_courtier_of = prev
-				hp_spl_consort_score <= -1
+				hp_spl_consort_score = 0
 			}
 		}
 		add = {
@@ -595,12 +675,19 @@ hp_spl_harem_term = {
 		}
 	}
 	if = {
+		limit = { hp_spl_consort_count > hp_spl_consort_cap }
+		add = {
+			value = hp_spl_harem_crowding
+			desc = HP_SPL_BD_CROWDING
+		}
+	}
+	if = {
 		limit = {
 			any_child = {
 				is_alive = yes
 				is_adult = no
 				is_courtier_of = prev
-				hp_spl_child_score = 0.5
+				hp_spl_child_score = 1.25
 			}
 		}
 		add = {
@@ -614,7 +701,7 @@ hp_spl_harem_term = {
 				is_alive = yes
 				is_adult = no
 				is_courtier_of = prev
-				hp_spl_child_score = 0.6
+				hp_spl_child_score = 1.5
 			}
 		}
 		add = {
@@ -628,7 +715,7 @@ hp_spl_harem_term = {
 				is_alive = yes
 				is_adult = no
 				is_courtier_of = prev
-				hp_spl_child_score = 0.3
+				hp_spl_child_score = 1
 			}
 		}
 		add = {
@@ -642,7 +729,7 @@ hp_spl_harem_term = {
 				is_alive = yes
 				is_adult = no
 				is_courtier_of = prev
-				hp_spl_child_score = -0.3
+				hp_spl_child_score = 0.5
 			}
 		}
 		add = {
@@ -656,7 +743,7 @@ hp_spl_harem_term = {
 				is_alive = yes
 				is_adult = no
 				is_courtier_of = prev
-				hp_spl_child_score = -0.6
+				hp_spl_child_score = 0
 			}
 		}
 		add = {
@@ -664,7 +751,84 @@ hp_spl_harem_term = {
 			desc = HP_SPL_BD_HARSH
 		}
 	}
+	if = {
+		limit = { hp_spl_harem_adults > 0 }
+		add = {
+			value = hp_spl_harem_adults
+			desc = HP_SPL_BD_ADULTS
+		}
+	}
 }
+# Root = a ruler. What household spending makes of the harem's points: None 0.8, Low 1, Medium 1.15, High 1.3, Lavish 1.5
+hp_spl_spending_multiplier = {
+	value = 1
+	if = {
+		limit = { calyver_harem_spending_level <= 0 }
+		value = 0.8
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level = 2 }
+		value = 1.15
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level = 3 }
+		value = 1.3
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level >= 4 }
+		value = 1.5
+	}
+}
+# Root = a ruler. What the Head's Maintain Decorum adds, as a share of the harem's points: a tenth, by the Head's
+# strength (var:hp_head_task_scale, hp_officer_tasks_refresh_effect)
+hp_spl_decorum_share = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = hp_head_task_scale
+			var:hp_head_task ?= flag:decorum
+		}
+		value = var:hp_head_task_scale
+		multiply = 0.1
+	}
+}
+# Root = a ruler. The points spending adds to the harem's (or takes from them), and decorum, for the breakdown
+hp_spl_spending_part = {
+	value = hp_spl_spending_multiplier
+	subtract = 1
+	multiply = hp_spl_harem_term
+}
+hp_spl_decorum_part = {
+	value = hp_spl_decorum_share
+	multiply = hp_spl_harem_term
+}
+# Root = a ruler. The harem as it is kept: its points, with spending and decorum
+hp_spl_kept_term = {
+	value = hp_spl_spending_multiplier
+	add = hp_spl_decorum_share
+	multiply = hp_spl_harem_term
+}
+# Root = a ruler. The favor the household had to give and no one could take (var:hp_fav_surplus, each favor update),
+# turned to show: up to 100
+hp_spl_surplus_term = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_surplus }
+		value = var:hp_fav_surplus
+		min = 0
+		max = 100
+	}
+}
+# Root = a ruler. The endowment the Keeper has laid by (Endow the Quarters), up to hp_spl_endowment_max; heirs inherit it
+hp_spl_endowment_max = 200
+hp_spl_endowment_term = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_spl_endowment }
+		value = var:hp_spl_endowment
+	}
+}
+
 
 # Root = a character with a domicile. Its rank: the level of its main building (1-6)
 hp_spl_domicile_rank = {
@@ -782,29 +946,47 @@ hp_spl_standing = {
 		multiply = 0.3
 	}
 }
-# Scope: a kin of a ruler (prev). What they bring the harem's legacy: of the harem's sex, the standing of the one they
-# married or their own, whichever is higher (their own if the ruler is the one they married); of the other sex, their
-# own standing
+# Scope: a kin of a ruler (prev). The standing they bring the harem's legacy: of the harem's sex, that of the one they
+# married or their own, whichever counts for more (their own if the ruler is the one they married); of the other sex,
+# their own. A quarter of it for the ruler's own vassals: their rank is the ruler's gift
 hp_spl_kin_value = {
 	value = 0
 	if = {
-		limit = { is_alive = yes }
+		limit = {
+			is_alive = yes
+			prev = { save_temporary_scope_as = hp_spl_lord }
+		}
 		value = hp_spl_standing
 		if = {
+			limit = { is_vassal_or_below_of = scope:hp_spl_lord }
+			multiply = hp_spl_own_vassal_share
+		}
+		if = {
 			limit = {
-				hp_harem_sex_trigger = { LIEGE = prev }
-				NOT = { is_spouse_of = prev }
-				primary_spouse ?= { hp_spl_standing > prev.hp_spl_standing }
+				hp_harem_sex_trigger = { LIEGE = scope:hp_spl_lord }
+				NOT = { is_spouse_of = scope:hp_spl_lord }
+				exists = primary_spouse
 			}
-			value = primary_spouse.hp_spl_standing
+			min = {
+				value = primary_spouse.hp_spl_standing
+				if = {
+					limit = {
+						primary_spouse = { is_vassal_or_below_of = scope:hp_spl_lord }
+					}
+					multiply = hp_spl_own_vassal_share
+				}
+			}
 		}
 	}
 }
+hp_spl_own_vassal_share = 0.25
+# Splendor for each point of a kin's standing
+hp_spl_points_legacy = 20
 # Scope: a kin of a ruler (prev). What this kin brings the legacy: hp_spl_kin_value in points, half for a grandchild (who
 # is not also a child)
 hp_spl_legacy_share = {
 	value = hp_spl_kin_value
-	multiply = hp_spl_points
+	multiply = hp_spl_points_legacy
 	if = {
 		limit = {
 			is_grandchild_of = prev
@@ -820,16 +1002,33 @@ hp_spl_legacy_kin_share = {
 		add = hp_spl_legacy_share
 	}
 }
-# Root = a ruler. The legacy: children (full), grandchildren (half), siblings and step-siblings (the children of a
+# Root = a ruler. The legacy before its cap: children (full), grandchildren (half), siblings and step-siblings (the children of a
 # step-parent who are not siblings), each once, by hp_spl_legacy_share. hp_spl_legacy_list_effect gathers them into var
 # list hp_spl_legacy_kin_all (monthly, and as the Harem window refreshes), so a frame of the window reads a short list
 # rather than the family tree
-hp_spl_legacy_term = {
+hp_spl_legacy_raw = {
 	value = 0
 	every_in_list = {
 		variable = hp_spl_legacy_kin_all
 		add = hp_spl_legacy_share
 	}
+}
+# Root = a ruler. The most a legacy can bring: half the Splendor expected of them, at least 50. A great family helps a
+# harem but does not stand in for one
+hp_spl_legacy_cap = {
+	value = calyver_harem_splendor_expected
+	multiply = 0.5
+	min = 50
+}
+# Root = a ruler. The legacy
+hp_spl_legacy_term = {
+	value = hp_spl_legacy_raw
+	max = hp_spl_legacy_cap
+}
+# Root = a ruler. What the cap takes off the legacy, for the breakdown (0 or less)
+hp_spl_legacy_over_cap = {
+	value = hp_spl_legacy_term
+	subtract = hp_spl_legacy_raw
 }
 # Root = a ruler. How many kin add to the legacy
 hp_spl_legacy_kin_count = {
@@ -858,7 +1057,7 @@ hp_spl_legacy_listed_count = {
 	}
 }
 hp_spl_legacy_others = {
-	value = hp_spl_legacy_term
+	value = hp_spl_legacy_raw
 	subtract = hp_spl_legacy_listed
 }
 hp_spl_legacy_others_count = {
@@ -866,20 +1065,14 @@ hp_spl_legacy_others_count = {
 	subtract = hp_spl_legacy_listed_count
 	min = 0
 }
-# Root = a ruler. The Baseline before the Tolerated bonuses: the harem and its legacy
-hp_spl_baseline_sources = {
-	value = hp_spl_harem_term
-	add = hp_spl_legacy_term
-}
-# Root = a ruler. A quarter more where the rite tolerates concubinage (hp_concubines_tolerated_splendor), while the
-# harem and its legacy add up to more than nothing (for the breakdown; the Baseline applies hp_spl_tolerated_multiplier)
+# Root = a ruler. A quarter of the harem's points as it is kept (hp_spl_kept_term) more where the rite tolerates
+# concubinage (hp_concubines_tolerated_splendor; for the breakdown, the Baseline applies hp_spl_tolerated_multiplier)
 hp_spl_tolerated_concubinage = {
 	value = 0
 	if = {
 		limit = { rite ?= { rite_has_parameter = hp_concubines_tolerated_splendor } }
-		value = hp_spl_baseline_sources
+		value = hp_spl_kept_term
 		multiply = 0.25
-		min = 0
 	}
 }
 # Root = a ruler. A quarter more where the rite tolerates polygamy (hp_polygamy_tolerated_splendor), likewise
@@ -887,12 +1080,11 @@ hp_spl_tolerated_polygamy = {
 	value = 0
 	if = {
 		limit = { rite ?= { rite_has_parameter = hp_polygamy_tolerated_splendor } }
-		value = hp_spl_baseline_sources
+		value = hp_spl_kept_term
 		multiply = 0.25
-		min = 0
 	}
 }
-# Root = a ruler. What the Tolerated doctrines make of the harem and its legacy: a quarter more for each
+# Root = a ruler. What the Tolerated doctrines make of the harem as it is kept: a quarter more for each
 hp_spl_tolerated_multiplier = {
 	value = 1
 	if = {
@@ -904,25 +1096,30 @@ hp_spl_tolerated_multiplier = {
 		add = 0.25
 	}
 }
-# Root = a ruler. The Splendor the harem drifts toward, as court grandeur toward its baseline: the harem and its legacy,
-# a quarter more for each Tolerated doctrine (hp_spl_tolerated_concubinage + hp_spl_tolerated_polygamy, as the
-# breakdown shows them), never below 0. Its breakdown: gui/hp_harem_splendor.gui (hp_splendor_baseline_tooltip)
+# Root = a ruler. The Splendor the harem drifts toward, as court grandeur toward its baseline: the harem as it is kept, a
+# quarter more for each Tolerated doctrine, then the unplaced favor, the legacy and the endowment. Its breakdown:
+# gui/hp_harem_splendor.gui (hp_splendor_baseline_tooltip)
 calyver_harem_splendor_baseline = {
-	value = hp_spl_baseline_sources
+	value = hp_spl_kept_term
 	multiply = hp_spl_tolerated_multiplier
+	add = hp_spl_surplus_term
+	add = hp_spl_legacy_term
+	add = hp_spl_endowment_term
 	min = 0
 }
-# How far Splendor drifts toward the Baseline each month (as court grandeur's COURT_GRANDEUR_MONTHLY_CHANGE; quoted in
-# game_concept_harem_splendor_desc and HP_HAREM_STAT_SPLENDOR_TT)
-hp_spl_drift_rate = 10
-# Root = a ruler. This month's change: toward the Baseline by hp_spl_drift_rate, stopping at it
+# How far Splendor drifts toward the Baseline each month: up by 20, down by 10 (quoted in game_concept_harem_splendor_desc)
+hp_spl_rise_rate = 20
+hp_spl_fall_rate = -10
+# Root = a ruler. This month's change: toward the Baseline, stopping at it. It does not fall in an heir's first six months
+# (var:hp_spl_grace, hp_favor_player_change_effect)
 hp_spl_monthly_change = {
 	value = calyver_harem_splendor_baseline
 	subtract = calyver_harem_splendor_value
-	max = hp_spl_drift_rate
-	min = {
-		value = hp_spl_drift_rate
-		multiply = -1
+	max = hp_spl_rise_rate
+	min = hp_spl_fall_rate
+	if = {
+		limit = { has_variable = hp_spl_grace }
+		min = 0
 	}
 }
 # Root = a ruler. Splendor as it stands (the Baseline, until it has been measured once)
@@ -962,12 +1159,17 @@ calyver_harem_splendor_expected = {
 		multiply = 2
 	}
 }
-# Root = a ruler. Splendor levels (hp_splendor_level) above (positive) or below the expected level, from -5 to 5
+# Root = a ruler. Splendor levels (hp_splendor_level) above (positive) or below the expected level, from -5 to 5; 0 for a
+# ruler no harem is expected of (hp_splendor_applies_trigger)
 calyver_harem_splendor_level_difference = {
-	value = hp_splendor_level
-	subtract = hp_splendor_expected_level
-	min = -5
-	max = 5
+	value = 0
+	if = {
+		limit = { hp_splendor_applies_trigger = yes }
+		value = hp_splendor_level
+		subtract = hp_splendor_expected_level
+		min = -5
+		max = 5
+	}
 }
 # Splendor levels 0-7 (gui/hp_harem_splendor.gui), reached at 0, 100, 250, 450, 700, 1000, 1400, 2000 Splendor at every rank
 # (names HP_SPLENDOR_LEVEL_N; the widget's track and marker tooltips quote the same numbers)

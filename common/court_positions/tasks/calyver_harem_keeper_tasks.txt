@@ -143,3 +143,53 @@ hp_harem_keeper_task_spending_high = {
 		value = 0
 	}
 }
+
+hp_harem_keeper_task_spending_lavish = {
+	court_position_types = { hp_harem_keeper_court_position }
+
+	# Monthly cost for the task: the household, at this spending level
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.calyver_harem_upkeep_lavish
+				desc = HP_HAREM_KEEPER_TASK_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = {
+			calyver_harem_spending_unlocked_trigger = { LEVEL = 4 }
+			# Splendor 5 opens it; once chosen it stays, should Splendor fall
+			custom_tooltip = {
+				text = hp_officer_task_needs_level_5_tt
+				OR = {
+					var:hp_harem_spending_task ?= 4
+					hp_splendor_level >= 5
+				}
+			}
+		}
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_keeper_task_spending_lavish.tt
+		hidden_effect = {
+			calyver_harem_keeper_task_start_effect = { LEVEL = 4 }
+			# The harem's decorum kept, as vanilla's Maintain Harem Decorum did (this mod's events look for it)
+			add_character_flag = hp_harem_keeper_maintaining_decorum
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			calyver_harem_keeper_task_end_effect = { LEVEL = 4 }
+			remove_character_flag = hp_harem_keeper_maintaining_decorum
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

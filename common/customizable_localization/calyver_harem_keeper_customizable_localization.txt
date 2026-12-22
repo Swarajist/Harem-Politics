@@ -14,7 +14,7 @@ hp_harem_spending_level_localization = {
 		trigger = { calyver_harem_spending_level = 3 }
 		localization_key = HP_HAREM_SPENDING_HIGH
 	}
-	text = { # Reserved level, nothing sets it yet
+	text = {
 		trigger = { calyver_harem_spending_level >= 4 }
 		localization_key = HP_HAREM_SPENDING_LAVISH
 	}

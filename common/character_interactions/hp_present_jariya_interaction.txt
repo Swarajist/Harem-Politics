@@ -1,0 +1,128 @@
+﻿## Harem Politics: Present a Jariya (spec section 22k) ##
+# From Splendor level 4, a woman of the ruler's court is given to a vassal or an ally: a concubine to those whose faith
+# and number of concubines allow one, a courtier to the rest. Players only, and only to AI rulers.
+
+hp_present_jariya_interaction = {
+	category = interaction_category_diplomacy
+	icon = concubine_icon
+	desc = hp_present_jariya_interaction_desc
+	greeting = positive
+
+	cooldown_against_recipient = { years = 5 }
+
+	auto_accept = yes
+	ai_will_do = 0
+
+	populate_recipient_list = {
+		scope:actor = {
+			every_courtier = {
+				limit = {
+					hp_can_be_presented_as_jariya_trigger = {
+						GIVER = scope:actor
+						CHARACTER = scope:recipient
+					}
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			hp_splendor_applies_trigger = yes
+		}
+		scope:recipient != scope:actor
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+			is_adult = yes
+			OR = {
+				is_vassal_of = scope:actor
+				is_allied_to = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			custom_tooltip = {
+				text = hp_officer_task_needs_level_4_tt
+				hp_splendor_level >= 4
+			}
+		}
+		scope:recipient = {
+			custom_tooltip = {
+				text = take_concubine_mourning_recipient
+				NOT = { has_character_modifier = mourner_modifier }
+			}
+		}
+		custom_description = {
+			text = hp_present_jariya_none_available
+			object = scope:recipient
+			scope:actor = {
+				any_courtier = {
+					hp_can_be_presented_as_jariya_trigger = {
+						GIVER = scope:actor
+						CHARACTER = scope:recipient
+					}
+				}
+			}
+		}
+		exceptional_diplo_range_trigger = {
+			CHARACTER = scope:actor
+			TARGET = scope:recipient
+		}
+	}
+
+	can_be_picked = {
+		is_adult = yes
+	}
+
+	can_send = {
+		custom_description = {
+			text = character_unavailable_to_be_offered_as_concubine
+			object = scope:secondary_recipient
+			scope:secondary_recipient = {
+				hp_can_be_presented_as_jariya_trigger = {
+					GIVER = scope:actor
+					CHARACTER = scope:recipient
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:recipient = {
+			if = {
+				limit = {
+					allowed_concubines = yes
+					allowed_more_concubines = yes
+				}
+				make_concubine = scope:secondary_recipient
+			}
+			else = {
+				add_courtier = scope:secondary_recipient
+			}
+			# One raised in the harem's graces is the finer gift
+			if = {
+				limit = {
+					scope:secondary_recipient = { has_character_modifier = hp_harem_graces_modifier }
+				}
+				add_opinion = {
+					target = scope:actor
+					modifier = hp_presented_jariya_opinion
+					opinion = 40
+				}
+			}
+			else = {
+				add_opinion = {
+					target = scope:actor
+					modifier = hp_presented_jariya_opinion
+					opinion = 30
+				}
+			}
+		}
+		scope:actor = { calyver_refresh_open_harem_window_effect = yes }
+	}
+}

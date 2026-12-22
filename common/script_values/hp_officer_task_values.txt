@@ -1,0 +1,60 @@
+﻿## Harem Politics: the officers' tasks (hp_officer_task_effects.txt, spec section 22k) ##
+# How strongly a task works: 1 is full strength (quoted in the tasks' tooltips). With authority in the harem to share
+# (calyver_harem_authority_active_trigger), half with none of it and half as much again with all of it; and half as
+# much again at Splendor level 5. Kept in var:hp_head_task_scale and var:hp_keeper_task_scale while the task is under
+# way, since the authority values read root.
+
+# Root = a player ruler
+hp_head_task_scale_value = {
+	value = 1
+	if = {
+		limit = { calyver_harem_authority_active_trigger = yes }
+		value = hp_auth_head_effective
+		divide = 100
+		add = 0.5
+	}
+	if = {
+		limit = { hp_splendor_level >= 5 }
+		multiply = 1.5
+	}
+}
+hp_keeper_task_scale_value = {
+	value = 1
+	if = {
+		limit = { calyver_harem_authority_active_trigger = yes }
+		value = hp_auth_keeper_effective
+		divide = 100
+		add = 0.5
+	}
+	if = {
+		limit = { hp_splendor_level >= 5 }
+		multiply = 1.5
+	}
+}
+
+# Root = a ruler. The strength of the task under way (0 without one), which scales the tasks' modifiers
+hp_head_task_strength = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_head_task_scale }
+		value = var:hp_head_task_scale
+	}
+}
+hp_keeper_task_strength = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_keeper_task_scale }
+		value = var:hp_keeper_task_scale
+	}
+}
+
+# How much work brings a result, at a task's strength a month: a year for Select Palace Beauties, half a year for the
+# others
+hp_task_beauties_work = 12
+hp_task_lesson_work = 6
+# What Endow the Quarters lays by each month at full strength
+hp_task_endow_gain = 2
+hp_task_endow_growth = {
+	value = hp_task_endow_gain
+	multiply = hp_keeper_task_strength
+}

@@ -1,0 +1,105 @@
+﻿## Harem Politics: the officers' tasks (hp_officer_task_effects.txt, spec section 22k) ##
+
+# Root = a player ruler. The Head of the Harem can work at a task that Splendor level LEVEL opens (0: from the start)
+hp_head_task_ready_trigger = {
+	custom_tooltip = {
+		text = hp_officer_task_no_splendor_tt
+		hp_splendor_applies_trigger = yes
+	}
+	custom_tooltip = {
+		text = hp_officer_task_needs_level_$LEVEL$_tt
+		hp_splendor_level >= $LEVEL$
+	}
+	custom_tooltip = {
+		text = hp_officer_task_needs_head_tt
+		exists = var:hp_task_head
+		var:hp_task_head = { is_alive = yes }
+	}
+}
+
+# Root = a player ruler. The Harem Keeper can work at a task that Splendor level LEVEL opens
+hp_keeper_task_ready_trigger = {
+	custom_tooltip = {
+		text = hp_officer_task_no_splendor_tt
+		hp_splendor_applies_trigger = yes
+	}
+	custom_tooltip = {
+		text = hp_officer_task_needs_level_$LEVEL$_tt
+		hp_splendor_level >= $LEVEL$
+	}
+	custom_tooltip = {
+		text = hp_officer_task_needs_keeper_tt
+		employs_court_position = hp_harem_keeper_court_position
+	}
+}
+
+# Root = a player ruler. The Head's chosen task is under way: one is chosen, and all it needs is there
+hp_head_task_running_trigger = {
+	has_variable = hp_head_task
+	OR = {
+		AND = {
+			var:hp_head_task = flag:decorum
+			hp_head_task_ready_trigger = { LEVEL = 0 }
+		}
+		AND = {
+			var:hp_head_task = flag:wellness
+			hp_head_task_ready_trigger = { LEVEL = 1 }
+		}
+		AND = {
+			var:hp_head_task = flag:beauties
+			hp_head_task_ready_trigger = { LEVEL = 2 }
+		}
+		AND = {
+			var:hp_head_task = flag:grace
+			hp_head_task_ready_trigger = { LEVEL = 3 }
+		}
+		AND = {
+			var:hp_head_task = flag:teach
+			hp_head_task_ready_trigger = { LEVEL = 4 }
+		}
+	}
+}
+
+# Root = a player ruler. The Keeper's chosen task is under way
+hp_keeper_task_running_trigger = {
+	has_variable = hp_keeper_task
+	OR = {
+		AND = {
+			var:hp_keeper_task = flag:ear
+			hp_keeper_task_ready_trigger = { LEVEL = 1 }
+		}
+		AND = {
+			var:hp_keeper_task = flag:guard
+			hp_keeper_task_ready_trigger = { LEVEL = 2 }
+		}
+		AND = {
+			var:hp_keeper_task = flag:flatter
+			hp_keeper_task_ready_trigger = { LEVEL = 3 }
+		}
+		AND = {
+			var:hp_keeper_task = flag:endow
+			hp_keeper_task_ready_trigger = { LEVEL = 4 }
+		}
+	}
+}
+
+# Root = a character. A consort or child of LIEGE's, living at their court: whom the Keeper's Guard the Family covers
+hp_guarded_kin_trigger = {
+	is_alive = yes
+	is_courtier_of = $LIEGE$
+	OR = {
+		is_consort_of = $LIEGE$
+		is_child_of = $LIEGE$
+	}
+}
+# Root = a courtier of $GIVER$. Can be presented to $CHARACTER$ (hp_present_jariya_interaction): a woman who could be
+# offered as a concubine, not a consort nor of the close family of her lord
+hp_can_be_presented_as_jariya_trigger = {
+	is_female = yes
+	NOT = { is_consort_of = $GIVER$ }
+	NOT = { is_close_family_of = $GIVER$ }
+	can_be_offered_as_concubine_to_character_trigger = {
+		GIVER = $GIVER$
+		CHARACTER = $CHARACTER$
+	}
+}

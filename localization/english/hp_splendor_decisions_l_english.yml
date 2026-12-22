@@ -1,0 +1,45 @@
+﻿l_english:
+ ### A Fête in the Harem ###
+ hp_harem_fete_decision: "Hold a Harem Fête"
+ hp_harem_fete_decision_desc: "Lamps in every window, musicians behind the screens and a table that is never cleared: my harem is grand enough to be seen at play. I need only decide whom it is all for."
+ hp_harem_fete_decision_tooltip: "Hold a fête in the [harem|E], for the family, for the realm's dignitaries or for the spectacle itself"
+ hp_harem_fete_decision_confirm: "Light the lamps"
+ hp_harem_fete_decision_effect_tt: "You choose whom the fête is for: your family, your vassals and allies, or [harem_splendor|E] itself\n#weak With a $hp_entertainments_court_position$ it costs a quarter less and brings half as much [harem_splendor|E] again#!"
+ hp_harem_fete_needs_consort_tt: "You have at least one [consort|E]"
+ hp_harem_fete_family_tt: "@hp_splendor_icon! [harem_splendor|E]: [SCOPE.ScriptValue('hp_fete_family')|+=0]"
+ hp_harem_fete_guests_tt: "@hp_splendor_icon! [harem_splendor|E]: [SCOPE.ScriptValue('hp_fete_guests')|+=0]"
+ hp_harem_fete_spectacle_tt: "@hp_splendor_icon! [harem_splendor|E]: [SCOPE.ScriptValue('hp_fete_spectacle')|+=0]"
+ hp_harem_fete_every_consort: "Each of your [consorts|E]"
+ hp_harem_fete_every_kin: "Each of your family in the household"
+ hp_harem_fete_every_powerful_vassal: "Each of your [powerful_vassals|E]"
+ hp_harem_fete_every_ally: "Each of your [allies|E]"
+ hp_splendor.0002.t: "A Fête in the Harem"
+ hp_splendor.0002.desc: "The lamps are trimmed, the carpets beaten and the kitchens have not slept in three days. All that is left is the list of guests, and it has been left to me."
+ hp_splendor.0002.desc_presenter: "The lamps are trimmed, the carpets beaten and the kitchens have not slept in three days. [hp_fete_presenter.GetFirstName] brings me the list of guests, still blank at the top.\n\n\"Everything is ready,\" [hp_fete_presenter.GetSheHe] says. \"Tell me only whom it is for.\""
+ hp_splendor.0002.desc_master: "[hp_fete_master.GetFirstName] has thought of everything: the singers, the order of the dishes, the hour at which the lamps upon the water are to be lit.\n\n\"I have planned three evenings,\" [hp_fete_master.GetSheHe] tells me, \"and there is money for one. Whom shall we delight?\""
+ hp_splendor.0002.a: "Tonight is for my family."
+ hp_splendor.0002.b: "Seat the great of the realm in front."
+ hp_splendor.0002.c: "Let them speak of it for years!"
+
+ ### The Harem Masterpiece ###
+ hp_harem_masterpiece_decision: "Commission a Harem Masterpiece"
+ hp_harem_masterpiece_decision_desc: "The best hands in the realm work within my harem's walls, and they have silk, gold thread and time. Let them make one thing by which the splendor of these years will be remembered."
+ hp_harem_masterpiece_decision_tooltip: "Have an [artifact|E] made in your [harem|E], once in your life"
+ hp_harem_masterpiece_decision_confirm: "Let them begin"
+ hp_harem_masterpiece_tapestry: "Garden of the Harem"
+ hp_harem_masterpiece_tapestry_desc: "A great hanging of silk and gold thread, made in the harem in the days of its legendary splendor. The women who wove it hid themselves among the flowers, and no two visitors have counted the same number."
+ hp_harem_masterpiece_brooch: "Peony of the Harem"
+ hp_harem_masterpiece_brooch_desc: "A peony in gold wire and pearl, made in the harem in the days of its legendary splendor. Its petals are thin enough to tremble when the wearer speaks."
+
+ ### Present a Jariya ###
+ hp_present_jariya_interaction: "Present a Jariya"
+ hp_present_jariya_interaction_desc: "Give a woman of your court to [recipient.GetShortUINameNoTooltip]. She becomes a [concubine|E] if [recipient.GetSheHe] may take one, and a [courtier|E] if not. A jariya taught the harem's graces is worth more"
+ actor_secondary_hp_present_jariya_interaction: "Jariya"
+ recipient_secondary_hp_present_jariya_interaction: "Jariya"
+ hp_present_jariya_none_available: "No woman of your court can be presented"
+ hp_presented_jariya_opinion: "Presented a Jariya"
+
+ ### Master of Entertainments ###
+ hp_entertainments_court_position: "Master of Entertainments"
+ hp_entertainments_court_position_desc: "The $hp_entertainments_court_position$ keeps the singers, dancers and storytellers of a [harem|E] grand enough to need them, and sees that no evening there is like the last."
+ hp_entertainments_employer_desc: "$BULLET$$hp_harem_fete_decision$: #P -25%#! cost and #P +50%#! [harem_splendor|E]"

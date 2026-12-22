@@ -46,7 +46,7 @@
  hp_test_favor_report_decision_tooltip: "$hp_test_favor_report_decision_desc$"
  hp_test_favor_report_decision_confirm: "$hp_test_favor_report_decision$"
  hp_test_cycle_spending_decision: "Cycle Household Spending"
- hp_test_cycle_spending_decision_desc: "Household spending goes up one level: None, Low, Medium, High, Lavish (reserved), then back to None."
+ hp_test_cycle_spending_decision_desc: "Household spending goes up one level: None, Low, Medium, High, Lavish, then back to None."
  hp_test_cycle_spending_decision_tooltip: "$hp_test_cycle_spending_decision_desc$"
  hp_test_cycle_spending_decision_confirm: "$hp_test_cycle_spending_decision$"
  hp_test_cycle_spending_tt: "Household spending goes up one level"

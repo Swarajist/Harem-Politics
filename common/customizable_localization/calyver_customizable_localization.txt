@@ -2527,3 +2527,40 @@ hp_splendor_expected_level_name = {
 		localization_key = HP_SPLENDOR_LEVEL_0
 	}
 }
+# Root = a ruler. All that their harem's Splendor level gives, for the Splendor tooltip (hp_splendor_rewards_N)
+hp_splendor_rewards_held = {
+	type = character
+
+	text = {
+		trigger = { hp_splendor_level = 7 }
+		localization_key = HP_SPLENDOR_HELD_7
+	}
+	text = {
+		trigger = { hp_splendor_level = 6 }
+		localization_key = HP_SPLENDOR_HELD_6
+	}
+	text = {
+		trigger = { hp_splendor_level = 5 }
+		localization_key = HP_SPLENDOR_HELD_5
+	}
+	text = {
+		trigger = { hp_splendor_level = 4 }
+		localization_key = HP_SPLENDOR_HELD_4
+	}
+	text = {
+		trigger = { hp_splendor_level = 3 }
+		localization_key = HP_SPLENDOR_HELD_3
+	}
+	text = {
+		trigger = { hp_splendor_level = 2 }
+		localization_key = HP_SPLENDOR_HELD_2
+	}
+	text = {
+		trigger = { hp_splendor_level = 1 }
+		localization_key = HP_SPLENDOR_HELD_1
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_SPLENDOR_HELD_0
+	}
+}

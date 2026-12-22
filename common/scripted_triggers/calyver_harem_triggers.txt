@@ -1451,6 +1451,14 @@ hp_accepts_harems = {
 		hp_accepts_concubinage = yes
 	}
 }
+# Root = a ruler. Splendor is measured for them: their faith has harems, or they keep one whatever it says (two consorts
+# or more). Of anyone else no harem is expected, so none is missed
+hp_splendor_applies_trigger = {
+	OR = {
+		hp_accepts_harems = yes
+		any_consort = { count >= 2 }
+	}
+}
 
 ## Liege Conditions ##
 can_be_visited_trigger = {

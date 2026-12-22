@@ -672,10 +672,10 @@ whole-file overrides if possible.
 
 ---
 
-## 20. Provision: a fifth spending level (inactive)
+## 20. The fifth spending level: Lavish (active since 2026-12-22)
 
-The design reserves a fifth household spending level above High (working name **Lavish**, level 4), not active yet.
-Nothing can select it today; every table that depends on spending already has its row:
+A fifth household spending level above High (**Lavish**, level 4), chosen with a Keeper's task. It needs Splendor level 5
+(Opulent) to start, and stays if Splendor falls later.
 
 | Table | Level 4 value |
 |---|---|
@@ -683,11 +683,11 @@ Nothing can select it today; every table that depends on spending already has it
 | Children's stake | 11.2 |
 | Education success chance | +14% |
 | Yearly skill gain chance | 40% |
-| Splendor push | +30 |
+| Harem's part of Baseline Splendor | ×1.5 (section 22k) |
 | Neglect condition chance | ×0.25 |
 
 - `calyver_harem_spending_level` may return 0–4; script checks use `>=`/`=` so 4 needs no new branches beyond these tables.
-- To enable it: add a Harem Keeper task (or option) that sets level 4, plus localization for "Lavish".
+- The task: hp_harem_keeper_task_spending_lavish.
 
 ---
 
@@ -955,6 +955,8 @@ Nothing can select it today; every table that depends on spending already has it
 
 ## 22j. Splendor overhaul: the skeleton (2026-12-21)
 
+**The formula, the spending and surplus rules, the drift, the levels' rewards and "To come" are superseded by 22k.**
+
 Agreed with the user; built as the skeleton, tasks and positions to follow.
 - **Baseline and drift, as court grandeur (2026-12-22).** The stock (uncapped) drifts toward its Baseline by 10 a
   month (hp_spl_drift_rate), stopping at it. Baseline = harem term + legacy term in points (50 per unit,
@@ -997,6 +999,51 @@ Agreed with the user; built as the skeleton, tasks and positions to follow.
   (hp_spl_tolerated_multiplier; hp_spl_harem_term tests for members, not for each part's value). The overview stat's
   tooltip was a literal multi-line loc entry (unparsed) and the splendor alias lacked its loc. An heir's harem is
   measured, and its tick started, on the player change. The spending texts no longer promise Splendor.
+
+## 22k. Splendor overhaul: the harem's worth, and what the levels bring (2026-12-22)
+
+After a design review. Principle: the game never forces the player to work the system, but rewards it.
+- **Who has Splendor** (hp_splendor_applies_trigger): players of a faith that has harems, or with two consorts or more.
+  Anyone else has no Splendor, no expectations, no penalty and no widget.
+- **The harem's own part, by points.** Each consort at court 30 x worth (0.5-3) x favor score; each young child 10 x
+  care; each grown relative of the household 0/5/10/15/12 by how they were kept. Consorts beyond the rank's number
+  (4/6/10/18/32/62, baron to hegemon) count half. Multiplied by household spending: x0.8 None, 1 Low, 1.15 Medium,
+  1.3 High, 1.5 Lavish; Maintain Decorum adds 10% x its strength.
+- **Beside it:** favor the pot could not place (up to 100), the endowment (up to 200) and the legacy (up to half the
+  Splendor expected of the ruler, at least 50). Tolerated Concubinage and Polygamy +25% each, as before.
+- **Drift:** up to 20 a month towards the Baseline when rising, 10 when falling.
+- **Succession:** a player heir takes up the whole stock and the endowment, and Splendor doesn't fall for six months
+  (var hp_spl_grace).
+- **Against what is expected:** each level above or below gives or costs prestige and court grandeur, up to five
+  levels. The penalty below stays on purpose.
+- **Rewards by level** (each level keeps those under it):
+
+| Level | Gives | Opens |
+|---|---|---|
+| 0 Squalid | - | Maintain Decorum; Household Spending |
+| 1 Meagre | spouse and close family opinion +5 | Attend to Wellness; Ear to the Ground |
+| 2 Modest | stress loss +10% | Select Palace Beauties; Guard the Family |
+| 3 Respectable | courtier opinion +5 | Instill Grace; Flatter Dignitaries; Harem Fête |
+| 4 Graceful | independent ruler opinion +5 | Teach the Children; Endow the Quarters; Present a Jariya |
+| 5 Opulent | dynasty prestige +0.15 a month | Lavish spending; officers' tasks x1.5 |
+| 6 Resplendent | prestige gain +5% | Master of Entertainments |
+| 7 Legendary | dynasty prestige +0.15 more, same-faith opinion +5 | Harem Masterpiece |
+
+- **Officers' tasks** (hp_officer_task_*): one active each for the Head and the Keeper (beside the Keeper's spending
+  task), chosen with the nine buttons in the Harem window. Strength 50%-150% by the officer's authority.
+- **Harem Fête** (hp_harem_fete_decision, hp_splendor.0002): every five years. For the family (+30 Splendor, consorts'
+  favor, kin's opinion, stress), for the dignitaries (+40, powerful vassals' and allies' opinion, prestige) or for the
+  spectacle (+100, court grandeur, a little stress). The Splendor goes to the stock, so it fades towards the Baseline.
+- **Present a Jariya** (hp_present_jariya_interaction): a woman of the court, neither consort nor close family, to an AI
+  vassal or ally; a concubine if they may take one, else a courtier. Opinion +30, +40 with Harem Graces, fading over
+  some ten years; once in five years for each ruler.
+- **Master of Entertainments** (hp_entertainments_court_position): duchy and up. Stress loss 2-10% and court grandeur
+  1-4 by aptitude; fêtes cost a quarter less and bring half as much Splendor again. Stays if Splendor falls.
+- **Harem Masterpiece** (hp_harem_masterpiece_decision): once per ruler. A tapestry for a royal court (grandeur +5), a
+  brooch without one (attraction +10); both prestige gain +5% and stress loss +10%.
+- **Window:** the banner's Splendor widget hides while the Overview is open, which shows Splendor itself. The widget
+  opens the Splendor panel: every level, and what each member of the harem brings.
+- **Not built, on purpose:** Splendor for the AI's harems.
 
 ---
 

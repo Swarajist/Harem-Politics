@@ -302,7 +302,7 @@ hp_auth_keeper_seasoning_rate = {
 	add = 4
 	divide = 18
 }
-# The purse: None 0, Low 3, Medium 6, High 10
+# The purse: None 0, Low 3, Medium 6, High 10, Lavish 12
 hp_auth_keeper_purse = {
 	value = 0
 	if = {
@@ -318,6 +318,10 @@ hp_auth_keeper_purse = {
 		else_if = {
 			limit = { calyver_harem_spending_level = 3 }
 			value = 10
+		}
+		else_if = {
+			limit = { calyver_harem_spending_level >= 4 }
+			value = 12
 		}
 	}
 }

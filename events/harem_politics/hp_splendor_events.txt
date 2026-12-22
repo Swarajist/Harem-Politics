@@ -1,0 +1,202 @@
+﻿namespace = hp_splendor
+
+## Harem Politics: what Harem Splendor brings (spec section 22k) ##
+
+### Select Palace Beauties: the Head of the Harem presents someone new (root = a player ruler) ###
+hp_splendor.0001 = {
+	type = character_event
+	title = hp_splendor.0001.t
+	desc = hp_splendor.0001.desc
+	theme = family
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = scope:hp_presenter
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:bride
+		animation = admiration
+	}
+
+	trigger = {
+		is_ai = no
+		allowed_more_concubines = yes
+		exists = var:hp_task_head
+		var:hp_task_head = { is_alive = yes }
+	}
+
+	immediate = {
+		save_scope_as = liege
+		var:hp_task_head = { save_scope_as = hp_presenter }
+		hidden_effect = { calyver_create_candidate_effect = yes }
+	}
+
+	# A place in the harem
+	option = {
+		name = hp_splendor.0001.a
+		trigger = { allowed_more_concubines = yes }
+		make_concubine = scope:bride
+		scope:hp_presenter = {
+			add_opinion = {
+				target = root
+				modifier = pleased_opinion
+				opinion = 10
+			}
+		}
+	}
+
+	# A place at court only
+	option = {
+		name = hp_splendor.0001.b
+		add_courtier = scope:bride
+	}
+
+	# Sent home
+	option = {
+		name = hp_splendor.0001.c
+		custom_tooltip = hp_splendor.0001.c.tt
+		hidden_effect = {
+			scope:bride = { silent_disappearance_effect = yes }
+		}
+	}
+}
+### A Fete in the Harem (hp_harem_fete_decision): what it is for (root = a player ruler) ###
+hp_splendor.0002 = {
+	type = character_event
+	title = hp_splendor.0002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hp_fete_master }
+				desc = hp_splendor.0002.desc_master
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_fete_presenter }
+				desc = hp_splendor.0002.desc_presenter
+			}
+			desc = hp_splendor.0002.desc
+		}
+	}
+	theme = party
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:hp_fete_presenter
+		animation = personality_honorable
+	}
+
+	immediate = {
+		# The Master of Entertainments presents it, else the Head of the Harem, else the primary spouse
+		random_court_position_holder = {
+			type = hp_entertainments_court_position
+			save_scope_as = hp_fete_master
+			save_scope_as = hp_fete_presenter
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:hp_fete_presenter }
+				exists = var:hp_task_head
+				var:hp_task_head = { is_alive = yes }
+			}
+			var:hp_task_head = { save_scope_as = hp_fete_presenter }
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:hp_fete_presenter }
+				exists = primary_spouse
+			}
+			primary_spouse = { save_scope_as = hp_fete_presenter }
+		}
+		# The Splendor each kind of fete brings, half as much again with a Master of Entertainments
+		save_scope_value_as = {
+			name = hp_fete_family
+			value = {
+				value = 30
+				if = {
+					limit = { exists = scope:hp_fete_master }
+					multiply = 1.5
+				}
+			}
+		}
+		save_scope_value_as = {
+			name = hp_fete_guests
+			value = {
+				value = 40
+				if = {
+					limit = { exists = scope:hp_fete_master }
+					multiply = 1.5
+				}
+			}
+		}
+		save_scope_value_as = {
+			name = hp_fete_spectacle
+			value = {
+				value = 100
+				if = {
+					limit = { exists = scope:hp_fete_master }
+					multiply = 1.5
+				}
+			}
+		}
+	}
+
+	# For the family
+	option = {
+		name = hp_splendor.0002.a
+		hp_harem_fete_splendor_effect = { PART = family }
+		every_consort = {
+			custom = hp_harem_fete_every_consort
+			calyver_favor_moderate_gain_effect = yes
+		}
+		every_courtier = {
+			custom = hp_harem_fete_every_kin
+			limit = {
+				hp_household_member_trigger = { LIEGE = root }
+				NOT = { is_consort_of = root }
+			}
+			add_opinion = {
+				target = root
+				modifier = pleased_opinion
+				opinion = 15
+			}
+		}
+		stress_impact = { base = medium_stress_impact_loss }
+	}
+
+	# For the realm's great and good
+	option = {
+		name = hp_splendor.0002.b
+		hp_harem_fete_splendor_effect = { PART = guests }
+		every_powerful_vassal = {
+			custom = hp_harem_fete_every_powerful_vassal
+			add_opinion = {
+				target = root
+				modifier = impressed_opinion
+				opinion = 15
+			}
+		}
+		every_ally = {
+			custom = hp_harem_fete_every_ally
+			add_opinion = {
+				target = root
+				modifier = impressed_opinion
+				opinion = 15
+			}
+		}
+		add_prestige = medium_prestige_gain
+	}
+
+	# For the sight of it
+	option = {
+		name = hp_splendor.0002.c
+		hp_harem_fete_splendor_effect = { PART = spectacle }
+		if = {
+			limit = { has_royal_court = yes }
+			change_current_court_grandeur = medium_court_grandeur_gain
+		}
+		stress_impact = { base = minor_stress_impact_loss }
+	}
+}
