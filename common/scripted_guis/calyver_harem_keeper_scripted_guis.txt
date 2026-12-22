@@ -86,3 +86,9 @@ hp_harem_back_keeper = {
 		}
 	}
 }
+
+# The Keeper's seat has its place in the Harem window, even for those of too low a rank to fill it
+hp_harem_keeper_seat = {
+	scope = character
+	is_shown = { hp_harem_keeper_seat_trigger = yes }
+}

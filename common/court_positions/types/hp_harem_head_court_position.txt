@@ -3,7 +3,8 @@
 # five tasks are the levels of Oversee Education (hp_harem_head_tasks.txt), as household spending's are the Harem
 # Keeper's. Only players have one: the AI's harems are abstracted.
 hp_harem_head_court_position = {
-	sort_order = 370
+	# Last: the court tab leaves it out (gui/00_hp_court_positions.gui), and the Harem window has it instead
+	sort_order = -1000
 	max_available_positions = 1
 	minimum_rank = county
 	skill = learning

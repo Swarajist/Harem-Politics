@@ -17,3 +17,11 @@ calyver_harem_spending_unlocked_trigger = {
 		}
 	}
 }
+
+# Scope: a ruler. Their harem has room for a Harem Keeper, whatever their rank
+hp_harem_keeper_seat_trigger = {
+	is_ai = no
+	is_adult = yes
+	has_settled_harem_trigger = yes
+	NOT = { has_game_rule = consort_favor_off }
+}

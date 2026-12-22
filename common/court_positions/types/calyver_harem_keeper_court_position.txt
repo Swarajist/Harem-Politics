@@ -5,7 +5,8 @@
 # monthly cost. Without a Keeper spending is None; with one but no task, Low (calyver_household events).
 # Only players have one: the AI's harems are abstracted.
 hp_harem_keeper_court_position = {
-	sort_order = 371
+	# Last: the court tab leaves it out (gui/00_hp_court_positions.gui), and the Harem window has it instead
+	sort_order = -1000
 	max_available_positions = 1
 	minimum_rank = duchy
 	skill = stewardship
@@ -185,11 +186,10 @@ hp_harem_keeper_court_position = {
 	}
 
 	# Is this an available position for this court? (root is court owner)
+	# The rank is asked for here too, or the court tab would count it among the positions out of reach
 	is_shown = {
-		is_ai = no
-		is_adult = yes
-		has_settled_harem_trigger = yes
-		NOT = { has_game_rule = consort_favor_off }
+		hp_harem_keeper_seat_trigger = yes
+		highest_held_title_tier >= tier_duchy
 	}
 
 	valid_position = {

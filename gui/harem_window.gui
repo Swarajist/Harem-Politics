@@ -2271,7 +2271,7 @@ types harem_types {
 					}
 
 					# The figure, the office and the upkeep, mirroring the Head's frame: 22 further right while the options are closed.
-					# Hovering it shows Replace, as in the court tab.
+					# Hovering it shows Replace and Dismiss, as the court tab does for other positions: it leaves the Keeper out.
 					widget = {
 						size = { 200 280 }
 						datacontext = "[CourtPosition.GetEmployee]"
@@ -2314,12 +2314,12 @@ types harem_types {
 								}
 							}
 
-							# Replace: shown while the Keeper is hovered
+							# Replace and Dismiss: shown while the Keeper is hovered
 							widget = {
 								visible = "[GetVariableSystem.Exists( 'hp_harem_keeper_hover' )]"
 								visible_at_creation = no
 								position = { 32 22 }
-								size = { 30 30 }
+								size = { 30 64 }
 
 								state = {
 									name = _show
@@ -2342,12 +2342,26 @@ types harem_types {
 										parentanchor = center
 									}
 								}
+
+								button_round = {
+									position = { 0 34 }
+									size = { 30 30 }
+									onclick = "[CourtPosition.OpenRevokeConfirmation]"
+									tooltip = "COURT_POSITION_REVOKE"
+									using = tooltip_ne
+
+									button_cancel = {
+										alwaystransparent = yes
+										size = { 24 24 }
+										parentanchor = center
+									}
+								}
 							}
 						}
 
 						# Vacant: an empty seat that appoints one
 						button = {
-							visible = "[And( Not( Character.IsValid ), CourtPositionType.IsShown( GetPlayer ) )]"
+							visible = "[And( Not( Character.IsValid ), GetScriptedGui('hp_harem_keeper_seat').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 							parentanchor = top|hcenter
 							position = { 12 12 }
 							size = { 160 221 }

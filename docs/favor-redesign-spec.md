@@ -1042,6 +1042,10 @@ After a design review. Principle: the game never forces the player to work the s
   - Cost a month: 0.15 gold a child at Low, then x2, x4, x8; x1.2 to x0.8 by the Head's aptitude (learning and
     diplomacy).
   - None until the player chooses. A change holds for a year. The level outlasts the Head who set it.
+- **The harem's offices** (Head of the Harem, Harem Keeper) are left out of the court tab, and are seen to in the Harem
+  window alone: click the empty seat to appoint a Keeper, hover over the Keeper to replace or dismiss them. The Head's office
+  still goes with the seat. gui/00_hp_court_positions.gui redefines vanilla's vbox_court_positions for it: compare it
+  with vanilla's after a patch. (is_shown cannot do this: a position it hides cannot be held.)
 - **Harem Fête** (hp_harem_fete_decision, hp_splendor.0002): every five years. For the family (+30 Splendor, consorts'
   favor, kin's opinion, stress), for the dignitaries (+40, powerful vassals' and allies' opinion, prestige) or for the
   spectacle (+100, court grandeur, a little stress). The Splendor goes to the stock, so it fades towards the Baseline.
