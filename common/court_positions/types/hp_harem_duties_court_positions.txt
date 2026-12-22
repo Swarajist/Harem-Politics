@@ -1,0 +1,176 @@
+﻿## Harem Politics: the second offices of the Head of the Harem and the Harem Keeper ##
+# A court position works at one task at a time, and theirs set the spending on education and on the household. These hold
+# their other tasks (hp_harem_duties_tasks.txt), so that one of those can be under way as well.
+# Whoever holds the office itself holds this one too, and nobody else (hp_duties_sync_effect). It is never seen as an
+# office: it bears the same name, pays nothing, and the court tab leaves it out (gui/00_hp_court_positions.gui).
+hp_harem_head_duties_court_position = {
+	sort_order = -1000
+	max_available_positions = 1
+	minimum_rank = county
+	skill = learning
+
+	court_position_asset = {
+		animation = survey
+		background = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_western.dds"
+	}
+
+	opinion = {
+		value = 0
+	}
+
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	# Their aptitude for the office itself, with a level (20) more or less by their authority in the harem, and a level more
+	# from Splendor level 5
+	aptitude = {
+		value = 1
+		add = hp_harem_head_aptitude_value
+		if = {
+			limit = {
+				liege ?= { has_variable = hp_head_duties_authority }
+			}
+			add = {
+				value = liege.var:hp_head_duties_authority
+				desc = hp_duties_aptitude_authority
+			}
+		}
+		if = {
+			limit = {
+				liege ?= { has_variable = hp_duties_splendor }
+			}
+			add = {
+				value = 20
+				desc = hp_duties_aptitude_splendor
+			}
+		}
+	}
+
+	is_shown = {
+		hp_harem_head_office_kept_trigger = yes
+	}
+
+	valid_position = {
+		hp_harem_head_office_kept_trigger = yes
+	}
+
+	is_shown_character = {
+		scope:employee = { has_court_position = hp_harem_head_court_position }
+	}
+
+	valid_character = {
+		scope:employee = {
+			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			custom_tooltip = {
+				text = hp_harem_head_duties_holder_tt
+				has_court_position = hp_harem_head_court_position
+			}
+		}
+	}
+
+	revoke_cost = {
+		prestige = {
+			value = 0
+		}
+	}
+
+	# A new holder has no task yet
+	on_court_position_received = {
+		hidden_effect = {
+			scope:liege = { hp_duty_forget_effect = { OFFICE = head } }
+		}
+	}
+
+	ai_position_score = {
+		value = -1000
+	}
+	ai_candidate_score = {
+		value = 0
+	}
+}
+
+hp_harem_keeper_duties_court_position = {
+	sort_order = -1000
+	max_available_positions = 1
+	minimum_rank = duchy
+	skill = stewardship
+
+	court_position_asset = {
+		animation = survey
+		background = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	}
+
+	opinion = {
+		value = 0
+	}
+
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	# Their aptitude for the office itself, with a level (20) more or less by their authority in the harem, and a level more
+	# from Splendor level 5
+	aptitude = {
+		value = 1
+		add = hp_harem_keeper_aptitude_value
+		if = {
+			limit = {
+				liege ?= { has_variable = hp_keeper_duties_authority }
+			}
+			add = {
+				value = liege.var:hp_keeper_duties_authority
+				desc = hp_duties_aptitude_authority
+			}
+		}
+		if = {
+			limit = {
+				liege ?= { has_variable = hp_duties_splendor }
+			}
+			add = {
+				value = 20
+				desc = hp_duties_aptitude_splendor
+			}
+		}
+	}
+
+	is_shown = {
+		hp_harem_keeper_seat_trigger = yes
+		highest_held_title_tier >= tier_duchy
+	}
+
+	valid_position = {
+		hp_harem_keeper_seat_trigger = yes
+		highest_held_title_tier >= tier_duchy
+	}
+
+	is_shown_character = {
+		scope:employee = { has_court_position = hp_harem_keeper_court_position }
+	}
+
+	valid_character = {
+		scope:employee = {
+			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			custom_tooltip = {
+				text = hp_harem_keeper_duties_holder_tt
+				has_court_position = hp_harem_keeper_court_position
+			}
+		}
+	}
+
+	revoke_cost = {
+		prestige = {
+			value = 0
+		}
+	}
+
+	# A new holder has no task yet
+	on_court_position_received = {
+		hidden_effect = {
+			scope:liege = { hp_duty_forget_effect = { OFFICE = keeper } }
+		}
+	}
+
+	ai_position_score = {
+		value = -1000
+	}
+	ai_candidate_score = {
+		value = 0
+	}
+}

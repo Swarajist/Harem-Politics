@@ -1008,7 +1008,7 @@ After a design review. Principle: the game never forces the player to work the s
 - **The harem's own part, by points.** Each consort at court 30 x worth (0.5-3) x favor score; each young child 10 x
   care; each grown relative of the household 0/5/10/15/12 by how they were kept. Consorts beyond the rank's number
   (4/6/10/18/32/62, baron to hegemon) count half. Multiplied by household spending: x0.8 None, 1 Low, 1.15 Medium,
-  1.3 High, 1.5 Lavish; Maintain Decorum adds 10% x its strength.
+  1.3 High, 1.5 Lavish; Maintain Decorum adds 5-20% by the Head's aptitude.
 - **Beside it:** favor the pot could not place (up to 100), the endowment (up to 200) and the legacy (up to half the
   Splendor expected of the ruler, at least 50). Tolerated Concubinage and Polygamy +25% each, as before.
 - **Drift:** up to 20 a month towards the Baseline when rising, 10 when falling.
@@ -1025,13 +1025,18 @@ After a design review. Principle: the game never forces the player to work the s
 | 2 Modest | stress loss +10% | Select Palace Beauties; Guard the Family |
 | 3 Respectable | courtier opinion +5 | Instill Grace; Flatter Dignitaries; Harem Fête |
 | 4 Graceful | independent ruler opinion +5 | Endow the Quarters; Present a Jariya |
-| 5 Opulent | dynasty prestige +0.15 a month | Lavish spending; Lavish education; officers' tasks x1.5 |
+| 5 Opulent | dynasty prestige +0.15 a month | Lavish spending; Lavish education; officers' tasks one aptitude level up |
 | 6 Resplendent | prestige gain +5% | Master of Entertainments |
 | 7 Legendary | dynasty prestige +0.15 more, same-faith opinion +5 | Harem Masterpiece |
 
-- **Officers' tasks** (hp_officer_task_*): one active each for the Head and the Keeper, chosen with the buttons in the
-  Harem window, beside the spending each oversees (education, the household). Strength 50%-150% by the officer's
-  authority.
+- **Officers' tasks** (hp_harem_duties_tasks.txt): one active each for the Head and the Keeper, beside the spending each
+  oversees (education, the household). They are court position tasks with vanilla's buttons and tooltips. An office can
+  only work at one task at a time, so each officer also holds a hidden second office for these
+  (hp_harem_duties_court_positions.txt, kept in step by hp_duties_sync_effect; the court tab leaves it out).
+  - What they give follows aptitude for that second office: 50/75/100/150/200% from terrible to excellent. That is the
+    aptitude for the office itself, up to a level more or less by authority in the harem, and a level more from
+    Splendor 5. (Until 2026-12-22: 50-150% by authority alone, x1.5 from Splendor 5.)
+  - Splendor opens them; one under way stays if Splendor falls. A new Head or Keeper starts without one.
 - **The Head's office** (hp_harem_head_court_position, hp_harem_education_*): a court position that goes with the seat.
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
 - **Oversee Education** (hp_harem_head_task_education_*): the office's five tasks, in place of Teach the Children. They

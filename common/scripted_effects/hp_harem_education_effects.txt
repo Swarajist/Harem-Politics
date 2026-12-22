@@ -49,6 +49,7 @@ hp_harem_head_office_sync_effect = {
 			court_position = hp_harem_head_court_position
 		}
 	}
+	hp_duties_sync_effect = { OFFICE = head }
 	hp_harem_education_charge_effect = yes
 }
 

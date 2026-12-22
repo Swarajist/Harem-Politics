@@ -1,8 +1,8 @@
 ﻿## Harem Politics: the tasks of the Head of the Harem's office: Oversee Education, one for each level of spending ##
 # Each sets the level while it runs (hp_harem_education_start_effect) and costs what the children's lessons do at that
 # level. A change holds for a year from the next month, so the other levels are locked until then
-# (hp_harem_education_unlocked_trigger). The Head's other four tasks are not court position tasks, but buttons beside
-# this one's in the Harem window (hp_officer_task_effects.txt).
+# (hp_harem_education_unlocked_trigger). The Head's other four tasks belong to a second office of
+# theirs, so that one can be under way beside this (hp_harem_duties_tasks.txt).
 # The window lists them in the order they are written, to the right of its education button: None is nearest the button
 # and each level costs more the further it lies, mirroring the Keeper's (calyver_harem_keeper_tasks.txt).
 

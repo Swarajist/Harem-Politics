@@ -2,7 +2,8 @@
 # This mod's own office, beside vanilla's Keeper of the Harem (00_celestial_court_positions.txt, left as it is): it has
 # the Keeper's icon and court art, and this mod's events look for it rather than vanilla's. Its five tasks are the
 # spending levels (calyver_harem_keeper_tasks.txt): each sets the level and carries the household's cost as its own
-# monthly cost. Without a Keeper spending is None; with one but no task, Low (calyver_household events).
+# monthly cost. The Keeper's others belong to a second office (hp_harem_duties_court_positions.txt). Without a Keeper
+# spending is None; with one but no task, Low (calyver_household events).
 # Only players have one: the AI's harems are abstracted.
 hp_harem_keeper_court_position = {
 	# Last: the court tab leaves it out (gui/00_hp_court_positions.gui), and the Harem window has it instead
@@ -142,8 +143,13 @@ hp_harem_keeper_court_position = {
 	# Spending follows the next day: Low with a Keeper and no task, None without one
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		hidden_effect = {
+			scope:liege = {
+				hp_duties_sync_effect = { OFFICE = keeper }
+				calyver_refresh_open_harem_window_effect = yes
+			}
+		}
 		scope:liege = {
-			calyver_refresh_open_harem_window_effect = yes
 			trigger_event = {
 				id = calyver_household.0002
 				days = 1
@@ -152,6 +158,20 @@ hp_harem_keeper_court_position = {
 	}
 	on_court_position_revoked = {
 		basic_revoked_court_position_effect = yes
+		# Their other tasks go with the office
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:employee = { has_court_position = hp_harem_keeper_duties_court_position }
+				}
+				scope:liege = {
+					revoke_court_position = {
+						recipient = scope:employee
+						court_position = hp_harem_keeper_duties_court_position
+					}
+				}
+			}
+		}
 		scope:liege = {
 			trigger_event = {
 				id = calyver_household.0002

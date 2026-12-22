@@ -1,14 +1,13 @@
 ﻿## Harem Politics: the tasks of the Head of the Harem and the Harem Keeper (spec section 22k) ##
-# Each works at one task at a time, chosen with the options beside their figures in the Harem window's banner
-# (hp_officer_task_scripted_guis.txt), or at none: nothing is chosen for the player, and nothing is lost without one.
-# Harem Splendor opens them, a pair at each level (hp_head_task_ready_trigger), and the officer's authority in the harem
-# makes them stronger (hp_officer_task_values.txt).
-#	hp_head_task: flag:decorum, wellness, beauties or grace. Beside it the Head oversees the children's education, with the
-#		tasks of their office (hp_harem_education_effects.txt)
+# They are court position tasks (hp_harem_duties_tasks.txt) of a second office each officer holds
+# (hp_harem_duties_court_positions.txt), chosen with the buttons beside their figures in the Harem window's banner. Nothing is
+# chosen for the player, and nothing is lost without one.
+#	hp_head_task: flag:decorum, wellness, beauties or grace, while it is under way. Beside it the Head oversees the
+#		children's education, with the tasks of their office itself (hp_harem_education_effects.txt)
 #	hp_keeper_task: flag:ear, guard, flatter or endow
-#	hp_head_task_scale, hp_keeper_task_scale: the task's strength, only while it is under way. A task that lacks what it
-#		needs (the level, or the officer) waits, still chosen
 #	hp_head_task_progress: the work done toward the task's next result
+#	hp_head_duties_authority, hp_keeper_duties_authority: what authority in the harem does for their aptitude
+#	hp_duties_splendor: Splendor is at level 5 or higher, which does the same
 #	hp_task_head: the Head, as the tasks know them (var:hp_harem_head is the seat's own, compared when it changes)
 
 # Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect), after the harem's authority
@@ -24,17 +23,10 @@ hp_officer_tasks_monthly_effect = {
 		save_scope_as = harem_liege
 		calyver_harem_find_head_effect = yes
 	}
+	hp_duties_measure_effect = yes
 	hp_officer_tasks_note_head_effect = yes
+	hp_duties_sync_effect = { OFFICE = keeper }
 	hp_harem_education_monthly_effect = yes
-	# Saves from before Oversee Education: it took the place of Teach the Children
-	if = {
-		limit = { var:hp_head_task ?= flag:teach }
-		remove_variable = hp_head_task
-		remove_variable = hp_head_task_progress
-	}
-	hp_officer_tasks_refresh_effect = yes
-	hp_head_task_work_effect = yes
-	hp_keeper_task_work_effect = yes
 }
 
 # Scope: a ruler, after calyver_harem_find_head_effect. Notes who heads the harem, for the Head's tasks,
@@ -57,195 +49,140 @@ hp_officer_tasks_note_head_effect = {
 	hp_harem_head_office_sync_effect = yes
 }
 
-# Root = a player ruler. Chooses TASK for the Head, or sets it down if it was already chosen. The last one's work is lost
-hp_head_task_pick_effect = {
+# Root = a player ruler. Notes what the officers' aptitude for these tasks takes from the harem: their authority, and
+# whether its Splendor is at level 5. Aptitude must not read Splendor itself: Splendor's Baseline reads it in turn, through
+# Maintain Decorum, and would never be done
+hp_duties_measure_effect = {
 	if = {
-		limit = { var:hp_head_task ?= flag:$TASK$ }
-		custom_tooltip = hp_officer_task_stop_tt
-		hidden_effect = { remove_variable = hp_head_task }
+		limit = { hp_splendor_level >= 5 }
+		set_variable = hp_duties_splendor
 	}
-	else = {
-		custom_tooltip = hp_head_task_$TASK$_effect_tt
-		hidden_effect = {
-			set_variable = {
-				name = hp_head_task
-				value = flag:$TASK$
-			}
-		}
+	else = { remove_variable = hp_duties_splendor }
+	set_variable = {
+		name = hp_head_duties_authority
+		value = hp_head_duties_authority_value
 	}
-	hidden_effect = {
-		remove_variable = hp_head_task_progress
-		hp_officer_tasks_refresh_effect = yes
+	set_variable = {
+		name = hp_keeper_duties_authority
+		value = hp_keeper_duties_authority_value
 	}
 }
 
-# Root = a player ruler. Chooses TASK for the Keeper, or sets it down if it was already chosen
-hp_keeper_task_pick_effect = {
-	if = {
-		limit = { var:hp_keeper_task ?= flag:$TASK$ }
-		custom_tooltip = hp_officer_task_stop_tt
-		hidden_effect = { remove_variable = hp_keeper_task }
-	}
-	else = {
-		custom_tooltip = hp_keeper_task_$TASK$_effect_tt
-		hidden_effect = {
-			set_variable = {
-				name = hp_keeper_task
-				value = flag:$TASK$
+# Scope: a ruler (not root). Whoever is Head of the Harem or Harem Keeper (OFFICE = head or keeper) has the second office
+# that holds their other tasks, and nobody else does
+hp_duties_sync_effect = {
+	save_temporary_scope_as = hp_duties_ruler
+	random_court_position_holder = {
+		type = hp_harem_$OFFICE$_duties_court_position
+		limit = { NOT = { has_court_position = hp_harem_$OFFICE$_court_position } }
+		save_temporary_scope_as = hp_duties_old
+		scope:hp_duties_ruler = {
+			revoke_court_position = {
+				recipient = scope:hp_duties_old
+				court_position = hp_harem_$OFFICE$_duties_court_position
 			}
 		}
 	}
-	hidden_effect = { hp_officer_tasks_refresh_effect = yes }
+	if = {
+		limit = {
+			exists = court_position:hp_harem_$OFFICE$_court_position
+			NOT = { employs_court_position = hp_harem_$OFFICE$_duties_court_position }
+		}
+		court_position:hp_harem_$OFFICE$_court_position = { save_temporary_scope_as = hp_duties_new }
+		appoint_court_position = {
+			recipient = scope:hp_duties_new
+			court_position = hp_harem_$OFFICE$_duties_court_position
+		}
+	}
 }
 
-# Root = a player ruler. Measures both tasks' strength afresh, and gives what the ones under way give
-hp_officer_tasks_refresh_effect = {
-	hp_officer_tasks_drop_modifiers_effect = yes
-	if = {
-		limit = { hp_head_task_running_trigger = yes }
+# Root = the holder of a second office, scope:liege = their employer. DUTY starts
+hp_duty_start_effect = {
+	scope:liege = {
 		set_variable = {
-			name = hp_head_task_scale
-			value = hp_head_task_scale_value
+			name = hp_$OFFICE$_task
+			value = flag:$DUTY$
 		}
-		if = {
-			limit = { var:hp_head_task = flag:wellness }
-			add_character_modifier = hp_head_task_wellness_modifier
-		}
+		remove_variable = hp_$OFFICE$_task_progress
 	}
-	if = {
-		limit = { hp_keeper_task_running_trigger = yes }
-		set_variable = {
-			name = hp_keeper_task_scale
-			value = hp_keeper_task_scale_value
-		}
+}
+
+# Root = the holder of a second office, scope:liege = their employer. DUTY ends, and the work toward its next result is
+# lost. If another has started in its place, that one stands
+hp_duty_end_effect = {
+	scope:liege = {
 		if = {
-			limit = { var:hp_keeper_task = flag:ear }
-			add_character_modifier = hp_keeper_task_ear_modifier
-		}
-		else_if = {
-			limit = { var:hp_keeper_task = flag:guard }
-			add_character_modifier = hp_keeper_task_guard_modifier
-			save_temporary_scope_as = hp_guard_liege
-			every_courtier = {
-				limit = { hp_guarded_kin_trigger = { LIEGE = scope:hp_guard_liege } }
-				add_character_modifier = {
-					modifier = hp_keeper_guarded_modifier
-					days = 45
-				}
-			}
-		}
-		else_if = {
-			limit = { var:hp_keeper_task = flag:flatter }
-			add_character_modifier = hp_keeper_task_flatter_modifier
-		}
-		else_if = {
-			# Nothing is laid by, or paid, in debt or once the quarters are fully endowed
-			limit = {
-				var:hp_keeper_task = flag:endow
-				gold >= 0
-				hp_spl_endowment_term < hp_spl_endowment_max
-			}
-			add_character_modifier = hp_keeper_task_endow_modifier
+			limit = { var:hp_$OFFICE$_task ?= flag:$DUTY$ }
+			hp_duty_forget_effect = { OFFICE = $OFFICE$ }
 		}
 	}
 }
 
-# Root = a ruler. Drops what the tasks give, and their strength
-hp_officer_tasks_drop_modifiers_effect = {
-	remove_variable = hp_head_task_scale
-	remove_variable = hp_keeper_task_scale
-	if = {
-		limit = { has_character_modifier = hp_head_task_wellness_modifier }
-		remove_character_modifier = hp_head_task_wellness_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_keeper_task_ear_modifier }
-		remove_character_modifier = hp_keeper_task_ear_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_keeper_task_guard_modifier }
-		remove_character_modifier = hp_keeper_task_guard_modifier
-		every_courtier = {
-			limit = { has_character_modifier = hp_keeper_guarded_modifier }
-			remove_character_modifier = hp_keeper_guarded_modifier
-		}
-	}
-	if = {
-		limit = { has_character_modifier = hp_keeper_task_flatter_modifier }
-		remove_character_modifier = hp_keeper_task_flatter_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_keeper_task_endow_modifier }
-		remove_character_modifier = hp_keeper_task_endow_modifier
-	}
+# Scope: a ruler. No task is under way
+hp_duty_forget_effect = {
+	remove_variable = hp_$OFFICE$_task
+	remove_variable = hp_$OFFICE$_task_progress
+	# Saves from before these were court position tasks
+	remove_variable = hp_$OFFICE$_task_scale
 }
 
 # Root = a ruler who no longer keeps a measured harem (calyver_favor_pool_clear_effect). Forgets the tasks
 hp_officer_tasks_clear_effect = {
-	hp_officer_tasks_drop_modifiers_effect = yes
-	remove_variable = hp_head_task
-	remove_variable = hp_keeper_task
-	remove_variable = hp_head_task_progress
+	hp_duty_forget_effect = { OFFICE = head }
+	hp_duty_forget_effect = { OFFICE = keeper }
+	remove_variable = hp_head_duties_authority
+	remove_variable = hp_keeper_duties_authority
+	remove_variable = hp_duties_splendor
 	remove_variable = hp_task_head
 	hp_harem_education_clear_effect = yes
 }
 
-# Root = a player ruler. A month of the Head's work, and its result when there is enough of it
-hp_head_task_work_effect = {
+# Scope: a player ruler. A month of the Head's work toward the next result. What waits is not stored up past one of them
+hp_head_duty_progress_effect = {
 	if = {
-		limit = {
-			has_variable = hp_head_task_scale
-			OR = {
-				var:hp_head_task ?= flag:beauties
-				var:hp_head_task ?= flag:grace
-			}
-		}
-		if = {
-			limit = { NOT = { has_variable = hp_head_task_progress } }
-			set_variable = {
-				name = hp_head_task_progress
-				value = 0
-			}
-		}
-		change_variable = {
+		limit = { NOT = { has_variable = hp_head_task_progress } }
+		set_variable = {
 			name = hp_head_task_progress
-			add = var:hp_head_task_scale
+			value = 0
 		}
-		if = {
-			limit = { var:hp_head_task = flag:beauties }
-			if = {
-				# Found, but presented only when there is a place for them
-				limit = {
-					var:hp_head_task_progress >= hp_task_beauties_work
-					allowed_more_concubines = yes
-					is_available = yes
-				}
-				remove_variable = hp_head_task_progress
-				trigger_event = hp_splendor.0001
-			}
-		}
-		else_if = {
-			limit = {
-				var:hp_head_task = flag:grace
-				var:hp_head_task_progress >= hp_task_lesson_work
-			}
-			hp_head_task_grace_effect = yes
-		}
-		# Work kept waiting is not stored up past one result
-		if = {
-			limit = {
-				has_variable = hp_head_task_progress
-				var:hp_head_task_progress > hp_task_beauties_work
-			}
-			set_variable = {
-				name = hp_head_task_progress
-				value = hp_task_beauties_work
-			}
+	}
+	change_variable = {
+		name = hp_head_task_progress
+		add = hp_head_duties_strength
+	}
+	if = {
+		limit = { var:hp_head_task_progress > hp_task_beauties_work }
+		set_variable = {
+			name = hp_head_task_progress
+			value = hp_task_beauties_work
 		}
 	}
 }
 
-# Root = a player ruler. Instill Grace: one consort at court who hasn't them learns the harem's graces, for good
+# Scope: a player ruler. A month of Select Palace Beauties: someone found is presented only when there is a place for them
+hp_head_duty_beauties_work_effect = {
+	hp_head_duty_progress_effect = yes
+	if = {
+		limit = {
+			var:hp_head_task_progress >= hp_task_beauties_work
+			allowed_more_concubines = yes
+			is_available = yes
+		}
+		remove_variable = hp_head_task_progress
+		trigger_event = hp_splendor.0001
+	}
+}
+
+# Scope: a player ruler. A month of Instill Grace
+hp_head_duty_grace_work_effect = {
+	hp_head_duty_progress_effect = yes
+	if = {
+		limit = { var:hp_head_task_progress >= hp_task_lesson_work }
+		hp_head_task_grace_effect = yes
+	}
+}
+
+# Scope: a player ruler. Instill Grace: one consort at court who hasn't them learns the harem's graces, for good
 hp_head_task_grace_effect = {
 	save_temporary_scope_as = hp_grace_liege
 	random_consort = {
@@ -272,10 +209,28 @@ hp_head_task_grace_effect = {
 	}
 }
 
-# Root = a player ruler. A month of the Keeper's work: Endow the Quarters lays something by
-hp_keeper_task_work_effect = {
+# Scope: a player ruler. Guard the Family: their consorts and children at court are guarded too, renewed each month
+hp_guard_kin_effect = {
+	save_temporary_scope_as = hp_guard_liege
+	every_courtier = {
+		limit = { hp_guarded_kin_trigger = { LIEGE = scope:hp_guard_liege } }
+		add_character_modifier = {
+			modifier = hp_keeper_guarded_modifier
+			days = 45
+		}
+	}
+}
+hp_guard_kin_end_effect = {
+	every_courtier = {
+		limit = { has_character_modifier = hp_keeper_guarded_modifier }
+		remove_character_modifier = hp_keeper_guarded_modifier
+	}
+}
+
+# Scope: a player ruler. A month of Endow the Quarters lays something by
+hp_keeper_duty_endow_work_effect = {
 	if = {
-		limit = { has_character_modifier = hp_keeper_task_endow_modifier }
+		limit = { hp_task_endow_possible_trigger = yes }
 		if = {
 			limit = { NOT = { has_variable = hp_spl_endowment } }
 			set_variable = {
@@ -296,6 +251,7 @@ hp_keeper_task_work_effect = {
 		}
 	}
 }
+
 # Root = a player ruler. The Harem Masterpiece: a tapestry of the harem's gardens for a royal court, a brooch for a ruler
 # without one. Its maker of record is the Head of the Harem, if there is one
 hp_harem_masterpiece_effect = {

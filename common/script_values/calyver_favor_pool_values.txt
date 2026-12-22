@@ -252,7 +252,7 @@ hp_raised_primary_favor_floor = {
 # (hp_spl_endowment_term) come on top. Levels 0-7 on one scale for every rank (hp_splendor_level); the level expected
 # scales with rank and realm size (hp_splendor_expected_level): below it prestige and court grandeur suffer, above it
 # they gain (hp_harem_splendor_below_N, _above_N). Each level reached also has rewards of its own, whatever is expected
-# (hp_splendor_rewards_N), and opens the officers' tasks (hp_officer_task_values.txt).
+# (hp_splendor_rewards_N), and opens the officers' tasks (hp_duty_open_trigger).
 # A ruler whose faith has no harems and who has fewer than two consorts has none of it (hp_splendor_applies_trigger).
 # None of these values reads root: the Harem window's refresh runs them from character interactions, which have none.
 # The ruler is this (prev inside their lists); the kin values take the ruler as prev.
@@ -779,17 +779,15 @@ hp_spl_spending_multiplier = {
 		value = 1.5
 	}
 }
-# Root = a ruler. What the Head's Maintain Decorum adds, as a share of the harem's points: a tenth, by the Head's
-# strength (var:hp_head_task_scale, hp_officer_tasks_refresh_effect)
+# Root = a ruler. What the Head's Maintain Decorum adds, as a share of the harem's points (hp_task_decorum_share)
 hp_spl_decorum_share = {
 	value = 0
 	if = {
 		limit = {
-			has_variable = hp_head_task_scale
+			employs_court_position = hp_harem_head_duties_court_position
 			var:hp_head_task ?= flag:decorum
 		}
-		value = var:hp_head_task_scale
-		multiply = 0.1
+		value = hp_task_decorum_share
 	}
 }
 # Root = a ruler. The points spending adds to the harem's (or takes from them), and decorum, for the breakdown

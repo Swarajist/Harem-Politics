@@ -1,7 +1,7 @@
 ﻿## Harem Politics: the office of the Head of the Harem ##
 # It goes with the seat: whoever heads the harem holds it, and nobody else can (hp_harem_head_office_sync_effect). Its
 # five tasks are the levels of Oversee Education (hp_harem_head_tasks.txt), as household spending's are the Harem
-# Keeper's. Only players have one: the AI's harems are abstracted.
+# Keeper's; the Head's others belong to a second office (hp_harem_duties_court_positions.txt). Only players have one: the AI's harems are abstracted.
 hp_harem_head_court_position = {
 	# Last: the court tab leaves it out (gui/00_hp_court_positions.gui), and the Harem window has it instead
 	sort_order = -1000
@@ -35,111 +35,10 @@ hp_harem_head_court_position = {
 	aptitude_level_breakpoints = { 20 40 60 80 }
 
 	# How good is this character in this position? root scope is the holder of the court position
-	# Learning and diplomacy, each at its fullest only at 40: they choose the tutors, and see that the lessons are kept
+	# The terms are in hp_officer_task_values.txt
 	aptitude = {
 		value = 1
-		add = {
-			value = learning
-			multiply = 1.25
-			max = 50
-			desc = court_position_skill_learning
-		}
-		add = {
-			value = diplomacy
-			multiply = 1.25
-			max = 50
-			desc = court_position_skill_diplomacy
-		}
-		if = {
-			limit = {
-				has_trait = diligent
-			}
-			add = {
-				value = 15
-				desc = court_position_diligent_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = patient
-			}
-			add = {
-				value = 5
-				desc = court_position_patient_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = calm
-			}
-			add = {
-				value = 5
-				desc = court_position_calm_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = intellect_good_3
-			}
-			add = {
-				value = 15
-				desc = court_position_intellect_good_3_trait
-			}
-		}
-		else_if = {
-			limit = {
-				has_trait = intellect_good_2
-			}
-			add = {
-				value = 10
-				desc = court_position_intellect_good_2_trait
-			}
-		}
-		else_if = {
-			limit = {
-				has_trait = intellect_good_1
-			}
-			add = {
-				value = 5
-				desc = court_position_intellect_good_1_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = shrewd
-			}
-			add = {
-				value = 10
-				desc = court_position_shrewd_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = lazy
-			}
-			add = {
-				value = -10
-				desc = court_position_lazy_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = incapable
-			}
-			multiply = {
-				value = 0
-				desc = court_position_incapable_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = infirm
-			}
-			add = {
-				value = -50
-				desc = court_position_infirm_trait
-			}
-		}
+		add = hp_harem_head_aptitude_value
 	}
 
 	# Is this an available position for this court? (root is court owner)

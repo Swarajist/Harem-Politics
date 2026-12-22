@@ -18,7 +18,7 @@ calyver_household.0001 = {
 
 # Harem Politics: the day after a Harem Keeper's spending task ends, or a Keeper is appointed or leaves. Without a
 # spending task, spending returns to Low with a Keeper and None without (calyver_harem_spending_revert_check_effect).
-# The Keeper's other task starts or waits with them (hp_officer_tasks_refresh_effect).
+# A new Keeper has their other tasks' office by then, if not already (hp_duties_sync_effect).
 calyver_household.0002 = {
 	type = character_event
 	hidden = yes
@@ -30,7 +30,8 @@ calyver_household.0002 = {
 
 	immediate = {
 		calyver_harem_spending_revert_check_effect = yes
-		hp_officer_tasks_refresh_effect = yes
+		hp_duties_measure_effect = yes
+		hp_duties_sync_effect = { OFFICE = keeper }
 	}
 }
 
@@ -51,6 +52,6 @@ calyver_household.0003 = {
 		calyver_harem_find_head_effect = yes
 		hp_officer_tasks_note_head_effect = yes
 		hp_harem_education_check_effect = yes
-		hp_officer_tasks_refresh_effect = yes
+		hp_duties_measure_effect = yes
 	}
 }
