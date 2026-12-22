@@ -27,7 +27,6 @@ window = {
 		position = { -53 48 }
 		on_start = "[GetVariableSystem.Clear( 'hp_harem_expanded' )]"
 		on_start = "[GetVariableSystem.Clear( 'hp_harem_splendor_panel' )]"
-		on_start = "[GetVariableSystem.Clear( 'hp_harem_keeper_picker' )]"
 	}
 
 	state = {
@@ -36,6 +35,7 @@ window = {
 		using = Sound_WindowHide_Standard
 		position = { -13 48 }
 		on_start = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		on_start = "[GetVariableSystem.Clear( 'hp_harem_keeper_picker' )]"
 	}
 
 	# Covers the Factions window underneath
@@ -1717,20 +1717,6 @@ window = {
 					using = Animation_FadeOut_Quick
 				}
 			}
-
-			# The candidates for the Keeper's office (gui/hp_harem_keeper_picker.gui): a click on the empty seat, or on Replace
-			hp_harem_keeper_picker_view = {
-				visible = "[And( GetVariableSystem.Exists( 'hp_harem_keeper_picker' ), GetScriptedGui('hp_harem_keeper_seat').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
-
-				state = {
-					name = _show
-					using = Animation_FadeIn_Quick
-				}
-				state = {
-					name = _hide
-					using = Animation_FadeOut_Quick
-				}
-			}
 		}
 	}
 }
@@ -2302,6 +2288,8 @@ types harem_types {
 									size = { 30 30 }
 									onclick = "[GetScriptedGui('hp_harem_keeper_picker_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
+									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_sort', 'aptitude' )]"
+									onclick = "[GetVariableSystem.Clear( 'hp_harem_keeper_sort_asc' )]"
 									tooltip = "COURT_POSITION_REPLACE"
 									using = tooltip_ne
 
@@ -2328,8 +2316,8 @@ types harem_types {
 							}
 						}
 
-						# Vacant: an empty seat that appoints one. It opens this window's own list of candidates
-						# (gui/hp_harem_keeper_picker.gui): vanilla's appoint window, however it is opened, brings up the court tab
+						# Vacant: an empty seat that appoints one. It opens the mod's copy of vanilla's appoint window,
+						# beside this one (gui/hp_harem_keeper_window.gui): vanilla's own always brings up the court tab
 						button = {
 							visible = "[And( Not( Character.IsValid ), GetScriptedGui('hp_harem_keeper_seat').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 							parentanchor = top|hcenter
@@ -2345,6 +2333,8 @@ types harem_types {
 							enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
 							onclick = "[GetScriptedGui('hp_harem_keeper_picker_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
+							onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_sort', 'aptitude' )]"
+							onclick = "[GetVariableSystem.Clear( 'hp_harem_keeper_sort_asc' )]"
 							tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 
 							button_icon = {
@@ -2551,6 +2541,8 @@ types harem_types {
 									enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
 									onclick = "[GetScriptedGui('hp_harem_keeper_picker_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
+									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_sort', 'aptitude' )]"
+									onclick = "[GetVariableSystem.Clear( 'hp_harem_keeper_sort_asc' )]"
 									tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 									parentanchor = center
 									size = { 40 40 }

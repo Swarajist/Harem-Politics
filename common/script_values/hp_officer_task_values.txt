@@ -61,7 +61,7 @@ hp_task_endow_growth = {
 
 # Root = the ruler: what dismissing or replacing their Harem Keeper costs. Vanilla's usual formula for a court position:
 # 200 prestige, 25 for a landless adventurer, nothing for a merchant government and the other exemptions of
-# free_court_position_revoke_trigger. Used by the office itself and by the Harem window's own list of candidates.
+# free_court_position_revoke_trigger. Used by the office itself and by the window that appoints one.
 hp_harem_keeper_revoke_cost_value = {
 	value = major_court_position_prestige_revoke_cost
 	if = {
@@ -82,5 +82,213 @@ hp_harem_keeper_revoke_cost_value = {
 			calyver_harem_authority_keeper_entrenched_trigger = yes
 		}
 		value = hp_auth_keeper_undismissable_cost
+	}
+}
+
+# Root = a character with a liege: how good a Harem Keeper they are, or would be. The office's aptitude, and its breakdown
+# in the window that appoints one (gui/hp_harem_keeper_window.gui).
+# Stewardship and intrigue, each at its fullest only at 40; a eunuch 10 (and not the eunuch tradition's 30 as well); and
+# their diplomacy and intrigue against the Head of the Harem's, who will try them at every turn (so the aptitude moves
+# with who heads the harem)
+hp_harem_keeper_aptitude_value = {
+	value = 0
+	add = {
+		value = stewardship
+		multiply = 1.25
+		max = 50
+		desc = court_position_skill_stewardship
+	}
+	add = {
+		value = intrigue
+		multiply = 1.25
+		max = 50
+		desc = court_position_skill_intrigue
+	}
+	if = {
+		limit = { is_eunuch_trigger = yes }
+		add = {
+			value = 10
+			desc = court_position_eunuch_trait
+		}
+	}
+	if = {
+		limit = {
+			liege ?= {
+				exists = var:hp_auth_head_char
+				var:hp_auth_head_char = { is_alive = yes }
+			}
+			NOT = { liege.var:hp_auth_head_char = this }
+		}
+		add = {
+			value = diplomacy
+			add = intrigue
+			subtract = liege.var:hp_auth_head_char.diplomacy
+			subtract = liege.var:hp_auth_head_char.intrigue
+			min = -20
+			max = 20
+			desc = hp_harem_keeper_aptitude_against_head
+		}
+	}
+	if = { # Slightly changed
+		limit = {
+			has_trait = diligent
+		}
+		add = {
+			value = 15
+			desc = court_position_diligent_trait
+		}
+	}
+	if = {
+		limit = {
+			has_trait = patient
+		}
+		add = {
+			value = 5
+			desc = court_position_patient_trait
+		}
+	}
+	if = {
+		limit = {
+			has_trait = calm
+		}
+		add = {
+			value = 5
+			desc = court_position_calm_trait
+		}
+	}
+	if = {
+		limit = {
+			has_trait = intellect_good_3
+		}
+		add = {
+			value = 15
+			desc = court_position_intellect_good_3_trait
+		}
+	}
+	else_if = {
+		limit = {
+			has_trait = intellect_good_2
+		}
+		add = {
+			value = 10
+			desc = court_position_intellect_good_2_trait
+		}
+	}
+	else_if = {
+		limit = {
+			has_trait = intellect_good_1
+		}
+		add = {
+			value = 5
+			desc = court_position_intellect_good_1_trait
+		}
+	}
+	if = {
+		limit = {
+			has_trait = shrewd
+		}
+		add = {
+			value = 10
+			desc = court_position_shrewd_trait
+		}
+	}
+	if = {
+		limit = {
+			has_trait = reclusive
+		}
+		add = {
+			value = -10
+			desc = court_position_reclusive_trait
+		}
+	}
+	if = {
+		limit = {
+			has_trait = shy
+		}
+		add = {
+			value = -10
+			desc = court_position_shy_trait
+		}
+	}
+	if = {
+		limit = {
+			has_trait = lazy
+		}
+		add = {
+			value = -10
+			desc = court_position_lazy_trait
+		}
+	}
+	# Vanilla
+	if = {
+		limit = {
+			has_trait = incapable
+		}
+		multiply = {
+			value = 0
+			desc = court_position_incapable_trait
+		}
+	}
+	if = {
+		limit = {
+			has_trait = infirm
+		}
+		add = {
+			value = -50
+			desc = court_position_infirm_trait
+		}
+	}
+
+	#add = court_position_aptitude_low_penalty_value
+	add = hp_keeper_general_aptitude_bonus
+}
+
+# Root = a character: what the household's cost gains or loses with them as Harem Keeper, as a share of it
+hp_harem_keeper_cost_change_value = {
+	value = calyver_harem_keeper_own_cost_factor
+	subtract = 1
+}
+
+# Root = a candidate for Harem Keeper, scope:hp_keeper_ruler = whose: their place in the list, by the order chosen there
+hp_harem_keeper_sort_value = {
+	value = 0
+	if = {
+		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:opinion } }
+		add = "opinion(scope:hp_keeper_ruler)"
+	}
+	else_if = {
+		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:age } }
+		add = age
+	}
+	else_if = {
+		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:diplomacy } }
+		add = diplomacy
+	}
+	else_if = {
+		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:martial } }
+		add = martial
+	}
+	else_if = {
+		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:stewardship } }
+		add = stewardship
+	}
+	else_if = {
+		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:intrigue } }
+		add = intrigue
+	}
+	else_if = {
+		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:learning } }
+		add = learning
+	}
+	else_if = {
+		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:prowess } }
+		add = prowess
+	}
+	else = {
+		add = aptitude_score:hp_harem_keeper_court_position
+	}
+	if = {
+		limit = { scope:hp_keeper_ruler = { has_variable = hp_harem_keeper_sort_asc } }
+		multiply = -1
 	}
 }

@@ -3522,8 +3522,8 @@ calyver_refresh_harem_windows_around_effect = {
 	}
 }
 
-# Root = a ruler. Who could be their Harem Keeper, best aptitude first (variable list hp_harem_keeper_candidates), for the
-# Harem window's own list: vanilla's window for it always brings up the court tab, which closes the Harem window.
+# Root = a ruler. Who could be their Harem Keeper (variable list hp_harem_keeper_candidates), in the order chosen there
+# (hp_harem_keeper_sort_value), for the window that appoints one (gui/hp_harem_keeper_window.gui)
 hp_harem_keeper_candidates_effect = {
 	save_scope_as = hp_keeper_ruler
 	clear_variable_list = hp_harem_keeper_candidates
@@ -3537,7 +3537,7 @@ hp_harem_keeper_candidates_effect = {
 	}
 	ordered_in_list = {
 		list = hp_keeper_candidate_pool
-		order_by = aptitude_score:hp_harem_keeper_court_position
+		order_by = hp_harem_keeper_sort_value
 		max = 100
 		check_range_bounds = no
 		save_scope_as = hp_keeper_candidate
