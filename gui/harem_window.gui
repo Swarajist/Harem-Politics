@@ -1986,6 +1986,9 @@ types harem_types {
 											alwaystransparent = yes
 
 											hp_harem_duty_mark = {
+												blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)5', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+											}
+											hp_harem_duty_mark = {
 												blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)4', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 											}
 											hp_harem_duty_mark = {
@@ -1993,9 +1996,6 @@ types harem_types {
 											}
 											hp_harem_duty_mark = {
 												blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)2', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
-											}
-											hp_harem_duty_mark = {
-												blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)1', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 											}
 										}
 									}
@@ -2462,6 +2462,9 @@ types harem_types {
 									alwaystransparent = yes
 
 									hp_harem_duty_mark = {
+										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)5', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+									}
+									hp_harem_duty_mark = {
 										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)4', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 									}
 									hp_harem_duty_mark = {
@@ -2469,9 +2472,6 @@ types harem_types {
 									}
 									hp_harem_duty_mark = {
 										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)2', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
-									}
-									hp_harem_duty_mark = {
-										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)1', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 									}
 								}
 							}

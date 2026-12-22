@@ -74,16 +74,11 @@ hp_duties_splendor_level = {
 	}
 }
 
-# How much work brings a result, at a task's strength a month: a year for Select Palace Beauties, half a year for
-# Instill Grace. And how many months that takes, for the tooltips
+# How much work Select Palace Beauties takes, at the task's strength a month: a year at full strength. And how many months
+# that takes, for the tooltip
 hp_task_beauties_work = 12
-hp_task_lesson_work = 6
 hp_task_beauties_months = {
 	value = hp_task_beauties_work
-	divide = hp_head_duties_strength
-}
-hp_task_lesson_months = {
-	value = hp_task_lesson_work
 	divide = hp_head_duties_strength
 }
 # What Maintain Decorum adds to the harem's part of Baseline Splendor, as a share of it
@@ -396,14 +391,4 @@ hp_harem_head_aptitude_value = {
 			desc = court_position_infirm_trait
 		}
 	}
-}
-
-# Scope: a ruler. How many consorts at court have Harem Graces, up to 10 (Instill Grace's second effect)
-hp_duty_graced_consorts = {
-	value = 0
-	every_consort = {
-		limit = { has_character_modifier = hp_harem_graces_modifier }
-		add = 1
-	}
-	max = 10
 }

@@ -300,7 +300,7 @@ calyver_harem_splendor_consort_quality = {
 		limit = { has_education_rank_3_trigger = yes }
 		add = 3
 	}
-	if = { # Taught by the Head of the Harem (Instill Grace)
+	if = { # Taught by the Head of the Harem (Select Palace Beauties)
 		limit = { has_character_modifier = hp_harem_graces_modifier }
 		add = 3
 	}

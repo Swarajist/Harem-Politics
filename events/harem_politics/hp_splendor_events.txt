@@ -32,7 +32,7 @@ hp_splendor.0001 = {
 			calyver_create_candidate_effect = yes
 			# The task's second effect: a beauty, and taught already
 			if = {
-				limit = { hp_duty_second_trigger = { OFFICE = head DUTY = beauties LEVEL = 3 } }
+				limit = { hp_duty_second_trigger = { OFFICE = head DUTY = beauties LEVEL = 4 } }
 				scope:bride = {
 					if = {
 						limit = {

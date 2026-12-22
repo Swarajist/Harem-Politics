@@ -2,7 +2,7 @@
 # They are court position tasks (hp_harem_duties_tasks.txt) of a second office each officer holds
 # (hp_harem_duties_court_positions.txt), chosen with the buttons beside their figures in the Harem window's banner. Nothing is
 # chosen for the player, and nothing is lost without one.
-#	hp_head_task: flag:decorum, wellness, beauties or grace, while it is under way. Beside it the Head oversees the
+#	hp_head_task: flag:decorum, wellness, beauties or workshops, while it is under way. Beside it the Head oversees the
 #		children's education, with the tasks of their office itself (hp_harem_education_effects.txt)
 #	hp_keeper_task: flag:ear, guard, flatter or endow
 #	hp_head_task_progress: the work done toward the task's next result
@@ -25,6 +25,11 @@ hp_officer_tasks_monthly_effect = {
 	hp_duties_measure_effect = yes
 	hp_officer_tasks_note_head_effect = yes
 	hp_duties_sync_effect = { OFFICE = keeper }
+	# Saves from when the Head had Instill Grace, which is gone
+	if = {
+		limit = { var:hp_head_task ?= flag:grace }
+		hp_duty_forget_effect = { OFFICE = head }
+	}
 	hp_duties_refresh_effect = yes
 	hp_harem_education_monthly_effect = yes
 }
@@ -65,13 +70,13 @@ hp_duties_measure_effect = {
 # taken back without it. Maintain Decorum's and Select Palace Beauties' are looked up where they matter
 # (hp_plot_start_chance_value, hp_splendor.0001)
 hp_duties_refresh_effect = {
-	hp_duty_second_modifier_effect = { OFFICE = head DUTY = wellness LEVEL = 2 }
-	hp_duty_second_modifier_effect = { OFFICE = head DUTY = grace LEVEL = 4 }
-	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = ear LEVEL = 1 }
-	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = flatter LEVEL = 3 }
-	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = endow LEVEL = 4 }
+	hp_duty_second_modifier_effect = { OFFICE = head DUTY = wellness LEVEL = 3 }
+	hp_duty_second_modifier_effect = { OFFICE = head DUTY = workshops LEVEL = 5 }
+	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = ear LEVEL = 2 }
+	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = flatter LEVEL = 4 }
+	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = endow LEVEL = 5 }
 	if = {
-		limit = { hp_duty_second_trigger = { OFFICE = keeper DUTY = guard LEVEL = 2 } }
+		limit = { hp_duty_second_trigger = { OFFICE = keeper DUTY = guard LEVEL = 3 } }
 		hp_guard_kin_effect = yes
 	}
 	else = { hp_guard_kin_end_effect = yes }
@@ -193,42 +198,6 @@ hp_head_duty_beauties_work_effect = {
 		}
 		remove_variable = hp_head_task_progress
 		trigger_event = hp_splendor.0001
-	}
-}
-
-# Scope: a player ruler. A month of Instill Grace
-hp_head_duty_grace_work_effect = {
-	hp_head_duty_progress_effect = yes
-	if = {
-		limit = { var:hp_head_task_progress >= hp_task_lesson_work }
-		hp_head_task_grace_effect = yes
-	}
-}
-
-# Scope: a player ruler. Instill Grace: one consort at court who hasn't them learns the harem's graces, for good
-hp_head_task_grace_effect = {
-	save_temporary_scope_as = hp_grace_liege
-	random_consort = {
-		limit = {
-			is_courtier_of = scope:hp_grace_liege
-			is_imprisoned = no
-			NOT = { has_character_modifier = hp_harem_graces_modifier }
-			NOT = { scope:hp_grace_liege.var:hp_task_head ?= this }
-		}
-		add_character_modifier = hp_harem_graces_modifier
-		save_scope_as = hp_graced
-	}
-	if = {
-		limit = { exists = scope:hp_graced }
-		remove_variable = hp_head_task_progress
-		send_interface_message = {
-			type = event_generic_good
-			title = hp_head_task_grace_done_title
-			left_icon = scope:hp_graced
-			right_icon = var:hp_task_head
-			custom_tooltip = hp_head_task_grace_done_desc
-		}
-		clear_saved_scope = hp_graced
 	}
 }
 

@@ -1021,11 +1021,11 @@ After a design review. Principle: the game never forces the player to work the s
 | Level | Gives | Opens |
 |---|---|---|
 | 0 Squalid | - | Oversee Education; Household Spending |
-| 1 Meagre | spouse and close family opinion +5 | second effect of Maintain Decorum, Ear to the Ground |
-| 2 Modest | stress loss +10% | second effect of Attend to Wellness, Guard the Family |
-| 3 Respectable | courtier opinion +5 | second effect of Select Palace Beauties, Flatter Dignitaries; Harem Fête |
-| 4 Graceful | independent ruler opinion +5 | second effect of Instill Grace, Endow the Quarters; Present a Jariya |
-| 5 Opulent | dynasty prestige +0.15 a month | Lavish spending; Lavish education |
+| 1 Meagre | spouse and close family opinion +5 | - |
+| 2 Modest | stress loss +10% | second effect of Maintain Decorum, Ear to the Ground |
+| 3 Respectable | courtier opinion +5 | second effect of Attend to Wellness, Guard the Family; Harem Fête |
+| 4 Graceful | independent ruler opinion +5 | second effect of Select Palace Beauties, Flatter Dignitaries; Present a Jariya |
+| 5 Opulent | dynasty prestige +0.15 a month | second effect of Run the Palace Workshops, Endow the Quarters; Lavish spending; Lavish education |
 | 6 Resplendent | prestige gain +5% | Master of Entertainments |
 | 7 Legendary | dynasty prestige +0.15 more, same-faith opinion +5 | Harem Masterpiece |
 
@@ -1040,14 +1040,14 @@ After a design review. Principle: the game never forces the player to work the s
 
 | Task | By authority (at 100%) | At Splendor |
 |---|---|---|
-| Maintain Decorum (Head) | harem's part of Baseline Splendor +10% | 1: consorts half as likely to start plots |
-| Attend to Wellness (Head) | stress loss +10% | 2: fertility +10% |
-| Select Palace Beauties (Head) | someone new every 12 months | 3: good-looking, with Harem Graces |
-| Instill Grace (Head) | a consort learns Harem Graces every 6 months | 4: +0.2 prestige a month for each with them, up to 10 |
-| Ear to the Ground (Keeper) | secrecy of schemes against you -5 | 1: intrigue lifestyle experience +10% |
-| Guard the Family (Keeper) | hostile schemes: -5 success, phases 5 days longer | 2: consorts and children at court guarded too |
-| Flatter Dignitaries (Keeper) | vassal opinion +3 | 3: personal schemes' highest success +5, sway and courting faster |
-| Endow the Quarters (Keeper) | Baseline Splendor +2 a month, for 2 gold | 4: building 5% cheaper, 10% faster |
+| Maintain Decorum (Head) | harem's part of Baseline Splendor +10% | 2: consorts half as likely to start plots |
+| Attend to Wellness (Head) | stress loss +10% | 3: fertility +10% |
+| Select Palace Beauties (Head) | someone new every 12 months | 4: good-looking, with Harem Graces |
+| Run the Palace Workshops (Head; replaced Instill Grace) | capital prosperity growth +0.1 a month | 5: domain limit +1 |
+| Ear to the Ground (Keeper) | secrecy of schemes against you -5 | 2: intrigue lifestyle experience +10% |
+| Guard the Family (Keeper) | hostile schemes: -5 success, phases 5 days longer | 3: consorts and children at court guarded too |
+| Flatter Dignitaries (Keeper) | vassal opinion +3 | 4: personal schemes' highest success +5, sway and courting faster |
+| Endow the Quarters (Keeper) | Baseline Splendor +2 a month, for 2 gold | 5: building 5% cheaper, 10% faster |
 
   - A new Head or Keeper starts without a task.
 - **The Head's office** (hp_harem_head_court_position, hp_harem_education_*): a court position that goes with the seat.
