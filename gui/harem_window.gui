@@ -2157,53 +2157,6 @@ types harem_types {
 								}
 							}
 						}
-
-						# The education tasks, fading in to the right of the education button
-						widget = {
-							datacontext = "[GetCourtPositionType( 'hp_harem_head_court_position' )]"
-							datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
-							visible = "[And( And( GetVariableSystem.Exists( 'hp_harem_education_panel' ), CourtPosition.IsValid ), Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) ) )]"
-							parentanchor = bottom|left
-							position = { 26 -40 }
-							size = { 244 54 }
-							alpha = 0
-							alwaystransparent = no
-							onmousehierarchyenter = "[GetVariableSystem.Set( 'hp_harem_education_panel', 'hover' )]"
-							onmousehierarchyleave = "[GetVariableSystem.Set( 'hp_harem_education_panel', 'leaving' )]"
-
-							state = {
-								name = hp_education_panel_open
-								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_education_panel' )]"
-								duration = 0.25
-								using = Animation_Curve_Default
-								position_x = 58
-								alpha = 1
-							}
-							state = {
-								name = hp_education_panel_closed
-								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_education_panel' ) )]"
-								duration = 0
-								position_x = 26
-								alpha = 0
-							}
-
-							background = {
-								using = Background_Area_Dark
-								using = Mask_Rough_Edges
-								alpha = 0.9
-							}
-
-							hbox = {
-								size = { 100% 100% }
-								datamodel = "[CourtPositionType.GetTasks]"
-
-								item = {
-									widget_court_position_task = {
-										size = { 48 48 }
-									}
-								}
-							}
-						}
 					}
 				}
 			}
@@ -2332,7 +2285,7 @@ types harem_types {
 
 								button_round = {
 									size = { 30 30 }
-									onclick = "[CourtPosition.OpenReplaceWindow]"
+									onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
 									tooltip = "COURT_POSITION_REPLACE"
 									using = tooltip_ne
 
@@ -2359,7 +2312,8 @@ types harem_types {
 							}
 						}
 
-						# Vacant: an empty seat that appoints one
+						# Vacant: an empty seat that appoints one. ShowCourtPositionAppointOrReplace, unlike the types' own
+						# OpenAppointWindow and OpenReplaceWindow, does not bring up the court tab
 						button = {
 							visible = "[And( Not( Character.IsValid ), GetScriptedGui('hp_harem_keeper_seat').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 							parentanchor = top|hcenter
@@ -2373,7 +2327,7 @@ types harem_types {
 							overframe = 2
 
 							enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
-							onclick = "[CourtPositionType.OpenAppointWindow( GetPlayer.Self )]"
+							onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
 							tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 
 							button_icon = {
@@ -2578,7 +2532,7 @@ types harem_types {
 								button_round = {
 									visible = "[Not( CourtPosition.IsValid )]"
 									enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
-									onclick = "[CourtPositionType.OpenAppointWindow( GetPlayer.Self )]"
+									onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
 									tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 									parentanchor = center
 									size = { 40 40 }
@@ -2697,51 +2651,6 @@ types harem_types {
 								using = Animation_Curve_Default
 								alpha = 1
 								scale = 1
-							}
-						}
-					}
-
-					# The spending tasks, fading in to the left of the spending button
-					widget = {
-						visible = "[And( And( GetVariableSystem.Exists( 'hp_harem_spending_panel' ), CourtPosition.IsValid ), Not( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ) ) )]"
-						parentanchor = bottom|right
-						position = { -26 -40 }
-						size = { 244 54 }
-						alpha = 0
-						alwaystransparent = no
-						onmousehierarchyenter = "[GetVariableSystem.Set( 'hp_harem_spending_panel', 'hover' )]"
-						onmousehierarchyleave = "[GetVariableSystem.Set( 'hp_harem_spending_panel', 'leaving' )]"
-
-						state = {
-							name = hp_spending_panel_open
-							trigger_when = "[GetVariableSystem.Exists( 'hp_harem_spending_panel' )]"
-							duration = 0.25
-							using = Animation_Curve_Default
-							position_x = -58
-							alpha = 1
-						}
-						state = {
-							name = hp_spending_panel_closed
-							trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_spending_panel' ) )]"
-							duration = 0
-							position_x = -26
-							alpha = 0
-						}
-
-						background = {
-							using = Background_Area_Dark
-							using = Mask_Rough_Edges
-							alpha = 0.9
-						}
-
-						hbox = {
-							size = { 100% 100% }
-							datamodel = "[CourtPositionType.GetTasks]"
-
-							item = {
-								widget_court_position_task = {
-									size = { 48 48 }
-								}
 							}
 						}
 					}
@@ -2891,6 +2800,102 @@ types harem_types {
 			position = { 0 8 }
 		}
 
+		# The two panels of tasks lie here, over the whole banner, and not in the Head's and the Keeper's frames: they are
+		# wider than those, and a pointer past the frame's edge counts as off the panel, which would close it
+
+		# The education tasks, fading in to the right of the education button
+		widget = {
+			datacontext = "[GetCourtPositionType( 'hp_harem_head_court_position' )]"
+			datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+			visible = "[And( And( GetVariableSystem.Exists( 'hp_harem_education_panel' ), CourtPosition.IsValid ), Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) ) )]"
+			parentanchor = bottom|left
+			position = { 26 -40 }
+			size = { 244 54 }
+			alpha = 0
+			alwaystransparent = no
+			onmousehierarchyenter = "[GetVariableSystem.Set( 'hp_harem_education_panel', 'hover' )]"
+			onmousehierarchyleave = "[GetVariableSystem.Set( 'hp_harem_education_panel', 'leaving' )]"
+
+			state = {
+				name = hp_education_panel_open
+				trigger_when = "[GetVariableSystem.Exists( 'hp_harem_education_panel' )]"
+				duration = 0.25
+				using = Animation_Curve_Default
+				position_x = 58
+				alpha = 1
+			}
+			state = {
+				name = hp_education_panel_closed
+				trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_education_panel' ) )]"
+				duration = 0
+				position_x = 26
+				alpha = 0
+			}
+
+			background = {
+				using = Background_Area_Dark
+				using = Mask_Rough_Edges
+				alpha = 0.9
+			}
+
+			hbox = {
+				size = { 100% 100% }
+				datamodel = "[CourtPositionType.GetTasks]"
+
+				item = {
+					widget_court_position_task = {
+						size = { 48 48 }
+					}
+				}
+			}
+		}
+
+		# The spending tasks, fading in to the left of the spending button
+		widget = {
+			datacontext = "[GetCourtPositionType( 'hp_harem_keeper_court_position' )]"
+			datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+			visible = "[And( And( GetVariableSystem.Exists( 'hp_harem_spending_panel' ), CourtPosition.IsValid ), Not( Or( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ), GetVariableSystem.Exists( 'hp_harem_overview' ) ) ) )]"
+			parentanchor = bottom|right
+			position = { -26 -40 }
+			size = { 244 54 }
+			alpha = 0
+			alwaystransparent = no
+			onmousehierarchyenter = "[GetVariableSystem.Set( 'hp_harem_spending_panel', 'hover' )]"
+			onmousehierarchyleave = "[GetVariableSystem.Set( 'hp_harem_spending_panel', 'leaving' )]"
+
+			state = {
+				name = hp_spending_panel_open
+				trigger_when = "[GetVariableSystem.Exists( 'hp_harem_spending_panel' )]"
+				duration = 0.25
+				using = Animation_Curve_Default
+				position_x = -58
+				alpha = 1
+			}
+			state = {
+				name = hp_spending_panel_closed
+				trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_spending_panel' ) )]"
+				duration = 0
+				position_x = -26
+				alpha = 0
+			}
+
+			background = {
+				using = Background_Area_Dark
+				using = Mask_Rough_Edges
+				alpha = 0.9
+			}
+
+			hbox = {
+				size = { 100% 100% }
+				datamodel = "[CourtPositionType.GetTasks]"
+
+				item = {
+					widget_court_position_task = {
+						size = { 48 48 }
+					}
+				}
+			}
+		}
 	}
 
 	### One of the Head's or the Keeper's tasks (hp_officer_task_scripted_guis.txt): lit while it is the one chosen,

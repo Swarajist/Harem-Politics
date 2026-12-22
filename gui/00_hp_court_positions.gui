@@ -1,8 +1,8 @@
 ﻿# Harem Politics: the court tab's positions, without the Head of the Harem and the Harem Keeper, who are seen to in the
 # Harem window (gui/harem_window.gui). They stay ordinary court positions in every other way.
-# Redefines vanilla 1.21.2's vbox_court_positions (gui/window_court_positions.gui), kept verbatim but for the two marked
-# lines. The first loaded definition of a type wins, and this file sorts before window_court_positions.gui in the same
-# folder. The two offices are last in the list (sort_order), so their empty cells fall after everything else.
+# Redefines vanilla 1.21.2's vbox_court_positions (gui/window_court_positions.gui), kept verbatim but for the
+# marked grid and line. The first loaded definition of a type wins, and this file sorts before
+# window_court_positions.gui in the same folder. The two offices are last in the list (sort_order), so what is left of their cells falls after everything else.
 
 types hp_court_positions_types
 {
@@ -153,28 +153,30 @@ types hp_court_positions_types
 
 				### Available Court Positions ### 
 				### Can also include council positions when there is no separate council window ###
-				fixedgridbox = {
+				# Harem Politics: a dynamic grid of collapsing items, where vanilla has a fixed grid, so that the cells of the
+				# harem's offices take no room
+				dynamicgridbox = {
 					name = "court_position_items"
 					layoutpolicy_horizontal = expanding
 
-					addcolumn = 180
-					addrow = 228
-					setitemsizefromcell = yes
 					datamodel_wrap = 3
 					flipdirection = yes
+					ignoreinvisible = yes
 
 					datamodel = "[CourtPositionsWindow.GetCourtOrCouncilPositionItems]"
 					item = {
-						widget = {
-							widget = {
+						flowcontainer = {
+							ignoreinvisible = yes
+
+							flowcontainer = {
 								visible = "[Not( CourtOrCouncilPositionItem.IsCouncilPosition )]"
 								datacontext = "[CourtOrCouncilPositionItem.GetCourtPositionItem]"
-								size = { 100% 100% }
+								ignoreinvisible = yes
 
 								widget_court_position_item = {
 									# Harem Politics: the offices of the harem have their place in the Harem window
 									visible = "[Not( Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_head_court_position' ) ), ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_keeper_court_position' ) ) ) )]"
-									size = { 100% 100% }
+									size = { 180 228 }
 								}
 							}
 
@@ -184,7 +186,7 @@ types hp_court_positions_types
 								datacontext = "[CouncilWindow.GetCouncillor('councillor_spouse')]"
 								datacontext = "[GuiCouncilPosition.GetActiveCouncilTask]"
 								datacontext = "[ActiveCouncilTask.GetCouncillor]"
-								size = { 100% 100% }
+								size = { 180 228 }
 							}
 						}
 					}
