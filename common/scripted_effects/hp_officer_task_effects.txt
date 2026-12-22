@@ -6,8 +6,7 @@
 #		children's education, with the tasks of their office itself (hp_harem_education_effects.txt)
 #	hp_keeper_task: flag:ear, guard, flatter or endow
 #	hp_head_task_progress: the work done toward the task's next result
-#	hp_head_duties_authority, hp_keeper_duties_authority: what authority in the harem does for their aptitude
-#	hp_duties_splendor: Splendor is at level 5 or higher, which does the same
+#	hp_head_task_authority, hp_keeper_task_authority: their authority in the harem, which the first effects go by
 #	hp_task_head: the Head, as the tasks know them (var:hp_harem_head is the seat's own, compared when it changes)
 
 # Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect), after the harem's authority
@@ -26,6 +25,7 @@ hp_officer_tasks_monthly_effect = {
 	hp_duties_measure_effect = yes
 	hp_officer_tasks_note_head_effect = yes
 	hp_duties_sync_effect = { OFFICE = keeper }
+	hp_duties_refresh_effect = yes
 	hp_harem_education_monthly_effect = yes
 }
 
@@ -49,22 +49,44 @@ hp_officer_tasks_note_head_effect = {
 	hp_harem_head_office_sync_effect = yes
 }
 
-# Root = a player ruler. Notes what the officers' aptitude for these tasks takes from the harem: their authority, and
-# whether its Splendor is at level 5. Aptitude must not read Splendor itself: Splendor's Baseline reads it in turn, through
-# Maintain Decorum, and would never be done
+# Root = a player ruler. Notes the officers' authority in the harem, for their tasks
 hp_duties_measure_effect = {
+	set_variable = {
+		name = hp_head_task_authority
+		value = hp_head_task_authority_value
+	}
+	set_variable = {
+		name = hp_keeper_task_authority
+		value = hp_keeper_task_authority_value
+	}
+}
+
+# Scope: a ruler (not root). The second effects of the tasks under way: given at the level of Splendor each asks for, and
+# taken back without it. Maintain Decorum's and Select Palace Beauties' are looked up where they matter
+# (hp_plot_start_chance_value, hp_splendor.0001)
+hp_duties_refresh_effect = {
+	hp_duty_second_modifier_effect = { OFFICE = head DUTY = wellness LEVEL = 2 }
+	hp_duty_second_modifier_effect = { OFFICE = head DUTY = grace LEVEL = 4 }
+	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = ear LEVEL = 1 }
+	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = flatter LEVEL = 3 }
+	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = endow LEVEL = 4 }
 	if = {
-		limit = { hp_splendor_level >= 5 }
-		set_variable = hp_duties_splendor
+		limit = { hp_duty_second_trigger = { OFFICE = keeper DUTY = guard LEVEL = 2 } }
+		hp_guard_kin_effect = yes
 	}
-	else = { remove_variable = hp_duties_splendor }
-	set_variable = {
-		name = hp_head_duties_authority
-		value = hp_head_duties_authority_value
+	else = { hp_guard_kin_end_effect = yes }
+}
+hp_duty_second_modifier_effect = {
+	if = {
+		limit = { hp_duty_second_trigger = { OFFICE = $OFFICE$ DUTY = $DUTY$ LEVEL = $LEVEL$ } }
+		if = {
+			limit = { NOT = { has_character_modifier = hp_duty_$DUTY$_modifier } }
+			add_character_modifier = hp_duty_$DUTY$_modifier
+		}
 	}
-	set_variable = {
-		name = hp_keeper_duties_authority
-		value = hp_keeper_duties_authority_value
+	else_if = {
+		limit = { has_character_modifier = hp_duty_$DUTY$_modifier }
+		remove_character_modifier = hp_duty_$DUTY$_modifier
 	}
 }
 
@@ -104,6 +126,7 @@ hp_duty_start_effect = {
 			value = flag:$DUTY$
 		}
 		remove_variable = hp_$OFFICE$_task_progress
+		hp_duties_refresh_effect = yes
 	}
 }
 
@@ -124,15 +147,15 @@ hp_duty_forget_effect = {
 	remove_variable = hp_$OFFICE$_task_progress
 	# Saves from before these were court position tasks
 	remove_variable = hp_$OFFICE$_task_scale
+	hp_duties_refresh_effect = yes
 }
 
 # Root = a ruler who no longer keeps a measured harem (calyver_favor_pool_clear_effect). Forgets the tasks
 hp_officer_tasks_clear_effect = {
 	hp_duty_forget_effect = { OFFICE = head }
 	hp_duty_forget_effect = { OFFICE = keeper }
-	remove_variable = hp_head_duties_authority
-	remove_variable = hp_keeper_duties_authority
-	remove_variable = hp_duties_splendor
+	remove_variable = hp_head_task_authority
+	remove_variable = hp_keeper_task_authority
 	remove_variable = hp_task_head
 	hp_harem_education_clear_effect = yes
 }
@@ -209,7 +232,7 @@ hp_head_task_grace_effect = {
 	}
 }
 
-# Scope: a player ruler. Guard the Family: their consorts and children at court are guarded too, renewed each month
+# Scope: a player ruler. Guard the Family: their consorts and children at court are guarded too (its second effect), renewed each month
 hp_guard_kin_effect = {
 	save_temporary_scope_as = hp_guard_liege
 	every_courtier = {

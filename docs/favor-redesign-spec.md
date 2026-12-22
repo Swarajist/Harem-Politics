@@ -1008,7 +1008,7 @@ After a design review. Principle: the game never forces the player to work the s
 - **The harem's own part, by points.** Each consort at court 30 x worth (0.5-3) x favor score; each young child 10 x
   care; each grown relative of the household 0/5/10/15/12 by how they were kept. Consorts beyond the rank's number
   (4/6/10/18/32/62, baron to hegemon) count half. Multiplied by household spending: x0.8 None, 1 Low, 1.15 Medium,
-  1.3 High, 1.5 Lavish; Maintain Decorum adds 5-20% by the Head's aptitude.
+  1.3 High, 1.5 Lavish; Maintain Decorum adds 5-20% by the Head's authority.
 - **Beside it:** favor the pot could not place (up to 100), the endowment (up to 200) and the legacy (up to half the
   Splendor expected of the ruler, at least 50). Tolerated Concubinage and Polygamy +25% each, as before.
 - **Drift:** up to 20 a month towards the Baseline when rising, 10 when falling.
@@ -1020,12 +1020,12 @@ After a design review. Principle: the game never forces the player to work the s
 
 | Level | Gives | Opens |
 |---|---|---|
-| 0 Squalid | - | Oversee Education; Maintain Decorum; Household Spending |
-| 1 Meagre | spouse and close family opinion +5 | Attend to Wellness; Ear to the Ground |
-| 2 Modest | stress loss +10% | Select Palace Beauties; Guard the Family |
-| 3 Respectable | courtier opinion +5 | Instill Grace; Flatter Dignitaries; Harem Fête |
-| 4 Graceful | independent ruler opinion +5 | Endow the Quarters; Present a Jariya |
-| 5 Opulent | dynasty prestige +0.15 a month | Lavish spending; Lavish education; officers' tasks one aptitude level up |
+| 0 Squalid | - | Oversee Education; Household Spending |
+| 1 Meagre | spouse and close family opinion +5 | second effect of Maintain Decorum, Ear to the Ground |
+| 2 Modest | stress loss +10% | second effect of Attend to Wellness, Guard the Family |
+| 3 Respectable | courtier opinion +5 | second effect of Select Palace Beauties, Flatter Dignitaries; Harem Fête |
+| 4 Graceful | independent ruler opinion +5 | second effect of Instill Grace, Endow the Quarters; Present a Jariya |
+| 5 Opulent | dynasty prestige +0.15 a month | Lavish spending; Lavish education |
 | 6 Resplendent | prestige gain +5% | Master of Entertainments |
 | 7 Legendary | dynasty prestige +0.15 more, same-faith opinion +5 | Harem Masterpiece |
 
@@ -1033,10 +1033,23 @@ After a design review. Principle: the game never forces the player to work the s
   oversees (education, the household). They are court position tasks with vanilla's buttons and tooltips. An office can
   only work at one task at a time, so each officer also holds a hidden second office for these
   (hp_harem_duties_court_positions.txt, kept in step by hp_duties_sync_effect; the court tab leaves it out).
-  - What they give follows aptitude for that second office: 50/75/100/150/200% from terrible to excellent. That is the
-    aptitude for the office itself, up to a level more or less by authority in the harem, and a level more from
-    Splendor 5. (Until 2026-12-22: 50-150% by authority alone, x1.5 from Splendor 5.)
-  - Splendor opens them; one under way stays if Splendor falls. A new Head or Keeper starts without one.
+  - All eight can be chosen from the start. Each has two effects: the first by the officer's authority in the harem (which
+    is the second office's aptitude), the second at a level of Splendor (hp_duties_refresh_effect). In the window a red
+    mark on the button shows that the second still waits.
+  - Authority: 50% under 20, 75% from 20, 100% from 40, 150% from 60, 200% from 80.
+
+| Task | By authority (at 100%) | At Splendor |
+|---|---|---|
+| Maintain Decorum (Head) | harem's part of Baseline Splendor +10% | 1: consorts half as likely to start plots |
+| Attend to Wellness (Head) | stress loss +10% | 2: fertility +10% |
+| Select Palace Beauties (Head) | someone new every 12 months | 3: good-looking, with Harem Graces |
+| Instill Grace (Head) | a consort learns Harem Graces every 6 months | 4: +0.2 prestige a month for each with them, up to 10 |
+| Ear to the Ground (Keeper) | secrecy of schemes against you -5 | 1: intrigue lifestyle experience +10% |
+| Guard the Family (Keeper) | hostile schemes: -5 success, phases 5 days longer | 2: consorts and children at court guarded too |
+| Flatter Dignitaries (Keeper) | vassal opinion +3 | 3: personal schemes' highest success +5, sway and courting faster |
+| Endow the Quarters (Keeper) | Baseline Splendor +2 a month, for 2 gold | 4: building 5% cheaper, 10% faster |
+
+  - A new Head or Keeper starts without a task.
 - **The Head's office** (hp_harem_head_court_position, hp_harem_education_*): a court position that goes with the seat.
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
 - **Oversee Education** (hp_harem_head_task_education_*): the office's five tasks, in place of Teach the Children. They

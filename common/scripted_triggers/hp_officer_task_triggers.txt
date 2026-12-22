@@ -1,19 +1,11 @@
 ﻿## Harem Politics: the officers' tasks (hp_harem_duties_tasks.txt, spec section 22k) ##
 
-# Scope: a player ruler. Their Splendor is at LEVEL, which opens DUTY of the Head's or the Keeper's (OFFICE = head or
-# keeper). Once chosen it stays, whatever becomes of the splendor
-hp_duty_open_trigger = {
-	custom_tooltip = {
-		text = hp_officer_task_no_splendor_tt
-		hp_splendor_applies_trigger = yes
-	}
-	custom_tooltip = {
-		text = hp_officer_task_needs_level_$LEVEL$_tt
-		OR = {
-			var:hp_$OFFICE$_task ?= flag:$DUTY$
-			hp_splendor_level >= $LEVEL$
-		}
-	}
+# Scope: a ruler. DUTY of the Head's or the Keeper's (OFFICE = head or keeper) is under way, and their Splendor is at LEVEL
+# or higher, as its second effect asks
+hp_duty_second_trigger = {
+	employs_court_position = hp_harem_$OFFICE$_duties_court_position
+	var:hp_$OFFICE$_task ?= flag:$DUTY$
+	hp_duties_splendor_level >= $LEVEL$
 }
 
 # Scope: a player ruler. Endow the Quarters can lay money by: they are out of debt, and there is room for more

@@ -20,28 +20,18 @@ hp_harem_head_duties_court_position = {
 
 	aptitude_level_breakpoints = { 20 40 60 80 }
 
-	# Their aptitude for the office itself, with a level (20) more or less by their authority in the harem, and a level more
-	# from Splendor level 5
+	# Their authority in the harem, from 0 to 100: these tasks go by it, and not by skill
 	aptitude = {
-		value = 1
-		add = hp_harem_head_aptitude_value
-		if = {
-			limit = {
-				liege ?= { has_variable = hp_head_duties_authority }
+		value = 0
+		add = {
+			value = 50
+			if = {
+				limit = {
+					liege ?= { has_variable = hp_head_task_authority }
+				}
+				value = liege.var:hp_head_task_authority
 			}
-			add = {
-				value = liege.var:hp_head_duties_authority
-				desc = hp_duties_aptitude_authority
-			}
-		}
-		if = {
-			limit = {
-				liege ?= { has_variable = hp_duties_splendor }
-			}
-			add = {
-				value = 20
-				desc = hp_duties_aptitude_splendor
-			}
+			desc = hp_duties_aptitude_authority
 		}
 	}
 
@@ -105,28 +95,18 @@ hp_harem_keeper_duties_court_position = {
 
 	aptitude_level_breakpoints = { 20 40 60 80 }
 
-	# Their aptitude for the office itself, with a level (20) more or less by their authority in the harem, and a level more
-	# from Splendor level 5
+	# Their authority in the harem, from 0 to 100: these tasks go by it, and not by skill
 	aptitude = {
-		value = 1
-		add = hp_harem_keeper_aptitude_value
-		if = {
-			limit = {
-				liege ?= { has_variable = hp_keeper_duties_authority }
+		value = 0
+		add = {
+			value = 50
+			if = {
+				limit = {
+					liege ?= { has_variable = hp_keeper_task_authority }
+				}
+				value = liege.var:hp_keeper_task_authority
 			}
-			add = {
-				value = liege.var:hp_keeper_duties_authority
-				desc = hp_duties_aptitude_authority
-			}
-		}
-		if = {
-			limit = {
-				liege ?= { has_variable = hp_duties_splendor }
-			}
-			add = {
-				value = 20
-				desc = hp_duties_aptitude_splendor
-			}
+			desc = hp_duties_aptitude_authority
 		}
 	}
 

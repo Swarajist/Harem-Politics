@@ -1,6 +1,7 @@
 ﻿## Harem Politics: the officers' tasks (hp_harem_duties_tasks.txt, spec section 22k) ##
-# How strongly the Head's and the Keeper's tasks work: 1 at average aptitude for their duties, 0.5 and 0.75 below it, 1.5
-# and 2 above it. The tasks' own modifiers follow the same steps. 1 without an officer, for the tooltips
+# How strongly the first effect of the Head's and the Keeper's tasks works, by their authority in the harem: 0.5 under 20,
+# 0.75 from 20, 1 from 40, 1.5 from 60 and 2 from 80. The tasks' own modifiers follow the same steps. 1 without an
+# officer, for the tooltips
 
 # Scope: a player ruler
 hp_head_duties_strength = {
@@ -46,29 +47,30 @@ hp_keeper_duties_strength = {
 	}
 }
 
-# Root = a player ruler. What an officer's authority in the harem adds to their aptitude for these tasks: from -20 with none
-# of it to 20 with all of it. Kept in var:hp_head_duties_authority and var:hp_keeper_duties_authority, since the authority
-# values read root (hp_duties_measure_effect)
-hp_head_duties_authority_value = {
-	value = 0
+# Root = a player ruler. An officer's authority in the harem, for these tasks; 50 where no one measures it (a Four Consorts
+# court). Kept in var:hp_head_task_authority and var:hp_keeper_task_authority, since the authority values read root
+# (hp_duties_measure_effect)
+hp_head_task_authority_value = {
+	value = 50
 	if = {
 		limit = { calyver_harem_authority_active_trigger = yes }
 		value = hp_auth_head_effective
-		subtract = 50
-		multiply = 0.4
-		min = -20
-		max = 20
 	}
 }
-hp_keeper_duties_authority_value = {
-	value = 0
+hp_keeper_task_authority_value = {
+	value = 50
 	if = {
 		limit = { calyver_harem_authority_active_trigger = yes }
 		value = hp_auth_keeper_effective
-		subtract = 50
-		multiply = 0.4
-		min = -20
-		max = 20
+	}
+}
+
+# Scope: a ruler. The level of Splendor the tasks' second effects go by: 0 for one whose harem has none
+hp_duties_splendor_level = {
+	value = 0
+	if = {
+		limit = { hp_splendor_applies_trigger = yes }
+		value = hp_splendor_level
 	}
 }
 
@@ -89,7 +91,7 @@ hp_task_decorum_share = {
 	value = 0.1
 	multiply = hp_head_duties_strength
 }
-# What Endow the Quarters lays by each month at average aptitude, and what it costs. Nothing is laid by, or paid, in debt
+# What Endow the Quarters lays by each month at full strength, and what it costs. Nothing is laid by, or paid, in debt
 # or once the quarters are fully endowed
 hp_task_endow_gain = 2
 hp_task_endow_cost = 2
@@ -394,4 +396,14 @@ hp_harem_head_aptitude_value = {
 			desc = court_position_infirm_trait
 		}
 	}
+}
+
+# Scope: a ruler. How many consorts at court have Harem Graces, up to 10 (Instill Grace's second effect)
+hp_duty_graced_consorts = {
+	value = 0
+	every_consort = {
+		limit = { has_character_modifier = hp_harem_graces_modifier }
+		add = 1
+	}
+	max = 10
 }

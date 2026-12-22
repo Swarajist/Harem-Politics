@@ -1964,15 +1964,38 @@ types harem_types {
 									alpha = 0.85
 								}
 
-									flowcontainer = {
-										datacontext = "[GetCourtPositionType( 'hp_harem_head_duties_court_position' )]"
-										datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
-										direction = vertical
-										datamodel = "[CourtPositionType.GetTasks]"
+									widget = {
+										size = { 46 184 }
 
-										item = {
-											widget_court_position_task = {
-												size = { 46 46 }
+										flowcontainer = {
+											datacontext = "[GetCourtPositionType( 'hp_harem_head_duties_court_position' )]"
+											datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+											direction = vertical
+											datamodel = "[CourtPositionType.GetTasks]"
+
+											item = {
+												widget_court_position_task = {
+													size = { 46 46 }
+												}
+											}
+										}
+
+										# A mark on each whose second effect waits for more Splendor
+										flowcontainer = {
+											direction = vertical
+											alwaystransparent = yes
+
+											hp_harem_duty_mark = {
+												blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)4', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+											}
+											hp_harem_duty_mark = {
+												blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)3', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+											}
+											hp_harem_duty_mark = {
+												blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)2', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+											}
+											hp_harem_duty_mark = {
+												blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)1', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 											}
 										}
 									}
@@ -2417,15 +2440,38 @@ types harem_types {
 								alpha = 0.85
 							}
 
-							flowcontainer = {
-								datacontext = "[GetCourtPositionType( 'hp_harem_keeper_duties_court_position' )]"
-								datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
-								direction = vertical
-								datamodel = "[CourtPositionType.GetTasks]"
+							widget = {
+								size = { 46 184 }
 
-								item = {
-									widget_court_position_task = {
-										size = { 46 46 }
+								flowcontainer = {
+									datacontext = "[GetCourtPositionType( 'hp_harem_keeper_duties_court_position' )]"
+									datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+									direction = vertical
+									datamodel = "[CourtPositionType.GetTasks]"
+
+									item = {
+										widget_court_position_task = {
+											size = { 46 46 }
+										}
+									}
+								}
+
+								# A mark on each whose second effect waits for more Splendor
+								flowcontainer = {
+									direction = vertical
+									alwaystransparent = yes
+
+									hp_harem_duty_mark = {
+										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)4', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+									}
+									hp_harem_duty_mark = {
+										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)3', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+									}
+									hp_harem_duty_mark = {
+										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)2', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+									}
+									hp_harem_duty_mark = {
+										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)1', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 									}
 								}
 							}
@@ -2862,6 +2908,20 @@ types harem_types {
 					}
 				}
 			}
+		}
+	}
+
+	### Over one of the Head's or the Keeper's tasks: a red mark while its second effect waits for more Splendor
+	type hp_harem_duty_mark = widget {
+		size = { 46 46 }
+		alwaystransparent = yes
+
+		icon = {
+			block "duty_waits" {}
+			parentanchor = bottom|right
+			size = { 20 20 }
+			alwaystransparent = yes
+			texture = "gfx/interface/icons/symbols/icon_warning.dds"
 		}
 	}
 

@@ -252,7 +252,7 @@ hp_raised_primary_favor_floor = {
 # (hp_spl_endowment_term) come on top. Levels 0-7 on one scale for every rank (hp_splendor_level); the level expected
 # scales with rank and realm size (hp_splendor_expected_level): below it prestige and court grandeur suffer, above it
 # they gain (hp_harem_splendor_below_N, _above_N). Each level reached also has rewards of its own, whatever is expected
-# (hp_splendor_rewards_N), and opens the officers' tasks (hp_duty_open_trigger).
+# (hp_splendor_rewards_N), and the second effects of the officers' tasks (hp_duty_second_trigger).
 # A ruler whose faith has no harems and who has fewer than two consorts has none of it (hp_splendor_applies_trigger).
 # None of these values reads root: the Harem window's refresh runs them from character interactions, which have none.
 # The ruler is this (prev inside their lists); the kin values take the ruler as prev.
