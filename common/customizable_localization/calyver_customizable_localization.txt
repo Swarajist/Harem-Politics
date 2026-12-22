@@ -2428,6 +2428,33 @@ hp_elevated_parents_word = {
 	}
 }
 # Root = a ruler. The name of their harem's splendor level (hp_splendor_level), and of the level expected of them
+# Root = a ruler. Their kin of the harem's sex (hp_harem_sex_trigger), for the Legacy concept: they bring the standing of
+# whoever they married (hp_spl_kin_value)
+hp_legacy_harem_sex_kin = {
+	type = character
+
+	text = {
+		trigger = { is_female = no }
+		localization_key = HP_LEGACY_KIN_FEMALE
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_LEGACY_KIN_MALE
+	}
+}
+# Root = a ruler. Their kin of the other sex: they bring their own standing
+hp_legacy_other_sex_kin = {
+	type = character
+
+	text = {
+		trigger = { is_female = no }
+		localization_key = HP_LEGACY_KIN_MALE_LOWER
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_LEGACY_KIN_FEMALE_LOWER
+	}
+}
 hp_splendor_level_name = {
 	type = character
 

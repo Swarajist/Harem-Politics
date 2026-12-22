@@ -245,9 +245,10 @@ hp_raised_primary_favor_floor = {
 }
 
 ### Splendor: an uncapped stock, like legitimacy (calyver_harem_splendor_drift_effect) ###
-# Each month a player's harem earns Splendor (hp_spl_monthly_gain) and loses 2% of what it holds (hp_spl_decay), so it
-# settles near 50 months of earnings. Earnings: the harem itself (size x condition, hp_spl_harem_term) and its legacy
-# (kin who married or rose well, hp_spl_legacy_term). Levels 0-7 on one scale for every rank (hp_splendor_level); the
+# A player's harem has a Baseline Splendor (calyver_harem_splendor_baseline), and each month its Splendor drifts toward
+# it by hp_spl_drift_rate, as court grandeur drifts toward its baseline. The Baseline: the harem itself (size x
+# condition, hp_spl_harem_term) and its legacy (kin who married or rose well, hp_spl_legacy_term), in points
+# (hp_spl_points), a quarter more for each Tolerated doctrine. Levels 0-7 on one scale for every rank (hp_splendor_level); the
 # level expected scales with rank and realm size (hp_splendor_expected_level). Below it, prestige and court grandeur
 # suffer (hp_harem_splendor_below_N).
 
@@ -403,14 +404,17 @@ hp_spl_condition = {
 		divide = hp_spl_member_count
 	}
 }
-# Root = a ruler. The average worth of the harem's members (hp_spl_size / hp_spl_member_count). Each member's score
-# times this is their share of size x condition, so the parts below add up to it
+# Baseline Splendor for each unit of the harem's size x condition and of the legacy's standing
+hp_spl_points = 50
+# Root = a ruler. The average worth of the harem's members (hp_spl_size / hp_spl_member_count), in points. Each
+# member's score times this is their share of size x condition, so the parts below add up to it
 hp_spl_avg_worth = {
 	value = 0
 	if = {
 		limit = { hp_spl_member_count > 0 }
 		value = hp_spl_size
 		divide = hp_spl_member_count
+		multiply = hp_spl_points
 	}
 }
 # Root = a ruler. The share of size x condition from Beloved consorts
@@ -543,8 +547,8 @@ hp_spl_harem_harsh = {
 	}
 	multiply = hp_spl_avg_worth
 }
-# Root = a ruler. Size x condition (hp_spl_size x hp_spl_condition), by its parts: a large harem kept well earns much,
-# a large one neglected loses as much. The descs make its breakdown (gui/hp_harem_splendor.gui)
+# Root = a ruler. Size x condition (hp_spl_size x hp_spl_condition) in points, by its parts: a large harem kept well
+# adds much, a large one neglected takes as much. The descs make its breakdown (gui/hp_harem_splendor.gui)
 hp_spl_harem_term = {
 	value = 0
 	if = {
@@ -751,9 +755,11 @@ hp_spl_kin_value = {
 		}
 	}
 }
-# Root = a ruler, this = one of their kin. What this kin brings the legacy: hp_spl_kin_value, half for a grandchild
+# Root = a ruler, this = one of their kin. What this kin brings the legacy: hp_spl_kin_value in points, half for a
+# grandchild
 hp_spl_legacy_share = {
 	value = hp_spl_kin_value
+	multiply = hp_spl_points
 	if = {
 		limit = { is_grandchild_of = root }
 		multiply = 0.5
@@ -845,51 +851,60 @@ hp_spl_legacy_others_count = {
 	subtract = hp_spl_legacy_listed_count
 	min = 0
 }
-# Root = a ruler. Splendor earned this month: the harem and its legacy, a quarter more where the rite tolerates
-# concubinage (hp_concubines_tolerated_splendor) and the earnings are positive
-hp_spl_monthly_gain = {
+# Root = a ruler. The Baseline before the Tolerated bonuses: the harem and its legacy
+hp_spl_baseline_sources = {
 	value = hp_spl_harem_term
 	add = hp_spl_legacy_term
-	if = {
-		limit = {
-			rite ?= { rite_has_parameter = hp_concubines_tolerated_splendor }
-			hp_spl_harem_term > 0
-		}
-		multiply = 1.25
-	}
 }
-# Root = a ruler. The part of the monthly gain from the Tolerated bonus (for the breakdown)
-calyver_harem_splendor_tolerated_bonus = {
+# Root = a ruler. A quarter more where the rite tolerates concubinage (hp_concubines_tolerated_splendor), while the
+# harem and its legacy add up to more than nothing
+hp_spl_tolerated_concubinage = {
 	value = 0
 	if = {
 		limit = {
 			rite ?= { rite_has_parameter = hp_concubines_tolerated_splendor }
-			hp_spl_harem_term > 0
+			hp_spl_baseline_sources > 0
 		}
-		value = hp_spl_harem_term
-		add = hp_spl_legacy_term
+		value = hp_spl_baseline_sources
 		multiply = 0.25
 	}
 }
-# Root = a ruler. Splendor lost this month: 2% of what is held
-hp_spl_decay = {
-	value = calyver_harem_splendor_value
-	multiply = 0.02
+# Root = a ruler. A quarter more where the rite tolerates polygamy (hp_polygamy_tolerated_splendor), likewise
+hp_spl_tolerated_polygamy = {
+	value = 0
+	if = {
+		limit = {
+			rite ?= { rite_has_parameter = hp_polygamy_tolerated_splendor }
+			hp_spl_baseline_sources > 0
+		}
+		value = hp_spl_baseline_sources
+		multiply = 0.25
+	}
 }
-# Root = a ruler. The net change this month
-hp_spl_monthly_change = {
-	value = hp_spl_monthly_gain
-	subtract = hp_spl_decay
-}
-# Root = a ruler. Where Splendor settles if nothing changes: 50 months of earnings
-hp_spl_equilibrium = {
-	value = hp_spl_monthly_gain
-	multiply = 50
+# Root = a ruler. The Splendor the harem drifts toward, as court grandeur toward its baseline: the harem, its legacy and
+# the Tolerated bonuses, never below 0. Its breakdown: gui/hp_harem_splendor.gui (hp_splendor_baseline_tooltip)
+calyver_harem_splendor_baseline = {
+	value = hp_spl_baseline_sources
+	add = hp_spl_tolerated_concubinage
+	add = hp_spl_tolerated_polygamy
 	min = 0
 }
-# Root = a ruler. Splendor as it stands (where it would settle, until it has been measured once)
+# How far Splendor drifts toward the Baseline each month (as court grandeur's COURT_GRANDEUR_MONTHLY_CHANGE; quoted in
+# game_concept_harem_splendor_desc and HP_HAREM_STAT_SPLENDOR_TT)
+hp_spl_drift_rate = 10
+# Root = a ruler. This month's change: toward the Baseline by hp_spl_drift_rate, stopping at it
+hp_spl_monthly_change = {
+	value = calyver_harem_splendor_baseline
+	subtract = calyver_harem_splendor_value
+	max = hp_spl_drift_rate
+	min = {
+		value = hp_spl_drift_rate
+		multiply = -1
+	}
+}
+# Root = a ruler. Splendor as it stands (the Baseline, until it has been measured once)
 calyver_harem_splendor_value = {
-	value = hp_spl_equilibrium
+	value = calyver_harem_splendor_baseline
 	if = {
 		limit = { has_variable = hp_harem_splendor }
 		value = var:hp_harem_splendor

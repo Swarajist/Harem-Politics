@@ -339,8 +339,7 @@ calyver_household_monthly_effect = {
 	calyver_harem_authority_monthly_effect = yes
 }
 
-# Root = a player ruler. Splendor's monthly change: what the harem earns, less 2% decay (hp_spl_monthly_change), never
-# below 0
+# Root = a player ruler. Splendor's monthly drift toward the Baseline (hp_spl_monthly_change), never below 0
 calyver_harem_splendor_drift_effect = {
 	calyver_harem_splendor_init_effect = yes
 	hp_spl_legacy_list_effect = yes
@@ -357,7 +356,7 @@ calyver_harem_splendor_drift_effect = {
 	}
 }
 
-# Root = a player ruler. A harem measured for the first time (or under the old 0-100 meter) starts where it would settle
+# Root = a player ruler. A harem measured for the first time (or under the old 0-100 meter) starts at its Baseline
 calyver_harem_splendor_init_effect = {
 	if = {
 		limit = {
@@ -368,7 +367,7 @@ calyver_harem_splendor_init_effect = {
 		}
 		set_variable = {
 			name = hp_harem_splendor
-			value = hp_spl_equilibrium
+			value = calyver_harem_splendor_baseline
 		}
 		set_variable = hp_splendor_stock
 	}

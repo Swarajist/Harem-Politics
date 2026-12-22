@@ -94,3 +94,12 @@ harem_splendor = {
 	parent = harem
 	texture = "gfx/interface/icons/hp_splendor/hp_splendor.dds"
 }
+# The two sources of Baseline Splendor (hp_spl_harem_term, hp_spl_legacy_term)
+hp_harem_size_condition = {
+	parent = harem_splendor
+	texture = "gfx/interface/icons/hp_splendor/hp_splendor.dds"
+}
+hp_splendor_legacy = {
+	parent = harem_splendor
+	texture = "gfx/interface/icons/hp_splendor/hp_splendor.dds"
+}

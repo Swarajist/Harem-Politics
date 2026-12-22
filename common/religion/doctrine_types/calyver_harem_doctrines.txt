@@ -162,7 +162,8 @@ doctrine_concubines = {
 # polygamy but the spouse cap game rule (hp_spouse_cap), which only sets how far it can technically go; an Islamic faith
 # is held to four by the Teachings of the Prophet (hp_four_spouses_only).
 # Under Tolerated every spouse past the first costs piety, more with each one, and the regard of the devout and of one's
-# other spouses (hp_tolerated_spouses_refresh_effect).
+# other spouses (hp_tolerated_spouses_refresh_effect), but the harem's Baseline Splendor is a quarter higher
+# (hp_spl_tolerated_polygamy).
 doctrine_polygamy_tolerated = {
 	is_shown = {
 		has_game_rule = hp_spouse_cap_100
@@ -187,6 +188,7 @@ doctrine_polygamy_tolerated = {
 	parameters = {
 		hp_allows_polygamy_loc
 		allows_polygamy
+		hp_polygamy_tolerated_splendor
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
 		hp_polygamy_tolerated_fulfillment
@@ -220,6 +222,7 @@ doctrine_polygamy_tolerated_250 = {
 	parameters = {
 		hp_allows_polygamy_loc
 		allows_polygamy
+		hp_polygamy_tolerated_splendor
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
 		hp_polygamy_tolerated_fulfillment
@@ -253,6 +256,7 @@ doctrine_polygamy_tolerated_500 = {
 	parameters = {
 		hp_allows_polygamy_loc
 		allows_polygamy
+		hp_polygamy_tolerated_splendor
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
 		hp_polygamy_tolerated_fulfillment
@@ -286,6 +290,7 @@ doctrine_polygamy_tolerated_999 = {
 	parameters = {
 		hp_allows_polygamy_loc
 		allows_polygamy
+		hp_polygamy_tolerated_splendor
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
 		hp_polygamy_tolerated_fulfillment
@@ -318,6 +323,7 @@ doctrine_polygamy_tolerated_islam = {
 	parameters = {
 		hp_allows_polygamy_loc
 		allows_polygamy
+		hp_polygamy_tolerated_splendor
 		doctrine_polygamy_tolerated
 		hp_polygamy_tolerated
 		hp_polygamy_tolerated_fulfillment
@@ -1070,7 +1076,7 @@ doctrine_concubines_0 = {
 # Harem Politics: concubinage is forbidden, tolerated or unrestricted. No number caps it but the money a larger harem
 # costs; the cap game rule (hp_concubine_cap) only sets how far it can technically go. Under Tolerated every concubine
 # costs piety, more with each one, and the regard of the devout and of one's spouses, uncapped (hp_tolerated_concubines_refresh_effect),
-# but the harem earns splendor a quarter faster (calyver_harem_splendor_tolerated_bonus).
+# but the harem's Baseline Splendor is a quarter higher (hp_spl_tolerated_concubinage).
 doctrine_concubines_tolerated = {
 	is_shown = {
 		has_game_rule = hp_concubine_cap_100
