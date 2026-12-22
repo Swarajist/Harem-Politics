@@ -3,15 +3,7 @@
  ### Harem Splendor ###
  HP_HAREM_STAT_SPLENDOR: "Splendor"
  HP_HAREM_STAT_SPLENDOR_VALUE: "[GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|0] ([GetPlayer.Custom('hp_splendor_level_name')])"
- HP_HAREM_STAT_SPLENDOR_TT: "#T Splendor#!
-How grand your [harem|E] appears. Each month its Splendor drifts #V 10#! toward its Baseline.
-
-Baseline: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline')|0]#!
-$EFFECT_LIST_BULLET$[hp_harem_size_condition|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_harem_term')|+0]#!
-$EFFECT_LIST_BULLET$[hp_splendor_legacy|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_term')|+0]#!
-$EFFECT_LIST_BULLET$Tolerated doctrines: #V [Add_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_tolerated_concubinage'), GetPlayer.MakeScope.ScriptValue('hp_spl_tolerated_polygamy') )|+0]#!
-
-This month: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+0]#!"
+ HP_HAREM_STAT_SPLENDOR_TT: "#T Splendor#!\nHow grand your [harem|E] appears. Each month its Splendor drifts #V 10#! toward its Baseline.\n\nBaseline: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline')|0]#!\n$EFFECT_LIST_BULLET$[hp_harem_size_condition|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_harem_term')|+0]#!\n$EFFECT_LIST_BULLET$[hp_splendor_legacy|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_term')|+0]#!\n$EFFECT_LIST_BULLET$Tolerated doctrines: #V [Add_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_tolerated_concubinage'), GetPlayer.MakeScope.ScriptValue('hp_spl_tolerated_polygamy') )|+0]#!\n\nThis month: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+0]#!"
  hp_harem_splendor_below_5: "Harem Splendor: 5 Below Expected"
  hp_harem_splendor_below_5_desc: "The harem of this ruler falls short of what their rank and realm lead people to expect"
  hp_harem_splendor_below_4: "Harem Splendor: 4 Below Expected"

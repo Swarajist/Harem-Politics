@@ -419,7 +419,7 @@ hp_favor_player_update_effect = {
 	hp_kept_update_effect = yes
 
 	# 2. The pot: half the base (the other half is shared evenly) and the spending. Above None the children's stakes join
-	# it, including those of children no harem mother claims for (they end up in splendor); at None a child's stake is
+	# it, including those of children no harem mother claims for (it goes unplaced); at None a child's stake is
 	# fed from the base.
 	set_variable = {
 		name = hp_fav_pot
@@ -535,7 +535,7 @@ hp_favor_player_update_effect = {
 		}
 	}
 
-	# What the pot couldn't place goes to the harem's splendor
+	# What the pot couldn't place: recorded for the test readout (Splendor no longer takes it)
 	set_variable = {
 		name = hp_fav_surplus
 		value = {
@@ -2019,6 +2019,10 @@ hp_favor_player_change_effect = {
 			hp_favor_clear_player_state_effect = yes
 		}
 	}
+	# The harem is measured at once (the Splendor modifier, the upkeep) and its monthly tick starts, rather than at the
+	# next quarterly pulse
+	calyver_harem_upkeep_update_effect = yes
+	calyver_household_ensure_tick_effect = yes
 	# Entering the full system: each consort starts from the favor she shows, with no buckets
 	every_consort = {
 		limit = { has_variable = favor }

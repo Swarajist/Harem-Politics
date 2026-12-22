@@ -989,6 +989,14 @@ Agreed with the user; built as the skeleton, tasks and positions to follow.
 - **Icons:** gfx/interface/icons/hp_splendor (eight-frame level strip, flat, text icon @hp_splendor_icon!) and
   modifiers/hp_splendor_{positive,negative,mixed}, built from the user's peony sheet by
   ck3tools/hp_icons/build_splendor_icons.py (interior lines traced in seams_traced.py).
+- **Audit (2026-12-22).** The Splendor values read the ruler as this (prev inside their lists), never root: the Harem
+  window's refresh runs them from character interactions, which have no root, so the legacy list came out empty with
+  script errors. The legacy's kin are gathered once into var list hp_spl_legacy_kin_all (each kin once: a step-sibling
+  who is also a sibling, a grandchild reached through two children), which hp_spl_legacy_term and the kin count read;
+  a kin married to the ruler brings their own standing, not the ruler's. The Baseline measures the harem once
+  (hp_spl_tolerated_multiplier; hp_spl_harem_term tests for members, not for each part's value). The overview stat's
+  tooltip was a literal multi-line loc entry (unparsed) and the splendor alias lacked its loc. An heir's harem is
+  measured, and its tick started, on the player change. The spending texts no longer promise Splendor.
 
 ---
 

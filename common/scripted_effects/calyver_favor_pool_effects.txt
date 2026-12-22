@@ -40,8 +40,10 @@ calyver_favor_pool_clear_effect = {
 	calyver_harem_splendor_clear_modifiers_effect = yes
 	remove_variable = hp_harem_splendor
 	remove_variable = hp_splendor_stock
-	remove_variable = hp_harem_splendor_expected
+	remove_variable = hp_harem_splendor_expected # Older builds set it
 	remove_variable = hp_harem_splendor_difference
+	clear_variable_list = hp_spl_legacy_kin
+	clear_variable_list = hp_spl_legacy_kin_all
 }
 
 # Root = a ruler. Puts household spending at $LEVEL$ (0 None, 1 Low, 2 Medium, 3 High, 4 Lavish). It takes effect at
@@ -209,10 +211,6 @@ calyver_harem_spending_revert_check_effect = {
 calyver_harem_splendor_update_effect = {
 	calyver_harem_splendor_init_effect = yes
 	set_variable = {
-		name = hp_harem_splendor_expected
-		value = calyver_harem_splendor_expected
-	}
-	set_variable = {
 		name = hp_harem_splendor_difference
 		value = calyver_harem_splendor_level_difference
 	}
@@ -339,7 +337,8 @@ calyver_household_monthly_effect = {
 	calyver_harem_authority_monthly_effect = yes
 }
 
-# Root = a player ruler. Splendor's monthly drift toward the Baseline (hp_spl_monthly_change), never below 0
+# Root = a player ruler. Splendor's monthly drift toward the Baseline (hp_spl_monthly_change), never below 0. The
+# legacy's kin are gathered first, since the Baseline reads them (hp_spl_legacy_term)
 calyver_harem_splendor_drift_effect = {
 	calyver_harem_splendor_init_effect = yes
 	hp_spl_legacy_list_effect = yes
@@ -356,7 +355,8 @@ calyver_harem_splendor_drift_effect = {
 	}
 }
 
-# Root = a player ruler. A harem measured for the first time (or under the old 0-100 meter) starts at its Baseline
+# Root = a player ruler. A harem measured for the first time (or under the old 0-100 meter) starts at its Baseline,
+# its legacy's kin gathered first (the Baseline reads them: hp_spl_legacy_term)
 calyver_harem_splendor_init_effect = {
 	if = {
 		limit = {
@@ -365,6 +365,7 @@ calyver_harem_splendor_init_effect = {
 				NOT = { has_variable = hp_splendor_stock }
 			}
 		}
+		hp_spl_legacy_list_effect = yes
 		set_variable = {
 			name = hp_harem_splendor
 			value = calyver_harem_splendor_baseline
@@ -372,27 +373,49 @@ calyver_harem_splendor_init_effect = {
 		set_variable = hp_splendor_stock
 	}
 }
-# Root = a ruler. The ten kin who add most to the legacy, top first (var list hp_spl_legacy_kin, for the Splendor
-# breakdown in gui/hp_harem_splendor.gui; the rest are folded into one line: hp_spl_legacy_others)
+# Scope: a ruler (not root: the Harem window's refresh runs this from interactions, which have none). Gathers the kin
+# who add to the legacy, each once however they are related: var list hp_spl_legacy_kin_all (all of them, read by
+# hp_spl_legacy_term) and hp_spl_legacy_kin (the ten who add most, top first, for the Splendor breakdown in
+# gui/hp_harem_splendor.gui; the rest are folded into one line: hp_spl_legacy_others)
 hp_spl_legacy_list_effect = {
+	save_temporary_scope_as = hp_spl_ruler
+	clear_variable_list = hp_spl_legacy_kin_all
 	clear_variable_list = hp_spl_legacy_kin
+	# Children and grandchildren (a child who is also a grandchild, or a grandchild of two of the children, once)
 	every_child = {
+		limit = { NOT = { is_in_list = hp_spl_kin_tmp } }
 		add_to_temporary_list = hp_spl_kin_tmp
+	}
+	every_child = {
 		every_child = {
+			limit = { NOT = { is_in_list = hp_spl_kin_tmp } }
 			add_to_temporary_list = hp_spl_kin_tmp
 		}
 	}
 	every_sibling = {
+		limit = { NOT = { is_in_list = hp_spl_kin_tmp } }
 		add_to_temporary_list = hp_spl_kin_tmp
 	}
+	# Step-siblings: the children of a step-parent who are not siblings
 	every_relation = {
 		type = hp_step_parent
 		every_child = {
 			limit = {
-				NOT = { this = root }
-				NOT = { is_sibling_of = root }
+				NOT = { this = scope:hp_spl_ruler }
+				NOT = { is_sibling_of = scope:hp_spl_ruler }
+				NOT = { is_in_list = hp_spl_kin_tmp }
 			}
 			add_to_temporary_list = hp_spl_kin_tmp
+		}
+	}
+	every_in_list = {
+		list = hp_spl_kin_tmp
+		limit = { hp_spl_legacy_share > 0 }
+		scope:hp_spl_ruler = {
+			add_to_variable_list = {
+				name = hp_spl_legacy_kin_all
+				target = prev
+			}
 		}
 	}
 	ordered_in_list = {
@@ -401,7 +424,7 @@ hp_spl_legacy_list_effect = {
 		order_by = hp_spl_legacy_share
 		max = 10
 		check_range_bounds = no
-		root = {
+		scope:hp_spl_ruler = {
 			add_to_variable_list = {
 				name = hp_spl_legacy_kin
 				target = prev

@@ -1039,7 +1039,7 @@ hp_gift_taste_value = {
 }
 
 # Root = a ruler, scope:harem_liege. Their children at court under 16, and the household's other minors, whom no one
-# in the harem claims for this update (no hp_fav_hkid): their stake goes into the pot unclaimed, and so to splendor
+# in the harem claims for this update (no hp_fav_hkid): their stake goes into the pot unclaimed
 hp_fav_unclaimed_kid_count = {
 	value = 0
 	every_child = {

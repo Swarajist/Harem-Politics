@@ -76,7 +76,7 @@ Claim-point group values for tooltips (root = consort, `scope:harem_liege` set):
 `hp_claim_pts_novelty`, `hp_claim_pts_backing`, `hp_claim_pts_health`, `hp_claim_pts_other`.
 
 On the **ruler**: `hp_fav_pot` (whole pot this update), `hp_fav_base` (base after war/stress), `hp_fav_surplus`
-(what went to splendor), `hp_fav_short` (set when claims exceeded the pot).
+(what the pot could not place; it no longer feeds Splendor), `hp_fav_short` (set when claims exceeded the pot).
 
 On each **harem child** (player harems), added every update by the engine:
 

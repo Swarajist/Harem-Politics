@@ -93,6 +93,7 @@
  game_concept_horizontal_affinity: "Horizontal Affinity"
  game_concept_horizontal_affinity_desc: "The Horizontal Affinity of a character includes their\n$BULLET_WITH_TAB$Siblings-in-law (a [consort|E]'s siblings)\n$BULLET_WITH_TAB$Siblings' [consorts|E]\n$BULLET_WITH_TAB$Step-siblings"
  game_concept_harem_splendor: "Splendor"
+ game_concept_splendor: "Splendor"
  game_concept_harem_splendor_desc: "How grand a ruler's [harem|E] appears. The harem has a Baseline Splendor, from its [hp_harem_size_condition|E] and its [hp_splendor_legacy|E], and each month its Splendor drifts #V 10#! toward it. Splendor is measured in levels from 0 to 7, the same at every rank. A ruler's rank and realm lead people to expect a certain level: each level below it takes [prestige|E] and [court_grandeur|E]."
  game_concept_hp_harem_size_condition: "Harem Size and Condition"
  game_concept_hp_harem_size_condition_desc: "How large a ruler's [harem|E] is and how well it is kept, a source of Baseline [harem_splendor|E].\n\nEach [consort|E] at court counts by their worth (beauty, birth and education) and each of their young children at court by half. Every consort adds to it unless Unfavored or Forgotten, and every child unless raised in hardship or harshly: a large harem kept well adds much, a large one neglected takes as much."
