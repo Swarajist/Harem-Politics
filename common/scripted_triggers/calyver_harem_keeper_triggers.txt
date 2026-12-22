@@ -25,3 +25,12 @@ hp_harem_keeper_seat_trigger = {
 	has_settled_harem_trigger = yes
 	NOT = { has_game_rule = consort_favor_off }
 }
+
+# Scope: a character. They could be made $RULER$'s Harem Keeper (the office's is_shown_character and valid_character, for
+# their liege), and are not already
+hp_harem_keeper_candidate_trigger = {
+	is_alive = yes
+	liege ?= $RULER$
+	NOT = { has_court_position = hp_harem_keeper_court_position }
+	can_be_employed_as = hp_harem_keeper_court_position
+}

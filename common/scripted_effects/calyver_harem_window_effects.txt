@@ -3521,3 +3521,31 @@ calyver_refresh_harem_windows_around_effect = {
 		calyver_refresh_open_harem_window_effect = yes
 	}
 }
+
+# Root = a ruler. Who could be their Harem Keeper, best aptitude first (variable list hp_harem_keeper_candidates), for the
+# Harem window's own list: vanilla's window for it always brings up the court tab, which closes the Harem window.
+hp_harem_keeper_candidates_effect = {
+	save_scope_as = hp_keeper_ruler
+	clear_variable_list = hp_harem_keeper_candidates
+	every_courtier = {
+		limit = { hp_harem_keeper_candidate_trigger = { RULER = scope:hp_keeper_ruler } }
+		add_to_list = hp_keeper_candidate_pool
+	}
+	every_vassal = {
+		limit = { hp_harem_keeper_candidate_trigger = { RULER = scope:hp_keeper_ruler } }
+		add_to_list = hp_keeper_candidate_pool
+	}
+	ordered_in_list = {
+		list = hp_keeper_candidate_pool
+		order_by = aptitude_score:hp_harem_keeper_court_position
+		max = 100
+		check_range_bounds = no
+		save_scope_as = hp_keeper_candidate
+		scope:hp_keeper_ruler = {
+			add_to_variable_list = {
+				name = hp_harem_keeper_candidates
+				target = scope:hp_keeper_candidate
+			}
+		}
+	}
+}

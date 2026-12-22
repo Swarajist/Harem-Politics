@@ -58,3 +58,29 @@ hp_task_endow_growth = {
 	value = hp_task_endow_gain
 	multiply = hp_keeper_task_strength
 }
+
+# Root = the ruler: what dismissing or replacing their Harem Keeper costs. Vanilla's usual formula for a court position:
+# 200 prestige, 25 for a landless adventurer, nothing for a merchant government and the other exemptions of
+# free_court_position_revoke_trigger. Used by the office itself and by the Harem window's own list of candidates.
+hp_harem_keeper_revoke_cost_value = {
+	value = major_court_position_prestige_revoke_cost
+	if = {
+		limit = { free_court_position_revoke_trigger = { POS = hp_harem_keeper } }
+		multiply = 0
+	}
+	if = {
+		limit = {
+			exists = this
+			government_has_flag = government_is_landless_adventurer
+		}
+		value = minor_court_position_prestige_revoke_cost
+	}
+	# A Keeper with 75 authority is past dismissing, at more prestige than the ruler has
+	if = {
+		limit = {
+			exists = this
+			calyver_harem_authority_keeper_entrenched_trigger = yes
+		}
+		value = hp_auth_keeper_undismissable_cost
+	}
+}

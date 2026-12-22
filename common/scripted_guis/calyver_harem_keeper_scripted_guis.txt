@@ -92,3 +92,70 @@ hp_harem_keeper_seat = {
 	scope = character
 	is_shown = { hp_harem_keeper_seat_trigger = yes }
 }
+
+# The Harem window's list of candidates for the Keeper's office: gathers them as it opens
+hp_harem_keeper_picker_open = {
+	scope = character
+	is_shown = { hp_harem_keeper_seat_trigger = yes }
+	effect = { hp_harem_keeper_candidates_effect = yes }
+}
+
+# The Keeper is past dismissing, and so past replacing
+hp_harem_keeper_entrenched = {
+	scope = character
+	is_shown = { calyver_harem_authority_keeper_entrenched_trigger = yes }
+}
+
+# The list's Appoint buttons. Root = the player, scope:candidate = whom they click. Replacing a Keeper costs what
+# dismissing them does.
+hp_harem_keeper_appoint = {
+	scope = character
+	saved_scopes = { candidate }
+	is_shown = { hp_harem_keeper_seat_trigger = yes }
+	is_valid = {
+		custom_tooltip = {
+			text = hp_harem_keeper_unfit_tt
+			scope:candidate = { hp_harem_keeper_candidate_trigger = { RULER = root } }
+		}
+		trigger_if = {
+			limit = { employs_court_position = hp_harem_keeper_court_position }
+			custom_tooltip = {
+				text = hp_harem_keeper_entrenched_tt
+				NOT = { calyver_harem_authority_keeper_entrenched_trigger = yes }
+			}
+			trigger_if = {
+				limit = { NOT = { calyver_harem_authority_keeper_entrenched_trigger = yes } }
+				prestige >= hp_harem_keeper_revoke_cost_value
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = hp_harem_keeper_no_office_tt
+				can_employ_court_position_type = hp_harem_keeper_court_position
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { employs_court_position = hp_harem_keeper_court_position }
+			court_position:hp_harem_keeper_court_position = { save_scope_as = hp_keeper_old }
+			add_prestige = {
+				value = 0
+				subtract = hp_harem_keeper_revoke_cost_value
+			}
+			replace_court_position = {
+				recipient = scope:candidate
+				holder = scope:hp_keeper_old
+				court_position = hp_harem_keeper_court_position
+			}
+		}
+		else = {
+			appoint_court_position = {
+				recipient = scope:candidate
+				court_position = hp_harem_keeper_court_position
+			}
+		}
+		clear_variable_list = hp_harem_keeper_candidates
+		calyver_refresh_open_harem_window_effect = yes
+	}
+}

@@ -27,6 +27,7 @@ window = {
 		position = { -53 48 }
 		on_start = "[GetVariableSystem.Clear( 'hp_harem_expanded' )]"
 		on_start = "[GetVariableSystem.Clear( 'hp_harem_splendor_panel' )]"
+		on_start = "[GetVariableSystem.Clear( 'hp_harem_keeper_picker' )]"
 	}
 
 	state = {
@@ -1716,6 +1717,20 @@ window = {
 					using = Animation_FadeOut_Quick
 				}
 			}
+
+			# The candidates for the Keeper's office (gui/hp_harem_keeper_picker.gui): a click on the empty seat, or on Replace
+			hp_harem_keeper_picker_view = {
+				visible = "[And( GetVariableSystem.Exists( 'hp_harem_keeper_picker' ), GetScriptedGui('hp_harem_keeper_seat').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+
+				state = {
+					name = _show
+					using = Animation_FadeIn_Quick
+				}
+				state = {
+					name = _hide
+					using = Animation_FadeOut_Quick
+				}
+			}
 		}
 	}
 }
@@ -2285,7 +2300,8 @@ types harem_types {
 
 								button_round = {
 									size = { 30 30 }
-									onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
+									onclick = "[GetScriptedGui('hp_harem_keeper_picker_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
 									tooltip = "COURT_POSITION_REPLACE"
 									using = tooltip_ne
 
@@ -2312,8 +2328,8 @@ types harem_types {
 							}
 						}
 
-						# Vacant: an empty seat that appoints one. ShowCourtPositionAppointOrReplace, unlike the types' own
-						# OpenAppointWindow and OpenReplaceWindow, does not bring up the court tab
+						# Vacant: an empty seat that appoints one. It opens this window's own list of candidates
+						# (gui/hp_harem_keeper_picker.gui): vanilla's appoint window, however it is opened, brings up the court tab
 						button = {
 							visible = "[And( Not( Character.IsValid ), GetScriptedGui('hp_harem_keeper_seat').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 							parentanchor = top|hcenter
@@ -2327,7 +2343,8 @@ types harem_types {
 							overframe = 2
 
 							enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
-							onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
+							onclick = "[GetScriptedGui('hp_harem_keeper_picker_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
 							tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 
 							button_icon = {
@@ -2532,7 +2549,8 @@ types harem_types {
 								button_round = {
 									visible = "[Not( CourtPosition.IsValid )]"
 									enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
-									onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
+									onclick = "[GetScriptedGui('hp_harem_keeper_picker_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
 									tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 									parentanchor = center
 									size = { 40 40 }
