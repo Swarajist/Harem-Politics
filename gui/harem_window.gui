@@ -1867,7 +1867,7 @@ types harem_types {
 						}
 
 						# The Head's five tasks, to the left of the figure, as the Diwan's Grand Vizier has
-						# (hp_officer_task_effects.txt); the one chosen is lit
+						# (hp_officer_task_effects.txt); the one chosen is lit, and the first to unlock is at the bottom
 						# They rise out of the toggle below them when opened, and sink back into it when closed.
 						widget = {
 							parentanchor = bottom|left
@@ -1904,45 +1904,17 @@ types harem_types {
 								}
 
 									hp_harem_task_option = {
-										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_decorum').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
+										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_teach').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
 										blockoverride "task_button"
 										{
-											onclick = "[GetScriptedGui('hp_head_task_decorum').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											enabled = "[GetScriptedGui('hp_head_task_decorum').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											tooltip = "HP_HEAD_TASK_DECORUM_TT"
+											onclick = "[GetScriptedGui('hp_head_task_teach').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											enabled = "[GetScriptedGui('hp_head_task_teach').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											tooltip = "HP_HEAD_TASK_TEACH_TT"
 										}
 										blockoverride "task_icon"
 										{
-											enabled = "[GetScriptedGui('hp_head_task_decorum').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_maintain_decorum.dds"
-										}
-									}
-									hp_harem_task_option = {
-										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_wellness').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
-										blockoverride "task_button"
-										{
-											onclick = "[GetScriptedGui('hp_head_task_wellness').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											enabled = "[GetScriptedGui('hp_head_task_wellness').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											tooltip = "HP_HEAD_TASK_WELLNESS_TT"
-										}
-										blockoverride "task_icon"
-										{
-											enabled = "[GetScriptedGui('hp_head_task_wellness').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_attend_to_wellness.dds"
-										}
-									}
-									hp_harem_task_option = {
-										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_beauties').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
-										blockoverride "task_button"
-										{
-											onclick = "[GetScriptedGui('hp_head_task_beauties').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											enabled = "[GetScriptedGui('hp_head_task_beauties').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											tooltip = "HP_HEAD_TASK_BEAUTIES_TT"
-										}
-										blockoverride "task_icon"
-										{
-											enabled = "[GetScriptedGui('hp_head_task_beauties').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_select_palace_beauties.dds"
+											enabled = "[GetScriptedGui('hp_head_task_teach').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											texture = "gfx/interface/icons/court_position_task_types/court_tutor_teach_kids.dds"
 										}
 									}
 									hp_harem_task_option = {
@@ -1960,17 +1932,45 @@ types harem_types {
 										}
 									}
 									hp_harem_task_option = {
-										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_teach').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
+										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_beauties').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
 										blockoverride "task_button"
 										{
-											onclick = "[GetScriptedGui('hp_head_task_teach').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											enabled = "[GetScriptedGui('hp_head_task_teach').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											tooltip = "HP_HEAD_TASK_TEACH_TT"
+											onclick = "[GetScriptedGui('hp_head_task_beauties').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											enabled = "[GetScriptedGui('hp_head_task_beauties').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											tooltip = "HP_HEAD_TASK_BEAUTIES_TT"
 										}
 										blockoverride "task_icon"
 										{
-											enabled = "[GetScriptedGui('hp_head_task_teach').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											texture = "gfx/interface/icons/court_position_task_types/court_tutor_teach_kids.dds"
+											enabled = "[GetScriptedGui('hp_head_task_beauties').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_select_palace_beauties.dds"
+										}
+									}
+									hp_harem_task_option = {
+										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_wellness').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
+										blockoverride "task_button"
+										{
+											onclick = "[GetScriptedGui('hp_head_task_wellness').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											enabled = "[GetScriptedGui('hp_head_task_wellness').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											tooltip = "HP_HEAD_TASK_WELLNESS_TT"
+										}
+										blockoverride "task_icon"
+										{
+											enabled = "[GetScriptedGui('hp_head_task_wellness').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_attend_to_wellness.dds"
+										}
+									}
+									hp_harem_task_option = {
+										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_decorum').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
+										blockoverride "task_button"
+										{
+											onclick = "[GetScriptedGui('hp_head_task_decorum').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											enabled = "[GetScriptedGui('hp_head_task_decorum').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											tooltip = "HP_HEAD_TASK_DECORUM_TT"
+										}
+										blockoverride "task_icon"
+										{
+											enabled = "[GetScriptedGui('hp_head_task_decorum').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_maintain_decorum.dds"
 										}
 									}
 							}
@@ -2242,7 +2242,7 @@ types harem_types {
 						}
 					}
 
-					# The Keeper's four tasks, on their right (hp_officer_task_effects.txt), the one chosen lit, and household spending They rise out of the
+					# The Keeper's four tasks, on their right (hp_officer_task_effects.txt), the one chosen lit, and household spending; the first to unlock is at the bottom. They rise out of the
 					# toggle below them when opened, and sink back into it when closed.
 					widget = {
 						visible = "[CourtPosition.IsValid]"
@@ -2280,31 +2280,17 @@ types harem_types {
 							}
 
 							hp_harem_task_option = {
-								blockoverride "task_lit" { visible = "[GetScriptedGui('hp_keeper_task_ear').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
+								blockoverride "task_lit" { visible = "[GetScriptedGui('hp_keeper_task_endow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
 								blockoverride "task_button"
 								{
-									onclick = "[GetScriptedGui('hp_keeper_task_ear').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									enabled = "[GetScriptedGui('hp_keeper_task_ear').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									tooltip = "HP_KEEPER_TASK_EAR_TT"
+									onclick = "[GetScriptedGui('hp_keeper_task_endow').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									enabled = "[GetScriptedGui('hp_keeper_task_endow').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									tooltip = "HP_KEEPER_TASK_ENDOW_TT"
 								}
 								blockoverride "task_icon"
 								{
-									enabled = "[GetScriptedGui('hp_keeper_task_ear').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									texture = "gfx/interface/icons/court_position_task_types/food_taster_court_position_task_ear_to_the_ground.dds"
-								}
-							}
-							hp_harem_task_option = {
-								blockoverride "task_lit" { visible = "[GetScriptedGui('hp_keeper_task_guard').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
-								blockoverride "task_button"
-								{
-									onclick = "[GetScriptedGui('hp_keeper_task_guard').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									enabled = "[GetScriptedGui('hp_keeper_task_guard').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									tooltip = "HP_KEEPER_TASK_GUARD_TT"
-								}
-								blockoverride "task_icon"
-								{
-									enabled = "[GetScriptedGui('hp_keeper_task_guard').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									texture = "gfx/interface/icons/court_position_task_types/physician_guard_family.dds"
+									enabled = "[GetScriptedGui('hp_keeper_task_endow').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									texture = "gfx/interface/icons/court_position_task_types/royal_architect_public_works.dds"
 								}
 							}
 							hp_harem_task_option = {
@@ -2322,17 +2308,31 @@ types harem_types {
 								}
 							}
 							hp_harem_task_option = {
-								blockoverride "task_lit" { visible = "[GetScriptedGui('hp_keeper_task_endow').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
+								blockoverride "task_lit" { visible = "[GetScriptedGui('hp_keeper_task_guard').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
 								blockoverride "task_button"
 								{
-									onclick = "[GetScriptedGui('hp_keeper_task_endow').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									enabled = "[GetScriptedGui('hp_keeper_task_endow').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									tooltip = "HP_KEEPER_TASK_ENDOW_TT"
+									onclick = "[GetScriptedGui('hp_keeper_task_guard').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									enabled = "[GetScriptedGui('hp_keeper_task_guard').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									tooltip = "HP_KEEPER_TASK_GUARD_TT"
 								}
 								blockoverride "task_icon"
 								{
-									enabled = "[GetScriptedGui('hp_keeper_task_endow').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-									texture = "gfx/interface/icons/court_position_task_types/royal_architect_public_works.dds"
+									enabled = "[GetScriptedGui('hp_keeper_task_guard').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									texture = "gfx/interface/icons/court_position_task_types/physician_guard_family.dds"
+								}
+							}
+							hp_harem_task_option = {
+								blockoverride "task_lit" { visible = "[GetScriptedGui('hp_keeper_task_ear').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
+								blockoverride "task_button"
+								{
+									onclick = "[GetScriptedGui('hp_keeper_task_ear').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									enabled = "[GetScriptedGui('hp_keeper_task_ear').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									tooltip = "HP_KEEPER_TASK_EAR_TT"
+								}
+								blockoverride "task_icon"
+								{
+									enabled = "[GetScriptedGui('hp_keeper_task_ear').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									texture = "gfx/interface/icons/court_position_task_types/food_taster_court_position_task_ear_to_the_ground.dds"
 								}
 							}
 
