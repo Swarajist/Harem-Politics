@@ -1,0 +1,9 @@
+﻿l_english:
+ hp_debug_splendor_interaction: "Change Harem Splendor"
+ hp_debug_splendor_interaction_desc: "Changes your own [harem_splendor|E], and what its level gives, at once. It still drifts to its Baseline each month"
+ hp_debug_splendor_level_up: "#P Next level#!"
+ hp_debug_splendor_level_down: "#N Level before#!"
+ hp_debug_splendor_up_500: "#P +500#!"
+ hp_debug_splendor_up_100: "#P +100#!"
+ hp_debug_splendor_down_100: "#N -100#!"
+ hp_debug_splendor_down_500: "#N -500#!"

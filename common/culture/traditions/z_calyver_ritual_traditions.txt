@@ -472,7 +472,7 @@ tradition_magnificent_courts = {
 	parameters = {
 		can_castrate_prisoners = yes
 		eunuch_trait_bonuses = yes
-		can_appoint_chief_eunuch = yes
+		# No Chief Eunuch: in these realms that eunuch is the Harem Keeper (hp_harem_keeper_court_position)
 	}
 
 	cost = {

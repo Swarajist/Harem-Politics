@@ -26,15 +26,23 @@ hp_harem_keeper_seat_trigger = {
 	NOT = { has_game_rule = consort_favor_off }
 }
 
+# Scope: a ruler. A eunuch runs their harem's doors: their Harem Keeper, or a Chief Eunuch where the culture has them
+hp_employs_harem_eunuch_trigger = {
+	OR = {
+		court_position:hp_harem_keeper_court_position ?= { is_eunuch_trigger = yes }
+		employs_court_position = chief_eunuch_court_position
+	}
+}
+
 ### The Search for a Harem Keeper (hp_keeper_search.0001) ###
 # Scope: a ruler. An excellent Keeper comes to one known for what the office asks: a trait of the Stewardship or Intrigue
-# lifestyle, or a high skill in either (as an excellent physician comes to the learned, health.3001)
+# lifestyle, or 20 in either skill (as an excellent physician comes to the learned, health.3001)
 hp_keeper_search_renowned_trigger = {
 	OR = {
 		has_stewardship_lifestyle_trait_trigger = yes
 		has_intrigue_lifestyle_trait_trigger = yes
-		stewardship >= high_skill_rating
-		intrigue >= high_skill_rating
+		stewardship >= extremely_high_skill_rating
+		intrigue >= extremely_high_skill_rating
 	}
 }
 # Scope: a character in the pool. A eunuch who could keep the harem

@@ -92,17 +92,3 @@ hp_harem_keeper_seat = {
 	scope = character
 	is_shown = { hp_harem_keeper_seat_trigger = yes }
 }
-
-# The court tab leaves out the Chief Eunuch (gui/00_hp_court_positions.gui): in a settled harem the Harem Keeper is that
-# eunuch. Not where the office has a life of its own, the Byzantine succession and the celestial courts, nor while
-# someone holds it. The position itself is vanilla's, untouched: the AI and other mods use it as ever
-hp_chief_eunuch_left_out = {
-	scope = character
-	is_shown = {
-		hp_harem_keeper_seat_trigger = yes
-		highest_held_title_tier >= tier_duchy
-		NOT = { culture = { has_cultural_tradition = tradition_byzantine_succession } }
-		NOT = { government_has_flag = government_is_celestial }
-		NOT = { employs_court_position = chief_eunuch_court_position }
-	}
-}

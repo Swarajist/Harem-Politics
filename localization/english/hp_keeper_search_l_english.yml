@@ -6,7 +6,7 @@
  hp_search_harem_keeper_decision_confirm: "Ask among the great houses"
  hp_search_harem_keeper_decision_effect_tt: "Within two weeks you choose between a modest and a good candidate, both eunuchs, and any able kinswoman at your court"
  hp_search_harem_keeper_renowned_tt: "#P You are known for your stewardship or your intrigue: an excellent candidate comes forward too#!"
- hp_search_harem_keeper_not_renowned_tt: "#weak An excellent candidate comes only to a ruler with a trait of the [stewardship|E] or [intrigue|E] [lifestyle|E], or [GetPlayer.MakeScope.ScriptValue('high_skill_rating')|0] in either skill#!"
+ hp_search_harem_keeper_not_renowned_tt: "#weak An excellent candidate comes only to a ruler with a trait of the [stewardship|E] or [intrigue|E] [lifestyle|E], or [GetPlayer.MakeScope.ScriptValue('extremely_high_skill_rating')|0] in either skill#!"
  hp_search_harem_keeper_vacant_tt: "You have no $hp_harem_keeper_court_position$"
  HP_HAREM_KEEPER_SEARCH_TT: "#T $hp_search_harem_keeper_decision$#!\n$hp_search_harem_keeper_decision_tooltip$\n\n#weak Click to open the [decision|E]#!"
  hp_keeper_search.0001.t: "Someone to Keep the Harem"

@@ -418,7 +418,7 @@ hp_claim_pts_health = {
 	}
 }
 # Wits: counted only while the Head of the Harem runs the palace workshops, where they are put to use
-# (hp_harem_head_duty_workshops). A little more than looks bring
+# (hp_harem_head_duty_workshops). More than looks bring (2, 4 and 6), which count at all times
 hp_claim_pts_intellect = {
 	value = 0
 	if = {
@@ -427,11 +427,11 @@ hp_claim_pts_intellect = {
 		}
 		if = {
 			limit = { has_trait = intellect_good_3 }
-			value = 7
+			value = 8
 		}
 		else_if = {
 			limit = { has_trait = intellect_good_2 }
-			value = 5
+			value = 6
 		}
 		else_if = {
 			limit = {
@@ -440,7 +440,7 @@ hp_claim_pts_intellect = {
 					has_trait = shrewd
 				}
 			}
-			value = 3
+			value = 4
 		}
 	}
 }

@@ -234,3 +234,25 @@ hp_splendor.0002 = {
 		stress_impact = { base = minor_stress_impact_loss }
 	}
 }
+
+### Debug: Splendor set by hand (hp_debug_splendor_interaction). Root = a player ruler, scope:hp_debug_splendor = to what ###
+hp_splendor.0090 = {
+	hidden = yes
+
+	trigger = {
+		is_ai = no
+		exists = scope:hp_debug_splendor
+	}
+
+	immediate = {
+		calyver_harem_splendor_init_effect = yes
+		set_variable = {
+			name = hp_harem_splendor
+			value = scope:hp_debug_splendor
+		}
+		# What hangs on the level, at once and not at the next tick
+		calyver_harem_splendor_update_effect = yes
+		hp_duties_refresh_effect = yes
+		calyver_refresh_open_harem_window_effect = yes
+	}
+}

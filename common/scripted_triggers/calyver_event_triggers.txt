@@ -2271,7 +2271,7 @@ harem_events_is_valid_older_consort_15_trigger = {
 						is_consort_of = root
 					}
 				}
-				employs_court_position = chief_eunuch_court_position
+				hp_employs_harem_eunuch_trigger = yes
 				any_courtier = {
 					this != $CONSORT$
 					this != scope:temporary_older_consort

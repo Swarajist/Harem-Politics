@@ -86,10 +86,12 @@ hp_task_decorum_share = {
 	value = 0.1
 	multiply = hp_head_duties_strength
 }
-# Scope: a ruler. What Run the Palace Workshops costs in prestige a month: 0.1 for each holding they can hold
+# Scope: a ruler. What Run the Palace Workshops costs in prestige a month: 0.02 x the domain limit squared, so that each
+# holding more costs more than the last (0.5 at a limit of 5, 1.3 at 8, 2 at 10, 4.5 at 15)
 hp_task_workshops_cost = {
 	value = domain_limit
-	multiply = 0.1
+	multiply = domain_limit
+	multiply = 0.02
 	min = 0.1
 }
 # What Endow the Quarters lays by each month at full strength, and what it costs. Nothing is laid by, or paid, in debt

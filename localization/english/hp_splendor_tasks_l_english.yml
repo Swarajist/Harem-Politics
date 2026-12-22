@@ -35,7 +35,7 @@
  hp_harem_head_duty_decorum_second.tt: "$HP_DUTY_SECOND_2$your consorts are half as likely to start plots"
  hp_harem_head_duty_wellness_second.tt: "$HP_DUTY_SECOND_3$[fertility|E] #P +10%#!"
  hp_harem_head_duty_beauties_second.tt: "$HP_DUTY_SECOND_4$whoever they present is good-looking and has Harem Graces already: #P +2#! [diplomacy|E], #P +5#! attraction opinion, and more worth to [harem_splendor|E]"
- hp_harem_head_duty_workshops_wits.tt: "[consorts|E] who are Shrewd, Quick, Intelligent or a Genius claim more of the household's favor: #V 3#! to #V 7#! claim points"
+ hp_harem_head_duty_workshops_wits.tt: "[consorts|E] who are Shrewd, Quick, Intelligent or a Genius claim more of the household's favor: #V 4#! to #V 8#! claim points"
  hp_harem_head_duty_workshops_trade.tt: "$HP_DUTY_SECOND_3$[urban_taxes|E] #P +10%#!, and [popular_opinion|E] Baseline #P +5#!"
  hp_harem_head_duty_workshops_second.tt: "$HP_DUTY_SECOND_5$[domain_limit|E] #P +1#!, as the harem's clerks take on part of your accounts"
  hp_harem_keeper_duty_ear_second.tt: "$HP_DUTY_SECOND_2$[intrigue|E] [lifestyle|E] experience #P +10%#!"

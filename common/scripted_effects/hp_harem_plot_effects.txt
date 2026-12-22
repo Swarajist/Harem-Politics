@@ -474,7 +474,7 @@ hp_plot_resolve_effect = {
 }
 
 # Root = the plotter. The best defender (scope:hp_plot_defender): whoever has the sharpest intrigue among the guard,
-# the Chief Eunuch and the Head of the Harem. Martial is no help here.
+# the Harem Keeper, a Chief Eunuch where there is one, and the Head of the Harem. Martial is no help here.
 hp_plot_find_defender_effect = {
 	scope:hp_plot_guard = {
 		if = {
@@ -485,6 +485,14 @@ hp_plot_find_defender_effect = {
 	scope:harem_liege = {
 		random_court_position_holder = {
 			type = chief_eunuch_court_position
+			limit = {
+				NOT = { this = root }
+				is_imprisoned = no
+			}
+			add_to_temporary_list = hp_plot_defenders
+		}
+		random_court_position_holder = {
+			type = hp_harem_keeper_court_position
 			limit = {
 				NOT = { this = root }
 				is_imprisoned = no
@@ -1264,6 +1272,14 @@ hp_plot_yearly_discovery_effect = {
 		scope:harem_liege = {
 			random_court_position_holder = {
 				type = chief_eunuch_court_position
+				limit = {
+					NOT = { this = root }
+					is_imprisoned = no
+				}
+				add_to_temporary_list = hp_plot_lookers
+			}
+			random_court_position_holder = {
+				type = hp_harem_keeper_court_position
 				limit = {
 					NOT = { this = root }
 					is_imprisoned = no

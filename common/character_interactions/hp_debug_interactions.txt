@@ -1,0 +1,98 @@
+﻿## Harem Politics: debug mode only ##
+
+# Right-click yourself, or one of your consorts: changes your own Splendor. It still drifts to its Baseline each month
+hp_debug_splendor_interaction = {
+	category = interaction_debug_main
+	icon = icon_scheme_challenge_status
+	desc = hp_debug_splendor_interaction_desc
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		debug_only = yes
+		scope:actor = {
+			is_ai = no
+			hp_splendor_applies_trigger = yes
+			OR = {
+				this = scope:recipient
+				is_consort_of = scope:recipient
+			}
+		}
+	}
+
+	send_option = {
+		flag = hp_level_up
+		localization = hp_debug_splendor_level_up
+		starts_enabled = { always = yes }
+	}
+	send_option = {
+		flag = hp_level_down
+		localization = hp_debug_splendor_level_down
+	}
+	send_option = {
+		flag = hp_up_500
+		localization = hp_debug_splendor_up_500
+	}
+	send_option = {
+		flag = hp_up_100
+		localization = hp_debug_splendor_up_100
+	}
+	send_option = {
+		flag = hp_down_100
+		localization = hp_debug_splendor_down_100
+	}
+	send_option = {
+		flag = hp_down_500
+		localization = hp_debug_splendor_down_500
+	}
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = { scope:hp_level_up = yes }
+				save_scope_value_as = {
+					name = hp_debug_splendor
+					value = hp_debug_splendor_level_up_value
+				}
+			}
+			else_if = {
+				limit = { scope:hp_level_down = yes }
+				save_scope_value_as = {
+					name = hp_debug_splendor
+					value = hp_debug_splendor_level_down_value
+				}
+			}
+			else = {
+				save_scope_value_as = {
+					name = hp_debug_splendor
+					value = {
+						value = calyver_harem_splendor_value
+						if = {
+							limit = { scope:hp_up_500 = yes }
+							add = 500
+						}
+						else_if = {
+							limit = { scope:hp_up_100 = yes }
+							add = 100
+						}
+						else_if = {
+							limit = { scope:hp_down_100 = yes }
+							add = -100
+						}
+						else_if = {
+							limit = { scope:hp_down_500 = yes }
+							add = -500
+						}
+						min = 0
+					}
+				}
+			}
+			# There the ruler is root, as Splendor's effects ask
+			trigger_event = hp_splendor.0090
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}

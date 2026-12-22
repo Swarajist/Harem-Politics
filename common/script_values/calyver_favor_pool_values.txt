@@ -1287,3 +1287,63 @@ hp_harem_children_count = {
 		add = 1
 	}
 }
+
+### Debug (hp_debug_splendor_interaction). Scope: a ruler. Where the next level starts, and the one before ###
+hp_debug_splendor_level_up_value = {
+	value = calyver_harem_splendor_value
+	if = {
+		limit = { hp_splendor_level = 0 }
+		value = hp_splendor_threshold_1
+	}
+	else_if = {
+		limit = { hp_splendor_level = 1 }
+		value = hp_splendor_threshold_2
+	}
+	else_if = {
+		limit = { hp_splendor_level = 2 }
+		value = hp_splendor_threshold_3
+	}
+	else_if = {
+		limit = { hp_splendor_level = 3 }
+		value = hp_splendor_threshold_4
+	}
+	else_if = {
+		limit = { hp_splendor_level = 4 }
+		value = hp_splendor_threshold_5
+	}
+	else_if = {
+		limit = { hp_splendor_level = 5 }
+		value = hp_splendor_threshold_6
+	}
+	else_if = {
+		limit = { hp_splendor_level = 6 }
+		value = hp_splendor_threshold_7
+	}
+}
+hp_debug_splendor_level_down_value = {
+	value = 0
+	if = {
+		limit = { hp_splendor_level = 2 }
+		value = hp_splendor_threshold_1
+	}
+	else_if = {
+		limit = { hp_splendor_level = 3 }
+		value = hp_splendor_threshold_2
+	}
+	else_if = {
+		limit = { hp_splendor_level = 4 }
+		value = hp_splendor_threshold_3
+	}
+	else_if = {
+		limit = { hp_splendor_level = 5 }
+		value = hp_splendor_threshold_4
+	}
+	else_if = {
+		limit = { hp_splendor_level = 6 }
+		value = hp_splendor_threshold_5
+	}
+	else_if = {
+		limit = { hp_splendor_level = 7 }
+		value = hp_splendor_threshold_6
+	}
+}

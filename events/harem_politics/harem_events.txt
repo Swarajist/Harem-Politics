@@ -5025,11 +5025,22 @@ harem_events.1015 = {
 				
 					12 = { # 4) Chief eunuch / admin story topic
 						trigger = {
-							employs_court_position = chief_eunuch_court_position
+							hp_employs_harem_eunuch_trigger = yes
 						}
-						court_position:chief_eunuch_court_position = {
-							save_scope_as = eunuch
-							save_scope_as = lower_center_character
+						if = {
+							limit = {
+								court_position:hp_harem_keeper_court_position ?= { is_eunuch_trigger = yes }
+							}
+							court_position:hp_harem_keeper_court_position = {
+								save_scope_as = eunuch
+								save_scope_as = lower_center_character
+							}
+						}
+						else = {
+							court_position:chief_eunuch_court_position = {
+								save_scope_as = eunuch
+								save_scope_as = lower_center_character
+							}
 						}
 						set_local_variable = {
 							name = chosen_topic
