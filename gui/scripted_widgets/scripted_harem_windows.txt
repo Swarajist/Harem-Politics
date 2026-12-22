@@ -1,2 +1,1 @@
 ﻿gui/harem_window.gui = harem_window
-gui/hp_harem_keeper_window.gui = hp_harem_keeper_window

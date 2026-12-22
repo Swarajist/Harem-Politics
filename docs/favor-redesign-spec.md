@@ -1046,9 +1046,9 @@ After a design review. Principle: the game never forces the player to work the s
   window alone: click the empty seat to appoint a Keeper, hover over the Keeper to replace or dismiss them. The Head's office
   still goes with the seat. gui/00_hp_court_positions.gui redefines vanilla's vbox_court_positions for it (a grid
   that collapses their cells): compare it with vanilla's after a patch. (is_shown cannot do this: a position it hides cannot be held.)
-  Appointing and replacing use a separate window beside the Harem window (gui/hp_harem_keeper_window.gui), a copy of
-  vanilla's window_court_position_appoint.gui (compare them after a patch): vanilla's always opens the court tab, which
-  closes the Harem window. It lacks vanilla's name search and filters, which work only in vanilla's own lists. Dismissing
+  Appointing and replacing use vanilla's own window (search, filters, sorting), beside the Harem window. It brings up the
+  Court window in place of the Factions window, so the Harem window stays open over that one meanwhile (GUI variable
+  hp_harem_keeper_picker) and returns to the Factions window afterwards (the watchers in gui/harem_window.gui). Dismissing
   or replacing the Keeper costs vanilla's usual 200 prestige, 25 for a landless adventurer, nothing for a merchant
   government or with vanilla's other exemptions (hp_harem_keeper_revoke_cost_value).
 - **Harem Fête** (hp_harem_fete_decision, hp_splendor.0002): every five years. For the family (+30 Splendor, consorts'

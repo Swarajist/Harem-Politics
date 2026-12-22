@@ -7,6 +7,10 @@
 # windows_layer, below popups). The game then treats a main tab as open: other tabs replace it, a click on the
 # map or Escape closes it, and the sidebar, outliner and other mods' buttons react as they do for vanilla tabs.
 # When the Factions window closes, this one hides and clears show_harem_window (the _hide state).
+#
+# Appointing the Keeper uses vanilla's own window for it, which brings up the Court window in place of the Factions
+# window. While the GUI variable hp_harem_keeper_picker is set, this window stays open over the Court window instead,
+# and brings the Factions window back once the appoint window has closed (the watchers below).
 
 window = {
 	name = "harem_window"
@@ -18,7 +22,7 @@ window = {
 	allow_outside = yes
 	datacontext = "[GetPlayer]"
 
-	visible = "[And( GetPlayer.MakeScope.Var('show_harem_window').IsSet, IsGameViewOpen( 'factions_window' ) )]"
+	visible = "[And( GetPlayer.MakeScope.Var('show_harem_window').IsSet, Or( IsGameViewOpen( 'factions_window' ), GetVariableSystem.Exists( 'hp_harem_keeper_picker' ) ) )]"
 
 	state = {
 		name = _show
@@ -36,6 +40,49 @@ window = {
 		position = { -13 48 }
 		on_start = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		on_start = "[GetVariableSystem.Clear( 'hp_harem_keeper_picker' )]"
+		on_start = "[GetVariableSystem.Clear( 'hp_harem_keeper_picking' )]"
+	}
+
+	# Watcher: vanilla's appoint window is up (it has to have been seen before the next one can miss it)
+	widget = {
+		visible = "[And( GetVariableSystem.Exists( 'hp_harem_keeper_picker' ), IsGameViewOpen( 'appoint_position' ) )]"
+		visible_at_creation = no
+		size = { 1 1 }
+		alwaystransparent = yes
+
+		state = {
+			name = _show
+			on_start = "[GetVariableSystem.Set( 'hp_harem_keeper_picking', 'true' )]"
+		}
+	}
+
+	# Watcher: the appoint window has closed, onto the Court window: back to the Factions window
+	widget = {
+		visible = "[And( And( GetVariableSystem.Exists( 'hp_harem_keeper_picking' ), IsGameViewOpen( 'court_window' ) ), Not( IsGameViewOpen( 'appoint_position' ) ) )]"
+		visible_at_creation = no
+		size = { 1 1 }
+		alwaystransparent = yes
+
+		state = {
+			name = _show
+			duration = 0.1
+			on_finish = "[OpenGameView( 'factions_window' )]"
+		}
+	}
+
+	# Watcher: the Court window has closed, for the Factions window, another main tab or the map: the choosing is over
+	widget = {
+		visible = "[And( GetVariableSystem.Exists( 'hp_harem_keeper_picker' ), Not( IsGameViewOpen( 'court_window' ) ) )]"
+		visible_at_creation = no
+		size = { 1 1 }
+		alwaystransparent = yes
+
+		state = {
+			name = _show
+			duration = 0.25
+			on_finish = "[GetVariableSystem.ClearIf( 'hp_harem_keeper_picking', Not( IsGameViewOpen( 'court_window' ) ) )]"
+			on_finish = "[GetVariableSystem.ClearIf( 'hp_harem_keeper_picker', Not( IsGameViewOpen( 'court_window' ) ) )]"
+		}
 	}
 
 	# Covers the Factions window underneath
@@ -91,6 +138,7 @@ window = {
 					blockoverride "button_close"
 					{
 						onclick = "[CloseGameView( 'factions_window' )]"
+						onclick = "[CloseGameView( 'court_window' )]"
 						onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					}
 				}
@@ -1792,6 +1840,7 @@ types harem_types {
 							position = { 2 2 }
 							size = { 26 26 }
 							onclick = "[CloseGameView( 'factions_window' )]"
+							onclick = "[CloseGameView( 'court_window' )]"
 							onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							enabled = "[Not( Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet ) )]"
@@ -2286,10 +2335,8 @@ types harem_types {
 
 								button_round = {
 									size = { 30 30 }
-									onclick = "[GetScriptedGui('hp_harem_keeper_picker_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
-									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_sort', 'aptitude' )]"
-									onclick = "[GetVariableSystem.Clear( 'hp_harem_keeper_sort_asc' )]"
+									onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
 									tooltip = "COURT_POSITION_REPLACE"
 									using = tooltip_ne
 
@@ -2316,8 +2363,8 @@ types harem_types {
 							}
 						}
 
-						# Vacant: an empty seat that appoints one. It opens the mod's copy of vanilla's appoint window,
-						# beside this one (gui/hp_harem_keeper_window.gui): vanilla's own always brings up the court tab
+						# Vacant: an empty seat that appoints one. It opens vanilla's appoint window beside this
+						# one (see the top of this file)
 						button = {
 							visible = "[And( Not( Character.IsValid ), GetScriptedGui('hp_harem_keeper_seat').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 							parentanchor = top|hcenter
@@ -2331,10 +2378,8 @@ types harem_types {
 							overframe = 2
 
 							enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
-							onclick = "[GetScriptedGui('hp_harem_keeper_picker_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
-							onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_sort', 'aptitude' )]"
-							onclick = "[GetVariableSystem.Clear( 'hp_harem_keeper_sort_asc' )]"
+							onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
 							tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 
 							button_icon = {
@@ -2539,10 +2584,8 @@ types harem_types {
 								button_round = {
 									visible = "[Not( CourtPosition.IsValid )]"
 									enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
-									onclick = "[GetScriptedGui('hp_harem_keeper_picker_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
-									onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_sort', 'aptitude' )]"
-									onclick = "[GetVariableSystem.Clear( 'hp_harem_keeper_sort_asc' )]"
+									onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
 									tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 									parentanchor = center
 									size = { 40 40 }
@@ -2767,6 +2810,7 @@ types harem_types {
 								size = { 0 36 }
 								text = "HP_HAREM_VISIT_BUTTON"
 								onclick = "[CloseGameView( 'factions_window' )]"
+								onclick = "[CloseGameView( 'court_window' )]"
 								onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								enabled = "[Not( Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet ) )]"
@@ -2961,6 +3005,7 @@ types harem_types {
 		visible = "[Decision.IsShownForPlayer]"
 		layoutpolicy_horizontal = expanding
 		onclick = "[CloseGameView( 'factions_window' )]"
+		onclick = "[CloseGameView( 'court_window' )]"
 		onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
 

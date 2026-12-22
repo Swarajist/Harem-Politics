@@ -3521,31 +3521,3 @@ calyver_refresh_harem_windows_around_effect = {
 		calyver_refresh_open_harem_window_effect = yes
 	}
 }
-
-# Root = a ruler. Who could be their Harem Keeper (variable list hp_harem_keeper_candidates), in the order chosen there
-# (hp_harem_keeper_sort_value), for the window that appoints one (gui/hp_harem_keeper_window.gui)
-hp_harem_keeper_candidates_effect = {
-	save_scope_as = hp_keeper_ruler
-	clear_variable_list = hp_harem_keeper_candidates
-	every_courtier = {
-		limit = { hp_harem_keeper_candidate_trigger = { RULER = scope:hp_keeper_ruler } }
-		add_to_list = hp_keeper_candidate_pool
-	}
-	every_vassal = {
-		limit = { hp_harem_keeper_candidate_trigger = { RULER = scope:hp_keeper_ruler } }
-		add_to_list = hp_keeper_candidate_pool
-	}
-	ordered_in_list = {
-		list = hp_keeper_candidate_pool
-		order_by = hp_harem_keeper_sort_value
-		max = 100
-		check_range_bounds = no
-		save_scope_as = hp_keeper_candidate
-		scope:hp_keeper_ruler = {
-			add_to_variable_list = {
-				name = hp_harem_keeper_candidates
-				target = scope:hp_keeper_candidate
-			}
-		}
-	}
-}

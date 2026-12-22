@@ -557,7 +557,7 @@ widget = {
 				# so the game treats it as an open main tab (see gui/harem_window.gui).
 				widget_hud_main_tab = {
 					name = "hp_tab_harem"
-					visible = "[And( ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( And( GetPlayer.MakeScope.Var( 'show_harem_window' ).IsSet, IsGameViewOpen( 'factions_window' ) ) ) )]"
+					visible = "[And( ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( And( GetPlayer.MakeScope.Var( 'show_harem_window' ).IsSet, Or( IsGameViewOpen( 'factions_window' ), GetVariableSystem.Exists( 'hp_harem_keeper_picker' ) ) ) ) )]"
 					datacontext = "[GetScriptedGui( 'hp_hud_harem_button' )]"
 
 					blockoverride "maintab_button"
@@ -581,13 +581,14 @@ widget = {
 
 				widget_hud_main_tab = {
 					name = "hp_tab_harem_open"
-					visible = "[And( GetPlayer.MakeScope.Var( 'show_harem_window' ).IsSet, IsGameViewOpen( 'factions_window' ) )]"
+					visible = "[And( GetPlayer.MakeScope.Var( 'show_harem_window' ).IsSet, Or( IsGameViewOpen( 'factions_window' ), GetVariableSystem.Exists( 'hp_harem_keeper_picker' ) ) )]"
 
 					blockoverride "maintab_button"
 					{
 						texture = "gfx/interface/icons/hud_maintab/hp_maintab_harem.dds"
 						down = yes
 						onclick = "[CloseGameView( 'factions_window' )]"
+						onclick = "[CloseGameView( 'court_window' )]"
 						onclick = "[GetScriptedGui( 'hp_close_harem_window' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "[SelectLocalization( GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_BUTTON_WARNING_TT', 'HP_HAREM_BUTTON_TT' )]"
 
@@ -685,7 +686,8 @@ widget = {
 						onclick = "[ToggleGameViewData( 'court_window', GetPlayer.GetID )]"
 						shortcut = "court_window"
 						tooltip = "COURT_BUTTON"
-						down = "[IsGameViewOpen( 'court_window' )]"
+						# Harem Politics: not while the Harem window lies over it, to appoint the Harem Keeper
+						down = "[And( IsGameViewOpen( 'court_window' ), Not( GetVariableSystem.Exists( 'hp_harem_keeper_picker' ) ) )]"
 					}
 				}
 

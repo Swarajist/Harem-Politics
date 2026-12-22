@@ -85,8 +85,7 @@ hp_harem_keeper_revoke_cost_value = {
 	}
 }
 
-# Root = a character with a liege: how good a Harem Keeper they are, or would be. The office's aptitude, and its breakdown
-# in the window that appoints one (gui/hp_harem_keeper_window.gui).
+# Root = a character with a liege: how good a Harem Keeper they are, or would be. The office's aptitude.
 # Stewardship and intrigue, each at its fullest only at 40; a eunuch 10 (and not the eunuch tradition's 30 as well); and
 # their diplomacy and intrigue against the Head of the Harem's, who will try them at every turn (so the aptitude moves
 # with who heads the harem)
@@ -241,54 +240,4 @@ hp_harem_keeper_aptitude_value = {
 
 	#add = court_position_aptitude_low_penalty_value
 	add = hp_keeper_general_aptitude_bonus
-}
-
-# Root = a character: what the household's cost gains or loses with them as Harem Keeper, as a share of it
-hp_harem_keeper_cost_change_value = {
-	value = calyver_harem_keeper_own_cost_factor
-	subtract = 1
-}
-
-# Root = a candidate for Harem Keeper, scope:hp_keeper_ruler = whose: their place in the list, by the order chosen there
-hp_harem_keeper_sort_value = {
-	value = 0
-	if = {
-		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:opinion } }
-		add = "opinion(scope:hp_keeper_ruler)"
-	}
-	else_if = {
-		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:age } }
-		add = age
-	}
-	else_if = {
-		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:diplomacy } }
-		add = diplomacy
-	}
-	else_if = {
-		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:martial } }
-		add = martial
-	}
-	else_if = {
-		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:stewardship } }
-		add = stewardship
-	}
-	else_if = {
-		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:intrigue } }
-		add = intrigue
-	}
-	else_if = {
-		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:learning } }
-		add = learning
-	}
-	else_if = {
-		limit = { scope:hp_keeper_ruler = { var:hp_harem_keeper_sort ?= flag:prowess } }
-		add = prowess
-	}
-	else = {
-		add = aptitude_score:hp_harem_keeper_court_position
-	}
-	if = {
-		limit = { scope:hp_keeper_ruler = { has_variable = hp_harem_keeper_sort_asc } }
-		multiply = -1
-	}
 }
