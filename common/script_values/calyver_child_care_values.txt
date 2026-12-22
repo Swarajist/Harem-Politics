@@ -80,13 +80,13 @@ hp_care_bar_middle_value = {
 	}
 }
 
-# Root = a harem child, scope:hp_care_liege set. The household spending that reaches the child: a player's level,
-# none for an AI harem (it has no money)
-hp_care_spending_value = {
+# Root = a harem child, scope:hp_care_liege set. What is spent on the child's education: the level the Head of
+# a player's harem oversees (Oversee Education), none for an AI harem (it has no money)
+hp_care_education_value = {
 	value = 0
 	if = {
 		limit = { scope:hp_care_liege = { is_ai = no } }
-		value = scope:hp_care_liege.calyver_harem_spending_level
+		value = scope:hp_care_liege.hp_harem_education_level
 	}
 }
 
@@ -239,21 +239,21 @@ hp_child_edu_chance_value = {
 			add = 15
 		}
 	}
-	# Household spending
+	# Oversee Education
 	if = {
-		limit = { hp_care_spending_value >= 4 }
+		limit = { hp_care_education_value >= 4 }
 		add = 14
 	}
 	else_if = {
-		limit = { hp_care_spending_value = 3 }
+		limit = { hp_care_education_value = 3 }
 		add = 10
 	}
 	else_if = {
-		limit = { hp_care_spending_value = 2 }
+		limit = { hp_care_education_value = 2 }
 		add = 6
 	}
 	else_if = {
-		limit = { hp_care_spending_value = 1 }
+		limit = { hp_care_education_value = 1 }
 		add = 3
 	}
 	# Her helpers, 3% each
@@ -306,23 +306,24 @@ hp_child_edu_failure_weight_value = {
 	multiply = -1
 }
 
-# Root = a harem child, scope:hp_care_liege set. Yearly chance in percent of +1 in the focus skill from the spending.
+# Root = a harem child, scope:hp_care_liege set. Yearly chance in percent of +1 in the focus skill from what is
+# spent on their education.
 hp_child_skill_gain_chance_value = {
 	value = 0
 	if = {
-		limit = { hp_care_spending_value >= 4 }
+		limit = { hp_care_education_value >= 4 }
 		value = 40
 	}
 	else_if = {
-		limit = { hp_care_spending_value = 3 }
+		limit = { hp_care_education_value = 3 }
 		value = 30
 	}
 	else_if = {
-		limit = { hp_care_spending_value = 2 }
+		limit = { hp_care_education_value = 2 }
 		value = 20
 	}
 	else_if = {
-		limit = { hp_care_spending_value = 1 }
+		limit = { hp_care_education_value = 1 }
 		value = 10
 	}
 }

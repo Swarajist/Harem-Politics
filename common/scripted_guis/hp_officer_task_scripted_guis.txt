@@ -65,22 +65,6 @@ hp_head_task_grace = {
 	}
 }
 
-hp_head_task_teach = {
-	scope = character
-	is_shown = { var:hp_head_task ?= flag:teach }
-	is_valid = {
-		trigger_if = {
-			limit = {
-				NOT = { var:hp_head_task ?= flag:teach }
-			}
-			hp_head_task_ready_trigger = { LEVEL = 4 }
-		}
-	}
-	effect = {
-		hp_head_task_pick_effect = { TASK = teach }
-	}
-}
-
 hp_keeper_task_ear = {
 	scope = character
 	is_shown = { var:hp_keeper_task ?= flag:ear }

@@ -1776,6 +1776,14 @@ types harem_types {
 						datacontext = "[Scope.GetCharacter]"
 						size = { 256 280 }
 
+						# The education tasks close a moment after the pointer leaves them or the education button
+						state = {
+							name = hp_education_panel_close_later
+							trigger_when = "[GetVariableSystem.HasValue( 'hp_harem_education_panel', 'leaving' )]"
+							delay = 0.3
+							on_finish = "[GetVariableSystem.ClearIf( 'hp_harem_education_panel', GetVariableSystem.HasValue( 'hp_harem_education_panel', 'leaving' ) )]"
+						}
+
 						# Visit, tucked into the banner's corner (under the options while they are open; the overview has its own)
 						button_standard = {
 							visible = "[Not( GetVariableSystem.Exists( 'hp_harem_overview' ) )]"
@@ -1866,10 +1874,13 @@ types harem_types {
 							}
 						}
 
-						# The Head's five tasks, to the left of the figure, as the Diwan's Grand Vizier has
-						# (hp_officer_task_effects.txt); the one chosen is lit, and the first to unlock is at the bottom
+						# The Head's five tasks, to the left of the figure, as the Diwan's Grand Vizier has: the first to unlock is at
+						# the bottom. Oversee Education belongs to their office and always has a level; of the four above it
+						# (hp_officer_task_effects.txt) the one chosen is lit.
 						# They rise out of the toggle below them when opened, and sink back into it when closed.
 						widget = {
+							datacontext = "[GetCourtPositionType( 'hp_harem_head_court_position' )]"
+							datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
 							parentanchor = bottom|left
 							position = { 4 -36 }
 							size = { 52 244 }
@@ -1903,20 +1914,6 @@ types harem_types {
 									alpha = 0.85
 								}
 
-									hp_harem_task_option = {
-										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_teach').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
-										blockoverride "task_button"
-										{
-											onclick = "[GetScriptedGui('hp_head_task_teach').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											enabled = "[GetScriptedGui('hp_head_task_teach').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											tooltip = "HP_HEAD_TASK_TEACH_TT"
-										}
-										blockoverride "task_icon"
-										{
-											enabled = "[GetScriptedGui('hp_head_task_teach').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-											texture = "gfx/interface/icons/court_position_task_types/court_tutor_teach_kids.dds"
-										}
-									}
 									hp_harem_task_option = {
 										blockoverride "task_lit" { visible = "[GetScriptedGui('hp_head_task_grace').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
 										blockoverride "task_button"
@@ -1973,6 +1970,122 @@ types harem_types {
 											texture = "gfx/interface/icons/court_position_task_types/keeper_of_the_harem_court_position_task_maintain_decorum.dds"
 										}
 									}
+
+									# Oversee Education: always shown pressed, with the icon of the level the children are taught at.
+									# Hovering it opens the tasks of the Head's office (hp_harem_head_tasks.txt)
+									widget = {
+										size = { 46 46 }
+
+										icon = {
+											size = { 54 54 }
+											parentanchor = center
+											texture = "gfx/particles/halo.dds"
+											color = { 1 0.85 0.6 1 }
+											alwaystransparent = yes
+										}
+
+										button_round = {
+											visible = "[CourtPosition.IsValid]"
+											onclick = "[GetVariableSystem.Set( 'hp_harem_education_panel', 'hover' )]"
+											onmousehierarchyenter = "[GetVariableSystem.Set( 'hp_harem_education_panel', 'hover' )]"
+											onmousehierarchyleave = "[GetVariableSystem.Set( 'hp_harem_education_panel', 'leaving' )]"
+											parentanchor = center
+											size = { 40 40 }
+											down = yes
+											gfxtype = togglepushbuttongfx
+											upframe = 1
+											downframe = 1
+											uphoverframe = 2
+											disableframe = 6
+											effectname = "NoHighlight"
+
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_none').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_none.dds"
+											}
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_low.dds"
+											}
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_medium').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_medium.dds"
+											}
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_high').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_high.dds"
+											}
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_lavish').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_lavish.dds"
+											}
+										}
+										button_round = {
+											visible = "[Not( CourtPosition.IsValid )]"
+											enabled = no
+											tooltip = "HP_HAREM_EDUCATION_NO_OFFICE_TT"
+											parentanchor = center
+											size = { 40 40 }
+											down = yes
+											gfxtype = togglepushbuttongfx
+											upframe = 1
+											downframe = 1
+											uphoverframe = 2
+											disableframe = 6
+											effectname = "NoHighlight"
+
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_none').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_none.dds"
+											}
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_low.dds"
+											}
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_medium').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_medium.dds"
+											}
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_high').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_high.dds"
+											}
+											icon = {
+												visible = "[GetScriptedGui('hp_harem_education_is_lavish').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_education_lavish.dds"
+											}
+										}
+									}
 							}
 						}
 
@@ -1983,6 +2096,7 @@ types harem_types {
 
 							blockoverride "toggle_click"
 							{
+								onclick = "[GetVariableSystem.Clear( 'hp_harem_education_panel' )]"
 								onclick = "[GetVariableSystem.Toggle( 'hp_harem_options_collapsed' )]"
 								tooltip = "[SelectLocalization( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ), 'HP_HAREM_OPTIONS_EXPAND_TT', 'HP_HAREM_OPTIONS_COLLAPSE_TT' )]"
 							}
@@ -2040,6 +2154,53 @@ types harem_types {
 									using = Animation_Curve_Default
 									alpha = 1
 									scale = 1
+								}
+							}
+						}
+
+						# The education tasks, fading in to the right of the education button
+						widget = {
+							datacontext = "[GetCourtPositionType( 'hp_harem_head_court_position' )]"
+							datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+							visible = "[And( And( GetVariableSystem.Exists( 'hp_harem_education_panel' ), CourtPosition.IsValid ), Not( GetVariableSystem.Exists( 'hp_harem_options_collapsed' ) ) )]"
+							parentanchor = bottom|left
+							position = { 26 -40 }
+							size = { 244 54 }
+							alpha = 0
+							alwaystransparent = no
+							onmousehierarchyenter = "[GetVariableSystem.Set( 'hp_harem_education_panel', 'hover' )]"
+							onmousehierarchyleave = "[GetVariableSystem.Set( 'hp_harem_education_panel', 'leaving' )]"
+
+							state = {
+								name = hp_education_panel_open
+								trigger_when = "[GetVariableSystem.Exists( 'hp_harem_education_panel' )]"
+								duration = 0.25
+								using = Animation_Curve_Default
+								position_x = 58
+								alpha = 1
+							}
+							state = {
+								name = hp_education_panel_closed
+								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_education_panel' ) )]"
+								duration = 0
+								position_x = 26
+								alpha = 0
+							}
+
+							background = {
+								using = Background_Area_Dark
+								using = Mask_Rough_Edges
+								alpha = 0.9
+							}
+
+							hbox = {
+								size = { 100% 100% }
+								datamodel = "[CourtPositionType.GetTasks]"
+
+								item = {
+									widget_court_position_task = {
+										size = { 48 48 }
+									}
 								}
 							}
 						}

@@ -53,10 +53,6 @@ hp_head_task_running_trigger = {
 			var:hp_head_task = flag:grace
 			hp_head_task_ready_trigger = { LEVEL = 3 }
 		}
-		AND = {
-			var:hp_head_task = flag:teach
-			hp_head_task_ready_trigger = { LEVEL = 4 }
-		}
 	}
 }
 

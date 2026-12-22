@@ -1,0 +1,213 @@
+﻿## Harem Politics: the office of the Head of the Harem ##
+# It goes with the seat: whoever heads the harem holds it, and nobody else can (hp_harem_head_office_sync_effect). Its
+# five tasks are the levels of Oversee Education (hp_harem_head_tasks.txt), as household spending's are the Harem
+# Keeper's. Only players have one: the AI's harems are abstracted.
+hp_harem_head_court_position = {
+	sort_order = 370
+	max_available_positions = 1
+	minimum_rank = county
+	skill = learning
+
+	court_position_asset = {
+		trigger = { culture_has_east_asian_heritage_pillar_trigger = yes }
+		animation = fanning_coyly
+		background = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
+	}
+
+	court_position_asset = {
+		trigger = { culture_has_mena_heritage_pillar_trigger = yes }
+		animation = survey
+		background = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_mena.dds"
+	}
+
+	court_position_asset = {
+		animation = survey
+		background = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_western.dds"
+	}
+
+	# The seat is honor enough: the office itself adds nothing
+	opinion = {
+		value = 0
+	}
+
+	# How high the aptitude has to be to reach the 5 different modifier levels
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	# How good is this character in this position? root scope is the holder of the court position
+	# Learning and diplomacy, each at its fullest only at 40: they choose the tutors, and see that the lessons are kept
+	aptitude = {
+		value = 1
+		add = {
+			value = learning
+			multiply = 1.25
+			max = 50
+			desc = court_position_skill_learning
+		}
+		add = {
+			value = diplomacy
+			multiply = 1.25
+			max = 50
+			desc = court_position_skill_diplomacy
+		}
+		if = {
+			limit = {
+				has_trait = diligent
+			}
+			add = {
+				value = 15
+				desc = court_position_diligent_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = patient
+			}
+			add = {
+				value = 5
+				desc = court_position_patient_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = calm
+			}
+			add = {
+				value = 5
+				desc = court_position_calm_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = intellect_good_3
+			}
+			add = {
+				value = 15
+				desc = court_position_intellect_good_3_trait
+			}
+		}
+		else_if = {
+			limit = {
+				has_trait = intellect_good_2
+			}
+			add = {
+				value = 10
+				desc = court_position_intellect_good_2_trait
+			}
+		}
+		else_if = {
+			limit = {
+				has_trait = intellect_good_1
+			}
+			add = {
+				value = 5
+				desc = court_position_intellect_good_1_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = shrewd
+			}
+			add = {
+				value = 10
+				desc = court_position_shrewd_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = lazy
+			}
+			add = {
+				value = -10
+				desc = court_position_lazy_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = incapable
+			}
+			multiply = {
+				value = 0
+				desc = court_position_incapable_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = infirm
+			}
+			add = {
+				value = -50
+				desc = court_position_infirm_trait
+			}
+		}
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	is_shown = {
+		hp_harem_head_office_kept_trigger = yes
+	}
+
+	valid_position = {
+		hp_harem_head_office_kept_trigger = yes
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			scope:liege = {
+				var:hp_task_head ?= scope:employee
+			}
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			custom_tooltip = {
+				text = hp_harem_head_office_seat_tt
+				scope:liege = {
+					var:hp_task_head ?= scope:employee
+				}
+			}
+		}
+	}
+
+	# Dismissing them changes nothing: while they head the harem, the office is soon theirs again
+	revoke_cost = {
+		prestige = {
+			value = 0
+		}
+	}
+
+	# The cost of the lessons follows the Head's aptitude (hp_harem_education_cost_factor)
+	custom_employer_modifier_description = hp_harem_head_employer_desc
+
+	# The level they set waits for the next Head
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+		scope:liege = {
+			trigger_event = {
+				id = calyver_household.0003
+				days = 1
+			}
+		}
+	}
+	on_court_position_vacated = {
+		scope:liege = {
+			trigger_event = {
+				id = calyver_household.0003
+				days = 1
+			}
+		}
+	}
+
+	# The AI's harems are abstracted, and a player's Head takes the office without being asked
+	ai_position_score = {
+		value = -1000
+	}
+	ai_candidate_score = {
+		value = 50
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+	}
+}

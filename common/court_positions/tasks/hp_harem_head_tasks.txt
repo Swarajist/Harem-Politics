@@ -1,0 +1,189 @@
+﻿## Harem Politics: the tasks of the Head of the Harem's office: Oversee Education, one for each level of spending ##
+# Each sets the level while it runs (hp_harem_education_start_effect) and costs what the children's lessons do at that
+# level. A change holds for a year from the next month, so the other levels are locked until then
+# (hp_harem_education_unlocked_trigger). The Head's other four tasks are not court position tasks, but buttons beside
+# this one's in the Harem window (hp_officer_task_effects.txt).
+# The window lists them in the order they are written, to the right of its education button: None is nearest the button
+# and each level costs more the further it lies, mirroring the Keeper's (calyver_harem_keeper_tasks.txt).
+
+hp_harem_head_task_education_none = {
+	court_position_types = { hp_harem_head_court_position }
+
+	is_valid_showing_failures_only = {
+		scope:liege = { hp_harem_education_unlocked_trigger = { LEVEL = 0 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_head_task_education_none.tt
+		hidden_effect = {
+			hp_harem_education_start_effect = { LEVEL = 0 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_harem_education_end_effect = { LEVEL = 0 }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_head_task_education_low = {
+	court_position_types = { hp_harem_head_court_position }
+
+	# Monthly cost for the task: the children's lessons, at this level
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.hp_harem_education_cost_low
+				desc = HP_HAREM_EDUCATION_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { hp_harem_education_unlocked_trigger = { LEVEL = 1 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_head_task_education_low.tt
+		hidden_effect = {
+			hp_harem_education_start_effect = { LEVEL = 1 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_harem_education_end_effect = { LEVEL = 1 }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_head_task_education_medium = {
+	court_position_types = { hp_harem_head_court_position }
+
+	# Monthly cost for the task: the children's lessons, at this level
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.hp_harem_education_cost_medium
+				desc = HP_HAREM_EDUCATION_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { hp_harem_education_unlocked_trigger = { LEVEL = 2 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_head_task_education_medium.tt
+		hidden_effect = {
+			hp_harem_education_start_effect = { LEVEL = 2 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_harem_education_end_effect = { LEVEL = 2 }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_head_task_education_high = {
+	court_position_types = { hp_harem_head_court_position }
+
+	# Monthly cost for the task: the children's lessons, at this level
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.hp_harem_education_cost_high
+				desc = HP_HAREM_EDUCATION_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { hp_harem_education_unlocked_trigger = { LEVEL = 3 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_head_task_education_high.tt
+		hidden_effect = {
+			hp_harem_education_start_effect = { LEVEL = 3 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_harem_education_end_effect = { LEVEL = 3 }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_head_task_education_lavish = {
+	court_position_types = { hp_harem_head_court_position }
+
+	# Monthly cost for the task: the children's lessons, at this level
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.hp_harem_education_cost_lavish
+				desc = HP_HAREM_EDUCATION_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		# Once chosen it stays, whatever becomes of the splendor
+		scope:liege = {
+			hp_harem_education_unlocked_trigger = { LEVEL = 4 }
+			custom_tooltip = {
+				text = hp_officer_task_needs_level_5_tt
+				OR = {
+					hp_harem_education_chosen_level = 4
+					hp_splendor_level >= 5
+				}
+			}
+		}
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_head_task_education_lavish.tt
+		hidden_effect = {
+			hp_harem_education_start_effect = { LEVEL = 4 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_harem_education_end_effect = { LEVEL = 4 }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

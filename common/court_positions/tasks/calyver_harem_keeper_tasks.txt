@@ -2,32 +2,10 @@
 # Each sets household spending while it runs (calyver_harem_keeper_task_start_effect) and costs what the household does
 # at that level, from the ruler's own gold. A change holds for a year from the next month, so the other levels are
 # locked until then (calyver_harem_spending_unlocked_trigger).
+# The Harem window lists them in the order they are written, to the left of its spending button: Lavish comes first, so
+# None is nearest the button and each level costs more the further it lies.
 
-hp_harem_keeper_task_spending_none = {
-	court_position_types = { hp_harem_keeper_court_position }
-
-	is_valid_showing_failures_only = {
-		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 0 } }
-	}
-
-	on_start = {
-		custom_tooltip = hp_harem_keeper_task_spending_none.tt
-		hidden_effect = {
-			calyver_harem_keeper_task_start_effect = { LEVEL = 0 }
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			calyver_harem_keeper_task_end_effect = { LEVEL = 0 }
-		}
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-hp_harem_keeper_task_spending_low = {
+hp_harem_keeper_task_spending_lavish = {
 	court_position_types = { hp_harem_keeper_court_position }
 
 	# Monthly cost for the task: the household, at this spending level
@@ -36,7 +14,7 @@ hp_harem_keeper_task_spending_low = {
 		gold = {
 			value = 0
 			add = {
-				value = scope:liege.calyver_harem_upkeep_low
+				value = scope:liege.calyver_harem_upkeep_lavish
 				desc = HP_HAREM_KEEPER_TASK_COST_DESC
 				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 			}
@@ -44,57 +22,30 @@ hp_harem_keeper_task_spending_low = {
 	}
 
 	is_valid_showing_failures_only = {
-		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 1 } }
-	}
-
-	on_start = {
-		custom_tooltip = hp_harem_keeper_task_spending_low.tt
-		hidden_effect = {
-			calyver_harem_keeper_task_start_effect = { LEVEL = 1 }
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			calyver_harem_keeper_task_end_effect = { LEVEL = 1 }
-		}
-	}
-
-	ai_will_do = {
-		value = 10
-	}
-}
-
-hp_harem_keeper_task_spending_medium = {
-	court_position_types = { hp_harem_keeper_court_position }
-
-	# Monthly cost for the task: the household, at this spending level
-	cost = {
-		round = no
-		gold = {
-			value = 0
-			add = {
-				value = scope:liege.calyver_harem_upkeep_medium
-				desc = HP_HAREM_KEEPER_TASK_COST_DESC
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+		scope:liege = {
+			calyver_harem_spending_unlocked_trigger = { LEVEL = 4 }
+			# Splendor 5 opens it; once chosen it stays, should Splendor fall
+			custom_tooltip = {
+				text = hp_officer_task_needs_level_5_tt
+				OR = {
+					var:hp_harem_spending_task ?= 4
+					hp_splendor_level >= 5
+				}
 			}
 		}
 	}
 
-	is_valid_showing_failures_only = {
-		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 2 } }
-	}
-
 	on_start = {
-		custom_tooltip = hp_harem_keeper_task_spending_medium.tt
+		custom_tooltip = hp_harem_keeper_task_spending_lavish.tt
 		hidden_effect = {
-			calyver_harem_keeper_task_start_effect = { LEVEL = 2 }
+			calyver_harem_keeper_task_start_effect = { LEVEL = 4 }
 			# The harem's decorum kept, as vanilla's Maintain Harem Decorum did (this mod's events look for it)
 			add_character_flag = hp_harem_keeper_maintaining_decorum
 		}
 	}
 	on_end = {
 		hidden_effect = {
-			calyver_harem_keeper_task_end_effect = { LEVEL = 2 }
+			calyver_harem_keeper_task_end_effect = { LEVEL = 4 }
 			remove_character_flag = hp_harem_keeper_maintaining_decorum
 		}
 	}
@@ -144,7 +95,7 @@ hp_harem_keeper_task_spending_high = {
 	}
 }
 
-hp_harem_keeper_task_spending_lavish = {
+hp_harem_keeper_task_spending_medium = {
 	court_position_types = { hp_harem_keeper_court_position }
 
 	# Monthly cost for the task: the household, at this spending level
@@ -153,7 +104,7 @@ hp_harem_keeper_task_spending_lavish = {
 		gold = {
 			value = 0
 			add = {
-				value = scope:liege.calyver_harem_upkeep_lavish
+				value = scope:liege.calyver_harem_upkeep_medium
 				desc = HP_HAREM_KEEPER_TASK_COST_DESC
 				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 			}
@@ -161,31 +112,82 @@ hp_harem_keeper_task_spending_lavish = {
 	}
 
 	is_valid_showing_failures_only = {
-		scope:liege = {
-			calyver_harem_spending_unlocked_trigger = { LEVEL = 4 }
-			# Splendor 5 opens it; once chosen it stays, should Splendor fall
-			custom_tooltip = {
-				text = hp_officer_task_needs_level_5_tt
-				OR = {
-					var:hp_harem_spending_task ?= 4
-					hp_splendor_level >= 5
-				}
-			}
-		}
+		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 2 } }
 	}
 
 	on_start = {
-		custom_tooltip = hp_harem_keeper_task_spending_lavish.tt
+		custom_tooltip = hp_harem_keeper_task_spending_medium.tt
 		hidden_effect = {
-			calyver_harem_keeper_task_start_effect = { LEVEL = 4 }
+			calyver_harem_keeper_task_start_effect = { LEVEL = 2 }
 			# The harem's decorum kept, as vanilla's Maintain Harem Decorum did (this mod's events look for it)
 			add_character_flag = hp_harem_keeper_maintaining_decorum
 		}
 	}
 	on_end = {
 		hidden_effect = {
-			calyver_harem_keeper_task_end_effect = { LEVEL = 4 }
+			calyver_harem_keeper_task_end_effect = { LEVEL = 2 }
 			remove_character_flag = hp_harem_keeper_maintaining_decorum
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_keeper_task_spending_low = {
+	court_position_types = { hp_harem_keeper_court_position }
+
+	# Monthly cost for the task: the household, at this spending level
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.calyver_harem_upkeep_low
+				desc = HP_HAREM_KEEPER_TASK_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 1 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_keeper_task_spending_low.tt
+		hidden_effect = {
+			calyver_harem_keeper_task_start_effect = { LEVEL = 1 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			calyver_harem_keeper_task_end_effect = { LEVEL = 1 }
+		}
+	}
+
+	ai_will_do = {
+		value = 10
+	}
+}
+
+hp_harem_keeper_task_spending_none = {
+	court_position_types = { hp_harem_keeper_court_position }
+
+	is_valid_showing_failures_only = {
+		scope:liege = { calyver_harem_spending_unlocked_trigger = { LEVEL = 0 } }
+	}
+
+	on_start = {
+		custom_tooltip = hp_harem_keeper_task_spending_none.tt
+		hidden_effect = {
+			calyver_harem_keeper_task_start_effect = { LEVEL = 0 }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			calyver_harem_keeper_task_end_effect = { LEVEL = 0 }
 		}
 	}
 

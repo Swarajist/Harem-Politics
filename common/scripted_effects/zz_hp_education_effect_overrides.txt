@@ -1,5 +1,6 @@
-﻿## Harem Politics: vanilla education_point_acquisition_support_effect (00_education_effects.txt, CK3 1.21.1), ##
-## overridden by key. Copied verbatim; the only changes are the two blocks marked "Harem Politics". ##
+﻿## Harem Politics: vanilla education_point_acquisition_support_effect and post_education_bonuses_effect ##
+## (00_education_effects.txt, CK3 1.21.1), overridden by key. Copied verbatim; the only changes are the blocks marked ##
+## "Harem Politics": two in the first, one in the second. ##
 
 education_point_acquisition_support_effect = {
 	#Save educator
@@ -214,4 +215,23 @@ education_point_acquisition_support_effect = {
 			# Harem Politics end
 		}
 	}
+}
+
+# For each child coming of age, once they have their education trait (coming_of_age.0001-0005)
+post_education_bonuses_effect = {
+	if = {
+		limit = {
+			exists = scope:educator
+			character_has_commander_trait_scope_does_not = scope:educator
+			scope:educator = {
+				culture = {
+					has_cultural_parameter = guardians_can_transfer_commander_traits
+				}
+			}
+		}
+		culture_randomize_commander_trait_effect = yes
+	}
+	# Harem Politics: a Lavish education can bring rank 5
+	hp_harem_education_rank_5_effect = yes
+	# Harem Politics end
 }

@@ -416,7 +416,7 @@ Replaced every birthday; everything ends at 16.
 | Source | Success chance |
 |---|---|
 | Care level | Table above |
-| Spending | None 0, Low +3%, Medium +6%, High +10% |
+| Education spending (Oversee Education, section 22k; household spending until 2026-12-22) | None 0, Low +3%, Medium +6%, High +10%, Lavish +14% |
 | Learning mother | Vanilla's Learning term counted twice (+0.4% per point) |
 | Diplomacy helpers | +3% each when a helper's skill in the focus beats hers, up to 3 helpers |
 | Tutored / Tutors Dismissed | +10% / −10% (section 13) |
@@ -424,7 +424,7 @@ Replaced every birthday; everything ends at 16.
 Implementation: add a modifier term to vanilla's success roll (`education_point_acquisition_support_effect`), or roll
 our own extra +2 with the computed chance on the birthday. *(Pick whichever overrides less.)*
 
-**Yearly skill gain from spending** (separate from education): a chance of +1 in the focus skill each year from 6
+**Yearly skill gain from education spending** (separate from education): a chance of +1 in the focus skill each year from 6
 to 15.
 
 | Spending | Yearly chance | About by 16 |
@@ -433,6 +433,7 @@ to 15.
 | Low | 10% | +1 |
 | Medium | 20% | +2 |
 | High | 30% | +3 |
+| Lavish | 40% | +4 |
 
 For scale, each education rank gives +2 in its skill.
 
@@ -440,10 +441,10 @@ For scale, each education rank gives +2 in its skill.
 
 | Child | Success chance | Points | Rank |
 |---|---|---|---|
-| Pampered, High spending | 88% | about 17.6 | Rank 3/4 border |
-| Harsh, Martial focus, Low spending | 91% | about 18 | Rank 4 (just) |
-| Over-pampered, High spending, Diplomacy | 78% | about 15.6 | Rank 3 |
-| Over-pampered, High spending, Martial | 68% | about 13.6 | Rank 3 (just) |
+| Pampered, High education | 88% | about 17.6 | Rank 3/4 border |
+| Harsh, Martial focus, Low education | 91% | about 18 | Rank 4 (just) |
+| Over-pampered, High education, Diplomacy | 78% | about 15.6 | Rank 3 |
+| Over-pampered, High education, Martial | 68% | about 13.6 | Rank 3 (just) |
 
 ---
 
@@ -681,13 +682,12 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 |---|---|
 | Upkeep multiplier | ×8 |
 | Children's stake | 11.2 |
-| Education success chance | +14% |
-| Yearly skill gain chance | 40% |
 | Harem's part of Baseline Splendor | ×1.5 (section 22k) |
 | Neglect condition chance | ×0.25 |
 
 - `calyver_harem_spending_level` may return 0–4; script checks use `>=`/`=` so 4 needs no new branches beyond these tables.
 - The task: hp_harem_keeper_task_spending_lavish.
+- What it did for the children's education moved to Oversee Education (section 22k).
 
 ---
 
@@ -1020,17 +1020,28 @@ After a design review. Principle: the game never forces the player to work the s
 
 | Level | Gives | Opens |
 |---|---|---|
-| 0 Squalid | - | Maintain Decorum; Household Spending |
+| 0 Squalid | - | Oversee Education; Maintain Decorum; Household Spending |
 | 1 Meagre | spouse and close family opinion +5 | Attend to Wellness; Ear to the Ground |
 | 2 Modest | stress loss +10% | Select Palace Beauties; Guard the Family |
 | 3 Respectable | courtier opinion +5 | Instill Grace; Flatter Dignitaries; Harem Fête |
-| 4 Graceful | independent ruler opinion +5 | Teach the Children; Endow the Quarters; Present a Jariya |
-| 5 Opulent | dynasty prestige +0.15 a month | Lavish spending; officers' tasks x1.5 |
+| 4 Graceful | independent ruler opinion +5 | Endow the Quarters; Present a Jariya |
+| 5 Opulent | dynasty prestige +0.15 a month | Lavish spending; Lavish education; officers' tasks x1.5 |
 | 6 Resplendent | prestige gain +5% | Master of Entertainments |
 | 7 Legendary | dynasty prestige +0.15 more, same-faith opinion +5 | Harem Masterpiece |
 
-- **Officers' tasks** (hp_officer_task_*): one active each for the Head and the Keeper (beside the Keeper's spending
-  task), chosen with the nine buttons in the Harem window. Strength 50%-150% by the officer's authority.
+- **Officers' tasks** (hp_officer_task_*): one active each for the Head and the Keeper, chosen with the buttons in the
+  Harem window, beside the spending each oversees (education, the household). Strength 50%-150% by the officer's
+  authority.
+- **The Head's office** (hp_harem_head_court_position, hp_harem_education_*): a court position that goes with the seat.
+  The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
+- **Oversee Education** (hp_harem_head_task_education_*): the office's five tasks, in place of Teach the Children. They
+  set what is spent on the lessons of the children aged 5 to 15, the ruler's own and the household's:
+  - It does what household spending did for education (section 12): success +3/6/10/14%, yearly skill 10/20/30/40%.
+  - Lavish needs Splendor level 5 to start, and stays if Splendor falls. Of the ruler's own children who come of age at
+    their court at education rank 4, half reach rank 5.
+  - Cost a month: 0.15 gold a child at Low, then x2, x4, x8; x1.2 to x0.8 by the Head's aptitude (learning and
+    diplomacy).
+  - None until the player chooses. A change holds for a year. The level outlasts the Head who set it.
 - **Harem Fête** (hp_harem_fete_decision, hp_splendor.0002): every five years. For the family (+30 Splendor, consorts'
   favor, kin's opinion, stress), for the dignitaries (+40, powerful vassals' and allies' opinion, prestige) or for the
   spectacle (+100, court grandeur, a little stress). The Splendor goes to the stock, so it fades towards the Baseline.

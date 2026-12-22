@@ -164,7 +164,7 @@ calyver_child_care_year_effect = {
 	}
 
 	# Schooling years: the chance for vanilla's education rolls until the next birthday (from 5, since vanilla's roll on
-	# the 6th birthday may come before this), skill from the spending, a martial mother's training
+	# the 6th birthday may come before this), skill from the education spending, a martial mother's training
 	if = {
 		limit = { age >= { value = childhood_education_start_age subtract = 1 } }
 		if = {
@@ -220,10 +220,10 @@ calyver_child_care_year_effect = {
 	}
 }
 
-# Root = a harem child aged 5 to 15 with the focus SKILL. Works out the year's education chance once (care, spending,
-# helpers, tutors, plots: hp_child_edu_chance_value) and keeps it as var:hp_edu_chance, which our override of vanilla's
-# education roll adds to its success chance until the next birthday. From 6, a chance of +1 in the skill from the
-# spending.
+# Root = a harem child aged 5 to 15 with the focus SKILL. Works out the year's education chance once (care,
+# education spending, helpers, tutors, plots: hp_child_edu_chance_value) and keeps it as var:hp_edu_chance, which our
+# override of vanilla's education roll adds to its success chance until the next birthday. From 6, a chance of +1 in the
+# skill from the education spending.
 calyver_child_care_schooling_effect = {
 	set_variable = {
 		name = hp_care_focus

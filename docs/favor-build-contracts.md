@@ -47,6 +47,8 @@ another part.
 - `hp_mother_type_value` (root = a consort): 1 Nurturing, 2 Balanced, 3 Self-serving, 4 Neglectful, 5 Kingmaker.
 - `calyver_harem_spending_level` (root = ruler, existing): 0 None, 1 Low, 2 Medium, 3 High, 4 Lavish (from
   Splendor level 5). Handle 4 in every spending table (spec section 20).
+- `hp_harem_education_level` (scope: ruler): the same five levels for the children's education, set by the Head's office
+  (spec section 22k, Oversee Education). The education chance and the yearly skill gain read this one.
 - Favor tier limits (existing): `forgotten_consort_lower_limit` 0, `unfavored_consort_lower_limit` 97,
   `neutral_consort_lower_limit` 290, `favorite_consort_lower_limit` 675, `beloved_consort_lower_limit` 868.
   Tier modifiers (existing): `forgotten_consort_modifier`, `unfavored_consort_modifier`, `favored_consort_modifier`,

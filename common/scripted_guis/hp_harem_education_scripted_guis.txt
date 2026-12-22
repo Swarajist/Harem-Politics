@@ -1,0 +1,27 @@
+﻿## Harem Politics: Oversee Education in the Harem window ##
+# The level the children are taught at: the Head's education button shows its icon
+
+hp_harem_education_is_none = {
+	scope = character
+	is_shown = { hp_harem_education_level = 0 }
+}
+
+hp_harem_education_is_low = {
+	scope = character
+	is_shown = { hp_harem_education_level = 1 }
+}
+
+hp_harem_education_is_medium = {
+	scope = character
+	is_shown = { hp_harem_education_level = 2 }
+}
+
+hp_harem_education_is_high = {
+	scope = character
+	is_shown = { hp_harem_education_level = 3 }
+}
+
+hp_harem_education_is_lavish = {
+	scope = character
+	is_shown = { hp_harem_education_level >= 4 }
+}

@@ -3,7 +3,8 @@
 # (hp_officer_task_scripted_guis.txt), or at none: nothing is chosen for the player, and nothing is lost without one.
 # Harem Splendor opens them, a pair at each level (hp_head_task_ready_trigger), and the officer's authority in the harem
 # makes them stronger (hp_officer_task_values.txt).
-#	hp_head_task: flag:decorum, wellness, beauties, grace or teach
+#	hp_head_task: flag:decorum, wellness, beauties or grace. Beside it the Head oversees the children's education, with the
+#		tasks of their office (hp_harem_education_effects.txt)
 #	hp_keeper_task: flag:ear, guard, flatter or endow
 #	hp_head_task_scale, hp_keeper_task_scale: the task's strength, only while it is under way. A task that lacks what it
 #		needs (the level, or the officer) waits, still chosen
@@ -24,12 +25,20 @@ hp_officer_tasks_monthly_effect = {
 		calyver_harem_find_head_effect = yes
 	}
 	hp_officer_tasks_note_head_effect = yes
+	hp_harem_education_monthly_effect = yes
+	# Saves from before Oversee Education: it took the place of Teach the Children
+	if = {
+		limit = { var:hp_head_task ?= flag:teach }
+		remove_variable = hp_head_task
+		remove_variable = hp_head_task_progress
+	}
 	hp_officer_tasks_refresh_effect = yes
 	hp_head_task_work_effect = yes
 	hp_keeper_task_work_effect = yes
 }
 
-# Scope: a ruler, after calyver_harem_find_head_effect. Notes who heads the harem, for the Head's tasks
+# Scope: a ruler, after calyver_harem_find_head_effect. Notes who heads the harem, for the Head's tasks,
+# and gives them the Head's office
 hp_officer_tasks_note_head_effect = {
 	if = {
 		limit = {
@@ -45,6 +54,7 @@ hp_officer_tasks_note_head_effect = {
 		limit = { has_variable = hp_task_head }
 		remove_variable = hp_task_head
 	}
+	hp_harem_head_office_sync_effect = yes
 }
 
 # Root = a player ruler. Chooses TASK for the Head, or sets it down if it was already chosen. The last one's work is lost
@@ -177,6 +187,7 @@ hp_officer_tasks_clear_effect = {
 	remove_variable = hp_keeper_task
 	remove_variable = hp_head_task_progress
 	remove_variable = hp_task_head
+	hp_harem_education_clear_effect = yes
 }
 
 # Root = a player ruler. A month of the Head's work, and its result when there is enough of it
@@ -187,7 +198,6 @@ hp_head_task_work_effect = {
 			OR = {
 				var:hp_head_task ?= flag:beauties
 				var:hp_head_task ?= flag:grace
-				var:hp_head_task ?= flag:teach
 			}
 		}
 		if = {
@@ -220,13 +230,6 @@ hp_head_task_work_effect = {
 				var:hp_head_task_progress >= hp_task_lesson_work
 			}
 			hp_head_task_grace_effect = yes
-		}
-		else_if = {
-			limit = {
-				var:hp_head_task = flag:teach
-				var:hp_head_task_progress >= hp_task_lesson_work
-			}
-			hp_head_task_teach_effect = yes
 		}
 		# Work kept waiting is not stored up past one result
 		if = {
@@ -266,57 +269,6 @@ hp_head_task_grace_effect = {
 			custom_tooltip = hp_head_task_grace_done_desc
 		}
 		clear_saved_scope = hp_graced
-	}
-}
-
-# Root = a player ruler. Teach the Children: one of the ruler's children at court, from 6, is better at something. Each
-# is taught twice at most
-hp_head_task_teach_effect = {
-	save_temporary_scope_as = hp_teach_liege
-	random_child = {
-		limit = {
-			is_alive = yes
-			is_adult = no
-			age >= 6
-			is_courtier_of = scope:hp_teach_liege
-			trigger_if = {
-				limit = { has_variable = hp_head_taught }
-				var:hp_head_taught < 2
-			}
-		}
-		if = {
-			limit = { has_variable = hp_head_taught }
-			change_variable = {
-				name = hp_head_taught
-				add = 1
-			}
-		}
-		else = {
-			set_variable = {
-				name = hp_head_taught
-				value = 1
-			}
-		}
-		random_list = {
-			10 = { add_diplomacy_skill = 1 }
-			10 = { add_martial_skill = 1 }
-			10 = { add_stewardship_skill = 1 }
-			10 = { add_intrigue_skill = 1 }
-			10 = { add_learning_skill = 1 }
-		}
-		save_scope_as = hp_taught
-	}
-	if = {
-		limit = { exists = scope:hp_taught }
-		remove_variable = hp_head_task_progress
-		send_interface_message = {
-			type = event_generic_good
-			title = hp_head_task_teach_done_title
-			left_icon = scope:hp_taught
-			right_icon = var:hp_task_head
-			custom_tooltip = hp_head_task_teach_done_desc
-		}
-		clear_saved_scope = hp_taught
 	}
 }
 

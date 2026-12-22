@@ -1,0 +1,13 @@
+﻿## Harem Politics: Harem Lessons, the cost of the children's education while no task of the Head's pays for it ##
+# (hp_harem_education_charge_effect)
+
+hp_harem_education_modifier = {
+	icon = economy_negative
+	monthly_income = -1
+
+	scale = {
+		value = hp_harem_education_cost_value
+		desc = hp_harem_education_scale_desc
+		display_mode = scaled
+	}
+}

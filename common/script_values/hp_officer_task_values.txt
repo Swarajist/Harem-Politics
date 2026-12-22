@@ -48,8 +48,8 @@ hp_keeper_task_strength = {
 	}
 }
 
-# How much work brings a result, at a task's strength a month: a year for Select Palace Beauties, half a year for the
-# others
+# How much work brings a result, at a task's strength a month: a year for Select Palace Beauties, half a year for
+# Instill Grace
 hp_task_beauties_work = 12
 hp_task_lesson_work = 6
 # What Endow the Quarters lays by each month at full strength
