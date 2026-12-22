@@ -25,3 +25,33 @@ hp_harem_keeper_seat_trigger = {
 	has_settled_harem_trigger = yes
 	NOT = { has_game_rule = consort_favor_off }
 }
+
+### The Search for a Harem Keeper (hp_keeper_search.0001) ###
+# Scope: a ruler. An excellent Keeper comes to one known for what the office asks: a trait of the Stewardship or Intrigue
+# lifestyle, or a high skill in either (as an excellent physician comes to the learned, health.3001)
+hp_keeper_search_renowned_trigger = {
+	OR = {
+		has_stewardship_lifestyle_trait_trigger = yes
+		has_intrigue_lifestyle_trait_trigger = yes
+		stewardship >= high_skill_rating
+		intrigue >= high_skill_rating
+	}
+}
+# Scope: a character in the pool. A eunuch who could keep the harem
+hp_keeper_search_eunuch_trigger = {
+	is_male = yes
+	is_eunuch_trigger = yes
+	is_available_healthy_ai_adult = yes
+	is_landed = no
+	NOT = { has_trait = blind }
+}
+# Scope: a courtier, scope:hp_keeper_search_ruler set. A kinswoman who could, and would be good at it
+hp_keeper_search_kinswoman_trigger = {
+	is_female = yes
+	is_available_healthy_ai_adult = yes
+	is_close_or_extended_family_of = scope:hp_keeper_search_ruler
+	NOT = { is_consort_of = scope:hp_keeper_search_ruler }
+	NOT = { scope:hp_keeper_search_ruler.var:hp_auth_head_char ?= this }
+	court_position_does_not_already_have_a_job_trigger = yes
+	aptitude:hp_harem_keeper_court_position >= 2
+}

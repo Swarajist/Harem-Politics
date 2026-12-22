@@ -70,11 +70,12 @@ hp_duties_measure_effect = {
 # taken back without it. Maintain Decorum's and Select Palace Beauties' are looked up where they matter
 # (hp_plot_start_chance_value, hp_splendor.0001)
 hp_duties_refresh_effect = {
-	hp_duty_second_modifier_effect = { OFFICE = head DUTY = wellness LEVEL = 3 }
-	hp_duty_second_modifier_effect = { OFFICE = head DUTY = workshops LEVEL = 5 }
-	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = ear LEVEL = 2 }
-	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = flatter LEVEL = 4 }
-	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = endow LEVEL = 5 }
+	hp_duty_second_modifier_effect = { OFFICE = head DUTY = wellness LEVEL = 3 MODIFIER = wellness }
+	hp_duty_second_modifier_effect = { OFFICE = head DUTY = workshops LEVEL = 3 MODIFIER = workshops_trade }
+	hp_duty_second_modifier_effect = { OFFICE = head DUTY = workshops LEVEL = 5 MODIFIER = workshops }
+	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = ear LEVEL = 2 MODIFIER = ear }
+	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = flatter LEVEL = 4 MODIFIER = flatter }
+	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = endow LEVEL = 5 MODIFIER = endow }
 	if = {
 		limit = { hp_duty_second_trigger = { OFFICE = keeper DUTY = guard LEVEL = 3 } }
 		hp_guard_kin_effect = yes
@@ -85,13 +86,13 @@ hp_duty_second_modifier_effect = {
 	if = {
 		limit = { hp_duty_second_trigger = { OFFICE = $OFFICE$ DUTY = $DUTY$ LEVEL = $LEVEL$ } }
 		if = {
-			limit = { NOT = { has_character_modifier = hp_duty_$DUTY$_modifier } }
-			add_character_modifier = hp_duty_$DUTY$_modifier
+			limit = { NOT = { has_character_modifier = hp_duty_$MODIFIER$_modifier } }
+			add_character_modifier = hp_duty_$MODIFIER$_modifier
 		}
 	}
 	else_if = {
-		limit = { has_character_modifier = hp_duty_$DUTY$_modifier }
-		remove_character_modifier = hp_duty_$DUTY$_modifier
+		limit = { has_character_modifier = hp_duty_$MODIFIER$_modifier }
+		remove_character_modifier = hp_duty_$MODIFIER$_modifier
 	}
 }
 

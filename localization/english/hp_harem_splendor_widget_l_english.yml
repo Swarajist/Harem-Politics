@@ -93,9 +93,9 @@
  HP_SPLENDOR_GIVES_7: "Monthly [dynasty_prestige|E]: #P +0.15#! more, and opinion of others of your [faith|E]: #P +5#!"
  HP_SPLENDOR_OPENS_0: "Opens: Oversee Education (Head), Household Spending ($hp_harem_keeper_court_position$), and the first effect of their other tasks"
  HP_SPLENDOR_OPENS_2: "Second effect of Maintain Decorum (Head) and Ear to the Ground ($hp_harem_keeper_court_position$)"
- HP_SPLENDOR_OPENS_3: "Second effect of Attend to Wellness (Head) and Guard the Family ($hp_harem_keeper_court_position$). Opens: the $hp_harem_fete_decision$ [decision|E]"
+ HP_SPLENDOR_OPENS_3: "Second effect of Attend to Wellness (Head) and Guard the Family ($hp_harem_keeper_court_position$), and the first of Run the Palace Workshops (Head)'s two. Opens: the $hp_harem_fete_decision$ [decision|E]"
  HP_SPLENDOR_OPENS_4: "Second effect of Select Palace Beauties (Head) and Flatter Dignitaries ($hp_harem_keeper_court_position$). Opens: presenting a jariya to a vassal or ally"
- HP_SPLENDOR_OPENS_5: "Second effect of Run the Palace Workshops (Head) and Endow the Quarters ($hp_harem_keeper_court_position$). Opens: Lavish household spending and Lavish education, which can bring a child to level 5 of their education"
+ HP_SPLENDOR_OPENS_5: "Last effect of Run the Palace Workshops (Head), and second effect of Endow the Quarters ($hp_harem_keeper_court_position$). Opens: Lavish household spending and Lavish education, which can bring a child to level 5 of their education"
  HP_SPLENDOR_OPENS_6: "Opens: the $hp_entertainments_court_position$ [court_position|E]"
  HP_SPLENDOR_OPENS_7: "Opens: the $hp_harem_masterpiece_decision$ [decision|E], once in a ruler's life"
  ### All that the levels reached give (hp_splendor_rewards_held) ###

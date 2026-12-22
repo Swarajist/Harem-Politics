@@ -417,6 +417,33 @@ hp_claim_pts_health = {
 		value = -2
 	}
 }
+# Wits: counted only while the Head of the Harem runs the palace workshops, where they are put to use
+# (hp_harem_head_duty_workshops). A little more than looks bring
+hp_claim_pts_intellect = {
+	value = 0
+	if = {
+		limit = {
+			scope:harem_liege ?= { var:hp_head_task ?= flag:workshops }
+		}
+		if = {
+			limit = { has_trait = intellect_good_3 }
+			value = 7
+		}
+		else_if = {
+			limit = { has_trait = intellect_good_2 }
+			value = 5
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_trait = intellect_good_1
+					has_trait = shrewd
+				}
+			}
+			value = 3
+		}
+	}
+}
 # Other standing: a Forgotten concubine who pawned her jewels to keep up appearances
 hp_claim_pts_other = {
 	value = 0
@@ -441,6 +468,7 @@ hp_fav_stored_points_value = {
 	add = var:hp_fav_pts_novelty
 	add = var:hp_fav_pts_backing
 	add = var:hp_fav_pts_health
+	add = var:hp_fav_pts_intellect
 	add = var:hp_fav_pts_other
 	min = 1
 }
@@ -456,6 +484,7 @@ hp_claim_points = {
 	add = hp_claim_pts_novelty
 	add = hp_claim_pts_backing
 	add = hp_claim_pts_health
+	add = hp_claim_pts_intellect
 	add = hp_claim_pts_other
 	min = 1
 }

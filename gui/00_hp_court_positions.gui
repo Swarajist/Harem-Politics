@@ -1,7 +1,7 @@
 ﻿# Harem Politics: the court tab's positions, without the Head of the Harem and the Harem Keeper, who are seen to in the
 # Harem window (gui/harem_window.gui). They stay ordinary court positions in every other way.
 # Redefines vanilla 1.21.2's vbox_court_positions (gui/window_court_positions.gui), kept verbatim but for the
-# marked grid and line. The first loaded definition of a type wins, and this file sorts before
+# marked grid and lines. It also leaves out vanilla's Chief Eunuch where the Harem Keeper is that eunuch. The first loaded definition of a type wins, and this file sorts before
 # window_court_positions.gui in the same folder. The two offices are last in the list (sort_order), so what is left of their cells falls after everything else.
 
 types hp_court_positions_types
@@ -166,6 +166,9 @@ types hp_court_positions_types
 					datamodel = "[CourtPositionsWindow.GetCourtOrCouncilPositionItems]"
 					item = {
 						flowcontainer = {
+							# Harem Politics: without the Chief Eunuch, where the Harem Keeper takes their place (hp_chief_eunuch_left_out).
+							# Asked of the whole cell, since it stands in the middle of the list
+							visible = "[Or( CourtOrCouncilPositionItem.IsCouncilPosition, Not( And( ObjectsEqual( CourtOrCouncilPositionItem.GetCourtPositionItem.GetType, GetCourtPositionType( 'chief_eunuch_court_position' ) ), GetScriptedGui( 'hp_chief_eunuch_left_out' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
 							ignoreinvisible = yes
 
 							flowcontainer = {

@@ -138,7 +138,7 @@ Her claim never drops below 1, except where noted.
 | Age | ≤20 +4, 21–25 +2, 26–30 0, 31–40 −2, 41+ −4 |
 | Beauty | Comely/Handsome/Beautiful +2/+4/+6; Homely/Ugly/Hideous −2/−4/−6 |
 | Physique | Hale/Robust/Amazonian +1/+2/+3; Delicate/Frail/Feeble −1/−2/−3 |
-| **Intellect** | **Not counted.** Slot reserved for the user's future intellect system. |
+| Intellect | Only while the Head runs the palace workshops (section 22k): Shrewd or Quick +3, Intelligent +5, Genius +7. Otherwise not counted. |
 | Body traits | See the table below |
 | Matching the ruler | Traits he likes (Seducer, Poet, shared Lustful or Gregarious, …) +2 each, max +6; traits he dislikes −2 |
 | Motherhood | Pregnant +4 (+6 if he has no children yet); adult children's backing (section 6) |
@@ -1043,7 +1043,7 @@ After a design review. Principle: the game never forces the player to work the s
 | Maintain Decorum (Head) | harem's part of Baseline Splendor +10% | 2: consorts half as likely to start plots |
 | Attend to Wellness (Head) | stress loss +10% | 3: fertility +10% |
 | Select Palace Beauties (Head) | someone new every 12 months | 4: good-looking, with Harem Graces |
-| Run the Palace Workshops (Head; replaced Instill Grace) | capital prosperity growth +0.1 a month | 5: domain limit +1 |
+| Run the Palace Workshops (Head; replaced Instill Grace) | capital prosperity growth +0.1 a month, for 0.1 prestige per holding of the domain limit | 3: urban taxes +10%, popular opinion baseline +5; 5: domain limit +1 |
 | Ear to the Ground (Keeper) | secrecy of schemes against you -5 | 2: intrigue lifestyle experience +10% |
 | Guard the Family (Keeper) | hostile schemes: -5 success, phases 5 days longer | 3: consorts and children at court guarded too |
 | Flatter Dignitaries (Keeper) | vassal opinion +3 | 4: personal schemes' highest success +5, sway and courting faster |
@@ -1056,7 +1056,7 @@ After a design review. Principle: the game never forces the player to work the s
   set what is spent on the lessons of the children aged 5 to 15, the ruler's own and the household's:
   - It does what household spending did for education (section 12): success +3/6/10/14%, yearly skill 10/20/30/40%.
   - Lavish needs Splendor level 5 to start, and stays if Splendor falls. Of the ruler's own children who come of age at
-    their court at education rank 4, half reach rank 5.
+    their court at education rank 4, half reach rank 5; none whose last year was under Harsh care.
   - Cost a month: 0.15 gold a child at Low, then x2, x4, x8; x1.2 to x0.8 by the Head's aptitude (learning and
     diplomacy).
   - None until the player chooses. A change holds for a year. The level outlasts the Head who set it.
@@ -1069,6 +1069,12 @@ After a design review. Principle: the game never forces the player to work the s
   hp_harem_keeper_picker) and returns to the Factions window afterwards (the watchers in gui/harem_window.gui). Dismissing
   or replacing the Keeper costs vanilla's usual 200 prestige, 25 for a landless adventurer, nothing for a merchant
   government or with vanilla's other exemptions (hp_harem_keeper_revoke_cost_value).
+- **The Chief Eunuch** is vanilla's position, untouched, but the court tab leaves it out for a ruler who can have a Harem
+  Keeper (hp_chief_eunuch_left_out), unless their culture has the Byzantine succession, their government is celestial, or
+  someone holds the office. The AI uses it as ever.
+- **Search for a Harem Keeper** (hp_search_harem_keeper_decision, hp_keeper_search.0001; also a button at the empty seat):
+  once a year. A modest eunuch (minor gold), a good one (medium gold), an excellent one (medium gold) for a ruler with a
+  Stewardship or Intrigue lifestyle trait or 15 in either skill, and the most able kinswoman at court (free).
 - **Harem Fête** (hp_harem_fete_decision, hp_splendor.0002): every five years. For the family (+30 Splendor, consorts'
   favor, kin's opinion, stress), for the dignitaries (+40, powerful vassals' and allies' opinion, prestige) or for the
   spectacle (+100, court grandeur, a little stress). The Splendor goes to the stock, so it fades towards the Baseline.

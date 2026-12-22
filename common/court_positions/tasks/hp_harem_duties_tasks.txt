@@ -4,7 +4,8 @@
 # All can be chosen from the start. Each does two things:
 #	The first grows with the officer's authority in the harem, which stands for aptitude in these offices: 50%, 75%, 100%,
 #		150% and 200%, from terrible to excellent (hp_head_duties_strength, hp_keeper_duties_strength)
-#	The second waits for a level of Harem Splendor (hp_duty_second_trigger, hp_duties_refresh_effect; X_second.tt)
+#	The second waits for a level of Harem Splendor (hp_duty_second_trigger, hp_duties_refresh_effect; X_second.tt).
+#		Run the Palace Workshops has one more, two levels sooner, and its mark goes with the last
 # The Harem window lists them in the order they are written, and marks those whose second effect still waits by that order
 # (gui/harem_window.gui): 5, 4, 3, 2.
 
@@ -12,6 +13,19 @@
 
 hp_harem_head_duty_workshops = {
 	court_position_types = { hp_harem_head_duties_court_position }
+
+	# The more a ruler can hold, the more there is to see to
+	cost = {
+		round = no
+		prestige = {
+			value = 0
+			add = {
+				value = scope:liege.hp_task_workshops_cost
+				desc = hp_task_workshops_cost_desc
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
 
 	scaling_employer_modifiers = {
 		terrible = {
@@ -32,6 +46,8 @@ hp_harem_head_duty_workshops = {
 	}
 
 	on_start = {
+		custom_tooltip = hp_harem_head_duty_workshops_wits.tt
+		custom_tooltip = hp_harem_head_duty_workshops_trade.tt
 		custom_tooltip = hp_harem_head_duty_workshops_second.tt
 		hidden_effect = {
 			hp_duty_start_effect = { OFFICE = head DUTY = workshops }

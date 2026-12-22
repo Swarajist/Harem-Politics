@@ -1,0 +1,272 @@
+﻿namespace = hp_keeper_search
+
+## Harem Politics: the Search for a Harem Keeper (hp_search_harem_keeper_decision). Root = a player ruler ##
+# Two eunuchs, one modest and one good; an excellent one for a ruler known for stewardship or intrigue; and the most able
+# kinswoman at court, if one would do well. After vanilla's search for a physician (health.3001)
+hp_keeper_search.0001 = {
+	type = character_event
+	title = hp_keeper_search.0001.t
+	desc = {
+		desc = hp_keeper_search.0001.desc
+		triggered_desc = {
+			trigger = { exists = scope:hp_keeper_excellent }
+			desc = hp_keeper_search.0001.desc_excellent
+		}
+		triggered_desc = {
+			trigger = { exists = scope:hp_keeper_kinswoman }
+			desc = hp_keeper_search.0001.desc_kinswoman
+		}
+	}
+	theme = family
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = scope:hp_keeper_good
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:hp_keeper_modest
+		animation = happiness
+	}
+	lower_left_portrait = scope:hp_keeper_kinswoman
+	lower_right_portrait = scope:hp_keeper_excellent
+
+	trigger = {
+		hp_harem_keeper_seat_trigger = yes
+		highest_held_title_tier >= tier_duchy
+		exists = capital_province
+		NOT = { employs_court_position = hp_harem_keeper_court_position }
+	}
+
+	immediate = {
+		save_scope_as = hp_keeper_search_ruler
+
+		# Excellent, for the renowned
+		if = {
+			limit = { hp_keeper_search_renowned_trigger = yes }
+			random_pool_character = {
+				province = root.capital_province
+				limit = {
+					hp_keeper_search_eunuch_trigger = yes
+					NOT = { scope:hp_keeper_good ?= this }
+					aptitude:hp_harem_keeper_court_position >= 4
+				}
+				save_scope_as = hp_keeper_excellent
+			}
+			if = {
+				limit = { NOT = { exists = scope:hp_keeper_excellent } }
+				create_character = {
+					location = root.capital_province
+					gender_female_chance = 0
+					age = { 30 50 }
+					culture = root.culture
+					faith = root.faith
+					rite = root.rite
+					random_traits_list = {
+						count = 1
+						education_stewardship_4 = {}
+						education_intrigue_4 = {}
+					}
+					random_traits_list = {
+						count = 1
+						eunuch_1 = {}
+						beardless_eunuch = {}
+					}
+					trait = diligent
+					trait = shrewd
+					random_traits = yes
+					stewardship = { 14 17 }
+					intrigue = { 14 17 }
+					save_scope_as = hp_keeper_excellent
+					after_creation = { add_character_flag = created }
+				}
+				# The traits they were given can hold them back
+				scope:hp_keeper_excellent = {
+					while = {
+						count = 15
+						if = {
+							limit = { aptitude:hp_harem_keeper_court_position < 4 }
+							add_stewardship_skill = 1
+							add_intrigue_skill = 1
+						}
+					}
+				}
+			}
+		}
+
+		# Good
+		random_pool_character = {
+			province = root.capital_province
+			limit = {
+				hp_keeper_search_eunuch_trigger = yes
+				NOT = { scope:hp_keeper_excellent ?= this }
+				aptitude:hp_harem_keeper_court_position = 3
+			}
+			save_scope_as = hp_keeper_good
+		}
+		if = {
+			limit = { NOT = { exists = scope:hp_keeper_good } }
+			create_character = {
+				location = root.capital_province
+				gender_female_chance = 0
+				age = { 25 55 }
+				culture = root.culture
+				faith = root.faith
+				rite = root.rite
+				random_traits_list = {
+					count = 1
+					education_stewardship_3 = {}
+					education_intrigue_3 = {}
+				}
+				random_traits_list = {
+					count = 1
+					eunuch_1 = {}
+					beardless_eunuch = {}
+				}
+				random_traits = yes
+				stewardship = { 10 13 }
+				intrigue = { 10 13 }
+				save_scope_as = hp_keeper_good
+				after_creation = { add_character_flag = created }
+			}
+			# The traits they were given can hold them back
+			scope:hp_keeper_good = {
+				while = {
+					count = 15
+					if = {
+						limit = { aptitude:hp_harem_keeper_court_position < 3 }
+						add_stewardship_skill = 1
+						add_intrigue_skill = 1
+					}
+				}
+			}
+		}
+
+		# Modest
+		random_pool_character = {
+			province = root.capital_province
+			limit = {
+				hp_keeper_search_eunuch_trigger = yes
+				NOT = { scope:hp_keeper_excellent ?= this }
+				NOT = { scope:hp_keeper_good ?= this }
+				aptitude:hp_harem_keeper_court_position >= 1
+				aptitude:hp_harem_keeper_court_position <= 2
+			}
+			save_scope_as = hp_keeper_modest
+		}
+		if = {
+			limit = { NOT = { exists = scope:hp_keeper_modest } }
+			create_character = {
+				location = root.capital_province
+				gender_female_chance = 0
+				age = { 20 60 }
+				culture = root.capital_province.culture
+				faith = root.capital_province.faith
+				rite = root.capital_province.rite
+				random_traits_list = {
+					count = 1
+					education_stewardship_1 = {}
+					education_stewardship_2 = {}
+					education_intrigue_1 = {}
+					education_intrigue_2 = {}
+				}
+				random_traits_list = {
+					count = 1
+					eunuch_1 = {}
+					beardless_eunuch = {}
+				}
+				random_traits = yes
+				stewardship = { 5 8 }
+				intrigue = { 5 8 }
+				save_scope_as = hp_keeper_modest
+				after_creation = { add_character_flag = created }
+			}
+			# The traits they were given can hold them back
+			scope:hp_keeper_modest = {
+				while = {
+					count = 15
+					if = {
+						limit = { aptitude:hp_harem_keeper_court_position < 1 }
+						add_stewardship_skill = 1
+						add_intrigue_skill = 1
+					}
+				}
+			}
+		}
+
+		# The most able kinswoman at court
+		ordered_courtier = {
+			limit = { hp_keeper_search_kinswoman_trigger = yes }
+			order_by = aptitude_score:hp_harem_keeper_court_position
+			save_scope_as = hp_keeper_kinswoman
+		}
+	}
+
+	option = {
+		name = hp_keeper_search.0001.a
+		trigger = { exists = scope:hp_keeper_excellent }
+		custom_tooltip = hp_keeper_search.0001.a.aptitude
+		custom_tooltip = hp_keeper_search.0001.against_head
+		pay_treasury_or_gold = {
+			target = scope:hp_keeper_excellent
+			value = medium_gold_value
+		}
+		hidden_effect = { add_courtier = scope:hp_keeper_excellent }
+		appoint_court_position = {
+			recipient = scope:hp_keeper_excellent
+			court_position = hp_harem_keeper_court_position
+		}
+	}
+
+	option = {
+		name = hp_keeper_search.0001.b
+		trigger = { exists = scope:hp_keeper_good }
+		custom_tooltip = hp_keeper_search.0001.b.aptitude
+		custom_tooltip = hp_keeper_search.0001.against_head
+		pay_treasury_or_gold = {
+			target = scope:hp_keeper_good
+			value = medium_gold_value
+		}
+		hidden_effect = { add_courtier = scope:hp_keeper_good }
+		appoint_court_position = {
+			recipient = scope:hp_keeper_good
+			court_position = hp_harem_keeper_court_position
+		}
+	}
+
+	option = {
+		name = hp_keeper_search.0001.c
+		trigger = { exists = scope:hp_keeper_modest }
+		custom_tooltip = hp_keeper_search.0001.c.aptitude
+		custom_tooltip = hp_keeper_search.0001.against_head
+		pay_treasury_or_gold = {
+			target = scope:hp_keeper_modest
+			value = minor_gold_value
+		}
+		hidden_effect = { add_courtier = scope:hp_keeper_modest }
+		appoint_court_position = {
+			recipient = scope:hp_keeper_modest
+			court_position = hp_harem_keeper_court_position
+		}
+	}
+
+	option = {
+		name = hp_keeper_search.0001.d
+		trigger = { exists = scope:hp_keeper_kinswoman }
+		custom_tooltip = hp_keeper_search.0001.d.aptitude
+		appoint_court_position = {
+			recipient = scope:hp_keeper_kinswoman
+			court_position = hp_harem_keeper_court_position
+		}
+	}
+
+	option = {
+		name = hp_keeper_search.0001.e
+		custom_tooltip = hp_keeper_search.0001.e.tt
+	}
+
+	after = {
+		scope:hp_keeper_excellent ?= { silent_disappear_ai_if_not_hired_with_flag = yes }
+		scope:hp_keeper_good ?= { silent_disappear_ai_if_not_hired_with_flag = yes }
+		scope:hp_keeper_modest ?= { silent_disappear_ai_if_not_hired_with_flag = yes }
+	}
+}

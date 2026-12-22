@@ -2370,6 +2370,24 @@ types harem_types {
 							}
 						}
 
+						# In its corner, the search for one from elsewhere (hp_search_harem_keeper_decision)
+						button_round = {
+							datacontext = "[GetDecisionWithKey( 'hp_search_harem_keeper_decision' )]"
+							visible = "[And( Not( Character.IsValid ), Decision.IsShownForPlayer )]"
+							position = { 38 18 }
+							size = { 36 36 }
+							onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
+							tooltip = "HP_HAREM_KEEPER_SEARCH_TT"
+							using = tooltip_ne
+
+							button_icon = {
+								alwaystransparent = yes
+								size = { 26 26 }
+								parentanchor = center
+								texture = "gfx/interface/icons/flat_icons/search.dds"
+							}
+						}
+
 						# A soft shade behind the office and upkeep only
 						icon = {
 							parentanchor = bottom|hcenter

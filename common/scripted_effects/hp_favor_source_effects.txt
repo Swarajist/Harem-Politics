@@ -740,6 +740,10 @@ hp_favor_state_claim_effect = {
 		value = hp_claim_pts_health
 	}
 	set_variable = {
+		name = hp_fav_pts_intellect
+		value = hp_claim_pts_intellect
+	}
+	set_variable = {
 		name = hp_fav_pts_other
 		value = hp_claim_pts_other
 	}
@@ -2094,6 +2098,10 @@ hp_favor_clear_source_variables_effect = {
 		remove_variable = hp_fav_pts_backing
 		remove_variable = hp_fav_pts_health
 		remove_variable = hp_fav_pts_other
+		if = {
+			limit = { has_variable = hp_fav_pts_intellect }
+			remove_variable = hp_fav_pts_intellect
+		}
 		if = {
 			limit = { has_variable = hp_fav_pts_head }
 			remove_variable = hp_fav_pts_head

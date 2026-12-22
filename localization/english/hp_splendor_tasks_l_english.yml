@@ -35,6 +35,8 @@
  hp_harem_head_duty_decorum_second.tt: "$HP_DUTY_SECOND_2$your consorts are half as likely to start plots"
  hp_harem_head_duty_wellness_second.tt: "$HP_DUTY_SECOND_3$[fertility|E] #P +10%#!"
  hp_harem_head_duty_beauties_second.tt: "$HP_DUTY_SECOND_4$whoever they present is good-looking and has Harem Graces already: #P +2#! [diplomacy|E], #P +5#! attraction opinion, and more worth to [harem_splendor|E]"
+ hp_harem_head_duty_workshops_wits.tt: "[consorts|E] who are Shrewd, Quick, Intelligent or a Genius claim more of the household's favor: #V 3#! to #V 7#! claim points"
+ hp_harem_head_duty_workshops_trade.tt: "$HP_DUTY_SECOND_3$[urban_taxes|E] #P +10%#!, and [popular_opinion|E] Baseline #P +5#!"
  hp_harem_head_duty_workshops_second.tt: "$HP_DUTY_SECOND_5$[domain_limit|E] #P +1#!, as the harem's clerks take on part of your accounts"
  hp_harem_keeper_duty_ear_second.tt: "$HP_DUTY_SECOND_2$[intrigue|E] [lifestyle|E] experience #P +10%#!"
  hp_harem_keeper_duty_guard_second.tt: "$HP_DUTY_SECOND_3$your consorts and children at court are guarded too: hostile [schemes|E] against them have #P -5#! success chance, and their phases last #P 5#! days longer"
@@ -46,6 +48,7 @@
  hp_harem_head_duty_beauties.tt: "Every #V [GetPlayer.MakeScope.ScriptValue('hp_task_beauties_months')|0]#! months they present someone new, whom you may take as a [concubine|E], give a place at court or send home. While you can take no more concubines, they wait"
  hp_harem_keeper_duty_endow.tt: "Baseline [harem_splendor|E]: #P +[GetPlayer.MakeScope.ScriptValue('hp_task_endow_growth')|1]#! each month, up to #V 200#!. It stays when the task ends, and your heir inherits it. Nothing is paid or laid by while you are in debt"
  hp_harem_keeper_duty_endow_so_far.tt: "Laid by so far: #V [GetPlayer.MakeScope.ScriptValue('hp_spl_endowment_term')|0]#!"
+ hp_task_workshops_cost_desc: "[domain_limit|E]"
  hp_task_endow_cost_desc: "The quarters' endowment"
 
  ### The second offices that hold them: the same names, since their tasks' tooltips use them ###
@@ -70,6 +73,8 @@
  ### Modifiers ###
  hp_duty_wellness_modifier: "$hp_harem_head_duty_wellness$"
  hp_duty_wellness_modifier_desc: "The Head of the Harem keeps the harem a place of rest"
+ hp_duty_workshops_trade_modifier: "Palace Workshops: Trade"
+ hp_duty_workshops_trade_modifier_desc: "What the harem weaves is sold in your towns, and its people are paid for the thread"
  hp_duty_workshops_modifier: "$hp_harem_head_duty_workshops$"
  hp_duty_workshops_modifier_desc: "The harem's clerks take on part of your accounts"
  hp_duty_ear_modifier: "$hp_harem_keeper_duty_ear$"

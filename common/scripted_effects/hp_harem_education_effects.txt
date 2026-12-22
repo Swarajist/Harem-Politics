@@ -175,11 +175,16 @@ hp_harem_education_clear_effect = {
 }
 
 # Root = a child coming of age, with their new education trait (post_education_bonuses_effect). Under a Lavish education, a
-# child of the ruler's at rank 4 may reach rank 5
+# child of the ruler's at rank 4 may reach rank 5, unless they ended their childhood under Harsh care
 hp_harem_education_rank_5_effect = {
 	if = {
 		limit = {
 			hp_child_edu_weight_trigger = yes
+			# The martial and intrigue lessons a Harsh childhood teaches bring no one this far
+			NAND = {
+				has_variable = hp_care_level
+				var:hp_care_level = hp_care_level_harsh
+			}
 			court_owner = {
 				is_ai = no
 				hp_harem_education_level >= 4
