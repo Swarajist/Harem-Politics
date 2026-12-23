@@ -1,13 +1,13 @@
 ﻿## Harem Politics: the other tasks of the Head of the Harem and the Harem Keeper (spec section 22k) ##
-# An office works at one task at a time, and these offices' own are the levels of spending. So each officer holds a
-# second office for these (hp_harem_duties_court_positions.txt), and has one of them under way beside the spending.
+# An office works at one task at a time, and these offices' own are Select Palace Beauties and the household's spending. So each holds a
+# second office for these (hp_harem_duties_court_positions.txt), and has one of them under way beside those.
 # All can be chosen from the start. Each does two things:
 #	The first grows with the officer's authority in the harem, which stands for aptitude in these offices: 50%, 75%, 100%,
 #		150% and 200%, from terrible to excellent (hp_head_duties_strength, hp_keeper_duties_strength)
 #	The second waits for a level of Harem Splendor (hp_duty_second_trigger, hp_duties_refresh_effect).
 #		Run the Palace Workshops has one more, two levels sooner, and its mark goes with the last
 # The Harem window lists them in the order they are written, and marks those whose second effect still waits by that order
-# (gui/harem_window.gui): 5, 4, 3, 2.
+# (gui/harem_window.gui): 5, 4, 3, 2 for the Head, and 5, 4, 2 for the Keeper, who has three for now.
 
 # What they do is told in their descriptions (X_desc), under "When started", and not by on_start, which the game would head
 # with the officer's name. The Harem window's own tooltip shows them (hp_harem_duty_tooltip): keep the numbers in step
@@ -64,7 +64,7 @@ hp_harem_head_duty_workshops = {
 	}
 }
 
-# Care, guardians for orphans, and level 5 of an education (hp_children_even_care_effect, hp_harem_education_rank_5_effect)
+# Care, guardians for orphans, and their education (hp_children_even_care_effect, hp_child_edu_chance_value, hp_children_rank_5_effect)
 hp_harem_head_duty_children = {
 	court_position_types = { hp_harem_head_duties_court_position }
 
@@ -81,8 +81,9 @@ hp_harem_head_duty_children = {
 	}
 
 	employee_modifier = {
-		stress_gain_mult = 0.25
 		diplomacy = 3
+		stress_gain_mult = 0.25
+		fertility = -0.1
 	}
 
 	on_start = {
@@ -198,28 +199,6 @@ hp_harem_keeper_duty_chambers = {
 		hidden_effect = {
 			hp_duty_end_effect = { OFFICE = keeper DUTY = chambers }
 		}
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-hp_harem_keeper_duty_beauties = {
-	court_position_types = { hp_harem_keeper_duties_court_position }
-
-	on_start = {
-		hidden_effect = {
-			hp_duty_start_effect = { OFFICE = keeper DUTY = beauties }
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			hp_duty_end_effect = { OFFICE = keeper DUTY = beauties }
-		}
-	}
-	on_monthly = {
-		scope:liege = { hp_keeper_duty_beauties_work_effect = yes }
 	}
 
 	ai_will_do = {

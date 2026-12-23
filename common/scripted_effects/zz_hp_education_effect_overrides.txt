@@ -245,7 +245,7 @@ post_education_bonuses_effect = {
 		}
 		culture_randomize_commander_trait_effect = yes
 	}
-	# Harem Politics: a Lavish education, or Oversee Children, can bring rank 5
-	hp_harem_education_rank_5_effect = yes
+	# Harem Politics: Oversee Children can bring rank 5
+	hp_children_rank_5_effect = yes
 	# Harem Politics end
 }

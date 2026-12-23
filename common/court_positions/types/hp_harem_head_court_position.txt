@@ -1,7 +1,7 @@
 ﻿## Harem Politics: the office of the Head of the Harem ##
 # It goes with the seat: whoever heads the harem holds it, and nobody else can (hp_harem_head_office_sync_effect). Its
-# five tasks are the levels of Oversee Education (hp_harem_head_tasks.txt), as household spending's are the Harem
-# Keeper's; the Head's others belong to a second office (hp_harem_duties_court_positions.txt). Only players have one: the AI's harems are abstracted.
+# five tasks are the kinds of Select Palace Beauties (hp_harem_head_tasks.txt), as the levels of household spending are the
+# Harem Keeper's; the Head's others belong to a second office (hp_harem_duties_court_positions.txt). Only players have one: the AI's harems are abstracted.
 hp_harem_head_court_position = {
 	# Last: the court tab leaves it out (gui/00_hp_court_positions.gui), and the Harem window has it instead
 	sort_order = -1000
@@ -35,10 +35,19 @@ hp_harem_head_court_position = {
 	aptitude_level_breakpoints = { 20 40 60 80 }
 
 	# How good is this character in this position? root scope is the holder of the court position
-	# The terms are in hp_officer_task_values.txt
+	# Their authority in the harem, from 0 to 100, as in their second office (hp_harem_duties_court_positions.txt)
 	aptitude = {
-		value = 1
-		add = hp_harem_head_aptitude_value
+		value = 0
+		add = {
+			value = 50
+			if = {
+				limit = {
+					liege ?= { has_variable = hp_head_task_authority }
+				}
+				value = liege.var:hp_head_task_authority
+			}
+			desc = hp_duties_aptitude_authority
+		}
 	}
 
 	# Is this an available position for this court? (root is court owner)
@@ -78,10 +87,15 @@ hp_harem_head_court_position = {
 		}
 	}
 
-	# The cost of the lessons follows the Head's aptitude (hp_harem_education_cost_factor)
 	custom_employer_modifier_description = hp_harem_head_employer_desc
 
-	# The level they set waits for the next Head
+	# A new holder has no task yet
+	on_court_position_received = {
+		hidden_effect = {
+			scope:liege = { remove_variable = hp_beauty_search }
+		}
+	}
+	# The day after, whoever heads the harem now is found
 	on_court_position_invalidated = {
 		basic_invalidated_court_position_effect = yes
 		scope:liege = {

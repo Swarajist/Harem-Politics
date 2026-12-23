@@ -36,9 +36,8 @@ calyver_household.0002 = {
 	}
 }
 
-# Harem Politics: the day after a task of the Head's office ends, or its holder is lost. Finds who heads the harem now,
-# gives them the office (hp_harem_head_office_sync_effect), and settles what becomes of the education level
-# (hp_harem_education_check_effect).
+# Harem Politics: the day after the holder of the Head's office is lost. Finds who heads the harem now, and gives them the
+# office (hp_harem_head_office_sync_effect).
 calyver_household.0003 = {
 	type = character_event
 	hidden = yes
@@ -52,7 +51,6 @@ calyver_household.0003 = {
 		save_scope_as = harem_liege
 		calyver_harem_find_head_effect = yes
 		hp_officer_tasks_note_head_effect = yes
-		hp_harem_education_check_effect = yes
 		hp_duties_measure_effect = yes
 		hp_duties_refresh_effect = yes
 	}

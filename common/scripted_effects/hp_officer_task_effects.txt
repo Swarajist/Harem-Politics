@@ -2,9 +2,9 @@
 # They are court position tasks (hp_harem_duties_tasks.txt) of a second office each officer holds
 # (hp_harem_duties_court_positions.txt), chosen with the buttons beside their figures in the Harem window's banner. Nothing is
 # chosen for the player, and nothing is lost without one.
-#	hp_head_task: flag:peace, graces, children or workshops, while it is under way. Beside it the Head oversees the
-#		children's education, with the tasks of their office itself (hp_harem_education_effects.txt)
-#	hp_keeper_task: flag:guard, beauties, chambers or network
+#	hp_head_task: flag:peace, graces, children or workshops, while it is under way. Beside it the Head selects
+#		palace beauties, with the tasks of their office itself (hp_harem_head_office_effects.txt)
+#	hp_keeper_task: flag:guard, chambers or network
 #	hp_head_task_progress, hp_keeper_task_progress: the work done toward the task's next result
 #	hp_sent_jariyas (list): whom the ruler presented to others (hp_present_jariya_interaction), for the Whisper Network
 #	hp_head_task_authority, hp_keeper_task_authority: their authority in the harem, which the first effects go by
@@ -42,6 +42,7 @@ hp_officer_tasks_monthly_effect = {
 		limit = {
 			OR = {
 				var:hp_keeper_task ?= flag:ear
+				var:hp_keeper_task ?= flag:beauties
 				var:hp_keeper_task ?= flag:flatter
 				var:hp_keeper_task ?= flag:endow
 			}
@@ -49,7 +50,20 @@ hp_officer_tasks_monthly_effect = {
 		hp_duty_forget_effect = { OFFICE = keeper }
 	}
 	hp_duties_refresh_effect = yes
-	hp_harem_education_monthly_effect = yes
+	# Oversee Education, gone since 2026-12-23
+	if = {
+		limit = {
+			OR = {
+				has_variable = hp_harem_education
+				has_variable = hp_harem_education_task
+			}
+		}
+		remove_variable = hp_harem_education
+		remove_variable = hp_harem_education_task
+		remove_variable = hp_harem_education_head
+		remove_variable = hp_harem_education_pending
+		remove_variable = hp_harem_education_lock_months
+	}
 }
 
 # Scope: a ruler, after calyver_harem_find_head_effect. Notes who heads the harem, for the Head's tasks,
@@ -86,7 +100,7 @@ hp_duties_measure_effect = {
 
 # Scope: a ruler (not root). The second effects of the tasks under way: given at the level of Splendor each asks for, and
 # taken back without it. The others are looked up where they matter: Keep the Peace (hp_plot_start_chance_value), Oversee
-# Children (hp_harem_education_rank_5_effect, the Warden's aptitude), Select Palace Beauties and Whisper Network (below)
+# Children (hp_children_rank_5_effect, the Warden's aptitude) and Whisper Network (below)
 hp_duties_refresh_effect = {
 	hp_workshops_capital_effect = yes
 	hp_duty_second_modifier_effect = { OFFICE = head DUTY = workshops LEVEL = 5 MODIFIER = workshops }
@@ -222,7 +236,7 @@ hp_officer_tasks_clear_effect = {
 	remove_variable = hp_head_task_authority
 	remove_variable = hp_keeper_task_authority
 	remove_variable = hp_task_head
-	hp_harem_education_clear_effect = yes
+	hp_harem_head_office_clear_effect = yes
 }
 
 # Scope: a player ruler. A month of an officer's work toward the next result, which takes WORK. What waits is not stored up
@@ -507,63 +521,6 @@ hp_warden_lesson_effect = {
 					}
 				}
 			}
-		}
-	}
-}
-
-# Scope: a player ruler. A month of Select Palace Beauties: someone found is presented only when there is a place for them.
-# At Splendor 3 there are three to choose from
-hp_keeper_duty_beauties_work_effect = {
-	hp_duty_progress_effect = { OFFICE = keeper WORK = hp_task_beauties_work }
-	if = {
-		limit = {
-			var:hp_keeper_task_progress >= hp_task_beauties_work
-			allowed_more_concubines = yes
-			is_available = yes
-		}
-		remove_variable = hp_keeper_task_progress
-		if = {
-			limit = { hp_duty_second_trigger = { OFFICE = keeper DUTY = beauties LEVEL = 3 } }
-			trigger_event = hp_splendor.0003
-		}
-		else = { trigger_event = hp_splendor.0001 }
-	}
-}
-
-# Scope: a ruler, scope:bride = someone the Keeper found, from scope:concubine_location where there is one. She is given a
-# noble house: of whoever holds that land, else of a neighbor or a vassal. A Muslim's concubines are not of Muslim houses
-hp_beauty_noble_house_effect = {
-	save_temporary_scope_as = hp_beauty_liege
-	if = {
-		limit = {
-			scope:concubine_location.county.holder ?= {
-				hp_beauty_house_trigger = { LIEGE = scope:hp_beauty_liege }
-			}
-		}
-		scope:concubine_location.county.holder = { save_scope_as = hp_beauty_kinsman }
-	}
-	else_if = {
-		limit = {
-			any_neighboring_and_across_water_top_liege_realm_owner = {
-				hp_beauty_house_trigger = { LIEGE = scope:hp_beauty_liege }
-			}
-		}
-		random_neighboring_and_across_water_top_liege_realm_owner = {
-			limit = { hp_beauty_house_trigger = { LIEGE = scope:hp_beauty_liege } }
-			save_scope_as = hp_beauty_kinsman
-		}
-	}
-	else = {
-		random_vassal = {
-			limit = { hp_beauty_house_trigger = { LIEGE = scope:hp_beauty_liege } }
-			save_scope_as = hp_beauty_kinsman
-		}
-	}
-	if = {
-		limit = { exists = scope:hp_beauty_kinsman }
-		scope:bride = {
-			set_house = scope:hp_beauty_kinsman.house
-			set_culture = scope:hp_beauty_kinsman.culture
 		}
 	}
 }

@@ -61,17 +61,6 @@ hp_orphan_guardian_trigger = {
 	hp_orphan_guardian_value >= hp_orphan_guardian_least
 }
 
-# Root = a ruler. Their house can send someone to LIEGE's harem (hp_beauty_noble_house_effect)
-hp_beauty_house_trigger = {
-	exists = house
-	NOT = { this = $LIEGE$ }
-	NOT = { dynasty ?= $LIEGE$.dynasty }
-	trigger_if = {
-		limit = { $LIEGE$ = { religion = religion:islam_religion } }
-		NOT = { religion = religion:islam_religion }
-	}
-}
-
 # Root = a character. They have a secret KNOWER doesn't know (Whisper Network)
 hp_network_secret_trigger = {
 	is_alive = yes

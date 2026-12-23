@@ -1,0 +1,19 @@
+﻿## Harem Politics: the office of the Head of the Harem (hp_harem_head_office_effects.txt) ##
+
+# Scope: a ruler. Their Head of the Harem holds an office: a player whose harem has Splendor, with the favor system on
+hp_harem_head_office_kept_trigger = {
+	is_ai = no
+	NOT = { has_game_rule = consort_favor_off }
+	hp_splendor_applies_trigger = yes
+}
+
+# Root = a ruler. Their house can send someone to LIEGE's harem (hp_beauty_noble_house_effect)
+hp_beauty_house_trigger = {
+	exists = house
+	NOT = { this = $LIEGE$ }
+	NOT = { dynasty ?= $LIEGE$.dynasty }
+	trigger_if = {
+		limit = { $LIEGE$ = { religion = religion:islam_religion } }
+		NOT = { religion = religion:islam_religion }
+	}
+}

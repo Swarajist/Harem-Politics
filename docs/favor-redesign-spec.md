@@ -416,7 +416,7 @@ Replaced every birthday; everything ends at 16.
 | Source | Success chance |
 |---|---|
 | Care level | Table above |
-| Education spending (Oversee Education, section 22k; household spending until 2026-12-22) | None 0, Low +3%, Medium +6%, High +10%, Lavish +14% |
+| Oversee Children (the Head's task, section 22k), by authority | +3% to +12%, +6% at 40 authority |
 | Learning mother | Vanilla's Learning term counted twice (+0.4% per point) |
 | Diplomacy helpers | +3% each when a helper's skill in the focus beats hers, up to 3 helpers |
 | Tutored / Tutors Dismissed | +10% / −10% (section 13) |
@@ -424,16 +424,8 @@ Replaced every birthday; everything ends at 16.
 Implementation: add a modifier term to vanilla's success roll (`education_point_acquisition_support_effect`), or roll
 our own extra +2 with the computed chance on the birthday. *(Pick whichever overrides less.)*
 
-**Yearly skill gain from education spending** (separate from education): a chance of +1 in the focus skill each year from 6
-to 15.
-
-| Spending | Yearly chance | About by 16 |
-|---|---|---|
-| None | 0% | +0 |
-| Low | 10% | +1 |
-| Medium | 20% | +2 |
-| High | 30% | +3 |
-| Lavish | 40% | +4 |
+**Yearly skill gain from Oversee Children** (separate from education; education spending until 2026-12-23): a chance of +1 in the
+focus skill each year from 6 to 15, 10% to 40% by the Head's authority, 20% at 40.
 
 For scale, each education rank gives +2 in its skill.
 
@@ -687,7 +679,7 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 
 - `calyver_harem_spending_level` may return 0–4; script checks use `>=`/`=` so 4 needs no new branches beyond these tables.
 - The task: hp_harem_keeper_task_spending_lavish.
-- What it did for the children's education moved to Oversee Education (section 22k).
+- What it did for the children's education moved to Oversee Education, and from there to the Head's Oversee Children (section 22k).
 
 ---
 
@@ -1020,17 +1012,17 @@ After a design review. Principle: the game never forces the player to work the s
 
 | Level | Gives | Opens |
 |---|---|---|
-| 0 Squalid | - | Oversee Education; Household Spending |
+| 0 Squalid | - | Select Palace Beauties; Household Spending |
 | 1 Meagre | spouse and close family opinion +5 | - |
 | 2 Modest | stress loss +10% | second effect of Keep the Peace, Guard the Household |
-| 3 Respectable | courtier opinion +5 | second effect of Cultivate Graces, Select Palace Beauties; first of Run the Palace Workshops; Harem Fête |
+| 3 Respectable | courtier opinion +5 | second effect of Cultivate Graces; first of Run the Palace Workshops; Harem Fête |
 | 4 Graceful | independent ruler opinion +5 | second effect of Oversee Children, Order the Chambers; Warden of the Children; Present a Jariya |
-| 5 Opulent | dynasty prestige +0.15 a month | second effect of Run the Palace Workshops, Whisper Network; Lavish spending; Lavish education |
+| 5 Opulent | dynasty prestige +0.15 a month | second effect of Run the Palace Workshops, Whisper Network; Lavish spending; Palace Beauties: Paragons |
 | 6 Resplendent | prestige gain +5% | Master of Entertainments |
 | 7 Legendary | dynasty prestige +0.15 more, same-faith opinion +5 | Harem Masterpiece |
 
-- **Officers' tasks** (hp_harem_duties_tasks.txt): one active each for the Head and the Keeper, beside the spending each
-  oversees (education, the household). They are court position tasks with vanilla's buttons. An office can
+- **Officers' tasks** (hp_harem_duties_tasks.txt): one active each for the Head and the Keeper, beside the tasks of
+  their offices themselves (Select Palace Beauties, household spending). They are court position tasks with vanilla's buttons. An office can
   only work at one task at a time, so each officer also holds a hidden second office for these
   (hp_harem_duties_court_positions.txt, kept in step by hp_duties_sync_effect; the court tab leaves it out).
   - All eight can be chosen from the start. Each has two effects: the first by the officer's authority in the harem (which
@@ -1042,27 +1034,26 @@ After a design review. Principle: the game never forces the player to work the s
 |---|---|---|
 | Keep the Peace (Head) | every 12 months a rivalry between consorts ends, or two become friends; the harem's events go better | 2: consorts half as likely to start plots |
 | Cultivate Graces (Head) | every 6 months a consort learns Harem Graces, then +1 diplomacy or learning (up to 15) | 3: +0.15 prestige a month for each consort with Graces, up to 10 |
-| Oversee Children (Head), 0.25 gold a child | 30% each birthday that care moves a step nearer to Ordinary; 50% a year that an orphan is found a guardian | 4: half of those at education rank 4 reach 5; the Warden's aptitude +20 |
+| Oversee Children (Head), 0.25 gold a child | 30% each birthday that care moves a step nearer to Ordinary; 50% a year that an orphan is found a guardian; education success +6%; 20% each birthday from 6 of +1 in their skill | 4: half of those at education rank 4 reach 5; the Warden's aptitude +20 |
 | Run the Palace Workshops (Head; replaced Instill Grace) | capital prosperity growth +0.1 a month, for 0.04 prestige x the domain limit squared (without the holding it adds) | 3: urban taxes +20% and popular opinion baseline +8 in the capital county, by authority too (hp_workshops_capital_effect); 5: domain limit +1 |
 | Guard the Household (Keeper) | hostile schemes against you: -5 success, -5 secrecy | 2: consorts and children at court guarded too |
-| Select Palace Beauties (Keeper) | someone new every 12 months | 3: three to choose from, for looks, lineage and wits (hp_splendor.0003) |
 | Order the Chambers (Keeper) | consorts' claims move 20% of the way to their average (hp_favor_even_claims_effect); fewer events of neglect | 4: fertility +10% |
 | Whisper Network (Keeper), 1 gold | every 12 months a secret from court, vassals or their courts | 5: also from foreign courts where kin or a presented jariya live |
 
   - The Head has the harem's people, the Keeper its doors. Oversee Children and Order the Chambers are on opposite sides so
     that both can be under way. The harem's events ask hp_duty_going_trigger beside the Grand Consort's tasks (91 places).
-  - The Head at Oversee Children has +3 diplomacy and +25% stress gain.
+  - The Head at Oversee Children has +3 diplomacy, +25% stress gain and -10% fertility.
+  - The Keeper has three for now; the place at Splendor 3 is open.
   - A new Head or Keeper starts without a task.
-- **The Head's office** (hp_harem_head_court_position, hp_harem_education_*): a court position that goes with the seat.
+- **The Head's office** (hp_harem_head_court_position, hp_harem_head_office_*): a court position that goes with the seat.
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
-- **Oversee Education** (hp_harem_head_task_education_*): the office's five tasks, in place of Teach the Children. They
-  set what is spent on the lessons of the children aged 5 to 15, the ruler's own and the household's:
-  - It does what household spending did for education (section 12): success +3/6/10/14%, yearly skill 10/20/30/40%.
-  - Lavish needs Splendor level 5 to start, and stays if Splendor falls. Of the ruler's own children who come of age at
-    their court at education rank 4, half reach rank 5.
-  - Cost a month: 0.15 gold a child at Low, then x2, x4, x8; x1.2 to x0.8 by the Head's aptitude (learning and
-    diplomacy).
-  - None until the player chooses. A change holds for a year. The level outlasts the Head who set it.
+- **Select Palace Beauties** (hp_harem_head_task_beauties_*, hp_splendor.0001; in place of Oversee Education): the office's five
+  tasks, one for each kind to look for. None is better than another; they differ in whom they bring.
+  - Each month someone may be found: on average once in 36 months, down to 12, by the Head's authority. Never certain.
+  - Anyone (nothing asked), Looks, Lineage (hp_beauty_noble_house_effect) and Wits: 50% that they have it. Paragons, from
+    Splendor 5: 35% for each of the three. Chosen before, it stays if Splendor falls.
+  - Cost a month: 1 prestige, and 0.2 for each consort. Nothing while no more concubines can be taken.
+  - The office's aptitude is the Head's authority, as in the second office.
 - **The harem's offices** (Head of the Harem, Harem Keeper) are left out of the court tab, and are seen to in the Harem
   window alone: click the empty seat to appoint a Keeper, hover over the Keeper to replace or dismiss them. The Head's office
   still goes with the seat. gui/00_hp_court_positions.gui redefines vanilla's vbox_court_positions for it (a grid
@@ -1105,7 +1096,8 @@ hp_harem_duty_tooltip (gui/harem_window.gui) shows it, so that the game's own li
 - By authority: `Name: icon +least to icon +most (based on Authority) (now +this)`, the last part weak.
 - By level of Splendor: `Name: icon +this`, and until then in weak red `(requires Splendor level N)` ($HP_DUTY_NEEDS_N$).
 - By authority without numbers: a sentence, then in weak text `(Effect increases with Authority)` ($HP_DUTY_GROWS$).
-- Side effects in words come last; then the cost a month, then the flavor.
+- Side effects in words come last. What the task does to the officer is a section of its own, "Effect on" the office, a line to a
+  modifier and no bullets, as vanilla's. Then the cost a month, then the flavor.
 - on_start has hidden effects only. The numbers are written out in the text: change both together.
 
 ## 23. Implementation notes

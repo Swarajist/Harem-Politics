@@ -80,16 +80,6 @@ hp_care_bar_middle_value = {
 	}
 }
 
-# Root = a harem child, scope:hp_care_liege set. What is spent on the child's education: the level the Head of
-# a player's harem oversees (Oversee Education), none for an AI harem (it has no money)
-hp_care_education_value = {
-	value = 0
-	if = {
-		limit = { scope:hp_care_liege = { is_ai = no } }
-		value = scope:hp_care_liege.hp_harem_education_level
-	}
-}
-
 # Root = a mother. She counts as a martial mother when Martial is her best skill (a tie with another skill still
 # counts) and at least 8.
 hp_child_martial_mother_value = {
@@ -239,22 +229,15 @@ hp_child_edu_chance_value = {
 			add = 15
 		}
 	}
-	# Oversee Education
+	# The Head's Oversee Children
 	if = {
-		limit = { hp_care_education_value >= 4 }
-		add = 14
-	}
-	else_if = {
-		limit = { hp_care_education_value = 3 }
-		add = 10
-	}
-	else_if = {
-		limit = { hp_care_education_value = 2 }
-		add = 6
-	}
-	else_if = {
-		limit = { hp_care_education_value = 1 }
-		add = 3
+		limit = {
+			scope:hp_care_liege = {
+				is_ai = no
+				hp_duty_going_trigger = { OFFICE = head DUTY = children APTITUDE = 0 }
+			}
+		}
+		add = scope:hp_care_liege.hp_task_children_success
 	}
 	# Her helpers, 3% each
 	add = {
@@ -311,20 +294,13 @@ hp_child_edu_failure_weight_value = {
 hp_child_skill_gain_chance_value = {
 	value = 0
 	if = {
-		limit = { hp_care_education_value >= 4 }
-		value = 40
-	}
-	else_if = {
-		limit = { hp_care_education_value = 3 }
-		value = 30
-	}
-	else_if = {
-		limit = { hp_care_education_value = 2 }
-		value = 20
-	}
-	else_if = {
-		limit = { hp_care_education_value = 1 }
-		value = 10
+		limit = {
+			scope:hp_care_liege = {
+				is_ai = no
+				hp_duty_going_trigger = { OFFICE = head DUTY = children APTITUDE = 0 }
+			}
+		}
+		value = scope:hp_care_liege.hp_task_children_skill_chance
 	}
 }
 

@@ -1,0 +1,274 @@
+﻿## Harem Politics: the office of the Head of the Harem (spec section 22k) ##
+# The office goes with the seat. Its tasks are Select Palace Beauties, one for each kind to look for (hp_harem_head_tasks.txt).
+#	hp_beauty_search: flag:any, looks, lineage, wits or paragon, while one is under way
+
+# Scope: a ruler, once var:hp_task_head is up to date (not root: the Harem window refreshes the Head without one).
+# Whoever heads the harem holds the office, if they can
+hp_harem_head_office_sync_effect = {
+	save_temporary_scope_as = hp_office_ruler
+	# One who no longer heads the harem gives it up, without hard feelings
+	random_court_position_holder = {
+		type = hp_harem_head_court_position
+		limit = {
+			OR = {
+				NOT = { scope:hp_office_ruler.var:hp_task_head ?= this }
+				scope:hp_office_ruler = { hp_harem_head_office_kept_trigger = no }
+			}
+		}
+		save_temporary_scope_as = hp_office_old_head
+		scope:hp_office_ruler = {
+			revoke_court_position = {
+				recipient = scope:hp_office_old_head
+				court_position = hp_harem_head_court_position
+			}
+		}
+	}
+	if = {
+		limit = {
+			hp_harem_head_office_kept_trigger = yes
+			NOT = { employs_court_position = hp_harem_head_court_position }
+			exists = var:hp_task_head
+			var:hp_task_head = {
+				is_alive = yes
+				base_court_position_validity_trigger = { EMPLOYER = scope:hp_office_ruler }
+			}
+		}
+		var:hp_task_head = { save_temporary_scope_as = hp_office_new_head }
+		appoint_court_position = {
+			recipient = scope:hp_office_new_head
+			court_position = hp_harem_head_court_position
+		}
+	}
+	# A new Head starts without a task (on_court_position_received); without a Head there is none
+	if = {
+		limit = {
+			has_variable = hp_beauty_search
+			NOT = { employs_court_position = hp_harem_head_court_position }
+		}
+		remove_variable = hp_beauty_search
+	}
+	hp_duties_sync_effect = { OFFICE = head }
+}
+
+# Root = a ruler who no longer keeps a measured harem (hp_officer_tasks_clear_effect), once var:hp_task_head is gone: the
+# office is given up with it
+hp_harem_head_office_clear_effect = {
+	hp_harem_head_office_sync_effect = yes
+	remove_variable = hp_beauty_search
+}
+
+# Scope: a player ruler. A month of Select Palace Beauties: someone may be found, if there is a place for them
+hp_beauty_search_effect = {
+	if = {
+		limit = {
+			allowed_more_concubines = yes
+			is_available = yes
+		}
+		random = {
+			chance = hp_task_beauties_chance
+			trigger_event = hp_splendor.0001
+		}
+	}
+}
+
+# Root = a player ruler, scope:bride = whom the Head found (hp_splendor.0001). What was looked for is there only by chance.
+# hp_beauty_has_looks, _lineage and _wits are saved for the event's text
+hp_beauty_qualities_effect = {
+	if = {
+		limit = { var:hp_beauty_search ?= flag:looks }
+		random = {
+			chance = hp_task_beauties_quality_chance
+			hp_beauty_looks_effect = yes
+		}
+	}
+	else_if = {
+		limit = { var:hp_beauty_search ?= flag:lineage }
+		random = {
+			chance = hp_task_beauties_quality_chance
+			hp_beauty_noble_house_effect = yes
+		}
+	}
+	else_if = {
+		limit = { var:hp_beauty_search ?= flag:wits }
+		random = {
+			chance = hp_task_beauties_quality_chance
+			hp_beauty_wits_effect = yes
+		}
+	}
+	else_if = {
+		limit = { var:hp_beauty_search ?= flag:paragon }
+		random = {
+			chance = hp_task_beauties_paragon_chance
+			hp_beauty_looks_effect = yes
+		}
+		random = {
+			chance = hp_task_beauties_paragon_chance
+			hp_beauty_noble_house_effect = yes
+		}
+		random = {
+			chance = hp_task_beauties_paragon_chance
+			hp_beauty_wits_effect = yes
+		}
+	}
+}
+# Root = a player ruler, scope:bride. A lesser or an unhappy trait of the kind gives way
+hp_beauty_looks_effect = {
+	scope:bride = {
+		hp_beauty_trait_effect = { KIND = beauty }
+	}
+	save_scope_value_as = {
+		name = hp_beauty_has_looks
+		value = yes
+	}
+}
+hp_beauty_wits_effect = {
+	scope:bride = {
+		hp_beauty_trait_effect = { KIND = intellect }
+	}
+	save_scope_value_as = {
+		name = hp_beauty_has_wits
+		value = yes
+	}
+}
+hp_beauty_trait_effect = {
+	if = {
+		limit = {
+			NOR = {
+				has_trait = $KIND$_good_2
+				has_trait = $KIND$_good_3
+			}
+		}
+		if = {
+			limit = { has_trait = $KIND$_good_1 }
+			remove_trait = $KIND$_good_1
+		}
+		else_if = {
+			limit = { has_trait = $KIND$_bad_1 }
+			remove_trait = $KIND$_bad_1
+		}
+		else_if = {
+			limit = { has_trait = $KIND$_bad_2 }
+			remove_trait = $KIND$_bad_2
+		}
+		else_if = {
+			limit = { has_trait = $KIND$_bad_3 }
+			remove_trait = $KIND$_bad_3
+		}
+		add_trait = $KIND$_good_2
+	}
+}
+
+# Root = a player ruler, scope:bride, from scope:concubine_location where there is one. They are given a
+# noble house: of whoever holds that land, else of a neighbor or a vassal. A Muslim's concubines are not of Muslim houses
+hp_beauty_noble_house_effect = {
+	save_temporary_scope_as = hp_beauty_liege
+	if = {
+		limit = {
+			scope:concubine_location.county.holder ?= {
+				hp_beauty_house_trigger = { LIEGE = scope:hp_beauty_liege }
+			}
+		}
+		scope:concubine_location.county.holder = { save_scope_as = hp_beauty_kinsman }
+	}
+	else_if = {
+		limit = {
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				hp_beauty_house_trigger = { LIEGE = scope:hp_beauty_liege }
+			}
+		}
+		random_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = { hp_beauty_house_trigger = { LIEGE = scope:hp_beauty_liege } }
+			save_scope_as = hp_beauty_kinsman
+		}
+	}
+	else = {
+		random_vassal = {
+			limit = { hp_beauty_house_trigger = { LIEGE = scope:hp_beauty_liege } }
+			save_scope_as = hp_beauty_kinsman
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_beauty_kinsman }
+		scope:bride = {
+			set_house = scope:hp_beauty_kinsman.house
+			set_culture = scope:hp_beauty_kinsman.culture
+		}
+	}
+}
+
+# Root = a child coming of age, with their new education trait (post_education_bonuses_effect). Under the Head's Oversee
+# Children at Splendor 4, any child the household kept may reach rank 5 from rank 4
+hp_children_rank_5_effect = {
+	if = {
+		limit = {
+			has_variable = hp_edu_chance
+			court_owner ?= {
+				is_ai = no
+				hp_duty_second_trigger = { OFFICE = head DUTY = children LEVEL = 4 }
+			}
+		}
+		random = {
+			chance = hp_task_children_rank_5_chance
+			if = {
+				limit = {
+					has_trait_rank = {
+						trait = education_diplomacy
+						rank = 4
+					}
+				}
+				set_trait_rank = {
+					trait = education_diplomacy
+					rank = 5
+				}
+			}
+			else_if = {
+				limit = {
+					has_trait_rank = {
+						trait = education_martial
+						rank = 4
+					}
+				}
+				set_trait_rank = {
+					trait = education_martial
+					rank = 5
+				}
+			}
+			else_if = {
+				limit = {
+					has_trait_rank = {
+						trait = education_stewardship
+						rank = 4
+					}
+				}
+				set_trait_rank = {
+					trait = education_stewardship
+					rank = 5
+				}
+			}
+			else_if = {
+				limit = {
+					has_trait_rank = {
+						trait = education_intrigue
+						rank = 4
+					}
+				}
+				set_trait_rank = {
+					trait = education_intrigue
+					rank = 5
+				}
+			}
+			else_if = {
+				limit = {
+					has_trait_rank = {
+						trait = education_learning
+						rank = 4
+					}
+				}
+				set_trait_rank = {
+					trait = education_learning
+					rank = 5
+				}
+			}
+		}
+	}
+}
