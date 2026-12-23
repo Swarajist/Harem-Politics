@@ -1,0 +1,65 @@
+﻿## Harem Politics: supporting the Head of the Harem or the Harem Keeper (spec section 22l) ##
+# The buttons at the ends of the authority bar in the Harem window. An office works at one task at a time, so starting one ends the
+# other. The window takes the first for the Head's button and the second for the Keeper's: keep their order
+
+hp_harem_support_head_task = {
+	court_position_types = { hp_harem_support_court_position }
+
+	cost = {
+		round = no
+		prestige = {
+			value = 0
+			add = {
+				value = hp_auth_support_cost
+				desc = hp_harem_support_head_task
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	on_start = {
+		hidden_effect = {
+			scope:liege = { calyver_harem_authority_support_start_effect = { SIDE = head } }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			scope:liege = { calyver_harem_authority_support_task_end_effect = { SIDE = head } }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_support_keeper_task = {
+	court_position_types = { hp_harem_support_court_position }
+
+	cost = {
+		round = no
+		prestige = {
+			value = 0
+			add = {
+				value = hp_auth_support_cost
+				desc = hp_harem_support_keeper_task
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	on_start = {
+		hidden_effect = {
+			scope:liege = { calyver_harem_authority_support_start_effect = { SIDE = keeper } }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			scope:liege = { calyver_harem_authority_support_task_end_effect = { SIDE = keeper } }
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

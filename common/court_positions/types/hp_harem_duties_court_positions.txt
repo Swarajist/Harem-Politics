@@ -154,3 +154,69 @@ hp_harem_keeper_duties_court_position = {
 		value = 0
 	}
 }
+
+## A third office of the Keeper's, for the ruler's support of the Head or of the Keeper (hp_harem_support_tasks.txt): the
+# buttons at the ends of the authority bar. Held while both seats are filled (calyver_harem_authority_support_office_effect)
+hp_harem_support_court_position = {
+	sort_order = -1000
+	max_available_positions = 1
+	minimum_rank = duchy
+	skill = stewardship
+
+	court_position_asset = {
+		animation = survey
+		background = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	}
+
+	opinion = {
+		value = 0
+	}
+
+	aptitude = {
+		value = 50
+	}
+
+	is_shown = {
+		hp_harem_keeper_seat_trigger = yes
+		highest_held_title_tier >= tier_duchy
+	}
+
+	valid_position = {
+		hp_harem_keeper_seat_trigger = yes
+		highest_held_title_tier >= tier_duchy
+	}
+
+	is_shown_character = {
+		scope:employee = { has_court_position = hp_harem_keeper_court_position }
+	}
+
+	valid_character = {
+		scope:employee = {
+			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			custom_tooltip = {
+				text = hp_harem_keeper_duties_holder_tt
+				has_court_position = hp_harem_keeper_court_position
+			}
+		}
+	}
+
+	revoke_cost = {
+		prestige = {
+			value = 0
+		}
+	}
+
+	# A new holder starts without a task: what was left of the last one's ends
+	on_court_position_received = {
+		hidden_effect = {
+			scope:liege = { calyver_harem_authority_support_stop_effect = yes }
+		}
+	}
+
+	ai_position_score = {
+		value = -1000
+	}
+	ai_candidate_score = {
+		value = 0
+	}
+}

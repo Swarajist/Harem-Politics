@@ -1136,17 +1136,19 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Standing**, four parts of up to 25 each. Head: place in the family, favor (kin: the ruler's opinion), children by the ruler and the heir
   (kin: age and dynasty's renown), diplomacy and intrigue. Keeper: aptitude, the ruler's opinion, years of service, household spending.
 - **Backing** (`calyver_harem_authority_backing_effect`, `hp_auth_backing`): each consort, household kinsman and child backs the officer
-  they like better, by the difference of their two opinions: none within 10, all of it at 60. Someone at -50 or less toward both backs neither,
+  they like better. Someone at -50 or less toward both backs neither,
   unless only one is their rival. Weight: the ruler's mother or grandmother and a Beloved consort 3, Favored 2, other adults 1, children 0.5 and
   together a fifth of the harem at most; under ten, none. A friend, family or a rival of the other counts in full, someone who merely likes
-  one better for a third: otherwise traits alone (sins and virtues) decide a large harem. Worth 30 x (Head's - Keeper's) / (both + 4): only those who take a side count, so that a friend is worth
-  as much in a large harem as in a small one. Counted monthly, when a seat changes hands, after a quarrel, and on opening the window if older
-  than five days; never while it draws.
-- **The balance** starts even and adds backing (30 at most), a fifth of the difference in standing (20 at most), support and rulings; the
+  one better for a third, however much they do (none within 10). Each full supporter one side has more than the other is worth 2, without a
+  limit. Counted monthly, when a seat changes hands, after a quarrel, and on opening the window if older than five days; never while it draws.
+- **The balance** starts even and adds backing, a fifth of the difference in standing (20 at most), support and rulings; the
   share moves toward it by up to 2 points a month, never leaving a side less than 5.
 - **Overbearing:** from 75, each month one in ten of the adults who back neither likes that side 15 less, fading over three years.
-- **Support** (`hp_auth_support`): the buttons at the ends of the bar switch it on and off. 10 for that side, at once and in the balance (back
-  when it ends), -1 prestige a month, opinion +10 of the one and -10 of the other, for as long as it is on. No cooldown.
+- **Support** (`hp_auth_support`): the buttons at the ends of the bar, lit in the side's color while on, are two court position tasks
+  (`hp_harem_support_head_task`, `hp_harem_support_keeper_task`) of a third hidden office the Keeper holds while both seats are filled
+  (`hp_harem_support_court_position`). The game takes the prestige (1 a month) and shows it at once, and only one of the two can be on. 10 for
+  that side, at once and in the balance (back when it ends), opinion +10 of the one and -10 of the other. No cooldown. It ends when either
+  seat empties or the Keeper changes.
 - **Rulings** (`hp_auth_rulings`): 4 moves at once, and the balance as far, gone in three years, 12 at most either way. Left to them, one side
   wins 3: evens, and 2.5% more for each point that backing and standing give it (10 to 90%).
 - **Whom a quarrel is about** (`scope:hp_third`; not in the Rising Star): an adult who backs neither. +25 toward the winner and -20 toward the loser,
@@ -1168,11 +1170,12 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 
 - **Tooltips:** short tables, a name and a number. The bar: who holds what, and where it is heading. The Head's and the Keeper's names (blue,
   underlined): the base, backing, standing, support and recent quarrels, which add up to where they are heading, and the portraits of their six
-  staunchest backers with their tie or how much better they like them. "X more" and "X undecided" list the others, and every person shows both opinions and what makes them. Whatever can be hovered is underlined. The numbers are for building it; later more abstract.
+  staunchest backers with their tie or how much better they like them. "X more" and "X undecided" list the others. A name shows the character; the tie or the number beside it shows both opinions and what makes them (not for the undecided). Whatever can be hovered is underlined. The numbers are for building it; later more abstract.
 - **As before:** 50 can't be married off, 75 takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
 - **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, plum for the favorites, and no text on it.
-- **Next:** events with a third person; who leads shapes the harem.
+- **The quarrels' texts** are plain and short: what happened, what each says, who was caught in it. Changes of authority carry its icon.
+- **Next:** events with a third person; who leads shapes the harem. No new interaction for this.
 - **Ideas not built:** the favorites as a third party; steadier kin and livelier consort Heads; the patron's
   boost by authority.
 

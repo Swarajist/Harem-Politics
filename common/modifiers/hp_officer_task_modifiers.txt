@@ -27,7 +27,7 @@ hp_duty_guard_modifier = {
 	}
 }
 
-# Supporting the Head or the Keeper against the other (calyver_harem_authority_support_effect)
+# Not given any more: what supporting a side cost before it was a court position task. Kept for the saves that have it
 hp_auth_support_modifier = {
 	icon = prestige_negative
 	monthly_prestige = -1

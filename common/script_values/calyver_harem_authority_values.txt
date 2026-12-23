@@ -57,8 +57,8 @@ hp_auth_point = {
 
 ### The harem's backing ###
 # Each member of the harem backs whom of the two they like better (calyver_harem_authority_backing_effect, which keeps it in
-# variables: a count at most every five days, and never while the window draws). The side with more behind it has up to 30
-# more in the balance.
+# variables: a count at most every five days, and never while the window draws). Friends, family and the rivals of the other
+# support them in full, others in part, and each one more tells: there is no limit.
 # Scope: a member, scope:hp_auth_liege, scope:hp_auth_head_now and scope:hp_auth_keeper_now = the ruler, the Head and the Keeper
 
 # How much better they like the Head than the Keeper
@@ -69,19 +69,20 @@ hp_auth_member_gap = {
 # Within 10 of each other they back neither
 hp_auth_member_gap_least = 10
 hp_auth_member_gap_least_negative = -10
-# From 1, wholly the Head's, to -1, wholly the Keeper's: all of it at a difference of 60, as much as a friendship is worth. Only a friend,
-# family or a rival of the other goes so far; someone who merely likes one better goes a third of the way
+# Whom they back, and how much: 1 the Head's in full, -1 the Keeper's. A friend, family or a rival of the other supports them in
+# full, someone who merely likes one better a third as much
 hp_auth_member_lean = {
 	value = 0
 	if = {
 		limit = { calyver_harem_authority_takes_side_trigger = yes }
-		add = hp_auth_member_gap
-		divide = 60
-		min = -1
-		max = 1
+		value = 1
 		if = {
 			limit = { calyver_harem_authority_tied_trigger = no }
 			divide = 3
+		}
+		if = {
+			limit = { hp_auth_member_gap < 0 }
+			multiply = -1
 		}
 	}
 }
@@ -116,10 +117,16 @@ hp_auth_member_weight = {
 		value = 2
 	}
 }
-# var:hp_auth_lean from the Keeper's side (to sort by)
-hp_auth_member_lean_keeper = {
+# To sort a side's backers by: how much they support it, and among equals how much better they like it
+hp_auth_member_rank_head = {
 	value = var:hp_auth_lean
-	multiply = -1
+	multiply = 1000
+	add = var:hp_auth_gap
+}
+hp_auth_member_rank_keeper = {
+	value = var:hp_auth_lean
+	multiply = -1000
+	add = var:hp_auth_gap
 }
 # Scope: the ruler. All children together never weigh more than a fifth of the harem: what is left of each one's word
 hp_auth_children_scale = {
@@ -132,18 +139,13 @@ hp_auth_children_scale = {
 		max = 1
 	}
 }
-# What the harem's backing is worth to the Head (the Keeper, below 0): 30 at most. Only those who take a side count, so that
-# one friend is worth as much in a harem of sixty as in one of six; the 4 keep a first friend from deciding it all
-hp_auth_backing_most = 30
+# What the harem's backing is worth to the Head (the Keeper, below 0): 2 for each full supporter one has more than the other
+# (4 for a Favored consort, 6 for a Beloved one or the ruler's mother)
+hp_auth_backing_each = 2
 hp_auth_backing_count = {
 	value = var:hp_auth_behind_head
 	subtract = var:hp_auth_behind_keeper
-	multiply = hp_auth_backing_most
-	divide = {
-		value = 4
-		add = var:hp_auth_behind_head
-		add = var:hp_auth_behind_keeper
-	}
+	multiply = hp_auth_backing_each
 }
 # As last counted, for each side
 hp_auth_backing_head = {
@@ -460,6 +462,8 @@ hp_auth_keeper_standing = {
 ### The ruler's part ###
 # Whom they support (var:hp_auth_support, flag:head or flag:keeper, until they change it): the balance leans 10 that way
 hp_auth_support_shift = 10
+# Prestige a month
+hp_auth_support_cost = 1
 hp_auth_support_head = {
 	value = 0
 	if = {

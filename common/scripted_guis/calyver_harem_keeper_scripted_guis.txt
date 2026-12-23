@@ -41,44 +41,17 @@ hp_harem_authority_shown = {
 	is_shown = { calyver_harem_authority_active_trigger = yes }
 }
 
-# Support the Head of the Harem, or stop: the Harem window's button beside the bar
-hp_harem_back_head = {
+# There are two sides to support: the Harem window's buttons beside the bar work (hp_harem_support_tasks.txt)
+hp_harem_support_ready = {
 	scope = character
-	is_shown = { calyver_harem_authority_active_trigger = yes }
-	is_valid = {
-		custom_tooltip = {
-			text = hp_auth_back_needs_both_tt
-			OR = {
-				calyver_harem_authority_flashpoint_trigger = yes
-				var:hp_auth_support ?= flag:head
-			}
-		}
-	}
-	effect = {
-		calyver_harem_authority_support_toggle_effect = { SIDE = head }
+	is_shown = {
+		calyver_harem_authority_flashpoint_trigger = yes
+		employs_court_position = hp_harem_support_court_position
 	}
 }
 hp_harem_supports_head = {
 	scope = character
 	is_shown = { var:hp_auth_support ?= flag:head }
-}
-
-# Support the Harem Keeper, or stop: the Harem window's button beside the bar
-hp_harem_back_keeper = {
-	scope = character
-	is_shown = { calyver_harem_authority_active_trigger = yes }
-	is_valid = {
-		custom_tooltip = {
-			text = hp_auth_back_needs_both_tt
-			OR = {
-				calyver_harem_authority_flashpoint_trigger = yes
-				var:hp_auth_support ?= flag:keeper
-			}
-		}
-	}
-	effect = {
-		calyver_harem_authority_support_toggle_effect = { SIDE = keeper }
-	}
 }
 hp_harem_supports_keeper = {
 	scope = character

@@ -20,7 +20,7 @@ calyver_harem_authority.0001 = {
 
 	immediate = {
 		random_list = {
-			# The Head away: the Keeper holds her seal
+			# The Head away: the Keeper gives the orders
 			100 = {
 				trigger = { has_variable = hp_auth_head_away }
 				trigger_event = calyver_harem_authority.1005
@@ -98,21 +98,21 @@ calyver_harem_authority.1001 = {
 		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
-	option = { # The Head's household is not to be stinted
+	option = { # Give the Head's allowance back
 		name = calyver_harem_authority.1001.a
 		calyver_harem_authority_side_effect = {
 			SIDE = head
 			OTHER = keeper
 		}
 	}
-	option = { # The purse is the Keeper's to keep
+	option = { # The Keeper handles the money
 		name = calyver_harem_authority.1001.b
 		calyver_harem_authority_side_effect = {
 			SIDE = keeper
 			OTHER = head
 		}
 	}
-	option = { # Make up the difference from your own purse
+	option = { # Pay the difference yourself
 		name = calyver_harem_authority.1001.c
 		calyver_harem_authority_split_effect = yes
 	}
@@ -153,21 +153,21 @@ calyver_harem_authority.1002 = {
 		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
-	option = { # The Head knows the harem's hearts
+	option = { # The Head decides who comes
 		name = calyver_harem_authority.1002.a
 		calyver_harem_authority_side_effect = {
 			SIDE = head
 			OTHER = keeper
 		}
 	}
-	option = { # The Keeper keeps the calendar
+	option = { # The Keeper draws up the list
 		name = calyver_harem_authority.1002.b
 		calyver_harem_authority_side_effect = {
 			SIDE = keeper
 			OTHER = head
 		}
 	}
-	option = { # The Head proposes, the Keeper arranges
+	option = { # The Head picks the names, the Keeper the days
 		name = calyver_harem_authority.1002.c
 		calyver_harem_authority_split_effect = yes
 	}
@@ -273,7 +273,7 @@ calyver_harem_authority.1004 = {
 		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
-	option = { # The harem has its ways, and he will learn them
+	option = { # The Keeper should listen to the Head
 		name = calyver_harem_authority.1004.a
 		calyver_harem_authority_side_effect = {
 			SIDE = head
@@ -297,7 +297,7 @@ calyver_harem_authority.1004 = {
 	}
 }
 
-### Holding the Seal: the Head away, the Keeper rules the harem in her name ###
+### In the Head's Name: the Head ill, wounded or away, and the Keeper gives the orders ###
 calyver_harem_authority.1005 = {
 	type = character_event
 	title = calyver_harem_authority.1005.t
@@ -331,14 +331,14 @@ calyver_harem_authority.1005 = {
 		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
-	option = { # Her women keep her place until she returns
+	option = { # Nothing changes until the Head is back
 		name = calyver_harem_authority.1005.a
 		calyver_harem_authority_side_effect = {
 			SIDE = head
 			OTHER = keeper
 		}
 	}
-	option = { # Someone must hold the seal
+	option = { # Someone has to be in charge
 		name = calyver_harem_authority.1005.b
 		calyver_harem_authority_side_effect = {
 			SIDE = keeper

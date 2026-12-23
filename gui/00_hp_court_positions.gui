@@ -175,7 +175,7 @@ types hp_court_positions_types
 
 								widget_court_position_item = {
 									# Harem Politics: the offices of the harem have their place in the Harem window
-									visible = "[Not( Or( Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_head_court_position' ) ), ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_keeper_court_position' ) ) ), Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_head_duties_court_position' ) ), ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_keeper_duties_court_position' ) ) ) ) )]"
+									visible = "[Not( Or( Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_head_court_position' ) ), ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_keeper_court_position' ) ) ), Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_head_duties_court_position' ) ), Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_keeper_duties_court_position' ) ), ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_support_court_position' ) ) ) ) ) )]"
 									size = { 180 228 }
 								}
 							}
@@ -229,7 +229,7 @@ types hp_court_positions_types
 							item = {
 								widget_court_position_item = {
 									# Harem Politics: as above
-									visible = "[Not( Or( Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_head_court_position' ) ), ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_keeper_court_position' ) ) ), Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_head_duties_court_position' ) ), ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_keeper_duties_court_position' ) ) ) ) )]"
+									visible = "[Not( Or( Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_head_court_position' ) ), ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_keeper_court_position' ) ) ), Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_head_duties_court_position' ) ), Or( ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_keeper_duties_court_position' ) ), ObjectsEqual( CourtPositionType.Self, GetCourtPositionType( 'hp_harem_support_court_position' ) ) ) ) ) )]"
 								}
 							}
 						}
