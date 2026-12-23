@@ -331,9 +331,14 @@ potential_jarya_template = {
 		min_template_low_skill
 		min_template_decent_skill
 	}
-	# A Muslim ruler's concubines are of the other sex, whatever the marriage rules allow
 	gender_female_chance = {
 		if = {
+			limit = {
+				scope:liege = { allowed_to_marry_same_sex_trigger = yes }
+			}
+			add = 50
+		}
+		else_if = {
 			limit = { scope:liege = { is_female = yes } }
 			add = 0
 		}

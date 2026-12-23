@@ -1049,9 +1049,8 @@ After a design review. Principle: the game never forces the player to work the s
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
 - **Select Palace Beauties** (hp_harem_head_task_beauties_*, hp_splendor.0001; in place of Oversee Education): the office's five
   tasks, one for each kind to look for. None is better than another; they differ in whom they bring.
-  - Someone is found within 36 months, down to 12, by the Head's authority: never in the first half of that time, then likelier
-    each month, and certain at its end (hp_beauty_search_months). Whom they find is what stays uncertain. While the ruler is away
-    or at war the search goes on, and whoever is found waits.
+  - Each month there is a chance that someone is found, once in 36 months down to 12 by the Head's authority, and certain in the 36th
+    month (hp_task_beauties_cap). While the ruler is away or at war no one is found, but the months count.
   - Anyone: nothing asked, no cost. Looks, Blood (hp_harem_head_task_beauties_lineage) and Wits: 25% that they have it, in one
     form of several, by weight. Paragons, from Splendor 5: 25% for each of the three. Chosen before, it stays if Splendor falls.
     - Looks: beauty trait 34/15/4 (ranks 1/2/3), Fecund 15, Poet 12, Harem Graces 12, Gregarious 10, Lustful 10 (from 18).
@@ -1072,8 +1071,8 @@ After a design review. Principle: the game never forces the player to work the s
   to hold it. The ruler's kin are never displaced by it.
 - **Recruit Concubines** is shown to every Muslim ruler who may have concubines; that there be lands of another religion is a
   requirement (hp_recruit_source_trigger). They come from anywhere in diplomatic range (three
-  in four picked across all of it, the rest from the realm or beside it), and are always of the other sex; other rulers' own recruits
-  can be of the same one where their marriage rules allow it.
+  in four picked across all of it, the rest from the realm or beside it), and are never Muslims: they keep the faith of their land
+  (hp_after_jarya_creation_effect no longer converts them), and may convert once taken in. Other rulers' own can share their faith.
 - **On portraits**, under a consort's favor: her neglect conditions; a child's care level; the standing of the household's kin
   (gui/shared/00_hp_portrait_favor.gui).
 - **The harem's offices** (Head of the Harem, Harem Keeper) are left out of the court tab, and are seen to in the Harem

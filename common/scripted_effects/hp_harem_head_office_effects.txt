@@ -62,7 +62,7 @@ hp_harem_head_office_clear_effect = {
 
 # Root = a player ruler, on their monthly household tick. A month of Select Palace Beauties, while there is a place for
 # another: hp_beauty_search_months counts them, for the kind in hp_beauty_search_kind (another kind starts over; a new Head
-# who looks for the same goes on). Someone found while the ruler is away or at war waits for them
+# who looks for the same goes on). No one is found while the ruler is away or at war, but the months count
 hp_beauty_search_effect = {
 	if = {
 		limit = {

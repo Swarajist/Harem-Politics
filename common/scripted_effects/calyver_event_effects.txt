@@ -351,7 +351,8 @@ add_random_skill_to_regular_candidate_effect = {
 		add_trait = lifestyle_poet
 	}
 }
-# After jarya creation
+# After jarya creation. They keep the faith of the land they come from: no Muslim is made a concubine (they may convert once taken
+# in, recruit_concubines_events.txt)
 hp_after_jarya_creation_effect = {
 	hp_set_consort_to_lowborn_effect = yes
 	add_character_flag = {
@@ -368,55 +369,11 @@ hp_after_jarya_creation_effect = {
 		# Better genetics
 		hp_sovereign_bride_genetics_effect = yes
 		add_random_skill_to_sovereign_candidate_effect = yes
-		# High chance of religion change
-		if = {
-			limit = {
-				rite != scope:liege.rite
-			}
-			random = {
-				chance = 60  # 60% chance
-				modifier = {
-					scope:liege = {
-						has_trait = zealous
-					}
-					add = 20
-				}
-				if = {
-					limit = {
-						faith != scope:liege.faith
-					}
-					set_character_faith = scope:liege.faith
-				}
-				set_character_rite = scope:liege.rite
-			}
-		}
 	}
 	else = {
-		# Regular chance of good genetics and religion change
+		# Regular chance of good genetics
 		hp_regular_jarya_genetics_effect = yes
 		add_random_skill_to_regular_candidate_effect = yes
-		# Low chance religion change for bride show and admin vassals
-		if = {
-			limit = {
-				rite != scope:liege.rite
-			}
-			random = {
-				chance = 30  # 30% chance
-				modifier = {
-					scope:liege = {
-						has_trait = zealous
-					}
-					add = 30
-				}
-				if = {
-					limit = {
-						faith != scope:liege.faith
-					}
-					set_character_faith = scope:liege.faith
-				}
-				set_character_rite = scope:liege.rite
-			}
-		}
 	}
 }
 # For easter egg consorts
@@ -509,7 +466,10 @@ hp_select_concubine_location_effect = {
 					random = {
 						chance = 75
 						modifier = {
-							hp_recruit_near_source_trigger = no
+							any_in_list = {
+								list = concubine_location_list
+								count = 0
+							}
 							add = 25
 						}
 						random_independent_ruler = {
@@ -621,6 +581,23 @@ hp_select_concubine_location_effect = {
 						modifier = { add = recruit_muslim_concubines_county_value }
 					}
 					save_scope_as = concubine_location
+				}
+			}
+			# No such land in range: from farther still, rather than from among Muslims
+			else_if = {
+				limit = {
+					religion = religion:islam_religion
+					any_independent_ruler = {
+						religion != religion:islam_religion
+						capital_province ?= { religion != religion:islam_religion }
+					}
+				}
+				random_independent_ruler = {
+					limit = {
+						religion != religion:islam_religion
+						capital_province ?= { religion != religion:islam_religion }
+					}
+					capital_province = { save_scope_as = concubine_location }
 				}
 			}
 			else_if = {

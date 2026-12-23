@@ -703,17 +703,8 @@ recruit_concubines_viable_candidate_trigger = {
 		limit = {
 			$OVERLORD$.religion = religion:islam_religion
 		}
-		sex_opposite_of = $OVERLORD$
 		in_diplomatic_range = $OVERLORD$
-		trigger_if = {
-			limit = {
-				religion = religion:islam_religion
-			}
-			has_character_flag = abducted_non_believer
-		}
-		trigger_else = {
-			religion != religion:islam_religion
-		}
+		religion != religion:islam_religion
 		trigger_if = {
 			limit = {
 				exists = court_owner
@@ -754,8 +745,8 @@ royal_concubines_eligible_candidate_trigger = {
 	is_virgin_trigger = yes
 	trigger_if = {
 		limit = { $OVERLORD$.religion = religion:islam_religion }
-		sex_opposite_of = $OVERLORD$
 		in_diplomatic_range = $OVERLORD$
+		religion != religion:islam_religion
 	}
 	# Beauty
 	trigger_if = {

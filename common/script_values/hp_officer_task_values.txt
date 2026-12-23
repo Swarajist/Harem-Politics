@@ -92,51 +92,38 @@ hp_task_network_months = {
 	divide = hp_keeper_duties_strength
 }
 
-# Select Palace Beauties. How many months it takes to find someone at the most: 36, 30, 24, 18 and 12 by the Head's authority;
-# the chance in percent each month that makes it so; and the fixed chance that they have what was looked for (for a paragon,
-# of each of the three)
-hp_task_beauties_months = {
-	value = 36
-	if = {
-		limit = { hp_head_duties_strength >= 2 }
-		value = 12
-	}
-	else_if = {
-		limit = { hp_head_duties_strength >= 1.5 }
-		value = 18
-	}
-	else_if = {
-		limit = { hp_head_duties_strength >= 1 }
-		value = 24
-	}
-	else_if = {
-		limit = { hp_head_duties_strength >= 0.75 }
-		value = 30
-	}
-}
-# Scope: a ruler. The chance in percent this month, var:hp_beauty_search_months into the search: none in its first half, then
-# growing each month, and certain at the end
+# Select Palace Beauties. Scope: a ruler. The chance in percent each month that someone is found: once in 36, 30, 24, 18 or 12
+# months by the Head's authority, and certain in the month hp_task_beauties_cap (var:hp_beauty_search_months counts them)
+hp_task_beauties_cap = 36
 hp_task_beauties_chance = {
-	value = 0
+	value = 100
 	if = {
 		limit = {
-			has_variable = hp_beauty_search_months
-			hp_task_beauties_half_months <= var:hp_beauty_search_months
+			NAND = {
+				has_variable = hp_beauty_search_months
+				var:hp_beauty_search_months >= hp_task_beauties_cap
+			}
 		}
-		add = 100
-		divide = hp_task_beauties_months_left
+		if = {
+			limit = { hp_head_duties_strength >= 2 }
+			divide = 12
+		}
+		else_if = {
+			limit = { hp_head_duties_strength >= 1.5 }
+			divide = 18
+		}
+		else_if = {
+			limit = { hp_head_duties_strength >= 1 }
+			divide = 24
+		}
+		else_if = {
+			limit = { hp_head_duties_strength >= 0.75 }
+			divide = 30
+		}
+		else = { divide = 36 }
 	}
 }
-hp_task_beauties_half_months = {
-	value = hp_task_beauties_months
-	multiply = 0.5
-}
-hp_task_beauties_months_left = {
-	value = hp_task_beauties_months
-	subtract = var:hp_beauty_search_months
-	add = 1
-	min = 1
-}
+# The fixed chance that they have what was looked for (for a paragon, of each of the three)
 hp_task_beauties_quality_chance = 25
 # Scope: a ruler. What it costs in prestige a month: nothing for anyone suitable; for looks, blood or wits 1, and 0.05 for
 # each consort they have; for a paragon 1, and 0.25 for each. Nothing while there is no place for another
