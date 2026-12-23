@@ -86,13 +86,21 @@ hp_task_decorum_share = {
 	value = 0.1
 	multiply = hp_head_duties_strength
 }
-# Scope: a ruler. What Run the Palace Workshops costs in prestige a month: 0.02 x the domain limit squared, so that each
-# holding more costs more than the last (0.5 at a limit of 5, 1.3 at 8, 2 at 10, 4.5 at 15)
-hp_task_workshops_cost = {
+# Scope: a ruler. What Run the Palace Workshops costs in prestige a month: 0.04 x the domain limit squared, so that each
+# holding more costs more than the last (1 at a limit of 5, 2.6 at 8, 4 at 10, 9 at 15). The holding the workshops add
+# themselves is left out, or starting them would raise their own cost
+hp_task_workshops_domain = {
 	value = domain_limit
-	multiply = domain_limit
-	multiply = 0.02
-	min = 0.1
+	if = {
+		limit = { has_character_modifier = hp_duty_workshops_modifier }
+		subtract = 1
+	}
+	min = 1
+}
+hp_task_workshops_cost = {
+	value = hp_task_workshops_domain
+	multiply = hp_task_workshops_domain
+	multiply = 0.04
 }
 # What the tasks' own modifiers come to now, for their descriptions (hp_harem_duties_tasks.txt has them by aptitude):
 # Run the Palace Workshops' prosperity, Attend to Wellness' stress loss, Flatter Dignitaries' opinion, and the points of
@@ -100,6 +108,18 @@ hp_task_workshops_cost = {
 hp_task_workshops_prosperity = {
 	value = 0.1
 	multiply = hp_head_duties_strength
+}
+# What hp_workshops_capital_modifier gives the capital, and its scale (scope: the county; scope:hp_workshops_ruler)
+hp_task_workshops_tax = {
+	value = 0.2
+	multiply = hp_head_duties_strength
+}
+hp_task_workshops_opinion = {
+	value = 8
+	multiply = hp_head_duties_strength
+}
+hp_workshops_capital_scale = {
+	value = scope:hp_workshops_ruler.hp_head_duties_strength
 }
 hp_task_wellness_stress = {
 	value = 0.1

@@ -71,7 +71,7 @@ hp_duties_measure_effect = {
 # (hp_plot_start_chance_value, hp_splendor.0001)
 hp_duties_refresh_effect = {
 	hp_duty_second_modifier_effect = { OFFICE = head DUTY = wellness LEVEL = 3 MODIFIER = wellness }
-	hp_duty_second_modifier_effect = { OFFICE = head DUTY = workshops LEVEL = 3 MODIFIER = workshops_trade }
+	hp_workshops_capital_effect = yes
 	hp_duty_second_modifier_effect = { OFFICE = head DUTY = workshops LEVEL = 5 MODIFIER = workshops }
 	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = ear LEVEL = 2 MODIFIER = ear }
 	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = flatter LEVEL = 4 MODIFIER = flatter }
@@ -93,6 +93,33 @@ hp_duty_second_modifier_effect = {
 	else_if = {
 		limit = { has_character_modifier = hp_duty_$MODIFIER$_modifier }
 		remove_character_modifier = hp_duty_$MODIFIER$_modifier
+	}
+}
+
+# Scope: a ruler (not root). Run the Palace Workshops at Splendor 3: urban taxes and popular opinion in the capital county,
+# by the Head's authority. Given anew each time, since a modifier keeps the scale it came with, and for 45 days, so that it
+# runs out by itself in a county that is no longer the capital, or no longer theirs
+hp_workshops_capital_effect = {
+	save_temporary_scope_as = hp_workshops_ruler
+	if = {
+		limit = {
+			exists = capital_county
+			capital_county = { has_county_modifier = hp_workshops_capital_modifier }
+		}
+		capital_county = { remove_county_modifier = hp_workshops_capital_modifier }
+	}
+	if = {
+		limit = {
+			hp_duty_second_trigger = { OFFICE = head DUTY = workshops LEVEL = 3 }
+			exists = capital_county
+			capital_county.holder = this
+		}
+		capital_county = {
+			add_county_modifier = {
+				modifier = hp_workshops_capital_modifier
+				days = 45
+			}
+		}
 	}
 }
 

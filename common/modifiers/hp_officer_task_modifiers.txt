@@ -7,11 +7,19 @@ hp_duty_wellness_modifier = {
 	fertility = 0.1
 }
 
-# Run the Palace Workshops gives this one first
-hp_duty_workshops_trade_modifier = {
+# Run the Palace Workshops gives this one first, to the ruler's capital county, by the Head's authority
+# (hp_workshops_capital_effect)
+hp_workshops_capital_modifier = {
 	icon = economy_positive
-	urban_tax_mult = 0.1
-	popular_opinion_add = 5
+	urban_tax_mult = 0.2
+	popular_opinion_add = 8
+
+	scale = {
+		value = hp_workshops_capital_scale
+		desc = hp_duties_aptitude_authority
+		display_mode = scaled
+		show_base_value = no
+	}
 }
 
 hp_duty_workshops_modifier = {

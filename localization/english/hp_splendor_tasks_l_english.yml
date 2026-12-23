@@ -11,7 +11,7 @@
  hp_harem_head_duty_beauties: "Select Palace Beauties"
  hp_harem_head_duty_beauties_desc: "#S When started:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$Someone new is presented to you every @time_icon!#V 24#! to @time_icon!#V 6#! months $HP_DUTY_BY_AUTHORITY$, to take as a [concubine|E] or keep at court #weak (now every [GetPlayer.MakeScope.ScriptValue('hp_task_beauties_months')|0])#!\n$EFFECT_LIST_BULLET$Whoever is presented is good-looking, and has [GetModifier( 'hp_harem_graces_modifier' ).GetNameWithTooltip]$HP_DUTY_NEEDS_4$#!\n\n#F The Head of the Harem looks for someone worthy of a place in it, as long as there is a place to give.#!"
  hp_harem_head_duty_workshops: "Run the Palace Workshops"
- hp_harem_head_duty_workshops_desc: "#S When started:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$$MOD_CHARACTER_CAPITAL_MONTHLY_PROSPERITY_GROWTH_ADD$: [prosperity_i]#P +0.05#! to [prosperity_i]#P +0.20#!/month $HP_DUTY_BY_AUTHORITY$ #weak (now +[GetPlayer.MakeScope.ScriptValue('hp_task_workshops_prosperity')|2])#!\n$EFFECT_LIST_BULLET$$MOD_URBAN_TAX_MULT$: [urban_tax_i]#P +10%#!$HP_DUTY_NEEDS_3$\n$EFFECT_LIST_BULLET$$MOD_POPULAR_OPINION_ADD$: [popular_opinion_i]#P +5#!$HP_DUTY_NEEDS_3$\n$EFFECT_LIST_BULLET$$MOD_DOMAIN_LIMIT$: [domain_limit_i]#P +1#!$HP_DUTY_NEEDS_5$\n$EFFECT_LIST_BULLET$[consorts|E] who are [GetTrait( 'shrewd' ).GetName( GetNullCharacter )], [GetTrait( 'intellect_good_1' ).GetName( GetNullCharacter )], [GetTrait( 'intellect_good_2' ).GetName( GetNullCharacter )] or a [GetTrait( 'intellect_good_3' ).GetName( GetNullCharacter )] accumulate more [consort_favor|E] in the [hp_household|E]#!\n#S Cost (per month):#!#indent_newline:2 \n[prestige_i][GetPlayer.MakeScope.ScriptValue('hp_task_workshops_cost')|2]/month#!\n\n#F The Head of the Harem puts its many hands to work: they raise silk, weave and sew, and keep the accounts. The capital grows rich on it.#!"
+ hp_harem_head_duty_workshops_desc: "#S When started:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$$MOD_CHARACTER_CAPITAL_MONTHLY_PROSPERITY_GROWTH_ADD$: [prosperity_i]#P +0.05#! to [prosperity_i]#P +0.20#!/month $HP_DUTY_BY_AUTHORITY$ #weak (now +[GetPlayer.MakeScope.ScriptValue('hp_task_workshops_prosperity')|2])#!\n$EFFECT_LIST_BULLET$$MOD_URBAN_TAX_MULT$ in [realm_capital|E]: [urban_tax_i]#P +10%#! to [urban_tax_i]#P +40%#! $HP_DUTY_BY_AUTHORITY$$HP_DUTY_WORKSHOPS_TAX_NOW$\n$EFFECT_LIST_BULLET$$MOD_POPULAR_OPINION_ADD$ in [realm_capital|E]: [popular_opinion_i]#P +4#! to [popular_opinion_i]#P +16#! $HP_DUTY_BY_AUTHORITY$$HP_DUTY_WORKSHOPS_OPINION_NOW$\n$EFFECT_LIST_BULLET$$MOD_DOMAIN_LIMIT$: [domain_limit_i]#P +1#!$HP_DUTY_NEEDS_5$\n$EFFECT_LIST_BULLET$[consorts|E] who are [GetTrait( 'shrewd' ).GetName( GetNullCharacter )], [GetTrait( 'intellect_good_1' ).GetName( GetNullCharacter )], [GetTrait( 'intellect_good_2' ).GetName( GetNullCharacter )] or a [GetTrait( 'intellect_good_3' ).GetName( GetNullCharacter )] accumulate more [consort_favor|E] in the [hp_household|E]#!\n#S Cost (per month):#!#indent_newline:2 \n[prestige_i][GetPlayer.MakeScope.ScriptValue('hp_task_workshops_cost')|2]/month #weak (scales with [domain_limit|E])#!#!\n\n#F The Head of the Harem puts its many hands to work: they raise silk, weave and sew, and keep the accounts. The capital grows rich on it.#!"
  hp_harem_keeper_duty_ear: "Ear to the Ground"
  hp_harem_keeper_duty_ear_desc: "#S When started:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$$MOD_ENEMY_SCHEME_SECRECY_ADD$: @scheme_secrecy_icon!#P -2%#! to @scheme_secrecy_icon!#P -10%#! $HP_DUTY_BY_AUTHORITY$ #weak (now -[GetPlayer.MakeScope.ScriptValue('hp_task_scheme_points')|0]%)#!\n$EFFECT_LIST_BULLET$$monthly_intrigue_lifestyle_xp_gain_mult$: [intrigue_lifestyle_i]#P +10%#!$HP_DUTY_NEEDS_2$#!\n\n#F Servants hear everything, and the $hp_harem_keeper_court_position$ hears the servants.#!"
  hp_harem_keeper_duty_guard: "Guard the Family"
@@ -36,6 +36,11 @@
  HP_DUTY_NEEDS_4_LINE: " #weak;N (requires [harem_splendor|E] level 4)#!"
  HP_DUTY_NEEDS_5: "[SelectLocalization( GreaterThan_CFixedPoint( '(CFixedPoint)5', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') ), 'HP_DUTY_NEEDS_5_LINE', 'HP_DUTY_NEEDS_NOTHING' )]"
  HP_DUTY_NEEDS_5_LINE: " #weak;N (requires [harem_splendor|E] level 5)#!"
+ # By authority and by Splendor: what it gives now, or what it needs
+ HP_DUTY_WORKSHOPS_TAX_NOW: "[SelectLocalization( GreaterThan_CFixedPoint( '(CFixedPoint)3', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') ), 'HP_DUTY_NEEDS_3_LINE', 'HP_DUTY_WORKSHOPS_TAX_NOW_LINE' )]"
+ HP_DUTY_WORKSHOPS_TAX_NOW_LINE: " #weak (now +[GetPlayer.MakeScope.ScriptValue('hp_task_workshops_tax')|0%])#!"
+ HP_DUTY_WORKSHOPS_OPINION_NOW: "[SelectLocalization( GreaterThan_CFixedPoint( '(CFixedPoint)3', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') ), 'HP_DUTY_NEEDS_3_LINE', 'HP_DUTY_WORKSHOPS_OPINION_NOW_LINE' )]"
+ HP_DUTY_WORKSHOPS_OPINION_NOW_LINE: " #weak (now +[GetPlayer.MakeScope.ScriptValue('hp_task_workshops_opinion')|0])#!"
 
  ### Costs ###
  hp_task_workshops_cost_desc: "[domain_limit|E]"
@@ -63,8 +68,8 @@
  ### Modifiers ###
  hp_duty_wellness_modifier: "$hp_harem_head_duty_wellness$"
  hp_duty_wellness_modifier_desc: "The Head of the Harem keeps the harem a place of rest"
- hp_duty_workshops_trade_modifier: "Palace Workshops: Trade"
- hp_duty_workshops_trade_modifier_desc: "What the harem weaves is sold in your towns, and its people are paid for the thread"
+ hp_workshops_capital_modifier: "Palace Workshops"
+ hp_workshops_capital_modifier_desc: "What the harem weaves is sold in the towns here, and the people are paid for the thread"
  hp_duty_workshops_modifier: "$hp_harem_head_duty_workshops$"
  hp_duty_workshops_modifier_desc: "The harem's clerks take on part of your accounts"
  hp_duty_ear_modifier: "$hp_harem_keeper_duty_ear$"

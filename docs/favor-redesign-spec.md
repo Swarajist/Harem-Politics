@@ -1043,7 +1043,7 @@ After a design review. Principle: the game never forces the player to work the s
 | Maintain Decorum (Head) | harem's part of Baseline Splendor +10% | 2: consorts half as likely to start plots |
 | Attend to Wellness (Head) | stress loss +10% | 3: fertility +10% |
 | Select Palace Beauties (Head) | someone new every 12 months | 4: good-looking, with Harem Graces |
-| Run the Palace Workshops (Head; replaced Instill Grace) | capital prosperity growth +0.1 a month, for 0.02 prestige x the domain limit squared | 3: urban taxes +10%, popular opinion baseline +5; 5: domain limit +1 |
+| Run the Palace Workshops (Head; replaced Instill Grace) | capital prosperity growth +0.1 a month, for 0.04 prestige x the domain limit squared (without the holding it adds) | 3: urban taxes +20% and popular opinion baseline +8 in the capital county, by authority too (hp_workshops_capital_effect); 5: domain limit +1 |
 | Ear to the Ground (Keeper) | secrecy of schemes against you -5 | 2: intrigue lifestyle experience +10% |
 | Guard the Family (Keeper) | hostile schemes: -5 success, phases 5 days longer | 3: consorts and children at court guarded too |
 | Flatter Dignitaries (Keeper) | vassal opinion +3 | 4: personal schemes' highest success +5, sway and courting faster |
