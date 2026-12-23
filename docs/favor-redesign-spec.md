@@ -1049,16 +1049,28 @@ After a design review. Principle: the game never forces the player to work the s
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
 - **Select Palace Beauties** (hp_harem_head_task_beauties_*, hp_splendor.0001; in place of Oversee Education): the office's five
   tasks, one for each kind to look for. None is better than another; they differ in whom they bring.
-  - Each month someone may be found: on average once in 36 months, down to 12, by the Head's authority. Never certain.
+  - Someone is found within 36 months, down to 12, by the Head's authority: never in the first half of that time, then likelier
+    each month, and certain at its end (hp_beauty_search_months). Whom they find is what stays uncertain. While the ruler is away
+    or at war the search goes on, and whoever is found waits.
   - Anyone: nothing asked, no cost. Looks, Blood (hp_harem_head_task_beauties_lineage) and Wits: 25% that they have it, in one
     form of several, by weight. Paragons, from Splendor 5: 25% for each of the three. Chosen before, it stays if Splendor falls.
-    - Looks: beauty trait 30/20/5 (ranks 1/2/3), Fecund 15, Poet 12, Harem Graces 12, Gregarious 10.
-    - Blood: a noble house 40 (hp_beauty_noble_house_effect), Hale line 20/12/3, Strong 15, Pure-blooded 7, Giant 3.
-    - Wits: intellect trait 18/12/3, Shrewd 20, education of rank 3 or 4 25, the skill of their education at 15 to 18 22.
+    - Looks: beauty trait 34/15/4 (ranks 1/2/3), Fecund 15, Poet 12, Harem Graces 12, Gregarious 10, Lustful 10 (from 18).
+    - Blood: a noble house 40 (hp_beauty_noble_house_effect), Hale line 23/9/3, Strong 15, Pure-blooded 7, Giant 3.
+    - Wits: intellect trait 22/9/2, Shrewd 20, education of rank 3 or 4 25, the skill of their education at 15 to 18 22.
   - This comes on top of what any candidate may be created with (hp_regular_jarya_genetics_effect and its like).
   - The tooltips say "a chance", without the percentages.
   - Cost a month: 1 prestige, and 0.05 for each consort (Paragons 0.25). Nothing while no more concubines can be taken.
   - The office's aptitude is the Head's authority, as in the second office.
+- **The Grand Consort** is gone, but for the Noble Consort of the Four Consorts: the Head of the Harem has taken its place. The
+  position (grand_consort_court_position) asks for can_have_four_consorts_trigger; what the events ask of it is false elsewhere.
+- **Raising a consort** (harem_politics.0004, hp_raise_consort_effect): in place of making her Grand Consort, a huge gain in favor and
+  +40 opinion; a spouse becomes primary spouse, and if another consort headed the harem she takes the seat, with favor enough
+  to hold it. The ruler's kin are never displaced by it.
+- **Recruit Concubines** is shown to every Muslim ruler who may have concubines; that there be lands of another religion is a
+  requirement (hp_recruit_source_trigger). They count in the realm, beside it and in diplomatic range, and about a third of the
+  women brought come from afar (all, if there are none near).
+- **On portraits**, under a consort's favor: her neglect conditions; a child's care level; the standing of the household's kin
+  (gui/shared/00_hp_portrait_favor.gui).
 - **The harem's offices** (Head of the Harem, Harem Keeper) are left out of the court tab, and are seen to in the Harem
   window alone: click the empty seat to appoint a Keeper, hover over the Keeper to replace or dismiss them. The Head's office
   still goes with the seat. gui/00_hp_court_positions.gui redefines vanilla's vbox_court_positions for it (a grid

@@ -920,6 +920,8 @@ scripted_trigger recruit_concubines_eligible_subject_trigger = {
 						OVERLORD = scope:liege
 					}
 				}
+				# They can send to farther lands on their liege's behalf
+				scope:liege = { hp_recruit_far_source_trigger = yes }
 			}
 		}
 		any_courtier = {

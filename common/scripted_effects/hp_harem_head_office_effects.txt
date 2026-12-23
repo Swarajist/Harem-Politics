@@ -1,5 +1,6 @@
 ﻿## Harem Politics: the office of the Head of the Harem (spec section 22k) ##
 # The office goes with the seat. Its tasks are Select Palace Beauties, one for each kind to look for (hp_harem_head_tasks.txt).
+#	hp_beauty_search_months, hp_beauty_search_kind: how long the search has gone on, and for which kind
 #	hp_beauty_search: flag:any, looks, lineage (shown as Blood), wits or paragon, while one is under way
 
 # Scope: a ruler, once var:hp_task_head is up to date (not root: the Harem window refreshes the Head without one).
@@ -55,25 +56,66 @@ hp_harem_head_office_sync_effect = {
 hp_harem_head_office_clear_effect = {
 	hp_harem_head_office_sync_effect = yes
 	remove_variable = hp_beauty_search
+	remove_variable = hp_beauty_search_months
+	remove_variable = hp_beauty_search_kind
 }
 
-# Scope: a player ruler. A month of Select Palace Beauties: someone may be found, if there is a place for them
+# Root = a player ruler, on their monthly household tick. A month of Select Palace Beauties, while there is a place for
+# another: hp_beauty_search_months counts them, for the kind in hp_beauty_search_kind (another kind starts over; a new Head
+# who looks for the same goes on). Someone found while the ruler is away or at war waits for them
 hp_beauty_search_effect = {
 	if = {
 		limit = {
+			has_variable = hp_beauty_search
 			allowed_more_concubines = yes
-			is_available = yes
 		}
-		random = {
-			chance = hp_task_beauties_chance
-			trigger_event = hp_splendor.0001
+		hp_beauty_search_kind_effect = { KIND = any }
+		hp_beauty_search_kind_effect = { KIND = looks }
+		hp_beauty_search_kind_effect = { KIND = lineage }
+		hp_beauty_search_kind_effect = { KIND = wits }
+		hp_beauty_search_kind_effect = { KIND = paragon }
+		change_variable = {
+			name = hp_beauty_search_months
+			add = 1
+		}
+		if = {
+			limit = { is_available = yes }
+			random = {
+				chance = hp_task_beauties_chance
+				set_variable = {
+					name = hp_beauty_search_months
+					value = 0
+				}
+				trigger_event = hp_splendor.0001
+			}
+		}
+	}
+}
+
+# Root = a player ruler. If KIND is looked for and was not before, the search starts over
+hp_beauty_search_kind_effect = {
+	if = {
+		limit = {
+			var:hp_beauty_search ?= flag:$KIND$
+			NAND = {
+				has_variable = hp_beauty_search_months
+				var:hp_beauty_search_kind ?= flag:$KIND$
+			}
+		}
+		set_variable = {
+			name = hp_beauty_search_kind
+			value = flag:$KIND$
+		}
+		set_variable = {
+			name = hp_beauty_search_months
+			value = 0
 		}
 	}
 }
 
 # Root = a player ruler, scope:bride = whom the Head found (hp_splendor.0001). What was looked for is there only by chance,
 # and in one form of several. Saved for the event's text, as flags:
-#	hp_beauty_looks: beauty, fecund, poet, gregarious, graces
+#	hp_beauty_looks: beauty, fecund, poet, lustful (18 or older), gregarious, graces
 #	hp_beauty_blood: house (then scope:hp_beauty_kinsman is set), physique, strong, giant, pure
 #	hp_beauty_wits: clever, learned, skilled
 hp_beauty_qualities_effect = {
@@ -119,7 +161,7 @@ hp_beauty_qualities_effect = {
 # better, is not drawn again
 hp_beauty_looks_effect = {
 	random_list = {
-		30 = {
+		34 = {
 			trigger = {
 				scope:bride = {
 					NOR = {
@@ -135,7 +177,7 @@ hp_beauty_looks_effect = {
 				value = flag:beauty
 			}
 		}
-		20 = {
+		15 = {
 			trigger = {
 				scope:bride = {
 					NOR = {
@@ -150,7 +192,7 @@ hp_beauty_looks_effect = {
 				value = flag:beauty
 			}
 		}
-		5 = {
+		4 = {
 			trigger = {
 				scope:bride = { NOT = { has_trait = beauty_good_3 } }
 			}
@@ -178,6 +220,22 @@ hp_beauty_looks_effect = {
 			save_scope_value_as = {
 				name = hp_beauty_looks
 				value = flag:poet
+			}
+		}
+		10 = {
+			trigger = {
+				scope:bride = {
+					age >= 18
+					NOR = {
+						has_trait = lustful
+						has_trait = chaste
+					}
+				}
+			}
+			scope:bride = { add_trait = lustful }
+			save_scope_value_as = {
+				name = hp_beauty_looks
+				value = flag:lustful
 			}
 		}
 		10 = {
@@ -230,7 +288,7 @@ hp_beauty_blood_effect = {
 				}
 			}
 		}
-		20 = {
+		23 = {
 			trigger = {
 				scope:bride = {
 					NOR = {
@@ -246,7 +304,7 @@ hp_beauty_blood_effect = {
 				value = flag:physique
 			}
 		}
-		12 = {
+		9 = {
 			trigger = {
 				scope:bride = {
 					NOR = {
@@ -305,7 +363,7 @@ hp_beauty_blood_effect = {
 }
 hp_beauty_wits_effect = {
 	random_list = {
-		18 = {
+		22 = {
 			trigger = {
 				scope:bride = {
 					NOR = {
@@ -321,7 +379,7 @@ hp_beauty_wits_effect = {
 				value = flag:clever
 			}
 		}
-		12 = {
+		9 = {
 			trigger = {
 				scope:bride = {
 					NOR = {
@@ -336,7 +394,7 @@ hp_beauty_wits_effect = {
 				value = flag:clever
 			}
 		}
-		3 = {
+		2 = {
 			trigger = {
 				scope:bride = { NOT = { has_trait = intellect_good_3 } }
 			}

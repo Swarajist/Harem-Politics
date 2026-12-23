@@ -368,7 +368,7 @@ calyver_harem_pose_free_trigger = {
 	NOT = {
 		any_in_list = {
 			list = hp_harem_posed
-			var:hp_harem_pose = $POSE$
+			var:hp_harem_pose ?= $POSE$
 		}
 	}
 }

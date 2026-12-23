@@ -336,6 +336,165 @@ hp_plot_choose_mother_effect = {
 	}
 }
 
+# Scope: a plotter, or a plot's secret. Saves its var:hp_plot_kind as scope:hp_plot_kind. Written out by kind: a saved
+# value takes a flag only when it is named, not from a variable (the game then saves nothing). A new kind is added here too
+hp_plot_load_kind_effect = {
+	if = {
+		limit = { var:hp_plot_kind ?= flag:accuse_infidelity }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:accuse_infidelity
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:barren_herbs }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:barren_herbs
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:bitter_herbs }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:bitter_herbs
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:bitter_milk }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:bitter_milk
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:bribe_tutor }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:bribe_tutor
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:encourage_bully }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:encourage_bully
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:expose_secret }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:expose_secret
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:frame_theft }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:frame_theft
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:garden_accident }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:garden_accident
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:lure_away }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:lure_away
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:murder_child }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:murder_child
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:murder_mother }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:murder_mother
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:poison_tongue }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:poison_tongue
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:provoke }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:provoke
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:ruined_gown }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:ruined_gown
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:sow_discord }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:sow_discord
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:starve_nursery }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:starve_nursery
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:steal_jewels }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:steal_jewels
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:tainted_dish }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:tainted_dish
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:turn_maids }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:turn_maids
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:turn_nurses }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:turn_nurses
+		}
+	}
+	else_if = {
+		limit = { var:hp_plot_kind ?= flag:whispers }
+		save_scope_value_as = {
+			name = hp_plot_kind
+			value = flag:whispers
+		}
+	}
+}
+
 # Root = the plotter. Notes the deed she plans
 hp_plot_set_kind_effect = {
 	set_variable = {
@@ -1188,10 +1347,7 @@ hp_plot_secret_exposed_effect = {
 			scope:secret_target = { save_scope_as = hp_plot_guard }
 		}
 		scope:secret_exposer ?= { save_scope_as = hp_plot_catcher }
-		save_scope_value_as = {
-			name = hp_plot_kind
-			value = var:hp_plot_kind
-		}
+		hp_plot_load_kind_effect = yes
 		save_scope_value_as = {
 			name = hp_plot_succeeded
 			value = yes
@@ -1315,10 +1471,7 @@ hp_plot_yearly_discovery_effect = {
 						else = {
 							secret_target = { save_scope_as = hp_plot_guard }
 						}
-						save_scope_value_as = {
-							name = hp_plot_kind
-							value = var:hp_plot_kind
-						}
+						hp_plot_load_kind_effect = yes
 					}
 					reveal_to = scope:hp_plot_discoverer
 					expose_secret = scope:hp_plot_discoverer

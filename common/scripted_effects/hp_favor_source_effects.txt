@@ -1562,6 +1562,13 @@ hp_neglect_update_effect = {
 		# Months at Forgotten, for Malnourished
 		if = {
 			limit = { var:favor < unfavored_consort_lower_limit }
+			if = {
+				limit = { NOT = { has_variable = hp_neglect_forgotten_months } }
+				set_variable = {
+					name = hp_neglect_forgotten_months
+					value = 0
+				}
+			}
 			change_variable = {
 				name = hp_neglect_forgotten_months
 				add = scope:harem_liege.var:hp_fav_months
@@ -1598,6 +1605,13 @@ hp_neglect_update_effect = {
 		# Forsaken for three years: a chance of lasting melancholy
 		if = {
 			limit = { has_variable = hp_neglect_own_forsaken }
+			if = {
+				limit = { NOT = { has_variable = hp_neglect_forsaken_months } }
+				set_variable = {
+					name = hp_neglect_forsaken_months
+					value = 0
+				}
+			}
 			change_variable = {
 				name = hp_neglect_forsaken_months
 				add = scope:harem_liege.var:hp_fav_months

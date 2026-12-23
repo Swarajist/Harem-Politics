@@ -615,6 +615,13 @@ hp_child_conditions_year_effect = {
 	hp_child_cond_tally_effect = { A = chores B = drudgery VAR = chores }
 	if = {
 		limit = { has_variable = hp_cond_sickly }
+		if = {
+			limit = { NOT = { has_variable = hp_cy_chills } }
+			set_variable = {
+				name = hp_cy_chills
+				value = 0
+			}
+		}
 		change_variable = {
 			name = hp_cy_chills
 			add = 1
@@ -644,6 +651,13 @@ hp_child_cond_tally_effect = {
 			OR = {
 				has_character_modifier = hp_child_cond_$A$_modifier
 				has_character_modifier = hp_child_cond_$B$_modifier
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = hp_cy_$VAR$ } }
+			set_variable = {
+				name = hp_cy_$VAR$
+				value = 0
 			}
 		}
 		change_variable = {

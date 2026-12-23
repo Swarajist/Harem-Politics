@@ -92,7 +92,7 @@ hp_task_network_months = {
 	divide = hp_keeper_duties_strength
 }
 
-# Select Palace Beauties. How many months it takes to find someone, on average: 36, 30, 24, 18 and 12 by the Head's authority;
+# Select Palace Beauties. How many months it takes to find someone at the most: 36, 30, 24, 18 and 12 by the Head's authority;
 # the chance in percent each month that makes it so; and the fixed chance that they have what was looked for (for a paragon,
 # of each of the three)
 hp_task_beauties_months = {
@@ -114,9 +114,28 @@ hp_task_beauties_months = {
 		value = 30
 	}
 }
+# Scope: a ruler. The chance in percent this month, var:hp_beauty_search_months into the search: none in its first half, then
+# growing each month, and certain at the end
 hp_task_beauties_chance = {
-	value = 100
-	divide = hp_task_beauties_months
+	value = 0
+	if = {
+		limit = {
+			has_variable = hp_beauty_search_months
+			hp_task_beauties_half_months <= var:hp_beauty_search_months
+		}
+		add = 100
+		divide = hp_task_beauties_months_left
+	}
+}
+hp_task_beauties_half_months = {
+	value = hp_task_beauties_months
+	multiply = 0.5
+}
+hp_task_beauties_months_left = {
+	value = hp_task_beauties_months
+	subtract = var:hp_beauty_search_months
+	add = 1
+	min = 1
 }
 hp_task_beauties_quality_chance = 25
 # Scope: a ruler. What it costs in prestige a month: nothing for anyone suitable; for looks, blood or wits 1, and 0.05 for

@@ -35,14 +35,14 @@ hp_shower_with_gifts_interaction = {
 		flag = hp_gift_generous
 		localization = hp_gift_generous
 		is_valid = {
-			scope:actor.gold >= hp_gift_cost_generous
+			scope:actor.gold >= scope:actor.hp_gift_cost_generous
 		}
 	}
 	send_option = {
 		flag = hp_gift_lavish
 		localization = hp_gift_lavish
 		is_valid = {
-			scope:actor.gold >= hp_gift_cost_lavish
+			scope:actor.gold >= scope:actor.hp_gift_cost_lavish
 		}
 	}
 
@@ -51,14 +51,14 @@ hp_shower_with_gifts_interaction = {
 			value = 0
 			if = {
 				limit = { scope:hp_gift_lavish ?= yes }
-				value = hp_gift_cost_lavish
+				value = scope:actor.hp_gift_cost_lavish
 			}
 			else_if = {
 				limit = { scope:hp_gift_generous ?= yes }
-				value = hp_gift_cost_generous
+				value = scope:actor.hp_gift_cost_generous
 			}
 			else = {
-				value = hp_gift_cost_modest
+				value = scope:actor.hp_gift_cost_modest
 			}
 		}
 	}
@@ -98,8 +98,8 @@ hp_shower_with_gifts_interaction = {
 				opinion = 10
 			}
 		}
-		scope:actor = {
-			calyver_refresh_open_harem_window_effect = yes
+		hidden_effect = {
+			scope:actor = { calyver_refresh_open_harem_window_effect = yes }
 		}
 	}
 }

@@ -1073,3 +1073,24 @@ hp_test_guardianship_refill_decision = {
 
 	ai_check_interval = 0
 }
+# Debug: whoever the Head looks for (Select Palace Beauties) is found now
+hp_test_beauty_found_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		has_variable = hp_beauty_search
+	}
+
+	is_valid = { allowed_more_concubines = yes }
+
+	effect = {
+		trigger_event = hp_splendor.0001
+	}
+
+	ai_check_interval = 0
+}

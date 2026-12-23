@@ -1,0 +1,88 @@
+﻿## Harem Politics: raising a consort above the others (harem_politics.0004) ##
+
+# Root = a ruler, CONSORT = one hp_raise_consort_trigger allows. A great gain in favor and thanks; a spouse becomes primary
+# spouse; and if another consort headed the harem, they take the seat, with favor enough to hold it
+hp_raise_consort_effect = {
+	$CONSORT$ = { save_scope_as = hp_raised }
+	# Who gives up the seat: noted before the primary spouse changes
+	if = {
+		limit = {
+			scope:hp_raised = { hp_raise_to_head_trigger = { LIEGE = root } }
+		}
+		var:hp_task_head = { save_scope_as = hp_raised_over }
+	}
+	if = {
+		limit = {
+			scope:hp_raised = { is_spouse_of = root }
+			NOT = { primary_spouse ?= scope:hp_raised }
+		}
+		calyver_raise_to_primary_spouse_effect = { SPOUSE = scope:hp_raised }
+	}
+	scope:hp_raised = {
+		calyver_favor_huge_gain_effect = yes
+		add_opinion = {
+			target = root
+			modifier = grateful_opinion
+			opinion = 40
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_raised_over }
+		custom_tooltip = hp_raised_to_head_tt
+		hidden_effect = { hp_raise_to_head_effect = yes }
+	}
+}
+
+# Root = a player ruler, scope:hp_raised takes the Head's seat from scope:hp_raised_over
+hp_raise_to_head_effect = {
+	save_scope_as = harem_liege
+	# Enough favor that neither the old Head nor the primary spouse takes it back at the next update
+	ordered_consort = {
+		limit = {
+			has_variable = favor
+			NOT = { this = scope:hp_raised }
+			OR = {
+				this = scope:hp_raised_over
+				root.primary_spouse ?= this
+			}
+		}
+		order_by = var:favor
+		save_scope_as = hp_raised_rival
+	}
+	if = {
+		limit = { exists = scope:hp_raised_rival }
+		scope:hp_raised = {
+			if = {
+				limit = {
+					has_variable = favor
+					var:favor < hp_raised_primary_favor_floor
+				}
+				hp_favor_set_shown_effect = { VALUE = hp_raised_primary_favor_floor }
+			}
+		}
+	}
+	# Whom custom gives the seat to; anyone else holds it as var:hp_head_seat (hp_head_contest_effect)
+	set_variable = hp_head_custom_only
+	calyver_harem_find_head_effect = yes
+	remove_variable = hp_head_custom_only
+	if = {
+		limit = { scope:harem_head ?= scope:hp_raised }
+		if = {
+			limit = { has_variable = hp_head_seat }
+			remove_variable = hp_head_seat
+		}
+	}
+	else = {
+		set_variable = {
+			name = hp_head_seat
+			value = scope:hp_raised
+		}
+	}
+	scope:hp_raised = { save_scope_as = harem_head }
+	set_variable = {
+		name = hp_harem_head
+		value = scope:hp_raised
+	}
+	hp_officer_tasks_note_head_effect = yes
+	calyver_refresh_open_harem_window_effect = yes
+}

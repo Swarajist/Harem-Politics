@@ -3564,6 +3564,7 @@ scripted_trigger harem_politics_valid_promotion_consort_trigger = {
 				CONSORT = prev
 			}
 		}
+		hp_raise_consort_trigger = { LIEGE = root }
 	}
 
 	NOR = { 
@@ -3845,6 +3846,10 @@ harem_politics.0004 = {
 					}
 				}
 			}
+			any_consort = { #Raise a consort above the others
+				harem_politics_valid_promotion_consort_trigger = yes
+				hp_raise_consort_trigger = { LIEGE = root }
+			}
 			AND = { #Promote a concubine to spouse
 				allowed_more_spouses = yes
 				any_concubine = {
@@ -3907,6 +3912,14 @@ harem_politics.0004 = {
 				}
 				add_to_list = potential_consorts_list
 			}
+		}
+		every_consort = {
+			limit = {
+				harem_politics_valid_promotion_consort_trigger = yes
+				hp_raise_consort_trigger = { LIEGE = root }
+				NOT = { is_in_list = potential_consorts_list }
+			}
+			add_to_list = potential_consorts_list
 		}
 		
 		random_in_list = {
@@ -4408,21 +4421,34 @@ harem_politics.0004 = {
 		}
 	}
 	
-	option = { # Promote them to Grand Consort
+	option = { # Raise them above the others; under the Four Consorts, to one of their seats
 		name = harem_politics.0004.b
 		trigger = {
-			gold > 0
-			can_employ_char_to_high_consort_court_position_trigger = {
-				CONSORT = scope:loved_consort
+			OR = {
+				AND = {
+					gold > 0
+					can_employ_char_to_high_consort_court_position_trigger = {
+						CONSORT = scope:loved_consort
+					}
+				}
+				scope:loved_consort = { hp_raise_consort_trigger = { LIEGE = root } }
 			}
 		}
-		add_character_flag = {
-			flag = appointed_rc_event_flag
-			days = 2
+		if = {
+			limit = {
+				scope:loved_consort = { hp_raise_consort_trigger = { LIEGE = root } }
+			}
+			hp_raise_consort_effect = { CONSORT = scope:loved_consort }
 		}
-		appoint_target_to_available_high_consort_court_position_effect = {
-			LIEGE = root
-			CONSORT = scope:loved_consort
+		else = {
+			add_character_flag = {
+				flag = appointed_rc_event_flag
+				days = 2
+			}
+			appoint_target_to_available_high_consort_court_position_effect = {
+				LIEGE = root
+				CONSORT = scope:loved_consort
+			}
 		}
 		
 		ai_chance = {

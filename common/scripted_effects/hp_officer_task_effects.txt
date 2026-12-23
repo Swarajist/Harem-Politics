@@ -50,6 +50,7 @@ hp_officer_tasks_monthly_effect = {
 		hp_duty_forget_effect = { OFFICE = keeper }
 	}
 	hp_duties_refresh_effect = yes
+	hp_beauty_search_effect = yes
 	# Oversee Education, gone since 2026-12-23
 	if = {
 		limit = {

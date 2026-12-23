@@ -85,6 +85,13 @@ calyver_child_care_year_effect = {
 	}
 	if = {
 		limit = { var:hp_care_level <= hp_care_level_hardship }
+		if = {
+			limit = { NOT = { has_variable = hp_care_hard_years } }
+			set_variable = {
+				name = hp_care_hard_years
+				value = 0
+			}
+		}
 		change_variable = {
 			name = hp_care_hard_years
 			add = 1

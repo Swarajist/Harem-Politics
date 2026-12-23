@@ -1144,6 +1144,40 @@ harem_politics_valid_event_county_trigger = {
 }
 
 ## Recruit concubines requirements ##
+# Root = a ruler. A Muslim's concubines come from lands of another faith: their own, beside them, or as far as they can deal
+# with others
+hp_recruit_source_trigger = {
+	trigger_if = {
+		limit = { religion = religion:islam_religion }
+		OR = {
+			hp_recruit_near_source_trigger = yes
+			hp_recruit_far_source_trigger = yes
+		}
+	}
+	trigger_else = { always = yes }
+}
+hp_recruit_near_source_trigger = {
+	OR = {
+		any_neighboring_and_across_water_top_liege_realm_owner = {
+			any_realm_province = { religion != religion:islam_religion }
+		}
+		any_realm_province = { religion != religion:islam_religion }
+	}
+}
+hp_recruit_far_source_trigger = {
+	save_temporary_scope_as = hp_recruit_far_liege
+	any_independent_ruler = {
+		hp_recruit_far_ruler_trigger = { LIEGE = scope:hp_recruit_far_liege }
+	}
+}
+# Root = an independent ruler of another faith, whom LIEGE can deal with and whose people are of another faith too
+hp_recruit_far_ruler_trigger = {
+	religion != religion:islam_religion
+	this != $LIEGE$
+	is_landed = yes
+	in_diplomatic_range = $LIEGE$
+	any_realm_province = { religion != religion:islam_religion }
+}
 recruit_concubines_trigger = {
 	is_landed_or_landless_administrative = yes
 	hp_accepts_concubinage = yes
@@ -1151,16 +1185,8 @@ recruit_concubines_trigger = {
 		limit = {
 			religion = religion:islam_religion
 		}
-		OR = {
-			any_neighboring_and_across_water_top_liege_realm_owner = {
-				any_realm_province = {
-					religion != religion:islam_religion
-				}
-			}
-			any_realm_province = {
-				religion != religion:islam_religion
-			}
-		}
+		# Where they can come from is asked by the decisions (hp_recruit_source_trigger), so that they are shown without it
+		always = yes
 	}
 	trigger_else = {
 		OR = {

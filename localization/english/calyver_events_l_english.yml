@@ -352,7 +352,8 @@
 
  harem_politics.0004.end.desc: "in [ROOT.Char.Custom('random_my_harem_lowercase_localization')] is unsuitable.\n\nPerhaps it is time to elevate [loved_consort.GetHerHis] status."
  harem_politics.0004.a: "I will marry [loved_consort.GetTitledFirstName]."
- harem_politics.0004.b: "I shall appoint [loved_consort.GetHerHim] to a higher position."
+ harem_politics.0004.b: "I shall raise [loved_consort.GetHerHim] above all the others."
+ hp_raised_to_head_tt: "[hp_raised.GetShortUIName|U] takes the place of [hp_raised_over.GetShortUIName] as [GetCourtPositionType( 'hp_harem_head_court_position' ).GetName()]"
  harem_politics.0004.c: "It's not time yet."
  
  ################################

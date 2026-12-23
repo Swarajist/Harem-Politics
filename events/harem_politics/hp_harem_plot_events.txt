@@ -86,10 +86,7 @@ hp_harem_plot.0020 = {
 				exists = var:hp_plot_kind
 			}
 			var:hp_plot_target = { save_scope_as = hp_plot_victim }
-			save_scope_value_as = {
-				name = hp_plot_kind
-				value = var:hp_plot_kind
-			}
+			hp_plot_load_kind_effect = yes
 		}
 		# The deed is weighed again as things stand now (hp_plot_target_still_valid_trigger); if it no longer fits, the
 		# plot ends quietly

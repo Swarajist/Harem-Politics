@@ -103,21 +103,21 @@ hp_sovereign_bride_genetics_effect = {
 		random_list = {
 			1 = { # Superior genetics
 				modifier = { #Hegemons
-					add = 5
+					add = 2
 					scope:liege = {
 						highest_held_title_tier > tier_empire
 						can_have_imperial_consorts_trigger = yes
 					}
 				}
 				modifier = { #Emperors
-					add = 5
+					add = 1
 					scope:liege = {
 						highest_held_title_tier >= tier_empire
 						can_have_imperial_consorts_trigger = yes
 					}
 				}
 				modifier = { #Kings
-					add = 3
+					add = 1
 					scope:liege = {
 						can_have_imperial_consorts_trigger = yes
 					}
@@ -502,6 +502,35 @@ hp_select_concubine_location_effect = {
 						}
 					}
 				}
+				# Traders bring some from farther lands, and all of them if there is no such land near
+				if = {
+					limit = { hp_recruit_far_source_trigger = yes }
+					random = {
+						chance = 35
+						modifier = {
+							hp_recruit_near_source_trigger = no
+							add = 65
+						}
+						random_independent_ruler = {
+							limit = { hp_recruit_far_ruler_trigger = { LIEGE = scope:liege } }
+							weight = {
+								base = 1
+								modifier = {
+									highest_held_title_tier >= tier_duchy
+									add = 4
+								}
+								modifier = {
+									highest_held_title_tier >= tier_kingdom
+									add = 10
+								}
+							}
+							random_realm_province = {
+								limit = { religion != religion:islam_religion }
+								save_scope_as = concubine_location
+							}
+						}
+					}
+				}
 				# 2) IF FEWER THAN 3, ADD OWN REALM
 				if = {
 					limit = {
@@ -558,6 +587,10 @@ hp_select_concubine_location_effect = {
 			}
 			# PICK A LOCATION
 			if = {
+				limit = { exists = scope:concubine_location }
+				# From afar: nothing more to pick
+			}
+			else_if = {
 				limit = {
 					any_in_list = {
 						list = concubine_location_list
@@ -576,11 +609,12 @@ hp_select_concubine_location_effect = {
 						count > 1
 					}
 				}
-				ordered_in_list = {
+				# The likelier lands more often, not always the same one
+				random_in_list = {
 					list = concubine_location_list
-					order_by = {
-						value = 1
-						add = recruit_muslim_concubines_county_value
+					weight = {
+						base = 1
+						modifier = { add = recruit_muslim_concubines_county_value }
 					}
 					save_scope_as = concubine_location
 				}

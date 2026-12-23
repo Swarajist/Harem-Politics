@@ -1,6 +1,7 @@
 ﻿## Harem Politics: the tasks of the Head of the Harem's office: Select Palace Beauties, one for each kind to look for ##
 # None is better than another; they find people of different sorts, and the last, at Splendor 5, of every sort at once. Each
-# month someone may be found (hp_beauty_search_effect): the chance goes by the Head's authority, and what is looked for is
+# month brings the end of the search nearer (hp_beauty_search_effect, on the household's monthly tick): how long it can take
+# goes by the Head's authority, and what is looked for is
 # there only by a fixed chance (hp_beauty_qualities_effect). var:hp_beauty_search on the ruler is the kind looked for. The
 # Head's other four tasks belong to a second office of theirs, so that one can be under way beside this
 # (hp_harem_duties_tasks.txt).
@@ -30,10 +31,6 @@ hp_harem_head_task_beauties_any = {
 			}
 		}
 	}
-	on_monthly = {
-		scope:liege = { hp_beauty_search_effect = yes }
-	}
-
 	ai_will_do = {
 		value = 0
 	}
@@ -74,10 +71,6 @@ hp_harem_head_task_beauties_looks = {
 			}
 		}
 	}
-	on_monthly = {
-		scope:liege = { hp_beauty_search_effect = yes }
-	}
-
 	ai_will_do = {
 		value = 0
 	}
@@ -119,10 +112,6 @@ hp_harem_head_task_beauties_lineage = {
 			}
 		}
 	}
-	on_monthly = {
-		scope:liege = { hp_beauty_search_effect = yes }
-	}
-
 	ai_will_do = {
 		value = 0
 	}
@@ -163,10 +152,6 @@ hp_harem_head_task_beauties_wits = {
 			}
 		}
 	}
-	on_monthly = {
-		scope:liege = { hp_beauty_search_effect = yes }
-	}
-
 	ai_will_do = {
 		value = 0
 	}
@@ -220,10 +205,6 @@ hp_harem_head_task_beauties_paragon = {
 			}
 		}
 	}
-	on_monthly = {
-		scope:liege = { hp_beauty_search_effect = yes }
-	}
-
 	ai_will_do = {
 		value = 0
 	}

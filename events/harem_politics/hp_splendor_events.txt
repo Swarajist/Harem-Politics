@@ -21,6 +21,10 @@ hp_splendor.0001 = {
 			desc = hp_splendor.0001.looks_poet
 		}
 		triggered_desc = {
+			trigger = { scope:hp_beauty_looks ?= flag:lustful }
+			desc = hp_splendor.0001.looks_lustful
+		}
+		triggered_desc = {
 			trigger = { scope:hp_beauty_looks ?= flag:gregarious }
 			desc = hp_splendor.0001.looks_gregarious
 		}

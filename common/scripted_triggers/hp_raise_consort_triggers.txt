@@ -1,0 +1,26 @@
+﻿## Harem Politics: raising a consort above the others (harem_politics.0004) ##
+
+# Root = a consort of LIEGE, outside the Four Consorts' realms. There is a place to raise them to: a spouse can be made
+# primary spouse, and any consort can take the Head of the Harem's seat from another consort (never from the ruler's kin)
+hp_raise_consort_trigger = {
+	is_consort_of = $LIEGE$
+	$LIEGE$ = { can_have_four_consorts_trigger = no }
+	NOT = { $LIEGE$.primary_spouse ?= this }
+	OR = {
+		is_spouse_of = $LIEGE$
+		hp_raise_to_head_trigger = { LIEGE = $LIEGE$ }
+	}
+}
+# Root = a consort of LIEGE. The Head of LIEGE's harem is another consort, and they could take the seat
+hp_raise_to_head_trigger = {
+	$LIEGE$ = {
+		is_ai = no
+		exists = var:hp_task_head
+	}
+	$LIEGE$.var:hp_task_head = {
+		is_alive = yes
+		is_consort_of = $LIEGE$
+	}
+	NOT = { $LIEGE$.var:hp_task_head = this }
+	hp_head_challenger_trigger = { LIEGE = $LIEGE$ }
+}
