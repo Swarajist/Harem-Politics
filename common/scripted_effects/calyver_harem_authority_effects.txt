@@ -383,6 +383,37 @@ calyver_harem_authority_backing_effect = {
 					name = hp_auth_lean
 					multiply = hp_auth_member_weight
 				}
+				# For the portraits: what they think of each, and whether they have a tie
+				set_variable = {
+					name = hp_auth_of_head
+					value = "opinion(scope:hp_auth_head_now)"
+					days = 60
+				}
+				set_variable = {
+					name = hp_auth_of_keeper
+					value = "opinion(scope:hp_auth_keeper_now)"
+					days = 60
+				}
+				set_variable = {
+					name = hp_auth_gap
+					value = {
+						value = hp_auth_member_gap
+						abs = yes
+					}
+					days = 60
+				}
+				if = {
+					limit = { calyver_harem_authority_tied_trigger = yes }
+					set_variable = {
+						name = hp_auth_tied
+						value = 1
+						days = 60
+					}
+				}
+				else_if = {
+					limit = { has_variable = hp_auth_tied }
+					remove_variable = hp_auth_tied
+				}
 				if = {
 					limit = { is_adult = no }
 					change_variable = {

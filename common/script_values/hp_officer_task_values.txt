@@ -63,6 +63,8 @@ hp_duties_splendor_level = {
 hp_task_peace_work = 12
 hp_task_graces_work = 6
 hp_task_network_work = 12
+# Order the Chambers and Guard the Household: until they win someone over, and turn someone away
+hp_task_sway_work = 6
 hp_task_peace_months = {
 	value = hp_task_peace_work
 	divide = hp_head_duties_strength
@@ -73,6 +75,11 @@ hp_task_graces_months = {
 }
 hp_task_network_months = {
 	value = hp_task_network_work
+	divide = hp_keeper_duties_strength
+}
+
+hp_task_sway_months = {
+	value = hp_task_sway_work
 	divide = hp_keeper_duties_strength
 }
 

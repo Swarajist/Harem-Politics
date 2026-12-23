@@ -37,6 +37,8 @@ hp_patron_start_effect = {
 				value = scope:hp_presenter
 			}
 		}
+		# Someone high in favor does not care for a newcomer
+		hp_task_turns_away_high_effect = { OFFICER = scope:hp_presenter }
 	}
 }
 

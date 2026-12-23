@@ -58,3 +58,18 @@ hp_auth_overbearing_opinion = {
 	years = 3
 	stacking = no
 }
+
+# One of the harem, of the Head or the Keeper, whose task has done them a good turn or a bad one (hp_task_wins_over_effect,
+# hp_task_turns_away_effect)
+hp_task_won_over_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_turned_away_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 5
+	stacking = yes
+}

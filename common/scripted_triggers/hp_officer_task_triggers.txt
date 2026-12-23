@@ -27,6 +27,13 @@ hp_duty_consort_trigger = {
 	is_imprisoned = no
 }
 
+# Root = one of the harem. A task of OFFICER's can win them over, or turn them away
+hp_task_can_sway_trigger = {
+	is_alive = yes
+	age >= 10
+	NOT = { this = $OFFICER$ }
+}
+
 # Root = a consort. There is another of LIEGE's consorts they could be friends with
 hp_peace_friend_possible_trigger = {
 	save_temporary_scope_as = hp_peace_candidate

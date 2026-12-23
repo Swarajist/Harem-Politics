@@ -184,6 +184,9 @@ hp_harem_keeper_duty_chambers = {
 			hp_duty_end_effect = { OFFICE = keeper DUTY = chambers }
 		}
 	}
+	on_monthly = {
+		scope:liege = { hp_keeper_duty_chambers_work_effect = yes }
+	}
 
 	ai_will_do = {
 		value = 0
@@ -202,6 +205,9 @@ hp_harem_keeper_duty_guard = {
 		hidden_effect = {
 			hp_duty_end_effect = { OFFICE = keeper DUTY = guard }
 		}
+	}
+	on_monthly = {
+		scope:liege = { hp_keeper_duty_guard_work_effect = yes }
 	}
 
 	ai_will_do = {

@@ -1138,7 +1138,8 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Backing** (`calyver_harem_authority_backing_effect`, `hp_auth_backing`): each consort, household kinsman and child backs the officer
   they like better, by the difference of their two opinions: none within 10, all of it at 60. Someone at -50 or less toward both backs neither,
   unless only one is their rival. Weight: the ruler's mother or grandmother and a Beloved consort 3, Favored 2, other adults 1, children 0.5 and
-  together a fifth of the harem at most. Worth 30 x (Head's - Keeper's) / (both + 4): only those who take a side count, so that a friend is worth
+  together a fifth of the harem at most; under ten, none. A friend, family or a rival of the other counts in full, someone who merely likes
+  one better for a third: otherwise traits alone (sins and virtues) decide a large harem. Worth 30 x (Head's - Keeper's) / (both + 4): only those who take a side count, so that a friend is worth
   as much in a large harem as in a small one. Counted monthly, when a seat changes hands, after a quarrel, and on opening the window if older
   than five days; never while it draws.
 - **The balance** starts even and adds backing (30 at most), a fifth of the difference in standing (20 at most), support and rulings; the
@@ -1151,11 +1152,27 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Whom a quarrel is about** (`scope:hp_third`; not in the Rising Star): an adult who backs neither. +25 toward the winner and -20 toward the loser,
   fading over five years, 35% to become the winner's friend and 20% the loser's rival.
 - **Quarrels:** 5% a month, 10% if contested or the Head is away, 10 more for rivals, a fifth for friends.
-- **Tooltips:** the bar's, and those of the two names, show the portraits of the six staunchest backers of each side, and why.
+- **Tasks:** each wins over someone in the harem (+20 opinion of the officer, one in four becomes their friend) and turns someone away (-15, one in
+  ten becomes their rival), both fading over five years (`hp_task_wins_over_effect`, `hp_task_turns_away_effect`). Children under ten are left out.
+
+  | Task | Wins over | Turns away |
+  |---|---|---|
+  | Keep the Peace | the two consorts | |
+  | Cultivate Graces | the consort taught | her rivals in the harem |
+  | Oversee Children | a child whose care improves, and the mother | the mother of an Over-pampered child |
+  | Palace Beauties | whoever is taken in (a friend) | one of the six highest in favor |
+  | Order the Chambers, every 10 to 4 months | a consort low in favor | one of the six highest in favor |
+  | Guard the Household, every 10 to 4 months | a mother or one of the family | a consort with a lover or a hostile scheme |
+  | Whisper Network | 3 authority for each secret | whoever at court had it |
+  | Palace Workshops | | |
+
+- **Tooltips:** short tables, a name and a number. The bar: who holds what, and where it is heading. The Head's and the Keeper's names (blue,
+  underlined): an even share, backing, standing, support and recent quarrels, which add up to where they are heading, and the portraits of their six
+  staunchest backers with their tie or how much better they like them. Details are a hover deeper. The numbers are for building it; later more abstract.
 - **As before:** 50 can't be married off, 75 takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
 - **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, plum for the favorites, and no text on it.
-- **Next:** tasks that win over some and turn away others; events with a third person; who leads shapes the harem.
+- **Next:** events with a third person; who leads shapes the harem.
 - **Ideas not built:** the favorites as a third party; steadier kin and livelier consort Heads; the patron's
   boost by authority.
 

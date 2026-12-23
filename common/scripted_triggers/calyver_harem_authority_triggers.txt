@@ -51,6 +51,24 @@ calyver_harem_authority_takes_side_trigger = {
 		}
 	}
 }
+# The same, of someone who takes a side: they have a tie to whom they back (a friend or family), or are the other's rival
+calyver_harem_authority_tied_trigger = {
+	trigger_if = {
+		limit = { hp_auth_member_gap > 0 }
+		OR = {
+			hp_auth_friend_of_trigger = { WHOM = scope:hp_auth_head_now }
+			is_close_or_extended_family_of = scope:hp_auth_head_now
+			hp_auth_rival_of_trigger = { WHOM = scope:hp_auth_keeper_now }
+		}
+	}
+	trigger_else = {
+		OR = {
+			hp_auth_friend_of_trigger = { WHOM = scope:hp_auth_keeper_now }
+			is_close_or_extended_family_of = scope:hp_auth_keeper_now
+			hp_auth_rival_of_trigger = { WHOM = scope:hp_auth_head_now }
+		}
+	}
+}
 hp_auth_rival_of_trigger = {
 	OR = {
 		has_relation_rival = $WHOM$
@@ -67,9 +85,10 @@ hp_auth_friend_of_trigger = {
 }
 
 # this = one of the harem, scope:hp_auth_liege = the ruler. Whoever has a word in it: the consorts, and the kin and children of
-# the household, but for the Head and the Keeper themselves
+# the household, but for the Head and the Keeper themselves, and children under ten
 calyver_harem_authority_has_word_trigger = {
 	is_alive = yes
+	age >= 10
 	is_imprisoned = no
 	this != scope:hp_auth_head_now
 	this != scope:hp_auth_keeper_now

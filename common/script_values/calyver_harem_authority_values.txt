@@ -69,7 +69,8 @@ hp_auth_member_gap = {
 # Within 10 of each other they back neither
 hp_auth_member_gap_least = 10
 hp_auth_member_gap_least_negative = -10
-# From 1, wholly the Head's, to -1, wholly the Keeper's: all of it at a difference of 60, as much as a friendship is worth
+# From 1, wholly the Head's, to -1, wholly the Keeper's: all of it at a difference of 60, as much as a friendship is worth. Only a friend,
+# family or a rival of the other goes so far; someone who merely likes one better goes a third of the way
 hp_auth_member_lean = {
 	value = 0
 	if = {
@@ -78,10 +79,14 @@ hp_auth_member_lean = {
 		divide = 60
 		min = -1
 		max = 1
+		if = {
+			limit = { calyver_harem_authority_tied_trigger = no }
+			divide = 3
+		}
 	}
 }
 # What their word is worth: the ruler's mother or grandmother and a Beloved consort 3, a Favored one 2, anyone else grown 1,
-# a child a half
+# a child a half (from ten on: calyver_harem_authority_has_word_trigger)
 hp_auth_member_weight = {
 	value = 1
 	if = {
@@ -156,8 +161,7 @@ hp_auth_backing_keeper = {
 	value = hp_auth_backing_head
 	multiply = -1
 }
-# How many back each side, how many of them the tooltip has no room for, and how many back neither
-hp_auth_shown_most = 6
+# How many back each side, and how many back neither
 hp_auth_backers_head = {
 	value = 0
 	if = {
@@ -171,16 +175,6 @@ hp_auth_backers_keeper = {
 		limit = { has_variable = hp_auth_backers_keeper_n }
 		value = var:hp_auth_backers_keeper_n
 	}
-}
-hp_auth_backers_head_more = {
-	value = hp_auth_backers_head
-	subtract = hp_auth_shown_most
-	min = 0
-}
-hp_auth_backers_keeper_more = {
-	value = hp_auth_backers_keeper
-	subtract = hp_auth_shown_most
-	min = 0
 }
 hp_auth_undecided = {
 	value = 0
@@ -588,6 +582,11 @@ hp_auth_keeper_target = {
 		subtract = hp_auth_head_target
 		min = 0
 	}
+}
+# Half of the remainder: what each would have but for all that (the tooltips)
+hp_auth_even_share = {
+	value = hp_auth_remainder
+	divide = 2
 }
 # A month's step toward it, for the Head: 2 at most
 hp_auth_step_most = 2

@@ -63,7 +63,7 @@ hp_harem_authority_state_localization = {
 	}
 }
 
-# Root = one of the harem who backs the Head: why (the tooltip on the bar)
+# Root = one of the harem who backs the Head: their tie, if any (the tooltip on that side's name)
 hp_auth_backs_head_localization = {
 	type = character
 	text = {
@@ -79,12 +79,12 @@ hp_auth_backs_head_localization = {
 		localization_key = HP_AUTH_BACKS_RIVAL_KEEPER
 	}
 	text = {
-		localization_key = HP_AUTH_BACKS_LIKES
+		localization_key = HP_AUTH_NOTHING
 		fallback = yes
 	}
 }
 
-# Root = one of the harem who backs the Keeper: why (the tooltip on the bar)
+# Root = one of the harem who backs the Keeper: their tie, if any (the tooltip on that side's name)
 hp_auth_backs_keeper_localization = {
 	type = character
 	text = {
@@ -100,7 +100,7 @@ hp_auth_backs_keeper_localization = {
 		localization_key = HP_AUTH_BACKS_RIVAL_HEAD
 	}
 	text = {
-		localization_key = HP_AUTH_BACKS_LIKES
+		localization_key = HP_AUTH_NOTHING
 		fallback = yes
 	}
 }

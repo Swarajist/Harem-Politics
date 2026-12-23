@@ -278,6 +278,162 @@ hp_duty_progress_effect = {
 	}
 }
 
+### Whom the tasks win over, and whom they turn away ###
+
+# Scope: one of the harem; $OFFICER$ = the Head or the Keeper, whose task has done them a good turn. They like them better, and
+# one in four becomes their friend. Children under ten have no say in the harem, and are left out of it
+hp_task_wins_over_effect = {
+	if = {
+		limit = {
+			$OFFICER$ ?= { is_alive = yes }
+			hp_task_can_sway_trigger = { OFFICER = $OFFICER$ }
+		}
+		add_opinion = {
+			target = $OFFICER$
+			modifier = hp_task_won_over_opinion
+		}
+		if = {
+			limit = {
+				is_adult = yes
+				can_set_relation_friend_trigger = { CHARACTER = $OFFICER$ }
+			}
+			random = {
+				chance = 25
+				set_relation_friend = {
+					reason = hp_task_friend_reason
+					target = $OFFICER$
+				}
+			}
+		}
+	}
+}
+# The same, for a bad one: one in ten becomes their rival
+hp_task_turns_away_effect = {
+	if = {
+		limit = {
+			$OFFICER$ ?= { is_alive = yes }
+			hp_task_can_sway_trigger = { OFFICER = $OFFICER$ }
+		}
+		add_opinion = {
+			target = $OFFICER$
+			modifier = hp_task_turned_away_opinion
+		}
+		if = {
+			limit = { can_set_relation_rival_trigger = { CHARACTER = $OFFICER$ } }
+			random = {
+				chance = 10
+				set_relation_rival = {
+					reason = hp_task_rival_reason
+					target = $OFFICER$
+				}
+			}
+		}
+	}
+}
+# Scope: a player ruler. One of the consorts highest in their favor (of the first six, but for the Head) turns away from
+# $OFFICER$
+hp_task_turns_away_high_effect = {
+	save_scope_as = hp_sway_liege
+	ordered_consort = {
+		limit = {
+			hp_duty_consort_trigger = { LIEGE = scope:hp_sway_liege }
+			NOT = { scope:hp_sway_liege.var:hp_task_head ?= this }
+			has_variable = favor
+		}
+		order_by = var:favor
+		max = 6
+		check_range_bounds = no
+		add_to_temporary_list = hp_sway_high
+	}
+	random_in_list = {
+		list = hp_sway_high
+		hp_task_turns_away_effect = { OFFICER = $OFFICER$ }
+	}
+}
+
+# Scope: a player ruler. A month of Order the Chambers: in time a consort low in favor has her evening, and likes the Keeper for
+# it; one high in favor gives hers up, and does not
+hp_keeper_duty_chambers_work_effect = {
+	hp_duty_progress_effect = { OFFICE = keeper WORK = hp_task_sway_work }
+	if = {
+		limit = { var:hp_keeper_task_progress >= hp_task_sway_work }
+		save_scope_as = hp_sway_liege
+		random_consort = {
+			limit = {
+				hp_duty_consort_trigger = { LIEGE = scope:hp_sway_liege }
+				NOT = { scope:hp_sway_liege.var:hp_task_head ?= this }
+				has_variable = favor
+				var:favor < neutral_consort_lower_limit
+			}
+			save_scope_as = hp_swayed
+		}
+		if = {
+			limit = { exists = scope:hp_swayed }
+			remove_variable = hp_keeper_task_progress
+			scope:hp_swayed = { hp_task_wins_over_effect = { OFFICER = scope:hp_sway_liege.var:hp_auth_keeper_char } }
+			hp_task_turns_away_high_effect = { OFFICER = scope:hp_sway_liege.var:hp_auth_keeper_char }
+			clear_saved_scope = hp_swayed
+		}
+	}
+}
+
+# Scope: a player ruler. A month of Guard the Household: in time a mother of the ruler's children or one of the family feels the
+# safer for it, and whoever has a lover or a hostile scheme feels watched
+hp_keeper_duty_guard_work_effect = {
+	hp_duty_progress_effect = { OFFICE = keeper WORK = hp_task_sway_work }
+	if = {
+		limit = { var:hp_keeper_task_progress >= hp_task_sway_work }
+		save_scope_as = hp_sway_liege
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				NOT = { scope:hp_sway_liege.var:hp_task_head ?= this }
+				OR = {
+					hp_household_member_trigger = { LIEGE = scope:hp_sway_liege }
+					AND = {
+						is_consort_of = scope:hp_sway_liege
+						any_child = {
+							is_alive = yes
+							is_adult = no
+							is_child_of = scope:hp_sway_liege
+						}
+					}
+				}
+			}
+			save_scope_as = hp_swayed
+		}
+		random_consort = {
+			limit = {
+				hp_duty_consort_trigger = { LIEGE = scope:hp_sway_liege }
+				NOT = { scope:hp_sway_liege.var:hp_task_head ?= this }
+				NOT = { this = scope:hp_swayed }
+				OR = {
+					any_relation = {
+						type = lover
+						this != scope:hp_sway_liege
+					}
+					any_scheme = { is_hostile = yes }
+				}
+			}
+			save_scope_as = hp_swayed_away
+		}
+		if = {
+			limit = {
+				OR = {
+					exists = scope:hp_swayed
+					exists = scope:hp_swayed_away
+				}
+			}
+			remove_variable = hp_keeper_task_progress
+			scope:hp_swayed ?= { hp_task_wins_over_effect = { OFFICER = scope:hp_sway_liege.var:hp_auth_keeper_char } }
+			scope:hp_swayed_away ?= { hp_task_turns_away_effect = { OFFICER = scope:hp_sway_liege.var:hp_auth_keeper_char } }
+			clear_saved_scope = hp_swayed
+			clear_saved_scope = hp_swayed_away
+		}
+	}
+}
+
 # Scope: a player ruler. A month of Keep the Peace: in time a rivalry between two consorts ends, or without one, two of them
 # become friends
 hp_head_duty_peace_work_effect = {
@@ -311,7 +467,11 @@ hp_head_duty_peace_work_effect = {
 				title = hp_duty_peace_rivals_title
 				left_icon = scope:hp_peace_first
 				right_icon = scope:hp_peace_second
-				scope:hp_peace_first = { remove_relation_rival = scope:hp_peace_second }
+				scope:hp_peace_first = {
+					remove_relation_rival = scope:hp_peace_second
+					hp_task_wins_over_effect = { OFFICER = scope:hp_peace_liege.var:hp_task_head }
+				}
+				scope:hp_peace_second = { hp_task_wins_over_effect = { OFFICER = scope:hp_peace_liege.var:hp_task_head } }
 			}
 		}
 		else = {
@@ -345,7 +505,9 @@ hp_head_duty_peace_work_effect = {
 							reason = consort_friendship_reason
 							target = scope:hp_peace_second
 						}
+						hp_task_wins_over_effect = { OFFICER = scope:hp_peace_liege.var:hp_task_head }
 					}
+					scope:hp_peace_second = { hp_task_wins_over_effect = { OFFICER = scope:hp_peace_liege.var:hp_task_head } }
 				}
 			}
 		}
@@ -377,8 +539,12 @@ hp_head_duty_graces_work_effect = {
 				title = hp_duty_graces_title
 				left_icon = scope:hp_graced
 				right_icon = var:hp_task_head
-				scope:hp_graced = { add_character_modifier = hp_harem_graces_modifier }
+				scope:hp_graced = {
+					add_character_modifier = hp_harem_graces_modifier
+					hp_task_wins_over_effect = { OFFICER = scope:hp_graces_liege.var:hp_task_head }
+				}
 			}
+			hp_graces_rivals_effect = yes
 			hp_duties_refresh_effect = yes
 		}
 		else = {
@@ -407,11 +573,26 @@ hp_head_duty_graces_work_effect = {
 							add_diplomacy_skill = 1
 						}
 						else = { add_learning_skill = 1 }
+						hp_task_wins_over_effect = { OFFICER = scope:hp_graces_liege.var:hp_task_head }
 					}
 				}
+				hp_graces_rivals_effect = yes
 			}
 		}
 		clear_saved_scope = hp_graced
+	}
+}
+# scope:hp_graces_liege = the ruler, scope:hp_graced = the consort taught. Her rivals in the harem hold it against the Head
+hp_graces_rivals_effect = {
+	scope:hp_graced = {
+		every_relation = {
+			type = rival
+			limit = {
+				hp_duty_consort_trigger = { LIEGE = scope:hp_graces_liege }
+				NOT = { scope:hp_graces_liege.var:hp_task_head ?= this }
+			}
+			hp_task_turns_away_effect = { OFFICER = scope:hp_graces_liege.var:hp_task_head }
+		}
 	}
 }
 
@@ -478,12 +659,15 @@ hp_children_even_care_effect = {
 					name = hp_care_level
 					add = -1
 				}
+				hp_children_mother_effect = { SWAY = turns_away }
 			}
 			else = {
 				change_variable = {
 					name = hp_care_level
 					add = 1
 				}
+				hp_task_wins_over_effect = { OFFICER = scope:hp_care_liege.var:hp_task_head }
+				hp_children_mother_effect = { SWAY = wins_over }
 			}
 			# Those no one claims for keep a bar of their own, which would undo it
 			if = {
@@ -494,6 +678,18 @@ hp_children_even_care_effect = {
 				}
 			}
 		}
+	}
+}
+
+# Scope: a child whose care the Head has seen to, scope:hp_care_liege. Their mother (or father) in the harem likes the Head better for it, or
+# worse ($SWAY$ = wins_over or turns_away)
+hp_children_mother_effect = {
+	random_parent = {
+		limit = {
+			hp_duty_consort_trigger = { LIEGE = scope:hp_care_liege }
+			NOT = { scope:hp_care_liege.var:hp_task_head ?= this }
+		}
+		hp_task_$SWAY$_effect = { OFFICER = scope:hp_care_liege.var:hp_task_head }
 	}
 }
 
@@ -593,6 +789,19 @@ hp_keeper_duty_network_work_effect = {
 				left_icon = scope:hp_network_target
 				right_icon = court_position:hp_harem_keeper_court_position
 				scope:hp_network_secret = { reveal_to = scope:hp_network_liege }
+				if = {
+					limit = { calyver_harem_authority_flashpoint_trigger = yes }
+					calyver_harem_authority_shift_effect = {
+						TO = keeper
+						AMOUNT = 3
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:hp_network_target ?= { is_courtier_of = scope:hp_network_liege }
+				}
+				scope:hp_network_target = { hp_task_turns_away_effect = { OFFICER = scope:hp_network_liege.var:hp_auth_keeper_char } }
 			}
 			clear_saved_scope = hp_network_target
 			clear_saved_scope = hp_network_secret
