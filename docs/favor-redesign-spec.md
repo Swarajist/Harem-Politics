@@ -1050,9 +1050,14 @@ After a design review. Principle: the game never forces the player to work the s
 - **Select Palace Beauties** (hp_harem_head_task_beauties_*, hp_splendor.0001; in place of Oversee Education): the office's five
   tasks, one for each kind to look for. None is better than another; they differ in whom they bring.
   - Each month someone may be found: on average once in 36 months, down to 12, by the Head's authority. Never certain.
-  - Anyone (nothing asked), Looks, Lineage (hp_beauty_noble_house_effect) and Wits: 50% that they have it. Paragons, from
-    Splendor 5: 35% for each of the three. Chosen before, it stays if Splendor falls.
-  - Cost a month: 1 prestige, and 0.2 for each consort. Nothing while no more concubines can be taken.
+  - Anyone: nothing asked, no cost. Looks, Blood (hp_harem_head_task_beauties_lineage) and Wits: 25% that they have it, in one
+    form of several, by weight. Paragons, from Splendor 5: 25% for each of the three. Chosen before, it stays if Splendor falls.
+    - Looks: beauty trait 30/20/5 (ranks 1/2/3), Fecund 15, Poet 12, Harem Graces 12, Gregarious 10.
+    - Blood: a noble house 40 (hp_beauty_noble_house_effect), Hale line 20/12/3, Strong 15, Pure-blooded 7, Giant 3.
+    - Wits: intellect trait 18/12/3, Shrewd 20, education of rank 3 or 4 25, the skill of their education at 15 to 18 22.
+  - This comes on top of what any candidate may be created with (hp_regular_jarya_genetics_effect and its like).
+  - The tooltips say "a chance", without the percentages.
+  - Cost a month: 1 prestige, and 0.05 for each consort (Paragons 0.25). Nothing while no more concubines can be taken.
   - The office's aptitude is the Head's authority, as in the second office.
 - **The harem's offices** (Head of the Harem, Harem Keeper) are left out of the court tab, and are seen to in the Harem
   window alone: click the empty seat to appoint a Keeper, hover over the Keeper to replace or dismiss them. The Head's office

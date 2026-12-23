@@ -1,6 +1,6 @@
 ﻿## Harem Politics: the office of the Head of the Harem (spec section 22k) ##
 # The office goes with the seat. Its tasks are Select Palace Beauties, one for each kind to look for (hp_harem_head_tasks.txt).
-#	hp_beauty_search: flag:any, looks, lineage, wits or paragon, while one is under way
+#	hp_beauty_search: flag:any, looks, lineage (shown as Blood), wits or paragon, while one is under way
 
 # Scope: a ruler, once var:hp_task_head is up to date (not root: the Harem window refreshes the Head without one).
 # Whoever heads the harem holds the office, if they can
@@ -71,90 +71,392 @@ hp_beauty_search_effect = {
 	}
 }
 
-# Root = a player ruler, scope:bride = whom the Head found (hp_splendor.0001). What was looked for is there only by chance.
-# hp_beauty_has_looks, _lineage and _wits are saved for the event's text
+# Root = a player ruler, scope:bride = whom the Head found (hp_splendor.0001). What was looked for is there only by chance,
+# and in one form of several. Saved for the event's text, as flags:
+#	hp_beauty_looks: beauty, fecund, poet, gregarious, graces
+#	hp_beauty_blood: house (then scope:hp_beauty_kinsman is set), physique, strong, giant, pure
+#	hp_beauty_wits: clever, learned, skilled
 hp_beauty_qualities_effect = {
 	if = {
-		limit = { var:hp_beauty_search ?= flag:looks }
+		limit = {
+			OR = {
+				var:hp_beauty_search ?= flag:looks
+				var:hp_beauty_search ?= flag:paragon
+			}
+		}
 		random = {
 			chance = hp_task_beauties_quality_chance
 			hp_beauty_looks_effect = yes
 		}
 	}
-	else_if = {
-		limit = { var:hp_beauty_search ?= flag:lineage }
+	if = {
+		limit = {
+			OR = {
+				var:hp_beauty_search ?= flag:lineage
+				var:hp_beauty_search ?= flag:paragon
+			}
+		}
 		random = {
 			chance = hp_task_beauties_quality_chance
-			hp_beauty_noble_house_effect = yes
+			hp_beauty_blood_effect = yes
 		}
 	}
-	else_if = {
-		limit = { var:hp_beauty_search ?= flag:wits }
+	if = {
+		limit = {
+			OR = {
+				var:hp_beauty_search ?= flag:wits
+				var:hp_beauty_search ?= flag:paragon
+			}
+		}
 		random = {
 			chance = hp_task_beauties_quality_chance
-			hp_beauty_wits_effect = yes
-		}
-	}
-	else_if = {
-		limit = { var:hp_beauty_search ?= flag:paragon }
-		random = {
-			chance = hp_task_beauties_paragon_chance
-			hp_beauty_looks_effect = yes
-		}
-		random = {
-			chance = hp_task_beauties_paragon_chance
-			hp_beauty_noble_house_effect = yes
-		}
-		random = {
-			chance = hp_task_beauties_paragon_chance
 			hp_beauty_wits_effect = yes
 		}
 	}
 }
-# Root = a player ruler, scope:bride. A lesser or an unhappy trait of the kind gives way
+
+# Root = a player ruler, scope:bride. Each may have some of it already, from how they were created: what they have, or have
+# better, is not drawn again
 hp_beauty_looks_effect = {
-	scope:bride = {
-		hp_beauty_trait_effect = { KIND = beauty }
+	random_list = {
+		30 = {
+			trigger = {
+				scope:bride = {
+					NOR = {
+						has_trait = beauty_good_1
+						has_trait = beauty_good_2
+						has_trait = beauty_good_3
+					}
+				}
+			}
+			scope:bride = { hp_beauty_trait_effect = { KIND = beauty RANK = 1 } }
+			save_scope_value_as = {
+				name = hp_beauty_looks
+				value = flag:beauty
+			}
+		}
+		20 = {
+			trigger = {
+				scope:bride = {
+					NOR = {
+						has_trait = beauty_good_2
+						has_trait = beauty_good_3
+					}
+				}
+			}
+			scope:bride = { hp_beauty_trait_effect = { KIND = beauty RANK = 2 } }
+			save_scope_value_as = {
+				name = hp_beauty_looks
+				value = flag:beauty
+			}
+		}
+		5 = {
+			trigger = {
+				scope:bride = { NOT = { has_trait = beauty_good_3 } }
+			}
+			scope:bride = { hp_beauty_trait_effect = { KIND = beauty RANK = 3 } }
+			save_scope_value_as = {
+				name = hp_beauty_looks
+				value = flag:beauty
+			}
+		}
+		15 = {
+			trigger = {
+				scope:bride = { NOT = { has_trait = fecund } }
+			}
+			scope:bride = { add_trait = fecund }
+			save_scope_value_as = {
+				name = hp_beauty_looks
+				value = flag:fecund
+			}
+		}
+		12 = {
+			trigger = {
+				scope:bride = { NOT = { has_trait = lifestyle_poet } }
+			}
+			scope:bride = { add_trait = lifestyle_poet }
+			save_scope_value_as = {
+				name = hp_beauty_looks
+				value = flag:poet
+			}
+		}
+		10 = {
+			trigger = {
+				scope:bride = {
+					NOR = {
+						has_trait = gregarious
+						has_trait = shy
+					}
+				}
+			}
+			scope:bride = { add_trait = gregarious }
+			save_scope_value_as = {
+				name = hp_beauty_looks
+				value = flag:gregarious
+			}
+		}
+		12 = {
+			trigger = {
+				scope:bride = { NOT = { has_character_modifier = hp_harem_graces_modifier } }
+			}
+			scope:bride = { add_character_modifier = hp_harem_graces_modifier }
+			save_scope_value_as = {
+				name = hp_beauty_looks
+				value = flag:graces
+			}
+		}
 	}
-	save_scope_value_as = {
-		name = hp_beauty_has_looks
-		value = yes
+}
+hp_beauty_blood_effect = {
+	random_list = {
+		40 = {
+			hp_beauty_noble_house_effect = yes
+			if = {
+				limit = { exists = scope:hp_beauty_kinsman }
+				save_scope_value_as = {
+					name = hp_beauty_blood
+					value = flag:house
+				}
+			}
+			# No house to send anyone: of sound stock at least
+			else_if = {
+				limit = {
+					scope:bride = { NOT = { has_trait = strong } }
+				}
+				scope:bride = { add_trait = strong }
+				save_scope_value_as = {
+					name = hp_beauty_blood
+					value = flag:strong
+				}
+			}
+		}
+		20 = {
+			trigger = {
+				scope:bride = {
+					NOR = {
+						has_trait = physique_good_1
+						has_trait = physique_good_2
+						has_trait = physique_good_3
+					}
+				}
+			}
+			scope:bride = { hp_beauty_trait_effect = { KIND = physique RANK = 1 } }
+			save_scope_value_as = {
+				name = hp_beauty_blood
+				value = flag:physique
+			}
+		}
+		12 = {
+			trigger = {
+				scope:bride = {
+					NOR = {
+						has_trait = physique_good_2
+						has_trait = physique_good_3
+					}
+				}
+			}
+			scope:bride = { hp_beauty_trait_effect = { KIND = physique RANK = 2 } }
+			save_scope_value_as = {
+				name = hp_beauty_blood
+				value = flag:physique
+			}
+		}
+		3 = {
+			trigger = {
+				scope:bride = { NOT = { has_trait = physique_good_3 } }
+			}
+			scope:bride = { hp_beauty_trait_effect = { KIND = physique RANK = 3 } }
+			save_scope_value_as = {
+				name = hp_beauty_blood
+				value = flag:physique
+			}
+		}
+		15 = {
+			trigger = {
+				scope:bride = { NOT = { has_trait = strong } }
+			}
+			scope:bride = { add_trait = strong }
+			save_scope_value_as = {
+				name = hp_beauty_blood
+				value = flag:strong
+			}
+		}
+		3 = {
+			trigger = {
+				scope:bride = { NOT = { has_trait = giant } }
+			}
+			scope:bride = { add_trait = giant }
+			save_scope_value_as = {
+				name = hp_beauty_blood
+				value = flag:giant
+			}
+		}
+		7 = {
+			trigger = {
+				scope:bride = { NOT = { has_trait = pure_blooded } }
+			}
+			scope:bride = { add_trait = pure_blooded }
+			save_scope_value_as = {
+				name = hp_beauty_blood
+				value = flag:pure
+			}
+		}
 	}
 }
 hp_beauty_wits_effect = {
-	scope:bride = {
-		hp_beauty_trait_effect = { KIND = intellect }
-	}
-	save_scope_value_as = {
-		name = hp_beauty_has_wits
-		value = yes
-	}
-}
-hp_beauty_trait_effect = {
-	if = {
-		limit = {
-			NOR = {
-				has_trait = $KIND$_good_2
-				has_trait = $KIND$_good_3
+	random_list = {
+		18 = {
+			trigger = {
+				scope:bride = {
+					NOR = {
+						has_trait = intellect_good_1
+						has_trait = intellect_good_2
+						has_trait = intellect_good_3
+					}
+				}
+			}
+			scope:bride = { hp_beauty_trait_effect = { KIND = intellect RANK = 1 } }
+			save_scope_value_as = {
+				name = hp_beauty_wits
+				value = flag:clever
 			}
 		}
-		if = {
-			limit = { has_trait = $KIND$_good_1 }
-			remove_trait = $KIND$_good_1
+		12 = {
+			trigger = {
+				scope:bride = {
+					NOR = {
+						has_trait = intellect_good_2
+						has_trait = intellect_good_3
+					}
+				}
+			}
+			scope:bride = { hp_beauty_trait_effect = { KIND = intellect RANK = 2 } }
+			save_scope_value_as = {
+				name = hp_beauty_wits
+				value = flag:clever
+			}
 		}
-		else_if = {
-			limit = { has_trait = $KIND$_bad_1 }
-			remove_trait = $KIND$_bad_1
+		3 = {
+			trigger = {
+				scope:bride = { NOT = { has_trait = intellect_good_3 } }
+			}
+			scope:bride = { hp_beauty_trait_effect = { KIND = intellect RANK = 3 } }
+			save_scope_value_as = {
+				name = hp_beauty_wits
+				value = flag:clever
+			}
 		}
-		else_if = {
-			limit = { has_trait = $KIND$_bad_2 }
-			remove_trait = $KIND$_bad_2
+		20 = {
+			trigger = {
+				scope:bride = { NOT = { has_trait = shrewd } }
+			}
+			scope:bride = { add_trait = shrewd }
+			save_scope_value_as = {
+				name = hp_beauty_wits
+				value = flag:clever
+			}
 		}
-		else_if = {
-			limit = { has_trait = $KIND$_bad_3 }
-			remove_trait = $KIND$_bad_3
+		25 = {
+			trigger = {
+				scope:bride = {
+					OR = {
+						has_trait = education_diplomacy_1
+						has_trait = education_diplomacy_2
+						has_trait = education_martial_1
+						has_trait = education_martial_2
+						has_trait = education_stewardship_1
+						has_trait = education_stewardship_2
+						has_trait = education_intrigue_1
+						has_trait = education_intrigue_2
+						has_trait = education_learning_1
+						has_trait = education_learning_2
+					}
+				}
+			}
+			scope:bride = {
+				hp_beauty_learned_effect = { SKILL = diplomacy }
+				hp_beauty_learned_effect = { SKILL = martial }
+				hp_beauty_learned_effect = { SKILL = stewardship }
+				hp_beauty_learned_effect = { SKILL = intrigue }
+				hp_beauty_learned_effect = { SKILL = learning }
+			}
+			save_scope_value_as = {
+				name = hp_beauty_wits
+				value = flag:learned
+			}
 		}
-		add_trait = $KIND$_good_2
+		22 = {
+			scope:bride = {
+				hp_beauty_skilled_effect = { SKILL = diplomacy }
+				hp_beauty_skilled_effect = { SKILL = martial }
+				hp_beauty_skilled_effect = { SKILL = stewardship }
+				hp_beauty_skilled_effect = { SKILL = intrigue }
+				hp_beauty_skilled_effect = { SKILL = learning }
+			}
+			save_scope_value_as = {
+				name = hp_beauty_wits
+				value = flag:skilled
+			}
+		}
+	}
+}
+# Scope: scope:bride. The trait of this KIND and RANK, in place of a lesser one
+hp_beauty_trait_effect = {
+	if = {
+		limit = { has_trait = $KIND$_good_1 }
+		remove_trait = $KIND$_good_1
+	}
+	if = {
+		limit = { has_trait = $KIND$_good_2 }
+		remove_trait = $KIND$_good_2
+	}
+	add_trait = $KIND$_good_$RANK$
+}
+# Scope: scope:bride. If they were schooled in SKILL, better schooled: rank 3, sometimes 4
+hp_beauty_learned_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_trait = education_$SKILL$_1
+				has_trait = education_$SKILL$_2
+			}
+		}
+		random_list = {
+			75 = {
+				set_trait_rank = {
+					trait = education_$SKILL$
+					rank = 3
+				}
+			}
+			25 = {
+				set_trait_rank = {
+					trait = education_$SKILL$
+					rank = 4
+				}
+			}
+		}
+	}
+}
+# Scope: scope:bride. If they were schooled in SKILL, they have a gift for it: 15 to 18, or 2 more if they are near that already
+hp_beauty_skilled_effect = {
+	if = {
+		limit = {
+			has_trait_rank = {
+				trait = education_$SKILL$
+				rank >= 1
+			}
+		}
+		add_$SKILL$_skill = {
+			value = 0
+			add = {
+				integer_range = {
+					min = 15
+					max = 18
+				}
+			}
+			subtract = $SKILL$
+			min = 2
+		}
 	}
 }
 

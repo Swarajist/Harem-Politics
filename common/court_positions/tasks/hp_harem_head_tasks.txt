@@ -10,18 +10,6 @@
 hp_harem_head_task_beauties_any = {
 	court_position_types = { hp_harem_head_court_position }
 
-	cost = {
-		round = no
-		prestige = {
-			value = 0
-			add = {
-				value = scope:liege.hp_task_beauties_cost
-				desc = hp_task_beauties_cost_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			}
-		}
-	}
-
 	on_start = {
 		hidden_effect = {
 			scope:liege = {
@@ -95,6 +83,7 @@ hp_harem_head_task_beauties_looks = {
 	}
 }
 
+# Shown as Blood: a noble house, or sound stock
 hp_harem_head_task_beauties_lineage = {
 	court_position_types = { hp_harem_head_court_position }
 
@@ -204,7 +193,7 @@ hp_harem_head_task_beauties_paragon = {
 		prestige = {
 			value = 0
 			add = {
-				value = scope:liege.hp_task_beauties_cost
+				value = scope:liege.hp_task_beauties_paragon_cost
 				desc = hp_task_beauties_cost_desc
 				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 			}

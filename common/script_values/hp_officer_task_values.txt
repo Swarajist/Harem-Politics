@@ -93,8 +93,8 @@ hp_task_network_months = {
 }
 
 # Select Palace Beauties. How many months it takes to find someone, on average: 36, 30, 24, 18 and 12 by the Head's authority;
-# the chance in percent each month that makes it so; and the fixed chance that they have what was looked for (each of the three,
-# for a paragon)
+# the chance in percent each month that makes it so; and the fixed chance that they have what was looked for (for a paragon,
+# of each of the three)
 hp_task_beauties_months = {
 	value = 36
 	if = {
@@ -118,16 +118,23 @@ hp_task_beauties_chance = {
 	value = 100
 	divide = hp_task_beauties_months
 }
-hp_task_beauties_quality_chance = 50
-hp_task_beauties_paragon_chance = 35
-# Scope: a ruler. What it costs in prestige a month: 1, and 0.2 for each consort they have. Nothing while there is no place
-# for another
+hp_task_beauties_quality_chance = 25
+# Scope: a ruler. What it costs in prestige a month: nothing for anyone suitable; for looks, blood or wits 1, and 0.05 for
+# each consort they have; for a paragon 1, and 0.25 for each. Nothing while there is no place for another
 hp_task_beauties_cost = {
 	value = 0
 	if = {
 		limit = { allowed_more_concubines = yes }
 		add = 1
-		every_consort = { add = 0.2 }
+		every_consort = { add = 0.05 }
+	}
+}
+hp_task_beauties_paragon_cost = {
+	value = 0
+	if = {
+		limit = { allowed_more_concubines = yes }
+		add = 1
+		every_consort = { add = 0.25 }
 	}
 }
 

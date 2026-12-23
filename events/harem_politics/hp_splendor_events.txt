@@ -9,16 +9,56 @@ hp_splendor.0001 = {
 	desc = {
 		desc = hp_splendor.0001.desc
 		triggered_desc = {
-			trigger = { exists = scope:hp_beauty_has_looks }
-			desc = hp_splendor.0001.desc_looks
+			trigger = { scope:hp_beauty_looks ?= flag:beauty }
+			desc = hp_splendor.0001.looks_beauty
 		}
 		triggered_desc = {
-			trigger = { exists = scope:hp_beauty_kinsman }
-			desc = hp_splendor.0001.desc_lineage
+			trigger = { scope:hp_beauty_looks ?= flag:fecund }
+			desc = hp_splendor.0001.looks_fecund
 		}
 		triggered_desc = {
-			trigger = { exists = scope:hp_beauty_has_wits }
-			desc = hp_splendor.0001.desc_wits
+			trigger = { scope:hp_beauty_looks ?= flag:poet }
+			desc = hp_splendor.0001.looks_poet
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_looks ?= flag:gregarious }
+			desc = hp_splendor.0001.looks_gregarious
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_looks ?= flag:graces }
+			desc = hp_splendor.0001.looks_graces
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_blood ?= flag:house }
+			desc = hp_splendor.0001.blood_house
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_blood ?= flag:physique }
+			desc = hp_splendor.0001.blood_physique
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_blood ?= flag:strong }
+			desc = hp_splendor.0001.blood_strong
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_blood ?= flag:giant }
+			desc = hp_splendor.0001.blood_giant
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_blood ?= flag:pure }
+			desc = hp_splendor.0001.blood_pure
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_wits ?= flag:clever }
+			desc = hp_splendor.0001.wits_clever
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_wits ?= flag:learned }
+			desc = hp_splendor.0001.wits_learned
+		}
+		triggered_desc = {
+			trigger = { scope:hp_beauty_wits ?= flag:skilled }
+			desc = hp_splendor.0001.wits_skilled
 		}
 	}
 	theme = family
