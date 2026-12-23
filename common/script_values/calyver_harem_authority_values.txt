@@ -161,7 +161,17 @@ hp_auth_backing_keeper = {
 	value = hp_auth_backing_head
 	multiply = -1
 }
-# How many back each side, and how many back neither
+# How many back each side, how many of them have no portrait in the tooltip, and how many back neither
+hp_auth_backers_head_more = {
+	value = hp_auth_backers_head
+	subtract = 6
+	min = 0
+}
+hp_auth_backers_keeper_more = {
+	value = hp_auth_backers_keeper
+	subtract = 6
+	min = 0
+}
 hp_auth_backers_head = {
 	value = 0
 	if = {

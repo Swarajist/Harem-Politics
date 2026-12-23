@@ -280,13 +280,16 @@ calyver_harem_authority_favorites_effect = {
 }
 
 # Scope: a ruler. Who in the harem backs the Head, and who the Keeper: var lists hp_auth_side_head and hp_auth_side_keeper (the six
-# staunchest of each, for the tooltip on the bar) and hp_auth_waverers (the grown ones who back neither), how many there
-# are, and what it is worth (var:hp_auth_backing). Each who takes a side keeps var:hp_auth_lean for two months: how far they
+# staunchest of each, with their portraits in the tooltips), hp_auth_rest_head and hp_auth_rest_keeper (the others),
+# hp_auth_undecided (who back neither) and hp_auth_waverers (the grown among those), how many there are, and what it is worth (var:hp_auth_backing). Each who takes a side keeps var:hp_auth_lean for two months: how far they
 # go for the Head (below 0, the Keeper), by what their word is worth. Only with both seats filled
 calyver_harem_authority_backing_effect = {
 	save_temporary_scope_as = hp_auth_liege
 	clear_variable_list = hp_auth_side_head
 	clear_variable_list = hp_auth_side_keeper
+	clear_variable_list = hp_auth_rest_head
+	clear_variable_list = hp_auth_rest_keeper
+	clear_variable_list = hp_auth_undecided
 	clear_variable_list = hp_auth_waverers
 	set_variable = {
 		name = hp_auth_backing_fresh
@@ -383,17 +386,7 @@ calyver_harem_authority_backing_effect = {
 					name = hp_auth_lean
 					multiply = hp_auth_member_weight
 				}
-				# For the portraits: what they think of each, and whether they have a tie
-				set_variable = {
-					name = hp_auth_of_head
-					value = "opinion(scope:hp_auth_head_now)"
-					days = 60
-				}
-				set_variable = {
-					name = hp_auth_of_keeper
-					value = "opinion(scope:hp_auth_keeper_now)"
-					days = 60
-				}
+				# For the portraits: how much better they like them, and whether they have a tie
 				set_variable = {
 					name = hp_auth_gap
 					value = {
@@ -458,6 +451,12 @@ calyver_harem_authority_backing_effect = {
 						add = 1
 					}
 				}
+				scope:hp_auth_liege = {
+					add_to_variable_list = {
+						name = hp_auth_undecided
+						target = prev
+					}
+				}
 				if = {
 					limit = { is_adult = yes }
 					scope:hp_auth_liege = {
@@ -492,6 +491,32 @@ calyver_harem_authority_backing_effect = {
 			limit = {
 				calyver_harem_authority_has_word_trigger = yes
 				has_variable = hp_auth_lean
+				var:hp_auth_lean > 0
+				save_temporary_scope_as = hp_auth_listed
+				scope:hp_auth_liege = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = hp_auth_side_head
+							target = scope:hp_auth_listed
+						}
+					}
+				}
+			}
+			order_by = var:hp_auth_lean
+			max = 200
+			check_range_bounds = no
+			scope:hp_auth_liege = {
+				add_to_variable_list = {
+					name = hp_auth_rest_head
+					target = prev
+				}
+			}
+		}
+		ordered_in_list = {
+			list = hp_auth_members_tmp
+			limit = {
+				calyver_harem_authority_has_word_trigger = yes
+				has_variable = hp_auth_lean
 				var:hp_auth_lean < 0
 			}
 			order_by = hp_auth_member_lean_keeper
@@ -500,6 +525,32 @@ calyver_harem_authority_backing_effect = {
 			scope:hp_auth_liege = {
 				add_to_variable_list = {
 					name = hp_auth_side_keeper
+					target = prev
+				}
+			}
+		}
+		ordered_in_list = {
+			list = hp_auth_members_tmp
+			limit = {
+				calyver_harem_authority_has_word_trigger = yes
+				has_variable = hp_auth_lean
+				var:hp_auth_lean < 0
+				save_temporary_scope_as = hp_auth_listed
+				scope:hp_auth_liege = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = hp_auth_side_keeper
+							target = scope:hp_auth_listed
+						}
+					}
+				}
+			}
+			order_by = hp_auth_member_lean_keeper
+			max = 200
+			check_range_bounds = no
+			scope:hp_auth_liege = {
+				add_to_variable_list = {
+					name = hp_auth_rest_keeper
 					target = prev
 				}
 			}
@@ -643,6 +694,9 @@ calyver_harem_authority_clear_effect = {
 	remove_variable = hp_auth_undecided_n
 	clear_variable_list = hp_auth_side_head
 	clear_variable_list = hp_auth_side_keeper
+	clear_variable_list = hp_auth_rest_head
+	clear_variable_list = hp_auth_rest_keeper
+	clear_variable_list = hp_auth_undecided
 	clear_variable_list = hp_auth_waverers
 	remove_variable = hp_auth_head_char
 	remove_variable = hp_auth_keeper_char

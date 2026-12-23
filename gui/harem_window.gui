@@ -159,30 +159,35 @@ window = {
 					spacing = 6
 
 					# Support the Head, or stop (calyver_harem_authority_support_toggle_effect)
-					button_standard = {
-						size = { 24 24 }
-						enabled = "[GetScriptedGui('hp_harem_back_head').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						down = "[GetScriptedGui('hp_harem_supports_head').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						onclick = "[GetScriptedGui('hp_harem_back_head').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						tooltip = "HP_AUTH_BACK_HEAD_TT"
-						using = tooltip_ne
+					widget = {
+						size = { 28 28 }
 
-						# Lit while supported
+						# Outlined in the side's color while supported
 						icon = {
 							visible = "[GetScriptedGui('hp_harem_supports_head').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-							parentanchor = center
-							size = { 24 24 }
+							size = { 28 28 }
 							texture = "gfx/interface/progressbars/hp_authority_head.dds"
 							spriteType = Corneredstretched
 							spriteborder = { 6 6 }
 							alwaystransparent = yes
 						}
 
-						button_promote = {
+						button_standard = {
 							parentanchor = center
-							size = { 20 20 }
-							alwaystransparent = yes
+							size = { 24 24 }
 							enabled = "[GetScriptedGui('hp_harem_back_head').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							down = "[GetScriptedGui('hp_harem_supports_head').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('hp_harem_back_head').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "HP_AUTH_BACK_HEAD_TT"
+							using = tooltip_ne
+
+							button_icon = {
+								parentanchor = center
+								size = { 18 18 }
+								alwaystransparent = yes
+								texture = "gfx/interface/icons/flat_icons/confederations.dds"
+								enabled = "[GetScriptedGui('hp_harem_back_head').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							}
 						}
 					}
 
@@ -322,30 +327,35 @@ window = {
 					}
 
 					# Support the Keeper, or stop (calyver_harem_authority_support_toggle_effect)
-					button_standard = {
-						size = { 24 24 }
-						enabled = "[GetScriptedGui('hp_harem_back_keeper').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						down = "[GetScriptedGui('hp_harem_supports_keeper').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						onclick = "[GetScriptedGui('hp_harem_back_keeper').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-						tooltip = "HP_AUTH_BACK_KEEPER_TT"
-						using = tooltip_ne
+					widget = {
+						size = { 28 28 }
 
-						# Lit while supported
+						# Outlined in the side's color while supported
 						icon = {
 							visible = "[GetScriptedGui('hp_harem_supports_keeper').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-							parentanchor = center
-							size = { 24 24 }
+							size = { 28 28 }
 							texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
 							spriteType = Corneredstretched
 							spriteborder = { 6 6 }
 							alwaystransparent = yes
 						}
 
-						button_promote = {
+						button_standard = {
 							parentanchor = center
-							size = { 20 20 }
-							alwaystransparent = yes
+							size = { 24 24 }
 							enabled = "[GetScriptedGui('hp_harem_back_keeper').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							down = "[GetScriptedGui('hp_harem_supports_keeper').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('hp_harem_back_keeper').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "HP_AUTH_BACK_KEEPER_TT"
+							using = tooltip_ne
+
+							button_icon = {
+								parentanchor = center
+								size = { 18 18 }
+								alwaystransparent = yes
+								texture = "gfx/interface/icons/flat_icons/confederations.dds"
+								enabled = "[GetScriptedGui('hp_harem_back_keeper').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							}
 						}
 					}
 				}
@@ -3246,10 +3256,38 @@ types harem_types {
 			hp_harem_authority_row = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKERS_HEAD" }
-				blockoverride "row_value" { text = "HP_AUTH_ROW_UNDECIDED" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_ROW_UNDECIDED"
+					using = tooltip_below
+					tooltipwidget = {
+						hp_harem_authority_names = {}
+					}
+				}
 			}
 			hp_harem_authority_backers = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+			}
+			text_single = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_backers_head_more'), '(CFixedPoint)0' )]"
+				text = "HP_AUTH_HEAD_MORE"
+				using = tooltip_below
+				tooltipwidget = {
+					hp_harem_authority_names = {
+						blockoverride "names_title" { text = "HP_AUTH_HEAD_MORE_TITLE" }
+						blockoverride "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_rest_head')]" }
+						blockoverride "names_tie"
+						{
+							visible = "[Character.MakeScope.Var('hp_auth_tied').IsSet]"
+							text = "HP_AUTH_TIE_HEAD"
+						}
+						blockoverride "names_gap"
+						{
+							visible = "[Not( Character.MakeScope.Var('hp_auth_tied').IsSet )]"
+							text = "HP_AUTH_GAP"
+						}
+					}
+				}
 			}
 		}
 
@@ -3348,12 +3386,40 @@ types harem_types {
 			hp_harem_authority_row = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKERS_KEEPER" }
-				blockoverride "row_value" { text = "HP_AUTH_ROW_UNDECIDED" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_ROW_UNDECIDED"
+					using = tooltip_below
+					tooltipwidget = {
+						hp_harem_authority_names = {}
+					}
+				}
 			}
 			hp_harem_authority_backers = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
 				blockoverride "side_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_side_keeper')]" }
-				blockoverride "side_tie" { text = "[Character.Custom('hp_auth_backs_keeper_localization')]" }
+				blockoverride "side_tie" { text = "HP_AUTH_TIE_KEEPER" }
+			}
+			text_single = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_backers_keeper_more'), '(CFixedPoint)0' )]"
+				text = "HP_AUTH_KEEPER_MORE"
+				using = tooltip_below
+				tooltipwidget = {
+					hp_harem_authority_names = {
+						blockoverride "names_title" { text = "HP_AUTH_KEEPER_MORE_TITLE" }
+						blockoverride "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_rest_keeper')]" }
+						blockoverride "names_tie"
+						{
+							visible = "[Character.MakeScope.Var('hp_auth_tied').IsSet]"
+							text = "HP_AUTH_TIE_KEEPER"
+						}
+						blockoverride "names_gap"
+						{
+							visible = "[Not( Character.MakeScope.Var('hp_auth_tied').IsSet )]"
+							text = "HP_AUTH_GAP"
+						}
+					}
+				}
 			}
 		}
 
@@ -3380,7 +3446,10 @@ types harem_types {
 				widget = {
 					datacontext = "[Scope.GetCharacter]"
 					size = { 100 134 }
-					tooltip = "HP_AUTH_BACKER_TT"
+					using = tooltip_below
+					tooltipwidget = {
+						hp_harem_authority_why = {}
+					}
 
 					portrait_head_small = {
 						parentanchor = top|hcenter
@@ -3403,9 +3472,8 @@ types harem_types {
 						position = { 0 115 }
 						max_width = 98
 						align = center|nobaseline
-						default_format = "#weak"
 						using = Font_Size_Small
-						block "side_tie" { text = "[Character.Custom('hp_auth_backs_head_localization')]" }
+						block "side_tie" { text = "HP_AUTH_TIE_HEAD" }
 					}
 
 					text_single = {
@@ -3421,6 +3489,154 @@ types harem_types {
 			}
 		}
 		expand = {}
+	}
+
+	# A plain list of names, two to a row: who back neither (or, overridden, a side's others). Each shows why
+	type hp_harem_authority_names = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 20 12 }
+			margin_bottom = 18
+			spacing = 6
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				block "names_title" { text = "HP_AUTH_UNDECIDED_TITLE" }
+			}
+			divider_light = {
+				layoutpolicy_horizontal = expanding
+			}
+
+			fixedgridbox = {
+				addcolumn = 210
+				addrow = 24
+				datamodel_wrap = 2
+				flipdirection = yes
+				block "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_undecided')]" }
+
+				item = {
+					widget = {
+						datacontext = "[Scope.GetCharacter]"
+						size = { 210 24 }
+						using = tooltip_below
+						tooltipwidget = {
+							hp_harem_authority_why = {}
+						}
+
+						text_single = {
+							parentanchor = left|vcenter
+							max_width = 120
+							align = nobaseline
+							text = "HP_AUTH_NAME"
+						}
+						text_single = {
+							parentanchor = left|vcenter
+							position = { 126 0 }
+							max_width = 80
+							align = nobaseline
+							block "names_tie" { visible = no }
+						}
+						text_single = {
+							parentanchor = left|vcenter
+							position = { 126 0 }
+							max_width = 80
+							align = nobaseline
+							block "names_gap" { visible = no }
+						}
+					}
+				}
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+
+	# Why: what they think of the Head and of the Keeper, and what makes it, side by side
+	type hp_harem_authority_why = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		hbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 20 12 }
+			margin_bottom = 18
+			spacing = 30
+
+			vbox = {
+				layoutpolicy_vertical = expanding
+				minimumsize = { 220 0 }
+				spacing = 4
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					align = left|nobaseline
+					text = "HP_AUTH_WHY_HEAD"
+				}
+				divider_light = {
+					layoutpolicy_horizontal = expanding
+				}
+				text_multi = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					max_width = 280
+					align = left
+					text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_head_char').GetCharacter )]"
+				}
+				expand = {}
+			}
+			vbox = {
+				layoutpolicy_vertical = expanding
+				minimumsize = { 220 0 }
+				spacing = 4
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					align = left|nobaseline
+					text = "HP_AUTH_WHY_KEEPER"
+				}
+				divider_light = {
+					layoutpolicy_horizontal = expanding
+				}
+				text_multi = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					max_width = 280
+					align = left
+					text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_keeper_char').GetCharacter )]"
+				}
+				expand = {}
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
 	}
 
 	### Over one of the Head's or the Keeper's tasks: a red mark while its second effect waits for more Splendor

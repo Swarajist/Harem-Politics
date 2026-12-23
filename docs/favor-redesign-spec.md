@@ -1167,8 +1167,8 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | Palace Workshops | | |
 
 - **Tooltips:** short tables, a name and a number. The bar: who holds what, and where it is heading. The Head's and the Keeper's names (blue,
-  underlined): an even share, backing, standing, support and recent quarrels, which add up to where they are heading, and the portraits of their six
-  staunchest backers with their tie or how much better they like them. Details are a hover deeper. The numbers are for building it; later more abstract.
+  underlined): the base, backing, standing, support and recent quarrels, which add up to where they are heading, and the portraits of their six
+  staunchest backers with their tie or how much better they like them. "X more" and "X undecided" list the others, and every person shows both opinions and what makes them. Whatever can be hovered is underlined. The numbers are for building it; later more abstract.
 - **As before:** 50 can't be married off, 75 takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
 - **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, plum for the favorites, and no text on it.
