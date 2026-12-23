@@ -49,3 +49,8 @@
  house_relation_reason_concubinage_offer_increase_desc: "[char.GetShortUIName] offered [target_char.GetShortUIName] a [concubine|E]"
  hp_patron_rival_reason: "[CHARACTER.GetShortUIName] brought [TARGET_CHARACTER.GetShortUIName] into the harem, and was passed by [TARGET_CHARACTER.GetHerHim] in favor"
  hp_patron_rival_reason_corresponding: "[TARGET_CHARACTER.GetShortUIName] brought [CHARACTER.GetShortUIName] into the harem, and could not bear to be passed by [CHARACTER.GetHerHim] in favor"
+
+ hp_auth_quarrel_friend_reason: "[TARGET_CHARACTER.GetShortUIName] stood up for [CHARACTER.GetShortUIName] in a quarrel of the harem."
+ hp_auth_quarrel_friend_reason_corresponding: "[CHARACTER.GetShortUIName] stood up for [TARGET_CHARACTER.GetShortUIName] in a quarrel of the harem."
+ hp_auth_quarrel_rival_reason: "[TARGET_CHARACTER.GetShortUIName] was against [CHARACTER.GetShortUIName] in a quarrel of the harem."
+ hp_auth_quarrel_rival_reason_corresponding: "[CHARACTER.GetShortUIName] was against [TARGET_CHARACTER.GetShortUIName] in a quarrel of the harem."

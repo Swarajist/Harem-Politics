@@ -1,7 +1,7 @@
 ﻿## Harem Politics: authority in the harem: who holds what, month by month ##
 # The shares and what they are made of: common/script_values/calyver_harem_authority_values.txt.
 # On the ruler: var:hp_auth_share (the Head's part of what the favorites leave, in percent; the Keeper has the rest),
-# var:hp_auth_fav_all, _head and _keeper (the favorites' slices, and those lent to each side), var:hp_auth_head_char and
+# var:hp_auth_fav_all (the favorites' slices), var:hp_auth_backing (what the harem's backing is worth to the Head), var:hp_auth_head_char and
 # var:hp_auth_keeper_char (who), var:hp_auth_keeper_months (the Keeper's months of service), var:hp_auth_keeper_seasoning
 # (what that service has built up, 0 to 40, faster with a better aptitude), var:hp_auth_head_away (the Head ill, wounded
 # or away), var:hp_auth_support (flag:head or flag:keeper, whom the ruler supports), var:hp_auth_rulings (what their word
@@ -127,6 +127,19 @@ calyver_harem_authority_sync_effect = {
 		remove_variable = hp_auth_head_char
 	}
 	calyver_harem_authority_favorites_effect = yes
+	# Who backs whom: counted afresh when a seat changes hands, and otherwise every five days at most
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = hp_auth_backing_fresh }
+				has_local_variable = hp_auth_new_keeper
+				has_local_variable = hp_auth_new_head
+				has_local_variable = hp_auth_gone_keeper
+				has_local_variable = hp_auth_gone_head
+			}
+		}
+		calyver_harem_authority_backing_effect = yes
+	}
 
 	# Their shares
 	if = {
@@ -249,19 +262,259 @@ calyver_harem_authority_sync_effect = {
 	}
 }
 
-# Root = a ruler. Counts the favorites' slices, and those lent to the Head and to the Keeper
+# Scope: a ruler. Counts the favorites' slices
 calyver_harem_authority_favorites_effect = {
 	set_variable = {
 		name = hp_auth_fav_all
 		value = hp_auth_favorites_count
 	}
+	# Saves from when favorites lent theirs to a side
+	if = {
+		limit = { has_variable = hp_auth_fav_head }
+		remove_variable = hp_auth_fav_head
+	}
+	if = {
+		limit = { has_variable = hp_auth_fav_keeper }
+		remove_variable = hp_auth_fav_keeper
+	}
+}
+
+# Scope: a ruler. Who in the harem backs the Head, and who the Keeper: var lists hp_auth_side_head and hp_auth_side_keeper (the six
+# staunchest of each, for the tooltip on the bar) and hp_auth_waverers (the grown ones who back neither), how many there
+# are, and what it is worth (var:hp_auth_backing). Each who takes a side keeps var:hp_auth_lean for two months: how far they
+# go for the Head (below 0, the Keeper), by what their word is worth. Only with both seats filled
+calyver_harem_authority_backing_effect = {
+	save_temporary_scope_as = hp_auth_liege
+	clear_variable_list = hp_auth_side_head
+	clear_variable_list = hp_auth_side_keeper
+	clear_variable_list = hp_auth_waverers
 	set_variable = {
-		name = hp_auth_fav_head
-		value = hp_auth_favorites_head_count
+		name = hp_auth_backing_fresh
+		value = 1
+		days = 5
 	}
 	set_variable = {
-		name = hp_auth_fav_keeper
-		value = hp_auth_favorites_keeper_count
+		name = hp_auth_weight_adults
+		value = 0
+	}
+	set_variable = {
+		name = hp_auth_weight_children
+		value = 0
+	}
+	set_variable = {
+		name = hp_auth_behind_head
+		value = 0
+	}
+	set_variable = {
+		name = hp_auth_behind_keeper
+		value = 0
+	}
+	set_variable = {
+		name = hp_auth_backers_head_n
+		value = 0
+	}
+	set_variable = {
+		name = hp_auth_backers_keeper_n
+		value = 0
+	}
+	set_variable = {
+		name = hp_auth_undecided_n
+		value = 0
+	}
+	if = {
+		limit = {
+			var:hp_auth_head_char ?= { is_alive = yes }
+			var:hp_auth_keeper_char ?= { is_alive = yes }
+		}
+		var:hp_auth_head_char = { save_scope_as = hp_auth_head_now }
+		var:hp_auth_keeper_char = { save_scope_as = hp_auth_keeper_now }
+		# Everyone with a word in it, and what the grown and the children's come to
+		every_consort = {
+			limit = {
+				NOT = { is_in_list = hp_auth_members_tmp }
+				is_active_harem_member_trigger = { LIEGE = scope:hp_auth_liege }
+				calyver_harem_authority_has_word_trigger = yes
+			}
+			add_to_temporary_list = hp_auth_members_tmp
+		}
+		every_courtier = {
+			limit = {
+				NOT = { is_in_list = hp_auth_members_tmp }
+				calyver_harem_authority_has_word_trigger = yes
+				hp_household_member_trigger = { LIEGE = scope:hp_auth_liege }
+			}
+			add_to_temporary_list = hp_auth_members_tmp
+		}
+		every_in_list = {
+			list = hp_auth_members_tmp
+			limit = { calyver_harem_authority_has_word_trigger = yes }
+			save_temporary_scope_as = hp_auth_member
+			if = {
+				limit = { is_adult = yes }
+				scope:hp_auth_liege = {
+					change_variable = {
+						name = hp_auth_weight_adults
+						add = scope:hp_auth_member.hp_auth_member_weight
+					}
+				}
+			}
+			else = {
+				scope:hp_auth_liege = {
+					change_variable = {
+						name = hp_auth_weight_children
+						add = scope:hp_auth_member.hp_auth_member_weight
+					}
+				}
+			}
+		}
+		# Whom each one backs
+		every_in_list = {
+			list = hp_auth_members_tmp
+			limit = { calyver_harem_authority_has_word_trigger = yes }
+			save_temporary_scope_as = hp_auth_member
+			if = {
+				limit = { calyver_harem_authority_takes_side_trigger = yes }
+				set_variable = {
+					name = hp_auth_lean
+					value = hp_auth_member_lean
+					days = 60
+				}
+				change_variable = {
+					name = hp_auth_lean
+					multiply = hp_auth_member_weight
+				}
+				if = {
+					limit = { is_adult = no }
+					change_variable = {
+						name = hp_auth_lean
+						multiply = scope:hp_auth_liege.hp_auth_children_scale
+					}
+				}
+				if = {
+					limit = { var:hp_auth_lean > 0 }
+					scope:hp_auth_liege = {
+						change_variable = {
+							name = hp_auth_behind_head
+							add = scope:hp_auth_member.var:hp_auth_lean
+						}
+						change_variable = {
+							name = hp_auth_backers_head_n
+							add = 1
+						}
+					}
+				}
+				else = {
+					scope:hp_auth_liege = {
+						change_variable = {
+							name = hp_auth_behind_keeper
+							subtract = scope:hp_auth_member.var:hp_auth_lean
+						}
+						change_variable = {
+							name = hp_auth_backers_keeper_n
+							add = 1
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { has_variable = hp_auth_lean }
+					remove_variable = hp_auth_lean
+				}
+				scope:hp_auth_liege = {
+					change_variable = {
+						name = hp_auth_undecided_n
+						add = 1
+					}
+				}
+				if = {
+					limit = { is_adult = yes }
+					scope:hp_auth_liege = {
+						add_to_variable_list = {
+							name = hp_auth_waverers
+							target = prev
+						}
+					}
+				}
+			}
+		}
+		# The staunchest of each side
+		ordered_in_list = {
+			list = hp_auth_members_tmp
+			limit = {
+				calyver_harem_authority_has_word_trigger = yes
+				has_variable = hp_auth_lean
+				var:hp_auth_lean > 0
+			}
+			order_by = var:hp_auth_lean
+			max = 6
+			check_range_bounds = no
+			scope:hp_auth_liege = {
+				add_to_variable_list = {
+					name = hp_auth_side_head
+					target = prev
+				}
+			}
+		}
+		ordered_in_list = {
+			list = hp_auth_members_tmp
+			limit = {
+				calyver_harem_authority_has_word_trigger = yes
+				has_variable = hp_auth_lean
+				var:hp_auth_lean < 0
+			}
+			order_by = hp_auth_member_lean_keeper
+			max = 6
+			check_range_bounds = no
+			scope:hp_auth_liege = {
+				add_to_variable_list = {
+					name = hp_auth_side_keeper
+					target = prev
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = hp_auth_backing
+		value = hp_auth_backing_count
+	}
+	remove_variable = hp_auth_weight_adults
+	remove_variable = hp_auth_weight_children
+}
+
+# Root = a player ruler, monthly. A side with 75 or more is overbearing: each month one in ten of the grown who back neither
+# comes to like it less, until enough of them do to stand against it
+calyver_harem_authority_overbearing_effect = {
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			exists = var:hp_auth_keeper_char
+		}
+		if = {
+			limit = { hp_auth_head_hold >= hp_auth_overbearing_floor }
+			calyver_harem_authority_resent_effect = { SIDE = head }
+		}
+		else_if = {
+			limit = { hp_auth_keeper_hold >= hp_auth_overbearing_floor }
+			calyver_harem_authority_resent_effect = { SIDE = keeper }
+		}
+	}
+}
+calyver_harem_authority_resent_effect = {
+	var:hp_auth_$SIDE$_char = { save_scope_as = hp_auth_overbearing }
+	every_in_list = {
+		variable = hp_auth_waverers
+		limit = {
+			is_alive = yes
+			is_courtier_of = root
+		}
+		random = {
+			chance = 10
+			add_opinion = {
+				target = scope:hp_auth_overbearing
+				modifier = hp_auth_overbearing_opinion
+			}
+		}
 	}
 }
 
@@ -332,6 +585,7 @@ calyver_harem_authority_monthly_effect = {
 			calyver_harem_authority_move_effect = { HOW = add POINTS = hp_auth_step_value }
 		}
 		calyver_harem_authority_support_effect = yes
+		calyver_harem_authority_overbearing_effect = yes
 		calyver_harem_authority_flashpoint_check_effect = yes
 	}
 	else = {
@@ -349,6 +603,16 @@ calyver_harem_authority_clear_effect = {
 	remove_variable = hp_auth_fav_all
 	remove_variable = hp_auth_fav_head
 	remove_variable = hp_auth_fav_keeper
+	remove_variable = hp_auth_backing
+	remove_variable = hp_auth_backing_fresh
+	remove_variable = hp_auth_behind_head
+	remove_variable = hp_auth_behind_keeper
+	remove_variable = hp_auth_backers_head_n
+	remove_variable = hp_auth_backers_keeper_n
+	remove_variable = hp_auth_undecided_n
+	clear_variable_list = hp_auth_side_head
+	clear_variable_list = hp_auth_side_keeper
+	clear_variable_list = hp_auth_waverers
 	remove_variable = hp_auth_head_char
 	remove_variable = hp_auth_keeper_char
 	remove_variable = hp_auth_keeper_months
@@ -365,7 +629,7 @@ calyver_harem_authority_clear_effect = {
 
 # Root = a ruler. In a quarrel, $TO$ (head or keeper) gains $AMOUNT$ authority from the other, and the balance between them
 # moves as far, so that it stays with them until the ruling fades (var:hp_auth_rulings). The tooltip is
-# hp_auth_shift_$TO$_$AMOUNT$_tt (5 and 8 are written).
+# hp_auth_shift_$TO$_$AMOUNT$_tt (3 and 4 are written).
 calyver_harem_authority_shift_effect = {
 	custom_tooltip = hp_auth_shift_$TO$_$AMOUNT$_tt
 	hidden_effect = {
@@ -430,11 +694,11 @@ calyver_harem_authority_rulings_fade_effect = {
 }
 
 # Root = a ruler, in a quarrel of the harem (scope:hp_head, scope:hp_keeper). The ruler sides with $SIDE$ against $OTHER$:
-# 8 authority changes hands, to fade over five years, and each remembers it.
+# 4 authority changes hands, to fade over three years, and each remembers it, as does whoever it was about.
 calyver_harem_authority_side_effect = {
 	calyver_harem_authority_shift_effect = {
 		TO = $SIDE$
-		AMOUNT = 8
+		AMOUNT = 4
 	}
 	scope:hp_$SIDE$ = {
 		add_opinion = {
@@ -448,6 +712,50 @@ calyver_harem_authority_side_effect = {
 			modifier = hp_auth_sided_against_opinion
 		}
 	}
+	calyver_harem_authority_third_effect = {
+		SIDE = $SIDE$
+		OTHER = $OTHER$
+	}
+}
+
+# Root = a ruler, in a quarrel of the harem that $SIDE$ (head or keeper) has won from $OTHER$. Whoever it was about
+# (scope:hp_third, if anyone) comes nearer to the one and falls out with the other, and may be their friend or rival for it.
+# Then the harem's backing is counted again
+calyver_harem_authority_third_effect = {
+	if = {
+		limit = { exists = scope:hp_third }
+		scope:hp_third = {
+			add_opinion = {
+				target = scope:hp_$SIDE$
+				modifier = hp_auth_upheld_opinion
+			}
+			add_opinion = {
+				target = scope:hp_$OTHER$
+				modifier = hp_auth_let_down_opinion
+			}
+			if = {
+				limit = { can_set_relation_friend_trigger = { CHARACTER = scope:hp_$SIDE$ } }
+				random = {
+					chance = 35
+					set_relation_friend = {
+						reason = hp_auth_quarrel_friend_reason
+						target = scope:hp_$SIDE$
+					}
+				}
+			}
+			if = {
+				limit = { can_set_relation_rival_trigger = { CHARACTER = scope:hp_$OTHER$ } }
+				random = {
+					chance = 20
+					set_relation_rival = {
+						reason = hp_auth_quarrel_rival_reason
+						target = scope:hp_$OTHER$
+					}
+				}
+			}
+		}
+	}
+	hidden_effect = { calyver_harem_authority_backing_effect = yes }
 }
 
 # Root = a ruler, in a quarrel of the harem. A compromise: no authority changes hands, at a little prestige.
@@ -455,19 +763,31 @@ calyver_harem_authority_split_effect = {
 	add_prestige = minor_prestige_loss
 }
 
-# Root = a ruler, in a quarrel of the harem. The ruler stays out of it: the side with the greater standing wins 5.
+# Root = a ruler, in a quarrel of the harem. The ruler stays out of it: one side wins 3, more likely the one with the harem
+# and the greater standing behind it (hp_auth_settle_edge)
 calyver_harem_authority_settle_effect = {
-	if = {
-		limit = { hp_auth_head_standing >= hp_auth_keeper_standing }
-		calyver_harem_authority_shift_effect = {
-			TO = head
-			AMOUNT = 5
+	random_list = {
+		50 = {
+			modifier = { add = hp_auth_settle_edge }
+			calyver_harem_authority_shift_effect = {
+				TO = head
+				AMOUNT = 3
+			}
+			calyver_harem_authority_third_effect = {
+				SIDE = head
+				OTHER = keeper
+			}
 		}
-	}
-	else = {
-		calyver_harem_authority_shift_effect = {
-			TO = keeper
-			AMOUNT = 5
+		50 = {
+			modifier = { add = hp_auth_settle_edge_keeper }
+			calyver_harem_authority_shift_effect = {
+				TO = keeper
+				AMOUNT = 3
+			}
+			calyver_harem_authority_third_effect = {
+				SIDE = keeper
+				OTHER = head
+			}
 		}
 	}
 }
@@ -475,7 +795,7 @@ calyver_harem_authority_settle_effect = {
 ### Whom the ruler supports ###
 
 # Root = a ruler. The Harem window's buttons at the ends of the bar: supports $SIDE$ (head or keeper), or no one if it was
-# $SIDE$ already. For as long as it lasts they have 15 more (hp_auth_support_head: the share at once, and the balance), at a little prestige a
+# $SIDE$ already. For as long as it lasts they have 10 more (hp_auth_support_head: the share at once, and the balance), at a little prestige a
 # month, and each of the two thinks of the ruler accordingly
 calyver_harem_authority_support_toggle_effect = {
 	calyver_harem_authority_support_end_effect = yes
@@ -633,6 +953,22 @@ calyver_harem_authority_flashpoint_check_effect = {
 calyver_harem_authority_flashpoint_scopes_effect = {
 	var:hp_auth_head_char = { save_scope_as = hp_head }
 	var:hp_auth_keeper_char = { save_scope_as = hp_keeper }
+}
+
+# The same, and whoever the quarrel is about as scope:hp_third: one of the grown who back neither, if there are any
+calyver_harem_authority_quarrel_scopes_effect = {
+	calyver_harem_authority_flashpoint_scopes_effect = yes
+	random_in_list = {
+		variable = hp_auth_waverers
+		limit = {
+			is_alive = yes
+			is_imprisoned = no
+			is_courtier_of = root
+			this != scope:hp_head
+			this != scope:hp_keeper
+		}
+		save_scope_as = hp_third
+	}
 }
 
 ### The regency ###

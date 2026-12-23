@@ -188,7 +188,9 @@ window = {
 
 					text_single = {
 						text = "HP_AUTH_HEAD_LABEL"
-						tooltip = "HP_AUTH_HEAD_TT"
+						tooltipwidget = {
+							hp_harem_authority_head_tooltip = {}
+						}
 						using = tooltip_ne
 						align = nobaseline
 						max_width = 100
@@ -197,7 +199,9 @@ window = {
 					widget = {
 						layoutpolicy_horizontal = expanding
 						size = { 0 20 }
-						tooltip = "HP_AUTH_BAR_TT"
+						tooltipwidget = {
+							hp_harem_authority_tooltip = {}
+						}
 						using = tooltip_ne
 
 						background = {
@@ -223,20 +227,7 @@ window = {
 								alpha = "[Select_float( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, '(float)1.0', '(float)0.45' )]"
 								alwaystransparent = yes
 							}
-							# The favorites siding with her
-							icon = {
-								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head_lent') ), '(int32)0' )]"
-								layoutpolicy_horizontal = expanding
-								layoutpolicy_vertical = expanding
-								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head_lent') )]"
-								size = { 0 0 }
-								texture = "gfx/interface/progressbars/hp_authority_head.dds"
-								spriteType = Corneredstretched
-								spriteborder = { 6 6 }
-								alpha = 0.5
-								alwaystransparent = yes
-							}
-							# The favorites keeping their slice to themselves
+							# The favorites' slices
 							icon = {
 								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_favorites') ), '(int32)0' )]"
 								layoutpolicy_horizontal = expanding
@@ -259,19 +250,6 @@ window = {
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alpha = 0
-								alwaystransparent = yes
-							}
-							# The favorites siding with the Keeper
-							icon = {
-								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper_lent') ), '(int32)0' )]"
-								layoutpolicy_horizontal = expanding
-								layoutpolicy_vertical = expanding
-								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper_lent') )]"
-								size = { 0 0 }
-								texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
-								spriteType = Corneredstretched
-								spriteborder = { 6 6 }
-								alpha = 0.5
 								alwaystransparent = yes
 							}
 							# The Keeper's own, faded while the seat is empty
@@ -335,7 +313,9 @@ window = {
 
 					text_single = {
 						text = "HP_AUTH_KEEPER_LABEL"
-						tooltip = "HP_AUTH_KEEPER_TT"
+						tooltipwidget = {
+							hp_harem_authority_keeper_tooltip = {}
+						}
 						using = tooltip_ne
 						align = right|nobaseline
 						max_width = 100
@@ -3095,6 +3075,168 @@ types harem_types {
 			using = TooltipLockedFrame
 			alwaystransparent = yes
 		}
+	}
+
+	### The authority bar's tooltips: what it says, and the portraits of who backs whom
+	type hp_harem_authority_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 20 14 }
+			margin_bottom = 20
+			spacing = 8
+
+			text_multi = {
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				min_width = 400
+				block "authority_width" { max_width = 580 }
+				align = left
+				block "authority_text" { text = "HP_AUTH_BAR_TT" }
+			}
+
+			divider_light = {
+				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				layoutpolicy_horizontal = expanding
+			}
+
+			hbox = {
+				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				layoutpolicy_horizontal = expanding
+				spacing = 24
+
+				hp_harem_authority_side = {
+					block "authority_head_side" {}
+				}
+				hp_harem_authority_side = {
+					block "authority_keeper_side" {}
+					blockoverride "side_color" { texture = "gfx/interface/progressbars/hp_authority_keeper.dds" }
+					blockoverride "side_title" { text = "HP_AUTH_SIDE_KEEPER" }
+					blockoverride "side_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_side_keeper')]" }
+					blockoverride "side_why" { text = "[Character.Custom('hp_auth_backs_keeper_localization')]" }
+					blockoverride "side_none" { visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_backers_keeper'), '(CFixedPoint)0' )]" }
+					blockoverride "side_more"
+					{
+						visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_backers_keeper_more'), '(CFixedPoint)0' )]"
+						text = "HP_AUTH_SIDE_KEEPER_MORE"
+					}
+				}
+
+				expand = {}
+			}
+
+			text_multi = {
+				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				min_width = 400
+				block "authority_width" { max_width = 580 }
+				align = left
+				text = "HP_AUTH_SIDES_NOTE"
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+	type hp_harem_authority_head_tooltip = hp_harem_authority_tooltip {
+		blockoverride "authority_width" { max_width = 440 }
+		blockoverride "authority_text" { text = "HP_AUTH_HEAD_TT" }
+		blockoverride "authority_keeper_side" { visible = no }
+	}
+	type hp_harem_authority_keeper_tooltip = hp_harem_authority_tooltip {
+		blockoverride "authority_width" { max_width = 440 }
+		blockoverride "authority_text" { text = "HP_AUTH_KEEPER_TT" }
+		blockoverride "authority_head_side" { visible = no }
+	}
+
+	# One side: its color and name, its six staunchest three to a row, each with why, and how many more there are
+	type hp_harem_authority_side = vbox {
+		layoutpolicy_vertical = expanding
+		minimumsize = { 276 0 }
+		spacing = 4
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 6
+
+			icon = {
+				size = { 12 12 }
+				block "side_color" { texture = "gfx/interface/progressbars/hp_authority_head.dds" }
+			}
+			text_single = {
+				block "side_title" { text = "HP_AUTH_SIDE_HEAD" }
+			}
+			expand = {}
+		}
+
+		text_single = {
+			block "side_none" { visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_backers_head'), '(CFixedPoint)0' )]" }
+			text = "HP_AUTH_SIDE_NONE"
+			default_format = "#weak"
+		}
+
+		fixedgridbox = {
+			addcolumn = 92
+			addrow = 134
+			datamodel_wrap = 3
+			flipdirection = yes
+			block "side_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_side_head')]" }
+
+			item = {
+				widget = {
+					datacontext = "[Scope.GetCharacter]"
+					size = { 92 134 }
+
+					portrait_head_small = {
+						parentanchor = top|hcenter
+						position = { 0 4 }
+					}
+
+					text_single = {
+						parentanchor = top|hcenter
+						position = { 0 96 }
+						max_width = 90
+						align = center|nobaseline
+						text = "[Character.GetFirstNameNoTooltip]"
+					}
+
+					text_single = {
+						parentanchor = top|hcenter
+						position = { 0 114 }
+						max_width = 90
+						align = center|nobaseline
+						default_format = "#weak"
+						using = Font_Size_Small
+						block "side_why" { text = "[Character.Custom('hp_auth_backs_head_localization')]" }
+					}
+				}
+			}
+		}
+
+		text_single = {
+			block "side_more"
+			{
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_backers_head_more'), '(CFixedPoint)0' )]"
+				text = "HP_AUTH_SIDE_HEAD_MORE"
+			}
+			default_format = "#weak"
+		}
+
+		expand = {}
 	}
 
 	### Over one of the Head's or the Keeper's tasks: a red mark while its second effect waits for more Splendor

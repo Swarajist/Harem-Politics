@@ -1128,25 +1128,36 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 
 - **One number:** `hp_auth_share`, the Head's part of what the favorites leave (85 to 100 points); the Keeper has the rest. One
   gains what the other loses. 
-- **Favorites** keep their slice: Beloved 6, Favored 3, 15 at most, lent to a side by friendship or rivalry. Counted into variables
+- **Favorites** keep their slice: Beloved 6, Favored 3, 15 at most, whoever they back. Counted into variables
   at the sync (`calyver_harem_authority_favorites_effect`), so that authority can be read from any scope and cheaply.
 - **An empty seat** loses 5 at once and keeps the rest, which the other side takes over by 2 a month until it has everything or the
   seat is filled. **A new Head or Keeper** takes up what is left, and at least 40 at once; one who replaces another directly, what they had
   less 5, and at least 40. A side that has been alone from the first has it all.
 - **Standing**, four parts of up to 25 each. Head: place in the family, favor (kin: the ruler's opinion), children by the ruler and the heir
   (kin: age and dynasty's renown), diplomacy and intrigue. Keeper: aptitude, the ruler's opinion, years of service, household spending.
-- **The balance** is the two standings' proportion, and the ruler's part; the share moves toward it by up to 2 points a month,
-  never leaving a side less than 5.
-- **Support** (`hp_auth_support`): the buttons at the ends of the bar switch it on and off. 15 for that side, at once and in the balance (back
-  when it ends), -1 prestige a month,
-  opinion +10 of the one and -10 of the other, for as long as it is on. No cooldown.
-- **Rulings** (`hp_auth_rulings`): 8 (5 if left to them) moves at once, and the balance as far. Fades by 8 in five years, 20 at most
-  either way. Quarrels: 5% a month, 10% if contested or the Head is away, 10 more for rivals, a fifth for friends.
+- **Backing** (`calyver_harem_authority_backing_effect`, `hp_auth_backing`): each consort, household kinsman and child backs the officer
+  they like better, by the difference of their two opinions: none within 10, all of it at 60. Someone at -50 or less toward both backs neither,
+  unless only one is their rival. Weight: the ruler's mother or grandmother and a Beloved consort 3, Favored 2, other adults 1, children 0.5 and
+  together a fifth of the harem at most. Worth 30 x (Head's - Keeper's) / (both + 4): only those who take a side count, so that a friend is worth
+  as much in a large harem as in a small one. Counted monthly, when a seat changes hands, after a quarrel, and on opening the window if older
+  than five days; never while it draws.
+- **The balance** starts even and adds backing (30 at most), a fifth of the difference in standing (20 at most), support and rulings; the
+  share moves toward it by up to 2 points a month, never leaving a side less than 5.
+- **Overbearing:** from 75, each month one in ten of the adults who back neither likes that side 15 less, fading over three years.
+- **Support** (`hp_auth_support`): the buttons at the ends of the bar switch it on and off. 10 for that side, at once and in the balance (back
+  when it ends), -1 prestige a month, opinion +10 of the one and -10 of the other, for as long as it is on. No cooldown.
+- **Rulings** (`hp_auth_rulings`): 4 moves at once, and the balance as far, gone in three years, 12 at most either way. Left to them, one side
+  wins 3: evens, and 2.5% more for each point that backing and standing give it (10 to 90%).
+- **Whom a quarrel is about** (`scope:hp_third`; not in the Rising Star): an adult who backs neither. +25 toward the winner and -20 toward the loser,
+  fading over five years, 35% to become the winner's friend and 20% the loser's rival.
+- **Quarrels:** 5% a month, 10% if contested or the Head is away, 10 more for rivals, a fifth for friends.
+- **Tooltips:** the bar's, and those of the two names, show the portraits of the six staunchest backers of each side, and why.
 - **As before:** 50 can't be married off, 75 takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
 - **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, plum for the favorites, and no text on it.
-- **Ideas not built:** who leads shapes the harem; the favorites as a third party; steadier kin and livelier consort Heads; the patron's
-  boost by authority; dismissing a Keeper of 75 at a price.
+- **Next:** tasks that win over some and turn away others; events with a third person; who leads shapes the harem.
+- **Ideas not built:** the favorites as a third party; steadier kin and livelier consort Heads; the patron's
+  boost by authority.
 
 ## 23. Implementation notes
 

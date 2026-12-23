@@ -37,3 +37,24 @@ hp_overlord_kin_slighted_opinion = {
 	decaying = yes
 	years = 25
 }
+
+# One of the harem, whom a quarrel between the Head and the Keeper was about: the one who won it, and the one who lost
+hp_auth_upheld_opinion = {
+	opinion = 25
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_auth_let_down_opinion = {
+	opinion = -20
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+# One of the harem, of a Head or Keeper with 75 authority or more
+hp_auth_overbearing_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 3
+	stacking = no
+}

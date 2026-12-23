@@ -2,9 +2,10 @@
 
 # Harem Politics: quarrels between the Head of the Harem and the Harem Keeper over the harem's authority
 # (calyver_harem_authority_flashpoint_check_effect). Each offers the same four answers:
-#  - side with the Head, or with the Keeper: 8 authority changes hands, to fade over five years, and each remembers it
+#  - side with the Head, or with the Keeper: 4 authority changes hands, to fade over three years, and each remembers it
 #  - a compromise: nothing changes hands, at a little prestige
-#  - let them settle it: the side with the greater standing wins 5 (nothing asked of the ruler)
+#  - let them settle it: one side wins 3, more likely the stronger (nothing asked of the ruler)
+# All but the Rising Star are about someone who backs neither yet (scope:hp_third), who goes over to whoever wins
 
 ### Which quarrel ###
 calyver_harem_authority.0001 = {
@@ -70,7 +71,13 @@ calyver_harem_authority.0001 = {
 calyver_harem_authority.1001 = {
 	type = character_event
 	title = calyver_harem_authority.1001.t
-	desc = calyver_harem_authority.1001.desc
+	desc = {
+		desc = calyver_harem_authority.1001.desc
+		triggered_desc = {
+			trigger = { exists = scope:hp_third }
+			desc = calyver_harem_authority.1001.third
+		}
+	}
 	theme = family
 	left_portrait = {
 		character = scope:hp_head
@@ -80,11 +87,15 @@ calyver_harem_authority.1001 = {
 		character = scope:hp_keeper
 		animation = eyeroll
 	}
+	lower_right_portrait = {
+		character = scope:hp_third
+		trigger = { exists = scope:hp_third }
+	}
 
 	trigger = { calyver_harem_authority_flashpoint_trigger = yes }
 
 	immediate = {
-		calyver_harem_authority_flashpoint_scopes_effect = yes
+		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
 	option = { # The Head's household is not to be stinted
@@ -115,7 +126,13 @@ calyver_harem_authority.1001 = {
 calyver_harem_authority.1002 = {
 	type = character_event
 	title = calyver_harem_authority.1002.t
-	desc = calyver_harem_authority.1002.desc
+	desc = {
+		desc = calyver_harem_authority.1002.desc
+		triggered_desc = {
+			trigger = { exists = scope:hp_third }
+			desc = calyver_harem_authority.1002.third
+		}
+	}
 	theme = family
 	left_portrait = {
 		character = scope:hp_head
@@ -125,11 +142,15 @@ calyver_harem_authority.1002 = {
 		character = scope:hp_keeper
 		animation = disapproval
 	}
+	lower_right_portrait = {
+		character = scope:hp_third
+		trigger = { exists = scope:hp_third }
+	}
 
 	trigger = { calyver_harem_authority_flashpoint_trigger = yes }
 
 	immediate = {
-		calyver_harem_authority_flashpoint_scopes_effect = yes
+		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
 	option = { # The Head knows the harem's hearts
@@ -221,7 +242,13 @@ calyver_harem_authority.1003 = {
 calyver_harem_authority.1004 = {
 	type = character_event
 	title = calyver_harem_authority.1004.t
-	desc = calyver_harem_authority.1004.desc
+	desc = {
+		desc = calyver_harem_authority.1004.desc
+		triggered_desc = {
+			trigger = { exists = scope:hp_third }
+			desc = calyver_harem_authority.1004.third
+		}
+	}
 	theme = family
 	left_portrait = {
 		character = scope:hp_head
@@ -231,6 +258,10 @@ calyver_harem_authority.1004 = {
 		character = scope:hp_keeper
 		animation = worry
 	}
+	lower_right_portrait = {
+		character = scope:hp_third
+		trigger = { exists = scope:hp_third }
+	}
 
 	trigger = {
 		calyver_harem_authority_flashpoint_trigger = yes
@@ -239,7 +270,7 @@ calyver_harem_authority.1004 = {
 	}
 
 	immediate = {
-		calyver_harem_authority_flashpoint_scopes_effect = yes
+		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
 	option = { # The harem has its ways, and he will learn them
@@ -270,7 +301,13 @@ calyver_harem_authority.1004 = {
 calyver_harem_authority.1005 = {
 	type = character_event
 	title = calyver_harem_authority.1005.t
-	desc = calyver_harem_authority.1005.desc
+	desc = {
+		desc = calyver_harem_authority.1005.desc
+		triggered_desc = {
+			trigger = { exists = scope:hp_third }
+			desc = calyver_harem_authority.1005.third
+		}
+	}
 	theme = family
 	left_portrait = {
 		character = scope:hp_keeper
@@ -280,6 +317,10 @@ calyver_harem_authority.1005 = {
 		character = scope:hp_head
 		animation = worry
 	}
+	lower_right_portrait = {
+		character = scope:hp_third
+		trigger = { exists = scope:hp_third }
+	}
 
 	trigger = {
 		calyver_harem_authority_flashpoint_trigger = yes
@@ -287,7 +328,7 @@ calyver_harem_authority.1005 = {
 	}
 
 	immediate = {
-		calyver_harem_authority_flashpoint_scopes_effect = yes
+		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
 	option = { # Her women keep her place until she returns
