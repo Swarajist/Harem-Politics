@@ -114,10 +114,3 @@ calyver_harem_authority_lets_go_trigger = {
 		NOT = { calyver_harem_authority_bound_trigger = { CHARACTER = $CHARACTER$ } }
 	}
 }
-
-# Root = a ruler. Their Harem Keeper holds 75 authority or more: past dismissing (the office's revoke cost)
-calyver_harem_authority_keeper_entrenched_trigger = {
-	exists = var:hp_auth_keeper_char
-	hp_auth_keeper_effective >= hp_auth_entrenched_floor
-}
-

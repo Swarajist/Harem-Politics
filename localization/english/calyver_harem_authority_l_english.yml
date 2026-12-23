@@ -87,7 +87,7 @@
  calyver_harem_authority.1005.a: "Her women keep her place until she returns."
  calyver_harem_authority.1005.b: "Someone must hold the seal."
  calyver_harem_authority.1005.d: "Settle it between yourselves."
- HP_AUTH_SEAT_SECURES: "#weak With 50 or more of the [hp_harem_authority|E] (as the bar shows it), neither the Head nor the $hp_harem_keeper_court_position$ can be married off or become anyone's concubine but yours. With 75, a $hp_harem_keeper_court_position$ cannot be dismissed, and should you die leaving a child heir, whoever holds 75 takes the regency.#!"
+ HP_AUTH_SEAT_SECURES: "#weak With 50 or more of the [hp_harem_authority|E] (as the bar shows it), neither the Head nor the $hp_harem_keeper_court_position$ can be married off or become anyone's concubine but yours. Dismissing a $hp_harem_keeper_court_position$ costs more the more they hold: the usual price once for every 20, up to five times. Should you die leaving a child heir, whoever holds 75 takes the regency.#!"
  hp_auth_bound_tt: "Is not a Head of the Harem or $hp_harem_keeper_court_position$ holding half the [hp_harem_authority|E] or more"
  hp_auth_harem_regency_message: "The Harem's Regency"
  hp_auth_harem_regency_message_desc: "[hp_auth_regent.GetShortUIName|U] held the harem in [hp_auth_regent.GetHerHis] hand when your predecessor died, and now holds your regency."

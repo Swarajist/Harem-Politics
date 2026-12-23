@@ -264,13 +264,14 @@ hp_harem_keeper_revoke_cost_value = {
 		}
 		value = minor_court_position_prestige_revoke_cost
 	}
-	# A Keeper with 75 authority is past dismissing, at more prestige than the ruler has
+	# The more of the harem a Keeper holds, the dearer: up to five times as much
 	if = {
 		limit = {
 			exists = this
-			calyver_harem_authority_keeper_entrenched_trigger = yes
+			exists = var:hp_auth_keeper_char
+			calyver_harem_authority_active_trigger = yes
 		}
-		value = hp_auth_keeper_undismissable_cost
+		multiply = hp_auth_keeper_dismissal_factor
 	}
 }
 

@@ -604,11 +604,13 @@ hp_auth_bar_keeper = {
 ### What a seat's authority secures (the effective share, as the bar shows it) ###
 # 50: neither married off nor given as anyone's concubine (calyver_harem_authority_bound_trigger)
 hp_auth_bound_floor = 50
-# 75: a Keeper past dismissing; on the ruler's death with a child heir, the regency
+# 75: on the ruler's death with a child heir, the regency
 hp_auth_entrenched_floor = 75
-# Root = the ruler: what dismissing an entrenched Keeper would cost: always more prestige than they have
-hp_auth_keeper_undismissable_cost = {
-	value = prestige
-	min = 0
-	add = 1000
+# Scope: the ruler. What dismissing the Keeper costs, in times the usual: one for every 20 authority they hold, from 1 to 5
+# (hp_harem_keeper_revoke_cost_value)
+hp_auth_keeper_dismissal_factor = {
+	value = hp_auth_keeper_effective
+	divide = 20
+	min = 1
+	max = 5
 }
