@@ -1,0 +1,231 @@
+﻿## Harem Politics: the Warden of the Children (spec section 22k) ##
+# From Splendor level 4, with the Head's Oversee Children. Teaches the children the household keeps (hp_warden_tasks.txt), and
+# is the teacher of those without a guardian (education_point_acquisition_support_effect). Harder to do well than a Court
+# Tutor's office: it starts from nothing and asks for two skills. Once filled, the post stays if Splendor falls.
+
+hp_warden_court_position = {
+	sort_order = 291
+	max_available_positions = 1
+	minimum_rank = duchy
+	skill = diplomacy
+
+	court_position_asset = {
+		animation = happy_teacher
+		background = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_western.dds"
+	}
+
+	opinion = {
+		value = regular_court_position_opinion
+	}
+
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	aptitude = {
+		value = 0
+		add = {
+			value = diplomacy
+			multiply = 2
+			max = 40
+			desc = court_position_skill_diplomacy
+		}
+		add = {
+			value = learning
+			multiply = 2
+			max = 40
+			desc = court_position_skill_learning
+		}
+		if = {
+			limit = { has_trait = patient }
+			add = {
+				value = 10
+				desc = hp_warden_trait_patient
+			}
+		}
+		if = {
+			limit = { has_trait = calm }
+			add = {
+				value = 10
+				desc = hp_warden_trait_calm
+			}
+		}
+		if = {
+			limit = { has_trait = compassionate }
+			add = {
+				value = 10
+				desc = hp_warden_trait_compassionate
+			}
+		}
+		if = {
+			limit = { has_trait = impatient }
+			add = {
+				value = -15
+				desc = hp_warden_trait_impatient
+			}
+		}
+		if = {
+			limit = { has_trait = wrathful }
+			add = {
+				value = -15
+				desc = hp_warden_trait_wrathful
+			}
+		}
+		if = {
+			limit = { has_trait = callous }
+			add = {
+				value = -15
+				desc = hp_warden_trait_callous
+			}
+		}
+		if = {
+			limit = { has_trait = sadistic }
+			add = {
+				value = -15
+				desc = hp_warden_trait_sadistic
+			}
+		}
+		if = {
+			limit = {
+				liege ?= { hp_duty_second_trigger = { OFFICE = head DUTY = children LEVEL = 4 } }
+			}
+			add = {
+				value = hp_warden_oversight_bonus
+				desc = hp_harem_head_duty_children
+			}
+		}
+		if = {
+			limit = { has_trait = incapable }
+			multiply = {
+				value = 0
+				desc = court_position_incapable_trait
+			}
+		}
+		add = court_position_aptitude_low_penalty_value
+		add = general_aptitude_bonus
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	is_shown = {
+		is_ai = no
+		is_adult = yes
+		has_settled_harem_trigger = yes
+		NOT = { has_game_rule = consort_favor_off }
+		OR = {
+			employs_court_position = hp_warden_court_position
+			hp_splendor_level >= 4
+		}
+	}
+
+	valid_position = {
+		highest_held_title_tier >= tier_duchy
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			custom_tooltip = {
+				text = none_does_not_have_a_full_time_job
+				trigger_if = {
+					limit = { NOT = { has_court_position = hp_warden_court_position } }
+					court_position_does_not_already_have_a_job_trigger = yes
+				}
+			}
+		}
+	}
+
+	revoke_cost = { # root is the liege, no other scopes are passed here!
+		prestige = {
+			value = minor_court_position_prestige_revoke_cost
+		}
+	}
+
+	salary = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = minor_court_position_salary
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = minor_court_position_salary
+			}
+		}
+		prestige = {
+			value = minor_court_position_prestige_salary
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = minor_court_position_salary
+		}
+		prestige = {
+			value = minor_court_position_prestige_salary
+		}
+		round = no
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			child_opinion = 2
+		}
+		poor = {
+			child_opinion = 4
+		}
+		average = {
+			child_opinion = 6
+		}
+		good = {
+			child_opinion = 8
+		}
+		excellent = {
+			child_opinion = 10
+		}
+	}
+
+	custom_employer_modifier_description = hp_warden_employer_desc
+
+	on_court_position_received = {
+		basic_gained_court_position_effect = yes
+	}
+	on_court_position_revoked = {
+		basic_revoked_court_position_effect = yes
+	}
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+	}
+	on_court_position_vacated = {
+		court_position_vacated_event_effect = {
+			COURT_POSITION_TYPE = hp_warden_court_position
+		}
+	}
+
+	# The AI's harems have no Splendor: it never keeps one
+	ai_position_score = {
+		value = -1000
+	}
+	ai_candidate_score = {
+		value = 50
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+	}
+}

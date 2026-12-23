@@ -2,11 +2,6 @@
 # What a task gives by authority is its own. These are the second effects, given at a level of Splendor
 # (hp_duties_refresh_effect), what others get, and the Masterpiece
 
-hp_duty_wellness_modifier = {
-	icon = health_positive
-	fertility = 0.1
-}
-
 # Run the Palace Workshops gives this one first, to the ruler's capital county, by the Head's authority
 # (hp_workshops_capital_effect)
 hp_workshops_capital_modifier = {
@@ -27,33 +22,31 @@ hp_duty_workshops_modifier = {
 	domain_limit = 1
 }
 
-hp_duty_ear_modifier = {
-	icon = intrigue_positive
-	monthly_intrigue_lifestyle_xp_gain_mult = 0.1
+hp_duty_chambers_modifier = {
+	icon = health_positive
+	fertility = 0.1
 }
 
-hp_duty_flatter_modifier = {
-	icon = diplomacy_positive
-	owned_personal_scheme_success_chance_max_add = 5
-	sway_scheme_phase_duration_add = -5
-	courting_scheme_phase_duration_add = -5
+# Cultivate Graces: prestige for each consort who has them, up to ten (hp_duty_graces_effect gives it anew each month)
+hp_duty_graces_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.15
+
+	scale = {
+		value = hp_duty_graced_consorts
+		desc = hp_duty_graces_scale_desc
+		display_mode = scaled
+	}
 }
 
-hp_duty_endow_modifier = {
-	icon = economy_positive
-	build_gold_cost = -0.05
-	build_speed = -0.1
-}
-
-# On the ruler's consorts and children at court, while the Keeper guards the family (renewed each month)
+# On the ruler's consorts and children at court, while the Keeper guards the household (renewed each month)
 hp_keeper_guarded_modifier = {
 	icon = family_positive
 	enemy_hostile_scheme_success_chance_add = -5
 	enemy_hostile_scheme_phase_duration_add = 5
 }
 
-# Someone the Head of the Harem taught before presenting them (Select Palace Beauties); they keep it, and are worth more
-# to Splendor
+# A consort the Head of the Harem taught (Cultivate Graces); they keep it, and are worth more to Splendor
 hp_harem_graces_modifier = {
 	icon = social_positive
 	diplomacy = 2

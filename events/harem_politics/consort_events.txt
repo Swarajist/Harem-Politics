@@ -2130,12 +2130,24 @@ consort_events.0001 = {
 		}
 		modifier = {
 			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			}
+			add = -0.25
+		}
+		modifier = {
+			any_consort = {
 				employs_court_position = grand_consort_court_position
 				any_court_position_holder = {
 					type = grand_consort_court_position
 					aptitude:grand_consort_court_position >= 4
 					has_character_flag = gc_promoting_harmony
 				}
+			}
+			add = -0.3
+		}
+		modifier = {
+			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			}
 			add = -0.3
 		}
@@ -3218,12 +3230,24 @@ consort_events.1002 = {
 		}
 		modifier = {
 			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			}
+			add = -0.25
+		}
+		modifier = {
+			any_consort = {
 				employs_court_position = grand_consort_court_position
 				any_court_position_holder = {
 					type = grand_consort_court_position
 					aptitude:grand_consort_court_position >= 4
 					has_character_flag = gc_promoting_harmony
 				}
+			}
+			add = -0.3
+		}
+		modifier = {
+			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			}
 			add = -0.3
 		}
@@ -4508,12 +4532,24 @@ consort_events.0004 = {
 		}
 		modifier = {
 			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			}
+			add = -0.25
+		}
+		modifier = {
+			any_consort = {
 				employs_court_position = grand_consort_court_position
 				any_court_position_holder = {
 					type = grand_consort_court_position
 					aptitude:grand_consort_court_position >= 4
 					has_character_flag = gc_promoting_harmony
 				}
+			}
+			add = -0.3
+		}
+		modifier = {
+			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			}
 			add = -0.3
 		}
@@ -5638,12 +5674,24 @@ consort_events.0005 = {
 		}
 		modifier = {
 			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			}
+			add = -0.25
+		}
+		modifier = {
+			any_consort = {
 				employs_court_position = grand_consort_court_position
 				any_court_position_holder = {
 					type = grand_consort_court_position
 					aptitude:grand_consort_court_position >= 4
 					has_character_flag = gc_promoting_harmony
 				}
+			}
+			add = -0.3
+		}
+		modifier = {
+			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			}
 			add = -0.3
 		}
@@ -7656,12 +7704,20 @@ consort_events.0007 = {
 			add = -0.25
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.25
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.3
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.3
 		}
 		modifier = {
@@ -9354,12 +9410,20 @@ consort_events.0008 = {
 			add = 0.25
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = 0.25
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = 0.3
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = 0.3
 		}
 		modifier = {
@@ -9941,12 +10005,20 @@ consort_events.0009 = {
 			add = -0.25
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.25
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.3
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.3
 		}
 		modifier = {
@@ -10993,12 +11065,24 @@ consort_events.0011 = {
 			}
 			modifier = {
 				scope:partner = {
+					hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+				}
+				add = -10
+			}
+			modifier = {
+				scope:partner = {
 					employs_court_position = grand_consort_court_position
 					any_court_position_holder = {
 						type = grand_consort_court_position
 						aptitude:grand_consort_court_position >= 4
 						has_character_flag = gc_promoting_harmony
 					}
+				}
+				add = -10
+			}
+			modifier = {
+				scope:partner = {
+					hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 				}
 				add = -10
 			}
@@ -11160,12 +11244,24 @@ consort_events.0011 = {
 			}
 			modifier = {
 				scope:partner = {
+					hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+				}
+				add = 10
+			}
+			modifier = {
+				scope:partner = {
 					employs_court_position = grand_consort_court_position
 					any_court_position_holder = {
 						type = grand_consort_court_position
 						aptitude:grand_consort_court_position >= 4
 						has_character_flag = gc_promoting_harmony
 					}
+				}
+				add = 10
+			}
+			modifier = {
+				scope:partner = {
+					hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 				}
 				add = 10
 			}
@@ -12514,12 +12610,24 @@ consort_events.0013 = {
 		}
 		modifier = {
 			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			}
+			add = -0.15
+		}
+		modifier = {
+			any_consort = {
 				employs_court_position = grand_consort_court_position
 				any_court_position_holder = {
 					type = grand_consort_court_position
 					aptitude:grand_consort_court_position >= 4
 					has_character_flag = gc_promoting_harmony
 				}
+			}
+			add = -0.2
+		}
+		modifier = {
+			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			}
 			add = -0.2
 		}
@@ -13708,12 +13816,24 @@ consort_events.0017 = {
 		}
 		modifier = {
 			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			}
+			add = -0.15
+		}
+		modifier = {
+			any_consort = {
 				employs_court_position = grand_consort_court_position
 				any_court_position_holder = {
 					type = grand_consort_court_position
 					aptitude:grand_consort_court_position >= 4
 					has_character_flag = gc_promoting_harmony
 				}
+			}
+			add = -0.2
+		}
+		modifier = {
+			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			}
 			add = -0.2
 		}
@@ -14379,12 +14499,24 @@ consort_events.0019 = {
 		}
 		modifier = {
 			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			}
+			add = -0.25
+		}
+		modifier = {
+			any_consort = {
 				employs_court_position = grand_consort_court_position
 				any_court_position_holder = {
 					type = grand_consort_court_position
 					aptitude:grand_consort_court_position >= 4
 					has_character_flag = gc_promoting_harmony
 				}
+			}
+			add = -0.3
+		}
+		modifier = {
+			any_consort = {
+				hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			}
 			add = -0.3
 		}
@@ -17270,12 +17402,20 @@ consort_events.0027 = {
 			add = -0.2
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.2
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.25
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.25
 		}
 		modifier = {
@@ -17969,12 +18109,20 @@ consort_events.0029 = {
 			add = -0.15
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.15
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {

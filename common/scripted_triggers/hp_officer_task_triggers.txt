@@ -8,13 +8,94 @@ hp_duty_second_trigger = {
 	hp_duties_splendor_level >= $LEVEL$
 }
 
-# Scope: a player ruler. Endow the Quarters can lay money by: they are out of debt, and there is room for more
-hp_task_endow_possible_trigger = {
-	gold >= 0
-	hp_spl_endowment_term < hp_spl_endowment_max
+# Scope: a ruler. DUTY of the Head's or the Keeper's is under way, by an officer whose authority in the harem is at step
+# APTITUDE or higher: 0 any, 1 from 20, 2 from 40, 3 from 60, 4 from 80. The harem's events ask it where they ask what the Grand
+# Consort does
+hp_duty_going_trigger = {
+	var:hp_$OFFICE$_task ?= flag:$DUTY$
+	court_position:hp_harem_$OFFICE$_duties_court_position ?= {
+		aptitude:hp_harem_$OFFICE$_duties_court_position >= $APTITUDE$
+	}
 }
 
-# Root = a character. A consort or child of LIEGE's, living at their court: whom the Keeper's Guard the Family covers
+# Root = a character. A grown consort of LIEGE's at their court, whom Keep the Peace and Cultivate Graces can reach
+hp_duty_consort_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_consort_of = $LIEGE$
+	is_courtier_of = $LIEGE$
+	is_imprisoned = no
+}
+
+# Root = a consort. There is another of LIEGE's consorts they could be friends with
+hp_peace_friend_possible_trigger = {
+	save_temporary_scope_as = hp_peace_candidate
+	$LIEGE$ = {
+		any_consort = {
+			hp_duty_consort_trigger = { LIEGE = $LIEGE$ }
+			can_set_relation_friend_trigger = { CHARACTER = scope:hp_peace_candidate }
+		}
+	}
+}
+
+# Root = a courtier of LIEGE's. An orphan of the household without a guardian (Oversee Children)
+hp_orphan_ward_trigger = {
+	is_adult = no
+	hp_household_member_trigger = { LIEGE = $LIEGE$ }
+	NOT = {
+		any_parent = {
+			is_alive = yes
+			hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+		}
+	}
+	NOT = {
+		any_relation = { type = guardian }
+	}
+}
+
+# Root = a courtier of a ruler's; scope:hp_orphan = a child. They can take the child as their ward, and are fit to
+hp_orphan_guardian_trigger = {
+	is_physically_able_adult = yes
+	is_imprisoned = no
+	num_of_relation_ward < 2
+	hp_orphan_guardian_value >= hp_orphan_guardian_least
+}
+
+# Root = a ruler. Their house can send someone to LIEGE's harem (hp_beauty_noble_house_effect)
+hp_beauty_house_trigger = {
+	exists = house
+	NOT = { this = $LIEGE$ }
+	NOT = { dynasty ?= $LIEGE$.dynasty }
+	trigger_if = {
+		limit = { $LIEGE$ = { religion = religion:islam_religion } }
+		NOT = { religion = religion:islam_religion }
+	}
+}
+
+# Root = a character. They have a secret KNOWER doesn't know (Whisper Network)
+hp_network_secret_trigger = {
+	is_alive = yes
+	NOT = { this = $KNOWER$ }
+	any_secret = {
+		NOT = { is_known_by = $KNOWER$ }
+	}
+}
+
+# Scope: a ruler. The Court Tutor is at Teach the Children: the Warden can't teach them as well
+hp_court_tutor_teaches_trigger = {
+	any_court_position_holder = {
+		type = court_tutor_court_position
+		has_variable = court_tutor_teach_kids
+	}
+}
+
+# Scope: a ruler. The Warden of the Children teaches the household's children (hp_warden_teach_children)
+hp_warden_teaches_trigger = {
+	court_position:hp_warden_court_position ?= { has_variable = hp_warden_teaching }
+	hp_court_tutor_teaches_trigger = no
+}
+
+# Root = a character. A consort or child of LIEGE's, living at their court: whom the Keeper's Guard the Household covers
 hp_guarded_kin_trigger = {
 	is_alive = yes
 	is_courtier_of = $LIEGE$

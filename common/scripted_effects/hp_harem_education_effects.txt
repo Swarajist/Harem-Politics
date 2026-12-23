@@ -175,14 +175,25 @@ hp_harem_education_clear_effect = {
 }
 
 # Root = a child coming of age, with their new education trait (post_education_bonuses_effect). Under a Lavish education, a
-# child of the ruler's at rank 4 may reach rank 5
+# child of the ruler's at rank 4 may reach rank 5; under the Head's Oversee Children at Splendor 4, any child the household kept
 hp_harem_education_rank_5_effect = {
 	if = {
 		limit = {
-			hp_child_edu_weight_trigger = yes
-			court_owner = {
-				is_ai = no
-				hp_harem_education_level >= 4
+			OR = {
+				AND = {
+					hp_child_edu_weight_trigger = yes
+					court_owner = {
+						is_ai = no
+						hp_harem_education_level >= 4
+					}
+				}
+				AND = {
+					has_variable = hp_edu_chance
+					court_owner ?= {
+						is_ai = no
+						hp_duty_second_trigger = { OFFICE = head DUTY = children LEVEL = 4 }
+					}
+				}
 			}
 		}
 		random = {

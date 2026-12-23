@@ -418,6 +418,8 @@ hp_favor_player_update_effect = {
 	# Those the household keeps without anyone to claim for them (orphans): their kept bars
 	hp_kept_update_effect = yes
 
+	hp_favor_even_claims_effect = yes
+
 	# 2. The pot: half the base (the other half is shared evenly) and the spending. Above None the children's stakes join
 	# it, including those of children no harem mother claims for (it goes unplaced); at None a child's stake is
 	# fed from the base.
@@ -566,6 +568,62 @@ hp_favor_player_update_effect = {
 	# the kinswoman he took up heads it now
 	hp_head_contest_effect = yes
 	hp_overlord_kin_slight_check_effect = yes
+}
+
+# Root = a ruler, scope:harem_liege, once every claim is stated. The Keeper's Order the Chambers brings the consorts' regular
+# claims nearer to their average, by a share of the gap (hp_task_chambers_share). Their total stays as it was
+hp_favor_even_claims_effect = {
+	if = {
+		limit = { hp_duty_going_trigger = { OFFICE = keeper DUTY = chambers APTITUDE = 0 } }
+		set_local_variable = {
+			name = hp_even_sum
+			value = 0
+		}
+		set_local_variable = {
+			name = hp_even_count
+			value = 0
+		}
+		every_in_list = {
+			variable = hp_fav_claimants
+			limit = {
+				is_consort_of = scope:harem_liege
+				var:hp_fav_reg > 0
+			}
+			change_local_variable = {
+				name = hp_even_sum
+				add = var:hp_fav_reg
+			}
+			change_local_variable = {
+				name = hp_even_count
+				add = 1
+			}
+		}
+		if = {
+			limit = { local_var:hp_even_count > 1 }
+			save_temporary_scope_value_as = {
+				name = hp_even_average
+				value = {
+					value = local_var:hp_even_sum
+					divide = local_var:hp_even_count
+				}
+			}
+			every_in_list = {
+				variable = hp_fav_claimants
+				limit = {
+					is_consort_of = scope:harem_liege
+					var:hp_fav_reg > 0
+				}
+				change_variable = {
+					name = hp_fav_reg
+					add = {
+						value = scope:hp_even_average
+						subtract = var:hp_fav_reg
+						multiply = scope:harem_liege.hp_task_chambers_share
+					}
+				}
+			}
+		}
+	}
 }
 
 # Root = anything. Sets variable NAME to 0.

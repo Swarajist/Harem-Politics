@@ -123,6 +123,13 @@ hp_present_jariya_interaction = {
 				}
 			}
 		}
-		scope:actor = { calyver_refresh_open_harem_window_effect = yes }
+		scope:actor = {
+			# The Keeper's Whisper Network hears from her
+			add_to_variable_list = {
+				name = hp_sent_jariyas
+				target = scope:secondary_recipient
+			}
+			calyver_refresh_open_harem_window_effect = yes
+		}
 	}
 }

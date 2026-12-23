@@ -46,11 +46,11 @@ hp_plot_start_chance_value = {
 	}
 	min = 2
 	max = 45
-	# The Head's Maintain Decorum (its second effect)
+	# The Head's Keep the Peace (its second effect)
 	if = {
 		limit = {
 			scope:harem_liege ?= {
-				hp_duty_second_trigger = { OFFICE = head DUTY = decorum LEVEL = 2 }
+				hp_duty_second_trigger = { OFFICE = head DUTY = peace LEVEL = 2 }
 			}
 		}
 		multiply = 0.5

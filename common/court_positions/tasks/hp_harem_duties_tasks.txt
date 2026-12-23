@@ -12,7 +12,7 @@
 # What they do is told in their descriptions (X_desc), under "When started", and not by on_start, which the game would head
 # with the officer's name. The Harem window's own tooltip shows them (hp_harem_duty_tooltip): keep the numbers in step
 
-### The Head of the Harem ###
+### The Head of the Harem: its people ###
 
 hp_harem_head_duty_workshops = {
 	court_position_types = { hp_harem_head_duties_court_position }
@@ -64,97 +64,103 @@ hp_harem_head_duty_workshops = {
 	}
 }
 
-hp_harem_head_duty_beauties = {
+# Care, guardians for orphans, and level 5 of an education (hp_children_even_care_effect, hp_harem_education_rank_5_effect)
+hp_harem_head_duty_children = {
 	court_position_types = { hp_harem_head_duties_court_position }
 
-	on_start = {
-		hidden_effect = {
-			hp_duty_start_effect = { OFFICE = head DUTY = beauties }
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			hp_duty_end_effect = { OFFICE = head DUTY = beauties }
-		}
-	}
-	on_monthly = {
-		scope:liege = { hp_head_duty_beauties_work_effect = yes }
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-hp_harem_head_duty_wellness = {
-	court_position_types = { hp_harem_head_duties_court_position }
-
-	scaling_employer_modifiers = {
-		terrible = {
-			stress_loss_mult = 0.05
-		}
-		poor = {
-			stress_loss_mult = 0.075
-		}
-		average = {
-			stress_loss_mult = 0.1
-		}
-		good = {
-			stress_loss_mult = 0.15
-		}
-		excellent = {
-			stress_loss_mult = 0.2
-		}
-	}
-
-	on_start = {
-		hidden_effect = {
-			hp_duty_start_effect = { OFFICE = head DUTY = wellness }
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			hp_duty_end_effect = { OFFICE = head DUTY = wellness }
-		}
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-hp_harem_head_duty_decorum = {
-	court_position_types = { hp_harem_head_duties_court_position }
-
-	on_start = {
-		hidden_effect = {
-			hp_duty_start_effect = { OFFICE = head DUTY = decorum }
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			hp_duty_end_effect = { OFFICE = head DUTY = decorum }
-		}
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-### The Harem Keeper ###
-
-hp_harem_keeper_duty_endow = {
-	court_position_types = { hp_harem_keeper_duties_court_position }
-
-	# What is laid by, while anything is (hp_task_endow_paid_value)
 	cost = {
 		round = no
 		gold = {
 			value = 0
 			add = {
-				value = scope:liege.hp_task_endow_paid_value
-				desc = hp_task_endow_cost_desc
+				value = scope:liege.hp_task_children_cost
+				desc = hp_task_children_cost_desc
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	employee_modifier = {
+		stress_gain_mult = 0.25
+		diplomacy = 3
+	}
+
+	on_start = {
+		hidden_effect = {
+			hp_duty_start_effect = { OFFICE = head DUTY = children }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_duty_end_effect = { OFFICE = head DUTY = children }
+		}
+	}
+	on_yearly = {
+		scope:liege = { hp_head_duty_children_work_effect = yes }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_head_duty_graces = {
+	court_position_types = { hp_harem_head_duties_court_position }
+
+	on_start = {
+		hidden_effect = {
+			hp_duty_start_effect = { OFFICE = head DUTY = graces }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_duty_end_effect = { OFFICE = head DUTY = graces }
+		}
+	}
+	on_monthly = {
+		scope:liege = { hp_head_duty_graces_work_effect = yes }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+# Its events go better, too: they ask hp_duty_going_trigger, beside the Grand Consort's Encourage Relationships
+hp_harem_head_duty_peace = {
+	court_position_types = { hp_harem_head_duties_court_position }
+
+	on_start = {
+		hidden_effect = {
+			hp_duty_start_effect = { OFFICE = head DUTY = peace }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_duty_end_effect = { OFFICE = head DUTY = peace }
+		}
+	}
+	on_monthly = {
+		scope:liege = { hp_head_duty_peace_work_effect = yes }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+### The Harem Keeper: its doors ###
+
+hp_harem_keeper_duty_network = {
+	court_position_types = { hp_harem_keeper_duties_court_position }
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.hp_task_network_cost
+				desc = hp_task_network_cost_desc
 				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 			}
 		}
@@ -162,16 +168,16 @@ hp_harem_keeper_duty_endow = {
 
 	on_start = {
 		hidden_effect = {
-			hp_duty_start_effect = { OFFICE = keeper DUTY = endow }
+			hp_duty_start_effect = { OFFICE = keeper DUTY = network }
 		}
 	}
 	on_end = {
 		hidden_effect = {
-			hp_duty_end_effect = { OFFICE = keeper DUTY = endow }
+			hp_duty_end_effect = { OFFICE = keeper DUTY = network }
 		}
 	}
 	on_monthly = {
-		scope:liege = { hp_keeper_duty_endow_work_effect = yes }
+		scope:liege = { hp_keeper_duty_network_work_effect = yes }
 	}
 
 	ai_will_do = {
@@ -179,36 +185,41 @@ hp_harem_keeper_duty_endow = {
 	}
 }
 
-hp_harem_keeper_duty_flatter = {
+# The favor engine evens out the claims (hp_favor_even_claims_effect)
+hp_harem_keeper_duty_chambers = {
 	court_position_types = { hp_harem_keeper_duties_court_position }
-
-	scaling_employer_modifiers = {
-		terrible = {
-			vassal_opinion = 1
-		}
-		poor = {
-			vassal_opinion = 2
-		}
-		average = {
-			vassal_opinion = 3
-		}
-		good = {
-			vassal_opinion = 5
-		}
-		excellent = {
-			vassal_opinion = 6
-		}
-	}
 
 	on_start = {
 		hidden_effect = {
-			hp_duty_start_effect = { OFFICE = keeper DUTY = flatter }
+			hp_duty_start_effect = { OFFICE = keeper DUTY = chambers }
 		}
 	}
 	on_end = {
 		hidden_effect = {
-			hp_duty_end_effect = { OFFICE = keeper DUTY = flatter }
+			hp_duty_end_effect = { OFFICE = keeper DUTY = chambers }
 		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_keeper_duty_beauties = {
+	court_position_types = { hp_harem_keeper_duties_court_position }
+
+	on_start = {
+		hidden_effect = {
+			hp_duty_start_effect = { OFFICE = keeper DUTY = beauties }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_duty_end_effect = { OFFICE = keeper DUTY = beauties }
+		}
+	}
+	on_monthly = {
+		scope:liege = { hp_keeper_duty_beauties_work_effect = yes }
 	}
 
 	ai_will_do = {
@@ -222,23 +233,23 @@ hp_harem_keeper_duty_guard = {
 	scaling_employer_modifiers = {
 		terrible = {
 			enemy_hostile_scheme_success_chance_add = -2
-			enemy_hostile_scheme_phase_duration_add = 2
+			enemy_scheme_secrecy_add = -2
 		}
 		poor = {
 			enemy_hostile_scheme_success_chance_add = -4
-			enemy_hostile_scheme_phase_duration_add = 4
+			enemy_scheme_secrecy_add = -4
 		}
 		average = {
 			enemy_hostile_scheme_success_chance_add = -5
-			enemy_hostile_scheme_phase_duration_add = 5
+			enemy_scheme_secrecy_add = -5
 		}
 		good = {
 			enemy_hostile_scheme_success_chance_add = -8
-			enemy_hostile_scheme_phase_duration_add = 8
+			enemy_scheme_secrecy_add = -8
 		}
 		excellent = {
 			enemy_hostile_scheme_success_chance_add = -10
-			enemy_hostile_scheme_phase_duration_add = 10
+			enemy_scheme_secrecy_add = -10
 		}
 	}
 
@@ -250,43 +261,6 @@ hp_harem_keeper_duty_guard = {
 	on_end = {
 		hidden_effect = {
 			hp_duty_end_effect = { OFFICE = keeper DUTY = guard }
-		}
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-hp_harem_keeper_duty_ear = {
-	court_position_types = { hp_harem_keeper_duties_court_position }
-
-	scaling_employer_modifiers = {
-		terrible = {
-			enemy_scheme_secrecy_add = -2
-		}
-		poor = {
-			enemy_scheme_secrecy_add = -4
-		}
-		average = {
-			enemy_scheme_secrecy_add = -5
-		}
-		good = {
-			enemy_scheme_secrecy_add = -8
-		}
-		excellent = {
-			enemy_scheme_secrecy_add = -10
-		}
-	}
-
-	on_start = {
-		hidden_effect = {
-			hp_duty_start_effect = { OFFICE = keeper DUTY = ear }
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			hp_duty_end_effect = { OFFICE = keeper DUTY = ear }
 		}
 	}
 

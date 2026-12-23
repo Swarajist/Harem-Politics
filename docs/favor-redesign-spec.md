@@ -1008,8 +1008,8 @@ After a design review. Principle: the game never forces the player to work the s
 - **The harem's own part, by points.** Each consort at court 30 x worth (0.5-3) x favor score; each young child 10 x
   care; each grown relative of the household 0/5/10/15/12 by how they were kept. Consorts beyond the rank's number
   (4/6/10/18/32/62, baron to hegemon) count half. Multiplied by household spending: x0.8 None, 1 Low, 1.15 Medium,
-  1.3 High, 1.5 Lavish; Maintain Decorum adds 5-20% by the Head's authority.
-- **Beside it:** favor the pot could not place (up to 100), the endowment (up to 200) and the legacy (up to half the
+  1.3 High, 1.5 Lavish.
+- **Beside it:** favor the pot could not place (up to 100), the endowment (up to 200, from before 2026-12-23: nothing adds to it now) and the legacy (up to half the
   Splendor expected of the ruler, at least 50). Tolerated Concubinage and Polygamy +25% each, as before.
 - **Drift:** up to 20 a month towards the Baseline when rising, 10 when falling.
 - **Succession:** a player heir takes up the whole stock and the endowment, and Splendor doesn't fall for six months
@@ -1022,10 +1022,10 @@ After a design review. Principle: the game never forces the player to work the s
 |---|---|---|
 | 0 Squalid | - | Oversee Education; Household Spending |
 | 1 Meagre | spouse and close family opinion +5 | - |
-| 2 Modest | stress loss +10% | second effect of Maintain Decorum, Ear to the Ground |
-| 3 Respectable | courtier opinion +5 | second effect of Attend to Wellness, Guard the Family; Harem Fête |
-| 4 Graceful | independent ruler opinion +5 | second effect of Select Palace Beauties, Flatter Dignitaries; Present a Jariya |
-| 5 Opulent | dynasty prestige +0.15 a month | second effect of Run the Palace Workshops, Endow the Quarters; Lavish spending; Lavish education |
+| 2 Modest | stress loss +10% | second effect of Keep the Peace, Guard the Household |
+| 3 Respectable | courtier opinion +5 | second effect of Cultivate Graces, Select Palace Beauties; first of Run the Palace Workshops; Harem Fête |
+| 4 Graceful | independent ruler opinion +5 | second effect of Oversee Children, Order the Chambers; Warden of the Children; Present a Jariya |
+| 5 Opulent | dynasty prestige +0.15 a month | second effect of Run the Palace Workshops, Whisper Network; Lavish spending; Lavish education |
 | 6 Resplendent | prestige gain +5% | Master of Entertainments |
 | 7 Legendary | dynasty prestige +0.15 more, same-faith opinion +5 | Harem Masterpiece |
 
@@ -1040,15 +1040,18 @@ After a design review. Principle: the game never forces the player to work the s
 
 | Task | By authority (at 100%) | At Splendor |
 |---|---|---|
-| Maintain Decorum (Head) | harem's part of Baseline Splendor +10% | 2: consorts half as likely to start plots |
-| Attend to Wellness (Head) | stress loss +10% | 3: fertility +10% |
-| Select Palace Beauties (Head) | someone new every 12 months | 4: good-looking, with Harem Graces |
+| Keep the Peace (Head) | every 12 months a rivalry between consorts ends, or two become friends; the harem's events go better | 2: consorts half as likely to start plots |
+| Cultivate Graces (Head) | every 6 months a consort learns Harem Graces, then +1 diplomacy or learning (up to 15) | 3: +0.15 prestige a month for each consort with Graces, up to 10 |
+| Oversee Children (Head), 0.25 gold a child | 30% each birthday that care moves a step nearer to Ordinary; 50% a year that an orphan is found a guardian | 4: half of those at education rank 4 reach 5; the Warden's aptitude +20 |
 | Run the Palace Workshops (Head; replaced Instill Grace) | capital prosperity growth +0.1 a month, for 0.04 prestige x the domain limit squared (without the holding it adds) | 3: urban taxes +20% and popular opinion baseline +8 in the capital county, by authority too (hp_workshops_capital_effect); 5: domain limit +1 |
-| Ear to the Ground (Keeper) | secrecy of schemes against you -5 | 2: intrigue lifestyle experience +10% |
-| Guard the Family (Keeper) | hostile schemes: -5 success, phases 5 days longer | 3: consorts and children at court guarded too |
-| Flatter Dignitaries (Keeper) | vassal opinion +3 | 4: personal schemes' highest success +5, sway and courting faster |
-| Endow the Quarters (Keeper) | Baseline Splendor +2 a month, for 2 gold | 5: building 5% cheaper, 10% faster |
+| Guard the Household (Keeper) | hostile schemes against you: -5 success, -5 secrecy | 2: consorts and children at court guarded too |
+| Select Palace Beauties (Keeper) | someone new every 12 months | 3: three to choose from, for looks, lineage and wits (hp_splendor.0003) |
+| Order the Chambers (Keeper) | consorts' claims move 20% of the way to their average (hp_favor_even_claims_effect); fewer events of neglect | 4: fertility +10% |
+| Whisper Network (Keeper), 1 gold | every 12 months a secret from court, vassals or their courts | 5: also from foreign courts where kin or a presented jariya live |
 
+  - The Head has the harem's people, the Keeper its doors. Oversee Children and Order the Chambers are on opposite sides so
+    that both can be under way. The harem's events ask hp_duty_going_trigger beside the Grand Consort's tasks (91 places).
+  - The Head at Oversee Children has +3 diplomacy and +25% stress gain.
   - A new Head or Keeper starts without a task.
 - **The Head's office** (hp_harem_head_court_position, hp_harem_education_*): a court position that goes with the seat.
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
@@ -1083,6 +1086,11 @@ After a design review. Principle: the game never forces the player to work the s
   some ten years; once in five years for each ruler.
 - **Master of Entertainments** (hp_entertainments_court_position): duchy and up. Stress loss 2-10% and court grandeur
   1-4 by aptitude; fêtes cost a quarter less and bring half as much Splendor again. Stays if Splendor falls.
+- **Warden of the Children** (hp_warden_court_position): duchy and up, from Splendor 4, stays if it falls. Diplomacy and
+  learning up to 40 each from 0, patient, calm and compassionate +10, impatient, wrathful, callous and sadistic -15. Children's
+  opinion +2 to +10; teaches the household's children who have no guardian. Their task, Teach the Children, gives each of the
+  household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday; it can't run beside the Court
+  Tutor's own (hp_warden_teaches_trigger), which stays vanilla's.
 - **Harem Masterpiece** (hp_harem_masterpiece_decision): once per ruler. A tapestry for a royal court (grandeur +5), a
   brooch without one (attraction +10); both prestige gain +5% and stress loss +10%.
 - **Window:** the banner's Splendor widget hides while the Overview is open, which shows Splendor itself. The widget

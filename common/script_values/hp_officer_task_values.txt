@@ -74,18 +74,114 @@ hp_duties_splendor_level = {
 	}
 }
 
-# How much work Select Palace Beauties takes, at the task's strength a month: a year at full strength. And how many months
-# that takes, for the tooltip
+# How much work a task's next result takes, at its strength a month, and how many months that is, for the tooltips: a year
+# at full strength for Keep the Peace, Select Palace Beauties and Whisper Network, half of one for Cultivate Graces
+hp_task_peace_work = 12
+hp_task_graces_work = 6
 hp_task_beauties_work = 12
-hp_task_beauties_months = {
-	value = hp_task_beauties_work
+hp_task_network_work = 12
+hp_task_peace_months = {
+	value = hp_task_peace_work
 	divide = hp_head_duties_strength
 }
-# What Maintain Decorum adds to the harem's part of Baseline Splendor, as a share of it
-hp_task_decorum_share = {
-	value = 0.1
+hp_task_graces_months = {
+	value = hp_task_graces_work
+	divide = hp_head_duties_strength
+}
+hp_task_beauties_months = {
+	value = hp_task_beauties_work
+	divide = hp_keeper_duties_strength
+}
+hp_task_network_months = {
+	value = hp_task_network_work
+	divide = hp_keeper_duties_strength
+}
+
+# Cultivate Graces: a consort who has them learns on, until this much of a skill
+hp_task_graces_skill_cap = 15
+# Scope: a ruler. The consorts who have Harem Graces, up to ten (hp_duty_graces_modifier)
+hp_duty_graced_consorts = {
+	value = 0
+	every_consort = {
+		limit = { has_character_modifier = hp_harem_graces_modifier }
+		add = 1
+	}
+	max = 10
+}
+
+# Oversee Children. Scope: a ruler. The chance in percent that a child's care is brought nearer to Ordinary on their
+# birthday, that an orphan is found a guardian in the year, and what it costs in gold a month
+hp_task_children_care_chance = {
+	value = 30
 	multiply = hp_head_duties_strength
 }
+hp_task_children_orphan_chance = {
+	value = 50
+	multiply = hp_head_duties_strength
+}
+hp_task_children_count = {
+	value = 0
+	save_temporary_scope_as = hp_children_ruler
+	every_courtier = {
+		limit = {
+			is_adult = no
+			hp_household_member_trigger = { LIEGE = scope:hp_children_ruler }
+		}
+		add = 1
+	}
+}
+hp_task_children_cost = {
+	value = hp_task_children_count
+	multiply = 0.25
+}
+# Scope: a courtier; scope:hp_orphan = a child. How good a guardian they would make: the child's focus, and half their learning
+hp_orphan_guardian_value = {
+	value = learning
+	multiply = 0.5
+	if = {
+		limit = { scope:hp_orphan = { has_focus = education_diplomacy } }
+		add = diplomacy
+	}
+	else_if = {
+		limit = { scope:hp_orphan = { has_focus = education_martial } }
+		add = martial
+	}
+	else_if = {
+		limit = { scope:hp_orphan = { has_focus = education_stewardship } }
+		add = stewardship
+	}
+	else_if = {
+		limit = { scope:hp_orphan = { has_focus = education_intrigue } }
+		add = intrigue
+	}
+	else = { add = learning }
+}
+hp_orphan_guardian_least = 15
+
+# What the Head's Oversee Children adds to the aptitude of the Warden of the Children at Splendor 4
+hp_warden_oversight_bonus = 20
+
+# Order the Chambers: how far each consort's claim is moved to the average, as a share of the gap
+hp_task_chambers_share = {
+	value = 0.2
+	multiply = hp_keeper_duties_strength
+}
+# Whisper Network, in gold a month
+hp_task_network_cost = 1
+
+# The Warden of the Children (hp_warden_court_position). Scope: a ruler who has one. The chance in percent that a child of the
+# household learns something of them on a birthday
+hp_warden_lesson_chance = {
+	value = 5
+	if = {
+		limit = { exists = court_position:hp_warden_court_position }
+		add = {
+			value = court_position:hp_warden_court_position.aptitude:hp_warden_court_position
+			multiply = 15
+		}
+	}
+}
+
 # Scope: a ruler. What Run the Palace Workshops costs in prestige a month: 0.04 x the domain limit squared, so that each
 # holding more costs more than the last (1 at a limit of 5, 2.6 at 8, 4 at 10, 9 at 15). The holding the workshops add
 # themselves is left out, or starting them would raise their own cost
@@ -103,8 +199,7 @@ hp_task_workshops_cost = {
 	multiply = 0.04
 }
 # What the tasks' own modifiers come to now, for their descriptions (hp_harem_duties_tasks.txt has them by aptitude):
-# Run the Palace Workshops' prosperity, Attend to Wellness' stress loss, Flatter Dignitaries' opinion, and the points of
-# Ear to the Ground and Guard the Family
+# Run the Palace Workshops' prosperity, and the points of Guard the Household
 hp_task_workshops_prosperity = {
 	value = 0.1
 	multiply = hp_head_duties_strength
@@ -120,29 +215,6 @@ hp_task_workshops_opinion = {
 }
 hp_workshops_capital_scale = {
 	value = scope:hp_workshops_ruler.hp_head_duties_strength
-}
-hp_task_wellness_stress = {
-	value = 0.1
-	multiply = hp_head_duties_strength
-}
-hp_task_flatter_opinion = {
-	value = 1
-	if = {
-		limit = { hp_keeper_duties_strength >= 2 }
-		value = 6
-	}
-	else_if = {
-		limit = { hp_keeper_duties_strength >= 1.5 }
-		value = 5
-	}
-	else_if = {
-		limit = { hp_keeper_duties_strength >= 1 }
-		value = 3
-	}
-	else_if = {
-		limit = { hp_keeper_duties_strength >= 0.75 }
-		value = 2
-	}
 }
 hp_task_scheme_points = {
 	value = 2
@@ -161,21 +233,6 @@ hp_task_scheme_points = {
 	else_if = {
 		limit = { hp_keeper_duties_strength >= 0.75 }
 		value = 4
-	}
-}
-# What Endow the Quarters lays by each month at full strength, and what it costs. Nothing is laid by, or paid, in debt
-# or once the quarters are fully endowed
-hp_task_endow_gain = 2
-hp_task_endow_cost = 2
-hp_task_endow_growth = {
-	value = hp_task_endow_gain
-	multiply = hp_keeper_duties_strength
-}
-hp_task_endow_paid_value = {
-	value = 0
-	if = {
-		limit = { hp_task_endow_possible_trigger = yes }
-		value = hp_task_endow_cost
 	}
 }
 

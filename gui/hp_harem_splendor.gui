@@ -109,17 +109,11 @@ types hp_harem_splendor_types {
 				}
 			}
 
-			# What spending and the Head's Maintain Decorum make of it, the favor to spare and the endowment
+			# What spending makes of it, the favor to spare and the endowment
 			hp_splendor_breakdown_row = {
 				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_spending_part'), '(CFixedPoint)0' )]"
 				blockoverride "row_name" { text = "HP_SPL_BD_SPENDING" }
 				blockoverride "row_value" { text = "HP_SPL_BD_SPENDING_VALUE" }
-			}
-
-			hp_splendor_breakdown_row = {
-				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_decorum_part'), '(CFixedPoint)0' )]"
-				blockoverride "row_name" { text = "HP_SPL_BD_DECORUM" }
-				blockoverride "row_value" { text = "HP_SPL_BD_DECORUM_VALUE" }
 			}
 
 			hp_splendor_breakdown_row = {

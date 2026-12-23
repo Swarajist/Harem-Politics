@@ -62,6 +62,7 @@ calyver_child_care_year_effect = {
 			value = hp_care_level_ordinary
 		}
 	}
+	hp_children_even_care_effect = yes
 	# The care bar shows the judged year until the engine's next update starts the new one
 	set_variable = {
 		name = hp_care_bar
@@ -198,6 +199,8 @@ calyver_child_care_year_effect = {
 			}
 		}
 	}
+
+	hp_warden_lesson_effect = yes
 
 	# Early childhood is when most of a player's children are lost (AI harems keep vanilla's odds)
 	if = {

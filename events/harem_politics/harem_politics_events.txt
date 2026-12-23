@@ -2306,12 +2306,20 @@ harem_politics.0002 = {
 			add = -0.2
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.2
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.25
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.25
 		}
 		modifier = {
@@ -6269,12 +6277,20 @@ harem_politics.0006 = {
 			add = -0.2
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.2
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.25
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.25
 		}
 		modifier = {
@@ -10202,12 +10218,20 @@ harem_politics.0009 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {
@@ -10552,12 +10576,20 @@ harem_politics.0010 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {
@@ -12419,12 +12451,20 @@ harem_politics.0012 = {
 			add = -0.2
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.2
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.25
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.25
 		}
 		modifier = {
@@ -17453,12 +17493,20 @@ harem_politics.0017 = {
 			add = -0.15
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.15
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.2
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.2
 		}
 		modifier = {
@@ -18273,12 +18321,20 @@ harem_politics.0019 = {
 			add = -0.2
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.2
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.25
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.25
 		}
 		modifier = {
@@ -19376,12 +19432,24 @@ harem_politics.0020 = {
 						}
 						modifier = {
 							scope:harem_liege = {
+								hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+							}
+							add = 0.2
+						}
+						modifier = {
+							scope:harem_liege = {
 								employs_court_position = grand_consort_court_position
 								any_court_position_holder = {
 									type = grand_consort_court_position
 									aptitude:grand_consort_court_position >= 4
 									has_character_flag = gc_promoting_harmony
 								}
+							}
+							add = 0.25
+						}
+						modifier = {
+							scope:harem_liege = {
+								hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 							}
 							add = 0.25
 						}
@@ -19577,12 +19645,24 @@ harem_politics.0020 = {
 						}
 						modifier = {
 							scope:harem_liege = {
+								hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+							}
+							add = -0.2
+						}
+						modifier = {
+							scope:harem_liege = {
 								employs_court_position = grand_consort_court_position
 								any_court_position_holder = {
 									type = grand_consort_court_position
 									aptitude:grand_consort_court_position >= 4
 									has_character_flag = gc_promoting_harmony
 								}
+							}
+							add = -0.25
+						}
+						modifier = {
+							scope:harem_liege = {
+								hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 							}
 							add = -0.25
 						}
@@ -21468,12 +21548,20 @@ harem_politics.0022 = {
 			add = -0.2
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.2
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.25
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.25
 		}
 		modifier = {
@@ -25267,12 +25355,20 @@ harem_politics.0028 = {
 			add = 0.05
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = 0.05
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = 0.05
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = 0.05
 		}
 		modifier = {
@@ -28312,12 +28408,20 @@ harem_politics.0031 = {
 			add = -0.15
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.15
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.2
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.2
 		}
 		modifier = {
@@ -29303,12 +29407,20 @@ harem_politics.0032 = {
 			add = -0.15
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.15
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.2
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.2
 		}
 		modifier = {
@@ -32622,6 +32734,10 @@ harem_politics.0036 = {
 			add = -0.25
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
+			add = -0.25
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
@@ -33425,12 +33541,20 @@ harem_politics.0037 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {
@@ -34873,12 +34997,20 @@ harem_politics.0040 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {
@@ -35433,6 +35565,10 @@ harem_politics.0041 = {
 			}
 			add = -0.1
 		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
 		# Low aptitude
 		modifier = {
 			employs_court_position = grand_consort_court_position
@@ -35782,12 +35918,20 @@ harem_politics.1042 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {
@@ -36199,12 +36343,20 @@ harem_politics.0043 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {
@@ -36580,12 +36732,20 @@ harem_politics.1044 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {
@@ -37363,12 +37523,20 @@ harem_politics.1045 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {
@@ -38943,12 +39111,20 @@ harem_politics.0047 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.05
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.05
 		}
 		modifier = {
@@ -39575,12 +39751,20 @@ harem_politics.0048 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = keeper DUTY = chambers APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_balancing_favor_flag
 			}
+			add = -0.1
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = keeper DUTY = chambers APTITUDE = 3 }
 			add = -0.1
 		}
 		modifier = {
@@ -40214,12 +40398,20 @@ harem_politics.1049 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {
@@ -41261,12 +41453,20 @@ harem_politics.0051 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		#Low aptitude
@@ -41824,6 +42024,10 @@ harem_politics.0053 = {
 			add = 0.05
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = graces APTITUDE = 0 }
+			add = 0.05
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
@@ -41833,12 +42037,20 @@ harem_politics.0053 = {
 			add = 0.05
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = graces APTITUDE = 1 }
+			add = 0.05
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_instilling_virtues_flag
 			}
+			add = 0.1
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = graces APTITUDE = 3 }
 			add = 0.1
 		}
 		modifier = {
@@ -42237,12 +42449,20 @@ harem_politics.1054 = {
 			add = 0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = keeper DUTY = chambers APTITUDE = 1 }
+			add = 0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_balancing_favor_flag
 			}
+			add = 0.1
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = keeper DUTY = chambers APTITUDE = 3 }
 			add = 0.1
 		}
 		modifier = {
@@ -42671,12 +42891,20 @@ harem_politics.1013 = {
 			add = -0.2
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.2
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.25
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.25
 		}
 		modifier = {
@@ -42948,12 +43176,20 @@ harem_politics.1039 = {
 			add = -0.1
 		}
 		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+			add = -0.1
+		}
+		modifier = {
 			employs_court_position = grand_consort_court_position
 			any_court_position_holder = {
 				type = grand_consort_court_position
 				aptitude:grand_consort_court_position >= 4
 				has_character_flag = gc_promoting_harmony
 			}
+			add = -0.15
+		}
+		modifier = {
+			hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 			add = -0.15
 		}
 		modifier = {

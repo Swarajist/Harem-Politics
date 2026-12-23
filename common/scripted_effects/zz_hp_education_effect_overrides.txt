@@ -1,6 +1,6 @@
 ﻿## Harem Politics: vanilla education_point_acquisition_support_effect and post_education_bonuses_effect ##
 ## (00_education_effects.txt, CK3 1.21.1), overridden by key. Copied verbatim; the only changes are the blocks marked ##
-## "Harem Politics": two in the first, one in the second. ##
+## "Harem Politics": three in the first, one in the second. ##
 
 education_point_acquisition_support_effect = {
 	#Save educator
@@ -16,6 +16,20 @@ education_point_acquisition_support_effect = {
 			save_scope_as = educator
 		}
 	}
+	# Harem Politics: a child the household keeps, without a guardian, is taught by the Warden of the Children
+	else_if = {
+		limit = {
+			has_variable = hp_edu_chance
+			court_owner ?= { employs_court_position = hp_warden_court_position }
+		}
+		court_owner = {
+			random_court_position_holder = {
+				type = hp_warden_court_position
+				save_scope_as = educator
+			}
+		}
+	}
+	# Harem Politics end
 	else_if = {
 		limit = {
 			court_owner ?= { employs_court_position = court_tutor_court_position }		
@@ -231,7 +245,7 @@ post_education_bonuses_effect = {
 		}
 		culture_randomize_commander_trait_effect = yes
 	}
-	# Harem Politics: a Lavish education can bring rank 5
+	# Harem Politics: a Lavish education, or Oversee Children, can bring rank 5
 	hp_harem_education_rank_5_effect = yes
 	# Harem Politics end
 }

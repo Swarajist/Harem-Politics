@@ -1,0 +1,44 @@
+﻿## Harem Politics: the Warden of the Children's task ##
+# The household's children may learn something of their focus on each birthday (hp_warden_lesson_effect). Vanilla's Court Tutor
+# has a task like it for every child at court, so the two don't run together: this one can't be started beside that, and
+# rests while it runs (hp_warden_teaches_trigger). Vanilla's task is left as it is.
+hp_warden_teach_children = {
+	court_position_types = { hp_warden_court_position }
+
+	is_valid_showing_failures_only = {
+		scope:liege = {
+			custom_tooltip = {
+				text = hp_warden_tutor_teaches_tt
+				hp_court_tutor_teaches_trigger = no
+			}
+		}
+	}
+
+	cost = {
+		round = no
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	employee_modifier = {
+		stress_gain_mult = 0.25
+	}
+
+	on_start = {
+		set_variable = hp_warden_teaching
+		custom_tooltip = hp_warden_teach_children_tt
+	}
+
+	on_end = {
+		remove_variable = hp_warden_teaching
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

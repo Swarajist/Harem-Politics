@@ -996,12 +996,24 @@ boost_favor_consort_interaction = {
 						}
 						modifier = {
 							scope:puppet_or_actor = {
+								hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+							}
+							add = -7
+						}
+						modifier = {
+							scope:puppet_or_actor = {
 								employs_court_position = grand_consort_court_position
 								any_court_position_holder = {
 									type = grand_consort_court_position
 									aptitude:grand_consort_court_position >= 4
 									has_character_flag = gc_promoting_harmony
 								}
+							}
+							add = -6
+						}
+						modifier = {
+							scope:puppet_or_actor = {
+								hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 							}
 							add = -6
 						}
@@ -1061,12 +1073,24 @@ boost_favor_consort_interaction = {
 						}
 						modifier = {
 							scope:puppet_or_actor = {
+								hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+							}
+							add = 5
+						}
+						modifier = {
+							scope:puppet_or_actor = {
 								employs_court_position = grand_consort_court_position
 								any_court_position_holder = {
 									type = grand_consort_court_position
 									aptitude:grand_consort_court_position >= 4
 									has_character_flag = gc_promoting_harmony
 								}
+							}
+							add = 6
+						}
+						modifier = {
+							scope:puppet_or_actor = {
+								hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 							}
 							add = 6
 						}
@@ -1611,11 +1635,19 @@ summon_to_chambers_interaction = {
 						add = -2
 					}
 					modifier = {
+						hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 1 }
+						add = -2
+					}
+					modifier = {
 						any_court_position_holder = {
 							type = grand_consort_court_position
 							aptitude:grand_consort_court_position >= 4
 							has_character_flag = gc_promoting_harmony
 						}
+						add = -2
+					}
+					modifier = {
+						hp_duty_going_trigger = { OFFICE = head DUTY = peace APTITUDE = 3 }
 						add = -2
 					}
 					modifier = {
