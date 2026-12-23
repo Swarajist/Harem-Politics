@@ -2,8 +2,10 @@
 # An office works at one task at a time, and these offices' own are Select Palace Beauties and the household's spending. So each holds a
 # second office for these (hp_harem_duties_court_positions.txt), and has one of them under way beside those.
 # All can be chosen from the start. Each does two things:
-#	The first grows with the officer's authority in the harem, which stands for aptitude in these offices: 50%, 75%, 100%,
-#		150% and 200%, from terrible to excellent (hp_head_duties_strength, hp_keeper_duties_strength)
+#	The first grows with the officer's authority in the harem, which stands for aptitude in these offices, from 60% at
+#		terrible to 140% at excellent, and with Splendor, 10% a level past the first (hp_head_duties_strength,
+#		hp_keeper_duties_strength). Where it is a modifier it is given to the ruler (hp_duties_refresh_effect), since
+#		scaling_employer_modifiers know nothing of Splendor
 #	The second waits for a level of Harem Splendor (hp_duty_second_trigger, hp_duties_refresh_effect).
 #		Run the Palace Workshops has one more, two levels sooner, and its mark goes with the last
 # The Harem window lists them in the order they are written, and marks those whose second effect still waits by that order
@@ -27,24 +29,6 @@ hp_harem_head_duty_workshops = {
 				desc = hp_task_workshops_cost_desc
 				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 			}
-		}
-	}
-
-	scaling_employer_modifiers = {
-		terrible = {
-			character_capital_county_monthly_prosperity_growth_add = 0.05
-		}
-		poor = {
-			character_capital_county_monthly_prosperity_growth_add = 0.075
-		}
-		average = {
-			character_capital_county_monthly_prosperity_growth_add = 0.1
-		}
-		good = {
-			character_capital_county_monthly_prosperity_growth_add = 0.15
-		}
-		excellent = {
-			character_capital_county_monthly_prosperity_growth_add = 0.2
 		}
 	}
 
@@ -208,29 +192,6 @@ hp_harem_keeper_duty_chambers = {
 
 hp_harem_keeper_duty_guard = {
 	court_position_types = { hp_harem_keeper_duties_court_position }
-
-	scaling_employer_modifiers = {
-		terrible = {
-			enemy_hostile_scheme_success_chance_add = -2
-			enemy_scheme_secrecy_add = -2
-		}
-		poor = {
-			enemy_hostile_scheme_success_chance_add = -4
-			enemy_scheme_secrecy_add = -4
-		}
-		average = {
-			enemy_hostile_scheme_success_chance_add = -5
-			enemy_scheme_secrecy_add = -5
-		}
-		good = {
-			enemy_hostile_scheme_success_chance_add = -8
-			enemy_scheme_secrecy_add = -8
-		}
-		excellent = {
-			enemy_hostile_scheme_success_chance_add = -10
-			enemy_scheme_secrecy_add = -10
-		}
-	}
 
 	on_start = {
 		hidden_effect = {

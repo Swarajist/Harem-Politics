@@ -41,50 +41,48 @@ hp_harem_authority_shown = {
 	is_shown = { calyver_harem_authority_active_trigger = yes }
 }
 
-# Back the Head of the Harem: the Harem window's button beside the bar
+# Support the Head of the Harem, or stop: the Harem window's button beside the bar
 hp_harem_back_head = {
 	scope = character
 	is_shown = { calyver_harem_authority_active_trigger = yes }
 	is_valid = {
 		custom_tooltip = {
 			text = hp_auth_back_needs_both_tt
-			calyver_harem_authority_flashpoint_trigger = yes
+			OR = {
+				calyver_harem_authority_flashpoint_trigger = yes
+				var:hp_auth_support ?= flag:head
+			}
 		}
-		custom_tooltip = {
-			text = hp_auth_back_cooldown_tt
-			NOT = { has_variable = hp_auth_back_cooldown }
-		}
-		prestige >= hp_auth_back_prestige_cost
 	}
 	effect = {
-		calyver_harem_authority_back_effect = {
-			SIDE = head
-			OTHER = keeper
-		}
+		calyver_harem_authority_support_toggle_effect = { SIDE = head }
 	}
 }
+hp_harem_supports_head = {
+	scope = character
+	is_shown = { var:hp_auth_support ?= flag:head }
+}
 
-# Back the Harem Keeper: the Harem window's button beside the bar
+# Support the Harem Keeper, or stop: the Harem window's button beside the bar
 hp_harem_back_keeper = {
 	scope = character
 	is_shown = { calyver_harem_authority_active_trigger = yes }
 	is_valid = {
 		custom_tooltip = {
 			text = hp_auth_back_needs_both_tt
-			calyver_harem_authority_flashpoint_trigger = yes
+			OR = {
+				calyver_harem_authority_flashpoint_trigger = yes
+				var:hp_auth_support ?= flag:keeper
+			}
 		}
-		custom_tooltip = {
-			text = hp_auth_back_cooldown_tt
-			NOT = { has_variable = hp_auth_back_cooldown }
-		}
-		prestige >= hp_auth_back_prestige_cost
 	}
 	effect = {
-		calyver_harem_authority_back_effect = {
-			SIDE = keeper
-			OTHER = head
-		}
+		calyver_harem_authority_support_toggle_effect = { SIDE = keeper }
 	}
+}
+hp_harem_supports_keeper = {
+	scope = character
+	is_shown = { var:hp_auth_support ?= flag:keeper }
 }
 
 # The Keeper's seat has its place in the Harem window, even for those of too low a rank to fill it

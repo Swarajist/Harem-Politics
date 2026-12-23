@@ -148,7 +148,8 @@ window = {
 				}
 
 				### Authority in the harem: the Head of the Harem's from the left (gold), the Harem Keeper's from the right (slate blue), the
-				### favorites' slices between them (plum); a button at each end backs that side (calyver_harem_authority_values.txt)
+				### favorites' slices between them (plum); a button at each end supports that side, down
+				### while it does (calyver_harem_authority_values.txt)
 				hbox = {
 					visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) ), GetScriptedGui('hp_harem_authority_shown').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					layoutpolicy_horizontal = expanding
@@ -157,10 +158,11 @@ window = {
 					margin_right = 14
 					spacing = 6
 
-					# Back the Head (calyver_harem_authority_back_effect)
+					# Support the Head, or stop (calyver_harem_authority_support_toggle_effect)
 					button_standard = {
 						size = { 24 24 }
 						enabled = "[GetScriptedGui('hp_harem_back_head').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						down = "[GetScriptedGui('hp_harem_supports_head').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('hp_harem_back_head').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_AUTH_BACK_HEAD_TT"
 						using = tooltip_ne
@@ -234,7 +236,7 @@ window = {
 								spriteborder = { 6 6 }
 								alwaystransparent = yes
 							}
-							# No one's yet: a seat growing into its share
+							# No one's: both seats empty
 							icon = {
 								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_unclaimed') ), '(int32)0' )]"
 								layoutpolicy_horizontal = expanding
@@ -258,19 +260,6 @@ window = {
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alpha = 0.5
-								alwaystransparent = yes
-							}
-							# The Keeper's office empty: what its staff keep
-							icon = {
-								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_office') ), '(int32)0' )]"
-								layoutpolicy_horizontal = expanding
-								layoutpolicy_vertical = expanding
-								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_office') )]"
-								size = { 0 0 }
-								texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
-								spriteType = Corneredstretched
-								spriteborder = { 6 6 }
-								alpha = 0.4
 								alwaystransparent = yes
 							}
 							# The Keeper's own
@@ -313,10 +302,11 @@ window = {
 						max_width = 100
 					}
 
-					# Back the Keeper (calyver_harem_authority_back_effect)
+					# Support the Keeper, or stop (calyver_harem_authority_support_toggle_effect)
 					button_standard = {
 						size = { 24 24 }
 						enabled = "[GetScriptedGui('hp_harem_back_keeper').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						down = "[GetScriptedGui('hp_harem_supports_keeper').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('hp_harem_back_keeper').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_AUTH_BACK_KEEPER_TT"
 						using = tooltip_ne

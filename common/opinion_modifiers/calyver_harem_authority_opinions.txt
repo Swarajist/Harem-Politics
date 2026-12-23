@@ -12,18 +12,16 @@ hp_auth_sided_against_opinion = {
 	decaying = yes
 	years = 3
 }
-# The ruler backed them, before the whole harem
+# The ruler supports them in the harem; given anew each month while it lasts (calyver_harem_authority_support_effect)
 hp_auth_backed_opinion = {
-	opinion = 20
-	decaying = yes
-	years = 5
+	opinion = 10
+	years = 1
 	stacking = no
 }
-# The ruler backed their rival in the harem
+# The ruler supports the other
 hp_auth_slighted_opinion = {
-	opinion = -20
-	decaying = yes
-	years = 5
+	opinion = -10
+	years = 1
 	stacking = no
 }
 # Set aside as Head of the Harem for a wife of the overlord's blood (hp_head_seat.0001)

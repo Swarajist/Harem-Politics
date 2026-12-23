@@ -1,6 +1,37 @@
 ﻿## Harem Politics: the officers' tasks (hp_harem_duties_tasks.txt) ##
-# What a task gives by authority is its own. These are the second effects, given at a level of Splendor
-# (hp_duties_refresh_effect), what others get, and the Masterpiece
+# The first effects of two of them, by the officer's authority and Splendor (hp_duty_strength_modifier_effect); the second effects,
+# given at a level of Splendor (hp_duties_refresh_effect); what others get; and the Masterpiece
+
+hp_duty_prosperity_modifier = {
+	icon = economy_positive
+	character_capital_county_monthly_prosperity_growth_add = 0.1
+
+	scale = {
+		value = hp_head_duties_strength
+		desc = hp_duties_strength_desc
+		display_mode = scaled
+		show_base_value = no
+	}
+}
+
+hp_duty_guard_modifier = {
+	icon = family_positive
+	enemy_hostile_scheme_success_chance_add = -5
+	enemy_scheme_secrecy_add = -5
+
+	scale = {
+		value = hp_keeper_duties_strength
+		desc = hp_duties_strength_desc
+		display_mode = scaled
+		show_base_value = no
+	}
+}
+
+# Supporting the Head or the Keeper against the other (calyver_harem_authority_support_effect)
+hp_auth_support_modifier = {
+	icon = prestige_negative
+	monthly_prestige = -1
+}
 
 # Run the Palace Workshops gives this one first, to the ruler's capital county, by the Head's authority
 # (hp_workshops_capital_effect)
@@ -11,7 +42,7 @@ hp_workshops_capital_modifier = {
 
 	scale = {
 		value = hp_workshops_capital_scale
-		desc = hp_duties_aptitude_authority
+		desc = hp_duties_strength_desc
 		display_mode = scaled
 		show_base_value = no
 	}

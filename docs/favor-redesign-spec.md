@@ -1028,7 +1028,8 @@ After a design review. Principle: the game never forces the player to work the s
   - All eight can be chosen from the start. Each has two effects: the first by the officer's authority in the harem (which
     is the second office's aptitude), the second at a level of Splendor (hp_duties_refresh_effect). In the window a red
     mark on the button shows that the second still waits.
-  - Authority: 50% under 20, 75% from 20, 100% from 40, 150% from 60, 200% from 80.
+  - Strength of the first effects: by authority 60% under 20, 80% from 20, 100% from 40, 120% from 60, 140% from 80; and 10% more a
+    level of Splendor past the first, for both officers (200% at most).
 
 | Task | By authority (at 100%) | At Splendor |
 |---|---|---|
@@ -1049,7 +1050,7 @@ After a design review. Principle: the game never forces the player to work the s
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
 - **Select Palace Beauties** (hp_harem_head_task_beauties_*, hp_splendor.0001; in place of Oversee Education): the office's five
   tasks, one for each kind to look for. None is better than another; they differ in whom they bring.
-  - Each month there is a chance that someone is found, once in 36 months down to 12 by the Head's authority, and certain in the 36th
+  - Each month there is a chance that someone is found, once in 24 months at a strength of 100% (12 at 200%), and certain in the 36th
     month (hp_task_beauties_cap). While the ruler is away or at war no one is found, but the months count.
   - Anyone: nothing asked, no cost. Looks, Blood (hp_harem_head_task_beauties_lineage) and Wits: 25% that they have it, in one
     form of several, by weight. Paragons, from Splendor 5: 25% for each of the three. Chosen before, it stays if Splendor falls.
@@ -1114,12 +1115,34 @@ After a design review. Principle: the game never forces the player to work the s
 **The tooltip of an officer's task (2026-12-23), for these and any to come.** The task's description holds all of it, and
 hp_harem_duty_tooltip (gui/harem_window.gui) shows it, so that the game's own lists don't head it with the officer's name.
 - Everything it does stands under one "When started:", an effect to a bullet, the modifier's hoverable name first.
-- By authority: `Name: icon +least to icon +most (based on Authority) (now +this)`, the last part weak.
+- By authority: `Name: icon +least to icon +most (based on Authority and Splendor) (now +this)`, the last part weak.
 - By level of Splendor: `Name: icon +this`, and until then in weak red `(requires Splendor level N)` ($HP_DUTY_NEEDS_N$).
 - By authority without numbers: a sentence, then in weak text `(Effect increases with Authority)` ($HP_DUTY_GROWS$).
 - Side effects in words come last. What the task does to the officer is a section of its own, "Effect on" the office, a line to a
   modifier and no bullets, as vanilla's. Then the cost a month, then the flavor.
 - on_start has hidden effects only. The numbers are written out in the text: change both together.
+
+## 22l. Harem Authority: the shared bar (2026-12-23)
+
+Replaces the drift of two separate holds, and with it all authority that no one held.
+
+- **One number:** `hp_auth_share`, the Head's part of what the favorites leave (85 to 100 points); the Keeper has the rest. One
+  gains what the other loses. With one seat empty the other holds everything, and the share waits.
+- **Favorites** keep their slice: Beloved 6, Favored 3, 15 at most, lent to a side by friendship or rivalry. Counted into variables
+  at the sync (`calyver_harem_authority_favorites_effect`), so that authority can be read from any scope and cheaply.
+- **A new Head or Keeper** takes up what the seat had, less 10 to the other side; the same after a vacancy.
+- **Standing**, four parts of up to 25 each. Head: place in the family, favor (kin: the ruler's opinion), children by the ruler and the heir
+  (kin: age and dynasty's renown), diplomacy and intrigue. Keeper: aptitude, the ruler's opinion, years of service, household spending.
+- **The balance** is the two standings' proportion, and the ruler's part; the share moves toward it by up to 2 points a month,
+  never leaving a side less than 5.
+- **Support** (`hp_auth_support`): the buttons at the ends of the bar switch it on and off. 15 toward that side, -1 prestige a month,
+  opinion +10 of the one and -10 of the other, for as long as it is on. No cooldown.
+- **Rulings** (`hp_auth_rulings`): 8 (5 if left to them) moves at once, and the balance as far. Fades by 8 in five years, 20 at most
+  either way. Quarrels: 5% a month, 10% if contested or the Head is away, 10 more for rivals, a fifth for friends.
+- **As before:** 50 can't be married off, 75 can't be dismissed and takes a child heir's regency.
+- **Bar:** gold for the Head, slate blue for the Keeper, plum for the favorites, and no text on it.
+- **Ideas not built:** who leads shapes the harem; the favorites as a third party; steadier kin and livelier consort Heads; the patron's
+  boost by authority; dismissing a Keeper of 75 at a price.
 
 ## 23. Implementation notes
 

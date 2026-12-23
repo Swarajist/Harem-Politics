@@ -100,10 +100,13 @@ hp_duties_measure_effect = {
 	}
 }
 
-# Scope: a ruler (not root). The second effects of the tasks under way: given at the level of Splendor each asks for, and
+# Scope: a ruler (not root). The modifiers of the tasks under way: Run the Palace Workshops' prosperity and Guard the Household, by
+# strength, and the second effects: given at the level of Splendor each asks for, and
 # taken back without it. The others are looked up where they matter: Keep the Peace (hp_plot_start_chance_value), Oversee
 # Children (hp_children_rank_5_effect, the Warden's aptitude) and Whisper Network (below)
 hp_duties_refresh_effect = {
+	hp_duty_strength_modifier_effect = { OFFICE = head DUTY = workshops MODIFIER = prosperity }
+	hp_duty_strength_modifier_effect = { OFFICE = keeper DUTY = guard MODIFIER = guard }
 	hp_workshops_capital_effect = yes
 	hp_duty_second_modifier_effect = { OFFICE = head DUTY = workshops LEVEL = 5 MODIFIER = workshops }
 	hp_duty_graces_effect = yes
@@ -113,6 +116,17 @@ hp_duties_refresh_effect = {
 		hp_guard_kin_effect = yes
 	}
 	else = { hp_guard_kin_end_effect = yes }
+}
+# Given anew each time, since a modifier keeps the scale it came with
+hp_duty_strength_modifier_effect = {
+	if = {
+		limit = { has_character_modifier = hp_duty_$MODIFIER$_modifier }
+		remove_character_modifier = hp_duty_$MODIFIER$_modifier
+	}
+	if = {
+		limit = { hp_duty_going_trigger = { OFFICE = $OFFICE$ DUTY = $DUTY$ APTITUDE = 0 } }
+		add_character_modifier = hp_duty_$MODIFIER$_modifier
+	}
 }
 hp_duty_second_modifier_effect = {
 	if = {
