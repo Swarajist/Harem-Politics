@@ -210,7 +210,7 @@ window = {
 							size = { 100% 100% }
 							margin = { 1 1 }
 
-							# The Head's own
+							# The Head's own, faded while the seat is empty
 							icon = {
 								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head') ), '(int32)0' )]"
 								layoutpolicy_horizontal = expanding
@@ -220,6 +220,7 @@ window = {
 								texture = "gfx/interface/progressbars/hp_authority_head.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
+								alpha = "[Select_float( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, '(float)1.0', '(float)0.45' )]"
 								alwaystransparent = yes
 							}
 							# The favorites siding with her
@@ -273,7 +274,7 @@ window = {
 								alpha = 0.5
 								alwaystransparent = yes
 							}
-							# The Keeper's own
+							# The Keeper's own, faded while the seat is empty
 							icon = {
 								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper') ), '(int32)0' )]"
 								layoutpolicy_horizontal = expanding
@@ -283,6 +284,7 @@ window = {
 								texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
+								alpha = "[Select_float( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, '(float)1.0', '(float)0.45' )]"
 								alwaystransparent = yes
 							}
 						}

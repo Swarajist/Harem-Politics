@@ -1,9 +1,11 @@
 ﻿l_english:
  ### Authority in the harem (the bar in the Harem window) ###
- HP_AUTH_HEAD_LABEL: "Head #bold [GetPlayer.MakeScope.ScriptValue('hp_auth_head_effective')|0]%#!"
+ HP_AUTH_HEAD_LABEL: "[SelectLocalization( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, 'HP_AUTH_HEAD_LABEL_HELD', 'HP_AUTH_HEAD_LABEL_VACANT' )]"
+ HP_AUTH_HEAD_LABEL_HELD: "Head #bold [GetPlayer.MakeScope.ScriptValue('hp_auth_head_effective')|0]%#!"
+ HP_AUTH_HEAD_LABEL_VACANT: "#weak No Head [GetPlayer.MakeScope.ScriptValue('hp_auth_head_effective')|0]%#!"
  HP_AUTH_KEEPER_LABEL: "[SelectLocalization( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, 'HP_AUTH_KEEPER_LABEL_HELD', 'HP_AUTH_KEEPER_LABEL_VACANT' )]"
  HP_AUTH_KEEPER_LABEL_HELD: "#bold [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_effective')|0]%#! Keeper"
- HP_AUTH_KEEPER_LABEL_VACANT: "#weak No Keeper#!"
+ HP_AUTH_KEEPER_LABEL_VACANT: "#weak [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_effective')|0]% No Keeper#!"
  HP_AUTH_STATE_HEAD_UNOPPOSED: "No Keeper"
  HP_AUTH_STATE_HEAD: "Head ascendant"
  HP_AUTH_STATE_CONTESTED: "Contested"
@@ -14,12 +16,12 @@
  HP_AUTH_BALANCE: "\n\nThe balance between them lies at #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_target')|1]#! for the Head and #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_target')|1]#! for the $hp_harem_keeper_court_position$. They move toward it, the white mark on the bar, by up to 2 a month.\n$EFFECT_LIST_BULLET$ Standing of the Head: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_standing')|0]#!\n$EFFECT_LIST_BULLET$ Standing of the $hp_harem_keeper_court_position$: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_standing')|0]#!"
 
  HP_AUTH_HEAD_TT: "[SelectLocalization( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, 'HP_AUTH_HEAD_TT_HELD', 'HP_AUTH_HEAD_TT_EMPTY' )]"
- HP_AUTH_HEAD_TT_EMPTY: "#T Head of the Harem#!\nNo one heads your harem: its [hp_harem_authority|E] goes to the $hp_harem_keeper_court_position$, if you have one."
+ HP_AUTH_HEAD_TT_EMPTY: "#T Head of the Harem#!\nNo one heads your harem. The seat still has #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_hold')|1]#! [hp_harem_authority|E], and a $hp_harem_keeper_court_position$ takes 2 of it over each month. A new Head takes up what is left, and at least 40."
  HP_AUTH_HEAD_TT_HELD: "#T Head of the Harem: [GetPlayer.MakeScope.Var('hp_auth_head_char').GetCharacter.GetShortUIName]#!\n[SelectLocalization( GetPlayer.MakeScope.Var('hp_auth_head_away').IsSet, 'HP_AUTH_HEAD_AWAY', 'HP_AUTH_NOTHING' )][hp_harem_authority|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_effective')|1]#!, of which [GetPlayer.MakeScope.ScriptValue('hp_auth_favorites_head')|1] from favorites on their side\n[SelectLocalization( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), 'HP_AUTH_HEAD_MOVING', 'HP_AUTH_HEAD_ALONE' )]\n\nStanding: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_standing')|0]#! of 100\n$EFFECT_LIST_BULLET$ Place in the family: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_seat')|0]#!\n$EFFECT_LIST_BULLET$ [SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_head_is_kin'), '(CFixedPoint)0' ), 'HP_AUTH_OPINION_LINE', 'HP_AUTH_FAVOR_LINE' )]: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_favor')|0]#!\n$EFFECT_LIST_BULLET$ [SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_head_is_kin'), '(CFixedPoint)0' ), 'HP_AUTH_KIN_LINE', 'HP_AUTH_CHILDREN_LINE' )]: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_children')|0]#!\n$EFFECT_LIST_BULLET$ [diplomacy|E] and [intrigue|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_person')|0]#!\n\nBeside their standing:\n$EFFECT_LIST_BULLET$ Your support: [GetPlayer.MakeScope.ScriptValue('hp_auth_support_head')|+0]\n$EFFECT_LIST_BULLET$ Your word in quarrels: [GetPlayer.MakeScope.ScriptValue('hp_auth_rulings_head')|+1] #weak (fades by 1.6 a year)#!\n\n#weak Each part of their standing gives up to 25. Place in the family: a mother or grandmother 25, a spouse of the overlord's family 22, the primary spouse 20, an aunt or a sister 16, any other 12.#!\n\n$HP_AUTH_SEAT_SECURES$"
  HP_AUTH_HEAD_MOVING: "Moving toward #V [GetPlayer.MakeScope.ScriptValue('hp_auth_head_target')|1]#!, by up to 2 a month"
- HP_AUTH_HEAD_ALONE: "With no $hp_harem_keeper_court_position$, they hold all that the favorites leave"
+ HP_AUTH_HEAD_ALONE: "With no $hp_harem_keeper_court_position$, they take over that office's part by 2 a month"
  HP_AUTH_KEEPER_MOVING: "Moving toward #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_target')|1]#!, by up to 2 a month"
- HP_AUTH_KEEPER_ALONE: "With no Head of the Harem, they hold all that the favorites leave"
+ HP_AUTH_KEEPER_ALONE: "With no Head of the Harem, they take over that seat's part by 2 a month"
  HP_AUTH_FAVOR_LINE: "[consort_favor|E]"
  HP_AUTH_OPINION_LINE: "Your [opinion|E] of them"
  HP_AUTH_CHILDREN_LINE: "Children by you, and your heir among them"
@@ -28,7 +30,7 @@
  HP_AUTH_HEAD_AWAY: "#X They are away from the harem:#! ill, wounded or travelling. They keep their seat.\n\n"
 
  HP_AUTH_KEEPER_TT: "[SelectLocalization( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, 'HP_AUTH_KEEPER_TT_HELD', 'HP_AUTH_KEEPER_TT_EMPTY' )]"
- HP_AUTH_KEEPER_TT_EMPTY: "#T $hp_harem_keeper_court_position$: Vacant#!\nThe Head of the Harem holds their part of the [hp_harem_authority|E] as well. A new $hp_harem_keeper_court_position$ takes up what the last one had, less 10."
+ HP_AUTH_KEEPER_TT_EMPTY: "#T $hp_harem_keeper_court_position$: Vacant#!\nThe office still has #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_hold')|1]#! [hp_harem_authority|E], and the Head of the Harem takes 2 of it over each month. A new $hp_harem_keeper_court_position$ takes up what is left, and at least 40."
  HP_AUTH_KEEPER_TT_HELD: "#T $hp_harem_keeper_court_position$: [GetPlayer.MakeScope.Var('hp_auth_keeper_char').GetCharacter.GetShortUIName]#!\n[hp_harem_authority|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_effective')|1]#!, of which [GetPlayer.MakeScope.ScriptValue('hp_auth_favorites_keeper')|1] from favorites on their side\n[SelectLocalization( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), 'HP_AUTH_KEEPER_MOVING', 'HP_AUTH_KEEPER_ALONE' )]\n\nStanding: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_standing')|0]#! of 100\n$EFFECT_LIST_BULLET$ [aptitude|E]: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_office')|0]#!\n$EFFECT_LIST_BULLET$ Your [opinion|E] of them: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_opinion')|0]#!\n$EFFECT_LIST_BULLET$ Years of service: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_service')|0]#!\n$EFFECT_LIST_BULLET$ Household spending: #V [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_purse')|0]#!\n\nBeside their standing:\n$EFFECT_LIST_BULLET$ Your support: [GetPlayer.MakeScope.ScriptValue('hp_auth_support_keeper')|+0]\n$EFFECT_LIST_BULLET$ Your word in quarrels: [GetPlayer.MakeScope.ScriptValue('hp_auth_rulings_keeper')|+1] #weak (fades by 1.6 a year)#!\n\n#weak Each part of their standing gives up to 25. Service takes ten years at an average aptitude, seven and a half at excellent, fifteen at terrible.#!\n\n$HP_AUTH_SEAT_SECURES$"
 
  ### Supporting a side ###

@@ -2,8 +2,9 @@
 # A player's harem has 100 points of authority, and all of it is always held. The Beloved and Favored consorts take a
 # small slice off the top; the Head of the Harem and the Harem Keeper have the rest between them, so that what one gains
 # the other loses. var:hp_auth_share is the Head's part of it, in percent. It drifts toward the balance their standing
-# makes, up to 2 points a month (calyver_harem_authority_effects.txt). With one of the two seats empty the other holds it
-# all, and the share waits for whoever fills it.
+# makes, up to 2 points a month (calyver_harem_authority_effects.txt). A seat that empties
+# loses 5 at once; what is left stays with it, and the other side takes it over by 2 points a month until it has it all
+# or the seat is filled. A new Head or Keeper has at least 40 from the first day.
 #
 # Scope: the ruler. None of it reads root but the contested seat (hp_auth_seat_contest_floor).
 # var:hp_auth_head_char and var:hp_auth_keeper_char are the Head and the Keeper as last seen
@@ -416,26 +417,38 @@ hp_auth_rulings_keeper = {
 }
 
 ### Shares ###
-# What each holds: the favorites' remainder by var:hp_auth_share, or all of it for one alone
+# What each holds: the favorites' remainder by var:hp_auth_share. An empty seat keeps its part until the other has taken it
+# over; with both empty no one holds any
 hp_auth_head_hold = {
 	value = 0
 	if = {
-		limit = { exists = var:hp_auth_head_char }
-		value = hp_auth_remainder
-		if = {
-			limit = {
+		limit = {
+			OR = {
+				exists = var:hp_auth_head_char
 				exists = var:hp_auth_keeper_char
-				has_variable = hp_auth_share
 			}
+		}
+		if = {
+			limit = { has_variable = hp_auth_share }
+			value = hp_auth_remainder
 			multiply = var:hp_auth_share
 			divide = 100
+		}
+		else_if = {
+			limit = { exists = var:hp_auth_head_char }
+			value = hp_auth_remainder
 		}
 	}
 }
 hp_auth_keeper_hold = {
 	value = 0
 	if = {
-		limit = { exists = var:hp_auth_keeper_char }
+		limit = {
+			OR = {
+				exists = var:hp_auth_head_char
+				exists = var:hp_auth_keeper_char
+			}
+		}
 		value = hp_auth_remainder
 		subtract = hp_auth_head_hold
 		min = 0
@@ -450,10 +463,11 @@ hp_auth_keeper_effective = {
 	value = hp_auth_keeper_hold
 	add = hp_auth_favorites_keeper
 }
-# Where the balance lies: the remainder divided by standing, and the ruler's part. Neither is left with less than 5
+# Where the balance lies: the remainder divided by standing, and the ruler's part. Neither is left with less than 5.
+# One alone takes it all in time
 hp_auth_least = 5
 hp_auth_head_target = {
-	value = hp_auth_head_hold
+	value = 0
 	if = {
 		limit = {
 			exists = var:hp_auth_head_char
@@ -472,6 +486,10 @@ hp_auth_head_target = {
 			value = hp_auth_remainder
 			subtract = hp_auth_least
 		}
+	}
+	else_if = {
+		limit = { exists = var:hp_auth_head_char }
+		value = hp_auth_remainder
 	}
 }
 hp_auth_keeper_target = {
@@ -492,8 +510,9 @@ hp_auth_step_value = {
 	min = hp_auth_step_least
 	max = hp_auth_step_most
 }
-# What a new Head or Keeper loses to the other of what the seat held
-hp_auth_newcomer_loss = 10
+# What a seat loses to the other when its holder goes, and the least a new one has from the first day
+hp_auth_vacancy_loss = 5
+hp_auth_newcomer_least = 40
 # No one's: both seats empty
 hp_auth_unclaimed = {
 	value = 0

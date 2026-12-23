@@ -1127,10 +1127,12 @@ hp_harem_duty_tooltip (gui/harem_window.gui) shows it, so that the game's own li
 Replaces the drift of two separate holds, and with it all authority that no one held.
 
 - **One number:** `hp_auth_share`, the Head's part of what the favorites leave (85 to 100 points); the Keeper has the rest. One
-  gains what the other loses. With one seat empty the other holds everything, and the share waits.
+  gains what the other loses. 
 - **Favorites** keep their slice: Beloved 6, Favored 3, 15 at most, lent to a side by friendship or rivalry. Counted into variables
   at the sync (`calyver_harem_authority_favorites_effect`), so that authority can be read from any scope and cheaply.
-- **A new Head or Keeper** takes up what the seat had, less 10 to the other side; the same after a vacancy.
+- **An empty seat** loses 5 at once and keeps the rest, which the other side takes over by 2 a month until it has everything or the
+  seat is filled. **A new Head or Keeper** takes up what is left, and at least 40 at once; one who replaces another directly, what they had
+  less 5, and at least 40. A side that has been alone from the first has it all.
 - **Standing**, four parts of up to 25 each. Head: place in the family, favor (kin: the ruler's opinion), children by the ruler and the heir
   (kin: age and dynasty's renown), diplomacy and intrigue. Keeper: aptitude, the ruler's opinion, years of service, household spending.
 - **The balance** is the two standings' proportion, and the ruler's part; the share moves toward it by up to 2 points a month,
