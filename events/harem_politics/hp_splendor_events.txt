@@ -64,6 +64,16 @@ hp_splendor.0001 = {
 			trigger = { scope:hp_beauty_wits ?= flag:skilled }
 			desc = hp_splendor.0001.wits_skilled
 		}
+		# Whom the Head has chosen for
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_presenter = { is_consort_of = root }
+				}
+				desc = hp_splendor.0001.by_consort
+			}
+			desc = hp_splendor.0001.by_kin
+		}
 	}
 	theme = family
 	override_background = { reference = sitting_room }
@@ -97,6 +107,8 @@ hp_splendor.0001 = {
 		name = hp_splendor.0001.a
 		trigger = { allowed_more_concubines = yes }
 		make_concubine = scope:bride
+		hp_patron_friends_effect = yes
+		hp_patron_start_effect = yes
 		scope:hp_presenter = {
 			add_opinion = {
 				target = root
@@ -110,12 +122,26 @@ hp_splendor.0001 = {
 	option = {
 		name = hp_splendor.0001.b
 		add_courtier = scope:bride
+		hp_patron_friends_effect = yes
 	}
 
 	# Sent home
 	option = {
 		name = hp_splendor.0001.c
 		custom_tooltip = hp_splendor.0001.c.tt
+		# A consort chose them for herself; kin take no offense
+		if = {
+			limit = {
+				scope:hp_presenter = { is_consort_of = root }
+			}
+			scope:hp_presenter = {
+				add_opinion = {
+					target = root
+					modifier = disappointed_opinion
+					opinion = -10
+				}
+			}
+		}
 		hidden_effect = {
 			scope:bride = { silent_disappearance_effect = yes }
 		}

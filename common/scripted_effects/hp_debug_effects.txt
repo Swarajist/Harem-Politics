@@ -1,0 +1,160 @@
+﻿## Harem Politics: debug mode only ##
+
+# Scope: a consort, one of the household's grown kin, or a child (hp_debug_household_interaction). scope:hp_debug_change: 1 or -1 for
+# the next level or the one before, else points on the scale of favor (0 to 964). scope:harem_liege and scope:hp_care_liege saved
+hp_debug_household_effect = {
+	if = {
+		limit = { has_variable = favor }
+		save_scope_value_as = {
+			name = hp_debug_from
+			value = var:favor
+		}
+		# What came of gifts and events would hold her up
+		if = {
+			limit = { scope:hp_debug_change = -1 }
+			hp_favor_remove_buckets_effect = yes
+		}
+		hp_favor_set_shown_effect = { VALUE = hp_debug_favor_target_value }
+	}
+	else_if = {
+		limit = {
+			is_adult = yes
+			has_variable = hp_kept_earned
+		}
+		save_scope_value_as = {
+			name = hp_debug_from
+			value = var:hp_kept_earned
+		}
+		set_variable = {
+			name = hp_kept_earned
+			value = hp_debug_favor_target_value
+		}
+		set_variable = {
+			name = hp_kept_bar
+			value = hp_kept_bar_from_earned_value
+		}
+		hp_kin_opinion_effect = yes
+	}
+	else = { hp_debug_child_care_effect = yes }
+}
+
+# Scope: a child. A new level is judged at once, as on a birthday (without the risk of death); points only move the year's marker
+hp_debug_child_care_effect = {
+	if = {
+		limit = {
+			OR = {
+				scope:hp_debug_change = 1
+				scope:hp_debug_change = -1
+			}
+		}
+		save_scope_value_as = {
+			name = hp_debug_level
+			value = hp_debug_care_level_value
+		}
+		if = {
+			limit = { hp_debug_kept_child_trigger = yes }
+			set_variable = {
+				name = hp_kept_bar
+				value = hp_debug_care_bar_value
+			}
+			save_scope_value_as = {
+				name = hp_care_kept
+				value = yes
+			}
+		}
+		else = {
+			set_variable = {
+				name = hp_care_need
+				value = 12
+			}
+			set_variable = {
+				name = hp_care_received
+				value = hp_debug_care_received_value
+			}
+		}
+		add_character_flag = {
+			flag = hp_test_no_death
+			days = 1
+		}
+		calyver_child_care_year_effect = yes
+	}
+	else_if = {
+		limit = { hp_debug_kept_child_trigger = yes }
+		if = {
+			limit = { NOT = { has_variable = hp_kept_bar } }
+			set_variable = {
+				name = hp_kept_bar
+				value = 52
+			}
+		}
+		set_variable = {
+			name = hp_kept_bar
+			value = {
+				value = var:hp_kept_bar
+				add = {
+					value = scope:hp_debug_change
+					multiply = 0.1
+				}
+				min = 0
+				max = 100
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = hp_care_need }
+					NOT = { has_variable = hp_care_received }
+					var:hp_care_need <= 0
+				}
+			}
+			set_variable = {
+				name = hp_care_need
+				value = 12
+			}
+			set_variable = {
+				name = hp_care_received
+				value = 14.4
+			}
+		}
+		set_variable = {
+			name = hp_care_received
+			value = {
+				value = var:hp_care_need
+				multiply = 0.004
+				multiply = scope:hp_debug_change
+				add = var:hp_care_received
+				min = 0
+			}
+		}
+		set_variable = {
+			name = hp_care_bar
+			value = hp_care_bar_value
+		}
+	}
+}
+
+# Scope: a consort or a child. One more condition: a consort's from neglect, a child's of the kind their care level brings (none at
+# Ordinary: they take one of Hardship's)
+hp_debug_condition_effect = {
+	if = {
+		limit = { has_variable = favor }
+		hp_neglect_add_condition_effect = yes
+	}
+	else_if = {
+		limit = {
+			has_variable = hp_care_level
+			NOT = { var:hp_care_level = hp_care_level_ordinary }
+		}
+		hp_child_cond_gain_random_effect = yes
+	}
+	else = {
+		random_list = {
+			1 = { hp_child_condition_add_effect = { CONDITION = underfed } }
+			1 = { hp_child_condition_add_effect = { CONDITION = teased } }
+			1 = { hp_child_condition_add_effect = { CONDITION = withdrawn } }
+			1 = { hp_child_condition_add_effect = { CONDITION = chores } }
+		}
+	}
+}

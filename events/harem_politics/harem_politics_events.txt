@@ -1034,6 +1034,7 @@ harem_politics.0001 = {
 				}
 				if = { #If there is a Grand Consort, they are demoted too
 					limit = {
+						can_have_four_consorts_trigger = yes
 						any_courtier = {
 							has_court_position = grand_consort_court_position
 						}
@@ -1049,10 +1050,14 @@ harem_politics.0001 = {
 						court_position = grand_consort_court_position
 					}
 				}
-				appoint_court_position = {
-					recipient = scope:demoted_consort
-					court_position = grand_consort_court_position
+				if = { # Left to the Four Consorts
+					limit = { can_have_four_consorts_trigger = yes }
+					appoint_court_position = {
+						recipient = scope:demoted_consort
+						court_position = grand_consort_court_position
+					}
 				}
+				else = { scope:demoted_consort = { calyver_favor_huge_gain_effect = yes } }
 			}
 			if = { # Former SS is a concubine
 				limit = {
@@ -1556,10 +1561,15 @@ harem_politics.0001 = {
 						marriage_interaction_on_accept_effect = yes
 					}
 				}
-				if = { #If root can have a GC, the only compromise is to make former PS a GC
+				# Elsewhere, to raise the former PS above the others
+				if = {
 					limit = {
-						root.highest_held_title_tier >= tier_kingdom
+						scope:demoted_consort = { hp_raise_consort_trigger = { LIEGE = root } }
 					}
+					hp_raise_consort_effect = { CONSORT = scope:demoted_consort }
+				}
+				else_if = { #If root can have the Four Consorts, the only compromise is to make former PS a GC
+					limit = { can_have_four_consorts_trigger = yes }
 					if = { #If there is a Grand Consort, they are demoted too
 						limit = {
 							any_consort = {
@@ -1584,6 +1594,7 @@ harem_politics.0001 = {
 						court_position = grand_consort_court_position
 					}
 				}
+				else = { scope:demoted_consort = { calyver_favor_huge_gain_effect = yes } }
 			}
 			#The compromise for a former GC is to marry them if faith accepts polygamy
 			if = { # Former SS is a concubine
@@ -2259,7 +2270,12 @@ harem_politics.0002 = {
 					save_temporary_scope_as = xian_fei
 				}
 				any_concubine = { #Noble Consort Gao was the second highest consort and evil
-					has_high_consort_position_trigger = yes
+					trigger_if = {
+						limit = {
+							root = { employs_high_consort_court_position_trigger = yes }
+						}
+						has_high_consort_position_trigger = yes
+					}
 					harem_politics_hui_trigger = { HAI = scope:hai_changzai XIAN = scope:xian_fei }
 				}
 			}
@@ -2275,7 +2291,12 @@ harem_politics.0002 = {
 					save_temporary_scope_as = xian_fei
 				}
 				any_spouse = { #Noble Consort Gao was the second highest consort and evil
-					has_high_consort_position_trigger = yes
+					trigger_if = {
+						limit = {
+							root = { employs_high_consort_court_position_trigger = yes }
+						}
+						has_high_consort_position_trigger = yes
+					}
 					harem_politics_hui_trigger = { HAI = scope:hai_changzai XIAN = scope:xian_fei }
 				}
 			}
@@ -25259,6 +25280,8 @@ scripted_trigger harem_politics_relaxing_consort_trigger = {
 	}
 
 	OR = {
+		# The Head of the Harem
+		root.var:hp_task_head ?= this
 		#Competent Grand Consort
 		AND = {
 			has_court_position = grand_consort_court_position
@@ -32473,8 +32496,11 @@ scripted_trigger harem_politics_langhua_trigger = {
 		}
 		this = root.primary_spouse
 	}
-	trigger_else = { #Else, they're the GC
-		has_high_consort_position_trigger = yes
+	trigger_else = { #Else, they're the GC, or the Head of the Harem
+		OR = {
+			has_high_consort_position_trigger = yes
+			root.var:hp_task_head ?= this
+		}
 	}
 	is_valid_for_favor_system_trigger = { HAREM_LIEGE = root }
 	is_courtier_of = root

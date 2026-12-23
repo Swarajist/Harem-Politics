@@ -1,0 +1,36 @@
+﻿## Harem Politics: debug mode only ##
+
+# Root = a character whose keep LIEGE can change (hp_debug_household_interaction): a consort in the favor system, one of the
+# household's grown kin, or a child whose care is judged
+hp_debug_household_trigger = {
+	OR = {
+		AND = {
+			is_consort_of = $LIEGE$
+			has_variable = favor
+		}
+		AND = {
+			is_courtier_of = $LIEGE$
+			OR = {
+				has_variable = hp_kept_earned
+				AND = {
+					is_adult = no
+					OR = {
+						hp_is_harem_child_trigger = { LIEGE = $LIEGE$ }
+						has_variable = hp_kept_bar
+						has_variable = hp_care_level
+					}
+				}
+			}
+		}
+	}
+}
+
+# Root = a child, scope:hp_care_liege. They are kept by the household itself, not claimed for by a consort (the birthday's own rule,
+# calyver_child_care_on_actions.txt)
+hp_debug_kept_child_trigger = {
+	NOR = {
+		var:hp_fav_hkid ?= scope:hp_care_liege
+		hp_is_harem_child_trigger = { LIEGE = scope:hp_care_liege }
+	}
+	hp_care_kept_child_trigger = yes
+}

@@ -1,0 +1,100 @@
+﻿## Harem Politics: the Head of the Harem and those they brought (Select Palace Beauties) ##
+# var:hp_patron on a consort: the Head who brought them in. While that Head keeps the seat they press the newcomer's claim
+# (hp_claim_pts_other), kin harder than a consort does. A consort's own newcomer who passes them in favor loses it, and may turn
+# rival; kin have nothing to fear from one who rises
+
+# Root = the ruler, scope:bride taken in, scope:hp_presenter who found them. They are friends from the first
+hp_patron_friends_effect = {
+	scope:bride = {
+		add_opinion = {
+			target = scope:hp_presenter
+			modifier = grateful_opinion
+			opinion = {
+				value = 25
+				if = {
+					limit = {
+						scope:hp_presenter = { NOT = { is_consort_of = root } }
+					}
+					value = 40
+				}
+			}
+		}
+		if = {
+			limit = { can_set_relation_friend_trigger = { CHARACTER = scope:hp_presenter } }
+			set_relation_friend = {
+				reason = consort_friendship_reason
+				target = scope:hp_presenter
+			}
+		}
+	}
+}
+# Root = the ruler, scope:bride now a consort
+hp_patron_start_effect = {
+	hidden_effect = {
+		scope:bride = {
+			set_variable = {
+				name = hp_patron
+				value = scope:hp_presenter
+			}
+		}
+	}
+}
+
+# Root = a player ruler, monthly, their Head up to date (var:hp_task_head)
+hp_patron_monthly_effect = {
+	every_consort = {
+		limit = { has_variable = hp_patron }
+		if = {
+			limit = {
+				OR = {
+					NOT = { root.var:hp_task_head ?= var:hp_patron }
+					var:hp_patron = { is_alive = no }
+				}
+			}
+			remove_variable = hp_patron
+		}
+		else_if = {
+			limit = {
+				has_variable = favor
+				var:hp_patron = {
+					is_consort_of = root
+					has_variable = favor
+				}
+				var:favor > var:hp_patron.var:favor
+			}
+			save_scope_as = hp_patron_risen
+			var:hp_patron = { save_scope_as = hp_patron_passed }
+			remove_variable = hp_patron
+			random = {
+				chance = 50
+				hp_patron_rival_effect = yes
+			}
+			clear_saved_scope = hp_patron_risen
+			clear_saved_scope = hp_patron_passed
+		}
+	}
+}
+# Scope: scope:hp_patron_risen, who has passed scope:hp_patron_passed in favor. Their friendship turns
+hp_patron_rival_effect = {
+	if = {
+		limit = { has_relation_friend = scope:hp_patron_passed }
+		remove_relation_friend = scope:hp_patron_passed
+	}
+	if = {
+		limit = { can_set_relation_rival_trigger = { CHARACTER = scope:hp_patron_passed } }
+		root = {
+			send_interface_message = {
+				type = event_generic_bad
+				title = hp_patron_rival_title
+				left_icon = scope:hp_patron_passed
+				right_icon = scope:hp_patron_risen
+				scope:hp_patron_passed = {
+					set_relation_rival = {
+						reason = hp_patron_rival_reason
+						target = scope:hp_patron_risen
+					}
+				}
+			}
+		}
+	}
+}

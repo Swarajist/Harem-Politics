@@ -497,19 +497,20 @@ hp_select_concubine_location_effect = {
 						every_realm_province = {
 							limit = {
 								religion != religion:islam_religion
+								county.holder ?= { in_diplomatic_range = scope:liege }
 							}
 							add_to_temporary_list = concubine_location_list
 						}
 					}
 				}
-				# Traders bring some from farther lands, and all of them if there is no such land near
+				# Most come from anywhere in diplomatic range, and all of them if there is no such land near
 				if = {
 					limit = { hp_recruit_far_source_trigger = yes }
 					random = {
-						chance = 35
+						chance = 75
 						modifier = {
 							hp_recruit_near_source_trigger = no
-							add = 65
+							add = 25
 						}
 						random_independent_ruler = {
 							limit = { hp_recruit_far_ruler_trigger = { LIEGE = scope:liege } }
@@ -525,7 +526,10 @@ hp_select_concubine_location_effect = {
 								}
 							}
 							random_realm_province = {
-								limit = { religion != religion:islam_religion }
+								limit = {
+									religion != religion:islam_religion
+									county.holder ?= { in_diplomatic_range = scope:liege }
+								}
 								save_scope_as = concubine_location
 							}
 						}

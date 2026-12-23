@@ -1059,6 +1059,10 @@ After a design review. Principle: the game never forces the player to work the s
     - Wits: intellect trait 22/9/2, Shrewd 20, education of rank 3 or 4 25, the skill of their education at 15 to 18 22.
   - This comes on top of what any candidate may be created with (hp_regular_jarya_genetics_effect and its like).
   - The tooltips say "a chance", without the percentages.
+  - Whoever is taken in arrives as the Head's friend (opinion +25, +40 if the Head is the ruler's kin) and, while that Head keeps the
+    seat, has 2 more claim points (kin 4) without a word of it in the tooltips but "Other" (var:hp_patron, hp_patron_effects.txt).
+    Passing a consort Head in favor ends it, with an even chance of a rivalry; kin don't mind. Sending someone home costs a consort
+    Head's opinion (-10), not kin's. To be tied to authority later.
   - Cost a month: 1 prestige, and 0.05 for each consort (Paragons 0.25). Nothing while no more concubines can be taken.
   - The office's aptitude is the Head's authority, as in the second office.
 - **The Grand Consort** is gone, but for the Noble Consort of the Four Consorts: the Head of the Harem has taken its place. The
@@ -1067,8 +1071,9 @@ After a design review. Principle: the game never forces the player to work the s
   +40 opinion; a spouse becomes primary spouse, and if another consort headed the harem she takes the seat, with favor enough
   to hold it. The ruler's kin are never displaced by it.
 - **Recruit Concubines** is shown to every Muslim ruler who may have concubines; that there be lands of another religion is a
-  requirement (hp_recruit_source_trigger). They count in the realm, beside it and in diplomatic range, and about a third of the
-  women brought come from afar (all, if there are none near).
+  requirement (hp_recruit_source_trigger). They come from anywhere in diplomatic range (three
+  in four picked across all of it, the rest from the realm or beside it), and are always of the other sex; other rulers' own recruits
+  can be of the same one where their marriage rules allow it.
 - **On portraits**, under a consort's favor: her neglect conditions; a child's care level; the standing of the household's kin
   (gui/shared/00_hp_portrait_favor.gui).
 - **The harem's offices** (Head of the Harem, Harem Keeper) are left out of the court tab, and are seen to in the Harem
@@ -1133,3 +1138,8 @@ hp_harem_duty_tooltip (gui/harem_window.gui) shows it, so that the game's own li
   - Adult children at court stop counting upkeep.
 - **Simulator:** `%TEMP%/hp/newmodel.py` holds the pot/claim sketch. Extend it with fulfilment, buckets and children
   before writing script.
+
+Debug (2026-12-23): Change Favor or Care (`hp_debug_household_interaction`, debug mode, on a consort, a household kinsman or a child)
+replaces seven debug decisions. One signed value moves favor, standing or care a level or a part of one, and it gives or clears
+conditions. Outside the Four Consorts' realms harem_politics.0001 raises a former consort as 0004 does (or gives favor), and 0002 and
+the scenes that wanted a Grand Consort work without one or take the Head of the Harem.

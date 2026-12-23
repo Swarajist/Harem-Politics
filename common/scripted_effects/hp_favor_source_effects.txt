@@ -2141,6 +2141,10 @@ hp_favor_summon_effect = {
 # Root = a former consort (or one entering a new harem). Drops everything the favor sources kept on her.
 hp_favor_clear_source_variables_effect = {
 	if = {
+		limit = { has_variable = hp_patron }
+		remove_variable = hp_patron
+	}
+	if = {
 		limit = { has_variable = hp_kept_earned }
 		hp_kin_clear_effect = yes
 	}

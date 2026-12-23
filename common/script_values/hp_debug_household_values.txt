@@ -1,0 +1,93 @@
+﻿## Harem Politics: debug mode only (hp_debug_household_interaction) ##
+
+# scope:hp_debug_from = favor or a kinsman's standing now, scope:hp_debug_change = 1, -1 or points. Where it goes: the middle of the
+# next tier or the one before, or so many points on
+hp_debug_favor_target_value = {
+	value = scope:hp_debug_from
+	if = {
+		limit = { scope:hp_debug_change = 1 }
+		value = hp_fav_tier_mid_beloved
+		if = {
+			limit = { scope:hp_debug_from < unfavored_consort_lower_limit }
+			value = hp_fav_tier_mid_unfavored
+		}
+		else_if = {
+			limit = { scope:hp_debug_from < neutral_consort_lower_limit }
+			value = hp_fav_tier_mid_neutral
+		}
+		else_if = {
+			limit = { scope:hp_debug_from < favorite_consort_lower_limit }
+			value = hp_fav_tier_mid_favored
+		}
+	}
+	else_if = {
+		limit = { scope:hp_debug_change = -1 }
+		value = hp_fav_tier_mid_forgotten
+		if = {
+			limit = { scope:hp_debug_from >= beloved_consort_lower_limit }
+			value = hp_fav_tier_mid_favored
+		}
+		else_if = {
+			limit = { scope:hp_debug_from >= favorite_consort_lower_limit }
+			value = hp_fav_tier_mid_neutral
+		}
+		else_if = {
+			limit = { scope:hp_debug_from >= neutral_consort_lower_limit }
+			value = hp_fav_tier_mid_unfavored
+		}
+	}
+	else = { add = scope:hp_debug_change }
+	min = 0
+	max = hp_fav_cap
+}
+
+# Root = a child. The care level after one step
+hp_debug_care_level_value = {
+	value = hp_care_level_ordinary
+	if = {
+		limit = { has_variable = hp_care_level }
+		value = var:hp_care_level
+	}
+	add = scope:hp_debug_change
+	min = 0
+	max = 4
+}
+# What makes the year that level: received against a need of 12, or the middle of the kept bar's part
+hp_debug_care_received_value = {
+	value = 14.4
+	if = {
+		limit = { scope:hp_debug_level = 0 }
+		value = 2.4
+	}
+	else_if = {
+		limit = { scope:hp_debug_level = 1 }
+		value = 7.2
+	}
+	else_if = {
+		limit = { scope:hp_debug_level = 3 }
+		value = 30
+	}
+	else_if = {
+		limit = { scope:hp_debug_level = 4 }
+		value = 48
+	}
+}
+hp_debug_care_bar_value = {
+	value = 52
+	if = {
+		limit = { scope:hp_debug_level = 0 }
+		value = 10
+	}
+	else_if = {
+		limit = { scope:hp_debug_level = 1 }
+		value = 30
+	}
+	else_if = {
+		limit = { scope:hp_debug_level = 3 }
+		value = 75
+	}
+	else_if = {
+		limit = { scope:hp_debug_level = 4 }
+		value = 92
+	}
+}

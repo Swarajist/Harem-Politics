@@ -96,3 +96,111 @@ hp_debug_splendor_interaction = {
 
 	ai_will_do = { base = 0 }
 }
+
+# Right-click someone of your harem: changes how they are kept. One signed value (scope:hp_debug_change) does it all: a level up or
+# down (1, -1), or part of one (100, -100, on the scale of favor). For a consort it is favor, for the household's grown kin their
+# standing, for a child their care, whose year is judged at once with a new level (hp_debug_household_effect)
+hp_debug_household_interaction = {
+	category = interaction_debug_main
+	icon = icon_scheme_challenge_status
+	desc = hp_debug_household_interaction_desc
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		debug_only = yes
+		scope:actor = { is_ai = no }
+		scope:recipient = { hp_debug_household_trigger = { LIEGE = scope:actor } }
+	}
+
+	send_option = {
+		flag = hp_level_up
+		localization = hp_debug_household_level_up
+		starts_enabled = { always = yes }
+	}
+	send_option = {
+		flag = hp_level_down
+		localization = hp_debug_household_level_down
+	}
+	send_option = {
+		flag = hp_up
+		localization = hp_debug_household_up
+	}
+	send_option = {
+		flag = hp_down
+		localization = hp_debug_household_down
+	}
+	send_option = {
+		flag = hp_condition
+		localization = hp_debug_household_condition
+		is_shown = {
+			scope:recipient = {
+				OR = {
+					has_variable = favor
+					is_adult = no
+				}
+			}
+		}
+	}
+	send_option = {
+		flag = hp_clear
+		localization = hp_debug_household_clear
+		is_shown = {
+			scope:recipient = {
+				OR = {
+					has_variable = favor
+					is_adult = no
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			save_scope_as = harem_liege
+			save_scope_as = hp_care_liege
+		}
+		hidden_effect = {
+			scope:recipient = {
+				if = {
+					limit = { scope:hp_condition = yes }
+					hp_debug_condition_effect = yes
+				}
+				else_if = {
+					limit = { scope:hp_clear = yes }
+					if = {
+						limit = { has_variable = favor }
+						hp_neglect_clear_effect = yes
+					}
+					else = { hp_child_conditions_clear_all_effect = yes }
+				}
+				else = {
+					save_scope_value_as = {
+						name = hp_debug_change
+						value = {
+							value = 1
+							if = {
+								limit = { scope:hp_level_down = yes }
+								value = -1
+							}
+							else_if = {
+								limit = { scope:hp_up = yes }
+								value = 100
+							}
+							else_if = {
+								limit = { scope:hp_down = yes }
+								value = -100
+							}
+						}
+					}
+					hp_debug_household_effect = yes
+				}
+			}
+			scope:actor = { calyver_refresh_open_harem_window_effect = yes }
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}
