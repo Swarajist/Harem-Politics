@@ -303,15 +303,6 @@ window = {
 							spriteborder = { 2 2 }
 							alwaystransparent = yes
 						}
-
-						# Who prevails
-						text_single = {
-							parentanchor = center
-							text = "HP_AUTH_STATE_LABEL"
-							using = Font_Size_Small
-							align = center|nobaseline
-							alwaystransparent = yes
-						}
 					}
 
 					text_single = {

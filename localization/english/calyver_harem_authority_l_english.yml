@@ -4,7 +4,6 @@
  HP_AUTH_KEEPER_LABEL: "[SelectLocalization( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, 'HP_AUTH_KEEPER_LABEL_HELD', 'HP_AUTH_KEEPER_LABEL_VACANT' )]"
  HP_AUTH_KEEPER_LABEL_HELD: "#bold [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_effective')|0]%#! Keeper"
  HP_AUTH_KEEPER_LABEL_VACANT: "#bold [GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_effective')|0]%#! #weak Vacant#!"
- HP_AUTH_STATE_LABEL: "[GetPlayer.Custom('hp_harem_authority_state_localization')]"
  HP_AUTH_STATE_HEAD_UNOPPOSED: "No Keeper"
  HP_AUTH_STATE_HEAD: "Head ascendant"
  HP_AUTH_STATE_CONTESTED: "Contested"
