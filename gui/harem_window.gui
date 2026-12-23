@@ -1974,7 +1974,7 @@ types harem_types {
 											datamodel = "[CourtPositionType.GetTasks]"
 
 											item = {
-												widget_court_position_task = {
+												hp_harem_duty_task = {
 													size = { 46 46 }
 												}
 											}
@@ -2468,7 +2468,7 @@ types harem_types {
 									datamodel = "[CourtPositionType.GetTasks]"
 
 									item = {
-										widget_court_position_task = {
+										hp_harem_duty_task = {
 											size = { 46 46 }
 										}
 									}
@@ -2926,6 +2926,144 @@ types harem_types {
 					}
 				}
 			}
+		}
+	}
+
+	### One of the Head's or the Keeper's tasks: vanilla's widget_court_position_task (gui/window_court_positions.gui), with a
+	# tooltip of its own
+	type hp_harem_duty_task = widget {
+		icon = {
+			visible = "[CourtPosition.IsActiveTask( CourtPositionTaskType.Self )]"
+			size = { 48 48 }
+			parentanchor = center
+			texture = "gfx/particles/halo.dds"
+			color = { 1 0.85 0.6 1 }
+		}
+
+		button_round = {
+			size = { 40 40 }
+			parentanchor = center
+			upframe = 1
+			downframe = 1
+			uphoverframe = 2
+			disableframe = 6
+			gfxtype = togglepushbuttongfx
+			effectname = "NoHighlight"
+			enabled = "[IsValidCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+			using = tooltip_sw
+
+			tooltipwidget = {
+				hp_harem_duty_tooltip = {}
+			}
+
+			onclick = "[PostCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+
+			button_normal = {
+				alwaystransparent = yes
+				size = { 84% 84% }
+				parentanchor = center
+				texture = "[CourtPositionTaskType.GetIcon]"
+				effectname = "NoHighlight"
+				gfxtype = togglepushbuttongfx
+				shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+			}
+		}
+	}
+
+	# After vanilla's court_position_task_icon_tooltip_widget. The task's description holds all it does under one "When
+	# started", its cost and its flavor (hp_splendor_tasks_l_english.yml). The game's own lists split the effects by who
+	# gets them, and head those with the officer's name
+	type hp_harem_duty_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			minimumsize = { 280 0 }
+			maximumsize = { 400 0 }
+			margin_top = 5
+			margin_bottom = 20
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 10 }
+				spacing = 10
+
+				background = {
+					using = Background_Header
+				}
+				background = {
+					using = Background_Header_Pattern
+				}
+
+				icon = {
+					name = "tooltip_icon"
+					size = { 60 60 }
+					texture = "[CourtPositionTaskType.GetIcon]"
+				}
+
+				text_multi = {
+					name = "task_info"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 0 5 }
+					text = "COURT_POSITION_TASK_HEADER"
+					autoresize = yes
+					align = left|nobaseline
+					fontsize_min = 14
+					max_width = 380
+					using = Font_Size_Medium
+				}
+
+				expand = {}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 20 0 }
+				spacing = 5
+
+				# Why it can't be chosen, when it can't
+				text_multi = {
+					text = "[GetCommandDesc( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					max_width = 380
+					align = left
+				}
+
+				text_multi = {
+					text = "[CourtPositionTaskType.GetDescription]"
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					max_width = 380
+					align = left
+				}
+
+				text_multi = {
+					visible = "[IsValidCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+					text = "COURT_POSITION_TASK_CLICK_TT"
+					default_format = "#I"
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					max_width = 380
+					align = left
+				}
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
 		}
 	}
 

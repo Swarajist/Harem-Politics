@@ -94,6 +94,55 @@ hp_task_workshops_cost = {
 	multiply = 0.02
 	min = 0.1
 }
+# What the tasks' own modifiers come to now, for their descriptions (hp_harem_duties_tasks.txt has them by aptitude):
+# Run the Palace Workshops' prosperity, Attend to Wellness' stress loss, Flatter Dignitaries' opinion, and the points of
+# Ear to the Ground and Guard the Family
+hp_task_workshops_prosperity = {
+	value = 0.1
+	multiply = hp_head_duties_strength
+}
+hp_task_wellness_stress = {
+	value = 0.1
+	multiply = hp_head_duties_strength
+}
+hp_task_flatter_opinion = {
+	value = 1
+	if = {
+		limit = { hp_keeper_duties_strength >= 2 }
+		value = 6
+	}
+	else_if = {
+		limit = { hp_keeper_duties_strength >= 1.5 }
+		value = 5
+	}
+	else_if = {
+		limit = { hp_keeper_duties_strength >= 1 }
+		value = 3
+	}
+	else_if = {
+		limit = { hp_keeper_duties_strength >= 0.75 }
+		value = 2
+	}
+}
+hp_task_scheme_points = {
+	value = 2
+	if = {
+		limit = { hp_keeper_duties_strength >= 2 }
+		value = 10
+	}
+	else_if = {
+		limit = { hp_keeper_duties_strength >= 1.5 }
+		value = 8
+	}
+	else_if = {
+		limit = { hp_keeper_duties_strength >= 1 }
+		value = 5
+	}
+	else_if = {
+		limit = { hp_keeper_duties_strength >= 0.75 }
+		value = 4
+	}
+}
 # What Endow the Quarters lays by each month at full strength, and what it costs. Nothing is laid by, or paid, in debt
 # or once the quarters are fully endowed
 hp_task_endow_gain = 2

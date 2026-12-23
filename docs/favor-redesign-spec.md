@@ -1030,7 +1030,7 @@ After a design review. Principle: the game never forces the player to work the s
 | 7 Legendary | dynasty prestige +0.15 more, same-faith opinion +5 | Harem Masterpiece |
 
 - **Officers' tasks** (hp_harem_duties_tasks.txt): one active each for the Head and the Keeper, beside the spending each
-  oversees (education, the household). They are court position tasks with vanilla's buttons and tooltips. An office can
+  oversees (education, the household). They are court position tasks with vanilla's buttons. An office can
   only work at one task at a time, so each officer also holds a hidden second office for these
   (hp_harem_duties_court_positions.txt, kept in step by hp_duties_sync_effect; the court tab leaves it out).
   - All eight can be chosen from the start. Each has two effects: the first by the officer's authority in the harem (which
@@ -1090,6 +1090,15 @@ After a design review. Principle: the game never forces the player to work the s
 - **Not built, on purpose:** Splendor for the AI's harems.
 
 ---
+
+**The tooltip of an officer's task (2026-12-23), for these and any to come.** The task's description holds all of it, and
+hp_harem_duty_tooltip (gui/harem_window.gui) shows it, so that the game's own lists don't head it with the officer's name.
+- Everything it does stands under one "When started:", an effect to a bullet, the modifier's hoverable name first.
+- By authority: `Name: icon +least to icon +most (based on Authority) (now +this)`, the last part weak.
+- By level of Splendor: `Name: icon +this`, and until then in weak red `(requires Splendor level N)` ($HP_DUTY_NEEDS_N$).
+- By authority without numbers: a sentence, then in weak text `(Effect increases with Authority)` ($HP_DUTY_GROWS$).
+- Side effects in words come last; then the cost a month, then the flavor.
+- on_start has hidden effects only. The numbers are written out in the text: change both together.
 
 ## 23. Implementation notes
 

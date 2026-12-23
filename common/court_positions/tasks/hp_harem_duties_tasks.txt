@@ -4,10 +4,13 @@
 # All can be chosen from the start. Each does two things:
 #	The first grows with the officer's authority in the harem, which stands for aptitude in these offices: 50%, 75%, 100%,
 #		150% and 200%, from terrible to excellent (hp_head_duties_strength, hp_keeper_duties_strength)
-#	The second waits for a level of Harem Splendor (hp_duty_second_trigger, hp_duties_refresh_effect; X_second.tt).
+#	The second waits for a level of Harem Splendor (hp_duty_second_trigger, hp_duties_refresh_effect).
 #		Run the Palace Workshops has one more, two levels sooner, and its mark goes with the last
 # The Harem window lists them in the order they are written, and marks those whose second effect still waits by that order
 # (gui/harem_window.gui): 5, 4, 3, 2.
+
+# What they do is told in their descriptions (X_desc), under "When started", and not by on_start, which the game would head
+# with the officer's name. The Harem window's own tooltip shows them (hp_harem_duty_tooltip): keep the numbers in step
 
 ### The Head of the Harem ###
 
@@ -46,9 +49,6 @@ hp_harem_head_duty_workshops = {
 	}
 
 	on_start = {
-		custom_tooltip = hp_harem_head_duty_workshops_wits.tt
-		custom_tooltip = hp_harem_head_duty_workshops_trade.tt
-		custom_tooltip = hp_harem_head_duty_workshops_second.tt
 		hidden_effect = {
 			hp_duty_start_effect = { OFFICE = head DUTY = workshops }
 		}
@@ -68,8 +68,6 @@ hp_harem_head_duty_beauties = {
 	court_position_types = { hp_harem_head_duties_court_position }
 
 	on_start = {
-		custom_tooltip = hp_harem_head_duty_beauties.tt
-		custom_tooltip = hp_harem_head_duty_beauties_second.tt
 		hidden_effect = {
 			hp_duty_start_effect = { OFFICE = head DUTY = beauties }
 		}
@@ -110,7 +108,6 @@ hp_harem_head_duty_wellness = {
 	}
 
 	on_start = {
-		custom_tooltip = hp_harem_head_duty_wellness_second.tt
 		hidden_effect = {
 			hp_duty_start_effect = { OFFICE = head DUTY = wellness }
 		}
@@ -130,8 +127,6 @@ hp_harem_head_duty_decorum = {
 	court_position_types = { hp_harem_head_duties_court_position }
 
 	on_start = {
-		custom_tooltip = hp_harem_head_duty_decorum.tt
-		custom_tooltip = hp_harem_head_duty_decorum_second.tt
 		hidden_effect = {
 			hp_duty_start_effect = { OFFICE = head DUTY = decorum }
 		}
@@ -166,9 +161,6 @@ hp_harem_keeper_duty_endow = {
 	}
 
 	on_start = {
-		custom_tooltip = hp_harem_keeper_duty_endow.tt
-		custom_tooltip = hp_harem_keeper_duty_endow_so_far.tt
-		custom_tooltip = hp_harem_keeper_duty_endow_second.tt
 		hidden_effect = {
 			hp_duty_start_effect = { OFFICE = keeper DUTY = endow }
 		}
@@ -209,7 +201,6 @@ hp_harem_keeper_duty_flatter = {
 	}
 
 	on_start = {
-		custom_tooltip = hp_harem_keeper_duty_flatter_second.tt
 		hidden_effect = {
 			hp_duty_start_effect = { OFFICE = keeper DUTY = flatter }
 		}
@@ -252,7 +243,6 @@ hp_harem_keeper_duty_guard = {
 	}
 
 	on_start = {
-		custom_tooltip = hp_harem_keeper_duty_guard_second.tt
 		hidden_effect = {
 			hp_duty_start_effect = { OFFICE = keeper DUTY = guard }
 		}
@@ -290,7 +280,6 @@ hp_harem_keeper_duty_ear = {
 	}
 
 	on_start = {
-		custom_tooltip = hp_harem_keeper_duty_ear_second.tt
 		hidden_effect = {
 			hp_duty_start_effect = { OFFICE = keeper DUTY = ear }
 		}
