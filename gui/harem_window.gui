@@ -147,8 +147,8 @@ window = {
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
 				}
 
-				### Authority in the harem: the Head of the Harem's from the left (green), the Harem Keeper's from the right (red), the
-				### favorites' slices between them (yellow); a button at each end backs that side (calyver_harem_authority_values.txt)
+				### Authority in the harem: the Head of the Harem's from the left (gold), the Harem Keeper's from the right (slate blue), the
+				### favorites' slices between them (plum); a button at each end backs that side (calyver_harem_authority_values.txt)
 				hbox = {
 					visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) ), GetScriptedGui('hp_harem_authority_shown').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					layoutpolicy_horizontal = expanding
@@ -204,7 +204,7 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/progressbars/progress_green.dds"
+								texture = "gfx/interface/progressbars/hp_authority_head.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alwaystransparent = yes
@@ -216,7 +216,7 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head_lent') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/progressbars/progress_green.dds"
+								texture = "gfx/interface/progressbars/hp_authority_head.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alpha = 0.5
@@ -229,7 +229,7 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_favorites') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/progressbars/progress_orange.dds"
+								texture = "gfx/interface/progressbars/hp_authority_favorites.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alwaystransparent = yes
@@ -254,7 +254,7 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper_lent') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/progressbars/progress_red.dds"
+								texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alpha = 0.5
@@ -267,7 +267,7 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_office') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/progressbars/progress_red.dds"
+								texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alpha = 0.4
@@ -280,7 +280,7 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/progressbars/progress_red.dds"
+								texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alwaystransparent = yes
