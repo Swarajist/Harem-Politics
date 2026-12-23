@@ -302,15 +302,15 @@ calyver_rite_polygamy_setting_effect = {
 	}
 	else_if = {
 		limit = { has_game_rule = hp_spouse_cap_999 }
-		$HOW$ = doctrine_polygamy_$KIND$_100
+		$HOW$ = doctrine_polygamy_$KIND$_999
 	}
 	else_if = {
 		limit = { has_game_rule = hp_spouse_cap_500 }
-		$HOW$ = doctrine_polygamy_$KIND$_50
+		$HOW$ = doctrine_polygamy_$KIND$_500
 	}
 	else_if = {
 		limit = { has_game_rule = hp_spouse_cap_250 }
-		$HOW$ = doctrine_polygamy_$KIND$_25
+		$HOW$ = doctrine_polygamy_$KIND$_250
 	}
 	else = {
 		$HOW$ = doctrine_polygamy_$KIND$

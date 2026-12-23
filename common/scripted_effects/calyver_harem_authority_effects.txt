@@ -7,7 +7,8 @@
 # or away), var:hp_auth_support (flag:head or flag:keeper, whom the ruler supports), var:hp_auth_rulings (what their word
 # in the harem's quarrels has left behind).
 
-# Root = a ruler, scope:harem_liege = root, scope:harem_head = the Head of the Harem as found now (if any). Notes who
+# Scope: a ruler, scope:harem_liege the same, scope:harem_head = the Head of the Harem as found now (if any). Nothing here
+# reads root, which may be someone else. Notes who
 # holds each seat, and counts the favorites. When a seat changes hands, at once or after standing empty, its new holder
 # takes up what it had, less 10 that go to the other side. Meanwhile an empty seat's part is the other's. The Head ill,
 # wounded or away keeps their seat (the window may show another at the head meanwhile). The first time both seats are
@@ -21,10 +22,10 @@ calyver_harem_authority_sync_effect = {
 	if = {
 		limit = {
 			exists = var:hp_auth_head_char
-			NOT = { scope:harem_head ?= { this = root.var:hp_auth_head_char } }
+			NOT = { scope:harem_head ?= { this = scope:harem_liege.var:hp_auth_head_char } }
 			var:hp_auth_head_char = {
 				is_alive = yes
-				is_active_harem_member_trigger = { LIEGE = root }
+				is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
 				OR = {
 					has_trait = ill
 					has_trait = wounded
@@ -286,7 +287,7 @@ calyver_harem_authority_clear_effect = {
 
 ### Moving authority ###
 
-# Root = a ruler. In a quarrel, $TO$ (head or keeper) gains $AMOUNT$ authority from $FROM$, and the balance between them
+# Root = a ruler. In a quarrel, $TO$ (head or keeper) gains $AMOUNT$ authority from the other, and the balance between them
 # moves as far, so that it stays with them until the ruling fades (var:hp_auth_rulings). The tooltip is
 # hp_auth_shift_$TO$_$AMOUNT$_tt (5 and 8 are written).
 calyver_harem_authority_shift_effect = {
@@ -357,7 +358,6 @@ calyver_harem_authority_rulings_fade_effect = {
 calyver_harem_authority_side_effect = {
 	calyver_harem_authority_shift_effect = {
 		TO = $SIDE$
-		FROM = $OTHER$
 		AMOUNT = 8
 	}
 	scope:hp_$SIDE$ = {
@@ -385,14 +385,12 @@ calyver_harem_authority_settle_effect = {
 		limit = { hp_auth_head_standing >= hp_auth_keeper_standing }
 		calyver_harem_authority_shift_effect = {
 			TO = head
-			FROM = keeper
 			AMOUNT = 5
 		}
 	}
 	else = {
 		calyver_harem_authority_shift_effect = {
 			TO = keeper
-			FROM = head
 			AMOUNT = 5
 		}
 	}
@@ -401,10 +399,14 @@ calyver_harem_authority_settle_effect = {
 ### Whom the ruler supports ###
 
 # Root = a ruler. The Harem window's buttons at the ends of the bar: supports $SIDE$ (head or keeper), or no one if it was
-# $SIDE$ already. For as long as it lasts the balance leans 15 their way (hp_auth_support_head), at a little prestige a
+# $SIDE$ already. For as long as it lasts they have 15 more (hp_auth_support_head: the share at once, and the balance), at a little prestige a
 # month, and each of the two thinks of the ruler accordingly
 calyver_harem_authority_support_toggle_effect = {
 	calyver_harem_authority_support_end_effect = yes
+	if = {
+		limit = { has_variable = hp_auth_share }
+		calyver_harem_authority_move_effect = { HOW = subtract POINTS = hp_auth_support_head }
+	}
 	if = {
 		limit = { var:hp_auth_support ?= flag:$SIDE$ }
 		remove_variable = hp_auth_support
@@ -414,6 +416,10 @@ calyver_harem_authority_support_toggle_effect = {
 			name = hp_auth_support
 			value = flag:$SIDE$
 		}
+	}
+	if = {
+		limit = { has_variable = hp_auth_share }
+		calyver_harem_authority_move_effect = { HOW = add POINTS = hp_auth_support_head }
 	}
 	calyver_harem_authority_support_effect = yes
 }

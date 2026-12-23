@@ -5,7 +5,7 @@
 # makes, up to 2 points a month (calyver_harem_authority_effects.txt). With one of the two seats empty the other holds it
 # all, and the share waits for whoever fills it.
 #
-# Root = the ruler where standing and the favorites are reckoned; what is held is read from variables, from any scope.
+# Scope: the ruler. None of it reads root but the contested seat (hp_auth_seat_contest_floor).
 # var:hp_auth_head_char and var:hp_auth_keeper_char are the Head and the Keeper as last seen
 # (calyver_harem_authority_sync_effect). Not in a Four Consorts court, which keeps its own hierarchy.
 
@@ -18,6 +18,7 @@ hp_auth_favorites_cap = 15
 
 # The slices before the cap: all, and those lent to each side
 hp_auth_favorites_raw = {
+	save_temporary_scope_as = hp_auth_liege
 	value = 0
 	every_consort = {
 		limit = { calyver_harem_authority_favorite_trigger = yes }
@@ -31,6 +32,7 @@ hp_auth_favorites_raw = {
 	}
 }
 hp_auth_favorites_raw_head = {
+	save_temporary_scope_as = hp_auth_liege
 	value = 0
 	every_consort = {
 		limit = {
@@ -47,6 +49,7 @@ hp_auth_favorites_raw_head = {
 	}
 }
 hp_auth_favorites_raw_keeper = {
+	save_temporary_scope_as = hp_auth_liege
 	value = 0
 	every_consort = {
 		limit = {
@@ -128,11 +131,12 @@ hp_auth_point = {
 ### The Head of the Harem's standing ###
 # Kin of the ruler, and not a consort: their favor and children are reckoned otherwise
 hp_auth_head_is_kin = {
+	save_temporary_scope_as = hp_auth_liege
 	value = 0
 	if = {
 		limit = {
 			exists = var:hp_auth_head_char
-			var:hp_auth_head_char = { NOT = { is_consort_of = root } }
+			var:hp_auth_head_char = { NOT = { is_consort_of = scope:hp_auth_liege } }
 		}
 		value = 1
 	}
@@ -140,6 +144,7 @@ hp_auth_head_is_kin = {
 # Their place in the family: a mother or grandmother 25, a spouse of the overlord's family 22, the primary spouse 20, an
 # aunt or a sister 16, any other 12
 hp_auth_head_seat = {
+	save_temporary_scope_as = hp_auth_liege
 	value = 0
 	if = {
 		limit = { exists = var:hp_auth_head_char }
@@ -148,8 +153,8 @@ hp_auth_head_seat = {
 			limit = {
 				var:hp_auth_head_char = {
 					OR = {
-						is_parent_of = root
-						is_grandparent_of = root
+						is_parent_of = scope:hp_auth_liege
+						is_grandparent_of = scope:hp_auth_liege
 					}
 				}
 			}
@@ -157,17 +162,17 @@ hp_auth_head_seat = {
 		}
 		else_if = {
 			limit = {
-				var:hp_auth_head_char = { is_spouse_of = root }
-				root.top_liege ?= { this != root }
+				var:hp_auth_head_char = { is_spouse_of = scope:hp_auth_liege }
+				scope:hp_auth_liege.top_liege ?= { this != scope:hp_auth_liege }
 				var:hp_auth_head_char = {
-					any_close_family_member = { this = root.top_liege }
+					any_close_family_member = { this = scope:hp_auth_liege.top_liege }
 				}
 			}
 			value = 22
 		}
 		else_if = {
 			limit = {
-				root.primary_spouse ?= { this = root.var:hp_auth_head_char }
+				scope:hp_auth_liege.primary_spouse ?= { this = scope:hp_auth_liege.var:hp_auth_head_char }
 			}
 			value = 20
 		}
@@ -175,8 +180,8 @@ hp_auth_head_seat = {
 			limit = {
 				var:hp_auth_head_char = {
 					OR = {
-						is_uncle_or_aunt_of = root
-						is_sibling_of = root
+						is_uncle_or_aunt_of = scope:hp_auth_liege
+						is_sibling_of = scope:hp_auth_liege
 					}
 				}
 			}
@@ -186,12 +191,13 @@ hp_auth_head_seat = {
 }
 # A consort's favor (25 at its cap, 964); for kin, and a consort without any, the ruler's opinion of them (25 at 100, none at -100)
 hp_auth_head_favor = {
+	save_temporary_scope_as = hp_auth_liege
 	value = 0
 	if = {
 		limit = {
 			exists = var:hp_auth_head_char
 			var:hp_auth_head_char = {
-				is_consort_of = root
+				is_consort_of = scope:hp_auth_liege
 				has_variable = favor
 			}
 		}
@@ -200,7 +206,7 @@ hp_auth_head_favor = {
 	}
 	else_if = {
 		limit = { exists = var:hp_auth_head_char }
-		value = "var:hp_auth_head_char.reverse_opinion(root)"
+		value = "var:hp_auth_head_char.reverse_opinion(scope:hp_auth_liege)"
 		add = 100
 		divide = 8
 	}
@@ -210,17 +216,18 @@ hp_auth_head_favor = {
 # A consort's children by the ruler, 4 each and up to 16, and 9 for the mother of the heir. For kin, their years (a point
 # for every three past twenty, up to 15) and their dynasty's renown (a point a level, up to 10)
 hp_auth_head_children = {
+	save_temporary_scope_as = hp_auth_liege
 	value = 0
 	if = {
 		limit = {
 			exists = var:hp_auth_head_char
-			var:hp_auth_head_char = { is_consort_of = root }
+			var:hp_auth_head_char = { is_consort_of = scope:hp_auth_liege }
 		}
 		add = {
 			value = 0
 			var:hp_auth_head_char = {
 				every_child = {
-					limit = { is_child_of = root }
+					limit = { is_child_of = scope:hp_auth_liege }
 					add = 4
 				}
 			}
@@ -228,7 +235,7 @@ hp_auth_head_children = {
 		}
 		if = {
 			limit = {
-				root.player_heir ?= { is_child_of = root.var:hp_auth_head_char }
+				scope:hp_auth_liege.player_heir ?= { is_child_of = scope:hp_auth_liege.var:hp_auth_head_char }
 			}
 			add = 9
 		}
@@ -299,10 +306,11 @@ hp_auth_keeper_office = {
 	}
 }
 hp_auth_keeper_opinion = {
+	save_temporary_scope_as = hp_auth_liege
 	value = 0
 	if = {
 		limit = { exists = var:hp_auth_keeper_char }
-		value = "var:hp_auth_keeper_char.reverse_opinion(root)"
+		value = "var:hp_auth_keeper_char.reverse_opinion(scope:hp_auth_liege)"
 		add = 100
 		divide = 8
 		min = 0
@@ -527,6 +535,19 @@ hp_auth_state = {
 		limit = { hp_auth_gap <= hp_auth_ascendancy_gap_negative }
 		value = -1
 	}
+}
+
+# Where the balance lies on the bar, and what is right of it (the bar's marker)
+hp_auth_bar_balance = {
+	value = hp_auth_head_target
+	multiply = 10
+	round = yes
+	min = 1
+}
+hp_auth_bar_balance_rest = {
+	value = 1000
+	subtract = hp_auth_bar_balance
+	min = 1
 }
 
 ### The Harem window's bar: each part in tenths of a point (the bar's segments stretch by these) ###

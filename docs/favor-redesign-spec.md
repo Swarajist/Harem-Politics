@@ -1074,7 +1074,7 @@ After a design review. Principle: the game never forces the player to work the s
   requirement (hp_recruit_source_trigger). They come from anywhere in diplomatic range (three
   in four picked across all of it, the rest from the realm or beside it), and are never Muslims: they keep the faith of their land
   (hp_after_jarya_creation_effect no longer converts them), and may convert once taken in. Other rulers' own can share their faith.
-- **On portraits**, under a consort's favor: her neglect conditions; a child's care level; the standing of the household's kin
+- **On portraits:** a consort's favor, and nothing of their condition; a child's care level; the standing of the household's kin
   (gui/shared/00_hp_portrait_favor.gui).
 - **The harem's offices** (Head of the Harem, Harem Keeper) are left out of the court tab, and are seen to in the Harem
   window alone: click the empty seat to appoint a Keeper, hover over the Keeper to replace or dismiss them. The Head's office
@@ -1135,12 +1135,13 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   (kin: age and dynasty's renown), diplomacy and intrigue. Keeper: aptitude, the ruler's opinion, years of service, household spending.
 - **The balance** is the two standings' proportion, and the ruler's part; the share moves toward it by up to 2 points a month,
   never leaving a side less than 5.
-- **Support** (`hp_auth_support`): the buttons at the ends of the bar switch it on and off. 15 toward that side, -1 prestige a month,
+- **Support** (`hp_auth_support`): the buttons at the ends of the bar switch it on and off. 15 for that side, at once and in the balance (back
+  when it ends), -1 prestige a month,
   opinion +10 of the one and -10 of the other, for as long as it is on. No cooldown.
 - **Rulings** (`hp_auth_rulings`): 8 (5 if left to them) moves at once, and the balance as far. Fades by 8 in five years, 20 at most
   either way. Quarrels: 5% a month, 10% if contested or the Head is away, 10 more for rivals, a fifth for friends.
 - **As before:** 50 can't be married off, 75 can't be dismissed and takes a child heir's regency.
-- **Bar:** gold for the Head, slate blue for the Keeper, plum for the favorites, and no text on it.
+- **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, plum for the favorites, and no text on it.
 - **Ideas not built:** who leads shapes the harem; the favorites as a third party; steadier kin and livelier consort Heads; the patron's
   boost by authority; dismissing a Keeper of 75 at a price.
 

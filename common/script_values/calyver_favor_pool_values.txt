@@ -1096,7 +1096,7 @@ hp_spl_fall_rate = -10
 # Root = a ruler. This month's change: toward the Baseline, stopping at it. It does not fall in an heir's first six months
 # (var:hp_spl_grace, hp_favor_player_change_effect)
 hp_spl_monthly_change = {
-	value = calyver_harem_splendor_baseline
+	value = hp_splendor_baseline_kept
 	subtract = calyver_harem_splendor_value
 	max = hp_spl_rise_rate
 	min = hp_spl_fall_rate
@@ -1105,13 +1105,24 @@ hp_spl_monthly_change = {
 		min = 0
 	}
 }
+# Root = a ruler. The Baseline as last measured (calyver_harem_splendor_measure_effect: monthly, and whenever the Harem window
+# refreshes). The windows and tooltips read this one: the Baseline itself goes through the whole harem each time
+hp_splendor_baseline_kept = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_harem_splendor_base }
+		value = var:hp_harem_splendor_base
+	}
+	else = { value = calyver_harem_splendor_baseline }
+}
 # Root = a ruler. Splendor as it stands (the Baseline, until it has been measured once)
 calyver_harem_splendor_value = {
-	value = calyver_harem_splendor_baseline
+	value = 0
 	if = {
 		limit = { has_variable = hp_harem_splendor }
 		value = var:hp_harem_splendor
 	}
+	else = { value = calyver_harem_splendor_baseline }
 }
 # Root = a ruler. The Splendor their rank and realm lead people to expect: by rank (count 100, duke 250, king 450,
 # emperor 700, hegemon 1000) and 2 for each county of the realm

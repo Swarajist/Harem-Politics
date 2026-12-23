@@ -9,52 +9,52 @@ calyver_harem_authority_active_trigger = {
 	can_have_four_consorts_trigger = no
 }
 
-# Root = the ruler, this = a consort. A Beloved or Favored consort of the harem, other than the Head of the Harem.
+# scope:hp_auth_liege = the ruler, this = a consort. A Beloved or Favored consort of the harem, other than the Head of the Harem.
 calyver_harem_authority_favorite_trigger = {
-	is_active_harem_member_trigger = { LIEGE = root }
+	is_active_harem_member_trigger = { LIEGE = scope:hp_auth_liege }
 	has_variable = favor
 	var:favor >= favorite_consort_lower_limit
 	trigger_if = {
-		limit = { exists = root.var:hp_auth_head_char }
-		this != root.var:hp_auth_head_char
+		limit = { exists = scope:hp_auth_liege.var:hp_auth_head_char }
+		this != scope:hp_auth_liege.var:hp_auth_head_char
 	}
 }
 
-# Root = the ruler, this = a favorite. She lends her slice to the Head: the Head's friend, or the Keeper's rival, and
+# scope:hp_auth_liege = the ruler, this = a favorite. She lends her slice to the Head: the Head's friend, or the Keeper's rival, and
 # not the other way as well (mixed ties leave her to herself).
 calyver_harem_authority_leans_head_trigger = {
-	exists = root.var:hp_auth_head_char
+	exists = scope:hp_auth_liege.var:hp_auth_head_char
 	OR = {
-		has_relation_friend = root.var:hp_auth_head_char
+		has_relation_friend = scope:hp_auth_liege.var:hp_auth_head_char
 		AND = {
-			exists = root.var:hp_auth_keeper_char
-			has_relation_rival = root.var:hp_auth_keeper_char
+			exists = scope:hp_auth_liege.var:hp_auth_keeper_char
+			has_relation_rival = scope:hp_auth_liege.var:hp_auth_keeper_char
 		}
 	}
 	NOR = {
-		has_relation_rival = root.var:hp_auth_head_char
+		has_relation_rival = scope:hp_auth_liege.var:hp_auth_head_char
 		AND = {
-			exists = root.var:hp_auth_keeper_char
-			has_relation_friend = root.var:hp_auth_keeper_char
+			exists = scope:hp_auth_liege.var:hp_auth_keeper_char
+			has_relation_friend = scope:hp_auth_liege.var:hp_auth_keeper_char
 		}
 	}
 }
 
-# Root = the ruler, this = a favorite. She lends her slice to the Keeper: the Keeper's friend, or the Head's rival.
+# scope:hp_auth_liege = the ruler, this = a favorite. She lends her slice to the Keeper: the Keeper's friend, or the Head's rival.
 calyver_harem_authority_leans_keeper_trigger = {
-	exists = root.var:hp_auth_keeper_char
+	exists = scope:hp_auth_liege.var:hp_auth_keeper_char
 	OR = {
-		has_relation_friend = root.var:hp_auth_keeper_char
+		has_relation_friend = scope:hp_auth_liege.var:hp_auth_keeper_char
 		AND = {
-			exists = root.var:hp_auth_head_char
-			has_relation_rival = root.var:hp_auth_head_char
+			exists = scope:hp_auth_liege.var:hp_auth_head_char
+			has_relation_rival = scope:hp_auth_liege.var:hp_auth_head_char
 		}
 	}
 	NOR = {
-		has_relation_rival = root.var:hp_auth_keeper_char
+		has_relation_rival = scope:hp_auth_liege.var:hp_auth_keeper_char
 		AND = {
-			exists = root.var:hp_auth_head_char
-			has_relation_friend = root.var:hp_auth_head_char
+			exists = scope:hp_auth_liege.var:hp_auth_head_char
+			has_relation_friend = scope:hp_auth_liege.var:hp_auth_head_char
 		}
 	}
 }

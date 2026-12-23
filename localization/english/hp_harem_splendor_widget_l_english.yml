@@ -6,10 +6,10 @@
  HP_SPLENDOR_WIDGET_EFFECTS: "#S Against what is expected:#!\n$EFFECT_LIST_BULLET$ Monthly @prestige_icon! [prestige|E]: [Multiply_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)0.2' )|+=1]\n$EFFECT_LIST_BULLET$ [court_grandeur|E] baseline: [Multiply_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_level_difference'), '(CFixedPoint)2' )|+=0]"
  HP_SPLENDOR_WIDGET_EFFECTS_NONE: "#S Against what is expected:#!\nNothing gained or lost"
 
- HP_SPLENDOR_WIDGET_BASELINE: "@hp_splendor_icon! Baseline Splendor: #underline [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline')|0]#!"
+ HP_SPLENDOR_WIDGET_BASELINE: "@hp_splendor_icon! Baseline Splendor: #underline [GetPlayer.MakeScope.ScriptValue('hp_splendor_baseline_kept')|0]#!"
 
- HP_SPL_BD_TITLE: "Baseline Splendor: [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline')|0]"
- HP_SPL_BD_DRIFT: "[SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline') ), 'HP_SPL_BD_RISING', SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline') ), 'HP_SPL_BD_FALLING', 'HP_SPL_BD_HOLDING' ) )]"
+ HP_SPL_BD_TITLE: "Baseline Splendor: [GetPlayer.MakeScope.ScriptValue('hp_splendor_baseline_kept')|0]"
+ HP_SPL_BD_DRIFT: "[SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('hp_splendor_baseline_kept') ), 'HP_SPL_BD_RISING', SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('hp_splendor_baseline_kept') ), 'HP_SPL_BD_FALLING', 'HP_SPL_BD_HOLDING' ) )]"
  HP_SPL_BD_RISING: "Splendor [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|0] rises toward it by [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+=0] a month"
  HP_SPL_BD_FALLING: "Splendor [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|0] falls toward it by [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+=0] a month"
  HP_SPL_BD_HOLDING: "Splendor holds at it"
@@ -34,7 +34,7 @@
  HP_SPLENDOR_TRACK_EXPECTED: "\n\n#weak The level expected of your rank and realm#!"
  HP_SPLENDOR_TRACK_NOT_EXPECTED: ""
 
- HP_SPLENDOR_BAR_TT: "#T Splendor [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|V0]#!\nBaseline: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline')|0]#! [SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline') ), 'HP_SPLENDOR_BAR_TT_RISING', SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_baseline') ), 'HP_SPLENDOR_BAR_TT_FALLING', 'HP_SPLENDOR_BAR_TT_HOLDING' ) )]\nExpected of your rank and realm: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0]#!"
+ HP_SPLENDOR_BAR_TT: "#T Splendor [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value')|V0]#!\nBaseline: #V [GetPlayer.MakeScope.ScriptValue('hp_splendor_baseline_kept')|0]#! [SelectLocalization( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('hp_splendor_baseline_kept') ), 'HP_SPLENDOR_BAR_TT_RISING', SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_value'), GetPlayer.MakeScope.ScriptValue('hp_splendor_baseline_kept') ), 'HP_SPLENDOR_BAR_TT_FALLING', 'HP_SPLENDOR_BAR_TT_HOLDING' ) )]\nExpected of your rank and realm: #V [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0]#!"
  HP_SPLENDOR_BAR_TT_RISING: "#weak (rising [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+=0] a month)#!"
  HP_SPLENDOR_BAR_TT_FALLING: "#weak (falling [GetPlayer.MakeScope.ScriptValue('hp_spl_monthly_change')|+=0] a month)#!"
  HP_SPLENDOR_BAR_TT_HOLDING: "#weak (reached)#!"

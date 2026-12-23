@@ -167,6 +167,17 @@ window = {
 						tooltip = "HP_AUTH_BACK_HEAD_TT"
 						using = tooltip_ne
 
+						# Lit while supported
+						icon = {
+							visible = "[GetScriptedGui('hp_harem_supports_head').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							parentanchor = center
+							size = { 24 24 }
+							texture = "gfx/interface/progressbars/hp_authority_head.dds"
+							spriteType = Corneredstretched
+							spriteborder = { 6 6 }
+							alwaystransparent = yes
+						}
+
 						button_promote = {
 							parentanchor = center
 							size = { 20 20 }
@@ -276,6 +287,32 @@ window = {
 							}
 						}
 
+						# Where the balance lies, toward which the shares move
+						hbox = {
+							visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+							size = { 100% 100% }
+							alwaystransparent = yes
+
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_balance') )]"
+								size = { 0 20 }
+								alwaystransparent = yes
+							}
+							icon = {
+								size = { 3 20 }
+								texture = "gfx/interface/colors/white.dds"
+								color = { 1 1 1 0.9 }
+								alwaystransparent = yes
+							}
+							widget = {
+								layoutpolicy_horizontal = expanding
+								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_balance_rest') )]"
+								size = { 0 20 }
+								alwaystransparent = yes
+							}
+						}
+
 						# The middle of the bar
 						icon = {
 							parentanchor = center
@@ -310,6 +347,17 @@ window = {
 						onclick = "[GetScriptedGui('hp_harem_back_keeper').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_AUTH_BACK_KEEPER_TT"
 						using = tooltip_ne
+
+						# Lit while supported
+						icon = {
+							visible = "[GetScriptedGui('hp_harem_supports_keeper').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							parentanchor = center
+							size = { 24 24 }
+							texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
+							spriteType = Corneredstretched
+							spriteborder = { 6 6 }
+							alwaystransparent = yes
+						}
 
 						button_promote = {
 							parentanchor = center

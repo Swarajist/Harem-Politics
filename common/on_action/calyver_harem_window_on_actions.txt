@@ -66,6 +66,16 @@ calyver_harem_window_refresh_both_spouses = {
 	}
 }
 
+# Root = a ruler with the Harem window open (calyver_refresh_open_harem_window_effect)
+calyver_harem_window_update = {
+	effect = {
+		if = {
+			limit = { has_variable = show_harem_window }
+			calyver_update_harem_list_effect = yes
+		}
+	}
+}
+
 calyver_harem_window_refresh_root = {
 	effect = {
 		calyver_refresh_open_harem_window_effect = yes
@@ -208,14 +218,22 @@ calyver_harem_window_refresh_around_root = {
 # Root and scope:spouse, divorcing: each is marked for a day, so an open window drops them at once, even paused
 calyver_harem_window_divorced = {
 	effect = {
-		add_character_flag = {
-			flag = hp_harem_divorced
-			days = 1
-		}
-		scope:spouse ?= {
+		if = {
+			limit = { is_alive = yes }
 			add_character_flag = {
 				flag = hp_harem_divorced
 				days = 1
+			}
+		}
+		if = {
+			limit = {
+				scope:spouse ?= { is_alive = yes }
+			}
+			scope:spouse = {
+				add_character_flag = {
+					flag = hp_harem_divorced
+					days = 1
+				}
 			}
 		}
 	}

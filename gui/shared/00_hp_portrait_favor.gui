@@ -1,5 +1,5 @@
-﻿# Harem Politics: a consort's favor tier on her portrait, beside the Guelph/Ghibelline icons; with it her condition, if she is
-# neglected, and how the household keeps its children (care) and its grown kin (standing), as in the Harem window.
+﻿# Harem Politics: a consort's favor tier on her portrait, beside the Guelph/Ghibelline icons; or, for those who are not consorts,
+# how the household keeps its children (care) and its grown kin (standing), as in the Harem window.
 # Redefines vanilla 1.21.1's container_guelph_ghibelline_group_icons (gui/shared/portraits.gui). The first loaded
 # definition of a type wins, and this file sorts before portraits.gui in the same folder.
 # Vanilla's container is kept verbatim inside a vertical flowcontainer, with the favor icon below it, so the two
@@ -121,28 +121,10 @@ types hp_portrait_favor_types
 			}
 		}
 
-		# HP: a consort's neglect conditions (hp_neglect_modifiers.txt), Hardship's mark for one or two, Harsh's for more
-		container = {
-			name = "hp_portrait_neglect_icon"
-			visible = "[Character.MakeScope.Var('favor').IsSet]"
-			ignoreinvisible = yes
-
-			icon = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_neglect_condition_count'), '(CFixedPoint)0' )]"
-				size = { 20 20 }
-
-				texture = "gfx/interface/icons/hp_care_levels.dds"
-				framesize = { 64 64 }
-				frame = "[Select_int32( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_neglect_condition_count'), '(CFixedPoint)2' ), '(int32)1', '(int32)2' )]"
-
-				tooltip = "HP_NEGLECT_TT"
-			}
-		}
-
 		# HP: a child's care level, set on each birthday; the tooltip has what drives it, and their conditions
 		icon = {
 			name = "hp_portrait_care_icon"
-			visible = "[And( And( Not( Character.IsAdult ), Not( Character.MakeScope.Var('hp_kept').IsSet ) ), Character.MakeScope.Var('hp_care_level').IsSet )]"
+			visible = "[And( And( Not( Character.IsAdult ), Not( Or( Character.MakeScope.Var('hp_kept').IsSet, Character.MakeScope.Var('favor').IsSet ) ) ), Character.MakeScope.Var('hp_care_level').IsSet )]"
 			size = { 20 20 }
 
 			texture = "gfx/interface/icons/hp_care_levels.dds"
@@ -155,7 +137,7 @@ types hp_portrait_favor_types
 		# HP: how the household keeps its grown kin, and the children no one in the harem claims for
 		container = {
 			name = "hp_portrait_kept_icon"
-			visible = "[Character.MakeScope.Var('hp_kept').IsSet]"
+			visible = "[And( Character.MakeScope.Var('hp_kept').IsSet, Not( Character.MakeScope.Var('favor').IsSet ) )]"
 			ignoreinvisible = yes
 
 			icon = {

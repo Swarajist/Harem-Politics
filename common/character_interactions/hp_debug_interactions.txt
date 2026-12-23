@@ -137,10 +137,8 @@ hp_debug_household_interaction = {
 		localization = hp_debug_household_condition
 		is_shown = {
 			scope:recipient = {
-				OR = {
-					has_variable = favor
-					is_adult = no
-				}
+				is_adult = no
+				NOT = { has_variable = favor }
 			}
 		}
 	}
@@ -149,10 +147,8 @@ hp_debug_household_interaction = {
 		localization = hp_debug_household_clear
 		is_shown = {
 			scope:recipient = {
-				OR = {
-					has_variable = favor
-					is_adult = no
-				}
+				is_adult = no
+				NOT = { has_variable = favor }
 			}
 		}
 	}
@@ -170,11 +166,7 @@ hp_debug_household_interaction = {
 				}
 				else_if = {
 					limit = { scope:hp_clear = yes }
-					if = {
-						limit = { has_variable = favor }
-						hp_neglect_clear_effect = yes
-					}
-					else = { hp_child_conditions_clear_all_effect = yes }
+					hp_child_conditions_clear_all_effect = yes
 				}
 				else = {
 					save_scope_value_as = {

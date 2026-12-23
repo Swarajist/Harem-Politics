@@ -586,7 +586,6 @@ widget = {
 					blockoverride "maintab_button"
 					{
 						texture = "gfx/interface/icons/hud_maintab/hp_maintab_harem.dds"
-						down = yes
 						onclick = "[CloseGameView( 'factions_window' )]"
 						onclick = "[CloseGameView( 'court_window' )]"
 						onclick = "[GetScriptedGui( 'hp_close_harem_window' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"

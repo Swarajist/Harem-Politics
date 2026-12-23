@@ -10913,7 +10913,6 @@ harem_events.2109 = {
 					progress_towards_friend_effect = {
 						REASON = friend_bonding_at_court
 						CHARACTER = scope:matriarch
-						TARGET_CHARACTER_2 = root
 						OPINION = default_friend_opinion
 					}
 				}
@@ -11269,7 +11268,6 @@ harem_events.2110 = {
 					progress_towards_friend_effect = {
 						REASON = friend_bonding_at_court
 						CHARACTER = scope:matriarch
-						TARGET_CHARACTER_2 = root
 						OPINION = default_friend_opinion
 					}
 				}

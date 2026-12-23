@@ -274,7 +274,7 @@ calyver_on_concubinage_standing_effect = {
 		}
 	}
 	scope:concubine = { save_scope_as = hp_kin_partner }
-	calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = yes MODE = concubinage }
+	calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = yes }
 	scope:concubine = {
 		if = {
 			limit = { has_trait = hp_concubine_elevated }
@@ -308,9 +308,9 @@ calyver_on_marriage_standing_effect = {
 	# Consanguinity and Concubine Mothers: whichever partner married a parent's partner or another keeper's Elevated concubine pays
 	save_scope_as = hp_kin_partner_major
 	scope:spouse = { save_scope_as = hp_kin_partner }
-	calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = no MODE = marriage }
+	calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = no }
 	scope:hp_kin_partner_major = { save_scope_as = hp_kin_partner }
-	scope:spouse = { calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = no MODE = marriage } }
+	scope:spouse = { calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = no } }
 	if = {
 		limit = { is_concubine = no }
 		calyver_end_concubinage_traits_effect = yes
@@ -516,7 +516,7 @@ calyver_event_make_concubine_effect = {
 # Root = who has just married or taken scope:hp_kin_partner as a concubine. Where root's rite bars another keeper's
 # Elevated concubine (Elevated Mothers), or a lineal or vertical affinity relation (Affinity), taking one costs piety
 # experience: the Cynical or Lustful who may, and anyone who got there by a route that skips the bans (a liege marrying
-# a courtier). Charged once, even when both rules apply. $MODE$ = marriage or concubinage.
+# a courtier). Charged once, even when both rules apply.
 # Under concubinage root is already the keeper, so an Elevated concubine counts unless root kept her before.
 calyver_kin_partner_devotion_charge_effect = {
 	save_temporary_scope_as = hp_kin_partner_taker

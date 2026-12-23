@@ -429,6 +429,7 @@ calyver_household_monthly_effect = {
 calyver_harem_splendor_drift_effect = {
 	calyver_harem_splendor_init_effect = yes
 	hp_spl_legacy_list_effect = yes
+	calyver_harem_splendor_measure_effect = yes
 	change_variable = {
 		name = hp_harem_splendor
 		add = hp_spl_monthly_change
@@ -442,6 +443,13 @@ calyver_harem_splendor_drift_effect = {
 	}
 }
 
+# Scope: a player ruler, after hp_spl_legacy_list_effect. Keeps the Baseline for whatever shows it (hp_splendor_baseline_kept)
+calyver_harem_splendor_measure_effect = {
+	set_variable = {
+		name = hp_harem_splendor_base
+		value = calyver_harem_splendor_baseline
+	}
+}
 # Root = a player ruler. A harem measured for the first time (or under the old 0-100 meter) starts at its Baseline,
 # its legacy's kin gathered first (the Baseline reads them: hp_spl_legacy_term)
 calyver_harem_splendor_init_effect = {
@@ -511,6 +519,11 @@ hp_spl_legacy_list_effect = {
 		order_by = hp_spl_member_points
 		max = 200
 		check_range_bounds = no
+		# Kept for the list, which would reckon it for every row all the time
+		set_variable = {
+			name = hp_spl_points
+			value = hp_spl_member_points
+		}
 		scope:hp_spl_ruler = {
 			add_to_variable_list = {
 				name = hp_spl_members

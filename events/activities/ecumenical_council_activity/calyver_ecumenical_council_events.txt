@@ -224,15 +224,15 @@ scripted_effect calyver_ec_save_polygamy_family_effect = {
 	}
 	else_if = {
 		limit = { has_game_rule = hp_spouse_cap_999 }
-		doctrine:$FAMILY$_100 = { save_scope_as = $FAMILY$ }
+		doctrine:$FAMILY$_999 = { save_scope_as = $FAMILY$ }
 	}
 	else_if = {
 		limit = { has_game_rule = hp_spouse_cap_500 }
-		doctrine:$FAMILY$_50 = { save_scope_as = $FAMILY$ }
+		doctrine:$FAMILY$_500 = { save_scope_as = $FAMILY$ }
 	}
 	else_if = {
 		limit = { has_game_rule = hp_spouse_cap_250 }
-		doctrine:$FAMILY$_25 = { save_scope_as = $FAMILY$ }
+		doctrine:$FAMILY$_250 = { save_scope_as = $FAMILY$ }
 	}
 	else = {
 		doctrine:$FAMILY$ = { save_scope_as = $FAMILY$ }
@@ -253,9 +253,9 @@ scripted_effect calyver_ec_save_polygamy_family_effect = {
 scripted_trigger calyver_ec_topic_is_polygamy_family_trigger = {
 	OR = {
 		scope:ec_debate_topic_3 = doctrine:$FAMILY$
-		scope:ec_debate_topic_3 = doctrine:$FAMILY$_25
-		scope:ec_debate_topic_3 = doctrine:$FAMILY$_50
-		scope:ec_debate_topic_3 = doctrine:$FAMILY$_100
+		scope:ec_debate_topic_3 = doctrine:$FAMILY$_250
+		scope:ec_debate_topic_3 = doctrine:$FAMILY$_500
+		scope:ec_debate_topic_3 = doctrine:$FAMILY$_999
 		scope:ec_debate_topic_3 = doctrine:$FAMILY$_islam
 	}
 }

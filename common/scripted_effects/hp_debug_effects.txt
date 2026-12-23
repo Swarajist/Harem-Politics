@@ -135,14 +135,10 @@ hp_debug_child_care_effect = {
 	}
 }
 
-# Scope: a consort or a child. One more condition: a consort's from neglect, a child's of the kind their care level brings (none at
+# Scope: a child. One more condition, of the kind their care level brings (none at
 # Ordinary: they take one of Hardship's)
 hp_debug_condition_effect = {
 	if = {
-		limit = { has_variable = favor }
-		hp_neglect_add_condition_effect = yes
-	}
-	else_if = {
 		limit = {
 			has_variable = hp_care_level
 			NOT = { var:hp_care_level = hp_care_level_ordinary }
