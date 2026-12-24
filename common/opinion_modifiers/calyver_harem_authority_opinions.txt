@@ -59,8 +59,87 @@ hp_auth_overbearing_opinion = {
 	stacking = no
 }
 
-# One of the harem, of the Head or the Keeper, whose task has done them a good turn or a bad one (hp_task_wins_over_effect,
-# hp_task_turns_away_effect)
+# One of the harem, of the Head or the Keeper, for what a task of theirs has done: one for each reason (WHY in
+# hp_task_wins_over_effect and hp_task_turns_away_effect), all alike
+hp_task_lesson_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_evening_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_safe_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_quarrel_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_friend_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_care_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_child_care_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_rival_lesson_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_evening_lost_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_watched_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_secret_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_child_strict_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+hp_task_newcomer_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+# The same without a reason, in saves from before 2026-12-24
 hp_task_won_over_opinion = {
 	opinion = 20
 	decaying = yes

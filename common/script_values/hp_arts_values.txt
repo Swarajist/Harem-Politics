@@ -8,6 +8,12 @@ hp_art_favor_2 = 45
 hp_art_favor_2_taste = 80
 hp_art_favor_3 = 80
 hp_art_favor_3_taste = 130
+# Practice from which this much more makes a Beginner Accomplished (hp_art_practice_gain_effect)
+hp_art_reach_10 = 90
+hp_art_reach_15 = 85
+hp_art_reach_20 = 80
+hp_art_reach_25 = 75
+hp_art_reach_50 = 50
 # The practice a Forgotten consort loses in a month (hp_art_rust_effect)
 hp_art_rust = 4
 # What talent each step asks for, of 100

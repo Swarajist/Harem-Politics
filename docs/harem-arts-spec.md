@@ -62,7 +62,7 @@ The circle from Reputation back to new arts can't run away: an art has one Renow
 
 ## 3. From Graces to Renowned
 
-- **Graces first.** Within 3 to 12 months of learning Harem Graces, a consort takes up an art.
+- **Graces first.** Within 3 to 12 months of learning Harem Graces, a consort takes up an art, or sooner if the Head teaches her.
 - **Two exceptions:** she arrived with an art, or she taught herself (needs talent 40; half speed until she has Graces).
 - **No one is Renowned without Graces.** A consort who heads the harem counts as having them.
 
@@ -73,7 +73,7 @@ The circle from Reputation back to new arts can't run away: an art has one Renow
 | Renowned | Practice 100, talent 60, Graces, and a proving | +3 | +80 | +130 |
 
 An art to the ruler's taste counts for as much as the next step. **Texts never give these numbers.** They use the words of the
-mod's favor tooltips: small (20), noticeable (45), significant (80), great (130). Practice is "some", "good" or "great progress".
+mod's favor tooltips: small (20), noticeable (45), significant (80), great (130). Practice is given in percent.
 
 ### One modifier
 
@@ -336,7 +336,7 @@ Each of the nine tasks does one thing for the arts, on top of what it does now.
 
 | Task | What it does for the arts |
 |---|---|
-| Cultivate Graces (Head) | Once everyone has Graces, the lesson that now gives +1 diplomacy or learning goes to a consort's art: +25 practice, and +1 in the art's own skill up to the same limit. If the Head is Accomplished in that art, +50 practice |
+| Cultivate Graces (Head) | **Built.** Every lesson goes to one consort, and takes her on from where she is: Harem Graces, then an art to take up, then practice in it. Nobody waits for the others. Those without Graces come up twice as often. A lesson in the art is +25 practice, and +1 in its skill up to the same limit; +50 if the Head is Accomplished in it |
 | Select Palace Beauties (Head) | Newcomers may have an art (section 11) |
 | Run the Palace Workshops (Head) | A Work takes about ten months instead of thirteen |
 | Keep the Peace (Head) | The loser of a contest does not become a rival |

@@ -88,18 +88,20 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 
 | Art | Text |
 |---|---|
-| Music | [consort] was waiting for someone else's music lesson to end, and hummed along. The teacher stopped the lesson and asked her to sing it again. She had heard the song once, and she got all of it right. |
-| Storytelling | Someone asked [consort] about her day at supper. Two hours later half the household was still sitting around her, listening. Nothing much had happened that day. She just tells it well. |
+| Music | While waiting for someone else's music lesson to end, [consort] began humming along. Hearing her, the teacher paused the lesson and asked her to sing the song. Remarkably, she sang it flawlessly after hearing it just once. |
+| Storytelling | When someone at supper asked [consort] about her day, she began to tell them, and two hours later half the household was still sitting around her and listening. Nothing much had happened that day, but she told it so well that nobody wanted to leave. |
 | Courtly Activity | *By activity, see section 8.* |
-| Board Games | [consort] asked [teacher] to teach her a board game. She lost the first match. She has won every one since, and [teacher] doesn't want to play her any more. |
-| Needlework | You tore your sleeve this morning, and [consort] offered to mend it. She was done before your meal was over. You can't find the place where it was torn. |
-| Cooking | The soup was better than usual last night, so you asked the cook about it. He says that [consort] came through the kitchen, tasted it and added something. He would like to know what it was. |
-| Dance | [consort] slipped on a wet step today with a full tray in her hands. She turned, caught her balance and didn't spill anything. The dancing teacher saw it, and has asked to have her for lessons. |
-| Perfumes | [consort] came into the hall and asked who was ill. The physician had told nobody. She says that she could smell the medicine under the incense, and she named most of what was in it. |
-| Verse | There was a poem pinned to the kitchen door this morning, making fun of the cook. By noon everyone was repeating it. The servants say that [consort] wrote it in a few minutes, to cheer up a maid he had shouted at. |
-| Gardens | The old fruit tree by the well was going to be cut down this spring. [consort] asked the gardeners to wait. She pruned it herself and changed the soil around it, and now it is in flower. |
+| Board Games | [consort] asked [teacher] to teach her a board game, and lost the first match. She has won every one since then, and [teacher] no longer wants to play against her. |
+| Needlework | When you tore your sleeve this morning, [consort] offered to mend it and was done before you had finished your meal. The work is so fine that you can no longer find the place where it was torn. |
+| Cooking | Last night's soup was so much better than usual that you asked the cook about it. He admits that [consort] came through the kitchen, tasted it and added something of her own, and he would very much like to know what it was. |
+| Dance | [consort] slipped on a wet step today while carrying a full tray, but she turned, caught her balance and didn't spill a drop. The dancing teacher, who happened to see it, has asked to have her for lessons. |
+| Perfumes | As soon as [consort] came into the hall today, she asked who was ill, although the physician had told nobody. She had smelled the medicine under the incense, and she could even name most of what was in it. |
+| Verse | This morning there was a poem pinned to the kitchen door that made fun of the cook, and by noon everyone was repeating it. The servants say that [consort] wrote it in a few minutes, to cheer up a maid he had shouted at. |
+| Gardens | The old fruit tree by the well was going to be cut down this spring, until [consort] asked the gardeners to wait. She pruned it herself and changed the soil around it, and now it is in full flower. |
 
-> Nobody has ever taught her. She has a gift for [art].
+> She clearly has a gift for [art], and until now nobody had noticed.
+
+If it is the art she is learning already, the scenes in which she tries it for the first time are replaced by her teacher's praise.
 
 - **"Then this is what you should be doing."** *If she practices another art.* She changes, and loses nothing.
 - **"Find her the best teacher you can."** *If it is her art, or she has none.* Costs gold. 50 practice.
@@ -263,11 +265,11 @@ court, sooner with a good Master of Entertainments.
 
 | Art | Text |
 |---|---|
-| Music | [consort] played for the guests tonight. People stopped talking soon after she began, and the servants came in to listen. When she had finished, the guests asked for more. |
-| Dance | [consort] danced for the guests tonight. By the end the musicians were struggling to keep up with her, and people at the back had got up from the table to see better. |
+| Music | When [consort] began to play for the guests tonight, people stopped talking one after another, and even the servants came in to listen. As soon as she had finished, the guests asked for more. |
+| Dance | [consort] danced for the guests tonight. By the end the musicians were struggling to keep up with her, and the people at the back had stood up so that they could see better. |
 | Courtly Activity | *By activity, see section 8.* |
-| Needlework | [consort] has finished a hanging that took her more than a year, and tonight the guests saw it for the first time. They got up to look at it closely. Two of them asked if she would make one for them. |
-| Verse | [consort] read one of her poems to the guests tonight. The captain of your guard, who doesn't care for poetry, asked her to read it again. |
+| Needlework | After more than a year of work, [consort] has finished her hanging, and tonight the guests saw it for the first time. They got up from the table to look at it closely, and two of them asked if she would make one for them. |
+| Verse | [consort] read one of her poems to the guests tonight, and it went so well that even the captain of your guard, who doesn't care for poetry, asked her to read it again. |
 
 > [head] says that nobody else in the harem is as good as she is, and that everyone should know it.
 
@@ -287,11 +289,11 @@ Chambers is going.
 
 | Art | Text |
 |---|---|
-| Storytelling | [consort] offered to tell you a story before bed. You meant to hear only the beginning, but you stayed until it was over. It is almost morning now. |
-| Board Games | You lost three games to [consort] tonight. In the last one she let you have her side halfway through, because it was winning. Then she won with yours. |
-| Cooking | [consort] made your supper herself tonight. It was a plain dish from the place where you grew up. You have had it many times, but it was never this good. |
-| Perfumes | [consort] mixed a scent for you, and you wore it today. Three different people asked you what it was. |
-| Gardens | Your hand has ached every winter for years. [consort] heard about it and made you an ointment. After a week of using it, the pain is gone. |
+| Storytelling | [consort] offered to tell you a story before bed. You only meant to hear the beginning, but you couldn't stop listening until it was over, and by then it was almost morning. |
+| Board Games | You lost three games to [consort] tonight. Halfway through the last one she was so far ahead that she offered to change sides with you, and then she won with yours. |
+| Cooking | [consort] made your supper herself tonight. It was a plain dish from the place where you grew up, and although you have eaten it many times, it has never been this good. |
+| Perfumes | [consort] mixed a scent for you, and you wore it for the first time today. Before the day was over, three different people had asked you what it was. |
+| Gardens | Your hand has ached every winter for years. When [consort] heard about it, she made you an ointment, and after a week of using it the pain is gone. |
 
 > You have known people who did this for a living, and she is better than any of them.
 
@@ -738,29 +740,29 @@ guests" are the household and the families who are visiting.
 
 | Activity | Text |
 |---|---|
-| Riding | One of the new mares has thrown two grooms this week. This morning [consort] got on her and rode around the yard without any trouble. She says she has hardly ridden before. |
-| Falconry | The falconer has been trying for two weeks to get a new bird to come to him. This morning it came to [consort], who had only stopped to look at it. He has asked if she could come back tomorrow. |
-| Polo | One of the players had to stop early today, and [consort] took her place. She had never played before. She scored twice. |
-| Archery | [consort] was watching the others shoot, and they let her try. Her first arrow missed the target. The next four hit the middle. |
-| Ball Games | The maids were playing ball in the courtyard, and [consort] joined in. She kept the ball in the air for so long that they lost count. |
-| Pitch-Pot | [consort] was helping to clear up after a game of pitch-pot. She threw the arrows back into the jar from across the room, and didn't miss once. She says she has never played. |
-| The Swings | [consort] tried the new swing today. She stood up on it, and went higher than any of the others had dared to. |
-| Boating | The boat was caught by the current today, with half the household in it. [consort] took the pole from the boatman and brought it back to the bank. She says that she has only ever seen it done. |
-| Sledging | [consort] went down the long slope today, the one that only the guards use. She had never been on a sledge before. She went straight back up and did it again. |
+| Riding | One of the new mares has thrown two grooms this week, so everyone was surprised this morning when [consort] got into the saddle and rode around the yard without any trouble. She says that she has hardly ever ridden before. |
+| Falconry | For two weeks the falconer has been trying to get a new bird to come to him. This morning it flew straight to [consort], who had only stopped to look at it, and now he is asking whether she could come back tomorrow. |
+| Polo | When one of the players had to stop early today, [consort] offered to take the empty place. Although she had never played before, she scored twice before the match was over. |
+| Archery | [consort] was watching the others shoot this morning when they offered her a turn. Her first arrow missed the target completely, but the next four all hit the middle. |
+| Ball Games | While the maids were playing ball in the courtyard, [consort] asked if she could join in. She kept the ball in the air for so long that they lost count, and in the end they all stopped just to watch her. |
+| Pitch-Pot | After a game of pitch-pot, [consort] was helping to clear up and began throwing the arrows back into the jar from across the room. She didn't miss once, although she says that she has never played. |
+| The Swings | [consort] tried the new swing for the first time today. While the others had stayed sitting down, she stood up on it and went higher than any of them had dared to. |
+| Boating | Half the household was out on the river today when the current caught the boat. [consort] took the pole from the boatman and brought everyone safely back to the bank, although she had only ever seen it done. |
+| Sledging | [consort] had never been on a sledge before, but today she went down the long slope that only the guards use. By the time the others had caught up with her, she was already on her way back up to do it again. |
 
 **A proving** (0201):
 
 | Activity | Text |
 |---|---|
-| Riding | There was a race today, and [consort] won it easily. One of your guards had bet against her, and he has already paid. |
-| Falconry | [consort] flew her falcon for the guests today. It caught a heron on the first flight and came straight back to her hand. Two of the guests asked her how she had trained it. |
-| Polo | [consort]'s side was losing today's match until she took over. They won it in the end. The captain of the other side congratulated her before she spoke to anyone else. |
-| Archery | The guests were invited to shoot against [consort] today, and she beat all of them. Then she moved the target further back and did it again. |
-| Ball Games | [consort] played ball for the guests tonight, with music. She used two balls, and then three, and didn't drop one. By the end the guests were counting out loud. |
-| Pitch-Pot | [consort] played pitch-pot against the guests tonight and beat every one of them. One of them asked for a second round, and lost that too. |
-| The Swings | The swings were put up for the guests today, with a bell hung high up in front of them. Whoever could reach it would win. [consort] was the only one who did. |
-| Boating | There was a boat race today, and [consort] steered one of the boats. Hers was the smallest, and it came in first. |
-| Sledging | The whole court went out to the long slope today. [consort] was faster than everyone else. By the afternoon the guests had stopped racing her and were asking her to show them how it is done. |
+| Riding | [consort] won today's race with plenty of room to spare. One of your guards had bet against her, and he has already had to pay. |
+| Falconry | [consort] flew her falcon for the guests today, and it caught a heron on its first flight before coming straight back to her hand. Two of the guests have since asked her how she trained it. |
+| Polo | [consort]'s side was losing today's match until she took over and led them to victory. When it ended, the captain of the other side came to congratulate her before speaking to anyone else. |
+| Archery | When the guests were invited to shoot against [consort] today, she beat every one of them. Then she had the target moved further back and did it again. |
+| Ball Games | [consort] played ball for the guests tonight while the musicians kept time. She began with two balls, went on with three and didn't drop one, and by the end the guests were counting out loud. |
+| Pitch-Pot | [consort] played pitch-pot against the guests tonight and beat every one of them. One of them insisted on a second round, and lost that as well. |
+| The Swings | The swings were put up for the guests today, with a bell hung high in front of them for anyone who could reach it. Many of them tried, but only [consort] managed to ring it. |
+| Boating | [consort] steered one of the boats in today's race. Although it was the smallest of them all, it came in first. |
+| Sledging | The whole court went out to the long slope today, and nobody was as fast as [consort]. By the afternoon the guests had given up racing her and were asking her to show them how it is done. |
 
 **Her Work** (0401, 0402). The first column is what she offers for the court. She offers the second for you.
 
@@ -1453,7 +1455,6 @@ With the game rule on, if she is Accomplished in the art.
 | When | Title | Text |
 |---|---|---|
 | Takes up an art, no event | A New Art | [consort] has taken up [art]. |
-| Accomplished | Much Improved | [consort] is now Accomplished in [art]. |
 | A lesson | A Lesson in [art] | [teacher] has given [consort] a lesson in [art]. |
 | Leaves the harem or dies while Renowned | No One Renowned | Nobody in your harem is Renowned in [art] any more. |
 | Renowned, but Forgotten | A Forgotten Art | [consort] is Forgotten, and you no longer have the benefit of her [art]. |

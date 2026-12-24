@@ -505,6 +505,31 @@ hp_arts.0003 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					scope:hp_artist = {
+						has_variable = hp_art_step
+						var:hp_art_gift ?= var:hp_art
+						OR = {
+							var:hp_art ?= flag:board_games
+							var:hp_art ?= flag:dance
+							AND = {
+								var:hp_art ?= flag:activity
+								OR = {
+									var:hp_art_activity ?= flag:riding
+									var:hp_art_activity ?= flag:polo
+									var:hp_art_activity ?= flag:archery
+									var:hp_art_activity ?= flag:pitch_pot
+									var:hp_art_activity ?= flag:swings
+									var:hp_art_activity ?= flag:boating
+									var:hp_art_activity ?= flag:sledging
+								}
+							}
+						}
+					}
+				}
+				desc = hp_arts.0003.known
+			}
+			triggered_desc = {
+				trigger = {
 					scope:hp_artist = { var:hp_art_pick_1 ?= flag:music }
 				}
 				desc = hp_arts.0003.music

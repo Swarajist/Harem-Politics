@@ -205,20 +205,19 @@ hp_art_practice_effect = {
 			STEP = 2
 			PROGRESS = 0
 		}
-		save_scope_as = hp_artist
-		scope:hp_arts_liege = {
-			send_interface_message = {
-				type = event_generic_good
-				title = hp_art_accomplished_title
-				desc = hp_art_accomplished_desc
-				left_icon = scope:hp_artist
-			}
-		}
 	}
 }
 # The same in an event's option: 10, 15, 20, 25 or 50, and it says so
 hp_art_practice_gain_effect = {
 	custom_tooltip = hp_art_practice_$AMOUNT$_tt
+	if = {
+		limit = {
+			var:hp_art_step = 1
+			var:hp_art_progress >= hp_art_reach_$AMOUNT$
+			hp_art_talent_own >= hp_art_accomplished_talent
+		}
+		custom_tooltip = hp_art_becomes_accomplished_tt
+	}
 	hidden_effect = {
 		hp_art_practice_effect = { AMOUNT = $AMOUNT$ }
 	}
@@ -310,6 +309,30 @@ hp_art_set_step_effect = {
 	hp_art_show_effect = yes
 }
 
+# Scope: a consort with Harem Graces and no art; scope:hp_arts_liege. The Head has them take one up: at once, or after they have asked the
+# ruler about it, if they are close (hp_arts.0001)
+hp_art_first_lesson_effect = {
+	if = {
+		limit = { hp_art_close_trigger = yes }
+		custom_tooltip = hp_art_will_ask_tt
+		hidden_effect = {
+			set_variable = {
+				name = hp_art_due
+				value = 0
+			}
+		}
+	}
+	else = {
+		hidden_effect = {
+			hp_art_choose_picks_effect = yes
+			hp_art_take_pick_effect = {
+				PICK = 1
+				PROGRESS = 0
+			}
+		}
+		custom_tooltip = hp_art_has_taken_up_tt
+	}
+}
 # Scope: a consort whom a lesson would help (hp_art_lesson_trigger); scope:hp_arts_liege. A lesson of Cultivate Graces: 25 practice,
 # 50 from a Head who is at least Accomplished in the same art, and a point of the art's skill, up to the lessons' own limit
 hp_art_lesson_effect = {

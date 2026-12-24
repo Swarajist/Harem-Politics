@@ -121,6 +121,22 @@ hp_art_learning_trigger = {
 	var:hp_art_step < 3
 	NOT = { has_trait = incapable }
 }
+# Scope: a consort; scope:hp_arts_liege. Cultivate Graces has something to teach them: Harem Graces, then an art to take up, then the
+# art itself. One who already waits to ask the ruler about an art (hp_arts.0001) isn't taught in the meantime
+hp_graces_pupil_trigger = {
+	OR = {
+		hp_has_graces_trigger = no
+		AND = {
+			NOT = { has_variable = hp_art_step }
+			NOT = { has_character_modifier = forgotten_consort_modifier }
+			trigger_if = {
+				limit = { has_variable = hp_art_due }
+				var:hp_art_due > 0
+			}
+		}
+		hp_art_lesson_trigger = yes
+	}
+}
 # Scope: a consort. A lesson would help them
 hp_art_lesson_trigger = {
 	hp_art_learning_trigger = yes
