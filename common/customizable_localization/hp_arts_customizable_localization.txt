@@ -734,3 +734,61 @@ hp_art_step_name = {
 		localization_key = hp_art_name_none
 	}
 }
+
+# What their art does for their favor with this ruler, in words
+hp_art_boost = {
+	type = character
+
+	text = {
+		trigger = {
+			has_variable = hp_art_step
+			var:hp_art_step = 1
+			var:hp_fav_liege ?= { is_alive = yes }
+			hp_art_to_taste_trigger = { LIEGE = var:hp_fav_liege }
+		}
+		localization_key = hp_art_boost_noticeable
+	}
+	text = {
+		trigger = {
+			has_variable = hp_art_step
+			var:hp_art_step = 1
+		}
+		localization_key = hp_art_boost_small
+	}
+	text = {
+		trigger = {
+			has_variable = hp_art_step
+			var:hp_art_step = 2
+			var:hp_fav_liege ?= { is_alive = yes }
+			hp_art_to_taste_trigger = { LIEGE = var:hp_fav_liege }
+		}
+		localization_key = hp_art_boost_significant
+	}
+	text = {
+		trigger = {
+			has_variable = hp_art_step
+			var:hp_art_step = 2
+		}
+		localization_key = hp_art_boost_noticeable
+	}
+	text = {
+		trigger = {
+			has_variable = hp_art_step
+			var:hp_art_step = 3
+			var:hp_fav_liege ?= { is_alive = yes }
+			hp_art_to_taste_trigger = { LIEGE = var:hp_fav_liege }
+		}
+		localization_key = hp_art_boost_great
+	}
+	text = {
+		trigger = {
+			has_variable = hp_art_step
+			var:hp_art_step = 3
+		}
+		localization_key = hp_art_boost_significant
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_name_none
+	}
+}

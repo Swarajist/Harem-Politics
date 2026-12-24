@@ -3,11 +3,11 @@
 # The favor an art brings, flat, for as long as they have it (part of hp_fav_buckets_value, but it doesn't fade), and what it
 # brings if it is to the ruler's taste: one of the two arts of the ruler's own education
 hp_art_favor_1 = 20
-hp_art_favor_1_taste = 30
+hp_art_favor_1_taste = 45
 hp_art_favor_2 = 45
-hp_art_favor_2_taste = 70
+hp_art_favor_2_taste = 80
 hp_art_favor_3 = 80
-hp_art_favor_3_taste = 120
+hp_art_favor_3_taste = 130
 # What talent each step asks for, of 100
 hp_art_accomplished_talent = 40
 hp_art_renowned_talent = 60

@@ -321,11 +321,6 @@ hp_arts.0001 = {
 					PROGRESS = 0
 				}
 			}
-			add_opinion = {
-				target = root
-				modifier = pleased_opinion
-				opinion = 10
-			}
 		}
 	}
 	option = { # The second
@@ -337,11 +332,6 @@ hp_arts.0001 = {
 					PICK = 2
 					PROGRESS = 0
 				}
-			}
-			add_opinion = {
-				target = root
-				modifier = pleased_opinion
-				opinion = 10
 			}
 		}
 	}
@@ -375,17 +365,36 @@ hp_arts.0001 = {
 	option = { # Whichever they like
 		name = hp_arts.0001.d
 		scope:hp_artist = {
-			custom_tooltip = hp_art_takes_up_1_tt
+			custom_tooltip = hp_art_chooses_tt
+			# One of the two, more often the one they are better at. Nobody knows until they say so
 			hidden_effect = {
-				hp_art_take_pick_effect = {
-					PICK = 1
-					PROGRESS = 0
+				random_list = {
+					65 = {
+						hp_art_take_pick_effect = {
+							PICK = 1
+							PROGRESS = 0
+						}
+					}
+					35 = {
+						hp_art_take_pick_effect = {
+							PICK = 2
+							PROGRESS = 0
+						}
+					}
 				}
 			}
 			add_opinion = {
 				target = root
 				modifier = pleased_opinion
 				opinion = 15
+			}
+		}
+		hidden_effect = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = hp_art_chosen_title
+				left_icon = scope:hp_artist
+				custom_tooltip = hp_art_chosen_desc
 			}
 		}
 	}

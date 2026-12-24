@@ -55,9 +55,10 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 | Verse | She could write poetry. She has written a few poems, but she hasn't shown them to anyone. |
 | Gardens | She could look after a garden. Nobody has used the beds behind the baths for years. |
 
-- **"I think [first art] would suit you."** She takes it up. Opinion +10.
+- **"I think [first art] would suit you."** She takes it up.
 - **"I think [second art] would suit you."** The same, with the other.
-- **"Choose whichever you like best."** She takes her best one. Opinion +15.
+- **"Choose whichever you like best."** She takes one of the two, more often the one she is better at. The option doesn't say which; a
+  banner does, once she has decided. Opinion +15.
 - **"I would like it if you tried [art to the ruler's taste]."** *Only for a lover, best friend, soulmate or Beloved.* She takes it
   up. If her talent for it is under 20: opinion -10.
 
@@ -77,8 +78,8 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 >
 > She says that she didn't want anyone to see until she was better at it.
 
-- **"Let's find you a teacher."** She starts as Practiced, and is next to learn Graces.
-- **"Give her a room of her own to practice in."** Costs a little gold. She starts as Practiced, with 25 practice. Moderate favor.
+- **"Let's find you a teacher."** She starts as a Beginner, and is next to learn Graces.
+- **"Give her a room of her own to practice in."** Costs a little gold. She starts as a Beginner, with 25 practice. Moderate favor.
 - **"This has to stop."** She stops. Opinion -15. The gift, if she has one, stays hidden.
 
 ## 0003. A Natural Talent
@@ -106,7 +107,7 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 
 ## 0004. No Better Than Before
 
-*When:* a consort has been Practiced for three years and her talent is still under 40.
+*When:* a consort has been a Beginner for three years and her talent is still under 40.
 
 > [consort] has practiced [art] for three years. She works hard at it, but she is no better now than she was after the first.
 >
@@ -116,13 +117,13 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 - **"You could try [art to the ruler's taste]."** *Only for a friend, lover, best friend, soulmate, Favored or Beloved.* She changes
   to it. A Stubborn consort mostly says no: opinion +5 for asking.
 - **"Give it more time."** 25 practice. If she has a hidden gift for this art, it comes to light.
-- **"You enjoy it. That is reason enough."** She stays Practiced and isn't asked again. Opinion +20; she loses stress.
+- **"You enjoy it. That is reason enough."** She stays a Beginner and isn't asked again. Opinion +20; she loses stress.
 
 ---
 
 # 2. Visits
 
-One scene for each art, for consorts who are Practiced or Accomplished. They come up through Visit Harem.
+One scene for each art, for consorts who are Beginners or Accomplished. They come up through Visit Harem.
 
 ## 0101. Music: Practice Next Door
 
@@ -337,7 +338,7 @@ again for five years. A Vengeful, Arrogant or Wrathful loser may become a rival,
 | Anyone else | She made one mistake, and she keeps thinking about it. She is sure that she would have won without it. |
 
 - **"Keep practicing, and challenge her again."** 25 practice, and she may ask again after two years.
-- **"Why don't you try something else?"** She changes art and starts it Practiced, with 50 practice.
+- **"Why don't you try something else?"** She changes art and starts it as a Beginner, with 50 practice.
 - **"It was one evening. Let it go."** She loses stress. If she is Vengeful, she and [winner] become rivals.
 - **"You were better. I made the wrong choice."** *Only if you chose the winner yourself.* Her opinion +30, [winner]'s -15.
 
@@ -374,7 +375,7 @@ again for five years. A Vengeful, Arrogant or Wrathful loser may become a rival,
 
 ## 0303. A Pupil
 
-*When:* a Renowned consort of 35 or more, and one who is Practiced in the same art. **[pupil]**
+*When:* a Renowned consort of 35 or more, and one who is a Beginner in the same art. **[pupil]**
 
 > [star] has started to teach [pupil]. They work together every morning, and [star] is strict with her.
 >
@@ -410,7 +411,7 @@ again for five years. A Vengeful, Arrogant or Wrathful loser may become a rival,
 
 ## 0305. Whose Is It?
 
-*When:* two consorts with the same art, both Practiced or better, who aren't friends. Music, Storytelling, Verse, Needlework, Cooking
+*When:* two consorts with the same art, at any step, who aren't friends. Music, Storytelling, Verse, Needlework, Cooking
 or Perfumes. **[piece]** is a song, a story, a poem, a pattern, a dish or a scent.
 
 > [consort] and [other] have fallen out over [piece]. [consort] says that it is hers, and that [other] copied it. [other] says that it
@@ -508,7 +509,7 @@ details are in section 6 of the spec.
 
 ## 0414. Two Names
 
-*When:* she has a pupil, or someone Practiced in the same art. **[pupil]**
+*When:* she has a pupil, or a Beginner in the same art. **[pupil]**
 
 > [pupil] has been helping [star] with her work for months. [star] says that some of the best parts are [pupil]'s, and she would like
 > to put both their names on it.

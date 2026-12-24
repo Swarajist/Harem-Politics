@@ -8,10 +8,10 @@ Numbers are starting values. The exact bonuses are left open until the system is
 
 ## 1. Decided
 
-- Ten arts, two to a skill. One art to a consort, shown as a modifier with three steps: Practiced, Accomplished, Renowned.
+- Ten arts, two to a skill. One art to a consort, shown as a modifier with three steps: Beginner, Accomplished, Renowned.
 - Favor from an art is a flat boost to the favor shown. It takes nothing from the pot and doesn't fade.
 - The ruler's taste is the two arts of their own education skill.
-- **Each Renowned consort gives the ruler one simple modifier. Only Renowned does:** Practiced and Accomplished are for herself.
+- **Each Renowned consort gives the ruler one simple modifier. Only Renowned does:** Beginner and Accomplished are for herself.
 - **Each Renowned consort makes one Work:** a court artifact or a personal one, as the ruler chooses. It is built as an
   inspiration, like vanilla's, with our own events and without touching vanilla's.
 - **The harem gets a Reputation** from the arts it is strongest in: another simple modifier on the ruler, with a small downside.
@@ -68,9 +68,12 @@ The circle from Reputation back to new arts can't run away: an art has one Renow
 
 | Step | Needs | Art's skill | Favor | To the ruler's taste |
 |---|---|---|---|---|
-| Practiced | Graces, or one of the exceptions | +1 | +20 | +30 |
-| Accomplished | Practice 100, talent 40 | +2 | +45 | +70 |
-| Renowned | Practice 100, talent 60, Graces, and a proving | +3 | +80 | +120 |
+| Beginner | Graces, or taught herself | +1 | +20 | +45 |
+| Accomplished | Practice 100, talent 40 | +2 | +45 | +80 |
+| Renowned | Practice 100, talent 60, Graces, and a proving | +3 | +80 | +130 |
+
+An art to the ruler's taste counts for as much as the next step. **Texts never give these numbers.** They use the words of the
+mod's favor tooltips: small (20), noticeable (45), significant (80), great (130). Practice is "some", "good" or "great progress".
 
 ### Talent, 0 to 100, for each art
 
@@ -114,7 +117,7 @@ What a consort does out of doors, or for fun with others. "Sport" made it sound 
 consort from abroad brings something new to the harem. The religion is the ruler's, because it is the ruler's house.
 
 "Courtly Activity" is the name of the art in lists and rules. On the consort herself the player reads what she really does:
-"Renowned in Falconry", "Practiced in Archery", "Accomplished on the Swings".
+"Renowned in Falconry", "Beginner in Archery", "Accomplished on the Swings".
 
 ### The nine activities
 
@@ -202,7 +205,7 @@ play in India are attested. Boating in Southeast Asia and both rows for Africa a
 
 ## 5. What a Renowned consort brings the ruler
 
-One modifier for each, on the ruler, **and only from Renowned**. Practiced and Accomplished raise her own favor and skill, and give
+One modifier for each, on the ruler, **and only from Renowned**. Beginner and Accomplished raise her own favor and skill, and give
 the ruler nothing directly. One stat, always good, no conditions to read. The stats are first ideas.
 
 | Art | Modifier | Stat |
@@ -293,7 +296,7 @@ What the harem is known for outside its walls. Splendor says how grand the harem
 | Allure | Dance, Perfumes | Attraction; personal schemes | Less piety each month: people talk |
 | Learning | Verse, Gardens and Remedies | Clergy's and courtly vassals' opinion | Opinion of glory hound vassals: they think you have gone soft |
 
-- **Points:** Practiced 1, Accomplished 2, Renowned 4, each Work 2.
+- **Points:** Beginner 1, Accomplished 2, Renowned 4, each Work 2.
 - **To gain one:** 8 points in its two arts, 2 more than any other, and Splendor 3. So it takes more than one consort: one who is
   Renowned, with her Work and an Accomplished colleague, is just enough.
 - **To lose it:** under 6 points, or another is 2 ahead. Checked once a year.
@@ -363,7 +366,7 @@ From Accomplished, a consort is suited to certain posts. While she holds one, he
   quarrel about the Rising Star (`calyver_harem_authority.1003`) can be about her.
 - **Splendor.** Accomplished +2 and Renowned +4 in `calyver_harem_splendor_consort_quality`, beside the +3 for Graces. Works count
   for the Reputation and not for Splendor, so nothing is counted twice.
-- **Present a Jariya.** Opinion +5 / +10 for someone Practiced / Accomplished, beside the +10 for Graces.
+- **Present a Jariya.** Opinion +5 / +10 for someone Beginner / Accomplished, beside the +10 for Graces.
 - **Summon to Chambers.** From Accomplished, a good night has one more sentence, by art.
 - **Neglect.** Underfed or Malnourished halves practice, and a cook may help someone who is (`hp_arts.0301`).
 - **Plots.** A beaten holder who becomes a rival is already someone the plot system looks at. With the game rule **Arts in Harem
@@ -390,7 +393,7 @@ What each one gains. Their texts stay as they are, except where a line is named;
 
 | Event | Now | With arts |
 |---|---|---|
-| `harem_politics.0016` An Enchanting Stroll | Three new consorts dance; the text goes by diplomacy | Consorts with Dance are picked first. Good text if one is Accomplished, decent if one is Practiced. All three gain 10 practice in Dance |
+| `harem_politics.0016` An Enchanting Stroll | Three new consorts dance; the text goes by diplomacy | Consorts with Dance are picked first. Good text if one is Accomplished, decent if one is Beginner. All three gain 10 practice in Dance |
 | `harem_politics.0018`, `consort_events.0006` Singing in mourning | Any consort | A musician is picked first. In `consort_events.0006` she has hired a singing teacher, so she takes up Music if she has no art |
 | `harem_politics.0024` Requesting a Performance | Candidates by diplomacy and traits | Consorts with Music, Dance, Verse or Storytelling are picked first, and the tooltip names the art and step |
 | `harem_politics.0025` / `.0026` The Performance | Instrument, song, poem or dance at random; it may go badly | She performs her own art (one new text for Storytelling). Bad only one time in ten if Accomplished, never if Renowned |
@@ -411,11 +414,11 @@ Storytelling.
 
 | Event | Who arrives |
 |---|---|
-| `harem_politics.0017` | The attendant who was a seamstress: Practiced in Needlework |
-| `harem_politics.0032` | The musician: Practiced in Music |
-| `harem_politics.0038` | The dancer who is taken in: Practiced in Dance |
-| `harem_politics.0043` | The servant singing in the bathhouse: Practiced in Music |
-| `hp_splendor.0001` | An art among the finds, weight 22 beside "skilled": Practiced three times in four, otherwise Accomplished. A Poet arrives Practiced in Verse. One new line for each art |
+| `harem_politics.0017` | The attendant who was a seamstress: Accomplished in Needlework |
+| `harem_politics.0032` | The musician: Accomplished in Music |
+| `harem_politics.0038` | The dancer who is taken in: Accomplished in Dance |
+| `harem_politics.0043` | The servant singing in the bathhouse: Accomplished in Music |
+| `hp_splendor.0001` | An art among the finds, weight 22 beside "skilled": Beginner three times in four, otherwise Accomplished. A Poet arrives Beginner in Verse. One new line for each art |
 
 **Herbs and poison**
 
