@@ -4,6 +4,8 @@
 # They are the office's own tasks too, but only so that the game's tooltip on it lists them all: nothing starts them there. The
 # window's Palace Beauties and spending panels leave them out by their place in that list, which goes by file and then by order:
 # the Head's four duties come before the kinds of beauties, the Keeper's after the five levels of spending
+# The game remembers an office's last task, and goes on with it when the office changes hands. So a task is noted on the ruler when it
+# starts, and each month it makes sure of that note (hp_duty_keep_effect)
 # All can be chosen from the start. Each does two things:
 #	The first grows with the officer's authority in the harem, which stands for aptitude in these offices, from 60% at
 #		terrible to 140% at excellent, and with Splendor, 10% a level past the first (hp_head_duties_strength,
@@ -44,6 +46,10 @@ hp_harem_head_duty_workshops = {
 		hidden_effect = {
 			hp_duty_end_effect = { OFFICE = head DUTY = workshops }
 		}
+	}
+
+	on_monthly = {
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = head DUTY = workshops } }
 	}
 
 	ai_will_do = {
@@ -87,6 +93,10 @@ hp_harem_head_duty_children = {
 		scope:liege = { hp_head_duty_children_work_effect = yes }
 	}
 
+	on_monthly = {
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = head DUTY = children } }
+	}
+
 	ai_will_do = {
 		value = 0
 	}
@@ -106,6 +116,7 @@ hp_harem_head_duty_graces = {
 		}
 	}
 	on_monthly = {
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = head DUTY = graces } }
 		scope:liege = { hp_head_duty_graces_work_effect = yes }
 	}
 
@@ -129,6 +140,7 @@ hp_harem_head_duty_peace = {
 		}
 	}
 	on_monthly = {
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = head DUTY = peace } }
 		scope:liege = { hp_head_duty_peace_work_effect = yes }
 	}
 
@@ -165,6 +177,7 @@ hp_harem_keeper_duty_network = {
 		}
 	}
 	on_monthly = {
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = keeper DUTY = network } }
 		scope:liege = { hp_keeper_duty_network_work_effect = yes }
 	}
 
@@ -188,6 +201,7 @@ hp_harem_keeper_duty_chambers = {
 		}
 	}
 	on_monthly = {
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = keeper DUTY = chambers } }
 		scope:liege = { hp_keeper_duty_chambers_work_effect = yes }
 	}
 
@@ -210,6 +224,7 @@ hp_harem_keeper_duty_guard = {
 		}
 	}
 	on_monthly = {
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = keeper DUTY = guard } }
 		scope:liege = { hp_keeper_duty_guard_work_effect = yes }
 	}
 

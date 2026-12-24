@@ -159,6 +159,26 @@ calyver_harem_keeper_task_start_effect = {
 	}
 }
 
+# Root = the Harem Keeper, scope:liege = their employer, monthly while a spending task is under way. If the game went on with it
+# for a new Keeper without starting it, it is noted now (hp_duty_keep_effect)
+calyver_harem_keeper_task_keep_effect = {
+	if = {
+		limit = {
+			NOT = {
+				scope:liege = { var:hp_harem_spending_task ?= $LEVEL$ }
+			}
+		}
+		calyver_harem_keeper_task_start_effect = { LEVEL = $LEVEL$ }
+	}
+}
+# Root = the Harem Keeper. The harem's decorum kept, at Medium spending and above, as those tasks' on_start has it
+calyver_harem_keeper_decorum_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = hp_harem_keeper_maintaining_decorum } }
+		add_character_flag = hp_harem_keeper_maintaining_decorum
+	}
+}
+
 # Root = the Harem Keeper, scope:liege = their employer. A spending task ends. If no other has started in its place,
 # spending goes back to its default the next day (calyver_household.0002).
 calyver_harem_keeper_task_end_effect = {

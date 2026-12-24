@@ -1971,7 +1971,7 @@ types harem_types {
 										size = { 46 46 }
 
 										icon = {
-											visible = "[GetScriptedGui('hp_beauty_search_going').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											visible = "[CourtPosition.HasActiveTask]"
 											size = { 54 54 }
 											parentanchor = center
 											texture = "gfx/particles/halo.dds"
@@ -1986,7 +1986,7 @@ types harem_types {
 											onmousehierarchyleave = "[GetVariableSystem.Set( 'hp_harem_beauties_panel', 'leaving' )]"
 											parentanchor = center
 											size = { 40 40 }
-											down = "[GetScriptedGui('hp_beauty_search_going').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+											down = "[CourtPosition.HasActiveTask]"
 											gfxtype = togglepushbuttongfx
 											upframe = 1
 											downframe = 1
@@ -1994,40 +1994,20 @@ types harem_types {
 											disableframe = 6
 											effectname = "NoHighlight"
 
+											# From the game itself, and not from what the mod notes, so that it can't be out of step with the tasks
 											icon = {
-												visible = "[Not( Or( Or( GetScriptedGui('hp_beauty_search_is_looks').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_beauty_search_is_lineage').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Or( GetScriptedGui('hp_beauty_search_is_wits').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_beauty_search_is_paragon').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
+												visible = "[CourtPosition.HasActiveTask]"
+												alwaystransparent = yes
+												parentanchor = center
+												size = { 34 34 }
+												texture = "[CourtPosition.GetActiveTask.GetIcon]"
+											}
+											icon = {
+												visible = "[Not( CourtPosition.HasActiveTask )]"
 												alwaystransparent = yes
 												parentanchor = center
 												size = { 34 34 }
 												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_any.dds"
-											}
-											icon = {
-												visible = "[GetScriptedGui('hp_beauty_search_is_looks').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-												alwaystransparent = yes
-												parentanchor = center
-												size = { 34 34 }
-												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_looks.dds"
-											}
-											icon = {
-												visible = "[GetScriptedGui('hp_beauty_search_is_lineage').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-												alwaystransparent = yes
-												parentanchor = center
-												size = { 34 34 }
-												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_lineage.dds"
-											}
-											icon = {
-												visible = "[GetScriptedGui('hp_beauty_search_is_wits').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-												alwaystransparent = yes
-												parentanchor = center
-												size = { 34 34 }
-												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_wits.dds"
-											}
-											icon = {
-												visible = "[GetScriptedGui('hp_beauty_search_is_paragon').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-												alwaystransparent = yes
-												parentanchor = center
-												size = { 34 34 }
-												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_paragon.dds"
 											}
 										}
 										button_round = {
@@ -2045,39 +2025,10 @@ types harem_types {
 											effectname = "NoHighlight"
 
 											icon = {
-												visible = "[Not( Or( Or( GetScriptedGui('hp_beauty_search_is_looks').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_beauty_search_is_lineage').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), Or( GetScriptedGui('hp_beauty_search_is_wits').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('hp_beauty_search_is_paragon').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
 												alwaystransparent = yes
 												parentanchor = center
 												size = { 34 34 }
 												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_any.dds"
-											}
-											icon = {
-												visible = "[GetScriptedGui('hp_beauty_search_is_looks').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-												alwaystransparent = yes
-												parentanchor = center
-												size = { 34 34 }
-												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_looks.dds"
-											}
-											icon = {
-												visible = "[GetScriptedGui('hp_beauty_search_is_lineage').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-												alwaystransparent = yes
-												parentanchor = center
-												size = { 34 34 }
-												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_lineage.dds"
-											}
-											icon = {
-												visible = "[GetScriptedGui('hp_beauty_search_is_wits').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-												alwaystransparent = yes
-												parentanchor = center
-												size = { 34 34 }
-												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_wits.dds"
-											}
-											icon = {
-												visible = "[GetScriptedGui('hp_beauty_search_is_paragon').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-												alwaystransparent = yes
-												parentanchor = center
-												size = { 34 34 }
-												texture = "gfx/interface/icons/court_position_task_types/hp_harem_head_task_beauties_paragon.dds"
 											}
 										}
 									}

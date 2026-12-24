@@ -939,6 +939,21 @@ calyver_harem_authority_support_start_effect = {
 	}
 	calyver_harem_authority_support_effect = yes
 }
+# Root = the Keeper, scope:liege = their employer, monthly while $SIDE$'s task is under way: the note of it is made good
+# (hp_duty_keep_effect)
+calyver_harem_authority_support_keep_effect = {
+	scope:liege = {
+		if = {
+			limit = { var:hp_auth_support ?= flag:$SIDE$ }
+			remove_variable = hp_auth_support
+			set_variable = {
+				name = hp_auth_support
+				value = flag:$SIDE$
+			}
+		}
+		else = { calyver_harem_authority_support_start_effect = { SIDE = $SIDE$ } }
+	}
+}
 # Scope: a ruler. $SIDE$'s task ends. If the other's has started in its place, that one stands
 calyver_harem_authority_support_task_end_effect = {
 	if = {

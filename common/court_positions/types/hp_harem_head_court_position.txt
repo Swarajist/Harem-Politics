@@ -91,10 +91,10 @@ hp_harem_head_court_position = {
 
 	is_powerful_agent = yes
 
-	# A new holder has no task yet
+	# A new holder goes on with the last one's task
 	on_court_position_received = {
 		hidden_effect = {
-			scope:liege = { remove_variable = hp_beauty_search }
+			scope:liege = { hp_duty_hold_effect = { NAME = hp_beauty_search } }
 		}
 	}
 	# The day after, whoever heads the harem now is found

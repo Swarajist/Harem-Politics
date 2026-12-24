@@ -91,10 +91,10 @@
  HP_AUTH_BACKS_RIVAL_HEAD: "Head's rival"
 
  ### Supporting a side ###
- HP_AUTH_BACK_HEAD_TT: "[SelectLocalization( GetScriptedGui('hp_harem_supports_head').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_AUTH_BACK_HEAD_ON', 'HP_AUTH_BACK_HEAD_OFF' )]#S While you support them:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$[hp_harem_authority|E]: @harem_authority_icon!#P +10#!\n$EFFECT_LIST_BULLET$[opinion|E] of you: Head #P +10#!, Keeper #N -10#!#!\n#S Cost (per month):#!#indent_newline:2 \n[prestige_i][GetPlayer.MakeScope.ScriptValue('hp_auth_support_cost')|0]/month#!"
+ HP_AUTH_BACK_HEAD_TT: "[SelectLocalization( CourtPosition.IsActiveTask( CourtPositionTaskType.Self ), 'HP_AUTH_BACK_HEAD_ON', 'HP_AUTH_BACK_HEAD_OFF' )]#S While you support them:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$[hp_harem_authority|E]: @harem_authority_icon!#P +10#!\n$EFFECT_LIST_BULLET$[opinion|E] of you: Head #P +10#!, Keeper #N -10#!#!\n#S Cost (per month):#!#indent_newline:2 \n[prestige_i][GetPlayer.MakeScope.ScriptValue('hp_auth_support_cost')|0]/month#!"
  HP_AUTH_BACK_HEAD_OFF: "#T Support the Head of the Harem#!\n"
  HP_AUTH_BACK_HEAD_ON: "#T Stop Supporting the Head of the Harem#!\n"
- HP_AUTH_BACK_KEEPER_TT: "[SelectLocalization( GetScriptedGui('hp_harem_supports_keeper').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_AUTH_BACK_KEEPER_ON', 'HP_AUTH_BACK_KEEPER_OFF' )]#S While you support them:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$[hp_harem_authority|E]: @harem_authority_icon!#P +10#!\n$EFFECT_LIST_BULLET$[opinion|E] of you: Keeper #P +10#!, Head #N -10#!#!\n#S Cost (per month):#!#indent_newline:2 \n[prestige_i][GetPlayer.MakeScope.ScriptValue('hp_auth_support_cost')|0]/month#!"
+ HP_AUTH_BACK_KEEPER_TT: "[SelectLocalization( CourtPosition.IsActiveTask( CourtPositionTaskType.Self ), 'HP_AUTH_BACK_KEEPER_ON', 'HP_AUTH_BACK_KEEPER_OFF' )]#S While you support them:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$[hp_harem_authority|E]: @harem_authority_icon!#P +10#!\n$EFFECT_LIST_BULLET$[opinion|E] of you: Keeper #P +10#!, Head #N -10#!#!\n#S Cost (per month):#!#indent_newline:2 \n[prestige_i][GetPlayer.MakeScope.ScriptValue('hp_auth_support_cost')|0]/month#!"
  HP_AUTH_BACK_KEEPER_OFF: "#T Support the $hp_harem_keeper_court_position$#!\n"
  HP_AUTH_BACK_KEEPER_ON: "#T Stop Supporting the $hp_harem_keeper_court_position$#!\n"
  HP_AUTH_BACK_NEEDS_BOTH_TT: "You need both a [harem_head|E] and a $hp_harem_keeper_court_position$ to take sides"

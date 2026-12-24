@@ -50,6 +50,13 @@ hp_harem_keeper_task_spending_lavish = {
 		}
 	}
 
+	on_monthly = {
+		hidden_effect = {
+			calyver_harem_keeper_task_keep_effect = { LEVEL = 4 }
+			calyver_harem_keeper_decorum_effect = yes
+		}
+	}
+
 	ai_will_do = {
 		value = 0
 	}
@@ -87,6 +94,13 @@ hp_harem_keeper_task_spending_high = {
 		hidden_effect = {
 			calyver_harem_keeper_task_end_effect = { LEVEL = 3 }
 			remove_character_flag = hp_harem_keeper_maintaining_decorum
+		}
+	}
+
+	on_monthly = {
+		hidden_effect = {
+			calyver_harem_keeper_task_keep_effect = { LEVEL = 3 }
+			calyver_harem_keeper_decorum_effect = yes
 		}
 	}
 
@@ -130,6 +144,13 @@ hp_harem_keeper_task_spending_medium = {
 		}
 	}
 
+	on_monthly = {
+		hidden_effect = {
+			calyver_harem_keeper_task_keep_effect = { LEVEL = 2 }
+			calyver_harem_keeper_decorum_effect = yes
+		}
+	}
+
 	ai_will_do = {
 		value = 0
 	}
@@ -167,6 +188,10 @@ hp_harem_keeper_task_spending_low = {
 		}
 	}
 
+	on_monthly = {
+		hidden_effect = { calyver_harem_keeper_task_keep_effect = { LEVEL = 1 } }
+	}
+
 	ai_will_do = {
 		value = 10
 	}
@@ -189,6 +214,10 @@ hp_harem_keeper_task_spending_none = {
 		hidden_effect = {
 			calyver_harem_keeper_task_end_effect = { LEVEL = 0 }
 		}
+	}
+
+	on_monthly = {
+		hidden_effect = { calyver_harem_keeper_task_keep_effect = { LEVEL = 0 } }
 	}
 
 	ai_will_do = {

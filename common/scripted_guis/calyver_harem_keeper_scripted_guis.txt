@@ -49,14 +49,6 @@ hp_harem_support_ready = {
 		employs_court_position = hp_harem_support_court_position
 	}
 }
-hp_harem_supports_head = {
-	scope = character
-	is_shown = { var:hp_auth_support ?= flag:head }
-}
-hp_harem_supports_keeper = {
-	scope = character
-	is_shown = { var:hp_auth_support ?= flag:keeper }
-}
 
 # The Keeper's seat has its place in the Harem window, even for those of too low a rank to fill it
 hp_harem_keeper_seat = {

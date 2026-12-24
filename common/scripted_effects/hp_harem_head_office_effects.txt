@@ -40,7 +40,7 @@ hp_harem_head_office_sync_effect = {
 			court_position = hp_harem_head_court_position
 		}
 	}
-	# A new Head starts without a task (on_court_position_received); without a Head there is none
+	# A new Head goes on with the last one's task (hp_duty_hold_effect); without a Head there is none
 	if = {
 		limit = {
 			has_variable = hp_beauty_search
@@ -58,6 +58,17 @@ hp_harem_head_office_clear_effect = {
 	remove_variable = hp_beauty_search
 	remove_variable = hp_beauty_search_months
 	remove_variable = hp_beauty_search_kind
+}
+
+# Root = the Head, scope:liege = their employer, monthly while they look for KIND: the note of it is made good (hp_duty_keep_effect)
+hp_beauty_search_keep_effect = {
+	scope:liege = {
+		remove_variable = hp_beauty_search
+		set_variable = {
+			name = hp_beauty_search
+			value = flag:$KIND$
+		}
+	}
 }
 
 # Root = a player ruler, on their monthly household tick. A month of Select Palace Beauties, while there is a place for

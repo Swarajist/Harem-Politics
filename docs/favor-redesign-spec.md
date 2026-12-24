@@ -1148,7 +1148,10 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   (`hp_harem_support_head_task`, `hp_harem_support_keeper_task`) of a third hidden office the Keeper holds while both seats are filled
   (`hp_harem_support_court_position`). The game takes the prestige (1 a month) and shows it at once, and only one of the two can be on. 10 for
   that side, at once and in the balance (back when it ends), opinion +10 of the one and -10 of the other. No cooldown. It ends when either
-  seat empties or the Keeper changes.
+  seat empties; a new Keeper goes on with it.
+- **When an office changes hands** the game goes on with its last task by itself. All the officers' tasks follow: what the mod notes of them is kept
+  for 40 days, and each task makes its own note good every month (`hp_duty_keep_effect` and its like). The window lights buttons by the game's
+  own state.
 - **Names of the hidden offices:** Household Overseer (Head), Chamberlain and Go-Between (Keeper). The game lists every office someone
   holds ("Your Harem Keeper, ..."); the vanilla text `RELATION_COURT_POSITION` is overridden to leave these out (user's word, 2026-12-24), which
   works while the game lists the real office last. One office runs one task at a time, and only

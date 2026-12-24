@@ -64,10 +64,10 @@ hp_harem_head_duties_court_position = {
 		}
 	}
 
-	# A new holder has no task yet
+	# A new holder goes on with the last one's task
 	on_court_position_received = {
 		hidden_effect = {
-			scope:liege = { hp_duty_forget_effect = { OFFICE = head } }
+			scope:liege = { hp_duty_hold_effect = { NAME = hp_head_task } }
 		}
 	}
 
@@ -141,10 +141,10 @@ hp_harem_keeper_duties_court_position = {
 		}
 	}
 
-	# A new holder has no task yet
+	# A new holder goes on with the last one's task
 	on_court_position_received = {
 		hidden_effect = {
-			scope:liege = { hp_duty_forget_effect = { OFFICE = keeper } }
+			scope:liege = { hp_duty_hold_effect = { NAME = hp_keeper_task } }
 		}
 	}
 
@@ -207,10 +207,18 @@ hp_harem_support_court_position = {
 		}
 	}
 
-	# A new holder starts without a task: what was left of the last one's ends
+	# A new holder goes on with the last one's task. In saves from before support was a task, there is none to go on with
 	on_court_position_received = {
 		hidden_effect = {
-			scope:liege = { calyver_harem_authority_support_stop_effect = yes }
+			scope:liege = {
+				if = {
+					limit = { has_character_modifier = hp_auth_support_modifier }
+					calyver_harem_authority_support_stop_effect = yes
+				}
+				else = {
+					hp_duty_hold_effect = { NAME = hp_auth_support }
+				}
+			}
 		}
 	}
 

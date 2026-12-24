@@ -31,6 +31,10 @@ hp_harem_head_task_beauties_any = {
 			}
 		}
 	}
+	on_monthly = {
+		hidden_effect = { hp_beauty_search_keep_effect = { KIND = any } }
+	}
+
 	ai_will_do = {
 		value = 0
 	}
@@ -71,6 +75,10 @@ hp_harem_head_task_beauties_looks = {
 			}
 		}
 	}
+	on_monthly = {
+		hidden_effect = { hp_beauty_search_keep_effect = { KIND = looks } }
+	}
+
 	ai_will_do = {
 		value = 0
 	}
@@ -112,6 +120,10 @@ hp_harem_head_task_beauties_lineage = {
 			}
 		}
 	}
+	on_monthly = {
+		hidden_effect = { hp_beauty_search_keep_effect = { KIND = lineage } }
+	}
+
 	ai_will_do = {
 		value = 0
 	}
@@ -152,6 +164,10 @@ hp_harem_head_task_beauties_wits = {
 			}
 		}
 	}
+	on_monthly = {
+		hidden_effect = { hp_beauty_search_keep_effect = { KIND = wits } }
+	}
+
 	ai_will_do = {
 		value = 0
 	}
@@ -205,6 +221,10 @@ hp_harem_head_task_beauties_paragon = {
 			}
 		}
 	}
+	on_monthly = {
+		hidden_effect = { hp_beauty_search_keep_effect = { KIND = paragon } }
+	}
+
 	ai_will_do = {
 		value = 0
 	}

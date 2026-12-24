@@ -225,6 +225,38 @@ hp_duty_start_effect = {
 	}
 }
 
+# Root = the holder of a second office, scope:liege = their employer, monthly while DUTY is under way. The note of it is made
+# good if it is missing, and for good if it was only kept for a while (hp_duty_hold_effect)
+hp_duty_keep_effect = {
+	if = {
+		limit = {
+			scope:liege = { var:hp_$OFFICE$_task ?= flag:$DUTY$ }
+		}
+		scope:liege = {
+			remove_variable = hp_$OFFICE$_task
+			set_variable = {
+				name = hp_$OFFICE$_task
+				value = flag:$DUTY$
+			}
+		}
+	}
+	else = {
+		hp_duty_start_effect = { OFFICE = $OFFICE$ DUTY = $DUTY$ }
+	}
+}
+# Scope: a ruler, when an office of theirs changes hands. The game goes on with its last task, if it can, but doesn't say so:
+# what NAME notes is kept for 40 days, by when the task itself will have made it good if it goes on
+hp_duty_hold_effect = {
+	if = {
+		limit = { has_variable = $NAME$ }
+		set_variable = {
+			name = $NAME$
+			value = var:$NAME$
+			days = 40
+		}
+	}
+}
+
 # Root = the holder of a second office, scope:liege = their employer. DUTY ends, and the work toward its next result is
 # lost. If another has started in its place, that one stands
 hp_duty_end_effect = {
