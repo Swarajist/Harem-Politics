@@ -11,6 +11,22 @@ on_death = {
 
 calyver_harem_authority_on_death = {
 	effect = {
+		# One with a vote in a player's harem: it is counted without them the next day
+		if = {
+			limit = {
+				has_variable = hp_auth_score
+				court_owner ?= {
+					is_ai = no
+					has_variable = hp_auth_started
+				}
+			}
+			court_owner = {
+				trigger_event = {
+					id = calyver_harem_authority.0002
+					days = 1
+				}
+			}
+		}
 		calyver_harem_authority_on_death_effect = yes
 		every_consort = {
 			limit = { is_alive = yes }

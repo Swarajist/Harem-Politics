@@ -31,7 +31,7 @@
  hp_gift_modest: "Modest gift (a month of income)"
  hp_gift_generous: "Generous gift (three months of income)"
  hp_gift_lavish: "Lavish gift (six months of income)"
- hp_gift_favor_tt: "[recipient.GetShortUINameNoTooltip] gains [consort_favor|E] from gifts: #P +25#! modest, #P +60#! generous, #P +120#! lavish (more if [GetTrait('greedy').GetName( GetNullCharacter )], less if [GetTrait('content').GetName( GetNullCharacter )] or [GetTrait('humble').GetName( GetNullCharacter )]; half within six months of another gift)"
+ hp_gift_favor_tt: "[recipient.GetShortUINameNoTooltip] gains [consort_favor|E] by the gift: #P modest#! for a modest one, #P noticeable#! for a generous one, #P great#! for a lavish one (more if [GetTrait('greedy').GetName( GetNullCharacter )], less if [GetTrait('content').GetName( GetNullCharacter )] or [GetTrait('humble').GetName( GetNullCharacter )]; half within six months of another gift)"
 
  ### Spending ###
  HP_HAREM_SPENDING_LAVISH: "Lavish"

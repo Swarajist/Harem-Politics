@@ -83,6 +83,44 @@ hp_task_sway_months = {
 	divide = hp_keeper_duties_strength
 }
 
+# Whoever the Head brings in. Scope: scope:bride, already thankful to scope:hp_presenter (25, or 40 to the ruler's kin). The chance in percent
+# that they become friends: about two in five, more if their characters agree
+hp_patron_friend_chance = {
+	value = 15
+	add = "opinion(scope:hp_presenter)"
+	min = 10
+	max = 75
+}
+# Scope: a Head whose seat a friend has taken (hp_seat_from_friend_effect). The chance in percent that they turn rivals
+hp_seat_rival_chance = {
+	value = 75
+	if = {
+		limit = { has_trait = forgiving }
+		add = -35
+	}
+	if = {
+		limit = { has_trait = content }
+		add = -35
+	}
+	if = {
+		limit = { has_trait = humble }
+		add = -35
+	}
+	if = {
+		limit = { has_trait = vengeful }
+		add = 15
+	}
+	if = {
+		limit = { has_trait = ambitious }
+		add = 15
+	}
+	if = {
+		limit = { has_trait = arrogant }
+		add = 15
+	}
+	min = 10
+	max = 100
+}
 # Select Palace Beauties. Scope: a ruler. The chance in percent each month that someone is found: once in 24 months at a strength
 # of 1, 40 at the least and 12 at the most, and certain in the month hp_task_beauties_cap (var:hp_beauty_search_months counts them)
 hp_task_beauties_cap = 36

@@ -1059,9 +1059,11 @@ After a design review. Principle: the game never forces the player to work the s
     - Wits: intellect trait 22/9/2, Shrewd 20, education of rank 3 or 4 25, the skill of their education at 15 to 18 22.
   - This comes on top of what any candidate may be created with (hp_regular_jarya_genetics_effect and its like).
   - The tooltips say "a chance", without the percentages.
-  - Whoever is taken in arrives as the Head's friend (opinion +25, +40 if the Head is the ruler's kin) and, while that Head keeps the
-    seat, has 2 more claim points (kin 4) without a word of it in the tooltips but "Other" (var:hp_patron, hp_patron_effects.txt).
-    Passing a consort Head in favor ends it, with an even chance of a rivalry; kin don't mind. Sending someone home costs a consort
+  - Whoever is taken in likes the Head better (opinion +25, +40 if the Head is the ruler's kin) and may become their friend: about two in five,
+    more if their characters agree (`hp_patron_friend_chance`, 10 to 75%; the user, 2026-12-24: not a certainty). While that Head keeps the
+    seat, they have 2 more claim points (kin 4) without a word of it in the tooltips but "Other" (var:hp_patron, hp_patron_effects.txt).
+    Passing a consort Head in favor ends it, with an even chance of a rivalry; kin don't mind. A friend, or one they brought in, who takes the seat itself (raised to it by the
+    ruler or not) loses the friendship for certain, -25 opinion and 75% a rivalry, less for the forgiving, content or humble (`hp_seat_from_friend_effect`). Sending someone home costs a consort
     Head's opinion (-10), not kin's. To be tied to authority later.
   - Cost a month: 1 prestige, and 0.05 for each consort (Paragons 0.25). Nothing while no more concubines can be taken.
   - The office's aptitude is the Head's authority, as in the second office.
@@ -1164,7 +1166,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Winning someone over** (`calyver_harem_authority_win_over_effect`, the user's idea, 2026-12-24): only the undecided, by the Win Over interaction or the
   gold and blue buttons beside their names in the list of the undecided. 25 toward the Head or the Keeper for 3 years, about the person and not the
   seat, once at a time (again at once if that officer is replaced); a falling-out still outweighs it. Costs 25 prestige for each point of authority their vote is worth (25 Unfavored, 150
-  Beloved). They think 10 less of the ruler, fading over five years, and gain 50 favor (kin 50 of their standing, or 5 of the care bar).
+  Beloved). They think 10 less of the ruler, fading over five years, and gain 48 favor ("noticeable"; kin 48 of their standing, or 5 of the care bar).
 - **Overbearing:** from 65, each month one in ten of the adults who back neither likes that side 15 less, fading over three years.
 - **Support** (`hp_auth_support`): the buttons at the ends of the bar, lit in the side's color while on, are two court position tasks
   (`hp_harem_support_head_task`, `hp_harem_support_keeper_task`) of a third hidden office the Keeper holds while both seats are filled
@@ -1192,7 +1194,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | Keep the Peace | the two consorts | |
   | Cultivate Graces | the consort taught | her rivals in the harem |
   | Oversee Children | a child whose care improves, and the mother | the mother of an Over-pampered child |
-  | Palace Beauties | whoever is taken in (a friend) | one of the six highest in favor |
+  | Palace Beauties | whoever is taken in | one of the six highest in favor |
   | Order the Chambers, every 10 to 4 months | a consort low in favor | one of the six highest in favor |
   | Guard the Household, every 10 to 4 months | a mother or one of the family | a consort with a lover or a hostile scheme |
   | Whisper Network | 3 authority for each secret | whoever at court had it |

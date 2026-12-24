@@ -48,3 +48,16 @@ hp_overlord_kin_slight_trigger = {
 		is_active_harem_member_trigger = { LIEGE = root }
 	}
 }
+
+# this = who takes the Head's seat, $HEAD$ = who had it. A friend of theirs, or brought in by them. Best friends and lovers forgive it
+hp_seat_friend_trigger = {
+	OR = {
+		var:hp_patron ?= $HEAD$
+		has_relation_friend = $HEAD$
+	}
+	NOR = {
+		has_relation_best_friend = $HEAD$
+		has_relation_lover = $HEAD$
+		has_relation_soulmate = $HEAD$
+	}
+}

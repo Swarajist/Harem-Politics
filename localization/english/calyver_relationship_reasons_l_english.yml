@@ -47,6 +47,8 @@
  house_relation_reason_harem_demoted_decrease_desc: "[char.GetShortUIName] demoted [target_char.GetShortUIName]"
  house_relation_reason_tributary_demanded_close_relation_decrease_desc: "[char.GetShortUIName] demanded [target_char.GetShortUINamePossessive] close relation as [concubine|E]"
  house_relation_reason_concubinage_offer_increase_desc: "[char.GetShortUIName] offered [target_char.GetShortUIName] a [concubine|E]"
+ hp_seat_rival_reason: "[CHARACTER.GetShortUIName] lost [CHARACTER.GetHerHis] place as Head of the Harem to [TARGET_CHARACTER.GetShortUIName]"
+ hp_seat_rival_reason_corresponding: "[TARGET_CHARACTER.GetShortUIName] lost [TARGET_CHARACTER.GetHerHis] place as Head of the Harem to [CHARACTER.GetShortUIName]"
  hp_patron_rival_reason: "[CHARACTER.GetShortUIName] brought [TARGET_CHARACTER.GetShortUIName] into the harem, and was passed by [TARGET_CHARACTER.GetHerHim] in favor"
  hp_patron_rival_reason_corresponding: "[TARGET_CHARACTER.GetShortUIName] brought [CHARACTER.GetShortUIName] into the harem, and could not bear to be passed by [CHARACTER.GetHerHim] in favor"
 

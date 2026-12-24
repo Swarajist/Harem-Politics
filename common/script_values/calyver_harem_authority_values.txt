@@ -357,7 +357,7 @@ hp_auth_promise_cost = {
 	}
 }
 # What a consort gets for it in favor, and grown kin on the same scale, or on that of their care
-hp_auth_promise_favor = 50
+hp_auth_promise_favor = 48
 hp_auth_promise_kept = 5
 
 # To sort a side's backers by: what they give, and among equals how far it leads with them

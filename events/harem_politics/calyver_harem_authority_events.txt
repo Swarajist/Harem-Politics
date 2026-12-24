@@ -67,6 +67,24 @@ calyver_harem_authority.0001 = {
 	}
 }
 
+### One of the harem has died: the votes are counted again (calyver_harem_authority_on_death) ###
+calyver_harem_authority.0002 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_ai = no
+		has_variable = hp_auth_started
+	}
+
+	immediate = {
+		save_scope_as = harem_liege
+		calyver_harem_authority_backing_effect = yes
+		calyver_refresh_open_harem_window_effect = yes
+	}
+}
+
 ### The Purse: the Keeper trims the Head's allowance ###
 calyver_harem_authority.1001 = {
 	type = character_event

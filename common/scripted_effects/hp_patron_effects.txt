@@ -3,7 +3,8 @@
 # (hp_claim_pts_other), kin harder than a consort does. A consort's own newcomer who passes them in favor loses it, and may turn
 # rival; kin have nothing to fear from one who rises
 
-# Root = the ruler, scope:bride taken in, scope:hp_presenter who found them. They are friends from the first
+# Root = the ruler, scope:bride taken in, scope:hp_presenter who found them. They are thankful, and may become friends
+# (hp_patron_friend_chance)
 hp_patron_friends_effect = {
 	scope:bride = {
 		add_opinion = {
@@ -19,11 +20,27 @@ hp_patron_friends_effect = {
 				}
 			}
 		}
-		if = {
-			limit = { can_set_relation_friend_trigger = { CHARACTER = scope:hp_presenter } }
-			set_relation_friend = {
-				reason = consort_friendship_reason
-				target = scope:hp_presenter
+	}
+	if = {
+		limit = {
+			scope:bride = { can_set_relation_friend_trigger = { CHARACTER = scope:hp_presenter } }
+		}
+		custom_tooltip = hp_patron_may_befriend_tt
+		hidden_effect = {
+			random = {
+				chance = scope:bride.hp_patron_friend_chance
+				send_interface_message = {
+					type = event_generic_good
+					title = hp_duty_peace_friends_title
+					left_icon = scope:hp_presenter
+					right_icon = scope:bride
+					scope:bride = {
+						set_relation_friend = {
+							reason = consort_friendship_reason
+							target = scope:hp_presenter
+						}
+					}
+				}
 			}
 		}
 	}
@@ -98,5 +115,95 @@ hp_patron_rival_effect = {
 				}
 			}
 		}
+	}
+}
+
+# Scope: a player ruler, scope:harem_head = who heads the harem now, var:hp_task_head = who did until now
+# (hp_officer_tasks_note_head_effect). A friend, or one they brought in themselves, has taken the seat: the friendship is over, and more
+# often than not they turn rivals. Not when the seat was empty for another reason
+hp_seat_from_friend_effect = {
+	if = {
+		limit = {
+			is_ai = no
+			save_temporary_scope_as = hp_seat_liege
+			exists = scope:harem_head
+			var:hp_task_head ?= {
+				is_alive = yes
+				is_imprisoned = no
+				is_incapable = no
+				is_consort_of = scope:hp_seat_liege
+				NOT = { this = scope:harem_head }
+				save_temporary_scope_as = hp_seat_old
+			}
+			scope:harem_head = {
+				is_consort_of = scope:hp_seat_liege
+				hp_seat_friend_trigger = { HEAD = scope:hp_seat_old }
+			}
+		}
+		scope:harem_head = { save_scope_as = hp_patron_risen }
+		var:hp_task_head = { save_scope_as = hp_patron_passed }
+		if = {
+			limit = {
+				scope:hp_patron_risen = { has_variable = hp_patron }
+			}
+			scope:hp_patron_risen = { remove_variable = hp_patron }
+		}
+		if = {
+			limit = {
+				scope:hp_patron_passed = { has_relation_friend = scope:hp_patron_risen }
+			}
+			scope:hp_patron_passed = { remove_relation_friend = scope:hp_patron_risen }
+			set_local_variable = {
+				name = hp_seat_were_friends
+				value = 1
+			}
+		}
+		random = {
+			chance = scope:hp_patron_passed.hp_seat_rival_chance
+			set_local_variable = {
+				name = hp_seat_rivals
+				value = 1
+			}
+		}
+		send_interface_message = {
+			type = event_generic_bad
+			title = hp_seat_from_friend_title
+			left_icon = scope:hp_patron_passed
+			right_icon = scope:hp_patron_risen
+			custom_tooltip = hp_seat_from_friend_tt
+			if = {
+				limit = { has_local_variable = hp_seat_were_friends }
+				custom_tooltip = hp_seat_friends_no_more_tt
+			}
+			scope:hp_patron_passed = {
+				add_opinion = {
+					target = scope:hp_patron_risen
+					modifier = jealousy_opinion
+					opinion = -25
+				}
+			}
+			if = {
+				limit = {
+					has_local_variable = hp_seat_rivals
+					scope:hp_patron_passed = { can_set_relation_rival_trigger = { CHARACTER = scope:hp_patron_risen } }
+				}
+				scope:hp_patron_passed = {
+					set_relation_rival = {
+						reason = hp_seat_rival_reason
+						target = scope:hp_patron_risen
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_local_variable = hp_seat_were_friends }
+			remove_local_variable = hp_seat_were_friends
+		}
+		if = {
+			limit = { has_local_variable = hp_seat_rivals }
+			remove_local_variable = hp_seat_rivals
+		}
+		clear_saved_scope = hp_patron_risen
+		clear_saved_scope = hp_patron_passed
 	}
 }

@@ -29,6 +29,12 @@ hp_raise_consort_effect = {
 	if = {
 		limit = { exists = scope:hp_raised_over }
 		custom_tooltip = hp_raised_to_head_tt
+		if = {
+			limit = {
+				scope:hp_raised = { hp_seat_friend_trigger = { HEAD = scope:hp_raised_over } }
+			}
+			custom_tooltip = hp_raised_over_friend_tt
+		}
 		hidden_effect = { hp_raise_to_head_effect = yes }
 	}
 }

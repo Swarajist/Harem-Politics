@@ -71,6 +71,7 @@ hp_officer_tasks_monthly_effect = {
 # Scope: a ruler, after calyver_harem_find_head_effect. Notes who heads the harem, for the Head's tasks,
 # and gives them the Head's office
 hp_officer_tasks_note_head_effect = {
+	hp_seat_from_friend_effect = yes
 	if = {
 		limit = {
 			exists = scope:harem_head
@@ -376,6 +377,8 @@ hp_task_turns_away_high_effect = {
 			hp_duty_consort_trigger = { LIEGE = scope:hp_sway_liege }
 			NOT = { scope:hp_sway_liege.var:hp_task_head ?= this }
 			has_variable = favor
+			# Not one they have just brought in
+			NOT = { var:hp_patron ?= $OFFICER$ }
 		}
 		order_by = var:favor
 		max = 6

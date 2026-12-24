@@ -3261,7 +3261,8 @@ types harem_types {
 					hp_harem_authority_names = {
 						blockoverride "names_title" { text = "HP_AUTH_HEAD_MORE_TITLE" }
 						blockoverride "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_rest_head')]" }
-						blockoverride "names_gives" { text = "HP_AUTH_GIVES" }
+						blockoverride "names_gives" { text = "HP_AUTH_GIVES_WHOLE" }
+						blockoverride "names_gives_scaled" { text = "HP_AUTH_GIVES_SCALED" }
 						blockoverride "names_cell"
 						{
 							addcolumn = 210
@@ -3404,7 +3405,8 @@ types harem_types {
 					hp_harem_authority_names = {
 						blockoverride "names_title" { text = "HP_AUTH_KEEPER_MORE_TITLE" }
 						blockoverride "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_rest_keeper')]" }
-						blockoverride "names_gives" { text = "HP_AUTH_GIVES" }
+						blockoverride "names_gives" { text = "HP_AUTH_GIVES_WHOLE" }
+						blockoverride "names_gives_scaled" { text = "HP_AUTH_GIVES_SCALED" }
 						blockoverride "names_cell"
 						{
 							addcolumn = 210
@@ -3545,7 +3547,9 @@ types harem_types {
 						text = "[Character.GetFirstNameNoTooltip]"
 					}
 
+					# In whole numbers, unless all the votes together are held to the most they may give
 					text_single = {
+						visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_votes_scale'), '(CFixedPoint)1' ) )]"
 						parentanchor = top|hcenter
 						position = { 0 115 }
 						max_width = 98
@@ -3555,7 +3559,20 @@ types harem_types {
 						tooltipwidget = {
 							hp_harem_authority_why = {}
 						}
-						text = "HP_AUTH_GIVES"
+						text = "HP_AUTH_GIVES_WHOLE"
+					}
+					text_single = {
+						visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_votes_scale'), '(CFixedPoint)1' )]"
+						parentanchor = top|hcenter
+						position = { 0 115 }
+						max_width = 98
+						align = center|nobaseline
+						using = Font_Size_Small
+						using = tooltip_below
+						tooltipwidget = {
+							hp_harem_authority_why = {}
+						}
+						text = "HP_AUTH_GIVES_SCALED"
 					}
 				}
 			}
@@ -3613,6 +3630,7 @@ types harem_types {
 							text = "HP_AUTH_NAME"
 						}
 						text_single = {
+							visible = "[Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_votes_scale'), '(CFixedPoint)1' ) )]"
 							parentanchor = left|vcenter
 							position = { 126 0 }
 							max_width = 50
@@ -3621,7 +3639,19 @@ types harem_types {
 							tooltipwidget = {
 								hp_harem_authority_why = {}
 							}
-							block "names_gives" { text = "HP_AUTH_WOULD_GIVE" }
+							block "names_gives" { text = "HP_AUTH_WOULD_GIVE_WHOLE" }
+						}
+						text_single = {
+							visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_votes_scale'), '(CFixedPoint)1' )]"
+							parentanchor = left|vcenter
+							position = { 126 0 }
+							max_width = 50
+							align = nobaseline
+							using = tooltip_below
+							tooltipwidget = {
+								hp_harem_authority_why = {}
+							}
+							block "names_gives_scaled" { text = "HP_AUTH_WOULD_GIVE_SCALED" }
 						}
 						# Win them over to the Head (gold) or the Keeper (slate blue)
 						block "names_buttons"
