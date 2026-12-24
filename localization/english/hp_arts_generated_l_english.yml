@@ -255,12 +255,12 @@
  hp_art_post_court_poet: "[GetCourtPositionType('court_poet_court_position').GetName()]"
  hp_art_post_court_gardener: "[GetCourtPositionType('court_gardener_court_position').GetName()]"
  hp_art_post_court_physician: "[GetCourtPositionType('court_physician_court_position').GetName()]"
- hp_art_post_skill_diplomacy: "[diplomacy|E]"
- hp_art_post_skill_martial: "[martial|E]"
- hp_art_post_skill_prowess: "[prowess|E]"
- hp_art_post_skill_learning: "[learning|E]"
- hp_art_post_skill_intrigue: "[intrigue|E]"
- hp_art_post_skill_stewardship: "[stewardship|E]"
+ hp_art_post_skill_diplomacy: "[diplomacy_i]#P +3#! [diplomacy|E]"
+ hp_art_post_skill_martial: "[martial_i]#P +3#! [martial|E]"
+ hp_art_post_skill_prowess: "[prowess_i]#P +3#! [prowess|E]"
+ hp_art_post_skill_learning: "[learning_i]#P +3#! [learning|E]"
+ hp_art_post_skill_intrigue: "[intrigue_i]#P +3#! [intrigue|E]"
+ hp_art_post_skill_stewardship: "[stewardship_i]#P +3#! [stewardship|E]"
 
  # Asking for a post at court
  hp_arts.0601.court_musician: "[hp_artist.GetSheHe|U] already plays for the harem most evenings, and [hp_artist.GetSheHe] would like to play for the whole court."

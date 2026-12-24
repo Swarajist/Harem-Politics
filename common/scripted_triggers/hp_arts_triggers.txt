@@ -400,7 +400,7 @@ hp_art_post_open_trigger = {
 	scope:hp_arts_liege = {
 		NOT = { has_variable = hp_art_no_$POST$ }
 		OR = {
-			can_employ_court_position_type = $POST$_court_position
+			hp_art_$POST$_free_trigger = yes
 			any_court_position_holder = {
 				type = $POST$_court_position
 				aptitude:$POST$_court_position <= 1
@@ -408,6 +408,69 @@ hp_art_post_open_trigger = {
 			}
 		}
 	}
+}
+# Scope: a ruler. A post is free. can_employ_court_position_type only asks whether their court may have it, not whether somebody has it
+hp_art_court_musician_free_trigger = {
+	can_employ_court_position_type = court_musician_court_position
+	NOT = { employs_court_position = court_musician_court_position }
+}
+hp_art_hp_warden_free_trigger = {
+	can_employ_court_position_type = hp_warden_court_position
+	NOT = { employs_court_position = hp_warden_court_position }
+}
+hp_art_court_jester_free_trigger = {
+	can_employ_court_position_type = court_jester_court_position
+	NOT = { employs_court_position = court_jester_court_position }
+}
+hp_art_master_of_horse_free_trigger = {
+	can_employ_court_position_type = master_of_horse_court_position
+	NOT = { employs_court_position = master_of_horse_court_position }
+}
+hp_art_master_of_hunt_free_trigger = {
+	can_employ_court_position_type = master_of_hunt_court_position
+	NOT = { employs_court_position = master_of_hunt_court_position }
+}
+hp_art_hp_entertainments_free_trigger = {
+	can_employ_court_position_type = hp_entertainments_court_position
+	NOT = { employs_court_position = hp_entertainments_court_position }
+}
+hp_art_court_tutor_free_trigger = {
+	can_employ_court_position_type = court_tutor_court_position
+	NOT = { employs_court_position = court_tutor_court_position }
+}
+hp_art_antiquarian_free_trigger = {
+	can_employ_court_position_type = antiquarian_court_position
+	NOT = { employs_court_position = antiquarian_court_position }
+}
+hp_art_cupbearer_free_trigger = {
+	can_employ_court_position_type = cupbearer_court_position
+	NOT = { employs_court_position = cupbearer_court_position }
+}
+hp_art_food_taster_free_trigger = {
+	can_employ_court_position_type = food_taster_court_position
+	NOT = { employs_court_position = food_taster_court_position }
+}
+hp_art_lady_in_waiting_free_trigger = {
+	can_employ_court_position_type = lady_in_waiting_court_position
+	OR = {
+		NOT = { employs_court_position = lady_in_waiting_court_position }
+		any_court_position_holder = {
+			type = lady_in_waiting_court_position
+			count < 2
+		}
+	}
+}
+hp_art_court_poet_free_trigger = {
+	can_employ_court_position_type = court_poet_court_position
+	NOT = { employs_court_position = court_poet_court_position }
+}
+hp_art_court_gardener_free_trigger = {
+	can_employ_court_position_type = court_gardener_court_position
+	NOT = { employs_court_position = court_gardener_court_position }
+}
+hp_art_court_physician_free_trigger = {
+	can_employ_court_position_type = court_physician_court_position
+	NOT = { employs_court_position = court_physician_court_position }
 }
 # Scope: a consort; scope:hp_arts_liege. They may ask for a post (hp_arts.0601)
 hp_art_may_ask_trigger = {

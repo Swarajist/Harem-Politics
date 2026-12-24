@@ -19,6 +19,7 @@ on_birthday = {
 }
 hp_arts_on_birthday = {
 	trigger = {
+		is_alive = yes
 		has_variable = hp_art_step
 		hp_art_post_changed_trigger = yes
 	}

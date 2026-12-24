@@ -41,8 +41,8 @@
  hp_art_arrives_music_tt: "[THIS.Char.GetFirstName] is already #V Accomplished in Music#!, and can practice it here once [THIS.Char.GetSheHe] has learned $hp_harem_graces_modifier$"
  hp_art_arrives_needlework_tt: "[THIS.Char.GetFirstName] is already #V Accomplished in Needlework#!, and can practice it here once [THIS.Char.GetSheHe] has learned $hp_harem_graces_modifier$"
  hp_art_arrives_dance_tt: "[THIS.Char.GetFirstName] is already #V Accomplished in Dance#!, and can practice it here once [THIS.Char.GetSheHe] has learned $hp_harem_graces_modifier$"
- hp_art_post_suits_tt: "While [THIS.Char.GetSheHe] has the post, [THIS.Char.GetFirstName] practices #P twice#! as fast and has #P +3#! [THIS.Char.Custom('hp_art_ask_skill')]"
- hp_art_post_suits_renowned_tt: "While [THIS.Char.GetSheHe] has the post, [THIS.Char.GetFirstName] has #P +3#! [THIS.Char.Custom('hp_art_ask_skill')]"
+ hp_art_post_suits_tt: "While [THIS.Char.GetSheHe] has the post, [THIS.Char.GetFirstName] practices #P twice#! as fast and has [THIS.Char.Custom('hp_art_ask_skill')]"
+ hp_art_post_suits_renowned_tt: "While [THIS.Char.GetSheHe] has the post, [THIS.Char.GetFirstName] has [THIS.Char.Custom('hp_art_ask_skill')]"
  hp_art_post_empty_tt: "The post stays free"
 
  # Messages
@@ -144,7 +144,7 @@
  hp_arts.0212.d: "You were better. I made the wrong choice."
 
  ### Posts at court ###
- hp_arts.0601.t: "A Post at Court"
+ hp_arts.0601.t: "A Place at Court"
  hp_arts.0601.empty: "The post of [hp_artist.Custom('hp_art_ask_name')] is free at the moment, and [hp_artist.GetFirstName] has come to ask whether [hp_artist.GetSheHe] could have it. "
  hp_arts.0601.taken: "[hp_artist.GetFirstName] would like to be your [hp_artist.Custom('hp_art_ask_name')]. "
  hp_arts.0601.taken_end: "\n\n[hp_holder.GetFirstName] has the post now, but [hp_holder.GetSheHe] isn't very good at it. [hp_artist.GetFirstName] has nothing against [hp_holder.GetHerHim], but [hp_artist.GetSheHe] is sure that [hp_artist.GetSheHe] would do it better."

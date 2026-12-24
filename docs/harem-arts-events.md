@@ -672,7 +672,7 @@ reputation]." Title **A Reputation Lost**: "Your harem is no longer known for [r
 
 # 7. Posts, and the poisoned drink
 
-## 0601. A Post at Court
+## 0601. A Place at Court
 
 **Built.**
 

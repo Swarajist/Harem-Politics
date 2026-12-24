@@ -159,7 +159,7 @@ hp_art_take_pick_effect = {
 # Scope: a consort with var:hp_art; scope:hp_arts_liege. From the beginning
 hp_art_begin_effect = {
 	if = {
-		limit = { var:hp_art = flag:activity }
+		limit = { var:hp_art ?= flag:activity }
 		hp_art_choose_activity_effect = yes
 	}
 	set_variable = {
@@ -193,7 +193,7 @@ hp_art_switch_effect = {
 		value = var:hp_art_pick_$PICK$
 	}
 	if = {
-		limit = { var:hp_art = flag:activity }
+		limit = { var:hp_art ?= flag:activity }
 		hp_art_choose_activity_effect = yes
 	}
 	hp_art_clear_picks_effect = yes
@@ -799,10 +799,10 @@ hp_art_contest_end_effect = {
 
 ### Posts at court (hp_arts.0601) ###
 
-# Scope: the ruler; scope:hp_artist. POST has as many holders as it can: the worst of them
+# Scope: the ruler; scope:hp_artist. If POST isn't free, whoever has it, or the worst of them
 hp_art_find_holder_of_effect = {
 	if = {
-		limit = { NOT = { can_employ_court_position_type = $POST$_court_position } }
+		limit = { hp_art_$POST$_free_trigger = no }
 		ordered_court_position_holder = {
 			type = $POST$_court_position
 			order_by = {
