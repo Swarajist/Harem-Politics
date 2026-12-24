@@ -2835,7 +2835,8 @@ types harem_types {
 
 			hbox = {
 				size = { 100% 100% }
-				datamodel = "[CourtPositionType.GetTasks]"
+				# The first four are the duties (hp_harem_duties_tasks.txt), which are the office's in name only
+				datamodel = "[DataModelSkipFirst( CourtPositionType.GetTasks, '(int32)4' )]"
 
 				item = {
 					hp_harem_duty_task = {
@@ -2882,7 +2883,8 @@ types harem_types {
 
 			hbox = {
 				size = { 100% 100% }
-				datamodel = "[CourtPositionType.GetTasks]"
+				# Those after the first five are the duties (hp_harem_duties_tasks.txt), which are the office's in name only
+				datamodel = "[DataModelFirst( CourtPositionType.GetTasks, '(int32)5' )]"
 
 				item = {
 					widget_court_position_task = {
@@ -3079,14 +3081,12 @@ types harem_types {
 				spacing = 5
 
 				# Why it can't be chosen, when it can't
-				block "duty_reason" {
-					text_multi = {
-						text = "[GetCommandDesc( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
-						layoutpolicy_horizontal = expanding
-						autoresize = yes
-						max_width = 380
-						align = left
-					}
+				text_multi = {
+					text = "[GetCommandDesc( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					max_width = 380
+					align = left
 				}
 
 				text_multi = {
@@ -3097,16 +3097,14 @@ types harem_types {
 					align = left
 				}
 
-				block "duty_click" {
-					text_multi = {
-						visible = "[IsValidCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
-						text = "COURT_POSITION_TASK_CLICK_TT"
-						default_format = "#I"
-						layoutpolicy_horizontal = expanding
-						autoresize = yes
-						max_width = 380
-						align = left
-					}
+				text_multi = {
+					visible = "[IsValidCommand( CourtPosition.ToggleTaskCmd( CourtPositionTaskType.Self ) )]"
+					text = "COURT_POSITION_TASK_CLICK_TT"
+					default_format = "#I"
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					max_width = 380
+					align = left
 				}
 			}
 		}
@@ -3221,9 +3219,7 @@ types harem_types {
 					text = "HP_AUTH_HEAD_TITLE"
 					using = tooltip_below
 					tooltipwidget = {
-						hp_harem_office_tooltip = {
-							blockoverride "office_duties" { datacontext = "[GetCourtPositionType( 'hp_harem_head_duties_court_position' )]" }
-						}
+						hp_harem_office_tooltip = {}
 					}
 				}
 				text_single = {
@@ -3372,9 +3368,7 @@ types harem_types {
 					text = "HP_AUTH_KEEPER_TITLE"
 					using = tooltip_below
 					tooltipwidget = {
-						hp_harem_office_tooltip = {
-							blockoverride "office_duties" { datacontext = "[GetCourtPositionType( 'hp_harem_keeper_duties_court_position' )]" }
-						}
+						hp_harem_office_tooltip = {}
 					}
 				}
 				text_single = {
@@ -3489,34 +3483,6 @@ types harem_types {
 		}
 	}
 
-	# One of an office's tasks, to look at: hovering it shows what it does
-	type hp_harem_office_task = widget {
-		icon = {
-			size = { 40 40 }
-			parentanchor = center
-			texture = "gfx/interface/buttons/button_round_frame.dds"
-
-			background = {
-				texture = "gfx/interface/buttons/button_round_bg.dds"
-				using = Color_Button_Background
-			}
-
-			icon = {
-				size = { 84% 84% }
-				parentanchor = center
-				texture = "[CourtPositionTaskType.GetIcon]"
-			}
-
-			using = tooltip_sw
-			tooltipwidget = {
-				hp_harem_duty_tooltip = {
-					blockoverride "duty_reason" {}
-					blockoverride "duty_click" {}
-				}
-			}
-		}
-	}
-
 	# An office of the harem's, as vanilla shows a court position type (its CourtPositionTypeTooltip), from the CourtPositionType
 	type hp_harem_office_tooltip = court_position_type_tooltip {
 		blockoverride "time_of_service" {}
@@ -3525,46 +3491,6 @@ types harem_types {
 			visible = no
 		}
 		blockoverride "empty_position_tooltip_visibility" {}
-		# Its own tasks, and under them those of its second office
-		blockoverride "tasks" {
-			vbox = {
-				spacing = 2
-
-				hbox = {
-					layoutpolicy_horizontal = expanding
-					fixedgridbox = {
-						addcolumn = 44
-						addrow = 44
-						setitemsizefromcell = yes
-						datamodel_wrap = 5
-						flipdirection = yes
-						datamodel = "[CourtPositionType.GetTasks]"
-
-						item = {
-							hp_harem_office_task = {}
-						}
-					}
-					expand = {}
-				}
-				hbox = {
-					layoutpolicy_horizontal = expanding
-					fixedgridbox = {
-						block "office_duties" {}
-						addcolumn = 44
-						addrow = 44
-						setitemsizefromcell = yes
-						datamodel_wrap = 5
-						flipdirection = yes
-						datamodel = "[CourtPositionType.GetTasks]"
-
-						item = {
-							hp_harem_office_task = {}
-						}
-					}
-					expand = {}
-				}
-			}
-		}
 	}
 
 	# The six staunchest of a side, three to a row: their tie, or how much better they like them

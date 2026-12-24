@@ -1,6 +1,9 @@
 ﻿## Harem Politics: the other tasks of the Head of the Harem and the Harem Keeper (spec section 22k) ##
 # An office works at one task at a time, and these offices' own are Select Palace Beauties and the household's spending. So each holds a
 # second office for these (hp_harem_duties_court_positions.txt), and has one of them under way beside those.
+# They are the office's own tasks too, but only so that the game's tooltip on it lists them all: nothing starts them there. The
+# window's Palace Beauties and spending panels leave them out by their place in that list, which goes by file and then by order:
+# the Head's four duties come before the kinds of beauties, the Keeper's after the five levels of spending
 # All can be chosen from the start. Each does two things:
 #	The first grows with the officer's authority in the harem, which stands for aptitude in these offices, from 60% at
 #		terrible to 140% at excellent, and with Splendor, 10% a level past the first (hp_head_duties_strength,
@@ -17,7 +20,7 @@
 ### The Head of the Harem: its people ###
 
 hp_harem_head_duty_workshops = {
-	court_position_types = { hp_harem_head_duties_court_position }
+	court_position_types = { hp_harem_head_duties_court_position hp_harem_head_court_position }
 
 	# The more a ruler can hold, the more there is to see to
 	cost = {
@@ -50,7 +53,7 @@ hp_harem_head_duty_workshops = {
 
 # Care, guardians for orphans, and their education (hp_children_even_care_effect, hp_child_edu_chance_value, hp_children_rank_5_effect)
 hp_harem_head_duty_children = {
-	court_position_types = { hp_harem_head_duties_court_position }
+	court_position_types = { hp_harem_head_duties_court_position hp_harem_head_court_position }
 
 	cost = {
 		round = no
@@ -90,7 +93,7 @@ hp_harem_head_duty_children = {
 }
 
 hp_harem_head_duty_graces = {
-	court_position_types = { hp_harem_head_duties_court_position }
+	court_position_types = { hp_harem_head_duties_court_position hp_harem_head_court_position }
 
 	on_start = {
 		hidden_effect = {
@@ -113,7 +116,7 @@ hp_harem_head_duty_graces = {
 
 # Its events go better, too: they ask hp_duty_going_trigger, beside the Grand Consort's Encourage Relationships
 hp_harem_head_duty_peace = {
-	court_position_types = { hp_harem_head_duties_court_position }
+	court_position_types = { hp_harem_head_duties_court_position hp_harem_head_court_position }
 
 	on_start = {
 		hidden_effect = {
@@ -137,7 +140,7 @@ hp_harem_head_duty_peace = {
 ### The Harem Keeper: its doors ###
 
 hp_harem_keeper_duty_network = {
-	court_position_types = { hp_harem_keeper_duties_court_position }
+	court_position_types = { hp_harem_keeper_duties_court_position hp_harem_keeper_court_position }
 
 	cost = {
 		round = no
@@ -172,7 +175,7 @@ hp_harem_keeper_duty_network = {
 
 # The favor engine evens out the claims (hp_favor_even_claims_effect)
 hp_harem_keeper_duty_chambers = {
-	court_position_types = { hp_harem_keeper_duties_court_position }
+	court_position_types = { hp_harem_keeper_duties_court_position hp_harem_keeper_court_position }
 
 	on_start = {
 		hidden_effect = {
@@ -194,7 +197,7 @@ hp_harem_keeper_duty_chambers = {
 }
 
 hp_harem_keeper_duty_guard = {
-	court_position_types = { hp_harem_keeper_duties_court_position }
+	court_position_types = { hp_harem_keeper_duties_court_position hp_harem_keeper_court_position }
 
 	on_start = {
 		hidden_effect = {
