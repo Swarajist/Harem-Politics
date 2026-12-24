@@ -89,6 +89,8 @@ hp_harem_head_court_position = {
 
 	custom_employer_modifier_description = hp_harem_head_employer_desc
 
+	is_powerful_agent = yes
+
 	# A new holder has no task yet
 	on_court_position_received = {
 		hidden_effect = {

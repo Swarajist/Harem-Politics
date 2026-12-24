@@ -1,7 +1,7 @@
 ﻿l_english:
  ### The office of the Head of the Harem ###
  hp_harem_head_court_position: "Head of the Harem"
- hp_harem_head_court_position_desc: "Whoever heads the [harem|E] holds this office: it cannot be given to anyone else. They answer for its people: who joins it, how they live together, and how its children are raised."
- hp_harem_head_employer_desc: "Oversees the people of your [harem|E], as well as their [Concept( 'hp_harem_authority', 'Authority' )|E] allows"
+ hp_harem_head_court_position_desc: "The Head of the Harem is the first among the people of the [harem|E]. They welcome newcomers, settle quarrels between consorts, and see to it that the children are raised well."
+ hp_harem_head_employer_desc: "Oversees the people in your [harem|E] based on their [Concept( 'hp_harem_authority', 'Authority' )|E]"
  hp_harem_head_office_seat_tt: "Heads your [harem|E]"
  HP_HAREM_BEAUTIES_NO_OFFICE_TT: "#T $HP_HAREM_BEAUTIES$#!\nThe Head of the Harem cannot take up their office now: they are imprisoned, incapable or otherwise kept from it, or you keep no [harem|E] with [harem_splendor|E]."
