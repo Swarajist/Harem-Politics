@@ -11,9 +11,12 @@
 #	hp_art_beaten: can't ask for a contest yet; hp_art_contested: has just been through one
 #	hp_art_pick_1 to 3: the arts to choose from (hp_art_choose_picks_effect)
 #	hp_graces: taught Harem Graces (hp_graces_learn_effect, hp_has_graces_trigger)
+#	hp_art_post: flag:<post> they have at court, if it suits their art and they are Accomplished or better (hp_art_find_post_effect)
+#	hp_art_ask: flag:<post> they ask for (hp_arts.0601); hp_art_asked: they have asked, and don't again yet
 # They have one modifier for all of it (hp_art_sync_effect): Harem Graces, then Beginner, Accomplished and Renowned in their art,
 # and the same way back if they are Forgotten for long (hp_art_rust_effect)
-# On the ruler: hp_art_star_<art>, whoever is Renowned in it; hp_arts_quiet: no events of the arts for now
+# On the ruler: hp_art_star_<art>, whoever is Renowned in it; hp_arts_quiet: no events of the arts for now; hp_art_no_<post>: it was
+# refused, and nobody asks for it; hp_art_master_due: months until the Master of Entertainments gives a lesson
 
 # Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect), after the officers' tasks
 hp_arts_monthly_effect = {
@@ -22,6 +25,7 @@ hp_arts_monthly_effect = {
 		limit = { hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege } }
 		hp_art_month_effect = yes
 	}
+	hp_art_master_lesson_effect = yes
 	hp_art_stars_effect = yes
 	hp_arts_event_effect = yes
 }
@@ -43,6 +47,11 @@ hp_art_month_effect = {
 			has_variable = hp_art_step
 			has_character_modifier = hp_harem_graces_modifier
 		}
+		hp_art_sync_effect = yes
+	}
+	# Given a post at court that suits their art, or dismissed from it
+	else_if = {
+		limit = { hp_art_post_changed_trigger = yes }
 		hp_art_sync_effect = yes
 	}
 	if = {
@@ -366,6 +375,113 @@ hp_art_skill_point_effect = {
 	}
 }
 
+# Root = a player ruler; scope:hp_arts_liege, the same. The Master of Entertainments gives one of the consorts a lesson in an art that is
+# shown to guests: 25 practice, every 12 to 4 months by aptitude (hp_art_master_months). With nobody to teach, the next month looks again
+hp_art_master_lesson_effect = {
+	if = {
+		limit = { exists = court_position:hp_entertainments_court_position }
+		if = {
+			limit = { NOT = { has_variable = hp_art_master_due } }
+			set_variable = {
+				name = hp_art_master_due
+				value = hp_art_master_months
+			}
+		}
+		else_if = {
+			limit = { var:hp_art_master_due > 1 }
+			change_variable = {
+				name = hp_art_master_due
+				add = -1
+			}
+		}
+		else = {
+			if = {
+				limit = { exists = scope:hp_graced }
+				clear_saved_scope = hp_graced
+			}
+			random_consort = {
+				limit = {
+					hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+					hp_art_lesson_trigger = yes
+					hp_art_is_shown_trigger = yes
+					NOR = {
+						has_court_position = hp_entertainments_court_position
+						has_character_modifier = forgotten_consort_modifier
+					}
+				}
+				save_scope_as = hp_graced
+			}
+			if = {
+				limit = { exists = scope:hp_graced }
+				set_variable = {
+					name = hp_art_master_due
+					value = hp_art_master_months
+				}
+				send_interface_message = {
+					type = event_generic_good
+					title = hp_art_lesson_title
+					left_icon = scope:hp_graced
+					right_icon = court_position:hp_entertainments_court_position
+					scope:hp_graced = {
+						hp_art_practice_gain_effect = { AMOUNT = 25 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Root = a child judged on their birthday; scope:hp_care_liege (calyver_child_care_year_effect). While the Head oversees the children,
+# one whose mother (or father) in the harem is Accomplished or better may learn something of the art: a point in its skill
+hp_art_child_lesson_effect = {
+	if = {
+		limit = {
+			age >= childhood_education_start_age
+			scope:hp_care_liege = {
+				is_ai = no
+				hp_duty_going_trigger = { OFFICE = head DUTY = children APTITUDE = 0 }
+			}
+		}
+		random_parent = {
+			limit = {
+				hp_duty_consort_trigger = { LIEGE = scope:hp_care_liege }
+				hp_art_accomplished_trigger = yes
+			}
+			save_scope_as = hp_art_parent
+		}
+		if = {
+			limit = { exists = scope:hp_art_parent }
+			random = {
+				chance = scope:hp_care_liege.hp_art_child_chance
+				save_scope_as = hp_art_pupil
+				scope:hp_care_liege = {
+					send_interface_message = {
+						type = event_generic_good
+						title = hp_art_child_lesson_title
+						left_icon = scope:hp_art_pupil
+						right_icon = scope:hp_art_parent
+						scope:hp_art_pupil = {
+							hp_art_child_point_effect = { SKILL = diplomacy }
+							hp_art_child_point_effect = { SKILL = martial }
+							hp_art_child_point_effect = { SKILL = stewardship }
+							hp_art_child_point_effect = { SKILL = intrigue }
+							hp_art_child_point_effect = { SKILL = learning }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+hp_art_child_point_effect = {
+	if = {
+		limit = {
+			scope:hp_art_parent = { hp_art_skill_is_$SKILL$_trigger = yes }
+		}
+		add_$SKILL$_skill = 1
+	}
+}
+
 # Scope: someone who joins a player's harem by an event; scope:hp_arts_liege. It is what they lived by: Accomplished in ART
 hp_art_arrive_effect = {
 	if = {
@@ -625,6 +741,88 @@ hp_art_contest_end_effect = {
 	}
 }
 
+### Posts at court (hp_arts.0601) ###
+
+# Scope: the ruler; scope:hp_artist. POST has as many holders as it can: the worst of them
+hp_art_find_holder_of_effect = {
+	if = {
+		limit = { NOT = { can_employ_court_position_type = $POST$_court_position } }
+		ordered_court_position_holder = {
+			type = $POST$_court_position
+			order_by = {
+				value = aptitude:$POST$_court_position
+				multiply = -1
+			}
+			save_scope_as = hp_holder
+		}
+	}
+}
+# Scope: the ruler; scope:hp_artist, and scope:hp_holder if somebody has POST. Vanilla takes 30 opinion for a post that is taken away: the
+# event has its own, so it is kept from doing that
+hp_art_appoint_effect = {
+	if = {
+		limit = { exists = scope:hp_holder }
+		hidden_effect = {
+			scope:hp_holder = {
+				add_character_flag = {
+					flag = no_revoke_opinion_loss
+					days = 1
+				}
+			}
+		}
+		replace_court_position = {
+			recipient = scope:hp_artist
+			holder = scope:hp_holder
+			court_position = $POST$_court_position
+		}
+	}
+	else = {
+		appoint_court_position = {
+			recipient = scope:hp_artist
+			court_position = $POST$_court_position
+		}
+	}
+}
+hp_art_no_post_effect = {
+	set_variable = {
+		name = hp_art_no_$POST$
+		days = 1825
+	}
+}
+# Scope: the ruler; scope:hp_arts_liege, the same; scope:hp_artist. The post is theirs
+hp_art_post_given_effect = {
+	hp_art_give_post_effect = yes
+	scope:hp_artist = {
+		if = {
+			limit = { var:hp_art_step = 3 }
+			custom_tooltip = hp_art_post_suits_renowned_tt
+		}
+		else = { custom_tooltip = hp_art_post_suits_tt }
+		add_opinion = {
+			target = scope:hp_arts_liege
+			modifier = grateful_opinion
+			opinion = 15
+		}
+		hidden_effect = {
+			hp_art_sync_effect = yes
+			hp_art_post_asked_effect = yes
+		}
+	}
+}
+# Scope: the ruler; scope:hp_artist. They don't get the post
+hp_art_post_refused_effect = {
+	hidden_effect = {
+		hp_art_refuse_post_effect = yes
+		scope:hp_artist = { hp_art_post_asked_effect = yes }
+	}
+}
+hp_art_post_asked_effect = {
+	set_variable = {
+		name = hp_art_asked
+		days = 1825
+	}
+}
+
 ### Events ###
 
 # Root = a player ruler; scope:hp_arts_liege, the same. At most one event of the arts in three months, the most pressing first
@@ -691,11 +889,27 @@ hp_arts_event_effect = {
 				scope:hp_arts_liege = { hp_arts_fire_effect = { EVENT = 0001 } }
 			}
 		}
+		# Someone would like a post at court
+		if = {
+			limit = { NOT = { has_variable = hp_arts_quiet } }
+			random = {
+				chance = 25
+				random_consort = {
+					limit = {
+						hp_art_may_ask_trigger = yes
+						hp_art_any_post_open_trigger = yes
+					}
+					hp_art_choose_post_effect = yes
+					save_scope_as = hp_artist
+					scope:hp_arts_liege = { hp_arts_fire_effect = { EVENT = 0601 } }
+				}
+			}
+		}
 		# A gift is noticed
 		if = {
 			limit = { NOT = { has_variable = hp_arts_quiet } }
 			random = {
-				chance = 12
+				chance = hp_art_gift_chance
 				random_consort = {
 					limit = {
 						hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
@@ -717,7 +931,7 @@ hp_arts_event_effect = {
 		if = {
 			limit = { NOT = { has_variable = hp_arts_quiet } }
 			random = {
-				chance = 6
+				chance = hp_art_secret_chance
 				random_consort = {
 					limit = {
 						hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
@@ -883,6 +1097,78 @@ hp_test_arts_ready_effect = {
 		}
 	}
 	hp_arts_event_effect = yes
+}
+# Root = a player ruler. Somebody asks for a post at court now: whoever may, or a consort who is given an art that one of the posts suits
+hp_test_arts_post_effect = {
+	save_scope_as = hp_arts_liege
+	random_consort = {
+		limit = {
+			hp_art_may_ask_trigger = yes
+			hp_art_any_post_open_trigger = yes
+		}
+		save_scope_as = hp_artist
+	}
+	if = {
+		limit = { NOT = { exists = scope:hp_artist } }
+		random_consort = {
+			limit = {
+				hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+				is_available_adult = yes
+				NOR = {
+					has_variable = hp_art_post
+					has_character_modifier = forgotten_consort_modifier
+				}
+				trigger_if = {
+					limit = { has_variable = hp_art_step }
+					var:hp_art_step < 3
+				}
+			}
+			save_scope_as = hp_test_asker
+			if = {
+				limit = { has_variable = hp_art_asked }
+				remove_variable = hp_art_asked
+			}
+			hp_test_arts_try_post_effect = { ART = music }
+			hp_test_arts_try_post_effect = { ART = verse }
+			hp_test_arts_try_post_effect = { ART = gardens }
+			hp_test_arts_try_post_effect = { ART = perfumes }
+			hp_test_arts_try_post_effect = { ART = storytelling }
+			hp_test_arts_try_post_effect = { ART = activity }
+			hp_test_arts_try_post_effect = { ART = board_games }
+			hp_test_arts_try_post_effect = { ART = needlework }
+			hp_test_arts_try_post_effect = { ART = cooking }
+			hp_test_arts_try_post_effect = { ART = dance }
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_artist }
+		scope:hp_artist = { hp_art_choose_post_effect = yes }
+		trigger_event = hp_arts.0601
+	}
+	else = {
+		send_interface_message = {
+			type = event_generic_neutral
+			title = hp_test_arts_no_post_title
+		}
+	}
+}
+hp_test_arts_try_post_effect = {
+	if = {
+		limit = { NOT = { exists = scope:hp_artist } }
+		set_variable = {
+			name = hp_art
+			value = flag:$ART$
+		}
+		hp_art_begin_effect = { PROGRESS = 0 }
+		hp_art_set_step_effect = {
+			STEP = 2
+			PROGRESS = 0
+		}
+		if = {
+			limit = { hp_art_any_post_open_trigger = yes }
+			save_scope_as = hp_artist
+		}
+	}
 }
 hp_test_arts_skill_effect = {
 	if = {

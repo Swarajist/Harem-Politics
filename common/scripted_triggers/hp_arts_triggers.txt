@@ -212,3 +212,434 @@ hp_art_falconry_allowed_trigger = {
 		}
 	}
 }
+
+# Scope: a character. Accomplished in their art, or Renowned
+hp_art_accomplished_trigger = {
+	has_variable = hp_art_step
+	var:hp_art_step >= 2
+}
+
+### Posts at court ###
+# Scope: a character. They have been given a post that suits their art, or have lost it, since hp_art_find_post_effect looked
+hp_art_post_changed_trigger = {
+	OR = {
+		AND = {
+			has_variable = hp_art_post
+			hp_art_post_kept_trigger = no
+		}
+		AND = {
+			NOT = { has_variable = hp_art_post }
+			hp_art_in_post_trigger = yes
+		}
+	}
+}
+# Scope: a character with var:hp_art_post. They still have that post
+hp_art_post_kept_trigger = {
+	OR = {
+		AND = {
+			var:hp_art_post ?= flag:court_musician
+			has_court_position = court_musician_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:hp_warden
+			has_court_position = hp_warden_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:court_jester
+			has_court_position = court_jester_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:master_of_horse
+			has_court_position = master_of_horse_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:master_of_hunt
+			has_court_position = master_of_hunt_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:hp_entertainments
+			has_court_position = hp_entertainments_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:court_tutor
+			has_court_position = court_tutor_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:antiquarian
+			has_court_position = antiquarian_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:cupbearer
+			has_court_position = cupbearer_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:food_taster
+			has_court_position = food_taster_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:lady_in_waiting
+			has_court_position = lady_in_waiting_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:court_poet
+			has_court_position = court_poet_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:court_gardener
+			has_court_position = court_gardener_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:court_physician
+			has_court_position = court_physician_court_position
+		}
+	}
+}
+# Scope: a character. At least Accomplished, and in a post that suits their art
+hp_art_in_post_trigger = {
+	hp_art_accomplished_trigger = yes
+	OR = {
+		AND = {
+			var:hp_art ?= flag:music
+			has_court_position = court_musician_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:storytelling
+			OR = {
+				has_court_position = hp_warden_court_position
+				has_court_position = court_jester_court_position
+			}
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:riding
+			has_court_position = master_of_horse_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+			OR = {
+				has_court_position = master_of_hunt_court_position
+				has_court_position = hp_entertainments_court_position
+			}
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:polo
+			has_court_position = master_of_horse_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+			OR = {
+				has_court_position = master_of_hunt_court_position
+				has_court_position = hp_entertainments_court_position
+			}
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:ball_games
+			has_court_position = hp_entertainments_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:pitch_pot
+			has_court_position = hp_entertainments_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:swings
+			has_court_position = hp_entertainments_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:boating
+			has_court_position = hp_entertainments_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:sledging
+			has_court_position = hp_entertainments_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:board_games
+			has_court_position = court_tutor_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:needlework
+			has_court_position = antiquarian_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:cooking
+			OR = {
+				has_court_position = cupbearer_court_position
+				has_court_position = food_taster_court_position
+			}
+		}
+		AND = {
+			var:hp_art ?= flag:dance
+			has_court_position = hp_entertainments_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:perfumes
+			has_court_position = lady_in_waiting_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:verse
+			has_court_position = court_poet_court_position
+		}
+		AND = {
+			var:hp_art ?= flag:gardens
+			OR = {
+				has_court_position = court_gardener_court_position
+				has_court_position = court_physician_court_position
+			}
+		}
+	}
+}
+# Scope: a consort; scope:hp_arts_liege. POST could be theirs: it is empty, or somebody has it who isn't good at it and whom they would
+# do better than. Nobody has asked for it lately in vain
+hp_art_post_open_trigger = {
+	NOT = { has_court_position = $POST$_court_position }
+	would_be_valid_for_court_position = {
+		court_position = $POST$_court_position
+		employer = scope:hp_arts_liege
+	}
+	save_temporary_scope_as = hp_art_asking
+	scope:hp_arts_liege = {
+		NOT = { has_variable = hp_art_no_$POST$ }
+		OR = {
+			can_employ_court_position_type = $POST$_court_position
+			any_court_position_holder = {
+				type = $POST$_court_position
+				aptitude:$POST$_court_position <= 1
+				aptitude:$POST$_court_position < scope:hp_art_asking.aptitude:$POST$_court_position
+			}
+		}
+	}
+}
+# Scope: a consort; scope:hp_arts_liege. They may ask for a post (hp_arts.0601)
+hp_art_may_ask_trigger = {
+	hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+	is_available_adult = yes
+	hp_art_accomplished_trigger = yes
+	NOR = {
+		has_variable = hp_art_post
+		has_variable = hp_art_asked
+		has_character_modifier = forgotten_consort_modifier
+	}
+}
+# Scope: a consort; scope:hp_arts_liege. One of the posts that suit their art could be theirs
+hp_art_any_post_open_trigger = {
+	OR = {
+		AND = {
+			var:hp_art ?= flag:music
+			hp_art_post_open_trigger = { POST = court_musician }
+		}
+		AND = {
+			var:hp_art ?= flag:storytelling
+			OR = {
+				hp_art_post_open_trigger = { POST = hp_warden }
+				hp_art_post_open_trigger = { POST = court_jester }
+			}
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:riding
+			hp_art_post_open_trigger = { POST = master_of_horse }
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+			OR = {
+				hp_art_post_open_trigger = { POST = master_of_hunt }
+				hp_art_post_open_trigger = { POST = hp_entertainments }
+			}
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:polo
+			hp_art_post_open_trigger = { POST = master_of_horse }
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+			OR = {
+				hp_art_post_open_trigger = { POST = master_of_hunt }
+				hp_art_post_open_trigger = { POST = hp_entertainments }
+			}
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:ball_games
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:pitch_pot
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:swings
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:boating
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:sledging
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		AND = {
+			var:hp_art ?= flag:board_games
+			hp_art_post_open_trigger = { POST = court_tutor }
+		}
+		AND = {
+			var:hp_art ?= flag:needlework
+			hp_art_post_open_trigger = { POST = antiquarian }
+		}
+		AND = {
+			var:hp_art ?= flag:cooking
+			OR = {
+				hp_art_post_open_trigger = { POST = cupbearer }
+				hp_art_post_open_trigger = { POST = food_taster }
+			}
+		}
+		AND = {
+			var:hp_art ?= flag:dance
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		AND = {
+			var:hp_art ?= flag:perfumes
+			hp_art_post_open_trigger = { POST = lady_in_waiting }
+		}
+		AND = {
+			var:hp_art ?= flag:verse
+			hp_art_post_open_trigger = { POST = court_poet }
+		}
+		AND = {
+			var:hp_art ?= flag:gardens
+			OR = {
+				hp_art_post_open_trigger = { POST = court_gardener }
+				hp_art_post_open_trigger = { POST = court_physician }
+			}
+		}
+	}
+}
+# Scope: a consort; scope:hp_arts_liege. The post they ask for (var:hp_art_ask) could still be theirs
+hp_art_ask_open_trigger = {
+	OR = {
+		AND = {
+			var:hp_art_ask ?= flag:court_musician
+			hp_art_post_open_trigger = { POST = court_musician }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:hp_warden
+			hp_art_post_open_trigger = { POST = hp_warden }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:court_jester
+			hp_art_post_open_trigger = { POST = court_jester }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:master_of_horse
+			hp_art_post_open_trigger = { POST = master_of_horse }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:master_of_hunt
+			hp_art_post_open_trigger = { POST = master_of_hunt }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:hp_entertainments
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:court_tutor
+			hp_art_post_open_trigger = { POST = court_tutor }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:antiquarian
+			hp_art_post_open_trigger = { POST = antiquarian }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:cupbearer
+			hp_art_post_open_trigger = { POST = cupbearer }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:food_taster
+			hp_art_post_open_trigger = { POST = food_taster }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:lady_in_waiting
+			hp_art_post_open_trigger = { POST = lady_in_waiting }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:court_poet
+			hp_art_post_open_trigger = { POST = court_poet }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:court_gardener
+			hp_art_post_open_trigger = { POST = court_gardener }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:court_physician
+			hp_art_post_open_trigger = { POST = court_physician }
+		}
+	}
+}
+
+### Plots (hp_harem_plot_effects.txt) ###
+# Scope: a plotter; scope:harem_liege. Accomplished in ART, and it is of use to them: the game rule allows it, and the Keeper isn't
+# guarding the household
+hp_art_plot_edge_trigger = {
+	NOT = { has_game_rule = hp_arts_in_plots_off }
+	var:hp_art ?= flag:$ART$
+	hp_art_accomplished_trigger = yes
+	scope:harem_liege ?= {
+		NOT = {
+			hp_duty_going_trigger = { OFFICE = keeper DUTY = guard APTITUDE = 0 }
+		}
+	}
+}
+# Scope: a plotter; scope:harem_liege, scope:hp_plot_kind. Their art is of use in this plot
+hp_art_plot_fits_trigger = {
+	OR = {
+		AND = {
+			OR = {
+				scope:hp_plot_kind = flag:whispers
+				scope:hp_plot_kind = flag:poison_tongue
+			}
+			hp_art_plot_edge_trigger = { ART = storytelling }
+		}
+		AND = {
+			OR = {
+				scope:hp_plot_kind = flag:tainted_dish
+				scope:hp_plot_kind = flag:starve_nursery
+			}
+			hp_art_plot_edge_trigger = { ART = cooking }
+		}
+		AND = {
+			OR = {
+				scope:hp_plot_kind = flag:ruined_gown
+				scope:hp_plot_kind = flag:lure_away
+			}
+			hp_art_plot_edge_trigger = { ART = perfumes }
+		}
+		AND = {
+			OR = {
+				scope:hp_plot_kind = flag:barren_herbs
+				scope:hp_plot_kind = flag:bitter_herbs
+			}
+			hp_art_plot_edge_trigger = { ART = gardens }
+		}
+	}
+}
+# Scope: whoever is blamed for a plot. The game rule is on, and they are Accomplished in ART: it gives them away (hp_harem_plot.0101)
+hp_art_plot_clue_trigger = {
+	NOT = { has_game_rule = hp_arts_in_plots_off }
+	var:hp_art ?= flag:$ART$
+	hp_art_accomplished_trigger = yes
+}

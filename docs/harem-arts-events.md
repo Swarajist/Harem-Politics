@@ -674,25 +674,45 @@ reputation]." Title **A Reputation Lost**: "Your harem is no longer known for [r
 
 ## 0601. A Post at Court
 
-*When:* a consort is Accomplished, and a post that suits her art is empty or its holder has a poor aptitude.
+**Built.**
 
-**Empty:**
+*When:* a consort is Accomplished, and a post that suits her art is free, or its holder has a poor aptitude and a worse one than hers.
 
-> The post of [position] is empty, and [consort] has asked for it. She says that she already does most of the work, and that she
-> would like to have the title as well.
+**Free:**
+
+> The post of [position] is free at the moment, and [consort] has come to ask whether she could have it. [Line for the post.]
 
 - **"The post is yours."** She becomes [position]. Opinion +15.
 - **"I have someone else in mind."** Nothing. Opinion -10 if she is Ambitious.
 
 **Taken:**
 
-> [consort] would like to be [position]. [holder] has the post now, and isn't very good at it.
+> [consort] would like to be your [position]. [Line for the post.]
 >
-> [consort] says that she has nothing against [holder]. She just thinks that she would do it better.
+> [holder] has the post now, but isn't very good at it. [consort] has nothing against [holder], but she is sure that she would do it
+> better.
 
-- **"You would. The post is yours."** She becomes [position]. [holder]'s opinion -25.
-- **"Then help [holder] to do it better."** 15 practice for her; they may become friends, or rivals.
+- **"I think so too. The post is yours."** She becomes [position]. [holder]'s opinion -25.
+- **"Then help [holder] to do it better."** 15% practice for her, and a point of the post's skill for [holder]. They may become friends, or
+  rivals.
 - **"[holder] keeps the post."** [holder]'s opinion +10, [consort]'s -10.
+
+| Post | Line |
+|---|---|
+| Court Musician | She already plays for the harem most evenings, and she would like to play for the whole court. |
+| Warden of the Children | The children already come to her for a story every night, and she would like to look after them during the day as well. |
+| Court Jester | She already has the whole harem laughing at supper, and she thinks that your guests could use some of that too. |
+| Master of the Horse | She is in the stables every morning anyway, and she already knows every horse there by name. |
+| Master of the Hunt | She already goes along on every hunt that she can, and she knows the woods better than most of your hunters. |
+| Master of Entertainments | The others already come to her when they are bored, and she has more ideas for the evenings than she knows what to do with. |
+| Tutor | She has already taught half of the harem to play, and she would like to have pupils who listen. |
+| Antiquarian | She has already mended most of the old hangings in the harem, and she would like to look after the rest of your collection too. |
+| Cup-Bearer | She already knows what you like to eat and drink better than anyone else at court. |
+| Food Taster | She knows how every dish should taste, so she would notice at once if there was something wrong with yours. |
+| Lady-in-waiting | She already makes the perfumes that you wear, and she would like to help you with the rest as well. |
+| Court Poet | She already writes a poem for most of your feasts, and she would like to read them out herself. |
+| Court Gardener | She already looks after the garden of the harem, and she has plans for all the others. |
+| Personal Physician | The others already come to her when they are ill, and she would like to have a proper room to see them in. |
 
 ## 0701. The Poisoned Drink
 

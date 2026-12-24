@@ -77,6 +77,11 @@ hp_plot_success_chance_value = {
 		limit = { has_trait = schemer }
 		add = 10
 	}
+	# Accomplished in an art that is of use in it (game rule Arts in Harem Plots)
+	if = {
+		limit = { hp_art_plot_fits_trigger = yes }
+		add = 15
+	}
 	# Murder is hard
 	if = {
 		limit = {
@@ -140,6 +145,13 @@ hp_plot_frame_chance_value = {
 	if = {
 		limit = { has_trait = schemer }
 		add = 10
+	}
+	# Someone who is good at board games thinks ahead
+	if = {
+		limit = {
+			hp_art_plot_edge_trigger = { ART = board_games }
+		}
+		add = 15
 	}
 	min = 0
 	max = 50

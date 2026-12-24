@@ -504,6 +504,24 @@ hp_test_arts_advance_decision = {
 	ai_check_interval = 0
 }
 
+# Debug: somebody asks for a post at court that suits their art (hp_arts.0601)
+hp_test_arts_post_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { count >= 1 }
+	}
+
+	effect = { hp_test_arts_post_effect = yes }
+
+	ai_check_interval = 0
+}
+
 # Debug: somebody is ready to be Renowned, or to challenge whoever is
 hp_test_arts_ready_decision = {
 	decision_group_type = debug

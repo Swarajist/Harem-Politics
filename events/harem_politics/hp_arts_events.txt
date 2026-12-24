@@ -1728,3 +1728,239 @@ hp_arts.0212 = {
 		}
 	}
 }
+
+##################################################
+# Posts at court
+##################################################
+
+### A Post at Court: a consort who is Accomplished asks for a post that suits their art (var:hp_art_ask). It is empty, or somebody has
+### it who isn't good at it (scope:hp_holder) ###
+hp_arts.0601 = {
+	type = character_event
+	title = hp_arts.0601.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hp_holder }
+				desc = hp_arts.0601.taken
+			}
+			desc = hp_arts.0601.empty
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:court_musician }
+				}
+				desc = hp_arts.0601.court_musician
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:hp_warden }
+				}
+				desc = hp_arts.0601.hp_warden
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:court_jester }
+				}
+				desc = hp_arts.0601.court_jester
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:master_of_horse }
+				}
+				desc = hp_arts.0601.master_of_horse
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:master_of_hunt }
+				}
+				desc = hp_arts.0601.master_of_hunt
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:hp_entertainments }
+				}
+				desc = hp_arts.0601.hp_entertainments
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:court_tutor }
+				}
+				desc = hp_arts.0601.court_tutor
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:antiquarian }
+				}
+				desc = hp_arts.0601.antiquarian
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+				}
+				desc = hp_arts.0601.cupbearer
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
+				}
+				desc = hp_arts.0601.food_taster
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+				}
+				desc = hp_arts.0601.lady_in_waiting
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:court_poet }
+				}
+				desc = hp_arts.0601.court_poet
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:court_gardener }
+				}
+				desc = hp_arts.0601.court_gardener
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:court_physician }
+				}
+				desc = hp_arts.0601.court_physician
+			}
+		}
+		triggered_desc = {
+			trigger = { exists = scope:hp_holder }
+			desc = hp_arts.0601.taken_end
+		}
+	}
+	theme = family
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = scope:hp_artist
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:hp_holder
+		trigger = { exists = scope:hp_holder }
+		animation = worry
+	}
+
+	trigger = {
+		scope:hp_artist = {
+			hp_art_may_ask_trigger = yes
+			hp_art_ask_open_trigger = yes
+		}
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+		if = {
+			limit = { exists = scope:hp_holder }
+			clear_saved_scope = hp_holder
+		}
+		hp_art_find_post_holder_effect = yes
+	}
+
+	option = { # The post is yours
+		name = {
+			trigger = { NOT = { exists = scope:hp_holder } }
+			text = hp_arts.0601.a
+		}
+		name = {
+			trigger = { exists = scope:hp_holder }
+			text = hp_arts.0601.a_taken
+		}
+		hp_art_post_given_effect = yes
+		scope:hp_holder ?= {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -25
+			}
+		}
+	}
+	option = { # Somebody else, some day
+		name = hp_arts.0601.b
+		trigger = { NOT = { exists = scope:hp_holder } }
+		custom_tooltip = hp_art_post_empty_tt
+		if = {
+			limit = {
+				scope:hp_artist = { has_trait = ambitious }
+			}
+			scope:hp_artist = {
+				add_opinion = {
+					target = root
+					modifier = disappointed_opinion
+					opinion = -10
+				}
+			}
+		}
+		hp_art_post_refused_effect = yes
+	}
+	option = { # Help them instead
+		name = hp_arts.0601.c
+		trigger = { exists = scope:hp_holder }
+		scope:hp_artist = {
+			if = {
+				limit = { hp_art_learning_trigger = yes }
+				hp_art_practice_gain_effect = { AMOUNT = 15 }
+			}
+		}
+		scope:hp_holder = { hp_art_help_holder_effect = yes }
+		random_list = {
+			40 = {
+				trigger = {
+					scope:hp_artist = {
+						can_set_relation_friend_trigger = { CHARACTER = scope:hp_holder }
+					}
+				}
+				desc = hp_arts.0601.c.friends
+				scope:hp_artist = {
+					set_relation_friend = {
+						reason = hp_friend_art_post
+						target = scope:hp_holder
+					}
+				}
+			}
+			20 = {
+				trigger = {
+					scope:hp_artist = {
+						can_set_relation_rival_trigger = { CHARACTER = scope:hp_holder }
+					}
+				}
+				desc = hp_arts.0601.c.rivals
+				scope:hp_artist = {
+					set_relation_rival = {
+						reason = hp_rival_art_post
+						target = scope:hp_holder
+					}
+				}
+			}
+			40 = { desc = hp_arts.0601.c.nothing }
+		}
+		hp_art_post_refused_effect = yes
+	}
+	option = { # Nothing changes
+		name = hp_arts.0601.d
+		trigger = { exists = scope:hp_holder }
+		scope:hp_holder = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 10
+			}
+		}
+		scope:hp_artist = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -10
+			}
+		}
+		hp_art_post_refused_effect = yes
+	}
+}

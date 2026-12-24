@@ -40,8 +40,12 @@
  hp_art_arrives_music_tt: "[THIS.Char.GetFirstName] is already #V Accomplished in Music#!"
  hp_art_arrives_needlework_tt: "[THIS.Char.GetFirstName] is already #V Accomplished in Needlework#!"
  hp_art_arrives_dance_tt: "[THIS.Char.GetFirstName] is already #V Accomplished in Dance#!"
+ hp_art_post_suits_tt: "While [THIS.Char.GetSheHe] has the post, [THIS.Char.GetFirstName] practices #P twice#! as fast and has #P +3#! [THIS.Char.Custom('hp_art_ask_skill')]"
+ hp_art_post_suits_renowned_tt: "While [THIS.Char.GetSheHe] has the post, [THIS.Char.GetFirstName] has #P +3#! [THIS.Char.Custom('hp_art_ask_skill')]"
+ hp_art_post_empty_tt: "The post stays free"
 
  # Messages
+ hp_art_child_lesson_title: "[hp_art_pupil.GetFirstName] Learns from [hp_art_parent.GetFirstName]"
  hp_art_taken_up_title: "A New Art"
  hp_art_taken_up_desc: "[hp_artist.GetName] has taken up [hp_artist.Custom('hp_art_name')]"
  hp_art_chosen_title: "[hp_artist.GetFirstName] Has Decided"
@@ -67,6 +71,10 @@
  # Rivals
  hp_rival_art_contest: "[CHARACTER.GetShortUIName] lost a contest of the harem's arts to [TARGET_CHARACTER.GetShortUIName]."
  hp_rival_art_contest_corresponding: "[TARGET_CHARACTER.GetShortUIName] lost a contest of the harem's arts to [CHARACTER.GetShortUIName]."
+ hp_rival_art_post: "[CHARACTER.GetShortUIName] wanted a post at court that [TARGET_CHARACTER.GetShortUIName] had, and was made to help with it instead."
+ hp_rival_art_post_corresponding: "[TARGET_CHARACTER.GetShortUIName] wanted a post at court that [CHARACTER.GetShortUIName] had, and was made to help with it instead."
+ hp_friend_art_post: "[CHARACTER.GetShortUIName] helped [TARGET_CHARACTER.GetShortUIName] with a post at court."
+ hp_friend_art_post_corresponding: "[TARGET_CHARACTER.GetShortUIName] helped [CHARACTER.GetShortUIName] with a post at court."
 
  ### Taking up an art ###
  hp_arts.0001.t: "Something of [hp_artist.GetHerHis|U] Own"
@@ -134,7 +142,26 @@
  hp_arts.0212.c: "It was one evening. Let it go."
  hp_arts.0212.d: "You were better. I made the wrong choice."
 
+ ### Posts at court ###
+ hp_arts.0601.t: "A Post at Court"
+ hp_arts.0601.empty: "The post of [hp_artist.Custom('hp_art_ask_name')] is free at the moment, and [hp_artist.GetFirstName] has come to ask whether [hp_artist.GetSheHe] could have it. "
+ hp_arts.0601.taken: "[hp_artist.GetFirstName] would like to be your [hp_artist.Custom('hp_art_ask_name')]. "
+ hp_arts.0601.taken_end: "\n\n[hp_holder.GetFirstName] has the post now, but [hp_holder.GetSheHe] isn't very good at it. [hp_artist.GetFirstName] has nothing against [hp_holder.GetHerHim], but [hp_artist.GetSheHe] is sure that [hp_artist.GetSheHe] would do it better."
+ hp_arts.0601.a: "The post is yours."
+ hp_arts.0601.a_taken: "I think so too. The post is yours."
+ hp_arts.0601.b: "I have someone else in mind."
+ hp_arts.0601.c: "Then help [hp_holder.GetFirstName] to do it better."
+ hp_arts.0601.c.friends: "They get along well"
+ hp_arts.0601.c.rivals: "They can't stand each other"
+ hp_arts.0601.c.nothing: "They get the work done"
+ hp_arts.0601.d: "[hp_holder.GetFirstName] keeps the post."
+
  ### Debug ###
+ hp_test_arts_post_decision: "Ask for a Post"
+ hp_test_arts_post_decision_desc: "A consort who is Accomplished asks for a post at court that suits their art. If nobody can, one of the consorts is given an art for which there is a post."
+ hp_test_arts_post_decision_tooltip: "$hp_test_arts_post_decision_desc$"
+ hp_test_arts_post_decision_confirm: "$hp_test_arts_post_decision$"
+ hp_test_arts_no_post_title: "Nobody can ask for a post: all of them are well filled, or your rank is too low for them"
  hp_test_arts_report_decision: "Arts Report"
  hp_test_arts_report_decision_desc: "A message for each consort: their art and step, their practice and talent, and the favor it brings."
  hp_test_arts_report_decision_tooltip: "$hp_test_arts_report_decision_desc$"

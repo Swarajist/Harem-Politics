@@ -6,6 +6,7 @@
 # (bad blood only), failed unnoticed (nothing).
 # On the plotter while a plot runs: var:hp_plot_active, var:hp_plot_liege, var:hp_plot_target, var:hp_plot_kind (a
 # flag), var:hp_plot_vs_child (the victim is a child). After it: var:hp_plot_cooldown.
+# A plotter who is Accomplished in the right art turns to these plots twice as often (hp_art_plot_edge_trigger).
 # On a plot's secret (hp_secret_harem_plot, or secret_murder): var:hp_plot_liege, var:hp_plot_guard, var:hp_plot_kind.
 
 ### Choosing ###
@@ -104,6 +105,10 @@ hp_plot_choose_child_effect = {
 		}
 		random_list = {
 			10 = { # Starve the Nursery
+				modifier = {
+					factor = 2
+					hp_art_plot_edge_trigger = { ART = cooking }
+				}
 				trigger = {
 					scope:hp_plot_victim = { NOT = { has_variable = hp_care_starved } }
 				}
@@ -149,6 +154,10 @@ hp_plot_choose_child_effect = {
 				hp_plot_set_kind_effect = { KIND = encourage_bully }
 			}
 			8 = { # Poison Tongue
+				modifier = {
+					factor = 2
+					hp_art_plot_edge_trigger = { ART = storytelling }
+				}
 				trigger = {
 					scope:harem_liege = {
 						NOT = {
@@ -250,9 +259,17 @@ hp_plot_choose_mother_effect = {
 		}
 		random_list = {
 			10 = { # Whispers
+				modifier = {
+					factor = 2
+					hp_art_plot_edge_trigger = { ART = storytelling }
+				}
 				hp_plot_set_kind_effect = { KIND = whispers }
 			}
 			8 = { # Ruined Gown
+				modifier = {
+					factor = 2
+					hp_art_plot_edge_trigger = { ART = perfumes }
+				}
 				hp_plot_set_kind_effect = { KIND = ruined_gown }
 			}
 			6 = { # Turn Her Maids
@@ -265,12 +282,20 @@ hp_plot_choose_mother_effect = {
 				hp_plot_set_kind_effect = { KIND = steal_jewels }
 			}
 			6 = { # Tainted Dish
+				modifier = {
+					factor = 2
+					hp_art_plot_edge_trigger = { ART = cooking }
+				}
 				trigger = {
 					scope:hp_plot_victim = { NOT = { has_trait = ill } }
 				}
 				hp_plot_set_kind_effect = { KIND = tainted_dish }
 			}
 			6 = { # Barren Herbs
+				modifier = {
+					factor = 2
+					hp_art_plot_edge_trigger = { ART = gardens }
+				}
 				trigger = {
 					scope:hp_plot_victim = {
 						is_pregnant = no
@@ -280,6 +305,10 @@ hp_plot_choose_mother_effect = {
 				hp_plot_set_kind_effect = { KIND = barren_herbs }
 			}
 			8 = { # Lure Him Away
+				modifier = {
+					factor = 2
+					hp_art_plot_edge_trigger = { ART = perfumes }
+				}
 				trigger = {
 					scope:hp_plot_victim = {
 						exists = var:hp_fav_b_intimacy
@@ -315,6 +344,10 @@ hp_plot_choose_mother_effect = {
 				hp_plot_set_kind_effect = { KIND = expose_secret }
 			}
 			20 = { # Bitter Herbs: pregnant rivals
+				modifier = {
+					factor = 2
+					hp_art_plot_edge_trigger = { ART = gardens }
+				}
 				trigger = {
 					scope:hp_plot_victim = { is_pregnant = yes }
 				}

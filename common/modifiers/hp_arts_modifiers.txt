@@ -557,6 +557,509 @@ hp_art_gardens_3_untaught_modifier = {
 	learning = 3
 }
 
+# On a consort who has a post at court that suits their art (hp_art_find_post_effect), from Accomplished on, in place of the
+# above: 3 more in the post's own skill, which raises their aptitude for it without touching vanilla's posts
+hp_art_music_court_musician_2_modifier = {
+	icon = hp_art_music_positive
+	diplomacy = 7
+	attraction_opinion = 5
+}
+hp_art_music_court_musician_2_untaught_modifier = {
+	icon = hp_art_music_positive
+	diplomacy = 5
+}
+hp_art_music_court_musician_3_modifier = {
+	icon = hp_art_music_positive
+	diplomacy = 8
+	attraction_opinion = 5
+}
+hp_art_music_court_musician_3_untaught_modifier = {
+	icon = hp_art_music_positive
+	diplomacy = 6
+}
+hp_art_storytelling_hp_warden_2_modifier = {
+	icon = learning_positive
+	diplomacy = 7
+	attraction_opinion = 5
+}
+hp_art_storytelling_hp_warden_2_untaught_modifier = {
+	icon = learning_positive
+	diplomacy = 5
+}
+hp_art_storytelling_hp_warden_3_modifier = {
+	icon = learning_positive
+	diplomacy = 8
+	attraction_opinion = 5
+}
+hp_art_storytelling_hp_warden_3_untaught_modifier = {
+	icon = learning_positive
+	diplomacy = 6
+}
+hp_art_storytelling_court_jester_2_modifier = {
+	icon = learning_positive
+	diplomacy = 7
+	attraction_opinion = 5
+}
+hp_art_storytelling_court_jester_2_untaught_modifier = {
+	icon = learning_positive
+	diplomacy = 5
+}
+hp_art_storytelling_court_jester_3_modifier = {
+	icon = learning_positive
+	diplomacy = 8
+	attraction_opinion = 5
+}
+hp_art_storytelling_court_jester_3_untaught_modifier = {
+	icon = learning_positive
+	diplomacy = 6
+}
+hp_art_riding_master_of_horse_2_modifier = {
+	icon = horse_positive
+	diplomacy = 2
+	martial = 5
+	attraction_opinion = 5
+}
+hp_art_riding_master_of_horse_2_untaught_modifier = {
+	icon = horse_positive
+	martial = 5
+}
+hp_art_riding_master_of_horse_3_modifier = {
+	icon = horse_positive
+	diplomacy = 2
+	martial = 6
+	attraction_opinion = 5
+}
+hp_art_riding_master_of_horse_3_untaught_modifier = {
+	icon = horse_positive
+	martial = 6
+}
+hp_art_falconry_master_of_hunt_2_modifier = {
+	icon = bird_positive
+	diplomacy = 2
+	martial = 2
+	prowess = 3
+	attraction_opinion = 5
+}
+hp_art_falconry_master_of_hunt_2_untaught_modifier = {
+	icon = bird_positive
+	martial = 2
+	prowess = 3
+}
+hp_art_falconry_master_of_hunt_3_modifier = {
+	icon = bird_positive
+	diplomacy = 2
+	martial = 3
+	prowess = 3
+	attraction_opinion = 5
+}
+hp_art_falconry_master_of_hunt_3_untaught_modifier = {
+	icon = bird_positive
+	martial = 3
+	prowess = 3
+}
+hp_art_falconry_hp_entertainments_2_modifier = {
+	icon = bird_positive
+	diplomacy = 5
+	martial = 2
+	attraction_opinion = 5
+}
+hp_art_falconry_hp_entertainments_2_untaught_modifier = {
+	icon = bird_positive
+	martial = 2
+	diplomacy = 3
+}
+hp_art_falconry_hp_entertainments_3_modifier = {
+	icon = bird_positive
+	diplomacy = 5
+	martial = 3
+	attraction_opinion = 5
+}
+hp_art_falconry_hp_entertainments_3_untaught_modifier = {
+	icon = bird_positive
+	martial = 3
+	diplomacy = 3
+}
+hp_art_polo_master_of_horse_2_modifier = {
+	icon = hp_art_polo_positive
+	diplomacy = 2
+	martial = 5
+	attraction_opinion = 5
+}
+hp_art_polo_master_of_horse_2_untaught_modifier = {
+	icon = hp_art_polo_positive
+	martial = 5
+}
+hp_art_polo_master_of_horse_3_modifier = {
+	icon = hp_art_polo_positive
+	diplomacy = 2
+	martial = 6
+	attraction_opinion = 5
+}
+hp_art_polo_master_of_horse_3_untaught_modifier = {
+	icon = hp_art_polo_positive
+	martial = 6
+}
+hp_art_archery_master_of_hunt_2_modifier = {
+	icon = hp_art_archery_positive
+	diplomacy = 2
+	martial = 2
+	prowess = 3
+	attraction_opinion = 5
+}
+hp_art_archery_master_of_hunt_2_untaught_modifier = {
+	icon = hp_art_archery_positive
+	martial = 2
+	prowess = 3
+}
+hp_art_archery_master_of_hunt_3_modifier = {
+	icon = hp_art_archery_positive
+	diplomacy = 2
+	martial = 3
+	prowess = 3
+	attraction_opinion = 5
+}
+hp_art_archery_master_of_hunt_3_untaught_modifier = {
+	icon = hp_art_archery_positive
+	martial = 3
+	prowess = 3
+}
+hp_art_archery_hp_entertainments_2_modifier = {
+	icon = hp_art_archery_positive
+	diplomacy = 5
+	martial = 2
+	attraction_opinion = 5
+}
+hp_art_archery_hp_entertainments_2_untaught_modifier = {
+	icon = hp_art_archery_positive
+	martial = 2
+	diplomacy = 3
+}
+hp_art_archery_hp_entertainments_3_modifier = {
+	icon = hp_art_archery_positive
+	diplomacy = 5
+	martial = 3
+	attraction_opinion = 5
+}
+hp_art_archery_hp_entertainments_3_untaught_modifier = {
+	icon = hp_art_archery_positive
+	martial = 3
+	diplomacy = 3
+}
+hp_art_ball_games_hp_entertainments_2_modifier = {
+	icon = hp_art_ball_games_positive
+	diplomacy = 5
+	martial = 2
+	attraction_opinion = 5
+}
+hp_art_ball_games_hp_entertainments_2_untaught_modifier = {
+	icon = hp_art_ball_games_positive
+	martial = 2
+	diplomacy = 3
+}
+hp_art_ball_games_hp_entertainments_3_modifier = {
+	icon = hp_art_ball_games_positive
+	diplomacy = 5
+	martial = 3
+	attraction_opinion = 5
+}
+hp_art_ball_games_hp_entertainments_3_untaught_modifier = {
+	icon = hp_art_ball_games_positive
+	martial = 3
+	diplomacy = 3
+}
+hp_art_pitch_pot_hp_entertainments_2_modifier = {
+	icon = hp_art_pitch_pot_positive
+	diplomacy = 5
+	martial = 2
+	attraction_opinion = 5
+}
+hp_art_pitch_pot_hp_entertainments_2_untaught_modifier = {
+	icon = hp_art_pitch_pot_positive
+	martial = 2
+	diplomacy = 3
+}
+hp_art_pitch_pot_hp_entertainments_3_modifier = {
+	icon = hp_art_pitch_pot_positive
+	diplomacy = 5
+	martial = 3
+	attraction_opinion = 5
+}
+hp_art_pitch_pot_hp_entertainments_3_untaught_modifier = {
+	icon = hp_art_pitch_pot_positive
+	martial = 3
+	diplomacy = 3
+}
+hp_art_swings_hp_entertainments_2_modifier = {
+	icon = hp_art_swings_positive
+	diplomacy = 5
+	martial = 2
+	attraction_opinion = 5
+}
+hp_art_swings_hp_entertainments_2_untaught_modifier = {
+	icon = hp_art_swings_positive
+	martial = 2
+	diplomacy = 3
+}
+hp_art_swings_hp_entertainments_3_modifier = {
+	icon = hp_art_swings_positive
+	diplomacy = 5
+	martial = 3
+	attraction_opinion = 5
+}
+hp_art_swings_hp_entertainments_3_untaught_modifier = {
+	icon = hp_art_swings_positive
+	martial = 3
+	diplomacy = 3
+}
+hp_art_boating_hp_entertainments_2_modifier = {
+	icon = hp_art_boating_positive
+	diplomacy = 5
+	martial = 2
+	attraction_opinion = 5
+}
+hp_art_boating_hp_entertainments_2_untaught_modifier = {
+	icon = hp_art_boating_positive
+	martial = 2
+	diplomacy = 3
+}
+hp_art_boating_hp_entertainments_3_modifier = {
+	icon = hp_art_boating_positive
+	diplomacy = 5
+	martial = 3
+	attraction_opinion = 5
+}
+hp_art_boating_hp_entertainments_3_untaught_modifier = {
+	icon = hp_art_boating_positive
+	martial = 3
+	diplomacy = 3
+}
+hp_art_sledging_hp_entertainments_2_modifier = {
+	icon = cold_positive
+	diplomacy = 5
+	martial = 2
+	attraction_opinion = 5
+}
+hp_art_sledging_hp_entertainments_2_untaught_modifier = {
+	icon = cold_positive
+	martial = 2
+	diplomacy = 3
+}
+hp_art_sledging_hp_entertainments_3_modifier = {
+	icon = cold_positive
+	diplomacy = 5
+	martial = 3
+	attraction_opinion = 5
+}
+hp_art_sledging_hp_entertainments_3_untaught_modifier = {
+	icon = cold_positive
+	martial = 3
+	diplomacy = 3
+}
+hp_art_board_games_court_tutor_2_modifier = {
+	icon = wit_positive
+	diplomacy = 2
+	martial = 2
+	learning = 3
+	attraction_opinion = 5
+}
+hp_art_board_games_court_tutor_2_untaught_modifier = {
+	icon = wit_positive
+	martial = 2
+	learning = 3
+}
+hp_art_board_games_court_tutor_3_modifier = {
+	icon = wit_positive
+	diplomacy = 2
+	martial = 3
+	learning = 3
+	attraction_opinion = 5
+}
+hp_art_board_games_court_tutor_3_untaught_modifier = {
+	icon = wit_positive
+	martial = 3
+	learning = 3
+}
+hp_art_needlework_antiquarian_2_modifier = {
+	icon = fashion_positive
+	diplomacy = 2
+	stewardship = 2
+	learning = 3
+	attraction_opinion = 5
+}
+hp_art_needlework_antiquarian_2_untaught_modifier = {
+	icon = fashion_positive
+	stewardship = 2
+	learning = 3
+}
+hp_art_needlework_antiquarian_3_modifier = {
+	icon = fashion_positive
+	diplomacy = 2
+	stewardship = 3
+	learning = 3
+	attraction_opinion = 5
+}
+hp_art_needlework_antiquarian_3_untaught_modifier = {
+	icon = fashion_positive
+	stewardship = 3
+	learning = 3
+}
+hp_art_cooking_cupbearer_2_modifier = {
+	icon = food_positive
+	diplomacy = 5
+	stewardship = 2
+	attraction_opinion = 5
+}
+hp_art_cooking_cupbearer_2_untaught_modifier = {
+	icon = food_positive
+	stewardship = 2
+	diplomacy = 3
+}
+hp_art_cooking_cupbearer_3_modifier = {
+	icon = food_positive
+	diplomacy = 5
+	stewardship = 3
+	attraction_opinion = 5
+}
+hp_art_cooking_cupbearer_3_untaught_modifier = {
+	icon = food_positive
+	stewardship = 3
+	diplomacy = 3
+}
+hp_art_cooking_food_taster_2_modifier = {
+	icon = food_positive
+	diplomacy = 2
+	stewardship = 2
+	intrigue = 3
+	attraction_opinion = 5
+}
+hp_art_cooking_food_taster_2_untaught_modifier = {
+	icon = food_positive
+	stewardship = 2
+	intrigue = 3
+}
+hp_art_cooking_food_taster_3_modifier = {
+	icon = food_positive
+	diplomacy = 2
+	stewardship = 3
+	intrigue = 3
+	attraction_opinion = 5
+}
+hp_art_cooking_food_taster_3_untaught_modifier = {
+	icon = food_positive
+	stewardship = 3
+	intrigue = 3
+}
+hp_art_dance_hp_entertainments_2_modifier = {
+	icon = hp_art_dance_positive
+	diplomacy = 5
+	intrigue = 2
+	attraction_opinion = 5
+}
+hp_art_dance_hp_entertainments_2_untaught_modifier = {
+	icon = hp_art_dance_positive
+	intrigue = 2
+	diplomacy = 3
+}
+hp_art_dance_hp_entertainments_3_modifier = {
+	icon = hp_art_dance_positive
+	diplomacy = 5
+	intrigue = 3
+	attraction_opinion = 5
+}
+hp_art_dance_hp_entertainments_3_untaught_modifier = {
+	icon = hp_art_dance_positive
+	intrigue = 3
+	diplomacy = 3
+}
+hp_art_perfumes_lady_in_waiting_2_modifier = {
+	icon = hp_art_perfumes_positive
+	diplomacy = 5
+	intrigue = 2
+	attraction_opinion = 5
+}
+hp_art_perfumes_lady_in_waiting_2_untaught_modifier = {
+	icon = hp_art_perfumes_positive
+	intrigue = 2
+	diplomacy = 3
+}
+hp_art_perfumes_lady_in_waiting_3_modifier = {
+	icon = hp_art_perfumes_positive
+	diplomacy = 5
+	intrigue = 3
+	attraction_opinion = 5
+}
+hp_art_perfumes_lady_in_waiting_3_untaught_modifier = {
+	icon = hp_art_perfumes_positive
+	intrigue = 3
+	diplomacy = 3
+}
+hp_art_verse_court_poet_2_modifier = {
+	icon = letter_positive
+	diplomacy = 5
+	learning = 2
+	attraction_opinion = 5
+}
+hp_art_verse_court_poet_2_untaught_modifier = {
+	icon = letter_positive
+	learning = 2
+	diplomacy = 3
+}
+hp_art_verse_court_poet_3_modifier = {
+	icon = letter_positive
+	diplomacy = 5
+	learning = 3
+	attraction_opinion = 5
+}
+hp_art_verse_court_poet_3_untaught_modifier = {
+	icon = letter_positive
+	learning = 3
+	diplomacy = 3
+}
+hp_art_gardens_court_gardener_2_modifier = {
+	icon = county_modifier_prosperity_positive
+	diplomacy = 2
+	learning = 2
+	stewardship = 3
+	attraction_opinion = 5
+}
+hp_art_gardens_court_gardener_2_untaught_modifier = {
+	icon = county_modifier_prosperity_positive
+	learning = 2
+	stewardship = 3
+}
+hp_art_gardens_court_gardener_3_modifier = {
+	icon = county_modifier_prosperity_positive
+	diplomacy = 2
+	learning = 3
+	stewardship = 3
+	attraction_opinion = 5
+}
+hp_art_gardens_court_gardener_3_untaught_modifier = {
+	icon = county_modifier_prosperity_positive
+	learning = 3
+	stewardship = 3
+}
+hp_art_gardens_court_physician_2_modifier = {
+	icon = county_modifier_prosperity_positive
+	diplomacy = 2
+	learning = 5
+	attraction_opinion = 5
+}
+hp_art_gardens_court_physician_2_untaught_modifier = {
+	icon = county_modifier_prosperity_positive
+	learning = 5
+}
+hp_art_gardens_court_physician_3_modifier = {
+	icon = county_modifier_prosperity_positive
+	diplomacy = 2
+	learning = 6
+	attraction_opinion = 5
+}
+hp_art_gardens_court_physician_3_untaught_modifier = {
+	icon = county_modifier_prosperity_positive
+	learning = 6
+}
+
 # On the ruler: one for each art in which a consort of theirs is Renowned (hp_art_star_effect). Starting values
 hp_art_star_music_modifier = {
 	icon = hp_art_music_positive

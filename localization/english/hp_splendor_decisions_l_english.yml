@@ -42,4 +42,4 @@
  ### Master of Entertainments ###
  hp_entertainments_court_position: "Master of Entertainments"
  hp_entertainments_court_position_desc: "The $hp_entertainments_court_position$ keeps the singers, dancers and storytellers of a [harem|E] grand enough to need them, and sees that no evening there is like the last."
- hp_entertainments_employer_desc: "$BULLET$$hp_harem_fete_decision$: #P -25%#! cost and #P +50%#! [harem_splendor|E]"
+ hp_entertainments_employer_desc: "$BULLET$$hp_harem_fete_decision$: #P -25%#! cost and #P +50%#! [harem_splendor|E]\n$BULLET$Every #V 12#! to #V 4#! months #weak (based on [aptitude|E])#!, teaches one of your [consorts|E] music, dancing, poetry, needlework or an outdoor art: #P 25%#! practice\n$BULLET$[consorts|E] who are Accomplished in one of these practice up to #P twice#! as fast #weak (based on [aptitude|E])#!"

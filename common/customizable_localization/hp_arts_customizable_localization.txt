@@ -654,6 +654,138 @@ hp_art_pick_3_name = {
 	}
 }
 
+# The post at court they ask for
+hp_art_ask_name = {
+	type = character
+
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_musician }
+		localization_key = hp_art_post_court_musician
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:hp_warden }
+		localization_key = hp_art_post_hp_warden
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_jester }
+		localization_key = hp_art_post_court_jester
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:master_of_horse }
+		localization_key = hp_art_post_master_of_horse
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:master_of_hunt }
+		localization_key = hp_art_post_master_of_hunt
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:hp_entertainments }
+		localization_key = hp_art_post_hp_entertainments
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_tutor }
+		localization_key = hp_art_post_court_tutor
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:antiquarian }
+		localization_key = hp_art_post_antiquarian
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:cupbearer }
+		localization_key = hp_art_post_cupbearer
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:food_taster }
+		localization_key = hp_art_post_food_taster
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:lady_in_waiting }
+		localization_key = hp_art_post_lady_in_waiting
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_poet }
+		localization_key = hp_art_post_court_poet
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_gardener }
+		localization_key = hp_art_post_court_gardener
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_physician }
+		localization_key = hp_art_post_court_physician
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_name_none
+	}
+}
+
+# The skill it takes
+hp_art_ask_skill = {
+	type = character
+
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_musician }
+		localization_key = hp_art_post_skill_diplomacy
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:hp_warden }
+		localization_key = hp_art_post_skill_diplomacy
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_jester }
+		localization_key = hp_art_post_skill_diplomacy
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:master_of_horse }
+		localization_key = hp_art_post_skill_martial
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:master_of_hunt }
+		localization_key = hp_art_post_skill_prowess
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:hp_entertainments }
+		localization_key = hp_art_post_skill_diplomacy
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_tutor }
+		localization_key = hp_art_post_skill_learning
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:antiquarian }
+		localization_key = hp_art_post_skill_learning
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:cupbearer }
+		localization_key = hp_art_post_skill_diplomacy
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:food_taster }
+		localization_key = hp_art_post_skill_intrigue
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:lady_in_waiting }
+		localization_key = hp_art_post_skill_diplomacy
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_poet }
+		localization_key = hp_art_post_skill_diplomacy
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_gardener }
+		localization_key = hp_art_post_skill_stewardship
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:court_physician }
+		localization_key = hp_art_post_skill_learning
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_name_none
+	}
+}
+
 # What the ruler gains when they are Renowned
 hp_art_star_name = {
 	type = character

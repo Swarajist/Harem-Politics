@@ -248,6 +248,18 @@ hp_spouse_cap = {
 	hp_spouse_cap_999 = {
 	}
 }
+# Whether a consort's art is of use to them in a harem plot (hp_art_plot_edge_trigger)
+hp_arts_in_plots = {
+	categories = {
+		harem_politics difficulty
+	}
+
+	default = hp_arts_in_plots_on
+	hp_arts_in_plots_on = {
+	}
+	hp_arts_in_plots_off = {
+	}
+}
 # How many concubines and spouses AI rulers seek (hp_desired_concubines_value, hp_desired_spouses_value): Low halves the
 # default wants, High adds half again, Enormous doubles them. The faith's caps still bind.
 hp_ai_concubines = {

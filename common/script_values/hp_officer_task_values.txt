@@ -248,7 +248,7 @@ hp_task_chambers_share = {
 hp_task_network_cost = 1
 
 # The Warden of the Children (hp_warden_court_position). Scope: a ruler who has one. The chance in percent that a child of the
-# household learns something of them on a birthday
+# household learns something of them on a birthday; a good storyteller does as well as somebody a step better
 hp_warden_lesson_chance = {
 	value = 5
 	if = {
@@ -256,6 +256,15 @@ hp_warden_lesson_chance = {
 		add = {
 			value = court_position:hp_warden_court_position.aptitude:hp_warden_court_position
 			multiply = 15
+		}
+		if = {
+			limit = {
+				court_position:hp_warden_court_position = {
+					var:hp_art ?= flag:storytelling
+					hp_art_accomplished_trigger = yes
+				}
+			}
+			add = 15
 		}
 	}
 }

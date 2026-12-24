@@ -1,6 +1,6 @@
 # Harem Politics: arts of the harem (spec)
 
-Status: steps 1 and 2 of section 13 are built (2026-12-24), not yet tested in the game; the rest is design. Event texts are in `harem-arts-events.md`.
+Status: steps 1 to 3 of section 13 are built (2026-12-24), not yet tested in the game; the rest is design. Event texts are in `harem-arts-events.md`.
 Numbers are starting values. The exact bonuses are left open until the system is built and can be tried in play.
 "She" stands for the scripted pronoun throughout.
 
@@ -339,11 +339,11 @@ Each of the nine tasks does one thing for the arts, on top of what it does now.
 | Cultivate Graces (Head) | **Built.** Every lesson goes to one consort, and takes her on from where she is: Harem Graces, then an art to take up, then practice in it. Nobody waits for the others. Those without Graces come up twice as often. A lesson in the art is +25 practice, and +1 in its skill up to the same limit; +50 if the Head is Accomplished in it |
 | Select Palace Beauties (Head) | Newcomers may have an art (section 11) |
 | Run the Palace Workshops (Head) | A Work takes about ten months instead of thirteen |
-| Keep the Peace (Head) | The loser of a contest does not become a rival |
-| Oversee Children (Head) | From the age of six, a child whose mother is Accomplished or better may gain a point in her art's skill on their birthday |
-| Order the Chambers (Keeper) | The quiet arts are proved to the ruler alone, so those provings come twice as soon |
-| Whisper Network (Keeper) | Hidden gifts and consorts who teach themselves are noticed twice as often |
-| Guard the Household (Keeper) | The quiet arts lose their edge in plots (section 10) |
+| Keep the Peace (Head) | **Built.** The loser of a contest does not become a rival |
+| Oversee Children (Head) | **Built.** From the age of six, a child whose mother is Accomplished may gain a point in her art's skill on their birthday: 6 to 20% by the strength of the task, and twice that if she is Renowned |
+| Order the Chambers (Keeper) | **Built.** The quiet arts are proved to the ruler alone, so those provings come sooner: practice from Accomplished to Renowned counts double |
+| Whisper Network (Keeper) | **Built.** Hidden gifts and consorts who teach themselves are noticed twice as often |
+| Guard the Household (Keeper) | **Built.** The quiet arts lose their edge in plots (section 10) |
 | Household Spending (Keeper) | A Work costs a quarter less |
 
 The strength of the task (60 to 140% by authority, more with Splendor) already sets how often lessons come. The rest is
@@ -353,14 +353,18 @@ simply on while the task runs.
 
 ## 9. Court positions
 
-From Accomplished, a consort is suited to certain posts. While she holds one, her practice counts double and she has
-**In Her Element**: +3 to the post's own skill, which raises her aptitude without touching vanilla's files.
+**Built.** From Accomplished, a consort is suited to certain posts. While she holds one, her practice counts double and she has +3 to
+the post's own skill, which raises her aptitude without touching vanilla's files. There is no modifier of its own for that: the
+one she has changes, like everything else about her art ("Accomplished in Music" becomes "Accomplished Court Musician"), and
+changes back when she loses the post. The game has no way to tell her at once, so the monthly tick sees to it.
+
+Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or a Master of Entertainments up to +1.
 
 | Art | Court positions | Open to wives? |
 |---|---|---|
 | Music | Court Musician | Concubines only |
 | Storytelling | Warden of the Children (ours), Court Jester | Yes |
-| Courtly Activity | Riding, Polo: Master of Horse. Falconry, Archery: Master of Hunt. The rest: Master of Entertainments (ours) | Yes |
+| Courtly Activity | Riding, Polo: Master of Horse. Falconry, Archery: Master of Hunt, or Master of Entertainments where women don't hunt. The rest: Master of Entertainments (ours) | Yes |
 | Board Games | Court Tutor | Concubines only |
 | Needlework | Antiquarian | Concubines only |
 | Cooking | Cupbearer, Food Taster | Concubines only |
@@ -371,10 +375,11 @@ From Accomplished, a consort is suited to certain posts. While she holds one, he
 
 - Vanilla bars the employer's spouse from the posts marked "concubines only". That stays: it gives a concubine something a wife
   can't have.
-- **Master of Entertainments:** teaches the shown arts, a lesson every 4 to 12 months by aptitude, and arranges the dinner for a
-  public proving, so those come sooner with a good one.
+- **Master of Entertainments:** teaches the shown arts, a lesson (+25 practice) every 4 to 12 months by aptitude, and arranges the
+  dinner for a public proving, so those come sooner with a good one: +25% practice from Accomplished for each step of aptitude.
 - **Warden of the Children:** a storyteller in this post teaches as if her aptitude were one step higher.
-- `hp_arts.0601`: an Accomplished consort asks for the post herself.
+- `hp_arts.0601`: an Accomplished consort asks for the post herself, if it is free or its holder has a poor or terrible aptitude and
+  a worse one than hers. She asks once in five years, and nobody asks for a post that was refused for five years.
 
 ---
 
@@ -385,10 +390,10 @@ From Accomplished, a consort is suited to certain posts. While she holds one, he
   quarrel about the Rising Star (`calyver_harem_authority.1003`) can be about her.
 - **Splendor.** Accomplished +2 and Renowned +4 in `calyver_harem_splendor_consort_quality`, beside the +3 for Graces. Works count
   for the Reputation and not for Splendor, so nothing is counted twice.
-- **Present a Jariya.** Opinion +5 / +10 for someone Beginner / Accomplished, beside the +10 for Graces.
+- **Present a Jariya.** **Built.** Opinion +5 / +10 for someone Beginner / Accomplished, beside the +10 for Graces.
 - **Summon to Chambers.** From Accomplished, a good night has one more sentence, by art.
 - **Neglect.** Underfed or Malnourished halves practice, and a cook may help someone who is (`hp_arts.0301`).
-- **Plots.** A beaten holder who becomes a rival is already someone the plot system looks at. With the game rule **Arts in Harem
+- **Plots.** **Built.** A beaten holder who becomes a rival is already someone the plot system looks at. With the game rule **Arts in Harem
   Plots** on (the default), a consort Accomplished in a quiet art also picks the plots below twice as often, and they work 15
   points more often. Guard the Household cancels that.
 
@@ -476,7 +481,8 @@ Storytelling.
 
 1. **Built.** Talent, practice, the modifiers (27 for nine arts, 27 for the activities), favor, Splendor, arrivals; `hp_arts.0001` to `.0004`
 2. **Built.** Provings, contests, the ten ruler modifiers; `.0201` to `.0212`
-3. The officers' tasks, court positions, plots and the game rule; `.0601`
+3. **Built.** The officers' tasks, court positions, plots and the game rule; `.0601`. Works faster (Palace Workshops) and cheaper
+   (Household Spending) wait for step 4, and the lines for Summon to Chambers for step 6
 4. Works on the inspiration system; `.0401` to `.0416`
 5. Reputation; `.0501`, `.0502`
 6. Visits, scenes among consorts, and the additions to existing events; `.01xx`, `.03xx`, `.0701`
@@ -494,7 +500,7 @@ Kept on the consort: `hp_art` (flag), `hp_art_activity` (flag), `hp_art_progress
   (`hp_head_duty_graces_work_effect`), Splendor (`calyver_harem_splendor_consort_quality`), Select Palace Beauties
   (`hp_beauty_wits_effect`, `hp_splendor.0001`), arrivals (`harem_politics.0017`, `.0032`, `.0038`, `.0043`), a new player
   character (`hp_favor_player_change_effect`)
-- Testing, in debug mode: the decisions Arts Report, Advance the Arts and Ready to Be Renowned
+- Testing, in debug mode: the decisions Arts Report, Advance the Arts, Ask for a Post and Ready to Be Renowned
 
 ### Bugs found on the way, fixed 2026-12-24
 

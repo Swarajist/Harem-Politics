@@ -531,7 +531,110 @@ hp_art_month_practice = {
 		limit = { hp_art_has_graces_trigger = no }
 		multiply = 0.5
 	}
+	multiply = hp_art_practice_time
 	min = 0.5
+}
+# How much of their time goes to it: twice as much in a post that suits them (hp_art_find_post_effect); and on the way from
+# Accomplished to Renowned, more while the Keeper orders the chambers, for the arts that are for the ruler alone, and with a
+# good Master of Entertainments, for those that are shown to guests
+hp_art_practice_time = {
+	value = 1
+	if = {
+		limit = { has_variable = hp_art_post }
+		add = 1
+	}
+	if = {
+		limit = { hp_art_accomplished_trigger = yes }
+		if = {
+			limit = { hp_art_is_shown_trigger = yes }
+			add = scope:hp_arts_liege.hp_art_master_share
+		}
+		else_if = {
+			limit = {
+				scope:hp_arts_liege = {
+					hp_duty_going_trigger = { OFFICE = keeper DUTY = chambers APTITUDE = 0 }
+				}
+			}
+			add = 1
+		}
+	}
+}
+
+### Court positions and the officers' tasks: scope = the ruler ###
+# The Master of Entertainments: how much faster those with an art for guests get to be Renowned, a quarter for each step of
+# aptitude; and the months from one lesson to the next, 12 to 4
+hp_art_master_share = {
+	value = 0
+	if = {
+		limit = { exists = court_position:hp_entertainments_court_position }
+		add = {
+			value = court_position:hp_entertainments_court_position.aptitude:hp_entertainments_court_position
+			multiply = 0.25
+		}
+	}
+}
+hp_art_master_months = {
+	value = 12
+	if = {
+		limit = { exists = court_position:hp_entertainments_court_position }
+		subtract = {
+			value = court_position:hp_entertainments_court_position.aptitude:hp_entertainments_court_position
+			multiply = 2
+		}
+	}
+	min = 4
+}
+# The chance in percent, each month, that a hidden gift is noticed (hp_arts.0003), and that somebody is found teaching themselves
+# (hp_arts.0002): twice as much with the Keeper's Whisper Network
+hp_art_gift_chance = {
+	value = 12
+	multiply = hp_art_network_factor
+}
+hp_art_secret_chance = {
+	value = 6
+	multiply = hp_art_network_factor
+}
+hp_art_network_factor = {
+	value = 1
+	if = {
+		limit = {
+			hp_duty_going_trigger = { OFFICE = keeper DUTY = network APTITUDE = 0 }
+		}
+		add = 1
+	}
+}
+# Oversee Children: the chance in percent that a child learns something of their mother's art on a birthday, twice as much if they
+# are Renowned (scope:hp_art_parent)
+hp_art_child_chance = {
+	value = 10
+	if = {
+		limit = { exists = scope:hp_art_parent }
+		if = {
+			limit = {
+				scope:hp_art_parent = { var:hp_art_step = 3 }
+			}
+			multiply = 2
+		}
+	}
+	multiply = hp_head_duties_strength
+}
+
+# Scope: a woman of the ruler's court. What an AI ruler thinks of being given her (hp_present_jariya_interaction): more if she
+# was taught in the harem, and if she has an art
+hp_presented_jariya_value = {
+	value = 30
+	if = {
+		limit = { hp_has_graces_trigger = yes }
+		add = 10
+	}
+	if = {
+		limit = { hp_art_accomplished_trigger = yes }
+		add = 10
+	}
+	else_if = {
+		limit = { has_variable = hp_art_step }
+		add = 5
+	}
 }
 
 # Scope: scope:hp_artist or scope:hp_holder. How well they do on the day of the contest (hp_arts.0211)

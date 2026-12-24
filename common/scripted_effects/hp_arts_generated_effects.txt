@@ -4,6 +4,7 @@
 # Scope: a character. Harem Graces, or what it has grown into: the modifier for their art and step. There is only ever one
 hp_art_sync_effect = {
 	hp_art_clear_modifiers_effect = yes
+	hp_art_find_post_effect = yes
 	if = {
 		limit = { NOT = { has_variable = hp_art_step } }
 		if = {
@@ -21,6 +22,178 @@ hp_art_sync_effect = {
 			remove_character_modifier = hp_harem_graces_modifier
 		}
 		if = {
+			limit = {
+				var:hp_art_post ?= flag:court_musician
+				var:hp_art ?= flag:music
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = music_court_musician }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:hp_warden
+				var:hp_art ?= flag:storytelling
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = storytelling_hp_warden }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:court_jester
+				var:hp_art ?= flag:storytelling
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = storytelling_court_jester }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:master_of_horse
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:riding
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = riding_master_of_horse }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:master_of_hunt
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:falconry
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = falconry_master_of_hunt }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:falconry
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = falconry_hp_entertainments }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:master_of_horse
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:polo
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = polo_master_of_horse }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:master_of_hunt
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:archery
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = archery_master_of_hunt }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:archery
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = archery_hp_entertainments }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:ball_games
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = ball_games_hp_entertainments }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:pitch_pot
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = pitch_pot_hp_entertainments }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:swings
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = swings_hp_entertainments }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:boating
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = boating_hp_entertainments }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:sledging
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = sledging_hp_entertainments }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:court_tutor
+				var:hp_art ?= flag:board_games
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = board_games_court_tutor }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:antiquarian
+				var:hp_art ?= flag:needlework
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = needlework_antiquarian }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:cupbearer
+				var:hp_art ?= flag:cooking
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = cooking_cupbearer }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:food_taster
+				var:hp_art ?= flag:cooking
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = cooking_food_taster }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art ?= flag:dance
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = dance_hp_entertainments }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:lady_in_waiting
+				var:hp_art ?= flag:perfumes
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = perfumes_lady_in_waiting }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:court_poet
+				var:hp_art ?= flag:verse
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = verse_court_poet }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:court_gardener
+				var:hp_art ?= flag:gardens
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = gardens_court_gardener }
+		}
+		else_if = {
+			limit = {
+				var:hp_art_post ?= flag:court_physician
+				var:hp_art ?= flag:gardens
+			}
+			hp_art_give_post_modifier_effect = { IN_POST = gardens_court_physician }
+		}
+		else_if = {
 			limit = { var:hp_art ?= flag:music }
 			hp_art_give_modifier_effect = { KEY = music }
 		}
@@ -144,6 +317,21 @@ hp_art_give_modifier_effect = {
 	}
 	else = { add_character_modifier = hp_art_$KEY$_3_untaught_modifier }
 }
+hp_art_give_post_modifier_effect = {
+	if = {
+		limit = { hp_has_graces_trigger = yes }
+		if = {
+			limit = { var:hp_art_step = 2 }
+			add_character_modifier = hp_art_$IN_POST$_2_modifier
+		}
+		else = { add_character_modifier = hp_art_$IN_POST$_3_modifier }
+	}
+	else_if = {
+		limit = { var:hp_art_step = 2 }
+		add_character_modifier = hp_art_$IN_POST$_2_untaught_modifier
+	}
+	else = { add_character_modifier = hp_art_$IN_POST$_3_untaught_modifier }
+}
 hp_art_clear_modifiers_effect = {
 	hp_art_clear_modifier_effect = { KEY = music }
 	hp_art_clear_modifier_effect = { KEY = storytelling }
@@ -163,6 +351,47 @@ hp_art_clear_modifiers_effect = {
 	hp_art_clear_modifier_effect = { KEY = perfumes }
 	hp_art_clear_modifier_effect = { KEY = verse }
 	hp_art_clear_modifier_effect = { KEY = gardens }
+	hp_art_clear_post_modifier_effect = { IN_POST = music_court_musician }
+	hp_art_clear_post_modifier_effect = { IN_POST = storytelling_hp_warden }
+	hp_art_clear_post_modifier_effect = { IN_POST = storytelling_court_jester }
+	hp_art_clear_post_modifier_effect = { IN_POST = riding_master_of_horse }
+	hp_art_clear_post_modifier_effect = { IN_POST = falconry_master_of_hunt }
+	hp_art_clear_post_modifier_effect = { IN_POST = falconry_hp_entertainments }
+	hp_art_clear_post_modifier_effect = { IN_POST = polo_master_of_horse }
+	hp_art_clear_post_modifier_effect = { IN_POST = archery_master_of_hunt }
+	hp_art_clear_post_modifier_effect = { IN_POST = archery_hp_entertainments }
+	hp_art_clear_post_modifier_effect = { IN_POST = ball_games_hp_entertainments }
+	hp_art_clear_post_modifier_effect = { IN_POST = pitch_pot_hp_entertainments }
+	hp_art_clear_post_modifier_effect = { IN_POST = swings_hp_entertainments }
+	hp_art_clear_post_modifier_effect = { IN_POST = boating_hp_entertainments }
+	hp_art_clear_post_modifier_effect = { IN_POST = sledging_hp_entertainments }
+	hp_art_clear_post_modifier_effect = { IN_POST = board_games_court_tutor }
+	hp_art_clear_post_modifier_effect = { IN_POST = needlework_antiquarian }
+	hp_art_clear_post_modifier_effect = { IN_POST = cooking_cupbearer }
+	hp_art_clear_post_modifier_effect = { IN_POST = cooking_food_taster }
+	hp_art_clear_post_modifier_effect = { IN_POST = dance_hp_entertainments }
+	hp_art_clear_post_modifier_effect = { IN_POST = perfumes_lady_in_waiting }
+	hp_art_clear_post_modifier_effect = { IN_POST = verse_court_poet }
+	hp_art_clear_post_modifier_effect = { IN_POST = gardens_court_gardener }
+	hp_art_clear_post_modifier_effect = { IN_POST = gardens_court_physician }
+}
+hp_art_clear_post_modifier_effect = {
+	if = {
+		limit = { has_character_modifier = hp_art_$IN_POST$_2_modifier }
+		remove_character_modifier = hp_art_$IN_POST$_2_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_art_$IN_POST$_3_modifier }
+		remove_character_modifier = hp_art_$IN_POST$_3_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_art_$IN_POST$_2_untaught_modifier }
+		remove_character_modifier = hp_art_$IN_POST$_2_untaught_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_art_$IN_POST$_3_untaught_modifier }
+		remove_character_modifier = hp_art_$IN_POST$_3_untaught_modifier
+	}
 }
 hp_art_clear_modifier_effect = {
 	if = {
@@ -786,6 +1015,855 @@ hp_art_set_activity_effect = {
 	set_variable = {
 		name = hp_art_activity
 		value = flag:$ACTIVITY$
+	}
+}
+
+### Posts at court ###
+# Scope: a character. var:hp_art_post = the post they have that suits their art, from Accomplished on
+hp_art_find_post_effect = {
+	if = {
+		limit = { has_variable = hp_art_post }
+		remove_variable = hp_art_post
+	}
+	if = {
+		limit = { hp_art_in_post_trigger = yes }
+		if = {
+			limit = {
+				var:hp_art ?= flag:music
+				has_court_position = court_musician_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:court_musician
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:storytelling
+				has_court_position = hp_warden_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:hp_warden
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:storytelling
+				has_court_position = court_jester_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:court_jester
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:riding
+				has_court_position = master_of_horse_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:master_of_horse
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:falconry
+				has_court_position = master_of_hunt_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:master_of_hunt
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:falconry
+				has_court_position = hp_entertainments_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:hp_entertainments
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:polo
+				has_court_position = master_of_horse_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:master_of_horse
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:archery
+				has_court_position = master_of_hunt_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:master_of_hunt
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:archery
+				has_court_position = hp_entertainments_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:hp_entertainments
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:ball_games
+				has_court_position = hp_entertainments_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:hp_entertainments
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:pitch_pot
+				has_court_position = hp_entertainments_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:hp_entertainments
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:swings
+				has_court_position = hp_entertainments_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:hp_entertainments
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:boating
+				has_court_position = hp_entertainments_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:hp_entertainments
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:sledging
+				has_court_position = hp_entertainments_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:hp_entertainments
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:board_games
+				has_court_position = court_tutor_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:court_tutor
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:needlework
+				has_court_position = antiquarian_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:antiquarian
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:cooking
+				has_court_position = cupbearer_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:cupbearer
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:cooking
+				has_court_position = food_taster_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:food_taster
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:dance
+				has_court_position = hp_entertainments_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:hp_entertainments
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:perfumes
+				has_court_position = lady_in_waiting_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:lady_in_waiting
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:verse
+				has_court_position = court_poet_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:court_poet
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:gardens
+				has_court_position = court_gardener_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:court_gardener
+			}
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:gardens
+				has_court_position = court_physician_court_position
+			}
+			set_variable = {
+				name = hp_art_post
+				value = flag:court_physician
+			}
+		}
+	}
+}
+# Scope: a consort; scope:hp_arts_liege. var:hp_art_ask = the first of the posts that suit their art and could be theirs
+hp_art_choose_post_effect = {
+	if = {
+		limit = { has_variable = hp_art_ask }
+		remove_variable = hp_art_ask
+	}
+	if = {
+		limit = {
+			var:hp_art ?= flag:music
+			hp_art_post_open_trigger = { POST = court_musician }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:court_musician
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:storytelling
+			hp_art_post_open_trigger = { POST = hp_warden }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:hp_warden
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:storytelling
+			hp_art_post_open_trigger = { POST = court_jester }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:court_jester
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:riding
+			hp_art_post_open_trigger = { POST = master_of_horse }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:master_of_horse
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+			hp_art_post_open_trigger = { POST = master_of_hunt }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:master_of_hunt
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:hp_entertainments
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:polo
+			hp_art_post_open_trigger = { POST = master_of_horse }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:master_of_horse
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+			hp_art_post_open_trigger = { POST = master_of_hunt }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:master_of_hunt
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:hp_entertainments
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:ball_games
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:hp_entertainments
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:pitch_pot
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:hp_entertainments
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:swings
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:hp_entertainments
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:boating
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:hp_entertainments
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:sledging
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:hp_entertainments
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:board_games
+			hp_art_post_open_trigger = { POST = court_tutor }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:court_tutor
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:needlework
+			hp_art_post_open_trigger = { POST = antiquarian }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:antiquarian
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:cooking
+			hp_art_post_open_trigger = { POST = cupbearer }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:cupbearer
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:cooking
+			hp_art_post_open_trigger = { POST = food_taster }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:food_taster
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:dance
+			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:hp_entertainments
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:perfumes
+			hp_art_post_open_trigger = { POST = lady_in_waiting }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:lady_in_waiting
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:verse
+			hp_art_post_open_trigger = { POST = court_poet }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:court_poet
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:gardens
+			hp_art_post_open_trigger = { POST = court_gardener }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:court_gardener
+		}
+	}
+	else_if = {
+		limit = {
+			var:hp_art ?= flag:gardens
+			hp_art_post_open_trigger = { POST = court_physician }
+		}
+		set_variable = {
+			name = hp_art_ask
+			value = flag:court_physician
+		}
+	}
+}
+# Scope: the ruler; scope:hp_artist, who asks for a post. Whoever has it now, and is the worst at it: scope:hp_holder
+hp_art_find_post_holder_effect = {
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_musician }
+		}
+		hp_art_find_holder_of_effect = { POST = court_musician }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_warden }
+		}
+		hp_art_find_holder_of_effect = { POST = hp_warden }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_jester }
+		}
+		hp_art_find_holder_of_effect = { POST = court_jester }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:master_of_horse }
+		}
+		hp_art_find_holder_of_effect = { POST = master_of_horse }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:master_of_hunt }
+		}
+		hp_art_find_holder_of_effect = { POST = master_of_hunt }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_entertainments }
+		}
+		hp_art_find_holder_of_effect = { POST = hp_entertainments }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_tutor }
+		}
+		hp_art_find_holder_of_effect = { POST = court_tutor }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:antiquarian }
+		}
+		hp_art_find_holder_of_effect = { POST = antiquarian }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+		}
+		hp_art_find_holder_of_effect = { POST = cupbearer }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
+		}
+		hp_art_find_holder_of_effect = { POST = food_taster }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+		}
+		hp_art_find_holder_of_effect = { POST = lady_in_waiting }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_poet }
+		}
+		hp_art_find_holder_of_effect = { POST = court_poet }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_gardener }
+		}
+		hp_art_find_holder_of_effect = { POST = court_gardener }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_physician }
+		}
+		hp_art_find_holder_of_effect = { POST = court_physician }
+	}
+}
+# Scope: the ruler; scope:hp_artist, who asks for a post, and scope:hp_holder, if somebody has it. It is scope:hp_artist's
+hp_art_give_post_effect = {
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_musician }
+		}
+		hp_art_appoint_effect = { POST = court_musician }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_warden }
+		}
+		hp_art_appoint_effect = { POST = hp_warden }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_jester }
+		}
+		hp_art_appoint_effect = { POST = court_jester }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:master_of_horse }
+		}
+		hp_art_appoint_effect = { POST = master_of_horse }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:master_of_hunt }
+		}
+		hp_art_appoint_effect = { POST = master_of_hunt }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_entertainments }
+		}
+		hp_art_appoint_effect = { POST = hp_entertainments }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_tutor }
+		}
+		hp_art_appoint_effect = { POST = court_tutor }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:antiquarian }
+		}
+		hp_art_appoint_effect = { POST = antiquarian }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+		}
+		hp_art_appoint_effect = { POST = cupbearer }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
+		}
+		hp_art_appoint_effect = { POST = food_taster }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+		}
+		hp_art_appoint_effect = { POST = lady_in_waiting }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_poet }
+		}
+		hp_art_appoint_effect = { POST = court_poet }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_gardener }
+		}
+		hp_art_appoint_effect = { POST = court_gardener }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_physician }
+		}
+		hp_art_appoint_effect = { POST = court_physician }
+	}
+}
+# Scope: the ruler. Nobody asks for this post again for five years
+hp_art_refuse_post_effect = {
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_musician }
+		}
+		hp_art_no_post_effect = { POST = court_musician }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_warden }
+		}
+		hp_art_no_post_effect = { POST = hp_warden }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_jester }
+		}
+		hp_art_no_post_effect = { POST = court_jester }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:master_of_horse }
+		}
+		hp_art_no_post_effect = { POST = master_of_horse }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:master_of_hunt }
+		}
+		hp_art_no_post_effect = { POST = master_of_hunt }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_entertainments }
+		}
+		hp_art_no_post_effect = { POST = hp_entertainments }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_tutor }
+		}
+		hp_art_no_post_effect = { POST = court_tutor }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:antiquarian }
+		}
+		hp_art_no_post_effect = { POST = antiquarian }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+		}
+		hp_art_no_post_effect = { POST = cupbearer }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
+		}
+		hp_art_no_post_effect = { POST = food_taster }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+		}
+		hp_art_no_post_effect = { POST = lady_in_waiting }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_poet }
+		}
+		hp_art_no_post_effect = { POST = court_poet }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_gardener }
+		}
+		hp_art_no_post_effect = { POST = court_gardener }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_physician }
+		}
+		hp_art_no_post_effect = { POST = court_physician }
+	}
+}
+# Scope: scope:hp_holder, whom scope:hp_artist helps with it. A point of the post's skill
+hp_art_help_holder_effect = {
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_musician }
+		}
+		add_diplomacy_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_warden }
+		}
+		add_diplomacy_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_jester }
+		}
+		add_diplomacy_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:master_of_horse }
+		}
+		add_martial_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:master_of_hunt }
+		}
+		add_prowess_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_entertainments }
+		}
+		add_diplomacy_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_tutor }
+		}
+		add_learning_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:antiquarian }
+		}
+		add_learning_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+		}
+		add_diplomacy_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
+		}
+		add_intrigue_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+		}
+		add_diplomacy_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_poet }
+		}
+		add_diplomacy_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_gardener }
+		}
+		add_stewardship_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:court_physician }
+		}
+		add_learning_skill = 1
 	}
 }
 

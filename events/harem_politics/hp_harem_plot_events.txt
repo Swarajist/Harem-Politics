@@ -266,6 +266,83 @@ hp_harem_plot.0101 = {
 			}
 			desc = hp_harem_plot.0101.deed_generic
 		}
+		# Their art gives them away (game rule Arts in Harem Plots)
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_plot_kind = flag:whispers
+					scope:hp_plot_blamed = {
+						hp_art_plot_clue_trigger = { ART = storytelling }
+					}
+				}
+				desc = hp_harem_plot.0101.clue_whispers
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_plot_kind = flag:poison_tongue
+					scope:hp_plot_blamed = {
+						hp_art_plot_clue_trigger = { ART = storytelling }
+					}
+				}
+				desc = hp_harem_plot.0101.clue_poison_tongue
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_plot_kind = flag:tainted_dish
+					scope:hp_plot_blamed = {
+						hp_art_plot_clue_trigger = { ART = cooking }
+					}
+				}
+				desc = hp_harem_plot.0101.clue_tainted_dish
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_plot_kind = flag:starve_nursery
+					scope:hp_plot_blamed = {
+						hp_art_plot_clue_trigger = { ART = cooking }
+					}
+				}
+				desc = hp_harem_plot.0101.clue_starve_nursery
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_plot_kind = flag:ruined_gown
+					scope:hp_plot_blamed = {
+						hp_art_plot_clue_trigger = { ART = perfumes }
+					}
+				}
+				desc = hp_harem_plot.0101.clue_ruined_gown
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_plot_kind = flag:lure_away
+					scope:hp_plot_blamed = {
+						hp_art_plot_clue_trigger = { ART = perfumes }
+					}
+				}
+				desc = hp_harem_plot.0101.clue_lure_away
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						scope:hp_plot_kind = flag:barren_herbs
+						scope:hp_plot_kind = flag:bitter_herbs
+					}
+					scope:hp_plot_blamed = {
+						hp_art_plot_clue_trigger = { ART = gardens }
+					}
+				}
+				desc = hp_harem_plot.0101.clue_herbs
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_plot_blamed = {
+						hp_art_plot_clue_trigger = { ART = board_games }
+					}
+				}
+				desc = hp_harem_plot.0101.clue_board_games
+			}
+		}
 		desc = hp_harem_plot.0101.desc_end
 	}
 	theme = intrigue

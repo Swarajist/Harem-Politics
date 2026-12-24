@@ -208,6 +208,7 @@ calyver_child_care_year_effect = {
 	}
 
 	hp_warden_lesson_effect = yes
+	hp_art_child_lesson_effect = yes
 
 	# Early childhood is when most of a player's children are lost (AI harems keep vanilla's odds)
 	if = {

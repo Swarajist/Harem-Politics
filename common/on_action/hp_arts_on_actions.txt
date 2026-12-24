@@ -12,3 +12,15 @@ hp_arts_on_ruler_death = {
 	}
 	effect = { hp_art_stars_clear_effect = yes }
 }
+
+# Somebody who has left the harem, and whose post at court isn't theirs any more: hp_arts_monthly_effect only sees to consorts
+on_birthday = {
+	on_actions = { hp_arts_on_birthday }
+}
+hp_arts_on_birthday = {
+	trigger = {
+		has_variable = hp_art_step
+		hp_art_post_changed_trigger = yes
+	}
+	effect = { hp_art_sync_effect = yes }
+}

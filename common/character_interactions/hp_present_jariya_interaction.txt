@@ -93,6 +93,13 @@ hp_present_jariya_interaction = {
 	}
 
 	on_accept = {
+		# Before she goes: one raised in the harem's graces is the finer gift, and more so with an art
+		scope:secondary_recipient = {
+			save_scope_value_as = {
+				name = hp_jariya_opinion
+				value = hp_presented_jariya_value
+			}
+		}
 		scope:recipient = {
 			if = {
 				limit = {
@@ -104,23 +111,10 @@ hp_present_jariya_interaction = {
 			else = {
 				add_courtier = scope:secondary_recipient
 			}
-			# One raised in the harem's graces is the finer gift
-			if = {
-				limit = {
-					scope:secondary_recipient = { hp_has_graces_trigger = yes }
-				}
-				add_opinion = {
-					target = scope:actor
-					modifier = hp_presented_jariya_opinion
-					opinion = 40
-				}
-			}
-			else = {
-				add_opinion = {
-					target = scope:actor
-					modifier = hp_presented_jariya_opinion
-					opinion = 30
-				}
+			add_opinion = {
+				target = scope:actor
+				modifier = hp_presented_jariya_opinion
+				opinion = scope:hp_jariya_opinion
 			}
 		}
 		scope:actor = {
