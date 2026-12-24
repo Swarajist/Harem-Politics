@@ -148,7 +148,7 @@ window = {
 				}
 
 				### Authority in the harem: the Head of the Harem's from the left (gold), the Harem Keeper's from the right (slate blue), what
-				### the votes give each in a lighter shade, and between them, empty, what no one has while people are undecided; a button at
+				### the votes give each in a lighter shade, and between them (plum) what no one has while people are undecided; a button at
 				### each end supports that side, lit while it does (calyver_harem_authority_values.txt)
 				hbox = {
 					visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) ), GetScriptedGui('hp_harem_authority_shown').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
@@ -189,14 +189,14 @@ window = {
 							size = { 100% 100% }
 							margin = { 1 1 }
 
-							# The Head's own, faded while the seat is empty
+							# The Head's own, faded while the seat is empty. It has no rim toward the votes, which begin in its color
 							icon = {
 								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head') ), '(int32)0' )]"
 								layoutpolicy_horizontal = expanding
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_head') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/progressbars/hp_authority_head.dds"
+								texture = "gfx/interface/progressbars/hp_authority_head_own.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alpha = "[Select_float( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, '(float)1.0', '(float)0.45' )]"
@@ -215,17 +215,17 @@ window = {
 								alpha = 1
 								alwaystransparent = yes
 							}
-							# No one's: the undecided, or an empty seat's
+							# No one's: the undecided's (plum)
 							icon = {
 								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_unclaimed') ), '(int32)0' )]"
 								layoutpolicy_horizontal = expanding
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_unclaimed') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/progressbars/progress_black.dds"
+								texture = "gfx/interface/progressbars/hp_authority_undecided.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
-								alpha = 0
+								alpha = "[Select_float( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), '(float)1.0', '(float)0.0' )]"
 								alwaystransparent = yes
 							}
 							# What the votes give the Keeper
@@ -248,7 +248,7 @@ window = {
 								layoutpolicy_vertical = expanding
 								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_keeper') )]"
 								size = { 0 0 }
-								texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
+								texture = "gfx/interface/progressbars/hp_authority_keeper_own.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alpha = "[Select_float( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, '(float)1.0', '(float)0.45' )]"
@@ -3262,6 +3262,13 @@ types harem_types {
 						blockoverride "names_title" { text = "HP_AUTH_HEAD_MORE_TITLE" }
 						blockoverride "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_rest_head')]" }
 						blockoverride "names_gives" { text = "HP_AUTH_GIVES" }
+						blockoverride "names_cell"
+						{
+							addcolumn = 210
+							addrow = 24
+						}
+						blockoverride "names_size" { size = { 210 24 } }
+						blockoverride "names_buttons" {}
 					}
 				}
 			}
@@ -3398,6 +3405,13 @@ types harem_types {
 						blockoverride "names_title" { text = "HP_AUTH_KEEPER_MORE_TITLE" }
 						blockoverride "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_rest_keeper')]" }
 						blockoverride "names_gives" { text = "HP_AUTH_GIVES" }
+						blockoverride "names_cell"
+						{
+							addcolumn = 210
+							addrow = 24
+						}
+						blockoverride "names_size" { size = { 210 24 } }
+						blockoverride "names_buttons" {}
 					}
 				}
 			}
@@ -3578,8 +3592,11 @@ types harem_types {
 			}
 
 			fixedgridbox = {
-				addcolumn = 210
-				addrow = 24
+				block "names_cell"
+				{
+					addcolumn = 250
+					addrow = 28
+				}
 				datamodel_wrap = 2
 				flipdirection = yes
 				block "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_undecided')]" }
@@ -3587,7 +3604,7 @@ types harem_types {
 				item = {
 					widget = {
 						datacontext = "[Scope.GetCharacter]"
-						size = { 210 24 }
+						block "names_size" { size = { 250 28 } }
 
 						text_single = {
 							parentanchor = left|vcenter
@@ -3598,13 +3615,69 @@ types harem_types {
 						text_single = {
 							parentanchor = left|vcenter
 							position = { 126 0 }
-							max_width = 80
+							max_width = 50
 							align = nobaseline
 							using = tooltip_below
 							tooltipwidget = {
 								hp_harem_authority_why = {}
 							}
 							block "names_gives" { text = "HP_AUTH_WOULD_GIVE" }
+						}
+						# Win them over to the Head (gold) or the Keeper (slate blue)
+						block "names_buttons"
+						{
+							flowcontainer = {
+								parentanchor = left|vcenter
+								position = { 180 0 }
+								spacing = 4
+
+								button_standard = {
+									size = { 24 24 }
+									enabled = "[GetScriptedGui('hp_auth_win_over_head').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'hp_auth_voter', Character.MakeScope ).End )]"
+									onclick = "[GetScriptedGui('hp_auth_win_over_head').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'hp_auth_voter', Character.MakeScope ).End )]"
+									tooltip = "HP_AUTH_WIN_OVER_HEAD_TT"
+									using = tooltip_below
+
+									icon = {
+										parentanchor = center
+										size = { 20 20 }
+										texture = "gfx/interface/progressbars/hp_authority_head.dds"
+										spriteType = Corneredstretched
+										spriteborder = { 6 6 }
+										alpha = "[Select_float( GetScriptedGui('hp_auth_win_over_head').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'hp_auth_voter', Character.MakeScope ).End ), '(float)1.0', '(float)0.35' )]"
+										alwaystransparent = yes
+									}
+									icon = {
+										parentanchor = center
+										size = { 16 16 }
+										texture = "gfx/interface/icons/flat_icons/confederations.dds"
+										alwaystransparent = yes
+									}
+								}
+								button_standard = {
+									size = { 24 24 }
+									enabled = "[GetScriptedGui('hp_auth_win_over_keeper').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'hp_auth_voter', Character.MakeScope ).End )]"
+									onclick = "[GetScriptedGui('hp_auth_win_over_keeper').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'hp_auth_voter', Character.MakeScope ).End )]"
+									tooltip = "HP_AUTH_WIN_OVER_KEEPER_TT"
+									using = tooltip_below
+
+									icon = {
+										parentanchor = center
+										size = { 20 20 }
+										texture = "gfx/interface/progressbars/hp_authority_keeper.dds"
+										spriteType = Corneredstretched
+										spriteborder = { 6 6 }
+										alpha = "[Select_float( GetScriptedGui('hp_auth_win_over_keeper').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'hp_auth_voter', Character.MakeScope ).End ), '(float)1.0', '(float)0.35' )]"
+										alwaystransparent = yes
+									}
+									icon = {
+										parentanchor = center
+										size = { 16 16 }
+										texture = "gfx/interface/icons/flat_icons/confederations.dds"
+										alwaystransparent = yes
+									}
+								}
+							}
 						}
 					}
 				}
@@ -3675,6 +3748,11 @@ types harem_types {
 					blockoverride "row_value" { text = "HP_AUTH_WHY_HOOK_HEAD" }
 				}
 				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_promise_head'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_WHY_PROMISE" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_PROMISE_HEAD" }
+				}
+				hp_harem_authority_row = {
 					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_rivalry'), '(CFixedPoint)0' )]"
 					blockoverride "row_name" { text = "HP_AUTH_WHY_RIVALRY" }
 					blockoverride "row_value" { text = "HP_AUTH_WHY_RIVALRY_VALUE" }
@@ -3733,6 +3811,11 @@ types harem_types {
 					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_hook_keeper'), '(CFixedPoint)0' )]"
 					blockoverride "row_name" { text = "HP_AUTH_WHY_HOOK" }
 					blockoverride "row_value" { text = "HP_AUTH_WHY_HOOK_KEEPER" }
+				}
+				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_promise_keeper'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_WHY_PROMISE" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_PROMISE_KEEPER" }
 				}
 				hp_harem_authority_row = {
 					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_pull_keeper'), '(CFixedPoint)0' )]"

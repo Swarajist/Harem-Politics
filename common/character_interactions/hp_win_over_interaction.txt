@@ -1,0 +1,61 @@
+﻿## Harem Politics: Win Over (docs/favor-redesign-spec.md section 22l) ##
+# Someone in the harem who backs neither the Head nor the Harem Keeper is asked to back one of them. The same as the buttons in the Harem
+# window's list of the undecided (hp_auth_win_over_head, hp_auth_win_over_keeper)
+
+hp_win_over_interaction = {
+	category = interaction_category_friendly
+	icon = icon_scheme_sway
+	desc = hp_win_over_interaction_desc
+
+	auto_accept = yes
+	ai_will_do = 0
+
+	is_shown = {
+		scope:actor = { calyver_harem_authority_undecided_trigger = { VOTER = scope:recipient } }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			custom_tooltip = {
+				text = hp_auth_promise_given_tt
+				calyver_harem_authority_promised_trigger = no
+			}
+		}
+	}
+
+	send_options_exclusive = yes
+	send_option = {
+		flag = hp_win_over_head
+		localization = hp_win_over_head
+	}
+	send_option = {
+		flag = hp_win_over_keeper
+		localization = hp_win_over_keeper
+	}
+
+	cost = {
+		prestige = {
+			value = scope:recipient.hp_auth_promise_cost
+		}
+	}
+
+	on_accept = {
+		if = {
+			limit = { scope:hp_win_over_keeper ?= yes }
+			scope:actor = {
+				calyver_harem_authority_win_over_effect = {
+					VOTER = scope:recipient
+					SIDE = keeper
+				}
+			}
+		}
+		else = {
+			scope:actor = {
+				calyver_harem_authority_win_over_effect = {
+					VOTER = scope:recipient
+					SIDE = head
+				}
+			}
+		}
+	}
+}

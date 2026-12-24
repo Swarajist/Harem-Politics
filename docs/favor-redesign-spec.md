@@ -1150,6 +1150,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | The voter's opinion of them | 1 a point | 1 a point |
   | Close family, extended family | 25, 15 | 25, 15 |
   | Has a strong hook on the voter, a weak one | 30, 15 | 30, 15 |
+  | The ruler won the voter over to them, for 3 years | 25 | 25 |
   | Already backs them (the same person, not the seat) | 10 | 10 |
   | The ruler supports them | the voter's opinion of the ruler x 0.15, from -15 to 15 | the same |
   | A Beloved consort wants the Head's place | -30 | |
@@ -1160,6 +1161,10 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   when a seat changes hands, after a quarrel, when the ruler's support starts or ends, and on opening the window if older than five days;
   never while it draws. Simulated over ten years with the likes and characters of two real harems: small and medium harems stay even, one with many
   Beloved and Favorites leans to the Keeper.
+- **Winning someone over** (`calyver_harem_authority_win_over_effect`, the user's idea, 2026-12-24): only the undecided, by the Win Over interaction or the
+  gold and blue buttons beside their names in the list of the undecided. 25 toward the Head or the Keeper for 3 years, about the person and not the
+  seat, once at a time (again at once if that officer is replaced); a falling-out still outweighs it. Costs 25 prestige for each point of authority their vote is worth (25 Unfavored, 150
+  Beloved). They think 10 less of the ruler, fading over five years, and gain 50 favor (kin 50 of their standing, or 5 of the care bar).
 - **Overbearing:** from 65, each month one in ten of the adults who back neither likes that side 15 less, fading over three years.
 - **Support** (`hp_auth_support`): the buttons at the ends of the bar, lit in the side's color while on, are two court position tasks
   (`hp_harem_support_head_task`, `hp_harem_support_keeper_task`) of a third hidden office the Keeper holds while both seats are filled
@@ -1198,7 +1203,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   biggest backers with what each gives. "X more" and "X undecided" list the others. A name shows the character; the number shows what the Head and the Keeper each come to with them, row by row, and the opinion there what makes it (for the undecided too, whose number is what they would give). The officer's title shows their court position. The duties are registered with the real office as well as the hidden one, so that vanilla's tooltip lists every task wherever it is shown; the window's panels pick theirs by place in that list. Names of those whose portraits can be seen are plain. The decay of quarrels is in weak text after the row's name. The numbers are for building it; later more abstract.
 - **As before:** 50 can't be married off, 65 (75 until 2026-12-24) takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
-- **Bar:** gold for the Head, slate blue for the Keeper, what the votes give each in a lighter shade, and empty between them what the undecided hold. No text on it.
+- **Bar:** gold for the Head, slate blue for the Keeper, flowing without a line into a lighter shade for what the votes give each, and plum between them what the undecided hold. No text on it.
 - **The quarrels' texts** are plain and short: what happened, what each says, who was caught in it. Changes of authority carry its icon.
 - **Next:** events with a third person; who leads shapes the harem. No new interaction for this.
 - **Ideas not built:** the favorites as a third party; steadier kin and livelier consort Heads; the patron's

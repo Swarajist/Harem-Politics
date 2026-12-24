@@ -51,7 +51,7 @@ hp_auth_let_down_opinion = {
 	years = 5
 	stacking = yes
 }
-# One of the harem, of a Head or Keeper with 75 authority or more
+# One of the harem, of a Head or Keeper with 65 authority or more
 hp_auth_overbearing_opinion = {
 	opinion = -15
 	decaying = yes
@@ -69,6 +69,14 @@ hp_task_won_over_opinion = {
 }
 hp_task_turned_away_opinion = {
 	opinion = -15
+	decaying = yes
+	years = 5
+	stacking = yes
+}
+
+# One of the harem, of a ruler who has pressed them to take a side (calyver_harem_authority_win_over_effect)
+hp_auth_pressed_opinion = {
+	opinion = -10
 	decaying = yes
 	years = 5
 	stacking = yes

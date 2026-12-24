@@ -75,6 +75,26 @@ calyver_harem_authority_flashpoint_trigger = {
 	var:hp_auth_keeper_char = { is_alive = yes }
 }
 
+# Scope: a ruler. $VOTER$ is one of those in their harem who back neither the Head nor the Keeper
+calyver_harem_authority_undecided_trigger = {
+	is_ai = no
+	calyver_harem_authority_flashpoint_trigger = yes
+	is_target_in_variable_list = {
+		name = hp_auth_undecided
+		target = $VOTER$
+	}
+}
+
+# this = one of the harem. The ruler has won them over to the Head or the Keeper of now, and may not ask again yet
+calyver_harem_authority_promised_trigger = {
+	has_variable = hp_auth_promise
+	hp_auth_seats_known_trigger = yes
+	OR = {
+		var:hp_auth_promise = scope:hp_auth_head_now
+		var:hp_auth_promise = scope:hp_auth_keeper_now
+	}
+}
+
 # Root = a character. The Head of the Harem or the Harem Keeper of a player's harem, holding 50 authority or more: the
 # harem does not let her go, to anyone's marriage or harem but the ruler's own ($CHARACTER$ = the other party)
 calyver_harem_authority_bound_trigger = {

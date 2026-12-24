@@ -1134,3 +1134,74 @@ calyver_harem_authority_on_death_effect = {
 	}
 }
 
+### Winning someone over ###
+
+# Scope: a ruler. $VOTER$, who is undecided, leans toward the $SIDE$ (head or keeper) for three years. They like the ruler less for it, but are
+# kept a little better. The price is taken by the interaction or the button (hp_auth_promise_cost)
+calyver_harem_authority_win_over_effect = {
+	save_temporary_scope_as = hp_auth_asker
+	$VOTER$ = {
+		custom_tooltip = hp_auth_win_over_$SIDE$_tt
+		add_opinion = {
+			target = scope:hp_auth_asker
+			modifier = hp_auth_pressed_opinion
+		}
+		if = {
+			limit = { has_variable = favor }
+			custom_tooltip = hp_auth_win_over_favor_tt
+		}
+		else = { custom_tooltip = hp_auth_win_over_kept_tt }
+	}
+	hidden_effect = {
+		if = {
+			limit = { exists = scope:harem_liege }
+			clear_saved_scope = harem_liege
+		}
+		save_scope_as = harem_liege
+		$VOTER$ = {
+			set_variable = {
+				name = hp_auth_promise
+				value = scope:hp_auth_asker.var:hp_auth_$SIDE$_char
+				years = 3
+			}
+			if = {
+				limit = { has_variable = favor }
+				hp_favor_bucket_add_effect = {
+					BUCKET = events
+					VALUE = hp_auth_promise_favor
+				}
+			}
+			# Grown kin with a claim of their own
+			else_if = {
+				limit = { has_variable = hp_kept_earned }
+				change_variable = {
+					name = hp_kept_earned
+					add = hp_auth_promise_favor
+				}
+				clamp_variable = {
+					name = hp_kept_earned
+					min = 0
+					max = hp_fav_cap
+				}
+				set_variable = {
+					name = hp_kept_bar
+					value = hp_kept_bar_from_earned_value
+				}
+				hp_kin_opinion_effect = yes
+			}
+			else_if = {
+				limit = { has_variable = hp_kept_bar }
+				change_variable = {
+					name = hp_kept_bar
+					add = hp_auth_promise_kept
+				}
+				clamp_variable = {
+					name = hp_kept_bar
+					min = 0
+					max = 100
+				}
+			}
+		}
+		calyver_harem_authority_backing_effect = yes
+	}
+}

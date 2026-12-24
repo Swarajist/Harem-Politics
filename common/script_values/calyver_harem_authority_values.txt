@@ -100,6 +100,23 @@ hp_auth_member_hook_keeper = {
 		add = 15
 	}
 }
+# The ruler has won them over to the Head, or to the Keeper (calyver_harem_authority_win_over_effect): enough to move whoever is undecided, not
+# to hold them through a falling-out. It is about the person, not the seat
+hp_auth_promise_points = 25
+hp_auth_member_promise_head = {
+	value = 0
+	if = {
+		limit = { var:hp_auth_promise ?= scope:hp_auth_head_now }
+		add = hp_auth_promise_points
+	}
+}
+hp_auth_member_promise_keeper = {
+	value = 0
+	if = {
+		limit = { var:hp_auth_promise ?= scope:hp_auth_keeper_now }
+		add = hp_auth_promise_points
+	}
+}
 # Whom they already back has 10 more with them, so that votes don't go back and forth. A new Head or Keeper starts without it
 hp_auth_member_habit_head = {
 	value = 0
@@ -209,6 +226,7 @@ hp_auth_member_for_head = {
 	value = "opinion(scope:hp_auth_head_now)"
 	add = hp_auth_member_family_head
 	add = hp_auth_member_hook_head
+	add = hp_auth_member_promise_head
 	add = hp_auth_member_habit_head
 	add = hp_auth_member_pull_head
 	subtract = hp_auth_member_rivalry
@@ -217,6 +235,7 @@ hp_auth_member_for_keeper = {
 	value = "opinion(scope:hp_auth_keeper_now)"
 	add = hp_auth_member_family_keeper
 	add = hp_auth_member_hook_keeper
+	add = hp_auth_member_promise_keeper
 	add = hp_auth_member_habit_keeper
 	add = hp_auth_member_pull_keeper
 }
@@ -257,6 +276,13 @@ hp_auth_show_hook_head = {
 		add = hp_auth_member_hook_head
 	}
 }
+hp_auth_show_promise_head = {
+	value = 0
+	if = {
+		limit = { hp_auth_seats_known_trigger = yes }
+		add = hp_auth_member_promise_head
+	}
+}
 hp_auth_show_habit_head = {
 	value = 0
 	if = {
@@ -269,6 +295,13 @@ hp_auth_show_hook_keeper = {
 	if = {
 		limit = { hp_auth_seats_known_trigger = yes }
 		add = hp_auth_member_hook_keeper
+	}
+}
+hp_auth_show_promise_keeper = {
+	value = 0
+	if = {
+		limit = { hp_auth_seats_known_trigger = yes }
+		add = hp_auth_member_promise_keeper
 	}
 }
 hp_auth_show_habit_keeper = {
@@ -313,6 +346,19 @@ hp_auth_show_for_keeper = {
 		add = hp_auth_member_for_keeper
 	}
 }
+
+# Scope: a member. What winning them over costs in prestige: 25 for each point of authority their vote is worth
+hp_auth_promise_cost = {
+	value = 0
+	if = {
+		limit = { hp_auth_seats_known_trigger = yes }
+		add = hp_auth_member_points
+		multiply = 25
+	}
+}
+# What a consort gets for it in favor, and grown kin on the same scale, or on that of their care
+hp_auth_promise_favor = 50
+hp_auth_promise_kept = 5
 
 # To sort a side's backers by: what they give, and among equals how far it leads with them
 hp_auth_member_rank = {

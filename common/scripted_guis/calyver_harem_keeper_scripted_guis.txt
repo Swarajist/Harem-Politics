@@ -50,6 +50,50 @@ hp_harem_support_ready = {
 	}
 }
 
+# Root = the player, scope:hp_auth_voter = someone undecided: the buttons beside their name (hp_win_over_interaction does the same)
+hp_auth_win_over_head = {
+	scope = character
+	saved_scopes = { hp_auth_voter }
+
+	is_valid = {
+		calyver_harem_authority_undecided_trigger = { VOTER = scope:hp_auth_voter }
+		scope:hp_auth_voter = { calyver_harem_authority_promised_trigger = no }
+		prestige >= scope:hp_auth_voter.hp_auth_promise_cost
+	}
+
+	effect = {
+		add_prestige = {
+			value = scope:hp_auth_voter.hp_auth_promise_cost
+			multiply = -1
+		}
+		calyver_harem_authority_win_over_effect = {
+			VOTER = scope:hp_auth_voter
+			SIDE = head
+		}
+	}
+}
+hp_auth_win_over_keeper = {
+	scope = character
+	saved_scopes = { hp_auth_voter }
+
+	is_valid = {
+		calyver_harem_authority_undecided_trigger = { VOTER = scope:hp_auth_voter }
+		scope:hp_auth_voter = { calyver_harem_authority_promised_trigger = no }
+		prestige >= scope:hp_auth_voter.hp_auth_promise_cost
+	}
+
+	effect = {
+		add_prestige = {
+			value = scope:hp_auth_voter.hp_auth_promise_cost
+			multiply = -1
+		}
+		calyver_harem_authority_win_over_effect = {
+			VOTER = scope:hp_auth_voter
+			SIDE = keeper
+		}
+	}
+}
+
 # The Keeper's seat has its place in the Harem window, even for those of too low a rank to fill it
 hp_harem_keeper_seat = {
 	scope = character
