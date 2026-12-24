@@ -385,7 +385,11 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 - Vanilla bars the employer's spouse from the posts of Music and Verse as well. For players that is lifted
   (`court_musician_validity_trigger` and `court_poet_validity_trigger` in `zzz_calyver_vanilla_trigger_overrides.txt`); AI courts keep
   vanilla's rule. Tutor and Antiquarian are still for concubines only: open question.
-- **Royal Cook:** players only, from a duchy up. Stress loss and health for the ruler, by aptitude.
+- **Royal Cook:** players only, from a duchy up, listed just before the Food Taster. By aptitude: food at court costs 5% to 35% less,
+  the ruler gains 3% to 15% less stress, and children at court have a tiny to small health bonus. Two tasks: **Control the Court's
+  Diet** (costs prestige; ruler, close family and consorts lose weight; courtiers' opinion -10; stress loss -15% for everyone) and
+  **Host Lively Feasts** (costs gold and gives prestige, both by the food amenity; everyone gains weight; a small to tiny health
+  penalty for the ruler).
 - **Master of Entertainments:** teaches the shown arts, a lesson (+25 practice) every 4 to 12 months by aptitude, and arranges the
   dinner for a public proving, so those come sooner with a good one: +25% practice from Accomplished for each step of aptitude.
 - **Warden of the Children:** a storyteller in this post teaches as if her aptitude were one step higher.

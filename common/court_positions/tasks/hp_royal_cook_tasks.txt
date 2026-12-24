@@ -1,0 +1,147 @@
+﻿## Harem Politics: the Royal Cook's tasks ##
+# Weight works as it does for vanilla's Brewmaster (court_brewmaster_court_opinion): 5 a year for adults, and it drifts back when
+# the task stops
+
+# The ruler, their close family and their consorts lose weight, and nobody at court enjoys it
+hp_royal_cook_diet = {
+	court_position_types = { hp_royal_cook_court_position }
+
+	cost = {
+		round = no
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	base_employer_modifier = {
+		courtier_opinion = -10
+		stress_loss_mult = -0.15
+	}
+
+	base_employer_court_modifier = {
+		stress_loss_mult = -0.15
+	}
+
+	on_start = {
+		custom_tooltip = hp_royal_cook_diet_tt
+	}
+
+	on_yearly = {
+		scope:liege = {
+			hp_royal_cook_diet_effect = yes
+			every_courtier = {
+				limit = {
+					is_adult = yes
+					OR = {
+						is_consort_of = scope:liege
+						is_close_family_of = scope:liege
+					}
+				}
+				hp_royal_cook_diet_effect = yes
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+# Prestige by the food at court, which the whole court eats too much of
+hp_royal_cook_feasts = {
+	court_position_types = { hp_royal_cook_court_position }
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+				multiply = {
+					value = scope:liege.hp_royal_cook_food_level_value
+					desc = hp_royal_cook_food_level_mod
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+				multiply = {
+					value = scope:liege.hp_royal_cook_food_level_value
+					desc = hp_royal_cook_food_level_mod
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+
+	# A good cook knows what the ruler can take
+	scaling_employer_modifiers = {
+		terrible = {
+			health = -0.25
+		}
+		poor = {
+			health = -0.2
+		}
+		average = {
+			health = -0.15
+		}
+		good = {
+			health = -0.1
+		}
+		excellent = {
+			health = -0.05
+		}
+	}
+
+	on_start = {
+		custom_tooltip = hp_royal_cook_feasts_prestige_tt
+		custom_tooltip = hp_royal_cook_feasts_weight_tt
+	}
+
+	on_monthly = {
+		scope:liege = {
+			add_prestige = hp_royal_cook_feast_prestige_value
+		}
+	}
+
+	on_yearly = {
+		scope:liege = {
+			change_current_weight = 5
+			every_courtier_or_guest = {
+				limit = {
+					is_adult = yes
+				}
+				change_current_weight = 5
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

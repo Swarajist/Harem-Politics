@@ -110,9 +110,20 @@
  hp_duty_children_orphan_title: "A Guardian for an Orphan"
  hp_duty_network_title: "The Harem Hears a Secret"
 
- ### The Warden of the Children (hp_warden_court_position.txt, hp_warden_tasks.txt) ###
+ ### The Royal Cook (hp_royal_cook_court_position.txt, hp_royal_cook_tasks.txt) ###
  hp_royal_cook_court_position: "Royal Cook"
- hp_royal_cook_court_position_desc: "The $hp_royal_cook_court_position$ runs the kitchens of the palace, and knows how you like your food. Unlike the other posts at your table, it is open to your [spouses|E]."
+ hp_royal_cook_court_position_desc: "The $hp_royal_cook_court_position$ runs the kitchens of the palace, and decides what is served to the liege, the court and the children."
+ hp_royal_cook_employer_custom_effect_description: "$BULLET$$court_food_quality$ [court_amenity|E] costs reduced by #positive_value @gold_icon!-5%#! to #positive_value @gold_icon!-35%#! (based on [aptitude|E])"
+ hp_royal_cook_food_level_mod: "$court_food_quality$"
+ hp_royal_cook_diet: "Control the Court's Diet"
+ hp_royal_cook_diet_desc: "The cook serves smaller meals with less meat and fewer sweets, whatever the court thinks of it."
+ hp_royal_cook_diet_tt: "Every year you, your [close_family|E] at [court|E] and your [consorts|E] lose some weight #weak (adults only)#!"
+ hp_royal_cook_feasts: "Host Lively Feasts"
+ hp_royal_cook_feasts_desc: "The kitchens work late, so that there is always another course and a reason to stay at the table."
+ hp_royal_cook_feasts_prestige_tt: "Every month you gain [prestige_i]#P +[GetPlayer.MakeScope.ScriptValue('hp_royal_cook_feast_prestige_value')|1]#! [prestige|E] #weak (based on your $court_food_quality$ and [title_tier|E])#!"
+ hp_royal_cook_feasts_weight_tt: "Every year you and everyone at [court|E] gain some weight #weak (adults only)#!"
+
+ ### The Warden of the Children (hp_warden_court_position.txt, hp_warden_tasks.txt) ###
  hp_warden_court_position: "Warden of the Children"
  hp_warden_court_position_desc: "The $hp_warden_court_position$ has the care of the children of the [harem|E], who need patience and a kind word as much as they need lessons."
  hp_warden_employer_desc: "$BULLET$Teaches the [children|E] of the [hp_household|E] who have no [guardian|E]"

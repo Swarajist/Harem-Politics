@@ -1,9 +1,9 @@
 ﻿## Harem Politics: the Royal Cook, for the harem's cooks (docs/harem-arts-spec.md section 9) ##
-# Players only. A ruler who eats well is healthier and less strained. Vanilla has no cook but the camps', and its posts of the table
-# are not open to spouses
+# Players only. Food at court costs less (hp_royal_cook_food_cost_value), the ruler gains less stress, and the children at court are
+# healthier. Vanilla has no cook but the camps', and its posts of the table are not open to spouses. Tasks: hp_royal_cook_tasks.txt
 
 hp_royal_cook_court_position = {
-	sort_order = 373
+	sort_order = 166 # Just before vanilla's Food Taster (165)
 	max_available_positions = 1
 	minimum_rank = duchy
 	skill = stewardship
@@ -25,33 +25,55 @@ hp_royal_cook_court_position = {
 
 	aptitude_level_breakpoints = { 20 40 60 80 }
 
+	# A little harder than most: skill alone reaches Average, and only traits or a culture of cooks make a good one
 	aptitude = {
-		value = 1
+		value = 0
 		add = {
 			value = stewardship
-			multiply = 2.5
-			max = 50
+			multiply = 2
+			max = 45
 			desc = court_position_skill_stewardship
 		}
 		if = {
 			limit = { has_trait = gluttonous }
 			add = {
-				value = 20
+				value = 15
 				desc = court_position_gluttonous_trait
+			}
+		}
+		if = {
+			limit = { has_trait = diligent }
+			add = {
+				value = 10
+				desc = court_position_diligent_trait
 			}
 		}
 		if = {
 			limit = { has_trait = comfort_eater }
 			add = {
-				value = 15
+				value = 10
 				desc = court_position_comfort_eater_trait
 			}
 		}
 		if = {
 			limit = { has_trait = lifestyle_herbalist }
 			add = {
-				value = 15
+				value = 10
 				desc = court_position_herbalist_trait
+			}
+		}
+		if = {
+			limit = { has_trait = impatient }
+			add = {
+				value = -10
+				desc = court_position_impatient_trait
+			}
+		}
+		if = {
+			limit = { has_trait = lazy }
+			add = {
+				value = -10
+				desc = court_position_lazy_trait
 			}
 		}
 		if = {
@@ -66,7 +88,7 @@ hp_royal_cook_court_position = {
 				culture = { has_cultural_parameter = characters_are_better_food_tasters }
 			}
 			add = {
-				value = 20
+				value = 15
 				desc = court_position_tradition_culinary_art
 			}
 		}
@@ -77,7 +99,7 @@ hp_royal_cook_court_position = {
 				desc = court_position_incapable_trait
 			}
 		}
-		add = court_position_aptitude_low_penalty_value
+		add = court_position_aptitude_high_penalty_value
 		add = general_aptitude_bonus
 	}
 
@@ -159,24 +181,42 @@ hp_royal_cook_court_position = {
 
 	scaling_employer_modifiers = {
 		terrible = {
-			stress_loss_mult = 0.03
+			stress_gain_mult = -0.03
 		}
 		poor = {
-			stress_loss_mult = 0.06
+			stress_gain_mult = -0.06
 		}
 		average = {
-			stress_loss_mult = 0.09
-			health = 0.1
+			stress_gain_mult = -0.09
 		}
 		good = {
-			stress_loss_mult = 0.12
-			health = 0.2
+			stress_gain_mult = -0.12
 		}
 		excellent = {
-			stress_loss_mult = 0.15
-			health = 0.3
+			stress_gain_mult = -0.15
 		}
 	}
+
+	# Everyone at court but the ruler; it only counts for children
+	scaling_employer_court_modifiers = {
+		terrible = {
+			child_health = 0.05
+		}
+		poor = {
+			child_health = 0.1
+		}
+		average = {
+			child_health = 0.15
+		}
+		good = {
+			child_health = 0.2
+		}
+		excellent = {
+			child_health = 0.25
+		}
+	}
+
+	custom_employer_modifier_description = hp_royal_cook_employer_custom_effect_description
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes

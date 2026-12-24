@@ -1,0 +1,65 @@
+﻿## Harem Politics: the Royal Cook's values (hp_royal_cook_court_position.txt, hp_royal_cook_tasks.txt) ##
+
+# What the ruler pays for the food at court: 5% less with a terrible cook, 35% less with an excellent one. Root is the ruler
+hp_royal_cook_food_cost_value = {
+	value = 1
+	if = {
+		limit = {
+			is_ai = no
+			employs_court_position = hp_royal_cook_court_position
+		}
+		subtract = 0.05
+		subtract = {
+			value = court_position:hp_royal_cook_court_position.aptitude:hp_royal_cook_court_position
+			multiply = 0.075
+		}
+	}
+}
+
+# The food at court, from 1 (bland, or no royal court) to 5 (exotic). Root is the ruler
+hp_royal_cook_food_level_value = {
+	value = 1
+	if = {
+		limit = {
+			has_royal_court = yes
+			has_dlc_feature = royal_court
+		}
+		if = {
+			limit = {
+				amenity_level = { target = court_food_quality value >= 5 }
+			}
+			value = 5
+		}
+		else_if = {
+			limit = {
+				amenity_level = { target = court_food_quality value = 4 }
+			}
+			value = 4
+		}
+		else_if = {
+			limit = {
+				amenity_level = { target = court_food_quality value = 3 }
+			}
+			value = 3
+		}
+		else_if = {
+			limit = {
+				amenity_level = { target = court_food_quality value = 2 }
+			}
+			value = 2
+		}
+	}
+}
+
+# Prestige a month from lively feasts: by the food and, as the cost of every task does, by the ruler's rank. Root is the ruler
+hp_royal_cook_feast_prestige_value = {
+	value = 0
+	if = {
+		limit = { exists = primary_title }
+		add = primary_title.tier
+	}
+	subtract = 1
+	min = 1
+	multiply = 0.1
+	multiply = hp_royal_cook_food_level_value
+}
