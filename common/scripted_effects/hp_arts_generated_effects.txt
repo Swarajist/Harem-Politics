@@ -1,11 +1,25 @@
 ﻿## Harem Politics: the consorts' arts: what has to be said once for each art. Written by a script ##
 # The rest is in hp_arts_effects.txt
 
-# Scope: a consort. The modifier for their art and step, and no other
+# Scope: a character. Harem Graces, or what it has grown into: the modifier for their art and step. There is only ever one
 hp_art_sync_effect = {
 	hp_art_clear_modifiers_effect = yes
 	if = {
-		limit = { has_variable = hp_art_step }
+		limit = { NOT = { has_variable = hp_art_step } }
+		if = {
+			limit = {
+				hp_has_graces_trigger = yes
+				NOT = { has_character_modifier = hp_harem_graces_modifier }
+			}
+			add_character_modifier = hp_harem_graces_modifier
+		}
+	}
+	else = {
+		if = {
+			limit = { has_character_modifier = hp_harem_graces_modifier }
+			set_variable = hp_graces
+			remove_character_modifier = hp_harem_graces_modifier
+		}
 		if = {
 			limit = { var:hp_art ?= flag:music }
 			hp_art_give_modifier_effect = { KEY = music }
@@ -109,14 +123,26 @@ hp_art_sync_effect = {
 }
 hp_art_give_modifier_effect = {
 	if = {
+		limit = { hp_has_graces_trigger = yes }
+		if = {
+			limit = { var:hp_art_step = 1 }
+			add_character_modifier = hp_art_$KEY$_1_modifier
+		}
+		else_if = {
+			limit = { var:hp_art_step = 2 }
+			add_character_modifier = hp_art_$KEY$_2_modifier
+		}
+		else = { add_character_modifier = hp_art_$KEY$_3_modifier }
+	}
+	else_if = {
 		limit = { var:hp_art_step = 1 }
-		add_character_modifier = hp_art_$KEY$_1_modifier
+		add_character_modifier = hp_art_$KEY$_1_untaught_modifier
 	}
 	else_if = {
 		limit = { var:hp_art_step = 2 }
-		add_character_modifier = hp_art_$KEY$_2_modifier
+		add_character_modifier = hp_art_$KEY$_2_untaught_modifier
 	}
-	else = { add_character_modifier = hp_art_$KEY$_3_modifier }
+	else = { add_character_modifier = hp_art_$KEY$_3_untaught_modifier }
 }
 hp_art_clear_modifiers_effect = {
 	hp_art_clear_modifier_effect = { KEY = music }
@@ -139,6 +165,18 @@ hp_art_clear_modifiers_effect = {
 	hp_art_clear_modifier_effect = { KEY = gardens }
 }
 hp_art_clear_modifier_effect = {
+	if = {
+		limit = { has_character_modifier = hp_art_$KEY$_1_untaught_modifier }
+		remove_character_modifier = hp_art_$KEY$_1_untaught_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_art_$KEY$_2_untaught_modifier }
+		remove_character_modifier = hp_art_$KEY$_2_untaught_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_art_$KEY$_3_untaught_modifier }
+		remove_character_modifier = hp_art_$KEY$_3_untaught_modifier
+	}
 	if = {
 		limit = { has_character_modifier = hp_art_$KEY$_1_modifier }
 		remove_character_modifier = hp_art_$KEY$_1_modifier

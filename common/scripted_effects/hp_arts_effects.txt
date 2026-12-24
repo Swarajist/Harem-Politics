@@ -4,12 +4,15 @@
 # On a consort (they keep it all if they leave, but nobody stays Renowned outside the harem):
 #	hp_art: flag:music, storytelling, activity, board_games, needlework, cooking, dance, perfumes, verse or gardens
 #	hp_art_activity: what Courtly Activity is for them (hp_art_choose_activity_effect)
-#	hp_art_step: 1 Beginner, 2 Accomplished, 3 Renowned; hp_art_progress: practice toward the next, 0 to 100
+#	hp_art_step: 1 Beginner, 2 Accomplished, 3 Renowned; hp_art_progress: practice toward the next, 0 to 100 (100 for Renowned)
 #	hp_art_gift: the art they have a hidden gift for; hp_art_gift_seen: it was noticed; hp_art_rolled: it was drawn
 #	hp_art_due: months until they take up an art; hp_art_next_graces: the Head teaches them Harem Graces next
 #	hp_art_early: not long at it yet; hp_art_content: happy as they are; hp_art_forbidden: told to stop teaching themselves
 #	hp_art_beaten: can't ask for a contest yet; hp_art_contested: has just been through one
 #	hp_art_pick_1 to 3: the arts to choose from (hp_art_choose_picks_effect)
+#	hp_graces: taught Harem Graces (hp_graces_learn_effect, hp_has_graces_trigger)
+# They have one modifier for all of it (hp_art_sync_effect): Harem Graces, then Beginner, Accomplished and Renowned in their art,
+# and the same way back if they are Forgotten for long (hp_art_rust_effect)
 # On the ruler: hp_art_star_<art>, whoever is Renowned in it; hp_arts_quiet: no events of the arts for now
 
 # Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect), after the officers' tasks
@@ -34,14 +37,46 @@ hp_art_month_effect = {
 			hp_art_roll_gift_effect = yes
 		}
 	}
+	# Two modifiers, from before there was only one
 	if = {
+		limit = {
+			has_variable = hp_art_step
+			has_character_modifier = hp_harem_graces_modifier
+		}
+		hp_art_sync_effect = yes
+	}
+	if = {
+		limit = {
+			has_variable = hp_art_step
+			has_character_modifier = forgotten_consort_modifier
+		}
+		hp_art_rust_effect = yes
+	}
+	else_if = {
 		limit = { hp_art_learning_trigger = yes }
 		hp_art_practice_effect = { AMOUNT = hp_art_month_practice }
+	}
+	# Renowned, and out of practice for a while
+	else_if = {
+		limit = {
+			has_variable = hp_art_step
+			var:hp_art_progress < 100
+			NOT = { has_trait = incapable }
+		}
+		set_variable = {
+			name = hp_art_progress
+			value = {
+				value = var:hp_art_progress
+				add = hp_art_rust
+				max = 100
+			}
+		}
 	}
 	else_if = {
 		limit = {
 			NOT = { has_variable = hp_art_step }
 			hp_art_has_graces_trigger = yes
+			NOT = { has_character_modifier = forgotten_consort_modifier }
 		}
 		if = {
 			limit = { NOT = { has_variable = hp_art_due } }
@@ -188,6 +223,81 @@ hp_art_practice_gain_effect = {
 		hp_art_practice_effect = { AMOUNT = $AMOUNT$ }
 	}
 }
+# Scope: a Forgotten consort with an art; scope:hp_arts_liege. A month without anyone to practice for: in time they fall a step, and a
+# beginner gives it up and is left with Harem Graces
+hp_art_rust_effect = {
+	set_variable = {
+		name = hp_art_progress
+		value = {
+			value = var:hp_art_progress
+			subtract = hp_art_rust
+			min = 0
+		}
+	}
+	if = {
+		limit = { var:hp_art_progress <= 0 }
+		save_scope_as = hp_artist
+		if = {
+			limit = { var:hp_art_step = 3 }
+			hp_art_set_step_effect = {
+				STEP = 2
+				PROGRESS = 50
+			}
+			hp_art_rust_message_effect = { DESC = 2 }
+		}
+		else_if = {
+			limit = { var:hp_art_step = 2 }
+			hp_art_set_step_effect = {
+				STEP = 1
+				PROGRESS = 50
+			}
+			hp_art_rust_message_effect = { DESC = 1 }
+		}
+		else = {
+			hp_art_rust_message_effect = { DESC = 0 }
+			hp_art_give_up_effect = yes
+		}
+	}
+}
+hp_art_rust_message_effect = {
+	scope:hp_arts_liege = {
+		send_interface_message = {
+			type = event_generic_bad
+			title = hp_art_rust_title
+			desc = hp_art_rust_$DESC$_desc
+			left_icon = scope:hp_artist
+		}
+	}
+}
+# Scope: a character with an art. It is as if they had never taken it up; a gift stays a gift
+hp_art_give_up_effect = {
+	remove_variable = hp_art_step
+	remove_variable = hp_art
+	remove_variable = hp_art_progress
+	if = {
+		limit = { has_variable = hp_art_early }
+		remove_variable = hp_art_early
+	}
+	if = {
+		limit = { has_variable = hp_art_content }
+		remove_variable = hp_art_content
+	}
+	hp_art_show_effect = yes
+}
+
+# Scope: a character. They are taught Harem Graces: a modifier of its own, or a better one for the art they have
+hp_graces_learn_effect = {
+	if = {
+		limit = { has_variable = hp_art_step }
+		custom_tooltip = hp_graces_learned_tt
+	}
+	else = { add_character_modifier = hp_harem_graces_modifier }
+	hidden_effect = {
+		set_variable = hp_graces
+		hp_art_sync_effect = yes
+	}
+}
+
 hp_art_set_step_effect = {
 	set_variable = {
 		name = hp_art_step
@@ -390,7 +500,7 @@ hp_art_renown_effect = {
 		hidden_effect = {
 			hp_art_set_step_effect = {
 				STEP = 3
-				PROGRESS = 0
+				PROGRESS = 100
 			}
 		}
 	}
@@ -443,7 +553,7 @@ hp_art_contest_end_effect = {
 				limit = { var:hp_art_step < 3 }
 				hp_art_set_step_effect = {
 					STEP = 3
-					PROGRESS = 0
+					PROGRESS = 100
 				}
 			}
 			set_variable = {
@@ -548,6 +658,7 @@ hp_arts_event_effect = {
 					hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
 					is_available_adult = yes
 					NOT = { has_variable = hp_art_step }
+					NOT = { has_character_modifier = forgotten_consort_modifier }
 					has_variable = hp_art_due
 					var:hp_art_due <= 0
 					hp_art_has_graces_trigger = yes
@@ -664,8 +775,8 @@ hp_test_arts_advance_effect = {
 	every_consort = {
 		limit = { hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege } }
 		if = {
-			limit = { NOT = { has_character_modifier = hp_harem_graces_modifier } }
-			add_character_modifier = hp_harem_graces_modifier
+			limit = { hp_has_graces_trigger = no }
+			hp_graces_learn_effect = yes
 		}
 		if = {
 			limit = { hp_art_learning_trigger = yes }
@@ -735,8 +846,8 @@ hp_test_arts_ready_effect = {
 			remove_variable = hp_art_beaten
 		}
 		if = {
-			limit = { NOT = { has_character_modifier = hp_harem_graces_modifier } }
-			add_character_modifier = hp_harem_graces_modifier
+			limit = { hp_has_graces_trigger = no }
+			hp_graces_learn_effect = yes
 		}
 		hp_test_arts_skill_effect = { SKILL = diplomacy }
 		hp_test_arts_skill_effect = { SKILL = martial }

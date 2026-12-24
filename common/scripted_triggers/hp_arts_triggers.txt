@@ -77,10 +77,17 @@ hp_art_skill_is_learning_trigger = {
 	}
 }
 
+# Scope: a character. Taught Harem Graces, whether they still have the modifier for it or it has grown into an art
+hp_has_graces_trigger = {
+	OR = {
+		has_variable = hp_graces
+		has_character_modifier = hp_harem_graces_modifier
+	}
+}
 # Scope: a consort. Versed in the ways of the harem: taught by the Head, or the Head themselves
 hp_art_has_graces_trigger = {
 	OR = {
-		has_character_modifier = hp_harem_graces_modifier
+		hp_has_graces_trigger = yes
 		scope:hp_arts_liege.var:hp_task_head ?= this
 	}
 }

@@ -107,7 +107,7 @@ hp_present_jariya_interaction = {
 			# One raised in the harem's graces is the finer gift
 			if = {
 				limit = {
-					scope:secondary_recipient = { has_character_modifier = hp_harem_graces_modifier }
+					scope:secondary_recipient = { hp_has_graces_trigger = yes }
 				}
 				add_opinion = {
 					target = scope:actor

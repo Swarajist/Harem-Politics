@@ -280,9 +280,9 @@ hp_beauty_looks_effect = {
 		}
 		12 = {
 			trigger = {
-				scope:bride = { NOT = { has_character_modifier = hp_harem_graces_modifier } }
+				scope:bride = { hp_has_graces_trigger = no }
 			}
-			scope:bride = { add_character_modifier = hp_harem_graces_modifier }
+			scope:bride = { hp_graces_learn_effect = yes }
 			save_scope_value_as = {
 				name = hp_beauty_looks
 				value = flag:graces

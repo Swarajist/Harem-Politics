@@ -75,6 +75,25 @@ The circle from Reputation back to new arts can't run away: an art has one Renow
 An art to the ruler's taste counts for as much as the next step. **Texts never give these numbers.** They use the words of the
 mod's favor tooltips: small (20), noticeable (45), significant (80), great (130). Practice is "some", "good" or "great progress".
 
+### One modifier
+
+A consort has a single modifier for all of this, and it changes with her. There is never a second one beside it.
+
+**Harem Graces → Beginner → Accomplished → Renowned**
+
+- It keeps what Harem Graces gave and adds the art's skill. Splendor, the prestige from Cultivate Graces and Present a Jariya still
+  count her as taught (`hp_has_graces_trigger`).
+- An art without Graces (she arrived with it, or taught herself) has a version without what Graces gives, and says so. It turns into
+  the full one when the Head teaches her.
+- **It goes back as well.** Losing a contest or her place takes Renowned back to Accomplished. A Forgotten consort gets out of
+  practice (4 of 100 a month): after about two years Renowned becomes Accomplished, a year later she is a Beginner, and a year after
+  that she gives it up and is left with Harem Graces. She takes something up again once she is no longer Forgotten.
+
+| Icon | Arts |
+|---|---|
+| Vanilla | Storytelling (book), Board Games (pawn), Needlework (cloth), Cooking (food), Verse (quill), Gardens (sprout), Riding (horseshoe), Falconry (bird), Sledging (snowflake), Harem Graces (speech bubble) |
+| New, in vanilla's style | Music, Dance, Perfumes, Polo, Archery, Ball Games, Pitch-Pot, Swings, Boating |
+
 ### Talent, 0 to 100, for each art
 
 | Part | Points |
