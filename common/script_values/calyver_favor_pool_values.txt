@@ -126,20 +126,30 @@ calyver_harem_spending_multiplier = {
 		value = 8
 	}
 }
+# Root = a ruler. What the household costs at the spending they chose, before the Keeper's savings
+calyver_harem_upkeep_nominal = {
+	value = calyver_harem_upkeep_base
+	multiply = calyver_harem_spending_multiplier
+}
+# At each level, less what the Harem Keeper saves (hp_auth_cost_factor)
 calyver_harem_upkeep_low = {
 	value = calyver_harem_upkeep_base
+	multiply = hp_auth_cost_factor
 }
 calyver_harem_upkeep_medium = {
 	value = calyver_harem_upkeep_base
 	multiply = 2
+	multiply = hp_auth_cost_factor
 }
 calyver_harem_upkeep_high = {
 	value = calyver_harem_upkeep_base
 	multiply = 4
+	multiply = hp_auth_cost_factor
 }
 calyver_harem_upkeep_lavish = {
 	value = calyver_harem_upkeep_base
 	multiply = 8
+	multiply = hp_auth_cost_factor
 }
 
 ### The Harem Keeper ###
@@ -1062,12 +1072,23 @@ hp_spl_tolerated_multiplier = {
 # quarter more for each Tolerated doctrine, then the unplaced favor, the legacy and the endowment. Its breakdown:
 # gui/hp_harem_splendor.gui (hp_splendor_baseline_tooltip)
 calyver_harem_splendor_baseline = {
+	value = hp_spl_before_head
+	add = hp_spl_head_part
+	min = 0
+}
+hp_spl_before_head = {
 	value = hp_spl_kept_term
 	multiply = hp_spl_tolerated_multiplier
 	add = hp_spl_surplus_term
 	add = hp_spl_legacy_term
 	add = hp_spl_endowment_term
 	min = 0
+}
+# What the Head of the Harem's authority adds, in percent of the rest (hp_auth_splendor_percent)
+hp_spl_head_part = {
+	value = hp_spl_before_head
+	multiply = hp_auth_splendor_percent
+	divide = 100
 }
 # How far Splendor drifts toward the Baseline each month: up by 20, down by 10 (quoted in game_concept_harem_splendor_desc)
 hp_spl_rise_rate = 20

@@ -9,22 +9,46 @@ calyver_harem_authority_active_trigger = {
 	can_have_four_consorts_trigger = no
 }
 
-# this = one of the harem, once var:hp_auth_score is counted (hp_auth_member_score): one of the two leads by enough to have their vote
+# this = one of the harem, once var:hp_auth_score is counted (hp_auth_member_score): one of the two leads by enough to have their vote.
+# No one backs an empty seat
 calyver_harem_authority_takes_side_trigger = {
 	OR = {
-		var:hp_auth_score > hp_auth_member_lead_least
-		var:hp_auth_score < hp_auth_member_lead_least_negative
+		AND = {
+			exists = scope:hp_auth_head_now
+			var:hp_auth_score > hp_auth_member_lead_least
+		}
+		AND = {
+			exists = scope:hp_auth_keeper_now
+			var:hp_auth_score < hp_auth_member_lead_least_negative
+		}
 	}
 }
 # this = one of the harem: saves the ruler, the Head and the Keeper as the votes' values want them
 hp_auth_seats_known_trigger = {
 	court_owner ?= {
 		save_temporary_scope_as = hp_auth_liege
-		exists = var:hp_auth_head_char
-		exists = var:hp_auth_keeper_char
-		var:hp_auth_head_char = { save_temporary_scope_as = hp_auth_head_now }
-		var:hp_auth_keeper_char = { save_temporary_scope_as = hp_auth_keeper_now }
+		OR = {
+			exists = var:hp_auth_head_char
+			exists = var:hp_auth_keeper_char
+		}
+		trigger_if = {
+			limit = { exists = var:hp_auth_head_char }
+			var:hp_auth_head_char = { save_temporary_scope_as = hp_auth_head_now }
+		}
+		trigger_if = {
+			limit = { exists = var:hp_auth_keeper_char }
+			var:hp_auth_keeper_char = { save_temporary_scope_as = hp_auth_keeper_now }
+		}
 	}
+}
+# The same, with that seat filled
+hp_auth_head_known_trigger = {
+	hp_auth_seats_known_trigger = yes
+	exists = scope:hp_auth_head_now
+}
+hp_auth_keeper_known_trigger = {
+	hp_auth_seats_known_trigger = yes
+	exists = scope:hp_auth_keeper_now
 }
 hp_auth_friend_of_trigger = {
 	OR = {
@@ -41,8 +65,10 @@ calyver_harem_authority_has_word_trigger = {
 	is_alive = yes
 	is_adult = yes
 	is_imprisoned = no
-	this != scope:hp_auth_head_now
-	this != scope:hp_auth_keeper_now
+	NOR = {
+		scope:hp_auth_head_now ?= this
+		scope:hp_auth_keeper_now ?= this
+	}
 	hp_auth_member_points > 0
 }
 
@@ -90,8 +116,14 @@ calyver_harem_authority_promised_trigger = {
 	has_variable = hp_auth_promise
 	hp_auth_seats_known_trigger = yes
 	OR = {
-		var:hp_auth_promise = scope:hp_auth_head_now
-		var:hp_auth_promise = scope:hp_auth_keeper_now
+		AND = {
+			exists = scope:hp_auth_head_now
+			var:hp_auth_promise = scope:hp_auth_head_now
+		}
+		AND = {
+			exists = scope:hp_auth_keeper_now
+			var:hp_auth_promise = scope:hp_auth_keeper_now
+		}
 	}
 }
 
@@ -119,5 +151,23 @@ calyver_harem_authority_lets_go_trigger = {
 	custom_tooltip = {
 		text = hp_auth_bound_tt
 		NOT = { calyver_harem_authority_bound_trigger = { CHARACTER = $CHARACTER$ } }
+	}
+}
+
+# this = one of the harem, scope:hp_abuse_liege = its ruler, where the Head or the Keeper leads: one of those the leader looks after
+# (hp_auth_circle, and a leading Head themselves)
+hp_auth_in_circle_trigger = {
+	save_temporary_scope_as = hp_abuse_one
+	scope:hp_abuse_liege = {
+		OR = {
+			is_target_in_variable_list = {
+				name = hp_auth_circle
+				target = scope:hp_abuse_one
+			}
+			AND = {
+				hp_auth_state = 1
+				var:hp_auth_head_char ?= scope:hp_abuse_one
+			}
+		}
 	}
 }

@@ -117,6 +117,8 @@
  HP_SPL_BD_SURPLUS_VALUE: "@hp_splendor_icon! [GetPlayer.MakeScope.ScriptValue('hp_spl_surplus_term')|+=0]"
  HP_SPL_BD_ENDOWMENT: "The Quarters' Endowment"
  HP_SPL_BD_ENDOWMENT_VALUE: "@hp_splendor_icon! [GetPlayer.MakeScope.ScriptValue('hp_spl_endowment_term')|+=0]"
+ HP_SPL_BD_HEAD: "The Head's Authority (+[GetPlayer.MakeScope.ScriptValue('hp_auth_splendor_percent')|0]%)"
+ HP_SPL_BD_HEAD_VALUE: "@hp_splendor_icon! [GetPlayer.MakeScope.ScriptValue('hp_spl_head_part')|+=0]"
  HP_SPL_KIN_CAP: "Beyond what the Legacy may add (half the Splendor expected of you)"
  HP_SPL_KIN_CAP_VALUE: "[GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_over_cap')|+=0]"
 

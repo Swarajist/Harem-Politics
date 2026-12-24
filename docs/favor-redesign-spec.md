@@ -68,11 +68,13 @@ Upkeep and spending (unchanged):
 
 | Kind | Gold paid | Favor produced | Examples |
 |---|---|---|---|
-| **Efficiency** (positive reduction) | Lower | Unchanged | perks, buildings (no longer the Harem Keeper's aptitude, 2026-12-24) |
+| **Efficiency** (positive reduction) | Lower | Unchanged | the Harem Keeper's authority (section 22l), perks, buildings |
 | **Cuts** (negative reduction) | Lower | Lower, by the same share | Austerity, debt forcing cuts, regency |
 | **Waste** | Higher | Unchanged | Incompetent Keeper (today's ×1.2), corruption |
 
 Favor is produced from *nominal* spending minus cuts. Gold paid is nominal minus efficiency and cuts, plus waste.
+Once every claim is met, half of what the pot has left is shared out among the claimants too, by claim, up to as much again as each claimed
+(`hp_fav_spare_part`, `hp_fav_spare_most`, 2026-12-24). The other half is the Favor to Spare that raises Splendor.
 
 ---
 
@@ -1133,8 +1135,10 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   rest, half each but for aptitude, household spending, support and quarrels (`hp_auth_head_lead`, neither below 5 of it). All votes together hold 60 at most;
   in a harem with more, each counts for less (`hp_auth_votes_scale`). Kept in `hp_auth_head_has` and `hp_auth_keeper_has`
   (`calyver_harem_authority_weigh_effect`), weighed again whenever something in it changes.
-- **An empty seat** loses 5 at once and then 2 a month to the other side, until it has nothing or is filled. **A new Head or Keeper** has at once what the
-  balance gives them. A side that has been alone from the first has it all.
+- **An empty seat** (the user's rule, 2026-12-24) has no backers. Whoever backed it, and everyone undecided, goes over to the other officer if they
+  come to more than 10 with them, or backs neither; a new officer has the votes counted afresh, as with both seats filled. What the seat had besides
+  votes (`hp_auth_own_head`, `hp_auth_own_keeper`) loses 5 at once and then 2 a month to the other side. **A new Head or Keeper** has at once what the
+  balance gives them. A side that has been alone from the first has it all but the votes of the undecided.
 - **Aptitude** (2026-12-24, in place of Standing): both offices have a real one, 0 to 100 in the game's five levels, and each level one officer has
   over the other is worth 5 (20 at most). Head (`hp_harem_head_aptitude_value`): diplomacy and intrigue up to 50, place in the family,
   favor (kin: the ruler's opinion) up to 25, 5 for the heir's parent, traits. Keeper (`hp_harem_keeper_aptitude_value`): stewardship and
@@ -1167,7 +1171,26 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   gold and blue buttons beside their names in the list of the undecided. 25 toward the Head or the Keeper for 3 years, about the person and not the
   seat, once at a time (again at once if that officer is replaced); a falling-out still outweighs it. Costs 25 prestige for each point of authority their vote is worth (25 Unfavored, 150
   Beloved). They think 10 less of the ruler, fading over five years, and gain 48 favor ("noticeable"; kin 48 of their standing, or 5 of the care bar).
-- **Overbearing:** from 65, each month one in ten of the adults who back neither likes that side 15 less, fading over three years.
+- **What authority brings** (2026-12-24; `hp_auth_head_power`, `hp_auth_keeper_power`). For every 10 of an officer's authority:
+
+  | | | At 40 | At 60, leading |
+  |---|---|---|---|
+  | Head | Favor of the household (base and spending pot) +1% | +4% | +9% |
+  | Head | Splendor Baseline +2%, on all of it | +8% | +18% |
+  | Keeper | Household cost -3% | -12% | -27% |
+  | Keeper | Favor, kin's standing and the kept bar fall 4% slower (never rise slower) | -16% | -36% |
+
+  Whoever leads (`hp_auth_state` 1 or -1, 15 ahead) brings half as much again. With the other seat empty no one leads and 50 counts at most.
+- **The leader's circle** (`hp_auth_circle`): a third of those who back them, 1 to 6, the staunchest first; a leading Head counts as in it. Only while one leads.
+  - **Favoritism** (the Head): everyone else gets 5% less from the pot on taking the lead, up to 15% at 45 ahead (`hp_auth_abuse_percent`). The circle
+    shares it by claim.
+  - **Tight Purse** (the Keeper): the same is taken from everyone else, and saved: the household costs that much less (`hp_auth_trimmed`).
+  - **Opinions** (`calyver_harem_authority_feelings_effect`): everyone else thinks 1.5 a month less of the leader, down to -10 on taking the lead and -40 at 45
+    ahead; the circle 1.5 more, up to +15. It fades by 0.5 a month once they don't lead. This is what keeps a lead from feeding on itself: simulated,
+    leads settle about a third lower. Boost Favor and a favored mother's claim for her children are left alone.
+  - It replaces Overbearing (from 65, one in ten of the undecided liked that side 15 less).
+- **Attitude** between the two, more quarrels, and corruption are still to come.
+- **Debug** (`hp_debug_authority_interaction`, on yourself): moves 10 or 30 between the two until reset (`hp_auth_debug`), or starts a quarrel.
 - **Support** (`hp_auth_support`): the buttons at the ends of the bar, lit in the side's color while on, are two court position tasks
   (`hp_harem_support_head_task`, `hp_harem_support_keeper_task`) of a third hidden office the Keeper holds while both seats are filled
   (`hp_harem_support_court_position`). The game takes the prestige (1 a month) and shows it at once, and only one of the two can be on. 5 for

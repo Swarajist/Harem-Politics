@@ -140,6 +140,11 @@ hp_favor_fade_bucket_effect = {
 			value = {
 				value = hp_fav_$BUCKET$_fade
 				multiply = $MONTHS$
+				# What is lost wears off as fast as ever
+				if = {
+					limit = { var:hp_fav_b_$BUCKET$ > 0 }
+					multiply = scope:harem_liege.var:hp_fav_fall
+				}
 			}
 		}
 		save_temporary_scope_value_as = {
@@ -337,6 +342,11 @@ hp_favor_player_update_effect = {
 		name = hp_fav_step
 		value = hp_fav_step_value
 	}
+	# How much of that is left for whoever stands above where they are going: the Harem Keeper's authority slows the fall
+	set_variable = {
+		name = hp_fav_fall
+		value = hp_auth_fall_factor
+	}
 	# Who claims a share this update: the consorts, and the household's grown kin (hp_kin_claimant_trigger). Kin who no
 	# longer claim lose what they kept for it.
 	every_in_list = {
@@ -516,14 +526,40 @@ hp_favor_player_update_effect = {
 			limit = { has_variable = hp_fav_short }
 			remove_variable = hp_fav_short
 		}
+		# Half of what is left over is shared out too, by claim
+		set_variable = {
+			name = hp_fav_spare
+			value = 0
+		}
+		if = {
+			limit = { var:hp_fav_reg_total > 0 }
+			set_variable = {
+				name = hp_fav_spare
+				value = {
+					value = var:hp_fav_reg_pot
+					subtract = var:hp_fav_reg_total
+					multiply = hp_fav_spare_part
+					divide = var:hp_fav_reg_total
+					min = 0
+					max = hp_fav_spare_most
+				}
+			}
+		}
 		every_in_list = {
 			variable = hp_fav_claimants
 			set_variable = {
 				name = hp_fav_got_reg
-				value = var:hp_fav_reg
+				value = {
+					value = scope:harem_liege.var:hp_fav_spare
+					add = 1
+					multiply = var:hp_fav_reg
+				}
 			}
 		}
+		remove_variable = hp_fav_spare
 	}
+	# Whoever leads the harem looks after their own circle first
+	calyver_harem_authority_abuse_favor_effect = yes
 
 	# 3. Paying out, the children's share, income, fade, shown favor (for kin, their standing)
 	every_in_list = {
@@ -543,11 +579,13 @@ hp_favor_player_update_effect = {
 		value = {
 			value = var:hp_fav_pot
 			subtract = var:hp_fav_paid_total
+			subtract = var:hp_fav_trimmed
 			min = 0
 		}
 	}
 
 	# Tidy up the working values
+	remove_variable = hp_fav_trimmed
 	remove_variable = hp_fav_kid_pot
 	remove_variable = hp_fav_pri1_total
 	remove_variable = hp_fav_pri2_total
@@ -904,6 +942,10 @@ hp_favor_pay_consort_effect = {
 			value = var:hp_fav_target
 			subtract = var:hp_fav_earned
 			multiply = scope:harem_liege.var:hp_fav_step
+			if = {
+				limit = { var:hp_fav_target < var:hp_fav_earned }
+				multiply = scope:harem_liege.var:hp_fav_fall
+			}
 		}
 	}
 	set_variable = {
@@ -1199,6 +1241,10 @@ hp_kin_pay_effect = {
 			value = var:hp_fav_target
 			subtract = var:hp_kept_earned
 			multiply = scope:harem_liege.var:hp_fav_step
+			if = {
+				limit = { var:hp_fav_target < var:hp_kept_earned }
+				multiply = scope:harem_liege.var:hp_fav_fall
+			}
 		}
 	}
 	set_variable = {
@@ -2048,6 +2094,7 @@ hp_favor_clear_player_state_effect = {
 		remove_variable = hp_fav_surplus
 		remove_variable = hp_fav_rate
 		remove_variable = hp_fav_step
+		remove_variable = hp_fav_fall
 		remove_variable = hp_fav_kid_stake
 		remove_variable = hp_fav_sharp
 		remove_variable = hp_fav_members

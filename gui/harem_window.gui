@@ -225,7 +225,7 @@ window = {
 								texture = "gfx/interface/progressbars/hp_authority_undecided.dds"
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
-								alpha = "[Select_float( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), '(float)1.0', '(float)0.0' )]"
+								alpha = "[Select_float( Or( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), '(float)1.0', '(float)0.0' )]"
 								alwaystransparent = yes
 							}
 							# What the votes give the Keeper
@@ -3073,7 +3073,47 @@ types harem_types {
 		}
 	}
 
-	# On the bar: who holds what
+	# An officer in the bar's tooltip: a square of their color on the bar, their name, and what they hold
+	type hp_harem_authority_officer = hbox {
+		layoutpolicy_horizontal = expanding
+
+		icon = {
+			size = { 12 12 }
+			alwaystransparent = yes
+			block "row_color" {}
+		}
+		text_single = {
+			margin_left = 8
+			fonttintcolor = "[TooltipInfo.GetTintColor]"
+			block "row_name" {}
+		}
+		expand = {}
+		text_single = {
+			align = right
+			margin_left = 30
+			fonttintcolor = "[TooltipInfo.GetTintColor]"
+			block "row_value" {}
+		}
+	}
+	# A line under it
+	type hp_harem_authority_line = hbox {
+		layoutpolicy_horizontal = expanding
+		margin_left = 20
+
+		text_single = {
+			fonttintcolor = "[TooltipInfo.GetTintColor]"
+			block "row_name" {}
+		}
+		expand = {}
+		text_single = {
+			align = right
+			margin_left = 30
+			fonttintcolor = "[TooltipInfo.GetTintColor]"
+			block "row_value" {}
+		}
+	}
+
+	# On the bar: who holds what and what it brings, and what whoever leads makes of it
 	type hp_harem_authority_tooltip = widget {
 		alwaystransparent = no
 		using = GeneralTooltipSetup
@@ -3092,35 +3132,139 @@ types harem_types {
 			spacing = 5
 
 			hp_harem_authority_row = {
-				minimumsize = { 300 0 }
+				minimumsize = { 330 0 }
 				blockoverride "row_name" { text = "HP_AUTH_BAR_TITLE" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_STATE" }
 			}
 			divider_light = {
 				layoutpolicy_horizontal = expanding
 			}
-			hp_harem_authority_row = {
-				blockoverride "row_name" { text = "HP_AUTH_BAR_HEAD" }
+			hp_harem_authority_officer = {
+				blockoverride "row_color" { texture = "gfx/interface/progressbars/hp_authority_head.dds" }
+				blockoverride "row_name" { text = "HP_AUTH_BAR_HEAD_NAME" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_HEAD_VALUE" }
 			}
-			hp_harem_authority_row = {
+			hp_harem_authority_line = {
 				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_votes_head'), '(CFixedPoint)0' )]"
 				blockoverride "row_name" { text = "HP_AUTH_BAR_VOTES" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_HEAD_VOTES" }
 			}
-			hp_harem_authority_row = {
-				blockoverride "row_name" { text = "HP_AUTH_BAR_KEEPER" }
+			hp_harem_authority_line = {
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
+				blockoverride "row_name" { text = "HP_AUTH_BAR_FAVOR" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_BAR_FAVOR_VALUE"
+					tooltip = "HP_AUTH_BAR_FAVOR_TT"
+					using = tooltip_below
+				}
+			}
+			hp_harem_authority_line = {
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
+				blockoverride "row_name" { text = "HP_AUTH_BAR_SPLENDOR" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_BAR_SPLENDOR_VALUE"
+					tooltip = "HP_AUTH_BAR_SPLENDOR_TT"
+					using = tooltip_below
+				}
+			}
+			hp_harem_authority_officer = {
+				margin_top = 6
+				blockoverride "row_color" { texture = "gfx/interface/progressbars/hp_authority_keeper.dds" }
+				blockoverride "row_name" { text = "HP_AUTH_BAR_KEEPER_NAME" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_KEEPER_VALUE" }
 			}
-			hp_harem_authority_row = {
+			hp_harem_authority_line = {
 				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_votes_keeper'), '(CFixedPoint)0' )]"
 				blockoverride "row_name" { text = "HP_AUTH_BAR_VOTES" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_KEEPER_VOTES" }
 			}
-			hp_harem_authority_row = {
+			hp_harem_authority_line = {
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
+				blockoverride "row_name" { text = "HP_AUTH_BAR_COST" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_BAR_COST_VALUE"
+					tooltip = "HP_AUTH_BAR_COST_TT"
+					using = tooltip_below
+				}
+			}
+			hp_harem_authority_line = {
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
+				blockoverride "row_name" { text = "HP_AUTH_BAR_FALL" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_BAR_FALL_VALUE"
+					tooltip = "HP_AUTH_BAR_FALL_TT"
+					using = tooltip_below
+				}
+			}
+			hp_harem_authority_officer = {
 				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_unclaimed'), '(CFixedPoint)0' )]"
+				margin_top = 6
+				blockoverride "row_color" { texture = "gfx/interface/progressbars/hp_authority_undecided.dds" }
 				blockoverride "row_name" { text = "HP_AUTH_BAR_NONE" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_NONE_VALUE" }
+			}
+			# While one of them leads: whom they look after, and whom not
+			divider_light = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
+				layoutpolicy_horizontal = expanding
+			}
+			hp_harem_authority_row = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_AUTH_BAR_ABUSE" }
+				blockoverride "row_value" { text = "HP_AUTH_BAR_ABUSE_WHO" }
+			}
+			hp_harem_authority_line = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_AUTH_BAR_CIRCLE" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_BAR_CIRCLE_VALUE"
+					using = tooltip_below
+					tooltipwidget = {
+						hp_harem_authority_names = {
+							blockoverride "names_title" { text = "HP_AUTH_CIRCLE_TITLE" }
+							blockoverride "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_circle')]" }
+							blockoverride "names_gives" { text = "HP_AUTH_GIVES_WHOLE" }
+							blockoverride "names_gives_scaled" { text = "HP_AUTH_GIVES_SCALED" }
+							blockoverride "names_cell"
+							{
+								addcolumn = 210
+								addrow = 24
+							}
+							blockoverride "names_size" { size = { 210 24 } }
+							blockoverride "names_buttons" {}
+						}
+					}
+				}
+			}
+			hp_harem_authority_line = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_AUTH_BAR_OTHERS" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_BAR_OTHERS_VALUE"
+					tooltip = "HP_AUTH_BAR_OTHERS_TT"
+					using = tooltip_below
+				}
+			}
+			hp_harem_authority_line = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_AUTH_BAR_GRUDGE" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_BAR_GRUDGE_VALUE"
+					tooltip = "HP_AUTH_BAR_GRUDGE_TT"
+					using = tooltip_below
+				}
+			}
+			hp_harem_authority_line = {
+				visible = "[And( And( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_state'), '(CFixedPoint)0' ) ) ), GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_trimmed_gold'), '(CFixedPoint)0' ) )]"
+				blockoverride "row_name" { text = "HP_AUTH_BAR_SAVED" }
+				blockoverride "row_value" { text = "HP_AUTH_BAR_SAVED_VALUE" }
 			}
 		}
 
@@ -3184,7 +3328,7 @@ types harem_types {
 				blockoverride "row_value" { text = "HP_AUTH_ROW_AUTHORITY_HEAD" }
 			}
 			text_multi = {
-				visible = "[And( Not( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ) ), And( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_head_hold'), '(CFixedPoint)0' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_head_hold'), '(CFixedPoint)100' ) ) )]"
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_vacant_left'), '(CFixedPoint)0' )]"
 				layoutpolicy_horizontal = expanding
 				autoresize = yes
 				max_width = 300
@@ -3192,16 +3336,16 @@ types harem_types {
 				text = "HP_AUTH_HEAD_ALONE"
 			}
 			divider_light = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 				layoutpolicy_horizontal = expanding
 			}
 			hp_harem_authority_row = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_EVEN" }
-				blockoverride "row_value" { text = "HP_AUTH_ROW_EVEN_VALUE" }
+				blockoverride "row_value" { text = "HP_AUTH_ROW_EVEN_HEAD" }
 			}
 			hp_harem_authority_row = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 				tooltip = "HP_AUTH_ROW_BACKING_TT"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKING" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_BACKING_HEAD" }
@@ -3225,7 +3369,7 @@ types harem_types {
 				blockoverride "row_value" { text = "HP_AUTH_ROW_SUPPORT_HEAD" }
 			}
 			hp_harem_authority_row = {
-				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_rulings_head'), '(CFixedPoint)0' )]"
+				visible = "[And( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_rulings_head'), '(CFixedPoint)0' ) )]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_RULINGS_HEAD_NAME" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_RULINGS_HEAD" }
 			}
@@ -3234,12 +3378,17 @@ types harem_types {
 				blockoverride "row_name" { text = "HP_AUTH_ROW_LIMIT" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_LIMIT_HEAD" }
 			}
+			hp_harem_authority_row = {
+				visible = "[And( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_debug_head'), '(CFixedPoint)0' ) )]"
+				blockoverride "row_name" { text = "HP_AUTH_ROW_DEBUG" }
+				blockoverride "row_value" { text = "HP_AUTH_ROW_DEBUG_HEAD" }
+			}
 			divider_light = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 				layoutpolicy_horizontal = expanding
 			}
 			hp_harem_authority_row = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKERS_HEAD" }
 				blockoverride "row_value"
 				{
@@ -3251,7 +3400,7 @@ types harem_types {
 				}
 			}
 			hp_harem_authority_backers = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 			}
 			text_single = {
 				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_backers_head_more'), '(CFixedPoint)0' )]"
@@ -3327,7 +3476,7 @@ types harem_types {
 				blockoverride "row_value" { text = "HP_AUTH_ROW_AUTHORITY_KEEPER" }
 			}
 			text_multi = {
-				visible = "[And( Not( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ) ), And( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_hold'), '(CFixedPoint)0' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_hold'), '(CFixedPoint)100' ) ) )]"
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_vacant_left'), '(CFixedPoint)0' )]"
 				layoutpolicy_horizontal = expanding
 				autoresize = yes
 				max_width = 300
@@ -3335,16 +3484,16 @@ types harem_types {
 				text = "HP_AUTH_KEEPER_ALONE"
 			}
 			divider_light = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
 				layoutpolicy_horizontal = expanding
 			}
 			hp_harem_authority_row = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_EVEN" }
-				blockoverride "row_value" { text = "HP_AUTH_ROW_EVEN_VALUE" }
+				blockoverride "row_value" { text = "HP_AUTH_ROW_EVEN_KEEPER" }
 			}
 			hp_harem_authority_row = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
 				tooltip = "HP_AUTH_ROW_BACKING_TT"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKING" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_BACKING_KEEPER" }
@@ -3368,7 +3517,7 @@ types harem_types {
 				blockoverride "row_value" { text = "HP_AUTH_ROW_SUPPORT_KEEPER" }
 			}
 			hp_harem_authority_row = {
-				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_rulings_keeper'), '(CFixedPoint)0' )]"
+				visible = "[And( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_rulings_keeper'), '(CFixedPoint)0' ) )]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_RULINGS_KEEPER_NAME" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_RULINGS_KEEPER" }
 			}
@@ -3377,12 +3526,17 @@ types harem_types {
 				blockoverride "row_name" { text = "HP_AUTH_ROW_LIMIT" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_LIMIT_KEEPER" }
 			}
+			hp_harem_authority_row = {
+				visible = "[And( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_debug_head'), '(CFixedPoint)0' ) )]"
+				blockoverride "row_name" { text = "HP_AUTH_ROW_DEBUG" }
+				blockoverride "row_value" { text = "HP_AUTH_ROW_DEBUG_KEEPER" }
+			}
 			divider_light = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
 				layoutpolicy_horizontal = expanding
 			}
 			hp_harem_authority_row = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKERS_KEEPER" }
 				blockoverride "row_value"
 				{
@@ -3394,7 +3548,7 @@ types harem_types {
 				}
 			}
 			hp_harem_authority_backers = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
 				blockoverride "side_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_side_keeper')]" }
 			}
 			text_single = {
@@ -3657,6 +3811,7 @@ types harem_types {
 						block "names_buttons"
 						{
 							flowcontainer = {
+								visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
 								parentanchor = left|vcenter
 								position = { 180 0 }
 								spacing = 4
@@ -3742,6 +3897,7 @@ types harem_types {
 			spacing = 30
 
 			vbox = {
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 				layoutpolicy_vertical = expanding
 				minimumsize = { 230 0 }
 				spacing = 4
@@ -3807,6 +3963,7 @@ types harem_types {
 				}
 			}
 			vbox = {
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
 				layoutpolicy_vertical = expanding
 				minimumsize = { 230 0 }
 				spacing = 4

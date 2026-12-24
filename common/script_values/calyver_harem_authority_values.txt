@@ -221,23 +221,31 @@ hp_auth_member_rivalry_temper = {
 	}
 }
 
-# What each of the two comes to with them, and how far the Head leads (below 0, the Keeper)
+# What each of the two comes to with them (nothing for an empty seat), and how far the Head leads (below 0, the Keeper)
 hp_auth_member_for_head = {
-	value = "opinion(scope:hp_auth_head_now)"
-	add = hp_auth_member_family_head
-	add = hp_auth_member_hook_head
-	add = hp_auth_member_promise_head
-	add = hp_auth_member_habit_head
-	add = hp_auth_member_pull_head
-	subtract = hp_auth_member_rivalry
+	value = 0
+	if = {
+		limit = { exists = scope:hp_auth_head_now }
+		add = "opinion(scope:hp_auth_head_now)"
+		add = hp_auth_member_family_head
+		add = hp_auth_member_hook_head
+		add = hp_auth_member_promise_head
+		add = hp_auth_member_habit_head
+		add = hp_auth_member_pull_head
+		subtract = hp_auth_member_rivalry
+	}
 }
 hp_auth_member_for_keeper = {
-	value = "opinion(scope:hp_auth_keeper_now)"
-	add = hp_auth_member_family_keeper
-	add = hp_auth_member_hook_keeper
-	add = hp_auth_member_promise_keeper
-	add = hp_auth_member_habit_keeper
-	add = hp_auth_member_pull_keeper
+	value = 0
+	if = {
+		limit = { exists = scope:hp_auth_keeper_now }
+		add = "opinion(scope:hp_auth_keeper_now)"
+		add = hp_auth_member_family_keeper
+		add = hp_auth_member_hook_keeper
+		add = hp_auth_member_promise_keeper
+		add = hp_auth_member_habit_keeper
+		add = hp_auth_member_pull_keeper
+	}
 }
 hp_auth_member_score = {
 	value = hp_auth_member_for_head
@@ -258,91 +266,91 @@ hp_auth_show_points = {
 hp_auth_show_family_head = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_head_known_trigger = yes }
 		add = hp_auth_member_family_head
 	}
 }
 hp_auth_show_family_keeper = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_keeper_known_trigger = yes }
 		add = hp_auth_member_family_keeper
 	}
 }
 hp_auth_show_hook_head = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_head_known_trigger = yes }
 		add = hp_auth_member_hook_head
 	}
 }
 hp_auth_show_promise_head = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_head_known_trigger = yes }
 		add = hp_auth_member_promise_head
 	}
 }
 hp_auth_show_habit_head = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_head_known_trigger = yes }
 		add = hp_auth_member_habit_head
 	}
 }
 hp_auth_show_hook_keeper = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_keeper_known_trigger = yes }
 		add = hp_auth_member_hook_keeper
 	}
 }
 hp_auth_show_promise_keeper = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_keeper_known_trigger = yes }
 		add = hp_auth_member_promise_keeper
 	}
 }
 hp_auth_show_habit_keeper = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_keeper_known_trigger = yes }
 		add = hp_auth_member_habit_keeper
 	}
 }
 hp_auth_show_pull_head = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_head_known_trigger = yes }
 		add = hp_auth_member_pull_head
 	}
 }
 hp_auth_show_pull_keeper = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_keeper_known_trigger = yes }
 		add = hp_auth_member_pull_keeper
 	}
 }
 hp_auth_show_rivalry = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_head_known_trigger = yes }
 		subtract = hp_auth_member_rivalry
 	}
 }
 hp_auth_show_for_head = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_head_known_trigger = yes }
 		add = hp_auth_member_for_head
 	}
 }
 hp_auth_show_for_keeper = {
 	value = 0
 	if = {
-		limit = { hp_auth_seats_known_trigger = yes }
+		limit = { hp_auth_keeper_known_trigger = yes }
 		add = hp_auth_member_for_keeper
 	}
 }
@@ -377,8 +385,10 @@ hp_auth_votes_all = {
 	value = 0
 	if = {
 		limit = {
-			exists = var:hp_auth_head_char
-			exists = var:hp_auth_keeper_char
+			OR = {
+				exists = var:hp_auth_head_char
+				exists = var:hp_auth_keeper_char
+			}
 			has_variable = hp_auth_behind_none
 		}
 		add = var:hp_auth_behind_head
@@ -400,7 +410,6 @@ hp_auth_votes_head = {
 	if = {
 		limit = {
 			exists = var:hp_auth_head_char
-			exists = var:hp_auth_keeper_char
 			has_variable = hp_auth_behind_head
 			has_variable = hp_auth_behind_none
 		}
@@ -412,7 +421,6 @@ hp_auth_votes_keeper = {
 	value = 0
 	if = {
 		limit = {
-			exists = var:hp_auth_head_char
 			exists = var:hp_auth_keeper_char
 			has_variable = hp_auth_behind_keeper
 			has_variable = hp_auth_behind_none
@@ -603,8 +611,9 @@ hp_auth_rulings_decay_keeper = {
 ### Who holds what ###
 # With both seats filled, the votes hold what they are worth: whoever they back has it, and what the undecided hold is no one's. The Head and
 # the Keeper have the rest, half each but for their aptitude, the spending, the ruler's support and the quarrels. It is so at once
-# (calyver_harem_authority_weigh_effect, which keeps it in var:hp_auth_head_has and var:hp_auth_keeper_has). With a seat empty, its part wears away
-# by the month to whoever is left (calyver_harem_authority_vacancy_effect)
+# (calyver_harem_authority_weigh_effect, which keeps it in var:hp_auth_head_has and var:hp_auth_keeper_has). With a seat empty no one backs it:
+# its backers go over to the other, if they like them well enough, or back neither. What it had besides (var:hp_auth_own_head or
+# var:hp_auth_own_keeper) wears away by the month to whoever is left (calyver_harem_authority_vacancy_effect)
 hp_auth_head_hold = {
 	value = 0
 	if = {
@@ -634,7 +643,7 @@ hp_auth_keeper_hold = {
 # What their seat goes by everywhere else
 hp_auth_head_effective = { value = hp_auth_head_hold }
 hp_auth_keeper_effective = { value = hp_auth_keeper_hold }
-# No one's: the votes of the undecided, what an empty seat's rival has yet to take, or everything with both empty
+# No one's: the votes of the undecided, or everything with both seats empty
 hp_auth_unclaimed = {
 	value = hp_auth_whole
 	subtract = hp_auth_head_hold
@@ -681,15 +690,84 @@ hp_auth_limit_keeper = {
 	value = hp_auth_limit_head
 	multiply = -1
 }
-hp_auth_head_balance = {
+hp_auth_head_plain = {
 	value = hp_auth_even_share
 	add = hp_auth_head_lead_kept
 	add = hp_auth_votes_head
 }
+hp_auth_head_balance = {
+	value = hp_auth_head_plain
+	add = hp_auth_debug_head
+	min = 0
+	max = hp_auth_held
+}
 hp_auth_keeper_balance = {
+	value = hp_auth_held
+	subtract = hp_auth_head_balance
+}
+# Everything but the votes of the undecided
+hp_auth_held = {
 	value = hp_auth_even_share
-	subtract = hp_auth_head_lead_kept
+	multiply = 2
+	add = hp_auth_votes_head
 	add = hp_auth_votes_keeper
+}
+# Debug mode: what hp_debug_authority_interaction has given the Head (below 0, the Keeper), until it is reset
+hp_auth_debug_head = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_auth_debug }
+		value = var:hp_auth_debug
+	}
+}
+hp_auth_debug_keeper = {
+	value = hp_auth_debug_head
+	multiply = -1
+}
+# As far as it can go either way: until one of them has everything but the votes of the undecided
+hp_auth_debug_least = {
+	value = hp_auth_head_plain
+	multiply = -1
+}
+hp_auth_debug_most = {
+	value = hp_auth_held
+	subtract = hp_auth_head_plain
+}
+# What an empty seat still has, until the other has taken it (0 with both filled)
+hp_auth_vacant_left = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			NOT = { exists = var:hp_auth_keeper_char }
+		}
+		value = hp_auth_keeper_hold
+	}
+	else_if = {
+		limit = {
+			exists = var:hp_auth_keeper_char
+			NOT = { exists = var:hp_auth_head_char }
+		}
+		value = hp_auth_head_hold
+	}
+}
+# The first line of what makes an officer's part (the tooltips): half of what the votes don't hold, or, with the other seat empty,
+# all of it that is theirs already
+hp_auth_show_base_head = {
+	value = hp_auth_even_share
+	if = {
+		limit = { NOT = { exists = var:hp_auth_keeper_char } }
+		value = hp_auth_head_hold
+		subtract = hp_auth_votes_head
+	}
+}
+hp_auth_show_base_keeper = {
+	value = hp_auth_even_share
+	if = {
+		limit = { NOT = { exists = var:hp_auth_head_char } }
+		value = hp_auth_keeper_hold
+		subtract = hp_auth_votes_keeper
+	}
 }
 # What a seat loses to the other when its holder goes, and each month until it is filled
 hp_auth_vacancy_loss = 5
@@ -728,11 +806,13 @@ hp_auth_state = {
 hp_auth_bar_head = {
 	value = hp_auth_head_hold
 	subtract = hp_auth_votes_head
+	min = 0
 	multiply = 10
 	round = yes
 }
 hp_auth_bar_head_votes = {
 	value = hp_auth_votes_head
+	max = hp_auth_head_hold
 	multiply = 10
 	round = yes
 }
@@ -743,12 +823,14 @@ hp_auth_bar_unclaimed = {
 }
 hp_auth_bar_keeper_votes = {
 	value = hp_auth_votes_keeper
+	max = hp_auth_keeper_hold
 	multiply = 10
 	round = yes
 }
 hp_auth_bar_keeper = {
 	value = hp_auth_keeper_hold
 	subtract = hp_auth_votes_keeper
+	min = 0
 	multiply = 10
 	round = yes
 }
@@ -756,8 +838,6 @@ hp_auth_bar_keeper = {
 ### What a seat's authority secures (the effective share, as the bar shows it) ###
 # 50: neither married off nor given as anyone's concubine (calyver_harem_authority_bound_trigger)
 hp_auth_bound_floor = 50
-# 65: resented by those who back neither side (calyver_harem_authority_overbearing_effect)
-hp_auth_overbearing_floor = 65
 # 65: on the ruler's death with a child heir, the regency
 hp_auth_entrenched_floor = 65
 # Scope: the ruler. What dismissing the Keeper costs, in times the usual: one for every 20 authority they hold, from 1 to 5
@@ -767,4 +847,208 @@ hp_auth_keeper_dismissal_factor = {
 	divide = 20
 	min = 1
 	max = 5
+}
+
+### What authority brings ###
+# The Head's makes the household give more favor and raises the Splendor Baseline; the Keeper's makes the household cost less, and favor and
+# condition fall slower (not rise slower). Each goes by their authority, half as much again for whoever leads (hp_auth_state). With the other
+# seat empty, 50 of it counts at most
+
+# How much of an officer's authority counts for it
+hp_auth_power_leader = 1.5
+hp_auth_power_alone = 50
+hp_auth_head_power = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_head_char }
+		value = hp_auth_head_hold
+		if = {
+			limit = { NOT = { exists = var:hp_auth_keeper_char } }
+			max = hp_auth_power_alone
+		}
+		else_if = {
+			limit = { hp_auth_state = 1 }
+			multiply = hp_auth_power_leader
+		}
+	}
+}
+hp_auth_keeper_power = {
+	value = 0
+	if = {
+		limit = { exists = var:hp_auth_keeper_char }
+		value = hp_auth_keeper_hold
+		if = {
+			limit = { NOT = { exists = var:hp_auth_head_char } }
+			max = hp_auth_power_alone
+		}
+		else_if = {
+			limit = { hp_auth_state = -1 }
+			multiply = hp_auth_power_leader
+		}
+	}
+}
+# For each point of it, in percent (the tooltips write them out for ten)
+hp_auth_favor_each = 0.1
+hp_auth_splendor_each = 0.2
+hp_auth_cost_each = 0.3
+hp_auth_fall_each = 0.4
+hp_auth_favor_percent = {
+	value = hp_auth_head_power
+	multiply = hp_auth_favor_each
+}
+hp_auth_splendor_percent = {
+	value = hp_auth_head_power
+	multiply = hp_auth_splendor_each
+}
+hp_auth_cost_percent = {
+	value = hp_auth_keeper_power
+	multiply = hp_auth_cost_each
+}
+hp_auth_fall_percent = {
+	value = hp_auth_keeper_power
+	multiply = hp_auth_fall_each
+}
+# As the tooltips show the Keeper's: less
+hp_auth_cost_shown = {
+	value = hp_auth_cost_percent
+	multiply = -1
+}
+hp_auth_fall_shown = {
+	value = hp_auth_fall_percent
+	multiply = -1
+}
+# What to multiply by
+hp_auth_favor_factor = {
+	value = hp_auth_favor_percent
+	divide = 100
+	add = 1
+}
+hp_auth_splendor_factor = {
+	value = hp_auth_splendor_percent
+	divide = 100
+	add = 1
+}
+hp_auth_fall_factor = {
+	value = hp_auth_fall_percent
+	divide = -100
+	add = 1
+}
+# The Keeper's two savings: by their authority, and what a Tight Purse keeps from people (var:hp_auth_trimmed, a part of 1)
+hp_auth_cost_factor = {
+	value = hp_auth_cost_percent
+	divide = -100
+	add = 1
+	if = {
+		limit = { has_variable = hp_auth_trimmed }
+		multiply = {
+			value = 1
+			subtract = var:hp_auth_trimmed
+		}
+	}
+}
+
+### What the leader makes of it: the Head's Favoritism, the Keeper's Tight Purse ###
+# Whoever leads looks after a circle of their own: a third of those who back them, from one to six, the staunchest first (var list
+# hp_auth_circle, calyver_harem_authority_circle_effect). Everyone else gets less favor, and comes to like the leader less
+hp_auth_circle_part = 3
+hp_auth_circle_most = 6
+hp_auth_circle_size = {
+	value = 0
+	if = {
+		limit = { hp_auth_state = 1 }
+		value = hp_auth_backers_head
+	}
+	else_if = {
+		limit = { hp_auth_state = -1 }
+		value = hp_auth_backers_keeper
+	}
+	if = {
+		limit = {
+			OR = {
+				hp_auth_state = 1
+				hp_auth_state = -1
+			}
+		}
+		divide = hp_auth_circle_part
+		ceiling = yes
+		min = 1
+		max = hp_auth_circle_most
+	}
+}
+hp_auth_circle_count = {
+	value = 0
+	every_in_list = {
+		variable = hp_auth_circle
+		limit = { is_alive = yes }
+		add = 1
+	}
+}
+# How far the leader leads, past what it takes to
+hp_auth_abuse_over = {
+	value = 0
+	if = {
+		limit = { hp_auth_state = 1 }
+		value = hp_auth_gap
+		subtract = hp_auth_ascendancy_gap
+	}
+	else_if = {
+		limit = { hp_auth_state = -1 }
+		value = hp_auth_gap
+		multiply = -1
+		subtract = hp_auth_ascendancy_gap
+	}
+	min = 0
+}
+# What the others lose of their share, in percent: 5 on taking the lead, 15 at most (45 ahead)
+hp_auth_abuse_percent = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				hp_auth_state = 1
+				hp_auth_state = -1
+			}
+		}
+		value = hp_auth_abuse_over
+		divide = 3
+		add = 5
+		max = 15
+	}
+}
+hp_auth_abuse_shown = {
+	value = hp_auth_abuse_percent
+	multiply = -1
+}
+# How far the others' opinion of the leader falls in time: 10 on taking the lead, 40 at most (45 ahead). The circle's rises to 15
+hp_auth_grudge_most = {
+	value = hp_auth_abuse_over
+	add = 10
+	max = 40
+	multiply = -1
+}
+hp_auth_thanks_most = 15
+hp_auth_feeling_step = 1.5 # a month, while the leader leads
+hp_auth_feeling_fade = 0.5 # a month, once they don't
+# What a Tight Purse takes from what the household costs, in percent
+hp_auth_trimmed_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_auth_trimmed }
+		value = var:hp_auth_trimmed
+		multiply = -100
+	}
+}
+# What a Tight Purse saves the ruler, in gold a month
+hp_auth_trimmed_gold = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_auth_trimmed }
+		value = calyver_harem_upkeep_nominal
+		multiply = {
+			value = hp_auth_cost_percent
+			divide = -100
+			add = 1
+		}
+		multiply = var:hp_auth_trimmed
+	}
 }

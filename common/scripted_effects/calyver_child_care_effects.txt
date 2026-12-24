@@ -529,6 +529,10 @@ hp_kept_update_effect = {
 				value = scope:hp_kept_target
 				subtract = var:hp_kept_bar
 				multiply = scope:hp_kept_pull
+				if = {
+					limit = { scope:hp_kept_target < var:hp_kept_bar }
+					multiply = scope:harem_liege.var:hp_fav_fall
+				}
 			}
 		}
 	}

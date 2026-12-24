@@ -97,6 +97,93 @@ hp_debug_splendor_interaction = {
 	ai_will_do = { base = 0 }
 }
 
+# Right-click yourself, or one of your consorts: moves authority between the Head and the Keeper of your harem (var:hp_auth_debug, which stays until it is
+# reset), or starts a quarrel between them
+hp_debug_authority_interaction = {
+	category = interaction_debug_main
+	icon = icon_scheme_challenge_status
+	desc = hp_debug_authority_interaction_desc
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		debug_only = yes
+		scope:actor = {
+			is_ai = no
+			calyver_harem_authority_flashpoint_trigger = yes
+			OR = {
+				this = scope:recipient
+				is_consort_of = scope:recipient
+			}
+		}
+	}
+
+	send_option = {
+		flag = hp_head_up
+		localization = hp_debug_authority_head_up
+		starts_enabled = { always = yes }
+	}
+	send_option = {
+		flag = hp_keeper_up
+		localization = hp_debug_authority_keeper_up
+	}
+	send_option = {
+		flag = hp_head_up_more
+		localization = hp_debug_authority_head_up_more
+	}
+	send_option = {
+		flag = hp_keeper_up_more
+		localization = hp_debug_authority_keeper_up_more
+	}
+	send_option = {
+		flag = hp_quarrel
+		localization = hp_debug_authority_quarrel
+	}
+	send_option = {
+		flag = hp_reset
+		localization = hp_debug_authority_reset
+	}
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = { scope:hp_quarrel = yes }
+				trigger_event = calyver_harem_authority.0001
+			}
+			else = {
+				# What the Head gets (below 0, the Keeper). 0: all of it is undone
+				save_scope_value_as = {
+					name = hp_debug_shift
+					value = {
+						value = 0
+						if = {
+							limit = { scope:hp_head_up = yes }
+							add = 10
+						}
+						else_if = {
+							limit = { scope:hp_keeper_up = yes }
+							add = -10
+						}
+						else_if = {
+							limit = { scope:hp_head_up_more = yes }
+							add = 30
+						}
+						else_if = {
+							limit = { scope:hp_keeper_up_more = yes }
+							add = -30
+						}
+					}
+				}
+				trigger_event = calyver_harem_authority.0090
+			}
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}
+
 # Right-click someone of your harem: changes how they are kept. One signed value (scope:hp_debug_change) does it all: a level up or
 # down (1, -1), or part of one (100, -100, on the scale of favor). For a consort it is favor, for the household's grown kin their
 # standing, for a child their care, whose year is judged at once with a new level (hp_debug_household_effect)

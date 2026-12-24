@@ -85,6 +85,40 @@ calyver_harem_authority.0002 = {
 	}
 }
 
+### Debug: authority moved by hand (hp_debug_authority_interaction). Root = a player ruler, scope:hp_debug_shift = what the Head gets, 0 to undo it all ###
+calyver_harem_authority.0090 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_ai = no
+		exists = scope:hp_debug_shift
+		calyver_harem_authority_flashpoint_trigger = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { scope:hp_debug_shift = 0 }
+			remove_variable = hp_auth_debug
+		}
+		else = {
+			set_variable = {
+				name = hp_auth_debug
+				value = {
+					value = hp_auth_debug_head
+					add = scope:hp_debug_shift
+					min = hp_auth_debug_least
+					max = hp_auth_debug_most
+				}
+			}
+		}
+		calyver_harem_authority_weigh_effect = yes
+		# What the household costs and Splendor's Baseline, at once. Favor follows with the month
+		calyver_harem_upkeep_update_effect = yes
+		calyver_refresh_open_harem_window_effect = yes
+	}
+}
+
 ### The Purse: the Keeper trims the Head's allowance ###
 calyver_harem_authority.1001 = {
 	type = character_event

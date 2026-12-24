@@ -153,6 +153,13 @@ types hp_harem_splendor_types {
 				blockoverride "row_value" { text = "HP_SPL_BD_TOLERATED_POLYGAMY_VALUE" }
 			}
 
+			# What the Head of the Harem's authority adds to all of it
+			hp_splendor_breakdown_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_head_part'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_SPL_BD_HEAD" }
+				blockoverride "row_value" { text = "HP_SPL_BD_HEAD_VALUE" }
+			}
+
 			# The drift toward the Baseline this month (hp_spl_monthly_change)
 			text_single = {
 				layoutpolicy_horizontal = expanding

@@ -81,12 +81,14 @@ hp_keeper_search.0001 = {
 				}
 				# The traits they were given can hold them back
 				scope:hp_keeper_excellent = {
-					while = {
-						count = 15
-						if = {
-							limit = { aptitude:hp_harem_keeper_court_position < 4 }
-							add_stewardship_skill = 1
-							add_intrigue_skill = 1
+					hidden_effect = {
+						while = {
+							count = 15
+							if = {
+								limit = { aptitude:hp_harem_keeper_court_position < 4 }
+								add_stewardship_skill = 1
+								add_intrigue_skill = 1
+							}
 						}
 					}
 				}
@@ -130,12 +132,14 @@ hp_keeper_search.0001 = {
 			}
 			# The traits they were given can hold them back
 			scope:hp_keeper_good = {
-				while = {
-					count = 15
-					if = {
-						limit = { aptitude:hp_harem_keeper_court_position < 3 }
-						add_stewardship_skill = 1
-						add_intrigue_skill = 1
+				hidden_effect = {
+					while = {
+						count = 15
+						if = {
+							limit = { aptitude:hp_harem_keeper_court_position < 3 }
+							add_stewardship_skill = 1
+							add_intrigue_skill = 1
+						}
 					}
 				}
 			}
@@ -182,12 +186,14 @@ hp_keeper_search.0001 = {
 			}
 			# The traits they were given can hold them back
 			scope:hp_keeper_modest = {
-				while = {
-					count = 15
-					if = {
-						limit = { aptitude:hp_harem_keeper_court_position < 1 }
-						add_stewardship_skill = 1
-						add_intrigue_skill = 1
+				hidden_effect = {
+					while = {
+						count = 15
+						if = {
+							limit = { aptitude:hp_harem_keeper_court_position < 1 }
+							add_stewardship_skill = 1
+							add_intrigue_skill = 1
+						}
 					}
 				}
 			}

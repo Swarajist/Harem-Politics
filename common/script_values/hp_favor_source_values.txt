@@ -662,7 +662,8 @@ hp_fav_member_count = {
 		add = 1
 	}
 }
-# Root = a ruler with var:hp_fav_members. The base: 30 + 6 a consort, less at war (x0.75) and under stress (x0.85 from stress level 2)
+# Root = a ruler with var:hp_fav_members. The base: 30 + 6 a consort, less at war (x0.75) and under stress (x0.85 from stress level 2), more
+# by the Head of the Harem's authority (hp_auth_favor_factor), as the spending pot
 hp_fav_base_value = {
 	value = var:hp_fav_members
 	multiply = hp_fav_base_per_member
@@ -675,9 +676,10 @@ hp_fav_base_value = {
 		limit = { stress_level >= 2 }
 		multiply = 0.85
 	}
+	multiply = hp_auth_favor_factor
 }
 # Cuts: a reduction that lowers both the gold paid and the favor produced (none yet; austerity, debt and regency are
-# meant to use it). Efficiency (the Keeper's discount) and waste change only the gold.
+# meant to use it). Efficiency (the Harem Keeper's authority, hp_auth_cost_factor) and waste change only the gold.
 calyver_harem_spending_cuts_factor = 1
 # The spending pot: every grown member's upkeep at the chosen level, as favor (the children's stakes join it through
 # those who claim for them, or unclaimed)
@@ -688,6 +690,7 @@ hp_fav_spending_pot_value = {
 	multiply = calyver_harem_spending_multiplier
 	multiply = hp_fav_gold_to_favor
 	multiply = calyver_harem_spending_cuts_factor
+	multiply = hp_auth_favor_factor
 }
 # Root = a ruler with var:hp_fav_members. How sharply a short pot favors the strongest claims: grows with the harem (none up to 3 consorts, full at 12), more for
 # a Lustful ruler, less for a Chaste one
@@ -1616,5 +1619,23 @@ hp_existing_marriages_spouse_count = {
 	value = 0
 	every_spouse = {
 		add = 1
+	}
+}
+
+# Of what the pot has left once every claim is met, the part shared out among the claimants, by claim, and how much more than their claim
+# they may get of it (1 = as much again). The rest goes to show (hp_spl_surplus_term)
+hp_fav_spare_part = 0.5
+hp_fav_spare_most = 1
+
+# Root = a claimant. What the pot paid them, before what the leader of the harem took from them or gave them (var:hp_fav_swayed)
+hp_fav_received_plain = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_received }
+		value = var:hp_fav_received
+	}
+	if = {
+		limit = { has_variable = hp_fav_swayed }
+		subtract = var:hp_fav_swayed
 	}
 }

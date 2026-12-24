@@ -81,3 +81,21 @@ hp_auth_pressed_opinion = {
 	years = 5
 	stacking = yes
 }
+
+# One of the harem, of the Head or the Keeper who leads it (calyver_harem_authority_feeling_effect gives each with its own value, every month). Left alone,
+# as when its target has lost the seat, it fades
+hp_auth_circle_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+	stacking = no
+}
+hp_auth_favoritism_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+	stacking = no
+}
+hp_auth_tight_purse_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+	stacking = no
+}
