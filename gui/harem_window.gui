@@ -3631,125 +3631,117 @@ types harem_types {
 			using = DefaultTooltipBackgroundNoLockedFrame
 		}
 
-		vbox = {
+		# The columns are the outermost box: inside another they are drawn off to one side
+		hbox = {
 			set_parent_size_to_minimum = yes
 			margin = { 20 12 }
 			margin_bottom = 18
-			spacing = 8
+			spacing = 30
 
-			hbox = {
-				spacing = 30
+			vbox = {
+				layoutpolicy_vertical = expanding
+				minimumsize = { 230 0 }
+				spacing = 4
 
-				vbox = {
-					layoutpolicy_vertical = expanding
-					minimumsize = { 230 0 }
-					spacing = 4
-
-					text_single = {
-						layoutpolicy_horizontal = expanding
-						align = left|nobaseline
-						text = "HP_AUTH_WHY_HEAD"
-					}
-					divider_light = {
-						layoutpolicy_horizontal = expanding
-					}
-					hp_harem_authority_row = {
-						blockoverride "row_name" { text = "HP_AUTH_WHY_OPINION" }
-						blockoverride "row_value"
-						{
-							text = "HP_AUTH_WHY_OPINION_HEAD"
-							using = tooltip_below
-							tooltipwidget = {
-								hp_harem_authority_opinion = {
-									blockoverride "opinion_text" { text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_head_char').GetCharacter )]" }
-								}
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					align = left|nobaseline
+					text = "HP_AUTH_WHY_HEAD"
+				}
+				divider_light = {
+					layoutpolicy_horizontal = expanding
+				}
+				hp_harem_authority_row = {
+					blockoverride "row_name" { text = "HP_AUTH_WHY_OPINION" }
+					blockoverride "row_value"
+					{
+						text = "HP_AUTH_WHY_OPINION_HEAD"
+						using = tooltip_below
+						tooltipwidget = {
+							hp_harem_authority_opinion = {
+								blockoverride "opinion_text" { text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_head_char').GetCharacter )]" }
 							}
 						}
-					}
-					hp_harem_authority_row = {
-						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_family_head'), '(CFixedPoint)0' )]"
-						blockoverride "row_name" { text = "HP_AUTH_WHY_FAMILY" }
-						blockoverride "row_value" { text = "HP_AUTH_WHY_FAMILY_HEAD" }
-					}
-					hp_harem_authority_row = {
-						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_rivalry'), '(CFixedPoint)0' )]"
-						blockoverride "row_name" { text = "HP_AUTH_WHY_RIVALRY" }
-						blockoverride "row_value" { text = "HP_AUTH_WHY_RIVALRY_VALUE" }
-					}
-					hp_harem_authority_row = {
-						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_pull_head'), '(CFixedPoint)0' )]"
-						blockoverride "row_name" { text = "HP_AUTH_ROW_SUPPORT" }
-						blockoverride "row_value" { text = "HP_AUTH_WHY_PULL_HEAD" }
-					}
-					hp_harem_authority_row = {
-						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_habit_head'), '(CFixedPoint)0' )]"
-						blockoverride "row_name" { text = "HP_AUTH_WHY_HABIT" }
-						blockoverride "row_value" { text = "HP_AUTH_WHY_HABIT_HEAD" }
-					}
-					expand = {}
-					divider_light = {
-						layoutpolicy_horizontal = expanding
-					}
-					hp_harem_authority_row = {
-						blockoverride "row_name" { text = "HP_AUTH_WHY_TOTAL" }
-						blockoverride "row_value" { text = "HP_AUTH_WHY_TOTAL_HEAD" }
 					}
 				}
-				vbox = {
-					layoutpolicy_vertical = expanding
-					minimumsize = { 230 0 }
-					spacing = 4
-
-					text_single = {
-						layoutpolicy_horizontal = expanding
-						align = left|nobaseline
-						text = "HP_AUTH_WHY_KEEPER"
-					}
-					divider_light = {
-						layoutpolicy_horizontal = expanding
-					}
-					hp_harem_authority_row = {
-						blockoverride "row_name" { text = "HP_AUTH_WHY_OPINION" }
-						blockoverride "row_value"
-						{
-							text = "HP_AUTH_WHY_OPINION_KEEPER"
-							using = tooltip_below
-							tooltipwidget = {
-								hp_harem_authority_opinion = {
-									blockoverride "opinion_text" { text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_keeper_char').GetCharacter )]" }
-								}
-							}
-						}
-					}
-					hp_harem_authority_row = {
-						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_family_keeper'), '(CFixedPoint)0' )]"
-						blockoverride "row_name" { text = "HP_AUTH_WHY_FAMILY" }
-						blockoverride "row_value" { text = "HP_AUTH_WHY_FAMILY_KEEPER" }
-					}
-					hp_harem_authority_row = {
-						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_pull_keeper'), '(CFixedPoint)0' )]"
-						blockoverride "row_name" { text = "HP_AUTH_ROW_SUPPORT" }
-						blockoverride "row_value" { text = "HP_AUTH_WHY_PULL_KEEPER" }
-					}
-					hp_harem_authority_row = {
-						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_habit_keeper'), '(CFixedPoint)0' )]"
-						blockoverride "row_name" { text = "HP_AUTH_WHY_HABIT" }
-						blockoverride "row_value" { text = "HP_AUTH_WHY_HABIT_KEEPER" }
-					}
-					expand = {}
-					divider_light = {
-						layoutpolicy_horizontal = expanding
-					}
-					hp_harem_authority_row = {
-						blockoverride "row_name" { text = "HP_AUTH_WHY_TOTAL" }
-						blockoverride "row_value" { text = "HP_AUTH_WHY_TOTAL_KEEPER" }
-					}
+				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_family_head'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_WHY_FAMILY" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_FAMILY_HEAD" }
+				}
+				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_rivalry'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_WHY_RIVALRY" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_RIVALRY_VALUE" }
+				}
+				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_pull_head'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_ROW_SUPPORT" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_PULL_HEAD" }
+				}
+				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_habit_head'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_WHY_HABIT" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_HABIT_HEAD" }
+				}
+				expand = {}
+				divider_light = {
+					layoutpolicy_horizontal = expanding
+				}
+				hp_harem_authority_row = {
+					blockoverride "row_name" { text = "HP_AUTH_WHY_TOTAL" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_TOTAL_HEAD" }
 				}
 			}
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				align = left|nobaseline
-				text = "HP_AUTH_WHY_RULE"
+			vbox = {
+				layoutpolicy_vertical = expanding
+				minimumsize = { 230 0 }
+				spacing = 4
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					align = left|nobaseline
+					text = "HP_AUTH_WHY_KEEPER"
+				}
+				divider_light = {
+					layoutpolicy_horizontal = expanding
+				}
+				hp_harem_authority_row = {
+					blockoverride "row_name" { text = "HP_AUTH_WHY_OPINION" }
+					blockoverride "row_value"
+					{
+						text = "HP_AUTH_WHY_OPINION_KEEPER"
+						using = tooltip_below
+						tooltipwidget = {
+							hp_harem_authority_opinion = {
+								blockoverride "opinion_text" { text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_keeper_char').GetCharacter )]" }
+							}
+						}
+					}
+				}
+				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_family_keeper'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_WHY_FAMILY" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_FAMILY_KEEPER" }
+				}
+				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_pull_keeper'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_ROW_SUPPORT" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_PULL_KEEPER" }
+				}
+				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_habit_keeper'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_WHY_HABIT" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_HABIT_KEEPER" }
+				}
+				expand = {}
+				divider_light = {
+					layoutpolicy_horizontal = expanding
+				}
+				hp_harem_authority_row = {
+					blockoverride "row_name" { text = "HP_AUTH_WHY_TOTAL" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_TOTAL_KEEPER" }
+				}
 			}
 		}
 

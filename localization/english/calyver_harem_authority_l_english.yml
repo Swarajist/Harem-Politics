@@ -42,7 +42,7 @@
  HP_AUTH_ROW_BACKING: "#underline Backing in the harem#!"
  HP_AUTH_ROW_BACKING_HEAD: "[GetPlayer.MakeScope.ScriptValue('hp_auth_backing_head')|+=1]"
  HP_AUTH_ROW_BACKING_KEEPER: "[GetPlayer.MakeScope.ScriptValue('hp_auth_backing_keeper')|+=1]"
- HP_AUTH_ROW_BACKING_TT: "#T Backing#!\n$EFFECT_LIST_BULLET$[beloved|E] #V 6#!, [favorite|E] #V 4#!, [consort_favor_neutral|E] #V 2#!, [unfavored|E] #V 0.5#!\n$EFFECT_LIST_BULLET$Each adult relative in your household #V 2#!\n#weak Everyone gives all of theirs to one side, or to neither#!"
+ HP_AUTH_ROW_BACKING_TT: "#T Backing#!\n$EFFECT_LIST_BULLET$[beloved|E] #V 6#!, [favorite|E] #V 4#!, [consort_favor_neutral|E] #V 2#!, [unfavored|E] #V 0.5#!\n$EFFECT_LIST_BULLET$Each adult relative in your household #V 2#!\n#weak Each gives all of theirs to whoever leads by more than 10 with them#!"
  HP_AUTH_ROW_APTITUDE: "#underline Aptitude#!"
  HP_AUTH_ROW_APTITUDE_HEAD: "[GetPlayer.MakeScope.ScriptValue('hp_auth_aptitude_head')|+=1]"
  HP_AUTH_ROW_APTITUDE_KEEPER: "[GetPlayer.MakeScope.ScriptValue('hp_auth_aptitude_keeper')|+=1]"
@@ -94,13 +94,12 @@
  HP_AUTH_WHY_TOTAL: "#bold Total#!"
  HP_AUTH_WHY_TOTAL_HEAD: "#bold [Character.MakeScope.ScriptValue('hp_auth_show_for_head')|=0]#!"
  HP_AUTH_WHY_TOTAL_KEEPER: "#bold [Character.MakeScope.ScriptValue('hp_auth_show_for_keeper')|=0]#!"
- HP_AUTH_WHY_RULE: "#weak Backs whoever leads by more than 10#!"
  HP_AUTH_NAME: "[Character.GetFirstName]"
  HP_AUTH_HEAD_MORE: "#underline;E [GetPlayer.MakeScope.ScriptValue('hp_auth_backers_head_more')|0] more...#!"
  HP_AUTH_KEEPER_MORE: "#underline;E [GetPlayer.MakeScope.ScriptValue('hp_auth_backers_keeper_more')|0] more...#!"
  HP_AUTH_HEAD_MORE_TITLE: "#T Also back the Head#!"
  HP_AUTH_KEEPER_MORE_TITLE: "#T Also back the Keeper#!"
- HP_AUTH_UNDECIDED_TITLE: "#T Undecided#!"
+ HP_AUTH_UNDECIDED_TITLE: "#T Undecided#! #weak (neither leads by more than 10)#!"
 
  ### Supporting a side ###
  HP_AUTH_BACK_HEAD_TT: "[SelectLocalization( CourtPosition.IsActiveTask( CourtPositionTaskType.Self ), 'HP_AUTH_BACK_HEAD_ON', 'HP_AUTH_BACK_HEAD_OFF' )]#S While you support them:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$[hp_harem_authority|E]: @harem_authority_icon!#P +5#!\n$EFFECT_LIST_BULLET$Everyone with a say leans toward them by up to #P 15#!, or away, by their [opinion|E] of you\n$EFFECT_LIST_BULLET$[opinion|E] of you: Head #P +10#!, Keeper #N -10#!#!\n#S Cost (per month):#!#indent_newline:2 \n[prestige_i][GetPlayer.MakeScope.ScriptValue('hp_auth_support_cost')|0]/month#!"

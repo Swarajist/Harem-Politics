@@ -159,6 +159,7 @@ calyver_harem_find_head_effect = {
 				add = age
 			}
 			max = 5
+			check_range_bounds = no
 			min = 0
 			add_to_temporary_list = harem_members_list
 		}
