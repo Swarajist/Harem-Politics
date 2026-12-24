@@ -1,0 +1,32 @@
+﻿## Harem Politics: the Court Artist, and what Brushwork is where ##
+
+# Scope: a ruler. China, Korea and Japan: the Court Artist is a Court Calligrapher
+hp_court_calligrapher_trigger = {
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_chinese
+			has_cultural_pillar = heritage_korean
+			has_cultural_pillar = heritage_buyeo
+			has_cultural_pillar = heritage_japonic
+		}
+	}
+}
+# Scope: a ruler. At their court, Brushwork is calligraphy: there, and in the settled Muslim realms. Everywhere else it is painting
+hp_court_writes_trigger = {
+	OR = {
+		hp_court_calligrapher_trigger = yes
+		AND = {
+			faith.religion = religion:islam_religion
+			NOR = {
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_nomadic
+				government_has_flag = government_is_herder
+			}
+		}
+	}
+}
+# Scope: a character. The Court Artist, with the task of watching the harem
+hp_court_artist_watching_trigger = {
+	has_court_position = hp_court_artist_court_position
+	has_variable = hp_court_artist_watches
+}

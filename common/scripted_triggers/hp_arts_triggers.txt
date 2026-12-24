@@ -28,7 +28,7 @@ hp_art_to_taste_trigger = {
 		AND = {
 			OR = {
 				var:hp_art ?= flag:dance
-				var:hp_art ?= flag:perfumes
+				var:hp_art ?= flag:brushwork
 			}
 			$LIEGE$ = { has_education_intrigue_trigger = yes }
 		}
@@ -72,7 +72,7 @@ hp_art_pick_to_taste_trigger = {
 		AND = {
 			OR = {
 				var:hp_art_pick_$PICK$ ?= flag:dance
-				var:hp_art_pick_$PICK$ ?= flag:perfumes
+				var:hp_art_pick_$PICK$ ?= flag:brushwork
 			}
 			scope:hp_arts_liege = { has_education_intrigue_trigger = yes }
 		}
@@ -114,7 +114,7 @@ hp_art_skill_is_stewardship_trigger = {
 hp_art_skill_is_intrigue_trigger = {
 	OR = {
 		var:hp_art ?= flag:dance
-		var:hp_art ?= flag:perfumes
+		var:hp_art ?= flag:brushwork
 	}
 }
 # Scope: a consort with an art. It goes by their learning
@@ -226,7 +226,7 @@ hp_art_self_taught_trigger = {
 		hp_art_talent_needlework >= hp_art_accomplished_talent
 		hp_art_talent_cooking >= hp_art_accomplished_talent
 		hp_art_talent_dance >= hp_art_accomplished_talent
-		hp_art_talent_perfumes >= hp_art_accomplished_talent
+		hp_art_talent_brushwork >= hp_art_accomplished_talent
 		hp_art_talent_verse >= hp_art_accomplished_talent
 		hp_art_talent_gardens >= hp_art_accomplished_talent
 	}
@@ -348,8 +348,8 @@ hp_art_post_kept_trigger = {
 			has_court_position = hp_royal_cook_court_position
 		}
 		AND = {
-			var:hp_art_post ?= flag:lady_in_waiting
-			has_court_position = lady_in_waiting_court_position
+			var:hp_art_post ?= flag:hp_court_artist
+			has_court_position = hp_court_artist_court_position
 		}
 		AND = {
 			var:hp_art_post ?= flag:court_poet
@@ -418,8 +418,8 @@ hp_art_in_post_trigger = {
 			has_court_position = hp_entertainments_court_position
 		}
 		AND = {
-			var:hp_art ?= flag:perfumes
-			has_court_position = lady_in_waiting_court_position
+			var:hp_art ?= flag:brushwork
+			has_court_position = hp_court_artist_court_position
 		}
 		AND = {
 			var:hp_art ?= flag:verse
@@ -506,15 +506,9 @@ hp_art_hp_royal_cook_free_trigger = {
 	can_employ_court_position_type = hp_royal_cook_court_position
 	NOT = { employs_court_position = hp_royal_cook_court_position }
 }
-hp_art_lady_in_waiting_free_trigger = {
-	can_employ_court_position_type = lady_in_waiting_court_position
-	OR = {
-		NOT = { employs_court_position = lady_in_waiting_court_position }
-		any_court_position_holder = {
-			type = lady_in_waiting_court_position
-			count < 2
-		}
-	}
+hp_art_hp_court_artist_free_trigger = {
+	can_employ_court_position_type = hp_court_artist_court_position
+	NOT = { employs_court_position = hp_court_artist_court_position }
 }
 hp_art_court_poet_free_trigger = {
 	can_employ_court_position_type = court_poet_court_position
@@ -591,8 +585,8 @@ hp_art_any_post_open_trigger = {
 			hp_art_post_open_trigger = { POST = hp_entertainments }
 		}
 		AND = {
-			var:hp_art ?= flag:perfumes
-			hp_art_post_open_trigger = { POST = lady_in_waiting }
+			var:hp_art ?= flag:brushwork
+			hp_art_post_open_trigger = { POST = hp_court_artist }
 		}
 		AND = {
 			var:hp_art ?= flag:verse
@@ -655,8 +649,8 @@ hp_art_ask_open_trigger = {
 			hp_art_post_open_trigger = { POST = hp_royal_cook }
 		}
 		AND = {
-			var:hp_art_ask ?= flag:lady_in_waiting
-			hp_art_post_open_trigger = { POST = lady_in_waiting }
+			var:hp_art_ask ?= flag:hp_court_artist
+			hp_art_post_open_trigger = { POST = hp_court_artist }
 		}
 		AND = {
 			var:hp_art_ask ?= flag:court_poet
@@ -698,6 +692,12 @@ hp_art_plot_fits_trigger = {
 		}
 		AND = {
 			OR = {
+				scope:hp_plot_kind = flag:ruined_gown
+			}
+			hp_art_plot_edge_trigger = { ART = needlework }
+		}
+		AND = {
+			OR = {
 				scope:hp_plot_kind = flag:tainted_dish
 				scope:hp_plot_kind = flag:starve_nursery
 			}
@@ -705,10 +705,9 @@ hp_art_plot_fits_trigger = {
 		}
 		AND = {
 			OR = {
-				scope:hp_plot_kind = flag:ruined_gown
 				scope:hp_plot_kind = flag:lure_away
 			}
-			hp_art_plot_edge_trigger = { ART = perfumes }
+			hp_art_plot_edge_trigger = { ART = brushwork }
 		}
 		AND = {
 			OR = {

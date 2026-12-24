@@ -130,6 +130,20 @@
  hp_royal_cook_feasts_tt: "$hp_royal_cook_feasts_prestige_tt$\n$EFFECT_LIST_BULLET$$hp_royal_cook_feasts_weight_tt$"
  hp_royal_cook_feasts_weight_tt: "Every year you and everyone at [court|E] #N gain#! some weight"
 
+ ### The Court Artist (hp_court_artist_court_position.txt, hp_court_artist_tasks.txt) ###
+ hp_court_artist_court_position: "Court Artist"
+ hp_court_artist_court_position_desc: "The $hp_court_artist_court_position$ paints and writes what is sent out in the liege's name, and keeps the seal that goes on it."
+ hp_court_calligrapher: "Court Calligrapher"
+ hp_court_calligrapher_desc: "The $hp_court_calligrapher$ writes what is sent out in the liege's name, and keeps the seal that goes on it."
+ hp_court_artist_gifts: "Send Gifts Abroad"
+ hp_court_artist_gifts_desc: "Fine letters and paintings go out to other rulers in your name."
+ hp_court_artist_gifts_merit: "$hp_court_artist_gifts$"
+ hp_court_artist_gifts_merit_desc: "$hp_court_artist_gifts_desc$"
+ hp_court_artist_watch: "Keep an Eye on the Harem"
+ hp_court_artist_watch_desc: "The others come for a letter or a portrait, and they talk while they wait."
+ hp_court_artist_watch_tt: "Your [GetPlayer.Custom('hp_court_artist_name')] helps to uncover plots in the [harem|E], and the higher their [intrigue|E], the more they find out\n$EFFECT_LIST_BULLET$Your other [consorts|E] have #N -5#! [opinion|E] of you\n$EFFECT_LIST_BULLET$If your [GetPlayer.Custom('hp_court_artist_name')] is plotting too, it is #N harder#! to find out"
+ hp_court_artist_watched_opinion: "Has the harem watched"
+
  ### The Warden of the Children (hp_warden_court_position.txt, hp_warden_tasks.txt) ###
  hp_warden_court_position: "Warden of the Children"
  hp_warden_court_position_desc: "The $hp_warden_court_position$ has the care of the children of the [harem|E], who need patience and a kind word as much as they need lessons."

@@ -139,9 +139,18 @@ hp_splendor.0001 = {
 		triggered_desc = {
 			trigger = {
 				scope:hp_beauty_wits ?= flag:art
-				scope:bride = { var:hp_art ?= flag:perfumes }
+				scope:bride = { var:hp_art ?= flag:brushwork }
+				root = { hp_court_writes_trigger = yes }
 			}
-			desc = hp_splendor.0001.art_perfumes
+			desc = hp_splendor.0001.art_brushwork_writing
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:brushwork }
+				root = { hp_court_writes_trigger = no }
+			}
+			desc = hp_splendor.0001.art_brushwork
 		}
 		triggered_desc = {
 			trigger = {

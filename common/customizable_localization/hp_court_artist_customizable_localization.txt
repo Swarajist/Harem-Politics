@@ -1,0 +1,13 @@
+﻿## Harem Politics: the Court Artist's name at a ruler's court, for texts the game doesn't fit to the court itself ##
+hp_court_artist_name = {
+	type = character
+
+	text = {
+		trigger = { hp_court_calligrapher_trigger = yes }
+		localization_key = hp_court_calligrapher
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_court_artist_court_position
+	}
+}

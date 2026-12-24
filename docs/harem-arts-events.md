@@ -51,9 +51,10 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 | Needlework | She could take up needlework. She has steady hands and likes to see a thing finished. |
 | Cooking | She could learn to cook. She spends a lot of time in the kitchens, and the cooks don't mind her. |
 | Dance | She could learn to dance. She has been practicing alone in her room. |
-| Perfumes | She could learn to make perfumes. She has a good nose, and she knows most of the oils already. |
+| Brushwork | She could learn to paint. She already draws on everything that she can find. |
+| Brushwork, where they write | She could take up calligraphy. Her letters already look better than those of the scribes. |
 | Verse | She could write poetry. She has written a few poems, but she hasn't shown them to anyone. |
-| Gardens | She could look after a garden. Nobody has used the beds behind the baths for years. |
+| Gardens | She could look after a garden, and make remedies and perfumes from what grows there. Nobody has used the beds behind the baths for years. |
 
 - **"I think [first art] would suit you."** She takes it up.
 - **"I think [second art] would suit you."** The same, with the other.
@@ -95,7 +96,8 @@ An art to the ruler's taste, whichever option it is: the ruler loses some stress
 | Needlework | When you tore your sleeve this morning, [consort] offered to mend it and was done before you had finished your meal. The work is so fine that you can no longer find the place where it was torn. |
 | Cooking | Last night's soup was so much better than usual that you asked the cook about it. He admits that [consort] came through the kitchen, tasted it and added something of her own, and he would very much like to know what it was. |
 | Dance | [consort] slipped on a wet step today while carrying a full tray, but she turned, caught her balance and didn't spill a drop. The dancing teacher, who happened to see it, has asked to have her for lessons. |
-| Perfumes | As soon as [consort] came into the hall today, she asked who was ill, although the physician had told nobody. She had smelled the medicine under the incense, and she could even name most of what was in it. |
+| Brushwork | Today the children were passing around a picture that [consort] had drawn of you on a broken tile. Everyone who saw it knew at once who it was, and she had only drawn it to keep them quiet. |
+| Brushwork, where they write | Your scribe was ill today, so [consort] offered to copy out a letter for you. The scribe has seen it since, and would like to know who taught her to write like that. Nobody did. |
 | Verse | This morning there was a poem pinned to the kitchen door that made fun of the cook, and by noon everyone was repeating it. The servants say that [consort] wrote it in a few minutes, to cheer up a maid he had shouted at. |
 | Gardens | The old fruit tree by the well was going to be cut down this spring, until [consort] asked the gardeners to wait. She pruned it herself and changed the soil around it, and now it is in full flower. |
 
@@ -214,16 +216,22 @@ One scene for each art, for consorts who are Beginners or Accomplished. They com
 - **"Finish the story, and then to bed."** 20 practice, minor favor.
 - **"To bed, all of you."** The children's opinion -10, hers -10.
 
-## 0108. Perfumes: Name the Scent
+## 0108. Brushwork: Hold Still
 
-> [consort] asks you to close your eyes and tell her what you smell. You get the first two right.
+> [consort] asks you to sit by the window and not to move. She looks at you, then at the page, and then at you again, for so long that your
+> neck begins to hurt.
 >
-> The third takes you longer. It is an oil that was used in the house where you grew up, and you haven't thought about that place
-> in years.
+> When you ask to see it, she says that it isn't finished yet, and that your nose is difficult.
 
-- **"Where did you find this?"** Stress falls, and a step towards friendship.
-- **"Give me another one."** 20 practice, minor favor.
-- **"Not that one again, please."** She puts it away. 10 practice.
+*Where they write:*
+
+> [consort] shows you a page on which she has written the same word forty times, and asks you which one is the best.
+>
+> You point to one. She sighs, and shows you why it is another.
+
+- **"Teach me how you do it."** Stress falls, and a step towards friendship.
+- **"I can't see anything wrong with it."** 20 practice, minor favor.
+- **"I have to get back to work."** 10 practice.
 
 ## 0109. Verse: An Unfinished Poem
 
@@ -285,7 +293,8 @@ Chambers is going.
 | Storytelling | [consort] offered to tell you a story before bed. You only meant to hear the beginning, but you couldn't stop listening until it was over, and by then it was almost morning. |
 | Board Games | You lost three games to [consort] tonight. Halfway through the last one she was so far ahead that she offered to change sides with you, and then she won with yours. |
 | Cooking | [consort] made your supper herself tonight. It was a plain dish from the place where you grew up, and although you have eaten it many times, it has never been this good. |
-| Perfumes | [consort] mixed a scent for you, and you wore it for the first time today. Before the day was over, three different people had asked you what it was. |
+| Brushwork | [consort] gave you a portrait of yourself tonight. You had it put up by the door, and two of your guards have already bowed to it. |
+| Brushwork, where they write | [consort] gave you a copy of your favorite poem tonight, written out in her own hand. You know every word of it by heart, but you have been looking at it all evening. |
 | Gardens | Your hand has ached every winter for years. When [consort] heard about it, she made you an ointment, and after a week of using it the pain is gone. |
 
 > You have known people who did this for a living, and she is better than any of them.
@@ -356,13 +365,11 @@ again for five years. A Vengeful, Arrogant or Wrathful loser may become a rival,
 
 ## 0302. A Favor for a Friend
 
-*When:* an Accomplished needlewoman or perfumer, with a friend in the harem who is Neutral or lower.
+*When:* an Accomplished needlewoman, with a friend in the harem who is Neutral or lower.
 
 > You noticed [friend] at dinner tonight, for the first time in months. She was wearing a new robe, and it suited her.
 >
 > [consort] made it for her. She spent most of the winter on it, and she wouldn't tell anyone who it was for.
-
-*For perfumes:* "She was wearing a new scent, and it suited her."
 
 - **"[friend], come and sit with me."** Medium favor to [friend], minor to [consort].
 - **"Come and sit with me, both of you."** Moderate favor to both; stress falls.
@@ -396,7 +403,7 @@ again for five years. A Vengeful, Arrogant or Wrathful loser may become a rival,
 | Music | instrument | | Storytelling | collection of old books |
 | Dance | dancing shoes | | Board Games | board |
 | Martial Pursuits | *see section 8* | | Cooking | recipe book |
-| Needlework | sewing box | | Perfumes | tray of bottles |
+| Needlework | sewing box | | Brushwork | case of brushes |
 | Verse | writing case | | Gardens | box of seeds |
 
 - **"Take it. She would want you to use it."** *With a pupil.* 50 practice for [pupil], moderate favor.
@@ -407,7 +414,7 @@ again for five years. A Vengeful, Arrogant or Wrathful loser may become a rival,
 ## 0305. Whose Is It?
 
 *When:* two consorts with the same art, at any step, who aren't friends. Music, Storytelling, Verse, Needlework, Cooking
-or Perfumes. **[piece]** is a song, a story, a poem, a pattern, a dish or a scent.
+or Brushwork. **[piece]** is a song, a story, a poem, a pattern, a dish or a design.
 
 > [consort] and [other] have fallen out over [piece]. [consort] says that it is hers, and that [other] copied it. [other] says that it
 > is an old one, and that they both learned it from the same teacher.
@@ -457,7 +464,7 @@ details are in section 6 of the spec.
 | Needlework | She could make a hanging for the great hall. Or she could design a clasp for your cloak. |
 | Cooking | She could plan a great dish for the feasts, and have the platter made to go with it. Or she could put together a case of spices for you to travel with. |
 | Dance | A sculptor has offered to make a bronze of her for the court. Or she could give you one of the bracelets she dances in. |
-| Perfumes | She could make an incense for the great hall, and have a burner made to go with it. Or she could mix a scent that only you would wear. |
+| Brushwork | She could make something large for the hall, for everyone to see. Or she could make you a small book, and do every page of it herself. |
 | Verse | She could collect her poems in one book for the court. Or she could have a line from one of them engraved in a ring for you. |
 | Gardens | She could write a book about every plant in the garden. Or she could press flowers from it for you to keep. |
 
@@ -475,7 +482,7 @@ details are in section 6 of the spec.
 | Music | wood | | Storytelling, Verse, Gardens | parchment *(or* paper*)* |
 | Martial Pursuits | silver *(or* leather*)* | | Board Games | stone |
 | Needlework | thread | | Cooking, Dance | bronze |
-| Perfumes | resin | | | |
+| Brushwork | color | | | |
 
 - **"Then we will wait."** It takes a month or two longer, and will be better made.
 - **"Pay whatever it costs to have it here soon."** Costs gold. It will be better made.
@@ -548,7 +555,8 @@ details are in section 6 of the spec.
 | Needlework | The hanging is finished, and it took six servants to put it up. It shows the day you came to power. [star] asked everyone who was there what they remembered. |
 | Cooking | The platter is finished, and it is large enough for the whole high table. [star] has taught the cooks the dish that goes with it. It was served tonight, and nothing was left. |
 | Dance | The bronze is finished. The sculptor watched [star] dance for months before he began. She says that one of the feet is wrong, but that nobody else will notice. |
-| Perfumes | The burner is finished, and [star] has mixed the incense for it. Visitors keep asking where they can buy some. She tells them that they can't. |
+| Brushwork | The painting is finished, and it covers most of a wall. It shows the country around your capital, and one of the old guards has already found the house he was born in. |
+| Brushwork, where they write | It is finished, and it covers most of a wall. It is a single line from your favorite poem, and every letter is as tall as a child. |
 | Verse | [star]'s poems have been copied into one book, and guests may read it in the hall. She left out eleven that she doesn't like any more. |
 | Gardens | [star] has finished her book. Every plant in the garden is in it, with a drawing and what it is used for. The physician has already asked to borrow it. |
 
@@ -563,7 +571,7 @@ details are in section 6 of the spec.
 | Needlework | [star] has given you a clasp for your cloak. A goldsmith made it from her drawing. She has already checked that it goes with everything you wear. |
 | Cooking | [star] has given you a small case of spices. Each one is marked with what it goes with, so that you can eat well when you are away from home. |
 | Dance | [star] has given you one of the two bracelets she always dances in. She had it made wider to fit you. She will go on wearing the other. |
-| Perfumes | [star] has mixed a scent for you. It comes in a small bottle on a chain, and she won't tell anyone else what is in it. |
+| Brushwork | [star] has made you a small book. There are birds and leaves in the margin of every page, and no two of the birds are alike. |
 | Verse | [star] has had a line from one of her poems engraved inside a ring for you. She hasn't told the others what it says. |
 | Gardens | [star] has pressed flowers from every part of the garden for you. She has written the name of each one beside it, and the day she picked it. |
 
@@ -599,7 +607,7 @@ details are in section 6 of the spec.
 | Songs and Stories | People in the city are singing songs that were first sung in your harem. The servants learned them here and taught them to their families. [councillor] says that people speak more kindly of your household because of it. |
 | Arms and Strategy | Your knights have heard how well your consorts ride and fight, and they talk about it as much as about their own matches. Some of your consorts' brothers have started to write and ask for news. |
 | Fine Living | At every dinner now, someone asks who made the food or the hangings, and the answer is someone in your harem. Two of your vassals have asked if their households could have the recipes and the patterns. |
-| Allure | An envoy who dined here last month wrote home about it. Most of his letter was about the dancing and the perfumes. The letter has been passed around, and other courts are talking about your harem now. |
+| Allure | An envoy who dined here last month wrote home about it. Most of his letter was about the dancing, and about a portrait that he wasn't meant to see. The letter has been passed around, and other courts are talking about your harem now. |
 | Learning | Your consorts send poems and remedies home with their letters. Their families have shown them to others. Now some of the great houses are asking whether their daughters could be taught here. |
 
 > If this goes on, your harem will be known for [reputation].
@@ -703,7 +711,7 @@ reputation]." Title **A Reputation Lost**: "Your harem is no longer known for [r
 | Tutor | She has already taught half of the harem to play, and she would like to have pupils who listen. |
 | Antiquarian | She has already mended most of the old hangings in the harem, and she would like to look after the rest of your collection too. |
 | Royal Cook | She already cooks for half of the harem, and the kitchens run better on the days when she is in them. |
-| Lady-in-waiting | She already makes the perfumes that you wear, and she would like to help you with the rest as well. |
+| Court Artist | The others already come to her with everything that has to look good, and she would like to do the same for what is sent out in your name. |
 | Court Poet | She already writes a poem for most of your feasts, and she would like to read them out herself. |
 | Court Gardener | She already looks after the garden of the harem, and she has plans for all the others. |
 | Personal Physician | The others already come to her when they are ill, and she would like to have a proper room to see them in. |
@@ -1158,45 +1166,51 @@ you are 10 points less likely to work for two years.
 - **"Teach the children too."** Children of the household: opinion +10. 10 practice.
 - **"I think I will just watch the others."** Nothing. She is a little disappointed.
 
-## Perfumes
+## Brushwork
 
-### 1801. The Right Smell
+### 1801. As You Remember
 
 *When:* two to four months after the death of a parent, spouse, child or best friend. **[lost]**
 
-> Some weeks ago [consort] asked you what [lost] used to smell of. You told her what you could remember: cloves, candle smoke and wet wool.
+> Some weeks ago [consort] asked you what [lost] looked like. You told her what you could remember: the crooked smile, and how [lost]
+> always stood with one hand on the door.
 >
-> Today she gave you a small bottle. It took her many tries, but she got it right.
+> Today she gave you a small picture. She must have started over many times, but she got it right.
 
-*For a child:* "...what you could remember: milk, grass and soap."
+*For a child:* "...what you could remember: the missing tooth, and the hair that never stayed down."
+
+*Where they write:*
+
+> Some weeks ago [consort] asked if she could borrow a letter that [lost] had written.
+>
+> Today she gave you a page with a poem on it that [lost] was fond of. For a moment you thought that [lost] had written it.
 
 - **"Thank you."** A good deal of stress falls. The two of you become friends, or closer.
 - **"Could you make another one, for the family?"** Your close family's opinion +10. Stress falls.
 - **"I can't keep this. I am sorry."** Stress falls a little. She understands: opinion +5.
 
-### 1802. The Missing Bottle
+### 1802. The Missing Book
 
-*When:* she is Renowned, and mixes a scent for you. **[other]**
+*When:* she is Renowned, and has made something for you. **[other]**
 
-> The scent that [consort] makes for you is gone from your room. At supper tonight [other] was wearing it. You noticed it, and so did
-> [consort].
+> The little book that [consort] made for you is gone from your room. Today you saw it in [other]'s, and so did [consort].
 
-- **"Let her keep it. It suits her."** Moderate favor to [other]; [consort]'s opinion -10.
+- **"Let her keep it for now."** Moderate favor to [other]; [consort]'s opinion -10.
 - **"[other], I would like that back."** She gives it back. [other]'s opinion -5.
 - **"[consort], did you give it to her?"** If they are friends, she did: opinion +10 for saying so. If not, the two may become rivals.
 
-### 1803. The Envoy's Gift
+### 1803. A Good Copy
 
-*When:* another ruler has sent you a gift. **[ruler]**
+*When:* another ruler has written to you. **[ruler]**
 
-> [ruler] has sent you a chest of incense, and his envoy says that it cost a fortune. [consort] burned a little of it and then opened the
-> window. She says that it is the cheap kind.
+> A letter from [ruler] came this morning. [consort] looked at it for a while, and then told you that [ruler] didn't write it. The hand is
+> a good copy, she says, but whoever did it was careful with every letter, and [ruler] never is.
 >
-> Either somebody has cheated [ruler], or he hopes that you won't notice.
+> Either [ruler] has a new scribe, or somebody would like you to believe something.
 
-- **"Thank him, and leave it at that."** His opinion +10.
-- **"Write to him that he has been cheated."** If he meant well: opinion +20. If he didn't: -20, and he loses a little prestige.
-- **"Burn all of it the next time his envoy comes."** Prestige. His opinion -15.
+- **"Ask [ruler] about it."** If he has a new scribe, he laughs: his opinion +10. If he doesn't, he is grateful: +20.
+- **"Answer it as if we believed it."** If it was forged, you learn who did it: a hook. If it wasn't, nothing.
+- **"Put it with the others."** Nothing.
 
 ## Verse
 
@@ -1324,7 +1338,7 @@ or singing, poetry, embroidery and flowers. Martial Pursuits are in section 8.
 | Storytelling | As I take a walk in its gardens, I run into [consort], telling the maids a story. They have all stopped working to listen. |
 | Board Games | As I take a walk in its halls, I run into [consort], sitting over a board and thinking about her next move. |
 | Cooking | As I take a walk in its halls, I run into [consort], coming back from the kitchens with flour on her sleeves. |
-| Perfumes | As I take a walk in its halls, I run into [consort], comparing two small bottles by the window. |
+| Brushwork | As I take a walk in its halls, I run into [consort], drawing the others while they talk. |
 
 ## The Performance (`harem_politics.0025`): Storytelling
 
@@ -1344,7 +1358,8 @@ Said by the one who presents her, after the other lines. The Head waits for her 
 | Needlework | "She made what she is wearing," they add. "I asked her twice, because I didn't believe it." |
 | Cooking | "She cooks as well," they add. "The soup last night was hers." |
 | Dance | "She dances," they add. "She has shown me, and I think you will want to see it." |
-| Perfumes | "She makes her own perfume," they add. "You may have noticed it already." |
+| Brushwork | "She paints," they add. "She drew me while we were waiting, and I have decided to keep it." |
+| Brushwork, where they write | "She has a beautiful hand," they add. "She wrote down the names of the others for me, and I have kept the list." |
 | Verse | "She writes poetry," they add. "She has brought some with her, if you would like to see it." |
 | Gardens | "She knows her plants," they add. "I had a cough for weeks, and she got rid of it in three days." |
 
@@ -1357,7 +1372,8 @@ With the game rule on, if she is Accomplished in the art.
 | Storytelling | " The rumor was too well told. Several people recognized her way of telling it." |
 | Board Games | " It was planned well ahead, and few people here plan as carefully as she does." |
 | Cooking | " The cook recognized the spice, and he remembered that she had asked him for it." |
-| Perfumes | " There was a scent on the cloth, and she is the only one here who makes it." |
+| Needlework | " The seams had been cut in just the right places, and she is the only one here who would know where those are." |
+| Brushwork | " There have been little notes and drawings on your desk lately, and she is the only one here who does them so well." |
 | Gardens | " The herb that was used grows only in the part of the garden she looks after." |
 
 ## After a good night (Summon to Chambers, from Accomplished)
@@ -1372,7 +1388,7 @@ With the game rule on, if she is Accomplished in the art.
 | Storytelling | You fell asleep before the end of her story. She will tell you the rest next time. |
 | Board Games | You played a game first. She won. |
 | Cooking | She had brought food up from the kitchen, and you ate it in bed. |
-| Perfumes | Your pillow still smells of her perfume. |
+| Brushwork | She drew you while you were asleep, and left the picture on your pillow. |
 | Gardens | She made you a drink from her herbs, and you slept well. |
 
 ## What she would like as a reward (0201 and 0202)
@@ -1387,7 +1403,7 @@ With the game rule on, if she is Accomplished in the art.
 | Storytelling | A chest of books |
 | Board Games | An ivory board |
 | Cooking | Saffron, and a kitchen of her own |
-| Perfumes | Ambergris |
+| Brushwork | A case of fine brushes and pens |
 | Gardens | Seeds and cuttings from abroad |
 
 ## Messages

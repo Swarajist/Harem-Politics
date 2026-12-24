@@ -1,0 +1,32 @@
+﻿## Harem Politics: the Court Artist's effects ##
+
+# Root = the Court Artist; scope:liege. The others in the harem don't like to be watched; given anew each month while it lasts
+hp_court_artist_watch_effect = {
+	scope:liege = {
+		every_consort = {
+			limit = {
+				NOT = { this = root }
+			}
+			add_opinion = {
+				target = scope:liege
+				modifier = hp_court_artist_watched_opinion
+			}
+		}
+	}
+}
+hp_court_artist_watch_end_effect = {
+	scope:liege = {
+		every_consort = {
+			limit = {
+				has_opinion_modifier = {
+					target = scope:liege
+					modifier = hp_court_artist_watched_opinion
+				}
+			}
+			remove_opinion = {
+				target = scope:liege
+				modifier = hp_court_artist_watched_opinion
+			}
+		}
+	}
+}

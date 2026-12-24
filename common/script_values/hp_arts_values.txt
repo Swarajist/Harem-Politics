@@ -305,7 +305,7 @@ hp_art_talent_dance = {
 	min = 0
 	max = 100
 }
-hp_art_talent_perfumes = {
+hp_art_talent_brushwork = {
 	value = 0
 	add = {
 		value = intrigue
@@ -314,24 +314,33 @@ hp_art_talent_perfumes = {
 		max = 50
 	}
 	if = {
-		limit = { var:hp_art_gift ?= flag:perfumes }
+		limit = { var:hp_art_gift ?= flag:brushwork }
 		add = 40
 	}
 	if = {
-		limit = { has_trait = seducer }
+		limit = { has_trait = shy }
 		add = 10
 	}
 	if = {
-		limit = { has_trait = arrogant }
+		limit = { has_trait = deceitful }
 		add = 10
 	}
 	if = {
-		limit = { has_trait = humble }
+		limit = { has_trait = blind }
+		add = -10
+	}
+	if = {
+		limit = { has_trait = impatient }
 		add = -10
 	}
 	if = {
 		limit = {
-			culture = { has_cultural_tradition = tradition_ce1_ritual_washing }
+			culture = {
+				OR = {
+					has_cultural_tradition = tradition_scholar_officials
+					has_cultural_tradition = tradition_artisans
+				}
+			}
 		}
 		add = 10
 	}
@@ -401,6 +410,7 @@ hp_art_talent_gardens = {
 				OR = {
 					has_cultural_tradition = tradition_gardening
 					has_cultural_tradition = tradition_medicinal_plants
+					has_cultural_tradition = tradition_ce1_ritual_washing
 				}
 			}
 		}
@@ -442,8 +452,8 @@ hp_art_talent_own = {
 		value = hp_art_talent_dance
 	}
 	else_if = {
-		limit = { var:hp_art ?= flag:perfumes }
-		value = hp_art_talent_perfumes
+		limit = { var:hp_art ?= flag:brushwork }
+		value = hp_art_talent_brushwork
 	}
 	else_if = {
 		limit = { var:hp_art ?= flag:verse }
@@ -487,8 +497,8 @@ hp_art_talent_pick_3 = {
 		value = hp_art_talent_dance
 	}
 	else_if = {
-		limit = { var:hp_art_pick_3 ?= flag:perfumes }
-		value = hp_art_talent_perfumes
+		limit = { var:hp_art_pick_3 ?= flag:brushwork }
+		value = hp_art_talent_brushwork
 	}
 	else_if = {
 		limit = { var:hp_art_pick_3 ?= flag:verse }

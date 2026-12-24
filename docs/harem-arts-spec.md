@@ -29,7 +29,7 @@ Numbers are starting values. The exact bonuses are left open until the system is
 | Diplomacy | Music | Storytelling |
 | Martial | Martial Pursuits | Board Games |
 | Stewardship | Needlework | Cooking |
-| Intrigue | Dance | Perfumes |
+| Intrigue | Dance | Brushwork |
 | Learning | Verse | Gardens and Remedies |
 
 ---
@@ -101,7 +101,7 @@ A consort has a single modifier for all of this, and it changes with her. There 
 | Icon | Arts |
 |---|---|
 | Vanilla | Storytelling (book), Board Games (pawn), Needlework (cloth), Cooking (food), Verse (quill), Gardens (sprout), Riding (horseshoe), Swordplay (prowess), Harem Graces (speech bubble) |
-| New, in vanilla's style | Music, Dance, Perfumes, Archery |
+| New, in vanilla's style | Music, Dance, Brushwork, Archery |
 
 ### Talent, 0 to 100, for each art
 
@@ -121,9 +121,9 @@ A consort has a single modifier for all of this, and it changes with her. There 
 | Needlework | patient, diligent | lazy | artisans |
 | Cooking | gluttonous, generous | inappetetic | culinary_art |
 | Dance | lustful, athletic | clubfooted, shy | festivities |
-| Perfumes | seducer, arrogant | humble | ce1_ritual_washing |
+| Brushwork | shy, deceitful | blind, impatient | scholar_officials, artisans |
 | Verse | lifestyle_poet, journaller | impatient | poetry |
-| Gardens and Remedies | lifestyle_gardener, lifestyle_herbalist | lazy | gardening, medicinal_plants |
+| Gardens and Remedies | lifestyle_gardener, lifestyle_herbalist | lazy | gardening, medicinal_plants, ce1_ritual_washing |
 
 Education and intellect are not counted again: they are already in the skill.
 
@@ -176,6 +176,26 @@ noblewomen of Europe.
 
 ---
 
+## 4b. Brushwork
+
+One art, and what it is goes by the court (`hp_court_writes_trigger`): **calligraphy** in China, Korea and Japan and in the settled Muslim
+realms, **painting** everywhere else, tribes and nomads included. Skill, modifiers, plots and post are the same; only the texts differ
+(VARIANT in the script that writes them). The Court Artist's name goes by a narrower rule (`hp_court_calligrapher_trigger`): China, Korea and
+Japan only.
+
+It took the place of Perfumes on 2026-12-25, which was too close to Gardens and Remedies and became a part of it. A consort who made perfumes
+has Gardens and Remedies from the next monthly tick on, with the same step and practice.
+
+- **China:** Shangguan Wan'er was a consort of Emperor Zhongzong and drafted his edicts (before the game's time). Empress Yang of the Song
+  could write in her husband's hand, and used it to get her way.
+- **Japan:** at the Heian court, handwriting was a sign of breeding, and letters were a large part of courtship.
+- **Muslim courts:** Arib, a favorite of Caliph al-Amin who died around 890, was trained in calligraphy as well as in music and chess.
+- **India:** in Harsha's play Ratnavali (7th century) a maid of the queen's paints the king's portrait, and he falls in love with her when he
+  finds it. The Kama Sutra counts writing and drawing as one art.
+- **The steppe:** Khitan nobles painted (Prince Yelu Bei, 10th century). There is no record of a consort who did.
+
+---
+
 ## 5. What a Renowned consort brings the ruler
 
 One modifier for each, on the ruler, **and only from Renowned**. Beginner and Accomplished raise her own favor and skill, and give
@@ -190,8 +210,8 @@ the ruler nothing directly. One stat, always good, no conditions to read. The st
 | Needlework | Dressed for Court | Prestige each month |
 | Cooking | Well Fed | Health |
 | Dance | Dancing After Supper | Fertility |
-| Perfumes | A Scent of Your Own | Success of personal schemes |
-| Verse | Letters Well Written | Other rulers' opinion |
+| Brushwork | A Fine Hand | Other rulers' opinion |
+| Verse | Poems in Your Praise | Vassals' opinion |
 | Gardens and Remedies | The Harem's Garden | Resistance to epidemics |
 
 - It lasts as long as she is Renowned, at court, free, and not Forgotten. If she is neglected that far, it stops until she is
@@ -243,7 +263,7 @@ If she dies, is imprisoned or leaves first: `hp_arts.0403`. Her pupil can finish
 | Needlework | A hanging (`tapestry`) | A clasp for a cloak (`brooch`) |
 | Cooking | A serving dish (`plate`) | A case of spices (`pocket_fancy_case`) |
 | Dance | A bronze figure of her (`statuette`) | One of her bracelets (`oxus_bracelet`) |
-| Perfumes | An incense burner (`incense_burner_artifact`) | A scent bottle on a chain (`necklace`) |
+| Brushwork | A large painting, or a page of writing (`tapestry`) | A small book, painted or written by hand (`pocket_book`) |
 | Verse | A book of poems (`book`) | A ring with a line engraved in it (`ring`) |
 | Gardens and Remedies | A book of plants (`indian_book`) | Pressed flowers (`flowers`) |
 
@@ -265,7 +285,7 @@ What the harem is known for outside its walls. Splendor says how grand the harem
 | Songs and Stories | Music, Storytelling | Popular opinion; tyranny fades faster | Less dread: people laugh at the songs about you |
 | Arms and Strategy | Martial Pursuits, Board Games | Opinion of glory hound vassals; prowess | Clergy's opinion: they think that your consorts shouldn't carry weapons |
 | Fine Living | Needlework, Cooking | Powerful vassals' opinion | The harem costs more to keep |
-| Allure | Dance, Perfumes | Attraction; personal schemes | Less piety each month: people talk |
+| Allure | Dance, Brushwork | Attraction; personal schemes | Less piety each month: people talk |
 | Learning | Verse, Gardens and Remedies | Clergy's and courtly vassals' opinion | Opinion of glory hound vassals: they think you have gone soft |
 
 - **Points:** Beginner 1, Accomplished 2, Renowned 4, each Work 2.
@@ -322,7 +342,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 | Needlework | Antiquarian | Concubines only |
 | Cooking | Royal Cook (ours) | Yes |
 | Dance | Master of Entertainments (ours) | Yes |
-| Perfumes | Lady-in-Waiting | Yes |
+| Brushwork | Court Artist (ours); Court Calligrapher in China, Korea and Japan | Yes |
 | Verse | Court Poet | Yes, for players (see below) |
 | Gardens and Remedies | Court Gardener, Court Physician | Yes |
 
@@ -336,6 +356,12 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
   and double for each level; everyone gains weight; a moderate to tiny health penalty for the ruler).
   Without a royal court (below a king, or without the DLC) there is no food amenity: the saving is for feasts instead, and the food
   counts as modest for the task.
+- **Court Artist:** players only, from a county up, listed just before the Court Poet, and open to tribes and nomads as well. China, Korea
+  and Japan have a Court Calligrapher instead: the same post under another name. Intrigue, with the Royal Cook's scale. By aptitude: enemy
+  schemes against the ruler are 2 to 10 points less likely to work. Two tasks: **Send Gifts Abroad** (costs gold; other rulers' opinion +3
+  to +15, and 5% to 15% more merit where there is merit) and **Keep an Eye on the Harem** (no cost, but the other consorts' opinion of the
+  ruler -5). With the second, the Court Artist is one of those who may catch a plotter, at once or in the yearly look into old plots, by
+  their intrigue. If they plot themselves, they are harder to catch: 10 points less at once, and half the chance each year.
 - **Master of Entertainments:** teaches the shown arts, a lesson (+25 practice) every 4 to 12 months by aptitude, and arranges the
   dinner for a public proving, so those come sooner with a good one: +25% practice from Accomplished for each step of aptitude.
 - **Warden of the Children:** a storyteller in this post teaches as if her aptitude were one step higher.
@@ -355,7 +381,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 - **Summon to Chambers.** From Accomplished, a good night has one more sentence, by art.
 - **Neglect.** Underfed or Malnourished halves practice, and a cook may help someone who is (`hp_arts.0301`).
 - **Plots.** **Built.** A beaten holder who becomes a rival is already someone the plot system looks at. With the game rule **Arts in Harem
-  Plots** on (the default), a consort Accomplished in a quiet art also picks the plots below twice as often, and they work 15
+  Plots** on (the default), a consort Accomplished in one of the arts below also picks the plots below twice as often, and they work 15
   points more often. Guard the Household cancels that.
 
 | Art | Plots |
@@ -363,7 +389,8 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 | Storytelling | Whispers, Poison Tongue |
 | Board Games | Laying the blame on someone else |
 | Cooking | Tainted Dish, Starve the Nursery |
-| Perfumes | Ruined Gown, Lure Away |
+| Brushwork | Lure Away |
+| Needlework | Ruined Gown |
 | Gardens and Remedies | Barren Herbs, Bitter Herbs |
 
   When she is caught, `hp_harem_plot.0101` has one more sentence that points to her art.
@@ -409,7 +436,7 @@ Storytelling.
 
 | Event | With arts |
 |---|---|
-| `harem_politics.0012` Making an unwanted consort barren | A gardener notices the herbs, and a perfumer notices the fragrance, twice as often as others do |
+| `harem_politics.0012` Making an unwanted consort barren | A gardener notices the herbs twice as often as others do |
 | `consort_events.0019` / `.0020` A threatening consort | Accomplished in Gardens counts as a Herbalist. The same everywhere the mod asks for that trait |
 | `harem_politics.0051` -> `.0052` The poisoned drink | With a Renowned consort in Gardens at court, other than the poisoner, `hp_arts.0701` comes instead: she saves the ruler's life |
 

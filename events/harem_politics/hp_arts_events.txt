@@ -79,9 +79,17 @@ hp_arts.0001 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:hp_artist = { var:hp_art_pick_1 ?= flag:perfumes }
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:brushwork }
+					root = { hp_court_writes_trigger = yes }
 				}
-				desc = hp_arts.0001.one_perfumes
+				desc = hp_arts.0001.one_brushwork_writing
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:brushwork }
+					root = { hp_court_writes_trigger = no }
+				}
+				desc = hp_arts.0001.one_brushwork
 			}
 			triggered_desc = {
 				trigger = {
@@ -162,9 +170,17 @@ hp_arts.0001 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:hp_artist = { var:hp_art_pick_2 ?= flag:perfumes }
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:brushwork }
+					root = { hp_court_writes_trigger = yes }
 				}
-				desc = hp_arts.0001.two_perfumes
+				desc = hp_arts.0001.two_brushwork_writing
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:brushwork }
+					root = { hp_court_writes_trigger = no }
+				}
+				desc = hp_arts.0001.two_brushwork
 			}
 			triggered_desc = {
 				trigger = {
@@ -453,9 +469,17 @@ hp_arts.0003 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:hp_artist = { var:hp_art_pick_1 ?= flag:perfumes }
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:brushwork }
+					root = { hp_court_writes_trigger = yes }
 				}
-				desc = hp_arts.0003.perfumes
+				desc = hp_arts.0003.brushwork_writing
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:brushwork }
+					root = { hp_court_writes_trigger = no }
+				}
+				desc = hp_arts.0003.brushwork
 			}
 			triggered_desc = {
 				trigger = {
@@ -876,6 +900,14 @@ hp_arts.0201 = {
 		triggered_animation = {
 			trigger = {
 				scope:hp_artist = {
+					var:hp_art ?= flag:brushwork
+				}
+			}
+			animation = holding_scrolls
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
 					var:hp_art ?= flag:activity
 					var:hp_art_activity ?= flag:riding
 				}
@@ -983,9 +1015,17 @@ hp_arts.0202 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:hp_artist = { var:hp_art ?= flag:perfumes }
+					scope:hp_artist = { var:hp_art ?= flag:brushwork }
+					root = { hp_court_writes_trigger = yes }
 				}
-				desc = hp_arts.0202.perfumes
+				desc = hp_arts.0202.brushwork_writing
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:brushwork }
+					root = { hp_court_writes_trigger = no }
+				}
+				desc = hp_arts.0202.brushwork
 			}
 			triggered_desc = {
 				trigger = {
@@ -1071,6 +1111,14 @@ hp_arts.0202 = {
 				}
 			}
 			animation = serving_tray
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:brushwork
+				}
+			}
+			animation = holding_scrolls
 		}
 		triggered_animation = {
 			trigger = {
@@ -1552,9 +1600,9 @@ hp_arts.0601 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+					scope:hp_artist = { var:hp_art_ask ?= flag:hp_court_artist }
 				}
-				desc = hp_arts.0601.lady_in_waiting
+				desc = hp_arts.0601.hp_court_artist
 			}
 			triggered_desc = {
 				trigger = {

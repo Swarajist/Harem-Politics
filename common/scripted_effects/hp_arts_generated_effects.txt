@@ -112,10 +112,10 @@ hp_art_sync_effect = {
 		}
 		else_if = {
 			limit = {
-				var:hp_art_post ?= flag:lady_in_waiting
-				var:hp_art ?= flag:perfumes
+				var:hp_art_post ?= flag:hp_court_artist
+				var:hp_art ?= flag:brushwork
 			}
-			hp_art_give_post_modifier_effect = { IN_POST = perfumes_lady_in_waiting }
+			hp_art_give_post_modifier_effect = { IN_POST = brushwork_hp_court_artist }
 		}
 		else_if = {
 			limit = {
@@ -184,8 +184,8 @@ hp_art_sync_effect = {
 			hp_art_give_modifier_effect = { KEY = dance }
 		}
 		else_if = {
-			limit = { var:hp_art ?= flag:perfumes }
-			hp_art_give_modifier_effect = { KEY = perfumes }
+			limit = { var:hp_art ?= flag:brushwork }
+			hp_art_give_modifier_effect = { KEY = brushwork }
 		}
 		else_if = {
 			limit = { var:hp_art ?= flag:verse }
@@ -225,7 +225,7 @@ hp_art_clear_modifiers_effect = {
 	hp_art_clear_modifier_effect = { KEY = needlework }
 	hp_art_clear_modifier_effect = { KEY = cooking }
 	hp_art_clear_modifier_effect = { KEY = dance }
-	hp_art_clear_modifier_effect = { KEY = perfumes }
+	hp_art_clear_modifier_effect = { KEY = brushwork }
 	hp_art_clear_modifier_effect = { KEY = verse }
 	hp_art_clear_modifier_effect = { KEY = gardens }
 	hp_art_clear_post_modifier_effect = { IN_POST = music_court_musician }
@@ -240,7 +240,7 @@ hp_art_clear_modifiers_effect = {
 	hp_art_clear_post_modifier_effect = { IN_POST = needlework_antiquarian }
 	hp_art_clear_post_modifier_effect = { IN_POST = cooking_hp_royal_cook }
 	hp_art_clear_post_modifier_effect = { IN_POST = dance_hp_entertainments }
-	hp_art_clear_post_modifier_effect = { IN_POST = perfumes_lady_in_waiting }
+	hp_art_clear_post_modifier_effect = { IN_POST = brushwork_hp_court_artist }
 	hp_art_clear_post_modifier_effect = { IN_POST = verse_court_poet }
 	hp_art_clear_post_modifier_effect = { IN_POST = gardens_court_gardener }
 	hp_art_clear_post_modifier_effect = { IN_POST = gardens_court_physician }
@@ -318,7 +318,7 @@ hp_art_roll_gift_effect = {
 		10 = {
 			set_variable = {
 				name = hp_art_gift
-				value = flag:perfumes
+				value = flag:brushwork
 			}
 		}
 		10 = {
@@ -352,7 +352,7 @@ hp_art_choose_picks_effect = {
 	hp_art_weigh_first_effect = { ART = needlework }
 	hp_art_weigh_first_effect = { ART = cooking }
 	hp_art_weigh_first_effect = { ART = dance }
-	hp_art_weigh_first_effect = { ART = perfumes }
+	hp_art_weigh_first_effect = { ART = brushwork }
 	hp_art_weigh_first_effect = { ART = verse }
 	hp_art_weigh_first_effect = { ART = gardens }
 	save_scope_value_as = {
@@ -393,11 +393,11 @@ hp_art_choose_picks_effect = {
 		limit = {
 			NOR = {
 				var:hp_art_pick_1 ?= flag:dance
-				var:hp_art_pick_1 ?= flag:perfumes
+				var:hp_art_pick_1 ?= flag:brushwork
 			}
 		}
 		hp_art_weigh_second_effect = { ART = dance }
-		hp_art_weigh_second_effect = { ART = perfumes }
+		hp_art_weigh_second_effect = { ART = brushwork }
 	}
 	if = {
 		limit = {
@@ -439,7 +439,7 @@ hp_art_choose_picks_effect = {
 			scope:hp_arts_liege = { has_education_intrigue_trigger = yes }
 		}
 		hp_art_weigh_taste_effect = { ART = dance }
-		hp_art_weigh_taste_effect = { ART = perfumes }
+		hp_art_weigh_taste_effect = { ART = brushwork }
 	}
 	if = {
 		limit = {
@@ -731,12 +731,12 @@ hp_art_find_post_effect = {
 		}
 		else_if = {
 			limit = {
-				var:hp_art ?= flag:perfumes
-				has_court_position = lady_in_waiting_court_position
+				var:hp_art ?= flag:brushwork
+				has_court_position = hp_court_artist_court_position
 			}
 			set_variable = {
 				name = hp_art_post
-				value = flag:lady_in_waiting
+				value = flag:hp_court_artist
 			}
 		}
 		else_if = {
@@ -904,12 +904,12 @@ hp_art_choose_post_effect = {
 	}
 	else_if = {
 		limit = {
-			var:hp_art ?= flag:perfumes
-			hp_art_post_open_trigger = { POST = lady_in_waiting }
+			var:hp_art ?= flag:brushwork
+			hp_art_post_open_trigger = { POST = hp_court_artist }
 		}
 		set_variable = {
 			name = hp_art_ask
-			value = flag:lady_in_waiting
+			value = flag:hp_court_artist
 		}
 	}
 	else_if = {
@@ -1013,9 +1013,9 @@ hp_art_find_post_holder_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_court_artist }
 		}
-		hp_art_find_holder_of_effect = { POST = lady_in_waiting }
+		hp_art_find_holder_of_effect = { POST = hp_court_artist }
 	}
 	else_if = {
 		limit = {
@@ -1106,9 +1106,9 @@ hp_art_give_post_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_court_artist }
 		}
-		hp_art_appoint_effect = { POST = lady_in_waiting }
+		hp_art_appoint_effect = { POST = hp_court_artist }
 	}
 	else_if = {
 		limit = {
@@ -1199,9 +1199,9 @@ hp_art_refuse_post_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_court_artist }
 		}
-		hp_art_no_post_effect = { POST = lady_in_waiting }
+		hp_art_no_post_effect = { POST = hp_court_artist }
 	}
 	else_if = {
 		limit = {
@@ -1292,9 +1292,9 @@ hp_art_help_holder_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:lady_in_waiting }
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_court_artist }
 		}
-		add_diplomacy_skill = 1
+		add_intrigue_skill = 1
 	}
 	else_if = {
 		limit = {
@@ -1325,7 +1325,7 @@ hp_art_stars_effect = {
 	hp_art_star_effect = { ART = needlework }
 	hp_art_star_effect = { ART = cooking }
 	hp_art_star_effect = { ART = dance }
-	hp_art_star_effect = { ART = perfumes }
+	hp_art_star_effect = { ART = brushwork }
 	hp_art_star_effect = { ART = verse }
 	hp_art_star_effect = { ART = gardens }
 }
@@ -1338,7 +1338,7 @@ hp_art_stars_clear_effect = {
 	hp_art_star_clear_effect = { ART = needlework }
 	hp_art_star_clear_effect = { ART = cooking }
 	hp_art_star_clear_effect = { ART = dance }
-	hp_art_star_clear_effect = { ART = perfumes }
+	hp_art_star_clear_effect = { ART = brushwork }
 	hp_art_star_clear_effect = { ART = verse }
 	hp_art_star_clear_effect = { ART = gardens }
 }
@@ -1423,11 +1423,11 @@ hp_art_name_star_effect = {
 	}
 	if = {
 		limit = {
-			scope:hp_winner = { var:hp_art ?= flag:perfumes }
+			scope:hp_winner = { var:hp_art ?= flag:brushwork }
 		}
 		scope:hp_arts_liege = {
 			set_variable = {
-				name = hp_art_star_perfumes
+				name = hp_art_star_brushwork
 				value = scope:hp_winner
 			}
 		}
@@ -1501,9 +1501,9 @@ hp_art_find_holder_effect = {
 	}
 	if = {
 		limit = {
-			scope:hp_artist = { var:hp_art ?= flag:perfumes }
+			scope:hp_artist = { var:hp_art ?= flag:brushwork }
 		}
-		scope:hp_arts_liege.var:hp_art_star_perfumes ?= { save_scope_as = hp_holder }
+		scope:hp_arts_liege.var:hp_art_star_brushwork ?= { save_scope_as = hp_holder }
 	}
 	if = {
 		limit = {

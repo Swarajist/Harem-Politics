@@ -1,0 +1,6 @@
+﻿## Harem Politics: the Court Artist watches the harem (hp_court_artist_watch); given anew each month while it lasts ##
+hp_court_artist_watched_opinion = {
+	opinion = -5
+	years = 1
+	stacking = no
+}

@@ -308,7 +308,7 @@ hp_harem_plot.0101 = {
 				trigger = {
 					scope:hp_plot_kind = flag:ruined_gown
 					scope:hp_plot_blamed = {
-						hp_art_plot_clue_trigger = { ART = perfumes }
+						hp_art_plot_clue_trigger = { ART = needlework }
 					}
 				}
 				desc = hp_harem_plot.0101.clue_ruined_gown
@@ -317,7 +317,7 @@ hp_harem_plot.0101 = {
 				trigger = {
 					scope:hp_plot_kind = flag:lure_away
 					scope:hp_plot_blamed = {
-						hp_art_plot_clue_trigger = { ART = perfumes }
+						hp_art_plot_clue_trigger = { ART = brushwork }
 					}
 				}
 				desc = hp_harem_plot.0101.clue_lure_away

@@ -50,8 +50,8 @@ hp_art_name = {
 		localization_key = hp_art_name_dance
 	}
 	text = {
-		trigger = { var:hp_art ?= flag:perfumes }
-		localization_key = hp_art_name_perfumes
+		trigger = { var:hp_art ?= flag:brushwork }
+		localization_key = hp_art_name_brushwork
 	}
 	text = {
 		trigger = { var:hp_art ?= flag:verse }
@@ -117,8 +117,8 @@ hp_art_in = {
 		localization_key = hp_art_in_dance
 	}
 	text = {
-		trigger = { var:hp_art ?= flag:perfumes }
-		localization_key = hp_art_in_perfumes
+		trigger = { var:hp_art ?= flag:brushwork }
+		localization_key = hp_art_in_brushwork
 	}
 	text = {
 		trigger = { var:hp_art ?= flag:verse }
@@ -184,8 +184,8 @@ hp_art_reward = {
 		localization_key = hp_art_reward_dance
 	}
 	text = {
-		trigger = { var:hp_art ?= flag:perfumes }
-		localization_key = hp_art_reward_perfumes
+		trigger = { var:hp_art ?= flag:brushwork }
+		localization_key = hp_art_reward_brushwork
 	}
 	text = {
 		trigger = { var:hp_art ?= flag:verse }
@@ -251,8 +251,8 @@ hp_art_pick_1_name = {
 		localization_key = hp_art_name_dance
 	}
 	text = {
-		trigger = { var:hp_art_pick_1 ?= flag:perfumes }
-		localization_key = hp_art_name_perfumes
+		trigger = { var:hp_art_pick_1 ?= flag:brushwork }
+		localization_key = hp_art_name_brushwork
 	}
 	text = {
 		trigger = { var:hp_art_pick_1 ?= flag:verse }
@@ -318,8 +318,8 @@ hp_art_pick_2_name = {
 		localization_key = hp_art_name_dance
 	}
 	text = {
-		trigger = { var:hp_art_pick_2 ?= flag:perfumes }
-		localization_key = hp_art_name_perfumes
+		trigger = { var:hp_art_pick_2 ?= flag:brushwork }
+		localization_key = hp_art_name_brushwork
 	}
 	text = {
 		trigger = { var:hp_art_pick_2 ?= flag:verse }
@@ -385,8 +385,8 @@ hp_art_pick_3_name = {
 		localization_key = hp_art_name_dance
 	}
 	text = {
-		trigger = { var:hp_art_pick_3 ?= flag:perfumes }
-		localization_key = hp_art_name_perfumes
+		trigger = { var:hp_art_pick_3 ?= flag:brushwork }
+		localization_key = hp_art_name_brushwork
 	}
 	text = {
 		trigger = { var:hp_art_pick_3 ?= flag:verse }
@@ -451,8 +451,8 @@ hp_art_ask_name = {
 		localization_key = hp_art_post_hp_royal_cook
 	}
 	text = {
-		trigger = { var:hp_art_ask ?= flag:lady_in_waiting }
-		localization_key = hp_art_post_lady_in_waiting
+		trigger = { var:hp_art_ask ?= flag:hp_court_artist }
+		localization_key = hp_art_post_hp_court_artist
 	}
 	text = {
 		trigger = { var:hp_art_ask ?= flag:court_poet }
@@ -521,8 +521,8 @@ hp_art_ask_skill = {
 		localization_key = hp_art_post_skill_stewardship
 	}
 	text = {
-		trigger = { var:hp_art_ask ?= flag:lady_in_waiting }
-		localization_key = hp_art_post_skill_diplomacy
+		trigger = { var:hp_art_ask ?= flag:hp_court_artist }
+		localization_key = hp_art_post_skill_intrigue
 	}
 	text = {
 		trigger = { var:hp_art_ask ?= flag:court_poet }
@@ -575,8 +575,8 @@ hp_art_star_name = {
 		localization_key = hp_art_star_name_dance
 	}
 	text = {
-		trigger = { var:hp_art ?= flag:perfumes }
-		localization_key = hp_art_star_name_perfumes
+		trigger = { var:hp_art ?= flag:brushwork }
+		localization_key = hp_art_star_name_brushwork
 	}
 	text = {
 		trigger = { var:hp_art ?= flag:verse }

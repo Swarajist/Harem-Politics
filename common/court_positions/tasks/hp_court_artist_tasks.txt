@@ -1,0 +1,171 @@
+﻿## Harem Politics: the Court Artist's tasks ##
+# Paintings and letters for other rulers. Where there is merit, being well spoken of abroad brings more of it: the game shows a modifier
+# to everyone who has it, so that is a task of its own with the same name
+hp_court_artist_gifts = {
+	court_position_types = { hp_court_artist_court_position }
+
+	is_shown = {
+		NOT = { government_allows = merit }
+	}
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			independent_ruler_opinion = 3
+		}
+		poor = {
+			independent_ruler_opinion = 6
+		}
+		average = {
+			independent_ruler_opinion = 9
+		}
+		good = {
+			independent_ruler_opinion = 12
+		}
+		excellent = {
+			independent_ruler_opinion = 15
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+hp_court_artist_gifts_merit = {
+	court_position_types = { hp_court_artist_court_position }
+
+	is_shown = {
+		government_allows = merit
+	}
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			independent_ruler_opinion = 3
+			monthly_merit_mult = 0.05
+		}
+		poor = {
+			independent_ruler_opinion = 6
+			monthly_merit_mult = 0.075
+		}
+		average = {
+			independent_ruler_opinion = 9
+			monthly_merit_mult = 0.1
+		}
+		good = {
+			independent_ruler_opinion = 12
+			monthly_merit_mult = 0.125
+		}
+		excellent = {
+			independent_ruler_opinion = 15
+			monthly_merit_mult = 0.15
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+# The others in the harem talk while they wait for a letter or a portrait. The artist is one of those who may catch a plotter
+# (hp_plot_find_defender_effect, hp_plot_yearly_discovery_effect), but if they plot themselves, they are harder to catch
+# (hp_plot_caught_chance_value, hp_plot_discovery_chance_value)
+hp_court_artist_watch = {
+	court_position_types = { hp_court_artist_court_position }
+
+	on_start = {
+		custom_tooltip = hp_court_artist_watch_tt
+		hidden_effect = {
+			set_variable = hp_court_artist_watches
+			hp_court_artist_watch_effect = yes
+		}
+	}
+
+	on_end = {
+		hidden_effect = {
+			remove_variable = hp_court_artist_watches
+			hp_court_artist_watch_end_effect = yes
+		}
+	}
+
+	# The game goes on with the task for the next one without starting it
+	on_monthly = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_variable = hp_court_artist_watches } }
+				set_variable = hp_court_artist_watches
+			}
+			hp_court_artist_watch_effect = yes
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

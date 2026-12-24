@@ -268,7 +268,7 @@ hp_plot_choose_mother_effect = {
 			8 = { # Ruined Gown
 				modifier = {
 					factor = 2
-					hp_art_plot_edge_trigger = { ART = perfumes }
+					hp_art_plot_edge_trigger = { ART = needlework }
 				}
 				hp_plot_set_kind_effect = { KIND = ruined_gown }
 			}
@@ -307,7 +307,7 @@ hp_plot_choose_mother_effect = {
 			8 = { # Lure Him Away
 				modifier = {
 					factor = 2
-					hp_art_plot_edge_trigger = { ART = perfumes }
+					hp_art_plot_edge_trigger = { ART = brushwork }
 				}
 				trigger = {
 					scope:hp_plot_victim = {
@@ -666,7 +666,8 @@ hp_plot_resolve_effect = {
 }
 
 # Root = the plotter. The best defender (scope:hp_plot_defender): whoever has the sharpest intrigue among the guard,
-# the Harem Keeper, a Chief Eunuch where there is one, and the Head of the Harem. Martial is no help here.
+# the Harem Keeper, a Chief Eunuch where there is one, a Court Artist who watches the harem, and the Head of the Harem.
+# Martial is no help here.
 hp_plot_find_defender_effect = {
 	scope:hp_plot_guard = {
 		if = {
@@ -686,6 +687,16 @@ hp_plot_find_defender_effect = {
 		random_court_position_holder = {
 			type = hp_harem_keeper_court_position
 			limit = {
+				NOT = { this = root }
+				is_imprisoned = no
+			}
+			add_to_temporary_list = hp_plot_defenders
+		}
+		# The Court Artist, while they keep an eye on the harem
+		random_court_position_holder = {
+			type = hp_court_artist_court_position
+			limit = {
+				hp_court_artist_watching_trigger = yes
 				NOT = { this = root }
 				is_imprisoned = no
 			}
@@ -1436,8 +1447,8 @@ hp_plot_end_effect = {
 
 ### The yearly look into old plots ###
 
-# Root = the plotter, scope:harem_liege saved. The victim's mother (or the victim) and the Chief Eunuch may come upon
-# one of her old plots; whoever has the sharper intrigue looks, and exposes it if they find it.
+# Root = the plotter, scope:harem_liege saved. The victim's mother (or the victim), the Chief Eunuch, the Harem Keeper and a
+# Court Artist who watches the harem may come upon one of her old plots; whoever has the sharper intrigue looks, and exposes it if they find it.
 hp_plot_yearly_discovery_effect = {
 	random_secret = {
 		limit = { hp_plot_secret_of_trigger = { LIEGE = scope:harem_liege } }
@@ -1470,6 +1481,16 @@ hp_plot_yearly_discovery_effect = {
 			random_court_position_holder = {
 				type = hp_harem_keeper_court_position
 				limit = {
+					NOT = { this = root }
+					is_imprisoned = no
+				}
+				add_to_temporary_list = hp_plot_lookers
+			}
+			# The Court Artist, while they keep an eye on the harem
+			random_court_position_holder = {
+				type = hp_court_artist_court_position
+				limit = {
+					hp_court_artist_watching_trigger = yes
 					NOT = { this = root }
 					is_imprisoned = no
 				}

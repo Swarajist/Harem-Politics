@@ -1,0 +1,274 @@
+﻿## Harem Politics: the Court Artist, for the harem's painters and calligraphers (docs/harem-arts-spec.md section 9) ##
+# Players only, and open to tribes and nomads as well. China, Korea and Japan call them Court Calligrapher. They paint and write what is sent
+# out in the ruler's name, and keep the seal that goes on it, so forged letters and false friends are found out sooner: enemy schemes work
+# less often. Tasks: hp_court_artist_tasks.txt
+
+hp_court_artist_court_position = {
+	sort_order = 181 # Just before vanilla's Court Poet (180)
+	max_available_positions = 1
+	minimum_rank = county
+	skill = intrigue
+
+	court_position_asset = {
+		trigger = {
+			hp_court_calligrapher_trigger = yes
+			culture = { has_cultural_pillar = heritage_japonic }
+		}
+		animation = writing
+		background = "gfx/interface/illustrations/event_scenes/tgp_study_japan.dds"
+		localization_key = hp_court_calligrapher
+	}
+
+	court_position_asset = {
+		trigger = {
+			hp_court_calligrapher_trigger = yes
+		}
+		animation = writing
+		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
+		localization_key = hp_court_calligrapher
+	}
+
+	court_position_asset = {
+		trigger = {
+			government_has_flag = government_is_nomadic
+		}
+		animation = writing
+		background = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+	}
+
+	court_position_asset = {
+		trigger = {
+			culture_has_east_asian_heritage_pillar_trigger = yes
+		}
+		animation = writing
+		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
+	}
+
+	court_position_asset = {
+		trigger = {
+			culture_has_south_asian_heritage_pillar_trigger = yes
+		}
+		animation = writing
+		background = "gfx/interface/illustrations/event_scenes/bp2_study_indian.dds"
+	}
+
+	court_position_asset = {
+		trigger = {
+			culture_has_mena_heritage_pillar_trigger = yes
+		}
+		animation = writing
+		background = "gfx/interface/illustrations/event_scenes/fp4_study_physician_mena.dds"
+	}
+
+	court_position_asset = {
+		animation = writing
+		background = "gfx/interface/illustrations/event_scenes/study.dds"
+	}
+
+	opinion = {
+		value = regular_court_position_opinion
+	}
+
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	# A little harder than most, which start at 25: by skill alone, Average takes 12, Good 18 and Excellent 23
+	aptitude = {
+		value = 0
+		add = {
+			value = intrigue
+			multiply = 3.5
+			max = 90
+			desc = court_position_skill_intrigue
+		}
+		if = {
+			limit = { has_trait = patient }
+			add = {
+				value = 15
+				desc = court_position_patient_trait
+			}
+		}
+		if = {
+			limit = { has_trait = diligent }
+			add = {
+				value = 10
+				desc = court_position_diligent_trait
+			}
+		}
+		if = {
+			limit = { has_trait = deceitful }
+			add = {
+				value = 10
+				desc = court_position_deceitful_trait
+			}
+		}
+		if = {
+			limit = { has_trait = impatient }
+			add = {
+				value = -10
+				desc = court_position_impatient_trait
+			}
+		}
+		if = {
+			limit = { has_trait = lazy }
+			add = {
+				value = -10
+				desc = court_position_lazy_trait
+			}
+		}
+		if = {
+			limit = { has_trait = blind }
+			add = {
+				value = -30
+				desc = court_position_blind_trait
+			}
+		}
+		if = {
+			limit = { has_trait = incapable }
+			multiply = {
+				value = 0
+				desc = court_position_incapable_trait
+			}
+		}
+		add = court_position_aptitude_high_penalty_value
+		add = general_aptitude_bonus
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	is_shown = {
+		is_ai = no
+		is_adult = yes
+		hp_accepts_harems = yes
+		NOT = { government_has_flag = government_is_landless_adventurer }
+		NOT = { has_game_rule = consort_favor_off }
+	}
+
+	valid_position = {
+		highest_held_title_tier >= tier_county
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			custom_tooltip = {
+				text = none_does_not_have_a_full_time_job
+				trigger_if = {
+					limit = { NOT = { has_court_position = hp_court_artist_court_position } }
+					court_position_does_not_already_have_a_job_trigger = yes
+				}
+			}
+		}
+	}
+
+	revoke_cost = { # root is the liege, no other scopes are passed here!
+		prestige = {
+			value = major_court_position_prestige_revoke_cost
+			if = {
+				limit = { free_court_position_revoke_trigger = { POS = hp_court_artist } }
+				multiply = 0
+			}
+			if = {
+				limit = {
+					exists = this
+					government_has_flag = government_is_landless_adventurer
+				}
+				value = minor_court_position_prestige_revoke_cost
+			}
+		}
+	}
+
+	salary = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = minor_court_position_salary
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = minor_court_position_salary
+			}
+		}
+		prestige = {
+			value = minor_court_position_prestige_salary
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = minor_court_position_salary
+		}
+		prestige = {
+			value = minor_court_position_prestige_salary
+		}
+		round = no
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			enemy_hostile_scheme_success_chance_add = -2
+		}
+		poor = {
+			enemy_hostile_scheme_success_chance_add = -4
+		}
+		average = {
+			enemy_hostile_scheme_success_chance_add = -6
+		}
+		good = {
+			enemy_hostile_scheme_success_chance_add = -8
+		}
+		excellent = {
+			enemy_hostile_scheme_success_chance_add = -10
+		}
+	}
+
+	on_court_position_received = {
+		basic_gained_court_position_effect = yes
+		# From an earlier time in the post: the task sets it again if it is going (hp_court_artist_tasks.txt)
+		scope:employee = {
+			if = {
+				limit = { has_variable = hp_court_artist_watches }
+				remove_variable = hp_court_artist_watches
+			}
+		}
+	}
+	on_court_position_revoked = {
+		basic_revoked_court_position_effect = yes
+	}
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+	}
+	on_court_position_vacated = {
+		court_position_vacated_event_effect = {
+			COURT_POSITION_TYPE = hp_court_artist_court_position
+		}
+	}
+
+	# Players only
+	ai_position_score = {
+		value = -1000
+	}
+	ai_candidate_score = {
+		value = 50
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+	}
+}

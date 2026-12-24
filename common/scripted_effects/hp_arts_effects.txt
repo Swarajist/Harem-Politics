@@ -2,7 +2,7 @@
 # A consort learns Harem Graces first, always. Only then do they take up one of ten arts, and practices it: Beginner, Accomplished, Renowned. Only the
 # consorts of players do. What has to be said once for each art is in hp_arts_generated_effects.txt.
 # On a consort (they keep it all if they leave, but nobody stays Renowned outside the harem):
-#	hp_art: flag:music, storytelling, activity, board_games, needlework, cooking, dance, perfumes, verse or gardens
+#	hp_art: flag:music, storytelling, activity, board_games, needlework, cooking, dance, brushwork, verse or gardens
 #	hp_art_activity: for flag:activity, the Martial Pursuits: flag:riding, archery or swordplay (hp_art_choose_activity_effect)
 #	hp_art_step: 1 Beginner, 2 Accomplished, 3 Renowned; hp_art_progress: practice toward the next, 0 to 100 (100 for Renowned)
 #	hp_art_gift: the art they have a hidden gift for; hp_art_gift_seen: it was noticed; hp_art_rolled: it was drawn
@@ -23,6 +23,10 @@
 # Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect), after the officers' tasks
 hp_arts_monthly_effect = {
 	save_scope_as = hp_arts_liege
+	if = {
+		limit = { has_variable = hp_art_star_perfumes }
+		remove_variable = hp_art_star_perfumes
+	}
 	hp_graces_natural_effect = yes
 	every_consort = {
 		limit = { hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege } }
@@ -56,6 +60,22 @@ hp_art_month_effect = {
 			chance = 10
 			hp_art_roll_gift_effect = yes
 		}
+	}
+	# Perfumes were an art of their own, before they became a part of Gardens and Remedies. Nothing is lost by it
+	if = {
+		limit = { var:hp_art_gift ?= flag:perfumes }
+		set_variable = {
+			name = hp_art_gift
+			value = flag:gardens
+		}
+	}
+	if = {
+		limit = { var:hp_art ?= flag:perfumes }
+		set_variable = {
+			name = hp_art
+			value = flag:gardens
+		}
+		hp_art_show_effect = yes
 	}
 	# One of the nine activities there were before the three Martial Pursuits
 	if = {
@@ -1390,7 +1410,7 @@ hp_test_arts_post_effect = {
 			hp_test_arts_try_post_effect = { ART = music }
 			hp_test_arts_try_post_effect = { ART = verse }
 			hp_test_arts_try_post_effect = { ART = gardens }
-			hp_test_arts_try_post_effect = { ART = perfumes }
+			hp_test_arts_try_post_effect = { ART = brushwork }
 			hp_test_arts_try_post_effect = { ART = storytelling }
 			hp_test_arts_try_post_effect = { ART = activity }
 			hp_test_arts_try_post_effect = { ART = board_games }

@@ -111,6 +111,11 @@ hp_plot_caught_chance_value = {
 		limit = { has_trait = schemer }
 		add = -10
 	}
+	# The Court Artist who watches the harem hears first what the others have noticed
+	if = {
+		limit = { hp_court_artist_watching_trigger = yes }
+		add = -10
+	}
 	if = {
 		limit = {
 			OR = {
@@ -164,6 +169,11 @@ hp_plot_discovery_chance_value = {
 		value = scope:hp_plot_discoverer.intrigue
 		subtract = intrigue
 		multiply = 2
+	}
+	# The Court Artist who watches the harem doesn't look into their own plots
+	if = {
+		limit = { hp_court_artist_watching_trigger = yes }
+		multiply = 0.5
 	}
 	min = 3
 	max = 40

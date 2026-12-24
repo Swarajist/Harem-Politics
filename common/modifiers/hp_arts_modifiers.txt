@@ -169,20 +169,20 @@ hp_art_dance_3_modifier = {
 	attraction_opinion = 5
 }
 
-hp_art_perfumes_1_modifier = {
-	icon = hp_art_perfumes_positive
+hp_art_brushwork_1_modifier = {
+	icon = hp_art_brushwork_positive
 	diplomacy = 2
 	intrigue = 1
 	attraction_opinion = 5
 }
-hp_art_perfumes_2_modifier = {
-	icon = hp_art_perfumes_positive
+hp_art_brushwork_2_modifier = {
+	icon = hp_art_brushwork_positive
 	diplomacy = 2
 	intrigue = 2
 	attraction_opinion = 5
 }
-hp_art_perfumes_3_modifier = {
-	icon = hp_art_perfumes_positive
+hp_art_brushwork_3_modifier = {
+	icon = hp_art_brushwork_positive
 	diplomacy = 2
 	intrigue = 3
 	attraction_opinion = 5
@@ -376,16 +376,16 @@ hp_art_dance_hp_entertainments_3_modifier = {
 	intrigue = 3
 	attraction_opinion = 5
 }
-hp_art_perfumes_lady_in_waiting_2_modifier = {
-	icon = hp_art_perfumes_positive
-	diplomacy = 5
-	intrigue = 2
+hp_art_brushwork_hp_court_artist_2_modifier = {
+	icon = hp_art_brushwork_positive
+	diplomacy = 2
+	intrigue = 5
 	attraction_opinion = 5
 }
-hp_art_perfumes_lady_in_waiting_3_modifier = {
-	icon = hp_art_perfumes_positive
-	diplomacy = 5
-	intrigue = 3
+hp_art_brushwork_hp_court_artist_3_modifier = {
+	icon = hp_art_brushwork_positive
+	diplomacy = 2
+	intrigue = 6
 	attraction_opinion = 5
 }
 hp_art_verse_court_poet_2_modifier = {
@@ -456,13 +456,13 @@ hp_art_star_dance_modifier = {
 	icon = hp_art_dance_positive
 	fertility = 0.15
 }
-hp_art_star_perfumes_modifier = {
-	icon = hp_art_perfumes_positive
-	owned_personal_scheme_success_chance_add = 5
+hp_art_star_brushwork_modifier = {
+	icon = hp_art_brushwork_positive
+	independent_ruler_opinion = 10
 }
 hp_art_star_verse_modifier = {
 	icon = letter_positive
-	independent_ruler_opinion = 10
+	vassal_opinion = 5
 }
 hp_art_star_gardens_modifier = {
 	icon = county_modifier_prosperity_positive

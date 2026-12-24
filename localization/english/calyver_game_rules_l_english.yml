@@ -131,7 +131,7 @@
  setting_hp_spouse_cap_999_desc: "Where a faith tolerates polygamy or holds it lawful, a ruler may have up to 999 [spouses|E]."
  rule_hp_arts_in_plots: "#V Harem Politics: #! Arts in Harem Plots"
  setting_hp_arts_in_plots_on: "#high On #!"
- setting_hp_arts_in_plots_on_desc: "A [consort|E] who is Accomplished in Storytelling, Board Games, Cooking, Perfumes or Gardens and Remedies may use it in a plot against the others: a storyteller spreads better rumors, and a gardener knows which herbs are harmful."
+ setting_hp_arts_in_plots_on_desc: "A [consort|E] who is Accomplished in Storytelling, Board Games, Needlework, Cooking, Brushwork or Gardens and Remedies may use it in a plot against the others: a storyteller spreads better rumors, and a gardener knows which herbs are harmful."
  setting_hp_arts_in_plots_off: "#high Off"
  setting_hp_arts_in_plots_off_desc: "What a [consort|E] is good at makes no difference to the plots of the [harem|E]."
  rule_hp_ai_concubines: "#V Harem Politics: #! AI Concubines"
