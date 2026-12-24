@@ -286,37 +286,88 @@ hp_harem_keeper_revoke_cost_value = {
 # How good a Head of the Harem or a Harem Keeper someone is, or would be, from 0 to 100, in the game's five levels. Each level one
 # has over the other is worth authority (hp_auth_aptitude_head). Root = a character with a liege
 
-# Their place in the family: a mother or grandmother 25; the primary spouse, a spouse of the overlord's family, a sister, an aunt or
-# a daughter 20; any other 10
+# Who they are to the ruler, which the game shows by name: a mother or grandmother 25; the primary spouse, a spouse of the overlord's
+# family, a daughter, a sister or an aunt 20; any other 10
 hp_officer_place_value = {
 	save_temporary_scope_as = hp_officer_self
-	value = 10
+	value = 0
 	if = {
 		limit = {
 			liege ?= { save_temporary_scope_as = hp_officer_liege }
-			OR = {
-				is_parent_of = scope:hp_officer_liege
-				is_grandparent_of = scope:hp_officer_liege
+		}
+		if = {
+			limit = { is_parent_of = scope:hp_officer_liege }
+			add = {
+				value = 25
+				desc = hp_officer_place_parent
 			}
 		}
-		add = 15
-	}
-	else_if = {
-		limit = {
-			liege ?= { save_temporary_scope_as = hp_officer_liege }
-			OR = {
-				scope:hp_officer_liege.primary_spouse ?= { this = scope:hp_officer_self }
-				is_sibling_of = scope:hp_officer_liege
-				is_uncle_or_aunt_of = scope:hp_officer_liege
-				is_child_of = scope:hp_officer_liege
-				AND = {
-					is_spouse_of = scope:hp_officer_liege
-					scope:hp_officer_liege.top_liege ?= { this != scope:hp_officer_liege }
-					any_close_family_member = { this = scope:hp_officer_liege.top_liege }
-				}
+		else_if = {
+			limit = { is_grandparent_of = scope:hp_officer_liege }
+			add = {
+				value = 25
+				desc = hp_officer_place_grandparent
 			}
 		}
-		add = 10
+		else_if = {
+			limit = { scope:hp_officer_liege.primary_spouse ?= { this = scope:hp_officer_self } }
+			add = {
+				value = 20
+				desc = hp_officer_place_primary
+			}
+		}
+		else_if = {
+			limit = {
+				is_spouse_of = scope:hp_officer_liege
+				scope:hp_officer_liege.top_liege ?= { this != scope:hp_officer_liege }
+				any_close_family_member = { this = scope:hp_officer_liege.top_liege }
+			}
+			add = {
+				value = 20
+				desc = hp_officer_place_overlord
+			}
+		}
+		else_if = {
+			limit = { is_child_of = scope:hp_officer_liege }
+			add = {
+				value = 20
+				desc = hp_officer_place_child
+			}
+		}
+		else_if = {
+			limit = { is_sibling_of = scope:hp_officer_liege }
+			add = {
+				value = 20
+				desc = hp_officer_place_sibling
+			}
+		}
+		else_if = {
+			limit = { is_uncle_or_aunt_of = scope:hp_officer_liege }
+			add = {
+				value = 20
+				desc = hp_officer_place_aunt
+			}
+		}
+		else_if = {
+			limit = { is_spouse_of = scope:hp_officer_liege }
+			add = {
+				value = 10
+				desc = hp_officer_place_spouse
+			}
+		}
+		else_if = {
+			limit = { is_consort_of = scope:hp_officer_liege }
+			add = {
+				value = 10
+				desc = hp_officer_place_concubine
+			}
+		}
+		else = {
+			add = {
+				value = 10
+				desc = hp_officer_place_kin
+			}
+		}
 	}
 }
 
@@ -434,10 +485,7 @@ hp_harem_head_aptitude_value = {
 		max = 50
 		desc = hp_officer_aptitude_skills
 	}
-	add = {
-		value = hp_officer_place_value
-		desc = hp_officer_aptitude_place
-	}
+	add = hp_officer_place_value
 	if = {
 		limit = {
 			liege ?= { save_temporary_scope_as = hp_officer_liege }
@@ -500,10 +548,7 @@ hp_harem_keeper_aptitude_value = {
 			liege ?= { save_temporary_scope_as = hp_officer_liege }
 			is_close_or_extended_family_of = scope:hp_officer_liege
 		}
-		add = {
-			value = hp_officer_place_value
-			desc = hp_officer_aptitude_place
-		}
+		add = hp_officer_place_value
 	}
 	else_if = {
 		limit = { is_eunuch_trigger = yes }

@@ -1,7 +1,7 @@
 ﻿## Harem Politics: authority in the harem: who holds what, month by month ##
 # The shares and what they are made of: common/script_values/calyver_harem_authority_values.txt.
-# On the ruler: var:hp_auth_share (the Head's part of what the favorites leave, in percent; the Keeper has the rest),
-# var:hp_auth_fav_all (the favorites' slices), var:hp_auth_backing (what the harem's backing is worth to the Head), var:hp_auth_head_char and
+# On the ruler: var:hp_auth_share (the Head's part, in percent; the Keeper has the rest),
+# var:hp_auth_backing (what the harem's backing is worth to the Head), var:hp_auth_head_char and
 # var:hp_auth_keeper_char (who), var:hp_auth_keeper_months (the Keeper's months of service), var:hp_auth_keeper_seasoning
 # (what that service has built up, 0 to 40, faster with a better aptitude), var:hp_auth_head_away (the Head ill, wounded
 # or away), var:hp_auth_support (flag:head or flag:keeper, whom the ruler supports, while that task is under way), var:hp_auth_rulings (what their word
@@ -9,7 +9,7 @@
 
 # Scope: a ruler, scope:harem_liege the same, scope:harem_head = the Head of the Harem as found now (if any). Nothing here
 # reads root, which may be someone else. Notes who
-# holds each seat, and counts the favorites. When a seat's holder goes, 5 of
+# holds each seat. When a seat's holder goes, 5 of
 # what it had go to the other side; the rest stays with the seat, and wears away by the month while it is empty. Its next
 # holder takes up what is left, and never less than 40. The Head ill,
 # wounded or away keeps their seat (the window may show another at the head meanwhile). The first time both seats are
@@ -126,7 +126,11 @@ calyver_harem_authority_sync_effect = {
 		}
 		remove_variable = hp_auth_head_char
 	}
-	calyver_harem_authority_favorites_effect = yes
+	# Saves from when the favorites had a slice of their own
+	if = {
+		limit = { has_variable = hp_auth_fav_all }
+		remove_variable = hp_auth_fav_all
+	}
 	# Who backs whom: counted afresh when a seat changes hands, and otherwise every five days at most
 	if = {
 		limit = {
@@ -167,7 +171,6 @@ calyver_harem_authority_sync_effect = {
 				name = hp_auth_share
 				value = {
 					value = hp_auth_newcomer_least
-					multiply = hp_auth_point
 					multiply = -1
 					add = 100
 				}
@@ -182,7 +185,6 @@ calyver_harem_authority_sync_effect = {
 				name = hp_auth_share
 				value = {
 					value = hp_auth_newcomer_least
-					multiply = hp_auth_point
 				}
 			}
 		}
@@ -216,7 +218,6 @@ calyver_harem_authority_sync_effect = {
 				name = hp_auth_share
 				value = {
 					value = hp_auth_head_target
-					multiply = hp_auth_point
 				}
 			}
 		}
@@ -261,23 +262,6 @@ calyver_harem_authority_sync_effect = {
 		remove_variable = hp_auth_back_cooldown
 	}
 	calyver_harem_authority_support_office_effect = yes
-}
-
-# Scope: a ruler. Counts the favorites' slices
-calyver_harem_authority_favorites_effect = {
-	set_variable = {
-		name = hp_auth_fav_all
-		value = hp_auth_favorites_count
-	}
-	# Saves from when favorites lent theirs to a side
-	if = {
-		limit = { has_variable = hp_auth_fav_head }
-		remove_variable = hp_auth_fav_head
-	}
-	if = {
-		limit = { has_variable = hp_auth_fav_keeper }
-		remove_variable = hp_auth_fav_keeper
-	}
 }
 
 # Scope: a ruler. Who in the harem backs the Head, and who the Keeper: var lists hp_auth_side_head and hp_auth_side_keeper (the six
@@ -608,7 +592,6 @@ calyver_harem_authority_move_effect = {
 		name = hp_auth_share
 		$HOW$ = {
 			value = $POINTS$
-			multiply = hp_auth_point
 		}
 	}
 	clamp_variable = {

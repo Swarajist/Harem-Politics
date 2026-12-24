@@ -1,6 +1,6 @@
 ﻿## Harem Politics: authority in the harem ##
-# A player's harem has 100 points of authority, and all of it is always held. The Beloved and Favored consorts take a
-# small slice off the top; the Head of the Harem and the Harem Keeper have the rest between them, so that what one gains
+# A player's harem has 100 points of authority, and all of it is always held. The Head of the Harem and the Harem Keeper have it
+# between them, so that what one gains
 # the other loses. var:hp_auth_share is the Head's part of it, in percent. It drifts toward the balance that the
 # harem's backing, their aptitude and the ruler make, up to 2 points a month (calyver_harem_authority_effects.txt). A seat that empties
 # loses 5 at once; what is left stays with it, and the other side takes it over by 2 points a month until it has it all
@@ -10,50 +10,8 @@
 # var:hp_auth_head_char and var:hp_auth_keeper_char are the Head and the Keeper as last seen
 # (calyver_harem_authority_sync_effect). Not in a Four Consorts court, which keeps its own hierarchy.
 
-### The favorites' slice ###
-# Each Beloved consort takes 6, each Favored 3, at most 15 in all. It is their own, whoever they back (hp_auth_backing);
-# the Head herself takes none (her favor counts in her aptitude).
-hp_auth_beloved_slice = 6
-hp_auth_favored_slice = 3
-hp_auth_favorites_cap = 15
-
-# The slices before the cap
-hp_auth_favorites_raw = {
-	save_temporary_scope_as = hp_auth_liege
-	value = 0
-	every_consort = {
-		limit = { calyver_harem_authority_favorite_trigger = yes }
-		if = {
-			limit = { var:favor >= beloved_consort_lower_limit }
-			add = hp_auth_beloved_slice
-		}
-		else = {
-			add = hp_auth_favored_slice
-		}
-	}
-}
-# Counted now (calyver_harem_authority_favorites_effect keeps them in variables)
-hp_auth_favorites_count = {
-	value = hp_auth_favorites_raw
-	max = hp_auth_favorites_cap
-}
-# As last counted
-hp_auth_favorites = {
-	value = 0
-	if = {
-		limit = { has_variable = hp_auth_fav_all }
-		value = var:hp_auth_fav_all
-	}
-}
-# What the Head and the Keeper have between them (85 at the least), and what one point of it is of their shares, in percent
-hp_auth_remainder = {
-	value = 100
-	subtract = hp_auth_favorites
-}
-hp_auth_point = {
-	value = 100
-	divide = hp_auth_remainder
-}
+# All the authority there is
+hp_auth_whole = 100
 
 ### The harem's backing ###
 # Each member of the harem backs whom of the two they like better (calyver_harem_authority_backing_effect, which keeps it in
@@ -341,7 +299,7 @@ hp_auth_rulings_decay_keeper = {
 }
 
 ### Shares ###
-# What each holds: the favorites' remainder by var:hp_auth_share. An empty seat keeps its part until the other has taken it
+# What each holds, by var:hp_auth_share. An empty seat keeps its part until the other has taken it
 # over; with both empty no one holds any
 hp_auth_head_hold = {
 	value = 0
@@ -354,13 +312,13 @@ hp_auth_head_hold = {
 		}
 		if = {
 			limit = { has_variable = hp_auth_share }
-			value = hp_auth_remainder
+			value = hp_auth_whole
 			multiply = var:hp_auth_share
 			divide = 100
 		}
 		else_if = {
 			limit = { exists = var:hp_auth_head_char }
-			value = hp_auth_remainder
+			value = hp_auth_whole
 		}
 	}
 }
@@ -373,7 +331,7 @@ hp_auth_keeper_hold = {
 				exists = var:hp_auth_keeper_char
 			}
 		}
-		value = hp_auth_remainder
+		value = hp_auth_whole
 		subtract = hp_auth_head_hold
 		min = 0
 	}
@@ -381,7 +339,7 @@ hp_auth_keeper_hold = {
 # What their seat goes by everywhere else
 hp_auth_head_effective = { value = hp_auth_head_hold }
 hp_auth_keeper_effective = { value = hp_auth_keeper_hold }
-# Where the balance lies: half of the remainder each, and what the harem's backing, their aptitude, the spending and the ruler add. Neither is left with less than 5.
+# Where the balance lies: half each, and what the harem's backing, their aptitude, the spending and the ruler add. Neither is left with less than 5.
 # One alone takes it all in time
 hp_auth_least = 5
 hp_auth_head_target = {
@@ -391,7 +349,7 @@ hp_auth_head_target = {
 			exists = var:hp_auth_head_char
 			exists = var:hp_auth_keeper_char
 		}
-		value = hp_auth_remainder
+		value = hp_auth_whole
 		divide = 2
 		add = hp_auth_backing_head
 		add = hp_auth_aptitude_head
@@ -400,27 +358,27 @@ hp_auth_head_target = {
 		add = hp_auth_rulings_head
 		min = hp_auth_least
 		max = {
-			value = hp_auth_remainder
+			value = hp_auth_whole
 			subtract = hp_auth_least
 		}
 	}
 	else_if = {
 		limit = { exists = var:hp_auth_head_char }
-		value = hp_auth_remainder
+		value = hp_auth_whole
 	}
 }
 hp_auth_keeper_target = {
 	value = 0
 	if = {
 		limit = { exists = var:hp_auth_keeper_char }
-		value = hp_auth_remainder
+		value = hp_auth_whole
 		subtract = hp_auth_head_target
 		min = 0
 	}
 }
-# Half of the remainder: what each would have but for all that (the tooltips)
+# Half: what each would have but for all that (the tooltips)
 hp_auth_even_share = {
-	value = hp_auth_remainder
+	value = hp_auth_whole
 	divide = 2
 }
 # A month's step toward it, for the Head: 2 at most
@@ -450,7 +408,7 @@ hp_auth_unclaimed = {
 				exists = var:hp_auth_keeper_char
 			}
 		}
-		value = hp_auth_remainder
+		value = hp_auth_whole
 	}
 }
 
@@ -499,11 +457,6 @@ hp_auth_bar_balance_rest = {
 ### The Harem window's bar: each part in tenths of a point (the bar's segments stretch by these) ###
 hp_auth_bar_head = {
 	value = hp_auth_head_hold
-	multiply = 10
-	round = yes
-}
-hp_auth_bar_favorites = {
-	value = hp_auth_favorites
 	multiply = 10
 	round = yes
 }

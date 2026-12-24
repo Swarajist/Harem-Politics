@@ -147,9 +147,8 @@ window = {
 					visible = "[Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) )]"
 				}
 
-				### Authority in the harem: the Head of the Harem's from the left (gold), the Harem Keeper's from the right (slate blue), the
-				### favorites' slices between them (plum); a button at each end supports that side, lit
-				### while it does (calyver_harem_authority_values.txt)
+				### Authority in the harem: the Head of the Harem's from the left (gold), the Harem Keeper's from the right (slate blue); a button at
+				### each end supports that side, lit while it does (calyver_harem_authority_values.txt)
 				hbox = {
 					visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_expanded' ) ), GetScriptedGui('hp_harem_authority_shown').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					layoutpolicy_horizontal = expanding
@@ -200,18 +199,6 @@ window = {
 								spriteType = Corneredstretched
 								spriteborder = { 6 6 }
 								alpha = "[Select_float( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, '(float)1.0', '(float)0.45' )]"
-								alwaystransparent = yes
-							}
-							# The favorites' slices
-							icon = {
-								visible = "[GreaterThan_int32( FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_favorites') ), '(int32)0' )]"
-								layoutpolicy_horizontal = expanding
-								layoutpolicy_vertical = expanding
-								layoutstretchfactor_horizontal = "[FixedPointToInt( GetPlayer.MakeScope.ScriptValue('hp_auth_bar_favorites') )]"
-								size = { 0 0 }
-								texture = "gfx/interface/progressbars/hp_authority_favorites.dds"
-								spriteType = Corneredstretched
-								spriteborder = { 6 6 }
 								alwaystransparent = yes
 							}
 							# No one's: both seats empty
@@ -3119,11 +3106,6 @@ types harem_types {
 				blockoverride "row_name" { text = "HP_AUTH_BAR_KEEPER" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_KEEPER_VALUE" }
 			}
-			hp_harem_authority_row = {
-				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_favorites'), '(CFixedPoint)0' )]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_FAVORITES" }
-				blockoverride "row_value" { text = "HP_AUTH_BAR_FAVORITES_VALUE" }
-			}
 			text_multi = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
 				layoutpolicy_horizontal = expanding
@@ -3485,6 +3467,7 @@ types harem_types {
 					using = tooltip_below
 					tooltipwidget = {
 						court_position_aptitude_breakdown_tooltip = {
+							datacontext = "[CourtPosition.GetEmployee]"
 							datacontext = "[CourtPosition.GetAptitudeTooltip]"
 							blockoverride "header_text" { text = "COURT_POSITION_aptitude_description_position" }
 							blockoverride "modifier_list" { text = "[CourtPosition.GetEmployerBonuses]" }
@@ -3503,6 +3486,7 @@ types harem_types {
 					using = tooltip_below
 					tooltipwidget = {
 						court_position_aptitude_breakdown_tooltip = {
+							datacontext = "[CourtPosition.GetEmployee]"
 							datacontext = "[CourtPosition.GetAptitudeTooltip]"
 							blockoverride "header_text" { text = "COURT_POSITION_aptitude_description_position" }
 							blockoverride "modifier_list" { text = "[CourtPosition.GetEmployerBonuses]" }

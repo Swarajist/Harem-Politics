@@ -1126,10 +1126,10 @@ hp_harem_duty_tooltip (gui/harem_window.gui) shows it, so that the game's own li
 
 Replaces the drift of two separate holds, and with it all authority that no one held.
 
-- **One number:** `hp_auth_share`, the Head's part of what the favorites leave (85 to 100 points); the Keeper has the rest. One
+- **One number:** `hp_auth_share`, the Head's part of the 100 points; the Keeper has the rest. One
   gains what the other loses. 
-- **Favorites** keep their slice: Beloved 6, Favored 3, 15 at most, whoever they back. Counted into variables
-  at the sync (`calyver_harem_authority_favorites_effect`), so that authority can be read from any scope and cheaply.
+- **Favorites** have no slice of their own any more (2026-12-24): someone could back the Head and hold 6 besides. What they weigh is their word in the
+  backing.
 - **An empty seat** loses 5 at once and keeps the rest, which the other side takes over by 2 a month until it has everything or the
   seat is filled. **A new Head or Keeper** takes up what is left, and at least 40 at once; one who replaces another directly, what they had
   less 5, and at least 40. A side that has been alone from the first has it all.
@@ -1137,7 +1137,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   over the other is worth 5 (20 at most). Head (`hp_harem_head_aptitude_value`): diplomacy and intrigue up to 50, place in the family,
   favor (kin: the ruler's opinion) up to 25, 5 for the heir's parent, traits. Keeper (`hp_harem_keeper_aptitude_value`): stewardship and
   intrigue, 10 for a eunuch or a kinswoman's place in the family, years of service up to 15, traits; no longer measured against the Head's.
-  Place in the family (`hp_officer_place_value`): mother or grandmother 25; primary spouse, a spouse of the overlord's family, sister, aunt or
+  Place in the family (`hp_officer_place_value`, shown by name, as Mother or Primary Spouse): mother or grandmother 25; primary spouse, a spouse of the overlord's family, sister, aunt or
   daughter 20; any other 10. The tasks still go by authority.
 - **Household spending** gives the Keeper 2 a level: Low 2, Medium 4, High 6, Lavish 8.
 - **Backing** (`calyver_harem_authority_backing_effect`, `hp_auth_backing`): each consort, household kinsman and child backs the officer
@@ -1185,7 +1185,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   staunchest backers with their tie or how much better they like them. "X more" and "X undecided" list the others. A name shows the character; the tie or the number beside it shows both opinions and what makes them (not for the undecided). The officer's title shows their court position. The duties are registered with the real office as well as the hidden one, so that vanilla's tooltip lists every task wherever it is shown; the window's panels pick theirs by place in that list. Names of those whose portraits can be seen are plain. The decay of quarrels and the month's step are in weak text after the row's name. The numbers are for building it; later more abstract.
 - **As before:** 50 can't be married off, 75 takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
-- **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, plum for the favorites, and no text on it.
+- **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, and no text on it.
 - **The quarrels' texts** are plain and short: what happened, what each says, who was caught in it. Changes of authority carry its icon.
 - **Next:** events with a third person; who leads shapes the harem. No new interaction for this.
 - **Ideas not built:** the favorites as a third party; steadier kin and livelier consort Heads; the patron's
