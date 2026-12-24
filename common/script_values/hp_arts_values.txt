@@ -526,11 +526,6 @@ hp_art_month_practice = {
 		}
 		multiply = 0.5
 	}
-	# Self-taught, and not yet versed in the harem's ways
-	if = {
-		limit = { hp_art_has_graces_trigger = no }
-		multiply = 0.5
-	}
 	multiply = hp_art_practice_time
 	min = 0.5
 }

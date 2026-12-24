@@ -63,12 +63,13 @@ The circle from Reputation back to new arts can't run away: an art has one Renow
 ## 3. From Graces to Renowned
 
 - **Graces first.** Within 3 to 12 months of learning Harem Graces, a consort takes up an art, or sooner if the Head teaches her.
-- **Two exceptions:** she arrived with an art, or she taught herself (needs talent 40; half speed until she has Graces).
-- **No one is Renowned without Graces.** A consort who heads the harem counts as having them.
+- **No exceptions.** One who arrives with an art or teaches herself has it on hold (`hp_art_held`): no modifier, favor or practice until
+  she has learned Graces, and then she goes on from the step she was at. The Head of the Harem, who teaches the others, learns them
+  when she takes the office.
 
 | Step | Needs | Art's skill | Favor | To the ruler's taste |
 |---|---|---|---|---|
-| Beginner | Graces, or taught herself | +1 | +20 | +45 |
+| Beginner | Graces | +1 | +20 | +45 |
 | Accomplished | Practice 100, talent 40 | +2 | +45 | +80 |
 | Renowned | Practice 100, talent 60, Graces, and a proving | +3 | +80 | +130 |
 
@@ -83,8 +84,8 @@ A consort has a single modifier for all of this, and it changes with her. There 
 
 - It keeps what Harem Graces gave and adds the art's skill. Splendor, the prestige from Cultivate Graces and Present a Jariya still
   count her as taught (`hp_has_graces_trigger`).
-- An art without Graces (she arrived with it, or taught herself) has a version without what Graces gives, and says so. It turns into
-  the full one when the Head teaches her.
+- Its name says both: "Harem Graces: Riding (Beginner)", or in a fitting post "Harem Graces: Court Musician (Accomplished)". The
+  description has two lines, what she does and what it does for her favor, and the game's numbers follow.
 - **It goes back as well.** Losing a contest or her place takes Renowned back to Accomplished. A Forgotten consort gets out of
   practice (4 of 100 a month): after about two years Renowned becomes Accomplished, a year later she is a Beginner, and a year after
   that she gives it up and is left with Harem Graces. She takes something up again once she is no longer Forgotten.
@@ -136,7 +137,7 @@ What a consort does out of doors, or for fun with others. "Sport" made it sound 
 consort from abroad brings something new to the harem. The religion is the ruler's, because it is the ruler's house.
 
 "Courtly Activity" is the name of the art in lists and rules. On the consort herself the player reads what she really does:
-"Renowned in Falconry", "Beginner in Archery", "Accomplished on the Swings".
+"Harem Graces: Falconry (Renowned)" on her modifier, "Accomplished on the Swings" in texts.
 
 ### The nine activities
 
@@ -355,7 +356,7 @@ simply on while the task runs.
 
 **Built.** From Accomplished, a consort is suited to certain posts. While she holds one, her practice counts double and she has +3 to
 the post's own skill, which raises her aptitude without touching vanilla's files. There is no modifier of its own for that: the
-one she has changes, like everything else about her art ("Accomplished in Music" becomes "Accomplished Court Musician"), and
+one she has changes, like everything else about her art ("Harem Graces: Music (Accomplished)" becomes "Harem Graces: Court Musician (Accomplished)"), and
 changes back when she loses the post. The game has no way to tell her at once, so the monthly tick sees to it.
 
 Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or a Master of Entertainments up to +1.

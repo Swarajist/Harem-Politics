@@ -296,41 +296,21 @@ hp_art_sync_effect = {
 }
 hp_art_give_modifier_effect = {
 	if = {
-		limit = { hp_has_graces_trigger = yes }
-		if = {
-			limit = { var:hp_art_step = 1 }
-			add_character_modifier = hp_art_$KEY$_1_modifier
-		}
-		else_if = {
-			limit = { var:hp_art_step = 2 }
-			add_character_modifier = hp_art_$KEY$_2_modifier
-		}
-		else = { add_character_modifier = hp_art_$KEY$_3_modifier }
-	}
-	else_if = {
 		limit = { var:hp_art_step = 1 }
-		add_character_modifier = hp_art_$KEY$_1_untaught_modifier
+		add_character_modifier = hp_art_$KEY$_1_modifier
 	}
 	else_if = {
 		limit = { var:hp_art_step = 2 }
-		add_character_modifier = hp_art_$KEY$_2_untaught_modifier
+		add_character_modifier = hp_art_$KEY$_2_modifier
 	}
-	else = { add_character_modifier = hp_art_$KEY$_3_untaught_modifier }
+	else = { add_character_modifier = hp_art_$KEY$_3_modifier }
 }
 hp_art_give_post_modifier_effect = {
 	if = {
-		limit = { hp_has_graces_trigger = yes }
-		if = {
-			limit = { var:hp_art_step = 2 }
-			add_character_modifier = hp_art_$IN_POST$_2_modifier
-		}
-		else = { add_character_modifier = hp_art_$IN_POST$_3_modifier }
-	}
-	else_if = {
 		limit = { var:hp_art_step = 2 }
-		add_character_modifier = hp_art_$IN_POST$_2_untaught_modifier
+		add_character_modifier = hp_art_$IN_POST$_2_modifier
 	}
-	else = { add_character_modifier = hp_art_$IN_POST$_3_untaught_modifier }
+	else = { add_character_modifier = hp_art_$IN_POST$_3_modifier }
 }
 hp_art_clear_modifiers_effect = {
 	hp_art_clear_modifier_effect = { KEY = music }
@@ -384,28 +364,8 @@ hp_art_clear_post_modifier_effect = {
 		limit = { has_character_modifier = hp_art_$IN_POST$_3_modifier }
 		remove_character_modifier = hp_art_$IN_POST$_3_modifier
 	}
-	if = {
-		limit = { has_character_modifier = hp_art_$IN_POST$_2_untaught_modifier }
-		remove_character_modifier = hp_art_$IN_POST$_2_untaught_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_art_$IN_POST$_3_untaught_modifier }
-		remove_character_modifier = hp_art_$IN_POST$_3_untaught_modifier
-	}
 }
 hp_art_clear_modifier_effect = {
-	if = {
-		limit = { has_character_modifier = hp_art_$KEY$_1_untaught_modifier }
-		remove_character_modifier = hp_art_$KEY$_1_untaught_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_art_$KEY$_2_untaught_modifier }
-		remove_character_modifier = hp_art_$KEY$_2_untaught_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_art_$KEY$_3_untaught_modifier }
-		remove_character_modifier = hp_art_$KEY$_3_untaught_modifier
-	}
 	if = {
 		limit = { has_character_modifier = hp_art_$KEY$_1_modifier }
 		remove_character_modifier = hp_art_$KEY$_1_modifier

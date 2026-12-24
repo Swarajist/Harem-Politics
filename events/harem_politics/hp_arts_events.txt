@@ -434,7 +434,11 @@ hp_arts.0002 = {
 	trigger = {
 		scope:hp_artist = {
 			hp_duty_consort_trigger = { LIEGE = root }
-			NOT = { has_variable = hp_art_step }
+			NOR = {
+				has_variable = hp_art_step
+				has_variable = hp_art_held
+			}
+			hp_has_graces_trigger = no
 		}
 	}
 
@@ -452,13 +456,14 @@ hp_arts.0002 = {
 	option = { # A teacher
 		name = hp_arts.0002.a
 		scope:hp_artist = {
-			custom_tooltip = hp_art_takes_up_1_tt
 			custom_tooltip = hp_art_next_graces_tt
+			custom_tooltip = hp_art_after_graces_1_tt
 			hidden_effect = {
 				hp_art_take_pick_effect = {
 					PICK = 1
 					PROGRESS = 0
 				}
+				hp_art_hold_effect = yes
 				set_variable = hp_art_next_graces
 			}
 			add_opinion = {
@@ -472,13 +477,14 @@ hp_arts.0002 = {
 		name = hp_arts.0002.b
 		remove_short_term_gold = tiny_gold_value
 		scope:hp_artist = {
-			custom_tooltip = hp_art_takes_up_1_tt
+			custom_tooltip = hp_art_after_graces_1_tt
 			custom_tooltip = hp_art_practice_25_tt
 			hidden_effect = {
 				hp_art_take_pick_effect = {
 					PICK = 1
 					PROGRESS = 25
 				}
+				hp_art_hold_effect = yes
 			}
 			calyver_favor_moderate_gain_effect = yes
 		}
@@ -681,7 +687,10 @@ hp_arts.0003 = {
 		scope:hp_artist = {
 			hp_duty_consort_trigger = { LIEGE = root }
 			has_variable = hp_art_gift
-			NOT = { has_variable = hp_art_gift_seen }
+			NOR = {
+				has_variable = hp_art_gift_seen
+				has_variable = hp_art_held
+			}
 		}
 	}
 
@@ -749,13 +758,18 @@ hp_arts.0003 = {
 		scope:hp_artist = {
 			if = {
 				limit = { NOT = { has_variable = hp_art_step } }
-				custom_tooltip = hp_art_takes_up_1_tt
+				if = {
+					limit = { hp_has_graces_trigger = yes }
+					custom_tooltip = hp_art_takes_up_1_tt
+				}
+				else = { custom_tooltip = hp_art_after_graces_1_tt }
 				custom_tooltip = hp_art_practice_50_tt
 				hidden_effect = {
 					hp_art_take_pick_effect = {
 						PICK = 1
 						PROGRESS = 50
 					}
+					hp_art_hold_effect = yes
 				}
 			}
 			else = {

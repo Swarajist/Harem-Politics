@@ -84,14 +84,6 @@ hp_has_graces_trigger = {
 		has_character_modifier = hp_harem_graces_modifier
 	}
 }
-# Scope: a consort. Versed in the ways of the harem: taught by the Head, or the Head themselves
-hp_art_has_graces_trigger = {
-	OR = {
-		hp_has_graces_trigger = yes
-		scope:hp_arts_liege.var:hp_task_head ?= this
-	}
-}
-
 # Scope: a consort. Close enough to the ruler to ask what they think
 hp_art_close_trigger = {
 	OR = {
@@ -151,7 +143,7 @@ hp_art_ready_trigger = {
 	var:hp_art_step = 2
 	var:hp_art_progress >= 100
 	hp_art_talent_own >= hp_art_renowned_talent
-	hp_art_has_graces_trigger = yes
+	hp_has_graces_trigger = yes
 	NOT = { has_variable = hp_art_beaten }
 }
 

@@ -78,7 +78,7 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 >
 > She says that she didn't want anyone to see until she was better at it.
 
-- **"Let's find you a teacher."** She starts as a Beginner, and is next to learn Graces.
+- **"Let's find you a teacher."** She is next to learn Graces, and then starts as a Beginner.
 - **"Give her a room of her own to practice in."** Costs a little gold. She starts as a Beginner, with 25 practice. Moderate favor.
 - **"This has to stop."** She stops. Opinion -15. The gift, if she has one, stays hidden.
 
