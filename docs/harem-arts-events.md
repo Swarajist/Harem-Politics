@@ -115,11 +115,12 @@ If it is the art she is learning already, the scenes in which she tries it for t
 >
 > She knows it herself, and asks you whether she should go on.
 
-- **"What would you rather be doing?"** She changes to her best art and keeps half her practice.
+- **"What would you rather be doing?"** She changes to her best art and starts with 50% practice.
 - **"You could try [art to the ruler's taste]."** *Only for a friend, lover, best friend, soulmate, Favored or Beloved.* She changes
   to it. A Stubborn consort mostly says no: opinion +5 for asking.
-- **"Give it more time."** 25 practice. If she has a hidden gift for this art, it comes to light.
-- **"You enjoy it. That is reason enough."** She stays a Beginner and isn't asked again. Opinion +20; she loses stress.
+- **"Practice until you perfect the art."** 25 practice, and a medium stress gain. If she has a hidden gift for this art, it comes to light.
+- **"As long as you enjoy doing it, nothing else matters."** She stays a Beginner and isn't asked again. A step towards friendship
+  with the ruler, or from friend to lover; she loses stress.
 
 ---
 

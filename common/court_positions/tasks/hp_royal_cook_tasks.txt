@@ -2,7 +2,7 @@
 # Weight works as it does for vanilla's Brewmaster (court_brewmaster_court_opinion): 5 a year for adults, and it drifts back when
 # the task stops
 
-# The ruler, their close family and their consorts lose weight, and nobody at court enjoys it
+# Everyone at court loses weight, and nobody enjoys it
 hp_royal_cook_diet = {
 	court_position_types = { hp_royal_cook_court_position }
 
@@ -33,13 +33,9 @@ hp_royal_cook_diet = {
 	on_yearly = {
 		scope:liege = {
 			hp_royal_cook_diet_effect = yes
-			every_courtier = {
+			every_courtier_or_guest = {
 				limit = {
 					is_adult = yes
-					OR = {
-						is_consort_of = scope:liege
-						is_close_family_of = scope:liege
-					}
 				}
 				hp_royal_cook_diet_effect = yes
 			}
@@ -66,12 +62,7 @@ hp_royal_cook_feasts = {
 					}
 				}
 				add = {
-					value = monthly_court_position_task_cost
-					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
-					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-				}
-				multiply = {
-					value = scope:liege.hp_royal_cook_food_level_value
+					value = scope:liege.hp_royal_cook_feast_cost_value
 					desc = hp_royal_cook_food_level_mod
 					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 				}
@@ -86,12 +77,7 @@ hp_royal_cook_feasts = {
 					}
 				}
 				add = {
-					value = monthly_court_position_task_cost
-					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
-					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-				}
-				multiply = {
-					value = scope:liege.hp_royal_cook_food_level_value
+					value = scope:liege.hp_royal_cook_feast_cost_value
 					desc = hp_royal_cook_food_level_mod
 					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 				}

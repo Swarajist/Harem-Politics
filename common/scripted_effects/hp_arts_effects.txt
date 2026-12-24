@@ -1219,6 +1219,23 @@ hp_arts_fire_effect = {
 # Root = a player ruler. What every consort's art stands at
 hp_test_arts_report_effect = {
 	save_scope_as = hp_arts_liege
+	if = {
+		limit = { employs_court_position = hp_royal_cook_court_position }
+		save_scope_value_as = {
+			name = hp_test_cook_now
+			value = court_food_quality_exotic_cost
+		}
+		save_scope_value_as = {
+			name = hp_test_cook_without
+			value = hp_test_cook_exotic_without_value
+		}
+		send_interface_message = {
+			type = event_generic_neutral
+			title = hp_test_cook_report_title
+			desc = hp_test_cook_report_desc
+			left_icon = court_position:hp_royal_cook_court_position
+		}
+	}
 	every_consort = {
 		save_scope_as = hp_artist
 		save_scope_value_as = {

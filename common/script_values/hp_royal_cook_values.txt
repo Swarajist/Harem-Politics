@@ -63,3 +63,18 @@ hp_royal_cook_feast_prestige_value = {
 	multiply = 0.1
 	multiply = hp_royal_cook_food_level_value
 }
+
+# Gold a month for lively feasts: by the food only, 0.05 for bland food and up to 0.45 for exotic. Root is the ruler
+hp_royal_cook_feast_cost_value = {
+	value = hp_royal_cook_food_level_value
+	multiply = 0.1
+	subtract = 0.05
+}
+
+# For the Arts Report (debug): what exotic food would cost without the cook. Root is the ruler
+hp_test_cook_exotic_without_value = {
+	value = court_amenities_cost_level_4
+	multiply = harem_politics_food_quality_cost
+	divide = hp_royal_cook_food_cost_value
+	multiply = court_amenities_cost_food_modifier
+}

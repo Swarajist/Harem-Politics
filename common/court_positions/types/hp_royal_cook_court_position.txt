@@ -25,20 +25,20 @@ hp_royal_cook_court_position = {
 
 	aptitude_level_breakpoints = { 20 40 60 80 }
 
-	# A little harder than most: skill alone reaches Average, and only traits or a culture of cooks make a good one
+	# A little harder than most, which start at 25: by skill alone, Average takes 12, Good 18 and Excellent 23
 	aptitude = {
 		value = 0
 		add = {
 			value = stewardship
-			multiply = 2
-			max = 45
+			multiply = 3.5
+			max = 90
 			desc = court_position_skill_stewardship
 		}
 		if = {
-			limit = { has_trait = gluttonous }
+			limit = { has_trait = patient }
 			add = {
 				value = 15
-				desc = court_position_gluttonous_trait
+				desc = court_position_patient_trait
 			}
 		}
 		if = {
@@ -179,21 +179,28 @@ hp_royal_cook_court_position = {
 		round = no
 	}
 
+	# The second modifier only shows what the cook takes off the cost of the food, which hp_royal_cook_food_cost_value does: a mod can't
+	# add modifiers of its own, but the game makes one for a region (map_data/geographical_regions/hp_regions.txt). Keep the two alike
 	scaling_employer_modifiers = {
 		terrible = {
 			stress_gain_mult = -0.03
+			hp_food_cost_prosperity_growth_factor = -0.05
 		}
 		poor = {
 			stress_gain_mult = -0.06
+			hp_food_cost_prosperity_growth_factor = -0.125
 		}
 		average = {
 			stress_gain_mult = -0.09
+			hp_food_cost_prosperity_growth_factor = -0.2
 		}
 		good = {
 			stress_gain_mult = -0.12
+			hp_food_cost_prosperity_growth_factor = -0.275
 		}
 		excellent = {
 			stress_gain_mult = -0.15
+			hp_food_cost_prosperity_growth_factor = -0.35
 		}
 	}
 
@@ -215,8 +222,6 @@ hp_royal_cook_court_position = {
 			child_health = 0.25
 		}
 	}
-
-	custom_employer_modifier_description = hp_royal_cook_employer_custom_effect_description
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes

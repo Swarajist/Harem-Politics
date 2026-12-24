@@ -1,0 +1,9 @@
+﻿## Harem Politics ##
+# Not a real region: one sea zone, where nothing prospers. The game makes the modifier hp_food_cost_prosperity_growth_factor from it,
+# which shows what the Royal Cook takes off the cost of the food at court (common/modifier_definition_formats/hp_definitions.txt)
+hp_food_cost = {
+	generate_prosperity_modifiers = yes
+	provinces = {
+		632
+	}
+}

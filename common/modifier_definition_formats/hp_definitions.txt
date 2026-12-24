@@ -1,0 +1,12 @@
+﻿## Harem Politics ##
+# What the Royal Cook takes off the cost of the food at court (see hp_royal_cook_court_position.txt). Only for show
+hp_food_cost_prosperity_growth_factor = {
+	prefix = MOD_GOLD_PREFIX
+	color = bad
+	decimals = 1
+	percent = yes
+}
+
+hp_food_cost_prosperity_growth = {
+	hidden = yes
+}

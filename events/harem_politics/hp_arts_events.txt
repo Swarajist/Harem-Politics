@@ -812,7 +812,7 @@ hp_arts.0004 = {
 			}
 		}
 	}
-	option = { # More time
+	option = { # More time, and hard work
 		name = hp_arts.0004.c
 		scope:hp_artist = {
 			custom_tooltip = hp_art_asks_later_tt
@@ -827,6 +827,7 @@ hp_arts.0004 = {
 				}
 			}
 			hp_art_practice_gain_effect = { AMOUNT = 25 }
+			add_stress = medium_stress_gain
 		}
 	}
 	option = { # It doesn't matter
@@ -834,10 +835,37 @@ hp_arts.0004 = {
 		scope:hp_artist = {
 			custom_tooltip = hp_art_stays_tt
 			hidden_effect = { set_variable = hp_art_content }
-			add_opinion = {
-				target = root
-				modifier = grateful_opinion
-				opinion = 20
+			# Closer to a friend, or a friend closer to a lover
+			if = {
+				limit = {
+					NOR = {
+						has_relation_friend = root
+						has_relation_best_friend = root
+					}
+				}
+				progress_towards_friend_effect = {
+					REASON = hp_friend_art_enjoys
+					CHARACTER = root
+					OPINION = 20
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_relation_soulmate = root }
+					can_set_relation_lover_trigger = { CHARACTER = root }
+				}
+				progress_towards_lover_effect = {
+					REASON = hp_lover_art_enjoys
+					CHARACTER = root
+					OPINION = 20
+				}
+			}
+			else = {
+				add_opinion = {
+					target = root
+					modifier = grateful_opinion
+					opinion = 20
+				}
 			}
 			add_stress = minor_stress_loss
 		}
