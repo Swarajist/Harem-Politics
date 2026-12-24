@@ -780,7 +780,7 @@ calyver_harem_authority_rulings_fade_effect = {
 }
 
 # Root = a ruler, in a quarrel of the harem (scope:hp_head, scope:hp_keeper). The ruler sides with $SIDE$ against $OTHER$:
-# 4 authority changes hands, to fade over three years, and each remembers it, as does whoever it was about.
+# 4 authority changes hands, less by 0.1 a month, and each remembers it, as does whoever it was about.
 calyver_harem_authority_side_effect = {
 	calyver_harem_authority_shift_effect = {
 		TO = $SIDE$

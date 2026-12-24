@@ -487,14 +487,11 @@ hp_auth_support_keeper = {
 	multiply = -1
 }
 # What their word in the harem's quarrels has left behind (var:hp_auth_rulings, for the Head above 0 and the Keeper
-# below): up to 12 either way, fading so that one ruling, 4, is gone after three years. What lasts of a quarrel is whom it
+# below): up to 12 either way, less by 0.1 a month whatever it came from. What lasts of a quarrel is whom it
 # won over (calyver_harem_authority_third_effect)
 hp_auth_rulings_cap = 12
 hp_auth_rulings_floor = -12
-hp_auth_rulings_fade = {
-	value = 4
-	divide = 36
-}
+hp_auth_rulings_fade = 0.1
 # Left to themselves, whom a quarrel goes to: evens, and 2.5 for each point the harem's backing and their standing give
 # them, from 10 to 90. Added to 50 for the Head, taken from it for the Keeper
 hp_auth_settle_edge = {
@@ -517,6 +514,18 @@ hp_auth_rulings_head = {
 }
 hp_auth_rulings_keeper = {
 	value = hp_auth_rulings_head
+	multiply = -1
+}
+# What a month takes from it, toward 0, as each side sees it (the tooltips)
+hp_auth_rulings_decay_head = {
+	value = hp_auth_rulings_fade
+	if = {
+		limit = { hp_auth_rulings_head > 0 }
+		multiply = -1
+	}
+}
+hp_auth_rulings_decay_keeper = {
+	value = hp_auth_rulings_decay_head
 	multiply = -1
 }
 
@@ -610,6 +619,11 @@ hp_auth_step_value = {
 	subtract = hp_auth_head_hold
 	min = hp_auth_step_least
 	max = hp_auth_step_most
+}
+# As the Keeper sees it (the tooltips)
+hp_auth_step_value_keeper = {
+	value = hp_auth_step_value
+	multiply = -1
 }
 # What a seat loses to the other when its holder goes, and the least a new one has from the first day
 hp_auth_vacancy_loss = 5

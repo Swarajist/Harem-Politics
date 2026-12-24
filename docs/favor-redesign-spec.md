@@ -1149,7 +1149,10 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   (`hp_harem_support_court_position`). The game takes the prestige (1 a month) and shows it at once, and only one of the two can be on. 10 for
   that side, at once and in the balance (back when it ends), opinion +10 of the one and -10 of the other. No cooldown. It ends when either
   seat empties or the Keeper changes.
-- **Rulings** (`hp_auth_rulings`): 4 moves at once, and the balance as far, gone in three years, 12 at most either way. Left to them, one side
+- **Names of the hidden offices:** the game lists every office someone holds ("Your Harem Keeper, ..."), and hiding any would take a vanilla
+  override. So they are the Household Overseer (Head), the Chamberlain and the Go-Between (Keeper). One office runs one task at a time, and only
+  tasks refresh the ruler's income at once, so they can't be merged.
+- **Rulings** (`hp_auth_rulings`): 4 moves at once, and the balance as far, less by 0.1 a month whatever it came from, 12 at most either way. Left to them, one side
   wins 3: evens, and 2.5% more for each point that backing and standing give it (10 to 90%).
 - **Whom a quarrel is about** (`scope:hp_third`; not in the Rising Star): an adult who backs neither. +25 toward the winner and -20 toward the loser,
   fading over five years, 35% to become the winner's friend and 20% the loser's rival.
@@ -1170,7 +1173,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 
 - **Tooltips:** short tables, a name and a number. The bar: who holds what, and where it is heading. The Head's and the Keeper's names (blue,
   underlined): the base, backing, standing, support and recent quarrels, which add up to where they are heading, and the portraits of their six
-  staunchest backers with their tie or how much better they like them. "X more" and "X undecided" list the others. A name shows the character; the tie or the number beside it shows both opinions and what makes them (not for the undecided). Whatever can be hovered is underlined. The numbers are for building it; later more abstract.
+  staunchest backers with their tie or how much better they like them. "X more" and "X undecided" list the others. A name shows the character; the tie or the number beside it shows both opinions and what makes them (not for the undecided). The officer's title shows their court position. Names of those whose portraits can be seen are plain. The decay of quarrels and the month's step are in weak text after the row's name. The numbers are for building it; later more abstract.
 - **As before:** 50 can't be married off, 75 takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
 - **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, plum for the favorites, and no text on it.

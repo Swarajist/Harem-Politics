@@ -2,7 +2,7 @@
 
 # Harem Politics: quarrels between the Head of the Harem and the Harem Keeper over the harem's authority
 # (calyver_harem_authority_flashpoint_check_effect). Each offers the same four answers:
-#  - side with the Head, or with the Keeper: 4 authority changes hands, to fade over three years, and each remembers it
+#  - side with the Head, or with the Keeper: 4 authority changes hands, less by 0.1 a month, and each remembers it
 #  - a compromise: nothing changes hands, at a little prestige
 #  - let them settle it: one side wins 3, more likely the stronger (nothing asked of the ruler)
 # All but the Rising Star are about someone who backs neither yet (scope:hp_third), who goes over to whoever wins
