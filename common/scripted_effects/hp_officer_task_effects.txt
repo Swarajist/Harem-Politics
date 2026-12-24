@@ -591,6 +591,12 @@ hp_head_duty_graces_work_effect = {
 					add = 1
 					hp_has_graces_trigger = no
 				}
+				# The spouses learn them before the concubines do
+				modifier = {
+					add = 100
+					hp_has_graces_trigger = no
+					is_spouse_of = scope:hp_graces_liege
+				}
 				modifier = {
 					add = 1000
 					has_variable = hp_art_next_graces

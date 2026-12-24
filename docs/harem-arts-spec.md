@@ -63,6 +63,13 @@ The circle from Reputation back to new arts can't run away: an art has one Renow
 ## 3. From Graces to Renowned
 
 - **Graces first.** Within 3 to 12 months of learning Harem Graces, a consort takes up an art, or sooner if the Head teaches her.
+- **Without Cultivate Graces** the harem teaches its own, one consort every 18 to 30 months by the teacher's diplomacy (the task: 3
+  to 10). The Head comes first, within a few months of taking the office; then the spouses, and only then the concubines. They learn
+  from the family in the harem, who need no Graces themselves; if there is none, from a consort who knows them; if nobody does, from
+  the ruler.
+- **Choosing an art.** She asks the ruler (`hp_arts.0001`) only if she is a friend or a lover with an opinion of 50 or more. Everyone
+  else makes up her own mind. If the ruler picks an art to the taste of their own education, the ruler loses stress and she starts with
+  25 practice.
 - **No exceptions.** One who arrives with an art or teaches herself has it on hold (`hp_art_held`): no modifier, favor or practice until
   she has learned Graces, and then she goes on from the step she was at. The Head of the Harem, who teaches the others, learns them
   when she takes the office.
@@ -364,7 +371,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 | Art | Court positions | Open to wives? |
 |---|---|---|
 | Music | Court Musician | Concubines only |
-| Storytelling | Warden of the Children (ours), Court Jester | Yes |
+| Storytelling | Court Chronicler (Legends of the Dead), Warden of the Children (ours) | Yes |
 | Courtly Activity | Riding, Polo: Master of Horse. Falconry, Archery: Master of Hunt, or Master of Entertainments where women don't hunt. The rest: Master of Entertainments (ours) | Yes |
 | Board Games | Court Tutor | Concubines only |
 | Needlework | Antiquarian | Concubines only |

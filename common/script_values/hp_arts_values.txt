@@ -555,6 +555,17 @@ hp_art_practice_time = {
 	}
 }
 
+# Scope: whoever teaches Harem Graces when nobody has the task. The months it takes them: 30 to 18, by their diplomacy. Cultivate
+# Graces takes 10 to 3
+hp_graces_natural_months = {
+	value = 36
+	subtract = diplomacy
+	min = 18
+	max = 30
+}
+# The chance in percent, each month, that the Head learns them, who is to teach the others
+hp_graces_head_chance = 40
+
 ### Court positions and the officers' tasks: scope = the ruler ###
 # The Master of Entertainments: how much faster those with an art for guests get to be Renowned, a quarter for each step of
 # aptitude; and the months from one lesson to the next, 12 to 4

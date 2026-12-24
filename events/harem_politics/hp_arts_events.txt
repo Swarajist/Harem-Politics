@@ -7,7 +7,7 @@
 # Taking up an art
 ##################################################
 
-### Something of Her Own: versed in the harem's ways, and close to the ruler ###
+### Something of Her Own: versed in the harem's ways, and a friend or a lover of the ruler ###
 hp_arts.0001 = {
 	type = character_event
 	title = hp_arts.0001.t
@@ -302,7 +302,9 @@ hp_arts.0001 = {
 	trigger = {
 		scope:hp_artist = {
 			hp_duty_consort_trigger = { LIEGE = root }
+			hp_has_graces_trigger = yes
 			NOT = { has_variable = hp_art_step }
+			hp_art_asks_trigger = yes
 		}
 	}
 
@@ -314,37 +316,21 @@ hp_arts.0001 = {
 	option = { # The first
 		name = hp_arts.0001.a
 		scope:hp_artist = {
-			custom_tooltip = hp_art_takes_up_1_tt
-			hidden_effect = {
-				hp_art_take_pick_effect = {
-					PICK = 1
-					PROGRESS = 0
-				}
-			}
+			hp_art_pick_option_effect = { PICK = 1 }
 		}
 	}
 	option = { # The second
 		name = hp_arts.0001.b
 		scope:hp_artist = {
-			custom_tooltip = hp_art_takes_up_2_tt
-			hidden_effect = {
-				hp_art_take_pick_effect = {
-					PICK = 2
-					PROGRESS = 0
-				}
-			}
+			hp_art_pick_option_effect = { PICK = 2 }
 		}
 	}
 	option = { # What the ruler would like
 		name = hp_arts.0001.c
 		trigger = {
-			scope:hp_artist = {
-				has_variable = hp_art_pick_3
-				hp_art_very_close_trigger = yes
-			}
+			scope:hp_artist = { has_variable = hp_art_pick_3 }
 		}
 		scope:hp_artist = {
-			custom_tooltip = hp_art_takes_up_3_tt
 			# Not everyone is made for it
 			if = {
 				limit = { hp_art_talent_pick_3 < 20 }
@@ -354,12 +340,7 @@ hp_arts.0001 = {
 					opinion = -10
 				}
 			}
-			hidden_effect = {
-				hp_art_take_pick_effect = {
-					PICK = 3
-					PROGRESS = 0
-				}
-			}
+			hp_art_pick_option_effect = { PICK = 3 }
 		}
 	}
 	option = { # Whichever they like
@@ -1769,15 +1750,15 @@ hp_arts.0601 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:hp_artist = { var:hp_art_ask ?= flag:hp_warden }
+					scope:hp_artist = { var:hp_art_ask ?= flag:chronicler }
 				}
-				desc = hp_arts.0601.hp_warden
+				desc = hp_arts.0601.chronicler
 			}
 			triggered_desc = {
 				trigger = {
-					scope:hp_artist = { var:hp_art_ask ?= flag:court_jester }
+					scope:hp_artist = { var:hp_art_ask ?= flag:hp_warden }
 				}
-				desc = hp_arts.0601.court_jester
+				desc = hp_arts.0601.hp_warden
 			}
 			triggered_desc = {
 				trigger = {

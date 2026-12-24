@@ -352,22 +352,22 @@ hp_art_music_court_musician_3_modifier = {
 	diplomacy = 8
 	attraction_opinion = 5
 }
+hp_art_storytelling_chronicler_2_modifier = {
+	icon = learning_positive
+	diplomacy = 7
+	attraction_opinion = 5
+}
+hp_art_storytelling_chronicler_3_modifier = {
+	icon = learning_positive
+	diplomacy = 8
+	attraction_opinion = 5
+}
 hp_art_storytelling_hp_warden_2_modifier = {
 	icon = learning_positive
 	diplomacy = 7
 	attraction_opinion = 5
 }
 hp_art_storytelling_hp_warden_3_modifier = {
-	icon = learning_positive
-	diplomacy = 8
-	attraction_opinion = 5
-}
-hp_art_storytelling_court_jester_2_modifier = {
-	icon = learning_positive
-	diplomacy = 7
-	attraction_opinion = 5
-}
-hp_art_storytelling_court_jester_3_modifier = {
 	icon = learning_positive
 	diplomacy = 8
 	attraction_opinion = 5

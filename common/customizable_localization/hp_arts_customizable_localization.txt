@@ -663,12 +663,12 @@ hp_art_ask_name = {
 		localization_key = hp_art_post_court_musician
 	}
 	text = {
-		trigger = { var:hp_art_ask ?= flag:hp_warden }
-		localization_key = hp_art_post_hp_warden
+		trigger = { var:hp_art_ask ?= flag:chronicler }
+		localization_key = hp_art_post_chronicler
 	}
 	text = {
-		trigger = { var:hp_art_ask ?= flag:court_jester }
-		localization_key = hp_art_post_court_jester
+		trigger = { var:hp_art_ask ?= flag:hp_warden }
+		localization_key = hp_art_post_hp_warden
 	}
 	text = {
 		trigger = { var:hp_art_ask ?= flag:master_of_horse }
@@ -729,11 +729,11 @@ hp_art_ask_skill = {
 		localization_key = hp_art_post_skill_diplomacy
 	}
 	text = {
-		trigger = { var:hp_art_ask ?= flag:hp_warden }
+		trigger = { var:hp_art_ask ?= flag:chronicler }
 		localization_key = hp_art_post_skill_diplomacy
 	}
 	text = {
-		trigger = { var:hp_art_ask ?= flag:court_jester }
+		trigger = { var:hp_art_ask ?= flag:hp_warden }
 		localization_key = hp_art_post_skill_diplomacy
 	}
 	text = {

@@ -41,6 +41,46 @@ hp_art_to_taste_trigger = {
 		}
 	}
 }
+# The same for the art they may take up: var:hp_art_pick_$PICK$ (hp_art_choose_picks_effect)
+hp_art_pick_to_taste_trigger = {
+	OR = {
+		AND = {
+			OR = {
+				var:hp_art_pick_$PICK$ ?= flag:music
+				var:hp_art_pick_$PICK$ ?= flag:storytelling
+			}
+			scope:hp_arts_liege = { has_education_diplomacy_trigger = yes }
+		}
+		AND = {
+			OR = {
+				var:hp_art_pick_$PICK$ ?= flag:activity
+				var:hp_art_pick_$PICK$ ?= flag:board_games
+			}
+			scope:hp_arts_liege = { has_education_martial_trigger = yes }
+		}
+		AND = {
+			OR = {
+				var:hp_art_pick_$PICK$ ?= flag:needlework
+				var:hp_art_pick_$PICK$ ?= flag:cooking
+			}
+			scope:hp_arts_liege = { has_education_stewardship_trigger = yes }
+		}
+		AND = {
+			OR = {
+				var:hp_art_pick_$PICK$ ?= flag:dance
+				var:hp_art_pick_$PICK$ ?= flag:perfumes
+			}
+			scope:hp_arts_liege = { has_education_intrigue_trigger = yes }
+		}
+		AND = {
+			OR = {
+				var:hp_art_pick_$PICK$ ?= flag:verse
+				var:hp_art_pick_$PICK$ ?= flag:gardens
+			}
+			scope:hp_arts_liege = { has_education_learning_trigger = yes }
+		}
+	}
+}
 # Scope: a consort with an art. It goes by their diplomacy
 hp_art_skill_is_diplomacy_trigger = {
 	OR = {
@@ -84,6 +124,21 @@ hp_has_graces_trigger = {
 		has_character_modifier = hp_harem_graces_modifier
 	}
 }
+# Scope: one of the family who lives in the harem; scope:hp_arts_liege. They grew up with its manners, and can teach them. They need no
+# Harem Graces themselves
+hp_graces_kin_teacher_trigger = {
+	is_available_adult = yes
+	is_courtier_of = scope:hp_arts_liege
+	hp_household_member_trigger = { LIEGE = scope:hp_arts_liege }
+}
+# Scope: a consort; scope:hp_arts_liege. They have yet to learn Harem Graces, and the Head doesn't wait for a turn
+hp_graces_waits_trigger = {
+	hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+	hp_has_graces_trigger = no
+	NOT = { has_trait = incapable }
+	NOT = { scope:hp_arts_liege.var:hp_task_head ?= this }
+}
+
 # Scope: a consort. Close enough to the ruler to ask what they think
 hp_art_close_trigger = {
 	OR = {
@@ -94,16 +149,18 @@ hp_art_close_trigger = {
 		}
 	}
 }
-# Scope: a consort. Close enough for the ruler to ask something of them
-hp_art_very_close_trigger = {
+# Scope: a consort; scope:hp_arts_liege. They ask the ruler which art to take up (hp_arts.0001): a friend or a lover, who thinks well
+# of them. Everyone else makes up their own mind
+hp_art_asks_trigger = {
 	OR = {
-		has_relation_lover = scope:hp_arts_liege
+		has_relation_friend = scope:hp_arts_liege
 		has_relation_best_friend = scope:hp_arts_liege
+		has_relation_lover = scope:hp_arts_liege
 		has_relation_soulmate = scope:hp_arts_liege
-		AND = {
-			has_variable = favor
-			var:favor >= beloved_consort_lower_limit
-		}
+	}
+	opinion = {
+		target = scope:hp_arts_liege
+		value >= 50
 	}
 }
 
@@ -233,12 +290,12 @@ hp_art_post_kept_trigger = {
 			has_court_position = court_musician_court_position
 		}
 		AND = {
-			var:hp_art_post ?= flag:hp_warden
-			has_court_position = hp_warden_court_position
+			var:hp_art_post ?= flag:chronicler
+			has_court_position = chronicler_court_position
 		}
 		AND = {
-			var:hp_art_post ?= flag:court_jester
-			has_court_position = court_jester_court_position
+			var:hp_art_post ?= flag:hp_warden
+			has_court_position = hp_warden_court_position
 		}
 		AND = {
 			var:hp_art_post ?= flag:master_of_horse
@@ -297,8 +354,8 @@ hp_art_in_post_trigger = {
 		AND = {
 			var:hp_art ?= flag:storytelling
 			OR = {
+				has_court_position = chronicler_court_position
 				has_court_position = hp_warden_court_position
-				has_court_position = court_jester_court_position
 			}
 		}
 		AND = {
@@ -414,13 +471,13 @@ hp_art_court_musician_free_trigger = {
 	can_employ_court_position_type = court_musician_court_position
 	NOT = { employs_court_position = court_musician_court_position }
 }
+hp_art_chronicler_free_trigger = {
+	can_employ_court_position_type = chronicler_court_position
+	NOT = { employs_court_position = chronicler_court_position }
+}
 hp_art_hp_warden_free_trigger = {
 	can_employ_court_position_type = hp_warden_court_position
 	NOT = { employs_court_position = hp_warden_court_position }
-}
-hp_art_court_jester_free_trigger = {
-	can_employ_court_position_type = court_jester_court_position
-	NOT = { employs_court_position = court_jester_court_position }
 }
 hp_art_master_of_horse_free_trigger = {
 	can_employ_court_position_type = master_of_horse_court_position
@@ -493,8 +550,8 @@ hp_art_any_post_open_trigger = {
 		AND = {
 			var:hp_art ?= flag:storytelling
 			OR = {
+				hp_art_post_open_trigger = { POST = chronicler }
 				hp_art_post_open_trigger = { POST = hp_warden }
-				hp_art_post_open_trigger = { POST = court_jester }
 			}
 		}
 		AND = {
@@ -592,12 +649,12 @@ hp_art_ask_open_trigger = {
 			hp_art_post_open_trigger = { POST = court_musician }
 		}
 		AND = {
-			var:hp_art_ask ?= flag:hp_warden
-			hp_art_post_open_trigger = { POST = hp_warden }
+			var:hp_art_ask ?= flag:chronicler
+			hp_art_post_open_trigger = { POST = chronicler }
 		}
 		AND = {
-			var:hp_art_ask ?= flag:court_jester
-			hp_art_post_open_trigger = { POST = court_jester }
+			var:hp_art_ask ?= flag:hp_warden
+			hp_art_post_open_trigger = { POST = hp_warden }
 		}
 		AND = {
 			var:hp_art_ask ?= flag:master_of_horse

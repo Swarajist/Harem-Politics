@@ -13,6 +13,9 @@
  hp_art_switches_half_1_tt: "[THIS.Char.GetFirstName] takes up #V [THIS.Char.Custom('hp_art_pick_1_name')]#! instead, and is already halfway to being Accomplished"
  hp_art_switches_half_3_tt: "[THIS.Char.GetFirstName] takes up #V [THIS.Char.Custom('hp_art_pick_3_name')]#! instead, and is already halfway to being Accomplished"
  hp_art_says_no_tt: "[THIS.Char.GetFirstName] would rather stay with [THIS.Char.Custom('hp_art_name')]"
+ hp_art_your_taste_tt: "It is something that you know well and enjoy yourself, so you can show [THIS.Char.GetHerHim] how to begin"
+ hp_graces_taught_by_tt: "[THIS.Char.GetFirstName] has learned the manners of the harem from [hp_graces_teacher.GetShortUIName]"
+ hp_graces_taught_by_you_tt: "Nobody in the harem could teach [THIS.Char.GetFirstName], so [THIS.Char.GetSheHe] has learned its manners from you"
  hp_art_held_starts_tt: "[THIS.Char.GetFirstName] can now practice #V [THIS.Char.Custom('hp_art_name')]#!"
  hp_art_after_graces_1_tt: "Once [THIS.Char.GetSheHe] has learned #V $hp_harem_graces_modifier$#!, [THIS.Char.GetFirstName] takes up #V [THIS.Char.Custom('hp_art_pick_1_name')]#!"
  hp_art_next_graces_tt: "The Head of the Harem teaches [THIS.Char.GetHerHim] $hp_harem_graces_modifier$ next"
@@ -145,8 +148,8 @@
 
  ### Posts at court ###
  hp_arts.0601.t: "A Place at Court"
- hp_arts.0601.empty: "The post of [hp_artist.Custom('hp_art_ask_name')] is free at the moment, and [hp_artist.GetFirstName] has come to ask whether [hp_artist.GetSheHe] could have it. "
- hp_arts.0601.taken: "[hp_artist.GetFirstName] would like to be your [hp_artist.Custom('hp_art_ask_name')]. "
+ hp_arts.0601.empty: "The post of [hp_artist.Custom('hp_art_ask_name')] is free at the moment, and [hp_artist.GetFirstName] has come to ask whether [hp_artist.GetSheHe] could have it."
+ hp_arts.0601.taken: "[hp_artist.GetFirstName] would like to be your [hp_artist.Custom('hp_art_ask_name')]."
  hp_arts.0601.taken_end: "\n\n[hp_holder.GetFirstName] has the post now, but [hp_holder.GetSheHe] isn't very good at it. [hp_artist.GetFirstName] has nothing against [hp_holder.GetHerHim], but [hp_artist.GetSheHe] is sure that [hp_artist.GetSheHe] would do it better."
  hp_arts.0601.a: "The post is yours."
  hp_arts.0601.a_taken: "I think so too. The post is yours."

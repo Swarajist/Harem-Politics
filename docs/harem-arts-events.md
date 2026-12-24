@@ -32,8 +32,8 @@ Options are things a ruler would really say.
 
 ## 0001. Something of Her Own
 
-*When:* 3 to 12 months after Harem Graces, if she is a friend, lover or soulmate of the ruler, or Favored or Beloved. For
-anyone else, a message only.
+*When:* 3 to 12 months after Harem Graces, if she is a friend, lover or soulmate of the ruler and has an opinion of 50 or more. Anyone
+else makes up her own mind, and there is only a message.
 
 > [consort] has learned the ways of the harem, and now she would like to take up something of her own. She has thought about it,
 > but she can't decide between two things, and she would like to know what you think.
@@ -59,8 +59,10 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 - **"I think [second art] would suit you."** The same, with the other.
 - **"Choose whichever you like best."** She takes one of the two, more often the one she is better at. The option doesn't say which; a
   banner does, once she has decided. Opinion +15.
-- **"I would like it if you tried [art to the ruler's taste]."** *Only for a lover, best friend, soulmate or Beloved.* She takes it
-  up. If her talent for it is under 20: opinion -10.
+- **"I would like it if you tried [art to the ruler's taste]."** *If neither of the two is.* She takes it up. If her talent for it is
+  under 20: opinion -10.
+
+An art to the ruler's taste, whichever option it is: the ruler loses some stress, and she starts with 25 practice.
 
 ## 0002. Lessons in Secret
 
@@ -701,7 +703,7 @@ reputation]." Title **A Reputation Lost**: "Your harem is no longer known for [r
 |---|---|
 | Court Musician | She already plays for the harem most evenings, and she would like to play for the whole court. |
 | Warden of the Children | The children already come to her for a story every night, and she would like to look after them during the day as well. |
-| Court Jester | She already has the whole harem laughing at supper, and she thinks that your guests could use some of that too. |
+| Court Chronicler | She already tells the stories of the harem better than anyone else, and she would like to write yours down before they are forgotten. |
 | Master of the Horse | She is in the stables every morning anyway, and she already knows every horse there by name. |
 | Master of the Hunt | She already goes along on every hunt that she can, and she knows the woods better than most of your hunters. |
 | Master of Entertainments | The others already come to her when they are bored, and she has more ideas for the evenings than she knows what to do with. |
