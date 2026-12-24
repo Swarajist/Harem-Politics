@@ -2,7 +2,7 @@
 # A player's harem has 100 points of authority, and all of it is always held. The Beloved and Favored consorts take a
 # small slice off the top; the Head of the Harem and the Harem Keeper have the rest between them, so that what one gains
 # the other loses. var:hp_auth_share is the Head's part of it, in percent. It drifts toward the balance that the
-# harem's backing, their standing and the ruler make, up to 2 points a month (calyver_harem_authority_effects.txt). A seat that empties
+# harem's backing, their aptitude and the ruler make, up to 2 points a month (calyver_harem_authority_effects.txt). A seat that empties
 # loses 5 at once; what is left stays with it, and the other side takes it over by 2 points a month until it has it all
 # or the seat is filled. A new Head or Keeper has at least 40 from the first day.
 #
@@ -12,7 +12,7 @@
 
 ### The favorites' slice ###
 # Each Beloved consort takes 6, each Favored 3, at most 15 in all. It is their own, whoever they back (hp_auth_backing);
-# the Head herself takes none (her favor counts in her standing).
+# the Head herself takes none (her favor counts in her aptitude).
 hp_auth_beloved_slice = 6
 hp_auth_favored_slice = 3
 hp_auth_favorites_cap = 15
@@ -196,183 +196,60 @@ hp_auth_undecided = {
 	}
 }
 
-### Standing ###
-# Four things make each side's, up to 25 apiece. A fifth of the difference between the two goes into the balance, 20 at most
-hp_auth_standing_head = {
+### Aptitude, and the household's spending ###
+# Each level of aptitude one officer has over the other (0 terrible to 4 excellent: hp_harem_head_aptitude_value,
+# hp_harem_keeper_aptitude_value) is worth 5, so 20 at most
+hp_auth_aptitude_each = 5
+hp_auth_aptitude_head = {
 	value = 0
 	if = {
 		limit = {
 			exists = var:hp_auth_head_char
 			exists = var:hp_auth_keeper_char
 		}
-		value = hp_auth_head_standing
-		subtract = hp_auth_keeper_standing
-		divide = 5
-		min = -20
-		max = 20
+		value = var:hp_auth_head_char.aptitude:hp_harem_head_court_position
+		subtract = var:hp_auth_keeper_char.aptitude:hp_harem_keeper_court_position
+		multiply = hp_auth_aptitude_each
 	}
 }
-hp_auth_standing_keeper = {
-	value = hp_auth_standing_head
+hp_auth_aptitude_keeper = {
+	value = hp_auth_aptitude_head
+	multiply = -1
+}
+# What the household spends goes through the Keeper's hands: Low 2, Medium 4, High 6, Lavish 8
+hp_auth_spending_each = 2
+hp_auth_spending_keeper = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			exists = var:hp_auth_keeper_char
+		}
+		if = {
+			limit = { calyver_harem_spending_level >= 4 }
+			value = 4
+		}
+		else_if = {
+			limit = { calyver_harem_spending_level = 3 }
+			value = 3
+		}
+		else_if = {
+			limit = { calyver_harem_spending_level = 2 }
+			value = 2
+		}
+		else_if = {
+			limit = { calyver_harem_spending_level = 1 }
+			value = 1
+		}
+		multiply = hp_auth_spending_each
+	}
+}
+hp_auth_spending_head = {
+	value = hp_auth_spending_keeper
 	multiply = -1
 }
 
-### The Head of the Harem's standing ###
-# Kin of the ruler, and not a consort: their favor and children are reckoned otherwise
-hp_auth_head_is_kin = {
-	save_temporary_scope_as = hp_auth_liege
-	value = 0
-	if = {
-		limit = {
-			exists = var:hp_auth_head_char
-			var:hp_auth_head_char = { NOT = { is_consort_of = scope:hp_auth_liege } }
-		}
-		value = 1
-	}
-}
-# Their place in the family: a mother or grandmother 25, a spouse of the overlord's family 22, the primary spouse 20, an
-# aunt or a sister 16, any other 12
-hp_auth_head_seat = {
-	save_temporary_scope_as = hp_auth_liege
-	value = 0
-	if = {
-		limit = { exists = var:hp_auth_head_char }
-		value = 12
-		if = {
-			limit = {
-				var:hp_auth_head_char = {
-					OR = {
-						is_parent_of = scope:hp_auth_liege
-						is_grandparent_of = scope:hp_auth_liege
-					}
-				}
-			}
-			value = 25
-		}
-		else_if = {
-			limit = {
-				var:hp_auth_head_char = { is_spouse_of = scope:hp_auth_liege }
-				scope:hp_auth_liege.top_liege ?= { this != scope:hp_auth_liege }
-				var:hp_auth_head_char = {
-					any_close_family_member = { this = scope:hp_auth_liege.top_liege }
-				}
-			}
-			value = 22
-		}
-		else_if = {
-			limit = {
-				scope:hp_auth_liege.primary_spouse ?= { this = scope:hp_auth_liege.var:hp_auth_head_char }
-			}
-			value = 20
-		}
-		else_if = {
-			limit = {
-				var:hp_auth_head_char = {
-					OR = {
-						is_uncle_or_aunt_of = scope:hp_auth_liege
-						is_sibling_of = scope:hp_auth_liege
-					}
-				}
-			}
-			value = 16
-		}
-	}
-}
-# A consort's favor (25 at its cap, 964); for kin, and a consort without any, the ruler's opinion of them (25 at 100, none at -100)
-hp_auth_head_favor = {
-	save_temporary_scope_as = hp_auth_liege
-	value = 0
-	if = {
-		limit = {
-			exists = var:hp_auth_head_char
-			var:hp_auth_head_char = {
-				is_consort_of = scope:hp_auth_liege
-				has_variable = favor
-			}
-		}
-		value = var:hp_auth_head_char.var:favor
-		divide = 38.5
-	}
-	else_if = {
-		limit = { exists = var:hp_auth_head_char }
-		value = "var:hp_auth_head_char.reverse_opinion(scope:hp_auth_liege)"
-		add = 100
-		divide = 8
-	}
-	min = 0
-	max = 25
-}
-# A consort's children by the ruler, 4 each and up to 16, and 9 for the mother of the heir. For kin, their years (a point
-# for every three past twenty, up to 15) and their dynasty's renown (a point a level, up to 10)
-hp_auth_head_children = {
-	save_temporary_scope_as = hp_auth_liege
-	value = 0
-	if = {
-		limit = {
-			exists = var:hp_auth_head_char
-			var:hp_auth_head_char = { is_consort_of = scope:hp_auth_liege }
-		}
-		add = {
-			value = 0
-			var:hp_auth_head_char = {
-				every_child = {
-					limit = { is_child_of = scope:hp_auth_liege }
-					add = 4
-				}
-			}
-			max = 16
-		}
-		if = {
-			limit = {
-				scope:hp_auth_liege.player_heir ?= { is_child_of = scope:hp_auth_liege.var:hp_auth_head_char }
-			}
-			add = 9
-		}
-	}
-	else_if = {
-		limit = { exists = var:hp_auth_head_char }
-		add = {
-			value = var:hp_auth_head_char.age
-			subtract = 20
-			divide = 3
-			min = 0
-			max = 15
-		}
-		if = {
-			limit = {
-				var:hp_auth_head_char = { exists = dynasty }
-			}
-			add = {
-				value = var:hp_auth_head_char.dynasty.dynasty_prestige_level
-				max = 10
-			}
-		}
-	}
-	max = 25
-}
-# Diplomacy and intrigue, 25 at 40 of them together
-hp_auth_head_person = {
-	value = 0
-	if = {
-		limit = { exists = var:hp_auth_head_char }
-		value = var:hp_auth_head_char.diplomacy
-		add = var:hp_auth_head_char.intrigue
-		multiply = 0.625
-		min = 0
-		max = 25
-	}
-}
-hp_auth_head_standing = {
-	value = 0
-	if = {
-		limit = { exists = var:hp_auth_head_char }
-		value = hp_auth_head_seat
-		add = hp_auth_head_favor
-		add = hp_auth_head_children
-		add = hp_auth_head_person
-		min = 1
-	}
-}
+### The contested seat ###
 # A primary spouse at the head of the harem holds it only while she holds that title: with another wife within reach of
 # her favor, her seat is contested
 hp_auth_seat_contest_margin = 25
@@ -382,81 +259,14 @@ hp_auth_seat_contest_floor = {
 	subtract = hp_auth_seat_contest_margin
 }
 
-### The Harem Keeper's standing ###
-# Their aptitude for the office: 5 at terrible, and 5 more for each level, up to 25
-hp_auth_keeper_office = {
-	value = 0
-	if = {
-		limit = { exists = var:hp_auth_keeper_char }
-		value = var:hp_auth_keeper_char.aptitude:hp_harem_keeper_court_position
-		multiply = 5
-		add = 5
-		max = 25
-	}
-}
-hp_auth_keeper_opinion = {
-	save_temporary_scope_as = hp_auth_liege
-	value = 0
-	if = {
-		limit = { exists = var:hp_auth_keeper_char }
-		value = "var:hp_auth_keeper_char.reverse_opinion(scope:hp_auth_liege)"
-		add = 100
-		divide = 8
-		min = 0
-		max = 25
-	}
-}
-# Years of service: from none to 25 as var:hp_auth_keeper_seasoning (0 to 40) builds up
-# (calyver_harem_authority_monthly_effect), the faster the better their aptitude: ten years at average, seven and a half
-# at excellent, fifteen at terrible
-hp_auth_keeper_service = {
-	value = 0
-	if = {
-		limit = { has_variable = hp_auth_keeper_seasoning }
-		value = var:hp_auth_keeper_seasoning
-		multiply = 0.625
-		max = 25
-	}
-}
+### The Harem Keeper's service ###
+# var:hp_auth_keeper_seasoning builds up to 40 (calyver_harem_authority_monthly_effect), the faster the better their aptitude, to which
+# it adds in turn: ten years at average, seven and a half at excellent, fifteen at terrible
 # What a month of service adds to the seasoning: a third at average aptitude, 2/9 at terrible, 4/9 at excellent
 hp_auth_keeper_seasoning_rate = {
 	value = var:hp_auth_keeper_char.aptitude:hp_harem_keeper_court_position
 	add = 4
 	divide = 18
-}
-# Household spending: None 0, Low 6, Medium 12, High 19, Lavish 25
-hp_auth_keeper_purse = {
-	value = 0
-	if = {
-		limit = { exists = var:hp_auth_keeper_char }
-		if = {
-			limit = { calyver_harem_spending_level = 1 }
-			value = 6
-		}
-		else_if = {
-			limit = { calyver_harem_spending_level = 2 }
-			value = 12
-		}
-		else_if = {
-			limit = { calyver_harem_spending_level = 3 }
-			value = 19
-		}
-		else_if = {
-			limit = { calyver_harem_spending_level >= 4 }
-			value = 25
-		}
-	}
-}
-hp_auth_keeper_standing = {
-	value = 0
-	if = {
-		limit = { exists = var:hp_auth_keeper_char }
-		value = hp_auth_keeper_office
-		add = hp_auth_keeper_opinion
-		add = hp_auth_keeper_service
-		add = hp_auth_keeper_purse
-		min = 1
-	}
 }
 
 ### The ruler's part ###
@@ -492,11 +302,12 @@ hp_auth_support_keeper = {
 hp_auth_rulings_cap = 12
 hp_auth_rulings_floor = -12
 hp_auth_rulings_fade = 0.1
-# Left to themselves, whom a quarrel goes to: evens, and 2.5 for each point the harem's backing and their standing give
+# Left to themselves, whom a quarrel goes to: evens, and 2.5 for each point the harem's backing, their aptitude and the spending give
 # them, from 10 to 90. Added to 50 for the Head, taken from it for the Keeper
 hp_auth_settle_edge = {
 	value = hp_auth_backing_head
-	add = hp_auth_standing_head
+	add = hp_auth_aptitude_head
+	add = hp_auth_spending_head
 	multiply = 2.5
 	min = -40
 	max = 40
@@ -570,7 +381,7 @@ hp_auth_keeper_hold = {
 # What their seat goes by everywhere else
 hp_auth_head_effective = { value = hp_auth_head_hold }
 hp_auth_keeper_effective = { value = hp_auth_keeper_hold }
-# Where the balance lies: half of the remainder each, and what the harem's backing, their standing and the ruler add. Neither is left with less than 5.
+# Where the balance lies: half of the remainder each, and what the harem's backing, their aptitude, the spending and the ruler add. Neither is left with less than 5.
 # One alone takes it all in time
 hp_auth_least = 5
 hp_auth_head_target = {
@@ -583,7 +394,8 @@ hp_auth_head_target = {
 		value = hp_auth_remainder
 		divide = 2
 		add = hp_auth_backing_head
-		add = hp_auth_standing_head
+		add = hp_auth_aptitude_head
+		add = hp_auth_spending_head
 		add = hp_auth_support_head
 		add = hp_auth_rulings_head
 		min = hp_auth_least

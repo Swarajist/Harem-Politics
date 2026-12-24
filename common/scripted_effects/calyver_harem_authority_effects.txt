@@ -13,7 +13,7 @@
 # what it had go to the other side; the rest stays with the seat, and wears away by the month while it is empty. Its next
 # holder takes up what is left, and never less than 40. The Head ill,
 # wounded or away keeps their seat (the window may show another at the head meanwhile). The first time both seats are
-# filled, each side holds what its standing gives it.
+# filled, each side holds what the balance gives it.
 calyver_harem_authority_sync_effect = {
 	random_court_position_holder = {
 		type = hp_harem_keeper_court_position
@@ -850,7 +850,7 @@ calyver_harem_authority_split_effect = {
 }
 
 # Root = a ruler, in a quarrel of the harem. The ruler stays out of it: one side wins 3, more likely the one with the harem
-# and the greater standing behind it (hp_auth_settle_edge)
+# and the greater aptitude behind it (hp_auth_settle_edge)
 calyver_harem_authority_settle_effect = {
 	random_list = {
 		50 = {

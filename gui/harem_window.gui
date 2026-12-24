@@ -3218,9 +3218,16 @@ types harem_types {
 			}
 			hp_harem_authority_row = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
-				tooltip = "HP_AUTH_ROW_STANDING_HEAD_TT"
-				blockoverride "row_name" { text = "HP_AUTH_ROW_STANDING" }
-				blockoverride "row_value" { text = "HP_AUTH_ROW_STANDING_HEAD" }
+				tooltipwidget = {
+					hp_harem_authority_aptitude_tooltip = {}
+				}
+				blockoverride "row_name" { text = "HP_AUTH_ROW_APTITUDE" }
+				blockoverride "row_value" { text = "HP_AUTH_ROW_APTITUDE_HEAD" }
+			}
+			hp_harem_authority_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_spending_head'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_AUTH_ROW_SPENDING" }
+				blockoverride "row_value" { text = "HP_AUTH_ROW_SPENDING_HEAD" }
 			}
 			hp_harem_authority_row = {
 				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_support_head'), '(CFixedPoint)0' )]"
@@ -3359,9 +3366,16 @@ types harem_types {
 			}
 			hp_harem_authority_row = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
-				tooltip = "HP_AUTH_ROW_STANDING_KEEPER_TT"
-				blockoverride "row_name" { text = "HP_AUTH_ROW_STANDING" }
-				blockoverride "row_value" { text = "HP_AUTH_ROW_STANDING_KEEPER" }
+				tooltipwidget = {
+					hp_harem_authority_aptitude_tooltip = {}
+				}
+				blockoverride "row_name" { text = "HP_AUTH_ROW_APTITUDE" }
+				blockoverride "row_value" { text = "HP_AUTH_ROW_APTITUDE_KEEPER" }
+			}
+			hp_harem_authority_row = {
+				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_spending_keeper'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_AUTH_ROW_SPENDING" }
+				blockoverride "row_value" { text = "HP_AUTH_ROW_SPENDING_KEEPER" }
 			}
 			hp_harem_authority_row = {
 				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_support_keeper'), '(CFixedPoint)0' )]"
@@ -3423,6 +3437,83 @@ types harem_types {
 						}
 					}
 				}
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+
+	# On Aptitude: both officers' levels, each showing what makes it, as vanilla has it
+	type hp_harem_authority_aptitude_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 20 12 }
+			margin_bottom = 18
+			spacing = 5
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				text = "HP_AUTH_APTITUDE_TITLE"
+			}
+			divider_light = {
+				layoutpolicy_horizontal = expanding
+			}
+			hp_harem_authority_row = {
+				datacontext = "[GetCourtPositionType( 'hp_harem_head_court_position' )]"
+				datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+				minimumsize = { 260 0 }
+				blockoverride "row_name" { text = "HP_AUTH_BAR_HEAD" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_APTITUDE_LEVEL"
+					using = tooltip_below
+					tooltipwidget = {
+						court_position_aptitude_breakdown_tooltip = {
+							datacontext = "[CourtPosition.GetAptitudeTooltip]"
+							blockoverride "header_text" { text = "COURT_POSITION_aptitude_description_position" }
+							blockoverride "modifier_list" { text = "[CourtPosition.GetEmployerBonuses]" }
+						}
+					}
+				}
+			}
+			hp_harem_authority_row = {
+				datacontext = "[GetCourtPositionType( 'hp_harem_keeper_court_position' )]"
+				datacontext = "[GetPlayer.GetFirstEmployedOfType( CourtPositionType.Self )]"
+				minimumsize = { 260 0 }
+				blockoverride "row_name" { text = "HP_AUTH_BAR_KEEPER" }
+				blockoverride "row_value"
+				{
+					text = "HP_AUTH_APTITUDE_LEVEL"
+					using = tooltip_below
+					tooltipwidget = {
+						court_position_aptitude_breakdown_tooltip = {
+							datacontext = "[CourtPosition.GetAptitudeTooltip]"
+							blockoverride "header_text" { text = "COURT_POSITION_aptitude_description_position" }
+							blockoverride "modifier_list" { text = "[CourtPosition.GetEmployerBonuses]" }
+						}
+					}
+				}
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				text = "HP_AUTH_APTITUDE_RULE"
 			}
 		}
 

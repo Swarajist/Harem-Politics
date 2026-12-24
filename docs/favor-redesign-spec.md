@@ -1133,15 +1133,20 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **An empty seat** loses 5 at once and keeps the rest, which the other side takes over by 2 a month until it has everything or the
   seat is filled. **A new Head or Keeper** takes up what is left, and at least 40 at once; one who replaces another directly, what they had
   less 5, and at least 40. A side that has been alone from the first has it all.
-- **Standing**, four parts of up to 25 each. Head: place in the family, favor (kin: the ruler's opinion), children by the ruler and the heir
-  (kin: age and dynasty's renown), diplomacy and intrigue. Keeper: aptitude, the ruler's opinion, years of service, household spending.
+- **Aptitude** (2026-12-24, in place of Standing): both offices have a real one, 0 to 100 in the game's five levels, and each level one officer has
+  over the other is worth 5 (20 at most). Head (`hp_harem_head_aptitude_value`): diplomacy and intrigue up to 50, place in the family,
+  favor (kin: the ruler's opinion) up to 25, 5 for the heir's parent, traits. Keeper (`hp_harem_keeper_aptitude_value`): stewardship and
+  intrigue, 10 for a eunuch or a kinswoman's place in the family, years of service up to 15, traits; no longer measured against the Head's.
+  Place in the family (`hp_officer_place_value`): mother or grandmother 25; primary spouse, a spouse of the overlord's family, sister, aunt or
+  daughter 20; any other 10. The tasks still go by authority.
+- **Household spending** gives the Keeper 2 a level: Low 2, Medium 4, High 6, Lavish 8.
 - **Backing** (`calyver_harem_authority_backing_effect`, `hp_auth_backing`): each consort, household kinsman and child backs the officer
   they like better. Someone at -50 or less toward both backs neither,
   unless only one is their rival. Weight: the ruler's mother or grandmother and a Beloved consort 3, Favored 2, other adults 1, children 0.5 and
   together a fifth of the harem at most; under ten, none. A friend, family or a rival of the other counts in full, someone who merely likes
   one better for a third, however much they do (none within 10). Each full supporter one side has more than the other is worth 2, without a
   limit. Counted monthly, when a seat changes hands, after a quarrel, and on opening the window if older than five days; never while it draws.
-- **The balance** starts even and adds backing, a fifth of the difference in standing (20 at most), support and rulings; the
+- **The balance** starts even and adds backing, aptitude, household spending, support and rulings; the
   share moves toward it by up to 2 points a month, never leaving a side less than 5.
 - **Overbearing:** from 75, each month one in ten of the adults who back neither likes that side 15 less, fading over three years.
 - **Support** (`hp_auth_support`): the buttons at the ends of the bar, lit in the side's color while on, are two court position tasks
@@ -1157,7 +1162,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   works while the game lists the real office last. One office runs one task at a time, and only
   tasks refresh the ruler's income at once, so they can't be merged.
 - **Rulings** (`hp_auth_rulings`): 4 moves at once, and the balance as far, less by 0.1 a month whatever it came from, 12 at most either way. Left to them, one side
-  wins 3: evens, and 2.5% more for each point that backing and standing give it (10 to 90%).
+  wins 3: evens, and 2.5% more for each point that backing, aptitude and spending give it (10 to 90%).
 - **Whom a quarrel is about** (`scope:hp_third`; not in the Rising Star): an adult who backs neither. +25 toward the winner and -20 toward the loser,
   fading over five years, 35% to become the winner's friend and 20% the loser's rival.
 - **Quarrels:** 5% a month, 10% if contested or the Head is away, 10 more for rivals, a fifth for friends.
@@ -1176,7 +1181,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | Palace Workshops | | |
 
 - **Tooltips:** short tables, a name and a number. The bar: who holds what, and where it is heading. The Head's and the Keeper's names (blue,
-  underlined): the base, backing, standing, support and recent quarrels, which add up to where they are heading, and the portraits of their six
+  underlined): the base, backing, aptitude, household spending, support and recent quarrels, which add up to where they are heading, and the portraits of their six
   staunchest backers with their tie or how much better they like them. "X more" and "X undecided" list the others. A name shows the character; the tie or the number beside it shows both opinions and what makes them (not for the undecided). The officer's title shows their court position. The duties are registered with the real office as well as the hidden one, so that vanilla's tooltip lists every task wherever it is shown; the window's panels pick theirs by place in that list. Names of those whose portraits can be seen are plain. The decay of quarrels and the month's step are in weak text after the row's name. The numbers are for building it; later more abstract.
 - **As before:** 50 can't be married off, 75 takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.

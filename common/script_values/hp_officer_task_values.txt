@@ -282,49 +282,47 @@ hp_harem_keeper_revoke_cost_value = {
 	}
 }
 
-# Root = a character with a liege: how good a Harem Keeper they are, or would be. The office's aptitude.
-# Stewardship and intrigue, each at its fullest only at 40; a eunuch 10 (and not the eunuch tradition's 30 as well); and
-# their diplomacy and intrigue against the Head of the Harem's, who will try them at every turn (so the aptitude moves
-# with who heads the harem)
-hp_harem_keeper_aptitude_value = {
-	value = 0
-	add = {
-		value = stewardship
-		multiply = 1.25
-		max = 50
-		desc = court_position_skill_stewardship
-	}
-	add = {
-		value = intrigue
-		multiply = 1.25
-		max = 50
-		desc = court_position_skill_intrigue
-	}
-	if = {
-		limit = { is_eunuch_trigger = yes }
-		add = {
-			value = 10
-			desc = court_position_eunuch_trait
-		}
-	}
+### The officers' aptitude ###
+# How good a Head of the Harem or a Harem Keeper someone is, or would be, from 0 to 100, in the game's five levels. Each level one
+# has over the other is worth authority (hp_auth_aptitude_head). Root = a character with a liege
+
+# Their place in the family: a mother or grandmother 25; the primary spouse, a spouse of the overlord's family, a sister, an aunt or
+# a daughter 20; any other 10
+hp_officer_place_value = {
+	save_temporary_scope_as = hp_officer_self
+	value = 10
 	if = {
 		limit = {
-			liege ?= {
-				exists = var:hp_auth_head_char
-				var:hp_auth_head_char = { is_alive = yes }
+			liege ?= { save_temporary_scope_as = hp_officer_liege }
+			OR = {
+				is_parent_of = scope:hp_officer_liege
+				is_grandparent_of = scope:hp_officer_liege
 			}
-			NOT = { liege.var:hp_auth_head_char = this }
 		}
-		add = {
-			value = diplomacy
-			add = intrigue
-			subtract = liege.var:hp_auth_head_char.diplomacy
-			subtract = liege.var:hp_auth_head_char.intrigue
-			min = -20
-			max = 20
-			desc = hp_harem_keeper_aptitude_against_head
-		}
+		add = 15
 	}
+	else_if = {
+		limit = {
+			liege ?= { save_temporary_scope_as = hp_officer_liege }
+			OR = {
+				scope:hp_officer_liege.primary_spouse ?= { this = scope:hp_officer_self }
+				is_sibling_of = scope:hp_officer_liege
+				is_uncle_or_aunt_of = scope:hp_officer_liege
+				is_child_of = scope:hp_officer_liege
+				AND = {
+					is_spouse_of = scope:hp_officer_liege
+					scope:hp_officer_liege.top_liege ?= { this != scope:hp_officer_liege }
+					any_close_family_member = { this = scope:hp_officer_liege.top_liege }
+				}
+			}
+		}
+		add = 10
+	}
+}
+
+# The traits that suit either office
+hp_officer_traits_value = {
+	value = 0
 	if = { # Slightly changed
 		limit = {
 			has_trait = diligent
@@ -415,6 +413,121 @@ hp_harem_keeper_aptitude_value = {
 			desc = court_position_lazy_trait
 		}
 	}
+	if = {
+		limit = { has_trait = infirm }
+		add = {
+			value = -50
+			desc = court_position_infirm_trait
+		}
+	}
+}
+
+# The Head of the Harem: diplomacy and intrigue, 50 at 40 of them together; their place in the family; a consort's favor (25 at its cap,
+# 964) or the ruler's opinion of kin (25 at 100, none at -100); 5 for a parent of the heir; and their traits
+hp_harem_head_aptitude_value = {
+	value = 0
+	add = {
+		value = diplomacy
+		add = intrigue
+		multiply = 1.25
+		min = 0
+		max = 50
+		desc = hp_officer_aptitude_skills
+	}
+	add = {
+		value = hp_officer_place_value
+		desc = hp_officer_aptitude_place
+	}
+	if = {
+		limit = {
+			liege ?= { save_temporary_scope_as = hp_officer_liege }
+			is_consort_of = scope:hp_officer_liege
+			has_variable = favor
+		}
+		add = {
+			value = var:favor
+			divide = 38.5
+			min = 0
+			max = 25
+			desc = hp_officer_aptitude_favor
+		}
+	}
+	else_if = {
+		limit = {
+			liege ?= { save_temporary_scope_as = hp_officer_liege }
+		}
+		add = {
+			value = "reverse_opinion(scope:hp_officer_liege)"
+			add = 100
+			divide = 8
+			min = 0
+			max = 25
+			desc = hp_officer_aptitude_opinion
+		}
+	}
+	if = {
+		limit = {
+			liege.player_heir ?= { save_temporary_scope_as = hp_officer_heir }
+			is_parent_of = scope:hp_officer_heir
+		}
+		add = {
+			value = 5
+			desc = hp_officer_aptitude_heir
+		}
+	}
+	add = hp_officer_traits_value
+	min = 0
+}
+
+# The Harem Keeper: stewardship and intrigue, each at its fullest only at 40; a eunuch 10 (and not the eunuch tradition's 30 as well),
+# or a kinswoman's place in the family; years of service, 15 at most (var:hp_auth_keeper_seasoning, 0 to 40); and their traits
+hp_harem_keeper_aptitude_value = {
+	value = 0
+	add = {
+		value = stewardship
+		multiply = 1.25
+		max = 50
+		desc = court_position_skill_stewardship
+	}
+	add = {
+		value = intrigue
+		multiply = 1.25
+		max = 50
+		desc = court_position_skill_intrigue
+	}
+	if = {
+		limit = {
+			liege ?= { save_temporary_scope_as = hp_officer_liege }
+			is_close_or_extended_family_of = scope:hp_officer_liege
+		}
+		add = {
+			value = hp_officer_place_value
+			desc = hp_officer_aptitude_place
+		}
+	}
+	else_if = {
+		limit = { is_eunuch_trigger = yes }
+		add = {
+			value = 10
+			desc = court_position_eunuch_trait
+		}
+	}
+	if = {
+		limit = {
+			liege ?= {
+				has_variable = hp_auth_keeper_seasoning
+				exists = var:hp_auth_keeper_char
+			}
+			liege.var:hp_auth_keeper_char = this
+		}
+		add = {
+			value = liege.var:hp_auth_keeper_seasoning
+			multiply = 0.375
+			max = 15
+			desc = hp_officer_aptitude_service
+		}
+	}
+	add = hp_officer_traits_value
 	# Vanilla
 	if = {
 		limit = {
@@ -423,15 +536,6 @@ hp_harem_keeper_aptitude_value = {
 		multiply = {
 			value = 0
 			desc = court_position_incapable_trait
-		}
-	}
-	if = {
-		limit = {
-			has_trait = infirm
-		}
-		add = {
-			value = -50
-			desc = court_position_infirm_trait
 		}
 	}
 

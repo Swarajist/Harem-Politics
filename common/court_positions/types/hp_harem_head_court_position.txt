@@ -35,19 +35,10 @@ hp_harem_head_court_position = {
 	aptitude_level_breakpoints = { 20 40 60 80 }
 
 	# How good is this character in this position? root scope is the holder of the court position
-	# Their authority in the harem, from 0 to 100, as in their second office (hp_harem_duties_court_positions.txt)
+	# The terms are in hp_officer_task_values.txt. Their tasks go by their authority instead (hp_harem_duties_court_positions.txt)
 	aptitude = {
 		value = 0
-		add = {
-			value = 50
-			if = {
-				limit = {
-					liege ?= { has_variable = hp_head_task_authority }
-				}
-				value = liege.var:hp_head_task_authority
-			}
-			desc = hp_duties_aptitude_authority
-		}
+		add = hp_harem_head_aptitude_value
 	}
 
 	# Is this an available position for this court? (root is court owner)
@@ -88,8 +79,6 @@ hp_harem_head_court_position = {
 	}
 
 	custom_employer_modifier_description = hp_harem_head_employer_desc
-
-	is_powerful_agent = yes
 
 	# A new holder goes on with the last one's task
 	on_court_position_received = {
