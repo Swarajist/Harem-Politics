@@ -1140,19 +1140,32 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   Place in the family (`hp_officer_place_value`, shown by name, as Mother or Primary Spouse): mother or grandmother 25; primary spouse, a spouse of the overlord's family, sister, aunt or
   daughter 20; any other 10. The tasks still go by authority.
 - **Household spending** gives the Keeper 2 a level: Low 2, Medium 4, High 6, Lavish 8.
-- **Backing** (`calyver_harem_authority_backing_effect`, `hp_auth_backing`): each consort, household kinsman and child backs the officer
-  they like better. Someone at -50 or less toward both backs neither,
-  unless only one is their rival. Weight: the ruler's mother or grandmother and a Beloved consort 3, Favored 2, other adults 1, children 0.5 and
-  together a fifth of the harem at most; under ten, none. A friend, family or a rival of the other counts in full, someone who merely likes
-  one better for a third, however much they do (none within 10). Each full supporter one side has more than the other is worth 2, without a
-  limit. Counted monthly, when a seat changes hands, after a quarrel, and on opening the window if older than five days; never while it draws.
+- **Backing** (`calyver_harem_authority_backing_effect`, `hp_auth_backing`), as votes since 2026-12-24: everyone with a vote gives a fixed amount of
+  authority, all of it, to one side or to neither. Beloved 6, Favorite 4, Neutral 2, Unfavored 0.5, Forgotten none; each grown relative in the
+  household 2, the ruler's mother too. No children. No limit on the sum. For each voter the Head and the Keeper each come to a total, and whoever
+  leads by more than 10 has the vote:
+
+  | | Head | Keeper |
+  |---|---|---|
+  | The voter's opinion of them | 1 a point | 1 a point |
+  | Close family, extended family | 25, 15 | 25, 15 |
+  | Already backs them (the same person, not the seat) | 10 | 10 |
+  | The ruler supports them | the voter's opinion of the ruler x 0.15, from -15 to 15 | the same |
+  | A Beloved consort wants the Head's place | -30 | |
+  | A Favorite does | -10 | |
+
+  Wanting the Head's place: twice as much if ambitious, half as much again if arrogant, not at all if content or humble (`hp_auth_member_rivalry_temper`), nor
+  for a friend, lover or relative of the Head; half against a Head who is kin. Friends and rivals otherwise count through opinion alone. Counted monthly,
+  when a seat changes hands, after a quarrel, when the ruler's support starts or ends, and on opening the window if older than five days;
+  never while it draws. Simulated over ten years with the likes and characters of two real harems: small and medium harems stay even, one with many
+  Beloved and Favorites leans to the Keeper.
 - **The balance** starts even and adds backing, aptitude, household spending, support and rulings; the
   share moves toward it by up to 2 points a month, never leaving a side less than 5.
 - **Overbearing:** from 75, each month one in ten of the adults who back neither likes that side 15 less, fading over three years.
 - **Support** (`hp_auth_support`): the buttons at the ends of the bar, lit in the side's color while on, are two court position tasks
   (`hp_harem_support_head_task`, `hp_harem_support_keeper_task`) of a third hidden office the Keeper holds while both seats are filled
-  (`hp_harem_support_court_position`). The game takes the prestige (1 a month) and shows it at once, and only one of the two can be on. 10 for
-  that side, at once and in the balance (back when it ends), opinion +10 of the one and -10 of the other. No cooldown. It ends when either
+  (`hp_harem_support_court_position`). The game takes the prestige (1 a month) and shows it at once, and only one of the two can be on. 5 for
+  that side, at once and in the balance (back when it ends), the votes lean by each voter's opinion of the ruler (above), opinion +10 of the one and -10 of the other. No cooldown. It ends when either
   seat empties; a new Keeper goes on with it.
 - **When an office changes hands** the game goes on with its last task by itself. All the officers' tasks follow: what the mod notes of them is kept
   for 40 days, and each task makes its own note good every month (`hp_duty_keep_effect` and its like). The window lights buttons by the game's
@@ -1182,7 +1195,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 
 - **Tooltips:** short tables, a name and a number. The bar: who holds what, and where it is heading. The Head's and the Keeper's names (blue,
   underlined): the base, backing, aptitude, household spending, support and recent quarrels, which add up to where they are heading, and the portraits of their six
-  staunchest backers with their tie or how much better they like them. "X more" and "X undecided" list the others. A name shows the character; the tie or the number beside it shows both opinions and what makes them (not for the undecided). The officer's title shows their court position. The duties are registered with the real office as well as the hidden one, so that vanilla's tooltip lists every task wherever it is shown; the window's panels pick theirs by place in that list. Names of those whose portraits can be seen are plain. The decay of quarrels and the month's step are in weak text after the row's name. The numbers are for building it; later more abstract.
+  biggest backers with what each gives. "X more" and "X undecided" list the others. A name shows the character; the number shows what the Head and the Keeper each come to with them, row by row, and the opinion there what makes it (for the undecided too, whose number is what they would give). The officer's title shows their court position. The duties are registered with the real office as well as the hidden one, so that vanilla's tooltip lists every task wherever it is shown; the window's panels pick theirs by place in that list. Names of those whose portraits can be seen are plain. The decay of quarrels and the month's step are in weak text after the row's name. The numbers are for building it; later more abstract.
 - **As before:** 50 can't be married off, 75 takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
 - **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, and no text on it.

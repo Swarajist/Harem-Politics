@@ -9,59 +9,21 @@ calyver_harem_authority_active_trigger = {
 	can_have_four_consorts_trigger = no
 }
 
-# this = one of the harem, scope:hp_auth_liege, scope:hp_auth_head_now and scope:hp_auth_keeper_now = the ruler, the Head and the
-# Keeper. They like one of the two better by more than 10. Someone who hates both, at -50 or less, backs neither, unless
-# only one of them is their rival.
+# this = one of the harem, once var:hp_auth_score is counted (hp_auth_member_score): one of the two leads by enough to have their vote
 calyver_harem_authority_takes_side_trigger = {
 	OR = {
-		hp_auth_member_gap > hp_auth_member_gap_least
-		hp_auth_member_gap < hp_auth_member_gap_least_negative
-	}
-	trigger_if = {
-		limit = {
-			opinion = {
-				target = scope:hp_auth_head_now
-				value <= -50
-			}
-			opinion = {
-				target = scope:hp_auth_keeper_now
-				value <= -50
-			}
-		}
-		OR = {
-			AND = {
-				hp_auth_rival_of_trigger = { WHOM = scope:hp_auth_head_now }
-				NOT = { hp_auth_rival_of_trigger = { WHOM = scope:hp_auth_keeper_now } }
-			}
-			AND = {
-				hp_auth_rival_of_trigger = { WHOM = scope:hp_auth_keeper_now }
-				NOT = { hp_auth_rival_of_trigger = { WHOM = scope:hp_auth_head_now } }
-			}
-		}
+		var:hp_auth_score > hp_auth_member_lead_least
+		var:hp_auth_score < hp_auth_member_lead_least_negative
 	}
 }
-# The same, of someone who takes a side: they have a tie to whom they back (a friend or family), or are the other's rival
-calyver_harem_authority_tied_trigger = {
-	trigger_if = {
-		limit = { hp_auth_member_gap > 0 }
-		OR = {
-			hp_auth_friend_of_trigger = { WHOM = scope:hp_auth_head_now }
-			is_close_or_extended_family_of = scope:hp_auth_head_now
-			hp_auth_rival_of_trigger = { WHOM = scope:hp_auth_keeper_now }
-		}
-	}
-	trigger_else = {
-		OR = {
-			hp_auth_friend_of_trigger = { WHOM = scope:hp_auth_keeper_now }
-			is_close_or_extended_family_of = scope:hp_auth_keeper_now
-			hp_auth_rival_of_trigger = { WHOM = scope:hp_auth_head_now }
-		}
-	}
-}
-hp_auth_rival_of_trigger = {
-	OR = {
-		has_relation_rival = $WHOM$
-		has_relation_nemesis = $WHOM$
+# this = one of the harem: saves the ruler, the Head and the Keeper as the votes' values want them
+hp_auth_seats_known_trigger = {
+	court_owner ?= {
+		save_temporary_scope_as = hp_auth_liege
+		exists = var:hp_auth_head_char
+		exists = var:hp_auth_keeper_char
+		var:hp_auth_head_char = { save_temporary_scope_as = hp_auth_head_now }
+		var:hp_auth_keeper_char = { save_temporary_scope_as = hp_auth_keeper_now }
 	}
 }
 hp_auth_friend_of_trigger = {
@@ -73,28 +35,15 @@ hp_auth_friend_of_trigger = {
 	}
 }
 
-# this = one of the harem, scope:hp_auth_liege = the ruler. Whoever has a word in it: the consorts, and the kin and children of
-# the household, but for the Head and the Keeper themselves, and children under ten
+# this = one of the harem, scope:hp_auth_liege = the ruler. Whoever has a vote: the consorts who aren't forgotten and the grown kin of
+# the household, but for the Head and the Keeper themselves
 calyver_harem_authority_has_word_trigger = {
 	is_alive = yes
-	age >= 10
+	is_adult = yes
 	is_imprisoned = no
 	this != scope:hp_auth_head_now
 	this != scope:hp_auth_keeper_now
-}
-
-# this = one of the harem (custom localization, in the tooltip on the bar): why they back the $SIDE$ (head or keeper)
-hp_auth_backs_friend_trigger = {
-	court_owner ?= { exists = var:hp_auth_$SIDE$_char }
-	hp_auth_friend_of_trigger = { WHOM = court_owner.var:hp_auth_$SIDE$_char }
-}
-hp_auth_backs_kin_trigger = {
-	court_owner ?= { exists = var:hp_auth_$SIDE$_char }
-	is_close_or_extended_family_of = court_owner.var:hp_auth_$SIDE$_char
-}
-hp_auth_backs_rival_trigger = {
-	court_owner ?= { exists = var:hp_auth_$OTHER$_char }
-	hp_auth_rival_of_trigger = { WHOM = court_owner.var:hp_auth_$OTHER$_char }
+	hp_auth_member_points > 0
 }
 
 # Root = the ruler. The Head of the Harem holds her place as primary spouse, and another consort's favor is within reach

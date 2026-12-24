@@ -3194,7 +3194,7 @@ types harem_types {
 			}
 			hp_harem_authority_row = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
-				tooltip = "HP_AUTH_ROW_BACKING_HEAD_TT"
+				tooltip = "HP_AUTH_ROW_BACKING_TT"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKING" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_BACKING_HEAD" }
 			}
@@ -3257,16 +3257,7 @@ types harem_types {
 					hp_harem_authority_names = {
 						blockoverride "names_title" { text = "HP_AUTH_HEAD_MORE_TITLE" }
 						blockoverride "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_rest_head')]" }
-						blockoverride "names_tie"
-						{
-							visible = "[Character.MakeScope.Var('hp_auth_tied').IsSet]"
-							text = "HP_AUTH_TIE_HEAD"
-						}
-						blockoverride "names_gap"
-						{
-							visible = "[Not( Character.MakeScope.Var('hp_auth_tied').IsSet )]"
-							text = "HP_AUTH_GAP"
-						}
+						blockoverride "names_gives" { text = "HP_AUTH_GIVES" }
 					}
 				}
 			}
@@ -3342,7 +3333,7 @@ types harem_types {
 			}
 			hp_harem_authority_row = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
-				tooltip = "HP_AUTH_ROW_BACKING_KEEPER_TT"
+				tooltip = "HP_AUTH_ROW_BACKING_TT"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKING" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_BACKING_KEEPER" }
 			}
@@ -3397,7 +3388,6 @@ types harem_types {
 			hp_harem_authority_backers = {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
 				blockoverride "side_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_side_keeper')]" }
-				blockoverride "side_tie" { text = "HP_AUTH_TIE_KEEPER" }
 			}
 			text_single = {
 				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_backers_keeper_more'), '(CFixedPoint)0' )]"
@@ -3407,16 +3397,7 @@ types harem_types {
 					hp_harem_authority_names = {
 						blockoverride "names_title" { text = "HP_AUTH_KEEPER_MORE_TITLE" }
 						blockoverride "names_list" { datamodel = "[GetPlayer.MakeScope.GetList('hp_auth_rest_keeper')]" }
-						blockoverride "names_tie"
-						{
-							visible = "[Character.MakeScope.Var('hp_auth_tied').IsSet]"
-							text = "HP_AUTH_TIE_KEEPER"
-						}
-						blockoverride "names_gap"
-						{
-							visible = "[Not( Character.MakeScope.Var('hp_auth_tied').IsSet )]"
-							text = "HP_AUTH_GAP"
-						}
+						blockoverride "names_gives" { text = "HP_AUTH_GIVES" }
 					}
 				}
 			}
@@ -3519,7 +3500,7 @@ types harem_types {
 		blockoverride "empty_position_tooltip_visibility" {}
 	}
 
-	# The six staunchest of a side, three to a row: their tie, or how much better they like them
+	# The six who give a side the most, three to a row, and what each gives
 	type hp_harem_authority_backers = hbox {
 		layoutpolicy_horizontal = expanding
 
@@ -3551,7 +3532,6 @@ types harem_types {
 					}
 
 					text_single = {
-						visible = "[Character.MakeScope.Var('hp_auth_tied').IsSet]"
 						parentanchor = top|hcenter
 						position = { 0 115 }
 						max_width = 98
@@ -3561,21 +3541,7 @@ types harem_types {
 						tooltipwidget = {
 							hp_harem_authority_why = {}
 						}
-						block "side_tie" { text = "HP_AUTH_TIE_HEAD" }
-					}
-
-					text_single = {
-						visible = "[Not( Character.MakeScope.Var('hp_auth_tied').IsSet )]"
-						parentanchor = top|hcenter
-						position = { 0 115 }
-						max_width = 98
-						align = center|nobaseline
-						using = Font_Size_Small
-						using = tooltip_below
-						tooltipwidget = {
-							hp_harem_authority_why = {}
-						}
-						text = "HP_AUTH_GAP"
+						text = "HP_AUTH_GIVES"
 					}
 				}
 			}
@@ -3583,8 +3549,8 @@ types harem_types {
 		expand = {}
 	}
 
-	# A plain list of names, two to a row: who back neither (or, overridden, a side's others). A name shows the character, a tie
-	# or a number why they back the side
+	# A plain list of names, two to a row: who back neither (or, overridden, a side's others). A name shows the
+	# character, the number (what they give, or would) how each of the two stands with them
 	type hp_harem_authority_names = widget {
 		alwaystransparent = no
 		using = GeneralTooltipSetup
@@ -3638,18 +3604,7 @@ types harem_types {
 							tooltipwidget = {
 								hp_harem_authority_why = {}
 							}
-							block "names_tie" { visible = no }
-						}
-						text_single = {
-							parentanchor = left|vcenter
-							position = { 126 0 }
-							max_width = 80
-							align = nobaseline
-							using = tooltip_below
-							tooltipwidget = {
-								hp_harem_authority_why = {}
-							}
-							block "names_gap" { visible = no }
+							block "names_gives" { text = "HP_AUTH_WOULD_GIVE" }
 						}
 					}
 				}
@@ -3664,7 +3619,7 @@ types harem_types {
 		}
 	}
 
-	# Why: what they think of the Head and of the Keeper, and what makes it, side by side
+	# Why they vote as they do: what the Head and the Keeper each come to with them, side by side
 	type hp_harem_authority_why = widget {
 		alwaystransparent = no
 		using = GeneralTooltipSetup
@@ -3676,55 +3631,158 @@ types harem_types {
 			using = DefaultTooltipBackgroundNoLockedFrame
 		}
 
-		hbox = {
+		vbox = {
 			set_parent_size_to_minimum = yes
 			margin = { 20 12 }
 			margin_bottom = 18
-			spacing = 30
+			spacing = 8
 
-			vbox = {
-				layoutpolicy_vertical = expanding
-				minimumsize = { 220 0 }
-				spacing = 4
+			hbox = {
+				spacing = 30
 
-				text_single = {
-					layoutpolicy_horizontal = expanding
-					align = left|nobaseline
-					text = "HP_AUTH_WHY_HEAD"
+				vbox = {
+					layoutpolicy_vertical = expanding
+					minimumsize = { 230 0 }
+					spacing = 4
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						align = left|nobaseline
+						text = "HP_AUTH_WHY_HEAD"
+					}
+					divider_light = {
+						layoutpolicy_horizontal = expanding
+					}
+					hp_harem_authority_row = {
+						blockoverride "row_name" { text = "HP_AUTH_WHY_OPINION" }
+						blockoverride "row_value"
+						{
+							text = "HP_AUTH_WHY_OPINION_HEAD"
+							using = tooltip_below
+							tooltipwidget = {
+								hp_harem_authority_opinion = {
+									blockoverride "opinion_text" { text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_head_char').GetCharacter )]" }
+								}
+							}
+						}
+					}
+					hp_harem_authority_row = {
+						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_family_head'), '(CFixedPoint)0' )]"
+						blockoverride "row_name" { text = "HP_AUTH_WHY_FAMILY" }
+						blockoverride "row_value" { text = "HP_AUTH_WHY_FAMILY_HEAD" }
+					}
+					hp_harem_authority_row = {
+						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_rivalry'), '(CFixedPoint)0' )]"
+						blockoverride "row_name" { text = "HP_AUTH_WHY_RIVALRY" }
+						blockoverride "row_value" { text = "HP_AUTH_WHY_RIVALRY_VALUE" }
+					}
+					hp_harem_authority_row = {
+						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_pull_head'), '(CFixedPoint)0' )]"
+						blockoverride "row_name" { text = "HP_AUTH_ROW_SUPPORT" }
+						blockoverride "row_value" { text = "HP_AUTH_WHY_PULL_HEAD" }
+					}
+					hp_harem_authority_row = {
+						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_habit_head'), '(CFixedPoint)0' )]"
+						blockoverride "row_name" { text = "HP_AUTH_WHY_HABIT" }
+						blockoverride "row_value" { text = "HP_AUTH_WHY_HABIT_HEAD" }
+					}
+					expand = {}
+					divider_light = {
+						layoutpolicy_horizontal = expanding
+					}
+					hp_harem_authority_row = {
+						blockoverride "row_name" { text = "HP_AUTH_WHY_TOTAL" }
+						blockoverride "row_value" { text = "HP_AUTH_WHY_TOTAL_HEAD" }
+					}
 				}
-				divider_light = {
-					layoutpolicy_horizontal = expanding
+				vbox = {
+					layoutpolicy_vertical = expanding
+					minimumsize = { 230 0 }
+					spacing = 4
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						align = left|nobaseline
+						text = "HP_AUTH_WHY_KEEPER"
+					}
+					divider_light = {
+						layoutpolicy_horizontal = expanding
+					}
+					hp_harem_authority_row = {
+						blockoverride "row_name" { text = "HP_AUTH_WHY_OPINION" }
+						blockoverride "row_value"
+						{
+							text = "HP_AUTH_WHY_OPINION_KEEPER"
+							using = tooltip_below
+							tooltipwidget = {
+								hp_harem_authority_opinion = {
+									blockoverride "opinion_text" { text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_keeper_char').GetCharacter )]" }
+								}
+							}
+						}
+					}
+					hp_harem_authority_row = {
+						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_family_keeper'), '(CFixedPoint)0' )]"
+						blockoverride "row_name" { text = "HP_AUTH_WHY_FAMILY" }
+						blockoverride "row_value" { text = "HP_AUTH_WHY_FAMILY_KEEPER" }
+					}
+					hp_harem_authority_row = {
+						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_pull_keeper'), '(CFixedPoint)0' )]"
+						blockoverride "row_name" { text = "HP_AUTH_ROW_SUPPORT" }
+						blockoverride "row_value" { text = "HP_AUTH_WHY_PULL_KEEPER" }
+					}
+					hp_harem_authority_row = {
+						visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_habit_keeper'), '(CFixedPoint)0' )]"
+						blockoverride "row_name" { text = "HP_AUTH_WHY_HABIT" }
+						blockoverride "row_value" { text = "HP_AUTH_WHY_HABIT_KEEPER" }
+					}
+					expand = {}
+					divider_light = {
+						layoutpolicy_horizontal = expanding
+					}
+					hp_harem_authority_row = {
+						blockoverride "row_name" { text = "HP_AUTH_WHY_TOTAL" }
+						blockoverride "row_value" { text = "HP_AUTH_WHY_TOTAL_KEEPER" }
+					}
 				}
-				text_multi = {
-					layoutpolicy_horizontal = expanding
-					autoresize = yes
-					max_width = 280
-					align = left
-					text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_head_char').GetCharacter )]"
-				}
-				expand = {}
 			}
-			vbox = {
-				layoutpolicy_vertical = expanding
-				minimumsize = { 220 0 }
-				spacing = 4
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				text = "HP_AUTH_WHY_RULE"
+			}
+		}
 
-				text_single = {
-					layoutpolicy_horizontal = expanding
-					align = left|nobaseline
-					text = "HP_AUTH_WHY_KEEPER"
-				}
-				divider_light = {
-					layoutpolicy_horizontal = expanding
-				}
-				text_multi = {
-					layoutpolicy_horizontal = expanding
-					autoresize = yes
-					max_width = 280
-					align = left
-					text = "[Character.GetOpinionBreakdownText( GetPlayer.MakeScope.Var('hp_auth_keeper_char').GetCharacter )]"
-				}
-				expand = {}
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+
+	# What makes their opinion of one of the two
+	type hp_harem_authority_opinion = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 20 12 }
+			margin_bottom = 18
+
+			text_multi = {
+				autoresize = yes
+				max_width = 320
+				align = left
+				block "opinion_text" {}
 			}
 		}
 
