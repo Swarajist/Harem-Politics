@@ -68,7 +68,7 @@ Upkeep and spending (unchanged):
 
 | Kind | Gold paid | Favor produced | Examples |
 |---|---|---|---|
-| **Efficiency** (positive reduction) | Lower | Unchanged | Harem Keeper aptitude (up to −20%), perks, buildings |
+| **Efficiency** (positive reduction) | Lower | Unchanged | perks, buildings (no longer the Harem Keeper's aptitude, 2026-12-24) |
 | **Cuts** (negative reduction) | Lower | Lower, by the same share | Austerity, debt forcing cuts, regency |
 | **Waste** | Higher | Unchanged | Incompetent Keeper (today's ×1.2), corruption |
 
@@ -1126,13 +1126,13 @@ hp_harem_duty_tooltip (gui/harem_window.gui) shows it, so that the game's own li
 
 Replaces the drift of two separate holds, and with it all authority that no one held.
 
-- **One number:** `hp_auth_share`, the Head's part of the 100 points; the Keeper has the rest. One
-  gains what the other loses. 
-- **Favorites** have no slice of their own any more (2026-12-24): someone could back the Head and hold 6 besides. What they weigh is their word in the
-  backing.
-- **An empty seat** loses 5 at once and keeps the rest, which the other side takes over by 2 a month until it has everything or the
-  seat is filled. **A new Head or Keeper** takes up what is left, and at least 40 at once; one who replaces another directly, what they had
-  less 5, and at least 40. A side that has been alone from the first has it all.
+- **100 points, at once** (2026-12-24, no monthly drift any more; simulated, it made no difference to where authority ends up): the votes hold part of
+  them (`hp_auth_votes_head`, `hp_auth_votes_keeper`), those of the undecided for no one (`hp_auth_unclaimed`), and the Head and the Keeper have the
+  rest, half each but for aptitude, household spending, support and quarrels (`hp_auth_head_lead`, neither below 5 of it). All votes together hold 60 at most;
+  in a harem with more, each counts for less (`hp_auth_votes_scale`). Kept in `hp_auth_head_has` and `hp_auth_keeper_has`
+  (`calyver_harem_authority_weigh_effect`), weighed again whenever something in it changes.
+- **An empty seat** loses 5 at once and then 2 a month to the other side, until it has nothing or is filled. **A new Head or Keeper** has at once what the
+  balance gives them. A side that has been alone from the first has it all.
 - **Aptitude** (2026-12-24, in place of Standing): both offices have a real one, 0 to 100 in the game's five levels, and each level one officer has
   over the other is worth 5 (20 at most). Head (`hp_harem_head_aptitude_value`): diplomacy and intrigue up to 50, place in the family,
   favor (kin: the ruler's opinion) up to 25, 5 for the heir's parent, traits. Keeper (`hp_harem_keeper_aptitude_value`): stewardship and
@@ -1141,14 +1141,15 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   daughter 20; any other 10. The tasks still go by authority.
 - **Household spending** gives the Keeper 2 a level: Low 2, Medium 4, High 6, Lavish 8.
 - **Backing** (`calyver_harem_authority_backing_effect`, `hp_auth_backing`), as votes since 2026-12-24: everyone with a vote gives a fixed amount of
-  authority, all of it, to one side or to neither. Beloved 6, Favorite 4, Neutral 2, Unfavored 0.5, Forgotten none; each grown relative in the
-  household 2, the ruler's mother too. No children. No limit on the sum. For each voter the Head and the Keeper each come to a total, and whoever
+  authority, all of it, to one side or to neither. Beloved 6, Favorite 4, Neutral 2, Unfavored 1, Forgotten none; each grown relative in the
+  household 2, the ruler's mother too. No children. For each voter the Head and the Keeper each come to a total, and whoever
   leads by more than 10 has the vote:
 
   | | Head | Keeper |
   |---|---|---|
   | The voter's opinion of them | 1 a point | 1 a point |
   | Close family, extended family | 25, 15 | 25, 15 |
+  | Has a strong hook on the voter, a weak one | 30, 15 | 30, 15 |
   | Already backs them (the same person, not the seat) | 10 | 10 |
   | The ruler supports them | the voter's opinion of the ruler x 0.15, from -15 to 15 | the same |
   | A Beloved consort wants the Head's place | -30 | |
@@ -1159,13 +1160,11 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   when a seat changes hands, after a quarrel, when the ruler's support starts or ends, and on opening the window if older than five days;
   never while it draws. Simulated over ten years with the likes and characters of two real harems: small and medium harems stay even, one with many
   Beloved and Favorites leans to the Keeper.
-- **The balance** starts even and adds backing, aptitude, household spending, support and rulings; the
-  share moves toward it by up to 2 points a month, never leaving a side less than 5.
-- **Overbearing:** from 75, each month one in ten of the adults who back neither likes that side 15 less, fading over three years.
+- **Overbearing:** from 65, each month one in ten of the adults who back neither likes that side 15 less, fading over three years.
 - **Support** (`hp_auth_support`): the buttons at the ends of the bar, lit in the side's color while on, are two court position tasks
   (`hp_harem_support_head_task`, `hp_harem_support_keeper_task`) of a third hidden office the Keeper holds while both seats are filled
   (`hp_harem_support_court_position`). The game takes the prestige (1 a month) and shows it at once, and only one of the two can be on. 5 for
-  that side, at once and in the balance (back when it ends), the votes lean by each voter's opinion of the ruler (above), opinion +10 of the one and -10 of the other. No cooldown. It ends when either
+  that side, the votes lean by each voter's opinion of the ruler (above), opinion +10 of the one and -10 of the other. No cooldown. It ends when either
   seat empties; a new Keeper goes on with it.
 - **When an office changes hands** the game goes on with its last task by itself. All the officers' tasks follow: what the mod notes of them is kept
   for 40 days, and each task makes its own note good every month (`hp_duty_keep_effect` and its like). The window lights buttons by the game's
@@ -1174,7 +1173,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   holds ("Your Harem Keeper, ..."); the vanilla text `RELATION_COURT_POSITION` is overridden to leave these out (user's word, 2026-12-24), which
   works while the game lists the real office last. One office runs one task at a time, and only
   tasks refresh the ruler's income at once, so they can't be merged.
-- **Rulings** (`hp_auth_rulings`): 4 moves at once, and the balance as far, less by 0.1 a month whatever it came from, 12 at most either way. Left to them, one side
+- **Rulings** (`hp_auth_rulings`): 4 for the winner, less by 0.1 a month whatever it came from, 12 at most either way. Left to them, one side
   wins 3: evens, and 2.5% more for each point that backing, aptitude and spending give it (10 to 90%).
 - **Whom a quarrel is about** (`scope:hp_third`; not in the Rising Star): an adult who backs neither. +25 toward the winner and -20 toward the loser,
   fading over five years, 35% to become the winner's friend and 20% the loser's rival.
@@ -1194,12 +1193,12 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | Whisper Network | 3 authority for each secret | whoever at court had it |
   | Palace Workshops | | |
 
-- **Tooltips:** short tables, a name and a number. The bar: who holds what, and where it is heading. The Head's and the Keeper's names (blue,
-  underlined): the base, backing, aptitude, household spending, support and recent quarrels, which add up to where they are heading, and the portraits of their six
-  biggest backers with what each gives. "X more" and "X undecided" list the others. A name shows the character; the number shows what the Head and the Keeper each come to with them, row by row, and the opinion there what makes it (for the undecided too, whose number is what they would give). The officer's title shows their court position. The duties are registered with the real office as well as the hidden one, so that vanilla's tooltip lists every task wherever it is shown; the window's panels pick theirs by place in that list. Names of those whose portraits can be seen are plain. The decay of quarrels and the month's step are in weak text after the row's name. The numbers are for building it; later more abstract.
-- **As before:** 50 can't be married off, 75 takes a child heir's regency.
+- **Tooltips:** short tables, a name and a number. The bar: who holds what, how much of it from backing, and what no one holds. The Head's and the Keeper's names (blue,
+  underlined): the base, backing, aptitude, household spending, support and recent quarrels, which add up to what they hold, and the portraits of their six
+  biggest backers with what each gives. "X more" and "X undecided" list the others. A name shows the character; the number shows what the Head and the Keeper each come to with them, row by row, and the opinion there what makes it (for the undecided too, whose number is what they would give). The officer's title shows their court position. The duties are registered with the real office as well as the hidden one, so that vanilla's tooltip lists every task wherever it is shown; the window's panels pick theirs by place in that list. Names of those whose portraits can be seen are plain. The decay of quarrels is in weak text after the row's name. The numbers are for building it; later more abstract.
+- **As before:** 50 can't be married off, 65 (75 until 2026-12-24) takes a child heir's regency.
 - **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
-- **Bar:** a white mark where the balance lies; gold for the Head, slate blue for the Keeper, and no text on it.
+- **Bar:** gold for the Head, slate blue for the Keeper, what the votes give each in a lighter shade, and empty between them what the undecided hold. No text on it.
 - **The quarrels' texts** are plain and short: what happened, what each says, who was caught in it. Changes of authority carry its icon.
 - **Next:** events with a third person; who leads shapes the harem. No new interaction for this.
 - **Ideas not built:** the favorites as a third party; steadier kin and livelier consort Heads; the patron's

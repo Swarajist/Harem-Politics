@@ -135,7 +135,6 @@ hp_harem_keeper_court_position = {
 		round = no
 	}
 
-	# The household's cost follows the Keeper's aptitude (calyver_harem_keeper_cost_factor)
 	custom_employer_modifier_description = hp_harem_keeper_employer_desc
 
 	# Spending follows the next day: Low with a Keeper and no task, None without one

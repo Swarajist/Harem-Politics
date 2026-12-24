@@ -1,10 +1,7 @@
 ﻿## Harem Politics: authority in the harem ##
-# A player's harem has 100 points of authority, and all of it is always held. The Head of the Harem and the Harem Keeper have it
-# between them, so that what one gains
-# the other loses. var:hp_auth_share is the Head's part of it, in percent. It drifts toward the balance that the
-# harem's backing, their aptitude and the ruler make, up to 2 points a month (calyver_harem_authority_effects.txt). A seat that empties
-# loses 5 at once; what is left stays with it, and the other side takes it over by 2 points a month until it has it all
-# or the seat is filled. A new Head or Keeper has at least 40 from the first day.
+# A player's harem has 100 points of authority. Its members' votes hold part of it, for the Head of the Harem or the Harem Keeper, or for
+# no one while they are undecided; the two officers have the rest between them (calyver_harem_authority_effects.txt). It follows whatever
+# changes at once. Only an empty seat loses what it had little by little: 5 at first, then 2 a month, to the other
 #
 # Scope: the ruler. None of it reads root but the contested seat (hp_auth_seat_contest_floor).
 # var:hp_auth_head_char and var:hp_auth_keeper_char are the Head and the Keeper as last seen
@@ -19,7 +16,7 @@ hp_auth_whole = 100
 # and never while the window draws). Whoever leads by more than 10 with them has it.
 # Scope: a member, scope:hp_auth_liege, scope:hp_auth_head_now and scope:hp_auth_keeper_now = the ruler, the Head and the Keeper
 
-# What their vote is worth: a consort's goes by favor (Beloved 6, Favorite 4, Neutral 2, Unfavored a half, Forgotten none), kin have 2
+# What their vote is worth: a consort's goes by favor (Beloved 6, Favorite 4, Neutral 2, Unfavored 1, Forgotten none), kin have 2
 hp_auth_member_points = {
 	value = 0
 	if = {
@@ -40,7 +37,7 @@ hp_auth_member_points = {
 			}
 			else_if = {
 				limit = { var:favor >= unfavored_consort_lower_limit }
-				add = 0.5
+				add = 1
 			}
 		}
 	}
@@ -67,6 +64,39 @@ hp_auth_member_family_keeper = {
 	}
 	else_if = {
 		limit = { is_extended_family_of = scope:hp_auth_keeper_now }
+		add = 15
+	}
+}
+# The Head's hook on them, or the Keeper's
+hp_auth_member_hook_head = {
+	save_temporary_scope_as = hp_auth_hooked
+	value = 0
+	if = {
+		limit = {
+			scope:hp_auth_head_now = { has_strong_hook = scope:hp_auth_hooked }
+		}
+		add = 30
+	}
+	else_if = {
+		limit = {
+			scope:hp_auth_head_now = { has_hook = scope:hp_auth_hooked }
+		}
+		add = 15
+	}
+}
+hp_auth_member_hook_keeper = {
+	save_temporary_scope_as = hp_auth_hooked
+	value = 0
+	if = {
+		limit = {
+			scope:hp_auth_keeper_now = { has_strong_hook = scope:hp_auth_hooked }
+		}
+		add = 30
+	}
+	else_if = {
+		limit = {
+			scope:hp_auth_keeper_now = { has_hook = scope:hp_auth_hooked }
+		}
 		add = 15
 	}
 }
@@ -178,6 +208,7 @@ hp_auth_member_rivalry_temper = {
 hp_auth_member_for_head = {
 	value = "opinion(scope:hp_auth_head_now)"
 	add = hp_auth_member_family_head
+	add = hp_auth_member_hook_head
 	add = hp_auth_member_habit_head
 	add = hp_auth_member_pull_head
 	subtract = hp_auth_member_rivalry
@@ -185,6 +216,7 @@ hp_auth_member_for_head = {
 hp_auth_member_for_keeper = {
 	value = "opinion(scope:hp_auth_keeper_now)"
 	add = hp_auth_member_family_keeper
+	add = hp_auth_member_hook_keeper
 	add = hp_auth_member_habit_keeper
 	add = hp_auth_member_pull_keeper
 }
@@ -201,6 +233,7 @@ hp_auth_show_points = {
 	if = {
 		limit = { hp_auth_seats_known_trigger = yes }
 		add = hp_auth_member_points
+		multiply = scope:hp_auth_liege.hp_auth_votes_scale
 	}
 }
 hp_auth_show_family_head = {
@@ -217,11 +250,25 @@ hp_auth_show_family_keeper = {
 		add = hp_auth_member_family_keeper
 	}
 }
+hp_auth_show_hook_head = {
+	value = 0
+	if = {
+		limit = { hp_auth_seats_known_trigger = yes }
+		add = hp_auth_member_hook_head
+	}
+}
 hp_auth_show_habit_head = {
 	value = 0
 	if = {
 		limit = { hp_auth_seats_known_trigger = yes }
 		add = hp_auth_member_habit_head
+	}
+}
+hp_auth_show_hook_keeper = {
+	value = 0
+	if = {
+		limit = { hp_auth_seats_known_trigger = yes }
+		add = hp_auth_member_hook_keeper
 	}
 }
 hp_auth_show_habit_keeper = {
@@ -277,26 +324,56 @@ hp_auth_member_rank = {
 		abs = yes
 	}
 }
-# Scope: the ruler. What the votes are worth to the Head (the Keeper, below 0)
-hp_auth_backing_count = {
-	value = var:hp_auth_behind_head
-	subtract = var:hp_auth_behind_keeper
-}
-# As last counted, for each side
-hp_auth_backing_head = {
+# Scope: the ruler. All the votes there are, and what each counts for: in full until together they hold 60 of the harem's authority, and
+# less where they would hold more
+hp_auth_votes_most = 60
+hp_auth_votes_all = {
 	value = 0
 	if = {
 		limit = {
-			has_variable = hp_auth_backing
 			exists = var:hp_auth_head_char
 			exists = var:hp_auth_keeper_char
+			has_variable = hp_auth_behind_none
 		}
-		value = var:hp_auth_backing
+		add = var:hp_auth_behind_head
+		add = var:hp_auth_behind_keeper
+		add = var:hp_auth_behind_none
 	}
 }
-hp_auth_backing_keeper = {
-	value = hp_auth_backing_head
-	multiply = -1
+hp_auth_votes_scale = {
+	value = 1
+	if = {
+		limit = { hp_auth_votes_all > hp_auth_votes_most }
+		multiply = hp_auth_votes_most
+		divide = hp_auth_votes_all
+	}
+}
+# What the votes give the Head and the Keeper. The votes of the undecided go to no one
+hp_auth_votes_head = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			exists = var:hp_auth_keeper_char
+			has_variable = hp_auth_behind_head
+			has_variable = hp_auth_behind_none
+		}
+		add = var:hp_auth_behind_head
+		multiply = hp_auth_votes_scale
+	}
+}
+hp_auth_votes_keeper = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			exists = var:hp_auth_keeper_char
+			has_variable = hp_auth_behind_keeper
+			has_variable = hp_auth_behind_none
+		}
+		add = var:hp_auth_behind_keeper
+		multiply = hp_auth_votes_scale
+	}
 }
 # How many back each side, how many of them have no portrait in the tooltip, and how many back neither
 hp_auth_backers_head_more = {
@@ -428,18 +505,6 @@ hp_auth_support_head = {
 		}
 	}
 }
-# What their support gave the Head at once (the Keeper, below 0). It is taken back when it ends, even with a seat empty by then
-hp_auth_support_points = {
-	value = 0
-	if = {
-		limit = { var:hp_auth_support ?= flag:head }
-		add = hp_auth_support_shift
-	}
-	else_if = {
-		limit = { var:hp_auth_support ?= flag:keeper }
-		subtract = hp_auth_support_shift
-	}
-}
 hp_auth_support_keeper = {
 	value = hp_auth_support_head
 	multiply = -1
@@ -453,7 +518,8 @@ hp_auth_rulings_fade = 0.1
 # Left to themselves, whom a quarrel goes to: evens, and 2.5 for each point the harem's backing, their aptitude and the spending give
 # them, from 10 to 90. Added to 50 for the Head, taken from it for the Keeper
 hp_auth_settle_edge = {
-	value = hp_auth_backing_head
+	value = hp_auth_votes_head
+	subtract = hp_auth_votes_keeper
 	add = hp_auth_aptitude_head
 	add = hp_auth_spending_head
 	multiply = 2.5
@@ -488,9 +554,11 @@ hp_auth_rulings_decay_keeper = {
 	multiply = -1
 }
 
-### Shares ###
-# What each holds, by var:hp_auth_share. An empty seat keeps its part until the other has taken it
-# over; with both empty no one holds any
+### Who holds what ###
+# With both seats filled, the votes hold what they are worth: whoever they back has it, and what the undecided hold is no one's. The Head and
+# the Keeper have the rest, half each but for their aptitude, the spending, the ruler's support and the quarrels. It is so at once
+# (calyver_harem_authority_weigh_effect, which keeps it in var:hp_auth_head_has and var:hp_auth_keeper_has). With a seat empty, its part wears away
+# by the month to whoever is left (calyver_harem_authority_vacancy_effect)
 hp_auth_head_hold = {
 	value = 0
 	if = {
@@ -499,17 +567,9 @@ hp_auth_head_hold = {
 				exists = var:hp_auth_head_char
 				exists = var:hp_auth_keeper_char
 			}
+			has_variable = hp_auth_head_has
 		}
-		if = {
-			limit = { has_variable = hp_auth_share }
-			value = hp_auth_whole
-			multiply = var:hp_auth_share
-			divide = 100
-		}
-		else_if = {
-			limit = { exists = var:hp_auth_head_char }
-			value = hp_auth_whole
-		}
+		add = var:hp_auth_head_has
 	}
 }
 hp_auth_keeper_hold = {
@@ -520,93 +580,80 @@ hp_auth_keeper_hold = {
 				exists = var:hp_auth_head_char
 				exists = var:hp_auth_keeper_char
 			}
+			has_variable = hp_auth_keeper_has
 		}
-		value = hp_auth_whole
-		subtract = hp_auth_head_hold
-		min = 0
+		add = var:hp_auth_keeper_has
 	}
 }
 # What their seat goes by everywhere else
 hp_auth_head_effective = { value = hp_auth_head_hold }
 hp_auth_keeper_effective = { value = hp_auth_keeper_hold }
-# Where the balance lies: half each, and what the harem's backing, their aptitude, the spending and the ruler add. Neither is left with less than 5.
-# One alone takes it all in time
-hp_auth_least = 5
-hp_auth_head_target = {
-	value = 0
-	if = {
-		limit = {
-			exists = var:hp_auth_head_char
-			exists = var:hp_auth_keeper_char
-		}
-		value = hp_auth_whole
-		divide = 2
-		add = hp_auth_backing_head
-		add = hp_auth_aptitude_head
-		add = hp_auth_spending_head
-		add = hp_auth_support_head
-		add = hp_auth_rulings_head
-		min = hp_auth_least
-		max = {
-			value = hp_auth_whole
-			subtract = hp_auth_least
-		}
-	}
-	else_if = {
-		limit = { exists = var:hp_auth_head_char }
-		value = hp_auth_whole
-	}
+# No one's: the votes of the undecided, what an empty seat's rival has yet to take, or everything with both empty
+hp_auth_unclaimed = {
+	value = hp_auth_whole
+	subtract = hp_auth_head_hold
+	subtract = hp_auth_keeper_hold
+	min = 0
 }
-hp_auth_keeper_target = {
-	value = 0
-	if = {
-		limit = { exists = var:hp_auth_keeper_char }
-		value = hp_auth_whole
-		subtract = hp_auth_head_target
-		min = 0
-	}
-}
-# Half: what each would have but for all that (the tooltips)
+
+# Half of what the votes don't hold: what each has to begin with
 hp_auth_even_share = {
 	value = hp_auth_whole
+	subtract = {
+		value = hp_auth_votes_all
+		max = hp_auth_votes_most
+	}
 	divide = 2
 }
-# A month's step toward it, for the Head: 2 at most
-hp_auth_step_most = 2
-hp_auth_step_least = -2
-hp_auth_step_value = {
-	value = hp_auth_head_target
-	subtract = hp_auth_head_hold
-	min = hp_auth_step_least
-	max = hp_auth_step_most
+# How far the Head leads the Keeper there (below 0, the Keeper), before the limit: neither is left with less than 5 of it
+hp_auth_least = 5
+hp_auth_head_lead = {
+	value = hp_auth_aptitude_head
+	add = hp_auth_spending_head
+	add = hp_auth_support_head
+	add = hp_auth_rulings_head
 }
-# As the Keeper sees it (the tooltips)
-hp_auth_step_value_keeper = {
-	value = hp_auth_step_value
+hp_auth_lead_most = {
+	value = hp_auth_even_share
+	subtract = hp_auth_least
+}
+hp_auth_lead_least = {
+	value = hp_auth_lead_most
 	multiply = -1
 }
-# What a seat loses to the other when its holder goes, and the least a new one has from the first day
-hp_auth_vacancy_loss = 5
-hp_auth_newcomer_least = 40
-# No one's: both seats empty
-hp_auth_unclaimed = {
-	value = 0
-	if = {
-		limit = {
-			NOR = {
-				exists = var:hp_auth_head_char
-				exists = var:hp_auth_keeper_char
-			}
-		}
-		value = hp_auth_whole
-	}
+hp_auth_head_lead_kept = {
+	value = hp_auth_head_lead
+	min = hp_auth_lead_least
+	max = hp_auth_lead_most
 }
+# What the limit takes from the Head's row of tooltips, or gives it, and the Keeper's
+hp_auth_limit_head = {
+	value = hp_auth_head_lead_kept
+	subtract = hp_auth_head_lead
+}
+hp_auth_limit_keeper = {
+	value = hp_auth_limit_head
+	multiply = -1
+}
+hp_auth_head_balance = {
+	value = hp_auth_even_share
+	add = hp_auth_head_lead_kept
+	add = hp_auth_votes_head
+}
+hp_auth_keeper_balance = {
+	value = hp_auth_even_share
+	subtract = hp_auth_head_lead_kept
+	add = hp_auth_votes_keeper
+}
+# What a seat loses to the other when its holder goes, and each month until it is filled
+hp_auth_vacancy_loss = 5
+hp_auth_vacancy_step = 2
 
 ### Who prevails ###
 # 2 no Keeper (the office empty), 1 the Head ascendant, 0 contested, -1 the Keeper ascendant, -2 the Keeper unopposed
-# (no Head); a gap of 20 makes one side ascendant
-hp_auth_ascendancy_gap = 20
-hp_auth_ascendancy_gap_negative = -20
+# (no Head); a gap of 15 makes one side ascendant
+hp_auth_ascendancy_gap = 15
+hp_auth_ascendancy_gap_negative = -15
 hp_auth_gap = {
 	value = hp_auth_head_effective
 	subtract = hp_auth_keeper_effective
@@ -631,27 +678,15 @@ hp_auth_state = {
 	}
 }
 
-# Where the balance lies on the bar, and what is right of it (the bar's marker)
-hp_auth_bar_balance = {
-	value = 0
-	if = {
-		limit = { has_variable = hp_auth_balance }
-		add = var:hp_auth_balance
-	}
-	else = { add = hp_auth_head_target }
-	multiply = 10
-	round = yes
-	min = 1
-}
-hp_auth_bar_balance_rest = {
-	value = 1000
-	subtract = hp_auth_bar_balance
-	min = 1
-}
-
 ### The Harem window's bar: each part in tenths of a point (the bar's segments stretch by these) ###
 hp_auth_bar_head = {
 	value = hp_auth_head_hold
+	subtract = hp_auth_votes_head
+	multiply = 10
+	round = yes
+}
+hp_auth_bar_head_votes = {
+	value = hp_auth_votes_head
 	multiply = 10
 	round = yes
 }
@@ -660,8 +695,14 @@ hp_auth_bar_unclaimed = {
 	multiply = 10
 	round = yes
 }
+hp_auth_bar_keeper_votes = {
+	value = hp_auth_votes_keeper
+	multiply = 10
+	round = yes
+}
 hp_auth_bar_keeper = {
 	value = hp_auth_keeper_hold
+	subtract = hp_auth_votes_keeper
 	multiply = 10
 	round = yes
 }
@@ -669,10 +710,10 @@ hp_auth_bar_keeper = {
 ### What a seat's authority secures (the effective share, as the bar shows it) ###
 # 50: neither married off nor given as anyone's concubine (calyver_harem_authority_bound_trigger)
 hp_auth_bound_floor = 50
-# 75: resented by those who back neither side (calyver_harem_authority_overbearing_effect)
-hp_auth_overbearing_floor = 75
-# 75: on the ruler's death with a child heir, the regency
-hp_auth_entrenched_floor = 75
+# 65: resented by those who back neither side (calyver_harem_authority_overbearing_effect)
+hp_auth_overbearing_floor = 65
+# 65: on the ruler's death with a child heir, the regency
+hp_auth_entrenched_floor = 65
 # Scope: the ruler. What dismissing the Keeper costs, in times the usual: one for every 20 authority they hold, from 1 to 5
 # (hp_harem_keeper_revoke_cost_value)
 hp_auth_keeper_dismissal_factor = {

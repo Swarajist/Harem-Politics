@@ -66,8 +66,8 @@ calyver_harem_apply_spending_effect = {
 			value = $LEVEL$
 		}
 		if = {
-			limit = { has_variable = hp_auth_balance }
-			calyver_harem_authority_note_balance_effect = yes
+			limit = { has_variable = hp_auth_head_has }
+			calyver_harem_authority_weigh_effect = yes
 		}
 		calyver_harem_upkeep_update_effect = yes
 		if = {
