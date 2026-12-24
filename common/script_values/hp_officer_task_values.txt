@@ -164,8 +164,14 @@ hp_task_children_count = {
 		add = 1
 	}
 }
+# As last counted (hp_duties_measure_effect)
 hp_task_children_cost = {
-	value = hp_task_children_count
+	value = 0
+	if = {
+		limit = { has_variable = hp_task_children_n }
+		add = var:hp_task_children_n
+	}
+	else = { add = hp_task_children_count }
 	multiply = 0.25
 }
 # Scope: a courtier; scope:hp_orphan = a child. How good a guardian they would make: the child's focus, and half their learning

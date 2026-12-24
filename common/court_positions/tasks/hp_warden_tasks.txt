@@ -38,6 +38,14 @@ hp_warden_teach_children = {
 		remove_variable = hp_warden_teaching
 	}
 
+	# The game goes on with the task for the next Warden without starting it
+	on_monthly = {
+		if = {
+			limit = { NOT = { has_variable = hp_warden_teaching } }
+			set_variable = hp_warden_teaching
+		}
+	}
+
 	ai_will_do = {
 		value = 0
 	}

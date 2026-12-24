@@ -11,38 +11,43 @@
 # reads root, which may be someone else. Notes who
 # holds each seat. When a seat's holder goes, 5 of
 # what it had go to the other side; the rest stays with the seat, and wears away by the month while it is empty. Its next
-# holder takes up what is left, and never less than 40. The Head ill,
-# wounded or away keeps their seat (the window may show another at the head meanwhile). The first time both seats are
+# holder takes up what is left, and never less than 40. A Head who is
+# ill, wounded or away keeps the seat (var:hp_auth_head_away). The first time both seats are
 # filled, each side holds what the balance gives it.
 calyver_harem_authority_sync_effect = {
+	# Events carry saved scopes along: whoever held a seat before may be gone
+	if = {
+		limit = { exists = scope:hp_auth_keeper_now }
+		clear_saved_scope = hp_auth_keeper_now
+	}
+	if = {
+		limit = { exists = scope:hp_auth_head_now }
+		clear_saved_scope = hp_auth_head_now
+	}
 	random_court_position_holder = {
 		type = hp_harem_keeper_court_position
 		save_scope_as = hp_auth_keeper_now
 	}
-	# The Head, kept in her seat while she is only away
+	scope:harem_head ?= { save_scope_as = hp_auth_head_now }
+	# The Head ill, wounded, or travelling without the ruler
 	if = {
 		limit = {
-			exists = var:hp_auth_head_char
-			NOT = { scope:harem_head ?= { this = scope:harem_liege.var:hp_auth_head_char } }
-			var:hp_auth_head_char = {
-				is_alive = yes
-				is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
+			scope:hp_auth_head_now ?= {
 				OR = {
 					has_trait = ill
 					has_trait = wounded
-					is_travelling = yes
+					AND = {
+						is_travelling = yes
+						scope:harem_liege = { is_travelling = no }
+					}
 				}
 			}
 		}
-		var:hp_auth_head_char = { save_scope_as = hp_auth_head_now }
 		set_variable = hp_auth_head_away
 	}
-	else = {
-		scope:harem_head ?= { save_scope_as = hp_auth_head_now }
-		if = {
-			limit = { has_variable = hp_auth_head_away }
-			remove_variable = hp_auth_head_away
-		}
+	else_if = {
+		limit = { has_variable = hp_auth_head_away }
+		remove_variable = hp_auth_head_away
 	}
 	if = {
 		limit = { NOT = { has_variable = hp_auth_started } }
@@ -258,10 +263,10 @@ calyver_harem_authority_sync_effect = {
 		limit = { has_variable = hp_auth_head }
 		remove_variable = hp_auth_head
 		remove_variable = hp_auth_keeper
-		remove_variable = hp_auth_backing
 		remove_variable = hp_auth_back_cooldown
 	}
 	calyver_harem_authority_support_office_effect = yes
+	calyver_harem_authority_note_balance_effect = yes
 }
 
 # Scope: a ruler. The votes are counted: var lists hp_auth_side_head and hp_auth_side_keeper (the six who give each side the most,
@@ -497,14 +502,35 @@ calyver_harem_authority_backing_effect = {
 			value = var:hp_auth_keeper_char
 		}
 	}
-	else_if = {
-		limit = { has_variable = hp_auth_voted_head }
-		remove_variable = hp_auth_voted_head
-		remove_variable = hp_auth_voted_keeper
+	# With a seat empty, whoever still has the other keeps their backers
+	else = {
+		calyver_harem_authority_forget_voted_effect = { SEAT = head }
+		calyver_harem_authority_forget_voted_effect = { SEAT = keeper }
 	}
 	set_variable = {
 		name = hp_auth_backing
 		value = hp_auth_backing_count
+	}
+	calyver_harem_authority_note_balance_effect = yes
+}
+
+# Scope: a ruler. Whoever had the seat when the votes were counted has left it
+calyver_harem_authority_forget_voted_effect = {
+	if = {
+		limit = {
+			has_variable = hp_auth_voted_$SEAT$
+			NOT = { var:hp_auth_$SEAT$_char ?= var:hp_auth_voted_$SEAT$ }
+		}
+		remove_variable = hp_auth_voted_$SEAT$
+	}
+}
+
+# Scope: a ruler. Notes where the balance lies, for the white mark on the bar: the window would work it out, with the officers' aptitude,
+# each time it draws
+calyver_harem_authority_note_balance_effect = {
+	set_variable = {
+		name = hp_auth_balance
+		value = hp_auth_head_target
 	}
 }
 
@@ -637,6 +663,7 @@ calyver_harem_authority_clear_effect = {
 	remove_variable = hp_auth_undecided_n
 	remove_variable = hp_auth_voted_head
 	remove_variable = hp_auth_voted_keeper
+	remove_variable = hp_auth_balance
 	clear_variable_list = hp_auth_side_head
 	clear_variable_list = hp_auth_side_keeper
 	clear_variable_list = hp_auth_rest_head
@@ -676,6 +703,7 @@ calyver_harem_authority_shift_effect = {
 			min = hp_auth_rulings_floor
 			max = hp_auth_rulings_cap
 		}
+		calyver_harem_authority_note_balance_effect = yes
 	}
 }
 calyver_harem_authority_shift_to_head_effect = {
@@ -870,7 +898,7 @@ calyver_harem_authority_support_office_effect = {
 }
 
 # Scope: a ruler. Supports $SIDE$ (head or keeper), when its task starts. For as long as it lasts they have 5 more
-# (hp_auth_support_head: the share at once, and the balance), the votes lean their way (hp_auth_member_pull), and each of the two thinks of the ruler accordingly
+# (hp_auth_support_points at once, hp_auth_support_head in the balance), the votes lean their way (hp_auth_member_pull), and each of the two thinks of the ruler accordingly
 calyver_harem_authority_support_start_effect = {
 	calyver_harem_authority_support_stop_effect = yes
 	set_variable = {
@@ -879,7 +907,7 @@ calyver_harem_authority_support_start_effect = {
 	}
 	if = {
 		limit = { has_variable = hp_auth_share }
-		calyver_harem_authority_move_effect = { HOW = add POINTS = hp_auth_support_head }
+		calyver_harem_authority_move_effect = { HOW = add POINTS = hp_auth_support_points }
 	}
 	calyver_harem_authority_support_effect = yes
 	calyver_harem_authority_backing_effect = yes
@@ -914,7 +942,7 @@ calyver_harem_authority_support_stop_effect = {
 		limit = { has_variable = hp_auth_support }
 		if = {
 			limit = { has_variable = hp_auth_share }
-			calyver_harem_authority_move_effect = { HOW = subtract POINTS = hp_auth_support_head }
+			calyver_harem_authority_move_effect = { HOW = subtract POINTS = hp_auth_support_points }
 		}
 		remove_variable = hp_auth_support
 	}

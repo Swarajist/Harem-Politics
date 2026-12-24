@@ -3176,7 +3176,7 @@ types harem_types {
 				blockoverride "row_value" { text = "HP_AUTH_ROW_AUTHORITY_HEAD" }
 			}
 			text_multi = {
-				visible = "[Not( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ) )]"
+				visible = "[And( Not( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ) ), And( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_head_hold'), '(CFixedPoint)0' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_head_hold'), '(CFixedPoint)100' ) ) )]"
 				layoutpolicy_horizontal = expanding
 				autoresize = yes
 				max_width = 300
@@ -3315,7 +3315,7 @@ types harem_types {
 				blockoverride "row_value" { text = "HP_AUTH_ROW_AUTHORITY_KEEPER" }
 			}
 			text_multi = {
-				visible = "[Not( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ) )]"
+				visible = "[And( Not( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ) ), And( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_hold'), '(CFixedPoint)0' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_hold'), '(CFixedPoint)100' ) ) )]"
 				layoutpolicy_horizontal = expanding
 				autoresize = yes
 				max_width = 300

@@ -21,6 +21,5 @@
  hp_keeper_search.0001.c.aptitude: "[hp_keeper_modest.GetUINamePossessive|U] [aptitude|E] is [hp_keeper_modest.GetCourtPositionAptitude( GetCourtPositionType( 'hp_harem_keeper_court_position' ) )]"
  hp_keeper_search.0001.d: "Let [hp_keeper_kinswoman.GetFirstNameNoTooltip] have the keys."
  hp_keeper_search.0001.d.aptitude: "[hp_keeper_kinswoman.GetUINamePossessive|U] [aptitude|E] is [hp_keeper_kinswoman.GetCourtPositionAptitude( GetCourtPositionType( 'hp_harem_keeper_court_position' ) )]"
- hp_keeper_search.0001.against_head: "#weak In office, their [diplomacy|E] and [intrigue|E] are also weighed against the Head of the Harem's#!"
  hp_keeper_search.0001.e: "None of them. The purse can wait."
  hp_keeper_search.0001.e.tt: "You appoint nobody"

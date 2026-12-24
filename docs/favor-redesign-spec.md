@@ -1178,6 +1178,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   wins 3: evens, and 2.5% more for each point that backing, aptitude and spending give it (10 to 90%).
 - **Whom a quarrel is about** (`scope:hp_third`; not in the Rising Star): an adult who backs neither. +25 toward the winner and -20 toward the loser,
   fading over five years, 35% to become the winner's friend and 20% the loser's rival.
+- **The Head away** (`hp_auth_head_away`): ill, wounded, or travelling without the ruler. The seat is kept; whoever the window shows as the Head has it.
 - **Quarrels:** 5% a month, 10% if contested or the Head is away, 10 more for rivals, a fifth for friends.
 - **Tasks:** each wins over someone in the harem (+20 opinion of the officer, one in four becomes their friend) and turns someone away (-15, one in
   ten becomes their rival), both fading over five years (`hp_task_wins_over_effect`, `hp_task_turns_away_effect`). Children under ten are left out.

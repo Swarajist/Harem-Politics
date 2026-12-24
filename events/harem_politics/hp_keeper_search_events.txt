@@ -205,7 +205,6 @@ hp_keeper_search.0001 = {
 		name = hp_keeper_search.0001.a
 		trigger = { exists = scope:hp_keeper_excellent }
 		custom_tooltip = hp_keeper_search.0001.a.aptitude
-		custom_tooltip = hp_keeper_search.0001.against_head
 		pay_treasury_or_gold = {
 			target = scope:hp_keeper_excellent
 			value = medium_gold_value
@@ -221,7 +220,6 @@ hp_keeper_search.0001 = {
 		name = hp_keeper_search.0001.b
 		trigger = { exists = scope:hp_keeper_good }
 		custom_tooltip = hp_keeper_search.0001.b.aptitude
-		custom_tooltip = hp_keeper_search.0001.against_head
 		pay_treasury_or_gold = {
 			target = scope:hp_keeper_good
 			value = medium_gold_value
@@ -237,7 +235,6 @@ hp_keeper_search.0001 = {
 		name = hp_keeper_search.0001.c
 		trigger = { exists = scope:hp_keeper_modest }
 		custom_tooltip = hp_keeper_search.0001.c.aptitude
-		custom_tooltip = hp_keeper_search.0001.against_head
 		pay_treasury_or_gold = {
 			target = scope:hp_keeper_modest
 			value = minor_gold_value

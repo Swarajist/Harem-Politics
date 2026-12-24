@@ -7,6 +7,15 @@
 hp_head_contest_effect = {
 	if = {
 		limit = { hp_head_contest_applies_trigger = yes }
+		# Events carry saved scopes along: the last contest is over
+		if = {
+			limit = { exists = scope:hp_head_challenger }
+			clear_saved_scope = hp_head_challenger
+		}
+		if = {
+			limit = { exists = scope:hp_head_new }
+			clear_saved_scope = hp_head_new
+		}
 		# Who custom gives the seat to
 		set_variable = hp_head_custom_only
 		calyver_harem_pick_head_effect = { SAVE = hp_head_custom }

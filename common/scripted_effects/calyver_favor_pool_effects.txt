@@ -65,6 +65,10 @@ calyver_harem_apply_spending_effect = {
 			name = hp_harem_spending
 			value = $LEVEL$
 		}
+		if = {
+			limit = { has_variable = hp_auth_balance }
+			calyver_harem_authority_note_balance_effect = yes
+		}
 		calyver_harem_upkeep_update_effect = yes
 		if = {
 			limit = { scope:hp_old_spending < $LEVEL$ }

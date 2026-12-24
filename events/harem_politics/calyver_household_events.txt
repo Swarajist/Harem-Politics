@@ -33,6 +33,7 @@ calyver_household.0002 = {
 		hp_duties_measure_effect = yes
 		hp_duties_sync_effect = { OFFICE = keeper }
 		hp_duties_refresh_effect = yes
+		calyver_refresh_open_harem_window_effect = yes
 	}
 }
 

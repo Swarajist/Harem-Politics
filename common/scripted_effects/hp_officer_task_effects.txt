@@ -98,6 +98,11 @@ hp_duties_measure_effect = {
 		name = hp_keeper_task_authority
 		value = hp_keeper_task_authority_value
 	}
+	# What Oversee Children costs by: the game asks for it often
+	set_variable = {
+		name = hp_task_children_n
+		value = hp_task_children_count
+	}
 }
 
 # Scope: a ruler (not root). The modifiers of the tasks under way: Run the Palace Workshops' prosperity and Guard the Household, by
@@ -388,8 +393,12 @@ hp_task_turns_away_high_effect = {
 hp_keeper_duty_chambers_work_effect = {
 	hp_duty_progress_effect = { OFFICE = keeper WORK = hp_task_sway_work }
 	if = {
-		limit = { var:hp_keeper_task_progress >= hp_task_sway_work }
+		limit = {
+			var:hp_keeper_task_progress >= hp_task_sway_work
+			exists = court_position:hp_harem_keeper_court_position
+		}
 		save_scope_as = hp_sway_liege
+		court_position:hp_harem_keeper_court_position = { save_scope_as = hp_sway_keeper }
 		random_consort = {
 			limit = {
 				hp_duty_consort_trigger = { LIEGE = scope:hp_sway_liege }
@@ -402,8 +411,8 @@ hp_keeper_duty_chambers_work_effect = {
 		if = {
 			limit = { exists = scope:hp_swayed }
 			remove_variable = hp_keeper_task_progress
-			scope:hp_swayed = { hp_task_wins_over_effect = { OFFICER = scope:hp_sway_liege.var:hp_auth_keeper_char } }
-			hp_task_turns_away_high_effect = { OFFICER = scope:hp_sway_liege.var:hp_auth_keeper_char }
+			scope:hp_swayed = { hp_task_wins_over_effect = { OFFICER = scope:hp_sway_keeper } }
+			hp_task_turns_away_high_effect = { OFFICER = scope:hp_sway_keeper }
 			clear_saved_scope = hp_swayed
 		}
 	}
@@ -414,8 +423,12 @@ hp_keeper_duty_chambers_work_effect = {
 hp_keeper_duty_guard_work_effect = {
 	hp_duty_progress_effect = { OFFICE = keeper WORK = hp_task_sway_work }
 	if = {
-		limit = { var:hp_keeper_task_progress >= hp_task_sway_work }
+		limit = {
+			var:hp_keeper_task_progress >= hp_task_sway_work
+			exists = court_position:hp_harem_keeper_court_position
+		}
 		save_scope_as = hp_sway_liege
+		court_position:hp_harem_keeper_court_position = { save_scope_as = hp_sway_keeper }
 		random_courtier = {
 			limit = {
 				is_adult = yes
@@ -439,7 +452,10 @@ hp_keeper_duty_guard_work_effect = {
 			limit = {
 				hp_duty_consort_trigger = { LIEGE = scope:hp_sway_liege }
 				NOT = { scope:hp_sway_liege.var:hp_task_head ?= this }
-				NOT = { this = scope:hp_swayed }
+				trigger_if = {
+					limit = { exists = scope:hp_swayed }
+					this != scope:hp_swayed
+				}
 				OR = {
 					any_relation = {
 						type = lover
@@ -458,8 +474,8 @@ hp_keeper_duty_guard_work_effect = {
 				}
 			}
 			remove_variable = hp_keeper_task_progress
-			scope:hp_swayed ?= { hp_task_wins_over_effect = { OFFICER = scope:hp_sway_liege.var:hp_auth_keeper_char } }
-			scope:hp_swayed_away ?= { hp_task_turns_away_effect = { OFFICER = scope:hp_sway_liege.var:hp_auth_keeper_char } }
+			scope:hp_swayed ?= { hp_task_wins_over_effect = { OFFICER = scope:hp_sway_keeper } }
+			scope:hp_swayed_away ?= { hp_task_turns_away_effect = { OFFICER = scope:hp_sway_keeper } }
 			clear_saved_scope = hp_swayed
 			clear_saved_scope = hp_swayed_away
 		}
@@ -832,8 +848,10 @@ hp_keeper_duty_network_work_effect = {
 			if = {
 				limit = {
 					scope:hp_network_target ?= { is_courtier_of = scope:hp_network_liege }
+					exists = court_position:hp_harem_keeper_court_position
 				}
-				scope:hp_network_target = { hp_task_turns_away_effect = { OFFICER = scope:hp_network_liege.var:hp_auth_keeper_char } }
+				court_position:hp_harem_keeper_court_position = { save_scope_as = hp_sway_keeper }
+				scope:hp_network_target = { hp_task_turns_away_effect = { OFFICER = scope:hp_sway_keeper } }
 			}
 			clear_saved_scope = hp_network_target
 			clear_saved_scope = hp_network_secret

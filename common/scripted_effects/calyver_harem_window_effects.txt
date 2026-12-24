@@ -84,85 +84,75 @@
 # Harem window and by the harem's authority (calyver_harem_authority_effects.txt).
 calyver_harem_find_head_effect = {
 	# Add active non-consort relatives (courtiers)
-	if = {
+	ordered_courtier = {
 		limit = {
-			any_courtier = {
-				is_active_harem_member_trigger = {
-					LIEGE = scope:harem_liege
-				}
-				NOT = { is_consort_of = scope:harem_liege }
+			is_active_harem_member_trigger = {
+				LIEGE = scope:harem_liege
 			}
+			NOT = { is_consort_of = scope:harem_liege }
 		}
-		ordered_courtier = {
-			limit = {
-				is_active_harem_member_trigger = {
-					LIEGE = scope:harem_liege
+		order_by = {
+			add = 1
+			if = {
+				limit = {
+					is_head_of_the_harem_trigger = {
+						LIEGE = scope:harem_liege
+					}
 				}
-				NOT = { is_consort_of = scope:harem_liege }
+				add = 100
 			}
-			order_by = {
-				add = 1
+			# Seniority / Four Consorts: Grandmother > Mother
+			if = {
+				limit = {
+					scope:harem_liege = {
+						OR = {
+							can_have_four_consorts_trigger = yes
+							hp_has_seniority_based_harem_relatives_trigger = yes
+						}
+					}
+				}
+				if = {
+					limit = { is_grandparent_of = scope:harem_liege }
+					add = 700
+				}
+				else_if = {
+					limit = { is_parent_of = scope:harem_liege }
+					add = 550
+				}
+			}
+			# Muslim hierarchy: Mother > Grandmother > Aunts > Elder sisters
+			else = {
 				if = {
 					limit = {
-						is_head_of_the_harem_trigger = {
-							LIEGE = scope:harem_liege
-						}
+						is_parent_of = scope:harem_liege
 					}
-					add = 100
+					add = 700
 				}
-				# Seniority / Four Consorts: Grandmother > Mother
-				if = {
+				else_if = {
 					limit = {
-						scope:harem_liege = {
-							OR = {
-								can_have_four_consorts_trigger = yes
-								hp_has_seniority_based_harem_relatives_trigger = yes
-							}
-						}
+						is_grandparent_of = scope:harem_liege
 					}
-					if = {
-						limit = { is_grandparent_of = scope:harem_liege }
-						add = 700
-					}
-					else_if = {
-						limit = { is_parent_of = scope:harem_liege }
-						add = 550
-					}
+					add = 550
 				}
-				# Muslim hierarchy: Mother > Grandmother > Aunts > Elder sisters
-				else = {
-					if = {
-						limit = {
-							is_parent_of = scope:harem_liege
-						}
-						add = 700
+				else_if = {
+					limit = {
+						is_uncle_or_aunt_of = scope:harem_liege
 					}
-					else_if = {
-						limit = {
-							is_grandparent_of = scope:harem_liege
-						}
-						add = 550
-					}
-					else_if = {
-						limit = {
-							is_uncle_or_aunt_of = scope:harem_liege
-						}
-						add = 400
-					}
-					else_if = {
-						limit = {
-							is_sibling_of = scope:harem_liege
-						}
-						add = 200
-					}
+					add = 400
 				}
-				add = age
+				else_if = {
+					limit = {
+						is_sibling_of = scope:harem_liege
+					}
+					add = 200
+				}
 			}
-			max = 5
-			check_range_bounds = no
-			min = 0
-			add_to_temporary_list = harem_members_list
+			add = age
 		}
+		max = 5
+		check_range_bounds = no
+		min = 0
+		add_to_temporary_list = harem_members_list
 	}
 
 	# Add active consorts
@@ -182,6 +172,11 @@ calyver_harem_find_head_effect = {
 # Root = a ruler, scope:harem_liege saved, after calyver_harem_find_head_effect has gathered harem_members_list. Saves its
 # Head as scope:$SAVE$, if it has one.
 calyver_harem_pick_head_effect = {
+	# Events carry saved scopes along: whoever was found before may be gone
+	if = {
+		limit = { exists = scope:$SAVE$ }
+		clear_saved_scope = $SAVE$
+	}
 	ordered_in_list = {
 		list = harem_members_list
 		limit = {
