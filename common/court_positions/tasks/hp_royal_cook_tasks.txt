@@ -63,7 +63,7 @@ hp_royal_cook_feasts = {
 				}
 				add = {
 					value = scope:liege.hp_royal_cook_feast_cost_value
-					desc = hp_royal_cook_food_level_mod
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
 					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 				}
 			}
@@ -78,7 +78,7 @@ hp_royal_cook_feasts = {
 				}
 				add = {
 					value = scope:liege.hp_royal_cook_feast_cost_value
-					desc = hp_royal_cook_food_level_mod
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
 					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 				}
 			}
@@ -88,16 +88,16 @@ hp_royal_cook_feasts = {
 	# A good cook knows what the ruler can take
 	scaling_employer_modifiers = {
 		terrible = {
-			health = -0.25
+			health = -0.5
 		}
 		poor = {
-			health = -0.2
+			health = -0.4
 		}
 		average = {
-			health = -0.15
+			health = -0.3
 		}
 		good = {
-			health = -0.1
+			health = -0.15
 		}
 		excellent = {
 			health = -0.05
@@ -105,8 +105,8 @@ hp_royal_cook_feasts = {
 	}
 
 	on_start = {
-		custom_tooltip = hp_royal_cook_feasts_prestige_tt
-		custom_tooltip = hp_royal_cook_feasts_weight_tt
+		# One text for both: with two, the game puts an empty name and a colon above them
+		custom_tooltip = hp_royal_cook_feasts_tt
 	}
 
 	on_monthly = {

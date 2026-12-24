@@ -1,11 +1,11 @@
 ﻿## Harem Politics: the Royal Cook, for the harem's cooks (docs/harem-arts-spec.md section 9) ##
-# Players only. Food at court costs less (hp_royal_cook_food_cost_value), the ruler gains less stress, and the children at court are
+# Players only. Food at court costs less, or feasts without a royal court (hp_royal_cook_values.txt), the ruler gains less stress, and the children at court are
 # healthier. Vanilla has no cook but the camps', and its posts of the table are not open to spouses. Tasks: hp_royal_cook_tasks.txt
 
 hp_royal_cook_court_position = {
 	sort_order = 166 # Just before vanilla's Food Taster (165)
 	max_available_positions = 1
-	minimum_rank = duchy
+	minimum_rank = county
 	skill = stewardship
 
 	court_position_asset = {
@@ -112,7 +112,7 @@ hp_royal_cook_court_position = {
 	}
 
 	valid_position = {
-		highest_held_title_tier >= tier_duchy
+		highest_held_title_tier >= tier_county
 	}
 
 	is_shown_character = {
@@ -136,7 +136,18 @@ hp_royal_cook_court_position = {
 
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige = {
-			value = minor_court_position_prestige_revoke_cost
+			value = major_court_position_prestige_revoke_cost
+			if = {
+				limit = { free_court_position_revoke_trigger = { POS = hp_royal_cook } }
+				multiply = 0
+			}
+			if = {
+				limit = {
+					exists = this
+					government_has_flag = government_is_landless_adventurer
+				}
+				value = minor_court_position_prestige_revoke_cost
+			}
 		}
 	}
 
@@ -179,7 +190,7 @@ hp_royal_cook_court_position = {
 		round = no
 	}
 
-	# The second modifier only shows what the cook takes off the cost of the food, which hp_royal_cook_food_cost_value does: a mod can't
+	# The second modifier only shows what the cook takes off the cost of the food or of feasts (hp_royal_cook_values.txt): a mod can't
 	# add modifiers of its own, but the game makes one for a region (map_data/geographical_regions/hp_regions.txt). Keep the two alike
 	scaling_employer_modifiers = {
 		terrible = {

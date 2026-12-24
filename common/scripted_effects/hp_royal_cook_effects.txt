@@ -1,14 +1,14 @@
 ﻿## Harem Politics: the Royal Cook's effects ##
 
-# A year of the diet, for one person: the overweight lose twice as much, and it stops at the middle (0), neither fat
-# nor thin
+# A year of the diet, for one person: the overweight lose twice as much, and nobody is starved: it stops a little
+# below the middle
 hp_royal_cook_diet_effect = {
 	if = {
 		limit = { current_weight >= overweight_value }
 		change_current_weight = -10
 	}
 	else_if = {
-		limit = { current_weight > 0 }
+		limit = { current_weight > -20 }
 		change_current_weight = -5
 	}
 }

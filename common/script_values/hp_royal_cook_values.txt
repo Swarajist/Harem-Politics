@@ -1,7 +1,7 @@
 ﻿## Harem Politics: the Royal Cook's values (hp_royal_cook_court_position.txt, hp_royal_cook_tasks.txt) ##
 
-# What the ruler pays for the food at court: 5% less with a terrible cook, 35% less with an excellent one. Root is the ruler
-hp_royal_cook_food_cost_value = {
+# What the cook leaves of a cost: 5% less with a terrible one, 35% less with an excellent one. Root is the ruler
+hp_royal_cook_saving_value = {
 	value = 1
 	if = {
 		limit = {
@@ -16,14 +16,66 @@ hp_royal_cook_food_cost_value = {
 	}
 }
 
-# The food at court, from 1 (bland, or no royal court) to 5 (exotic). Root is the ruler
+# It is for the food at court (calyver_court_amenities_values.txt). Without a royal court, which takes a king and the DLC of that
+# name, there is no such cost, and it is for feasts instead. Root is the ruler
+hp_royal_cook_food_cost_value = {
+	value = 1
+	if = {
+		limit = { hp_has_food_amenity_trigger = yes }
+		multiply = hp_royal_cook_saving_value
+	}
+}
+hp_royal_cook_feasts_cost_value = {
+	value = 1
+	if = {
+		limit = { hp_has_food_amenity_trigger = no }
+		multiply = hp_royal_cook_saving_value
+	}
+}
+
+# What a feast costs to begin with. Vanilla's (00_activity_values.txt), and the cook's saving at the end
+feast_activity_cost = {
+	value = 0
+	add = standard_activity_base_gold_cost
+	if = {
+		limit = {
+			culture = {
+				has_cultural_parameter = more_expensive_feasts
+			}
+		}
+		multiply = 2
+	}
+	if = {
+		limit = {
+			exists = var:protected_alcohol_stores
+			var:protected_alcohol_stores > 0
+		}
+		multiply = 0.5
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			has_game_rule = hard_difficulty
+		}
+		multiply = 0.5
+	}
+	else_if = {
+		limit = {
+			is_ai = yes
+			has_game_rule = very_hard_difficulty
+		}
+		multiply = 0.25
+	}
+	#Royal Cook
+	multiply = hp_royal_cook_feasts_cost_value
+}
+
+# The food at court, from 1 (bland) to 5 (exotic). Without a royal court it goes by rank: 1 for a count, 2 for a duke and 3 above.
+# Root is the ruler
 hp_royal_cook_food_level_value = {
 	value = 1
 	if = {
-		limit = {
-			has_royal_court = yes
-			has_dlc_feature = royal_court
-		}
+		limit = { hp_has_food_amenity_trigger = yes }
 		if = {
 			limit = {
 				amenity_level = { target = court_food_quality value >= 5 }
@@ -49,6 +101,14 @@ hp_royal_cook_food_level_value = {
 			value = 2
 		}
 	}
+	else_if = {
+		limit = { highest_held_title_tier >= tier_kingdom }
+		value = 3
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		value = 2
+	}
 }
 
 # Prestige a month from lively feasts: by the food and, as the cost of every task does, by the ruler's rank. Root is the ruler
@@ -64,11 +124,25 @@ hp_royal_cook_feast_prestige_value = {
 	multiply = hp_royal_cook_food_level_value
 }
 
-# Gold a month for lively feasts: by the food only, 0.05 for bland food and up to 0.45 for exotic. Root is the ruler
+# Gold a month for lively feasts: 0.04 for bland food, and twice as much for each level above that (0.64 for exotic). Root is the ruler
 hp_royal_cook_feast_cost_value = {
-	value = hp_royal_cook_food_level_value
-	multiply = 0.1
-	subtract = 0.05
+	value = 0.04
+	if = {
+		limit = { hp_royal_cook_food_level_value >= 2 }
+		multiply = 2
+	}
+	if = {
+		limit = { hp_royal_cook_food_level_value >= 3 }
+		multiply = 2
+	}
+	if = {
+		limit = { hp_royal_cook_food_level_value >= 4 }
+		multiply = 2
+	}
+	if = {
+		limit = { hp_royal_cook_food_level_value >= 5 }
+		multiply = 2
+	}
 }
 
 # For the Arts Report (debug): what exotic food would cost without the cook. Root is the ruler

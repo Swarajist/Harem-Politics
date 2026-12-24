@@ -115,7 +115,18 @@ hp_entertainments_court_position = {
 
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige = {
-			value = minor_court_position_prestige_revoke_cost
+			value = major_court_position_prestige_revoke_cost
+			if = {
+				limit = { free_court_position_revoke_trigger = { POS = hp_entertainments } }
+				multiply = 0
+			}
+			if = {
+				limit = {
+					exists = this
+					government_has_flag = government_is_landless_adventurer
+				}
+				value = minor_court_position_prestige_revoke_cost
+			}
 		}
 	}
 

@@ -115,7 +115,7 @@ If it is the art she is learning already, the scenes in which she tries it for t
 >
 > She knows it herself, and asks you whether she should go on.
 
-- **"What would you rather be doing?"** She changes to her best art and starts with 50% practice.
+- **"What would you rather be doing?"** She changes to her best art and starts it from the beginning.
 - **"You could try [art to the ruler's taste]."** *Only for a friend, lover, best friend, soulmate, Favored or Beloved.* She changes
   to it. A Stubborn consort mostly says no: opinion +5 for asking.
 - **"Practice until you perfect the art."** 25 practice, and a medium stress gain. If she has a hidden gift for this art, it comes to light.
@@ -341,7 +341,7 @@ again for five years. A Vengeful, Arrogant or Wrathful loser may become a rival,
 | Anyone else | She made one mistake, and she keeps thinking about it. She is sure that she would have won without it. |
 
 - **"Keep practicing, and challenge her again."** 25 practice, and she may ask again after two years.
-- **"Why don't you try something else?"** She changes art and starts it as a Beginner, with 50 practice.
+- **"Why don't you try something else?"** She changes art and starts it as a Beginner.
 - **"It was one evening. Let it go."** She loses stress. If she is Vengeful, she and [winner] become rivals.
 - **"You were better. I made the wrong choice."** *Only if you chose the winner yourself.* Her opinion +30, [winner]'s -15.
 

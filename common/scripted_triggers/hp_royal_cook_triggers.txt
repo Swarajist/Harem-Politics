@@ -1,0 +1,7 @@
+﻿## Harem Politics: the Royal Cook's triggers ##
+
+# Scope: a ruler. The food at their court is an amenity that they pay for: they have a royal court, and the DLC of that name
+hp_has_food_amenity_trigger = {
+	has_dlc_feature = royal_court
+	has_royal_court = yes
+}

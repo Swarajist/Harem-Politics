@@ -768,11 +768,11 @@ hp_arts.0004 = {
 	option = { # Something they would rather do
 		name = hp_arts.0004.a
 		scope:hp_artist = {
-			custom_tooltip = hp_art_switches_half_1_tt
+			custom_tooltip = hp_art_switches_new_1_tt
 			hidden_effect = {
 				hp_art_take_pick_effect = {
 					PICK = 1
-					PROGRESS = 50
+					PROGRESS = 0
 				}
 			}
 		}
@@ -792,11 +792,11 @@ hp_arts.0004 = {
 						factor = 0.1
 						has_trait = stubborn
 					}
-					custom_tooltip = hp_art_switches_half_3_tt
+					custom_tooltip = hp_art_switches_new_3_tt
 					hidden_effect = {
 						hp_art_take_pick_effect = {
 							PICK = 3
-							PROGRESS = 50
+							PROGRESS = 0
 						}
 					}
 				}
@@ -1670,11 +1670,11 @@ hp_arts.0212 = {
 	option = { # Something else
 		name = hp_arts.0212.b
 		scope:hp_loser = {
-			custom_tooltip = hp_art_switches_half_1_tt
+			custom_tooltip = hp_art_switches_new_1_tt
 			hidden_effect = {
 				hp_art_take_pick_effect = {
 					PICK = 1
-					PROGRESS = 50
+					PROGRESS = 0
 				}
 				if = {
 					limit = { has_variable = hp_art_beaten }
