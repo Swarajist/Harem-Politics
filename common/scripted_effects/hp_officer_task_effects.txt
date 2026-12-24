@@ -567,20 +567,33 @@ hp_head_duty_peace_work_effect = {
 	}
 }
 
-# Scope: a player ruler. A month of Cultivate Graces: in time a consort learns Harem Graces, and once all have them, one
-# of them learns more diplomacy or learning, whichever they know less of. The Head doesn't teach themselves
+# Scope: a player ruler. A month of Cultivate Graces: in time a consort learns Harem Graces, one who was promised a teacher
+# first (hp_arts.0002), and once all have them, one of them has a lesson in their art (hp_art_lesson_effect). If nobody has an
+# art to learn, one of them learns more diplomacy or learning, whichever they know less of. The Head doesn't teach themselves
 hp_head_duty_graces_work_effect = {
 	hp_duty_progress_effect = { OFFICE = head WORK = hp_task_graces_work }
 	if = {
 		limit = { var:hp_head_task_progress >= hp_task_graces_work }
 		save_scope_as = hp_graces_liege
+		save_scope_as = hp_arts_liege
 		random_consort = {
 			limit = {
 				hp_duty_consort_trigger = { LIEGE = scope:hp_graces_liege }
 				NOT = { scope:hp_graces_liege.var:hp_task_head ?= this }
 				NOT = { has_character_modifier = hp_harem_graces_modifier }
 			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 1000
+					has_variable = hp_art_next_graces
+				}
+			}
 			save_scope_as = hp_graced
+			if = {
+				limit = { has_variable = hp_art_next_graces }
+				remove_variable = hp_art_next_graces
+			}
 		}
 		if = {
 			limit = { exists = scope:hp_graced }
@@ -597,6 +610,35 @@ hp_head_duty_graces_work_effect = {
 			}
 			hp_graces_rivals_effect = yes
 			hp_duties_refresh_effect = yes
+		}
+		else_if = {
+			limit = {
+				any_consort = {
+					hp_duty_consort_trigger = { LIEGE = scope:hp_graces_liege }
+					NOT = { scope:hp_graces_liege.var:hp_task_head ?= this }
+					hp_art_lesson_trigger = yes
+				}
+			}
+			random_consort = {
+				limit = {
+					hp_duty_consort_trigger = { LIEGE = scope:hp_graces_liege }
+					NOT = { scope:hp_graces_liege.var:hp_task_head ?= this }
+					hp_art_lesson_trigger = yes
+				}
+				save_scope_as = hp_graced
+			}
+			remove_variable = hp_head_task_progress
+			send_interface_message = {
+				type = event_generic_good
+				title = hp_art_lesson_title
+				left_icon = scope:hp_graced
+				right_icon = var:hp_task_head
+				scope:hp_graced = {
+					hp_art_lesson_effect = yes
+					hp_task_wins_over_effect = { OFFICER = scope:hp_graces_liege.var:hp_task_head }
+				}
+			}
+			hp_graces_rivals_effect = yes
 		}
 		else = {
 			random_consort = {

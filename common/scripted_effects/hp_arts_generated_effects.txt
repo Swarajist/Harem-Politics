@@ -1,0 +1,955 @@
+﻿## Harem Politics: the consorts' arts: what has to be said once for each art. Written by a script ##
+# The rest is in hp_arts_effects.txt
+
+# Scope: a consort. The modifier for their art and step, and no other
+hp_art_sync_effect = {
+	hp_art_clear_modifiers_effect = yes
+	if = {
+		limit = { has_variable = hp_art_step }
+		if = {
+			limit = { var:hp_art ?= flag:music }
+			hp_art_give_modifier_effect = { KEY = music }
+		}
+		else_if = {
+			limit = { var:hp_art ?= flag:storytelling }
+			hp_art_give_modifier_effect = { KEY = storytelling }
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:riding
+			}
+			hp_art_give_modifier_effect = { KEY = riding }
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:falconry
+			}
+			hp_art_give_modifier_effect = { KEY = falconry }
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:polo
+			}
+			hp_art_give_modifier_effect = { KEY = polo }
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:archery
+			}
+			hp_art_give_modifier_effect = { KEY = archery }
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:ball_games
+			}
+			hp_art_give_modifier_effect = { KEY = ball_games }
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:pitch_pot
+			}
+			hp_art_give_modifier_effect = { KEY = pitch_pot }
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:swings
+			}
+			hp_art_give_modifier_effect = { KEY = swings }
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:boating
+			}
+			hp_art_give_modifier_effect = { KEY = boating }
+		}
+		else_if = {
+			limit = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:sledging
+			}
+			hp_art_give_modifier_effect = { KEY = sledging }
+		}
+		else_if = {
+			limit = { var:hp_art ?= flag:board_games }
+			hp_art_give_modifier_effect = { KEY = board_games }
+		}
+		else_if = {
+			limit = { var:hp_art ?= flag:needlework }
+			hp_art_give_modifier_effect = { KEY = needlework }
+		}
+		else_if = {
+			limit = { var:hp_art ?= flag:cooking }
+			hp_art_give_modifier_effect = { KEY = cooking }
+		}
+		else_if = {
+			limit = { var:hp_art ?= flag:dance }
+			hp_art_give_modifier_effect = { KEY = dance }
+		}
+		else_if = {
+			limit = { var:hp_art ?= flag:perfumes }
+			hp_art_give_modifier_effect = { KEY = perfumes }
+		}
+		else_if = {
+			limit = { var:hp_art ?= flag:verse }
+			hp_art_give_modifier_effect = { KEY = verse }
+		}
+		else_if = {
+			limit = { var:hp_art ?= flag:gardens }
+			hp_art_give_modifier_effect = { KEY = gardens }
+		}
+	}
+}
+hp_art_give_modifier_effect = {
+	if = {
+		limit = { var:hp_art_step = 1 }
+		add_character_modifier = hp_art_$KEY$_1_modifier
+	}
+	else_if = {
+		limit = { var:hp_art_step = 2 }
+		add_character_modifier = hp_art_$KEY$_2_modifier
+	}
+	else = { add_character_modifier = hp_art_$KEY$_3_modifier }
+}
+hp_art_clear_modifiers_effect = {
+	hp_art_clear_modifier_effect = { KEY = music }
+	hp_art_clear_modifier_effect = { KEY = storytelling }
+	hp_art_clear_modifier_effect = { KEY = riding }
+	hp_art_clear_modifier_effect = { KEY = falconry }
+	hp_art_clear_modifier_effect = { KEY = polo }
+	hp_art_clear_modifier_effect = { KEY = archery }
+	hp_art_clear_modifier_effect = { KEY = ball_games }
+	hp_art_clear_modifier_effect = { KEY = pitch_pot }
+	hp_art_clear_modifier_effect = { KEY = swings }
+	hp_art_clear_modifier_effect = { KEY = boating }
+	hp_art_clear_modifier_effect = { KEY = sledging }
+	hp_art_clear_modifier_effect = { KEY = board_games }
+	hp_art_clear_modifier_effect = { KEY = needlework }
+	hp_art_clear_modifier_effect = { KEY = cooking }
+	hp_art_clear_modifier_effect = { KEY = dance }
+	hp_art_clear_modifier_effect = { KEY = perfumes }
+	hp_art_clear_modifier_effect = { KEY = verse }
+	hp_art_clear_modifier_effect = { KEY = gardens }
+}
+hp_art_clear_modifier_effect = {
+	if = {
+		limit = { has_character_modifier = hp_art_$KEY$_1_modifier }
+		remove_character_modifier = hp_art_$KEY$_1_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_art_$KEY$_2_modifier }
+		remove_character_modifier = hp_art_$KEY$_2_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_art_$KEY$_3_modifier }
+		remove_character_modifier = hp_art_$KEY$_3_modifier
+	}
+}
+
+# Scope: a character. A hidden gift for one art
+hp_art_roll_gift_effect = {
+	random_list = {
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:music
+			}
+		}
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:storytelling
+			}
+		}
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:activity
+			}
+		}
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:board_games
+			}
+		}
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:needlework
+			}
+		}
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:cooking
+			}
+		}
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:dance
+			}
+		}
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:perfumes
+			}
+		}
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:verse
+			}
+		}
+		10 = {
+			set_variable = {
+				name = hp_art_gift
+				value = flag:gardens
+			}
+		}
+	}
+}
+
+# Scope: a consort; scope:hp_arts_liege. The arts they lean to, by talent and a little chance: var:hp_art_pick_1, and var:hp_art_pick_2
+# of another skill. var:hp_art_pick_3 is the better one of the ruler's own taste, if it is neither of these. Never the art
+# they have
+hp_art_choose_picks_effect = {
+	hp_art_clear_picks_effect = yes
+	save_scope_value_as = {
+		name = hp_art_best
+		value = -1
+	}
+	hp_art_weigh_first_effect = { ART = music }
+	hp_art_weigh_first_effect = { ART = storytelling }
+	hp_art_weigh_first_effect = { ART = activity }
+	hp_art_weigh_first_effect = { ART = board_games }
+	hp_art_weigh_first_effect = { ART = needlework }
+	hp_art_weigh_first_effect = { ART = cooking }
+	hp_art_weigh_first_effect = { ART = dance }
+	hp_art_weigh_first_effect = { ART = perfumes }
+	hp_art_weigh_first_effect = { ART = verse }
+	hp_art_weigh_first_effect = { ART = gardens }
+	save_scope_value_as = {
+		name = hp_art_best
+		value = -1
+	}
+	if = {
+		limit = {
+			NOR = {
+				var:hp_art_pick_1 ?= flag:music
+				var:hp_art_pick_1 ?= flag:storytelling
+			}
+		}
+		hp_art_weigh_second_effect = { ART = music }
+		hp_art_weigh_second_effect = { ART = storytelling }
+	}
+	if = {
+		limit = {
+			NOR = {
+				var:hp_art_pick_1 ?= flag:activity
+				var:hp_art_pick_1 ?= flag:board_games
+			}
+		}
+		hp_art_weigh_second_effect = { ART = activity }
+		hp_art_weigh_second_effect = { ART = board_games }
+	}
+	if = {
+		limit = {
+			NOR = {
+				var:hp_art_pick_1 ?= flag:needlework
+				var:hp_art_pick_1 ?= flag:cooking
+			}
+		}
+		hp_art_weigh_second_effect = { ART = needlework }
+		hp_art_weigh_second_effect = { ART = cooking }
+	}
+	if = {
+		limit = {
+			NOR = {
+				var:hp_art_pick_1 ?= flag:dance
+				var:hp_art_pick_1 ?= flag:perfumes
+			}
+		}
+		hp_art_weigh_second_effect = { ART = dance }
+		hp_art_weigh_second_effect = { ART = perfumes }
+	}
+	if = {
+		limit = {
+			NOR = {
+				var:hp_art_pick_1 ?= flag:verse
+				var:hp_art_pick_1 ?= flag:gardens
+			}
+		}
+		hp_art_weigh_second_effect = { ART = verse }
+		hp_art_weigh_second_effect = { ART = gardens }
+	}
+	save_scope_value_as = {
+		name = hp_art_best
+		value = -1
+	}
+	if = {
+		limit = {
+			scope:hp_arts_liege = { has_education_diplomacy_trigger = yes }
+		}
+		hp_art_weigh_taste_effect = { ART = music }
+		hp_art_weigh_taste_effect = { ART = storytelling }
+	}
+	if = {
+		limit = {
+			scope:hp_arts_liege = { has_education_martial_trigger = yes }
+		}
+		hp_art_weigh_taste_effect = { ART = activity }
+		hp_art_weigh_taste_effect = { ART = board_games }
+	}
+	if = {
+		limit = {
+			scope:hp_arts_liege = { has_education_stewardship_trigger = yes }
+		}
+		hp_art_weigh_taste_effect = { ART = needlework }
+		hp_art_weigh_taste_effect = { ART = cooking }
+	}
+	if = {
+		limit = {
+			scope:hp_arts_liege = { has_education_intrigue_trigger = yes }
+		}
+		hp_art_weigh_taste_effect = { ART = dance }
+		hp_art_weigh_taste_effect = { ART = perfumes }
+	}
+	if = {
+		limit = {
+			scope:hp_arts_liege = { has_education_learning_trigger = yes }
+		}
+		hp_art_weigh_taste_effect = { ART = verse }
+		hp_art_weigh_taste_effect = { ART = gardens }
+	}
+	if = {
+		limit = {
+			OR = {
+				var:hp_art_pick_1 ?= flag:activity
+				var:hp_art_pick_2 ?= flag:activity
+				var:hp_art_pick_3 ?= flag:activity
+			}
+		}
+		hp_art_choose_activity_effect = yes
+	}
+}
+hp_art_weigh_first_effect = {
+	save_scope_value_as = {
+		name = hp_art_try
+		value = {
+			value = hp_art_talent_$ART$
+			add = {
+				integer_range = {
+					min = 0
+					max = 12
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { var:hp_art ?= flag:$ART$ }
+			scope:hp_art_try > scope:hp_art_best
+		}
+		save_scope_value_as = {
+			name = hp_art_best
+			value = scope:hp_art_try
+		}
+		set_variable = {
+			name = hp_art_pick_1
+			value = flag:$ART$
+		}
+	}
+}
+hp_art_weigh_second_effect = {
+	save_scope_value_as = {
+		name = hp_art_try
+		value = {
+			value = hp_art_talent_$ART$
+			add = {
+				integer_range = {
+					min = 0
+					max = 12
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { var:hp_art ?= flag:$ART$ }
+			scope:hp_art_try > scope:hp_art_best
+		}
+		save_scope_value_as = {
+			name = hp_art_best
+			value = scope:hp_art_try
+		}
+		set_variable = {
+			name = hp_art_pick_2
+			value = flag:$ART$
+		}
+	}
+}
+hp_art_weigh_taste_effect = {
+	if = {
+		limit = {
+			NOR = {
+				var:hp_art ?= flag:$ART$
+				var:hp_art_pick_1 ?= flag:$ART$
+				var:hp_art_pick_2 ?= flag:$ART$
+			}
+			hp_art_talent_$ART$ > scope:hp_art_best
+		}
+		save_scope_value_as = {
+			name = hp_art_best
+			value = hp_art_talent_$ART$
+		}
+		set_variable = {
+			name = hp_art_pick_3
+			value = flag:$ART$
+		}
+	}
+}
+hp_art_clear_picks_effect = {
+	if = {
+		limit = { has_variable = hp_art_pick_1 }
+		remove_variable = hp_art_pick_1
+	}
+	if = {
+		limit = { has_variable = hp_art_pick_2 }
+		remove_variable = hp_art_pick_2
+	}
+	if = {
+		limit = { has_variable = hp_art_pick_3 }
+		remove_variable = hp_art_pick_3
+	}
+}
+
+# Scope: a consort; scope:hp_arts_liege. What Courtly Activity is for them, once and for all: by a tradition of their culture, or
+# by its heritage. A faith that forbids the hunt has no falconry
+hp_art_choose_activity_effect = {
+	if = {
+		limit = {
+			var:hp_art_activity ?= flag:falconry
+			hp_art_falconry_allowed_trigger = no
+		}
+		remove_variable = hp_art_activity
+	}
+	if = {
+		limit = { NOT = { has_variable = hp_art_activity } }
+		if = {
+			limit = {
+				culture = { has_cultural_tradition = tradition_ep2_avid_falconers }
+				hp_art_falconry_allowed_trigger = yes
+			}
+			hp_art_set_activity_effect = { ACTIVITY = falconry }
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_tradition = tradition_horse_lords
+						has_cultural_tradition = tradition_devoted_horsemanship
+					}
+				}
+			}
+			hp_art_set_activity_effect = { ACTIVITY = riding }
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_tradition = tradition_land_of_the_bow
+						has_cultural_tradition = tradition_longbow_competitions
+					}
+				}
+			}
+			hp_art_set_activity_effect = { ACTIVITY = archery }
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_chinese
+						has_cultural_pillar = heritage_hmongic
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = swings }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = polo }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = pitch_pot }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_korean
+						has_cultural_pillar = heritage_buyeo
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = swings }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = pitch_pot }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = { has_cultural_pillar = heritage_japonic }
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = boating }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = pitch_pot }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_indo_aryan
+						has_cultural_pillar = heritage_dravidian
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = ball_games }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = swings }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_viet
+						has_cultural_pillar = heritage_tai
+						has_cultural_pillar = heritage_mon_khmer
+						has_cultural_pillar = heritage_burman
+						has_cultural_pillar = heritage_austronesian
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = boating }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = swings }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = { has_cultural_pillar = heritage_iranian }
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = polo }
+				}
+				10 = {
+					trigger = { hp_art_falconry_allowed_trigger = yes }
+					hp_art_set_activity_effect = { ACTIVITY = falconry }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_arabic
+						has_cultural_pillar = heritage_berber
+						has_cultural_pillar = heritage_syriac
+						has_cultural_pillar = heritage_egyptian
+						has_cultural_pillar = heritage_israelite
+						has_cultural_pillar = heritage_phoenician
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					trigger = { hp_art_falconry_allowed_trigger = yes }
+					hp_art_set_activity_effect = { ACTIVITY = falconry }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = riding }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_turkic
+						has_cultural_pillar = heritage_mongolic
+						has_cultural_pillar = heritage_magyar
+						has_cultural_pillar = heritage_hunnic
+						has_cultural_pillar = heritage_tungusic
+						has_cultural_pillar = heritage_tibetan
+						has_cultural_pillar = heritage_qiangic
+						has_cultural_pillar = heritage_tocharian
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = riding }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = archery }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_byzantine
+						has_cultural_pillar = heritage_ancient_greek
+						has_cultural_pillar = heritage_caucasian
+						has_cultural_pillar = heritage_latin
+						has_cultural_pillar = heritage_iberian
+						has_cultural_pillar = heritage_frankish
+						has_cultural_pillar = heritage_gothic
+						has_cultural_pillar = heritage_central_germanic
+						has_cultural_pillar = heritage_west_germanic
+						has_cultural_pillar = heritage_brythonic
+						has_cultural_pillar = heritage_goidelic
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					trigger = { hp_art_falconry_allowed_trigger = yes }
+					hp_art_set_activity_effect = { ACTIVITY = falconry }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = riding }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_east_slavic
+						has_cultural_pillar = heritage_west_slavic
+						has_cultural_pillar = heritage_south_slavic
+						has_cultural_pillar = heritage_baltic
+						has_cultural_pillar = heritage_albanian
+						has_cultural_pillar = heritage_vlach
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = swings }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = riding }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_north_germanic
+						has_cultural_pillar = heritage_balto_finnic
+						has_cultural_pillar = heritage_volga_finnic
+						has_cultural_pillar = heritage_ugro_permian
+						has_cultural_pillar = heritage_nivkh
+						has_cultural_pillar = heritage_ainuic
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = sledging }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = archery }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_sahelian
+						has_cultural_pillar = heritage_senegambian
+						has_cultural_pillar = heritage_somalian
+						has_cultural_pillar = heritage_east_african
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = riding }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = archery }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_west_african
+						has_cultural_pillar = heritage_yoruba
+						has_cultural_pillar = heritage_akan
+						has_cultural_pillar = heritage_central_african
+						has_cultural_pillar = heritage_bantu
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = boating }
+				}
+				10 = {
+					hp_art_set_activity_effect = { ACTIVITY = ball_games }
+				}
+			}
+		}
+		else = {
+			hp_art_set_activity_effect = { ACTIVITY = riding }
+		}
+	}
+}
+hp_art_set_activity_effect = {
+	set_variable = {
+		name = hp_art_activity
+		value = flag:$ACTIVITY$
+	}
+}
+
+# Scope: a ruler; scope:hp_arts_liege, the same. Whoever is Renowned, art by art
+hp_art_stars_effect = {
+	hp_art_star_effect = { ART = music }
+	hp_art_star_effect = { ART = storytelling }
+	hp_art_star_effect = { ART = activity }
+	hp_art_star_effect = { ART = board_games }
+	hp_art_star_effect = { ART = needlework }
+	hp_art_star_effect = { ART = cooking }
+	hp_art_star_effect = { ART = dance }
+	hp_art_star_effect = { ART = perfumes }
+	hp_art_star_effect = { ART = verse }
+	hp_art_star_effect = { ART = gardens }
+}
+# Scope: the ruler's household is no longer theirs to play
+hp_art_stars_clear_effect = {
+	hp_art_star_clear_effect = { ART = music }
+	hp_art_star_clear_effect = { ART = storytelling }
+	hp_art_star_clear_effect = { ART = activity }
+	hp_art_star_clear_effect = { ART = board_games }
+	hp_art_star_clear_effect = { ART = needlework }
+	hp_art_star_clear_effect = { ART = cooking }
+	hp_art_star_clear_effect = { ART = dance }
+	hp_art_star_clear_effect = { ART = perfumes }
+	hp_art_star_clear_effect = { ART = verse }
+	hp_art_star_clear_effect = { ART = gardens }
+}
+# scope:hp_arts_liege; scope:hp_winner. The name is theirs from now on
+hp_art_name_star_effect = {
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:music }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_music
+				value = scope:hp_winner
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:storytelling }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_storytelling
+				value = scope:hp_winner
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:activity }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_activity
+				value = scope:hp_winner
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:board_games }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_board_games
+				value = scope:hp_winner
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:needlework }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_needlework
+				value = scope:hp_winner
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:cooking }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_cooking
+				value = scope:hp_winner
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:dance }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_dance
+				value = scope:hp_winner
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:perfumes }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_perfumes
+				value = scope:hp_winner
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:verse }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_verse
+				value = scope:hp_winner
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_winner = { var:hp_art ?= flag:gardens }
+		}
+		scope:hp_arts_liege = {
+			set_variable = {
+				name = hp_art_star_gardens
+				value = scope:hp_winner
+			}
+		}
+	}
+}
+# scope:hp_arts_liege; scope:hp_artist, ready to be proved. Whoever has the name now, as scope:hp_holder
+hp_art_find_holder_effect = {
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:music }
+		}
+		scope:hp_arts_liege.var:hp_art_star_music ?= { save_scope_as = hp_holder }
+	}
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:storytelling }
+		}
+		scope:hp_arts_liege.var:hp_art_star_storytelling ?= { save_scope_as = hp_holder }
+	}
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:activity }
+		}
+		scope:hp_arts_liege.var:hp_art_star_activity ?= { save_scope_as = hp_holder }
+	}
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:board_games }
+		}
+		scope:hp_arts_liege.var:hp_art_star_board_games ?= { save_scope_as = hp_holder }
+	}
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:needlework }
+		}
+		scope:hp_arts_liege.var:hp_art_star_needlework ?= { save_scope_as = hp_holder }
+	}
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:cooking }
+		}
+		scope:hp_arts_liege.var:hp_art_star_cooking ?= { save_scope_as = hp_holder }
+	}
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:dance }
+		}
+		scope:hp_arts_liege.var:hp_art_star_dance ?= { save_scope_as = hp_holder }
+	}
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:perfumes }
+		}
+		scope:hp_arts_liege.var:hp_art_star_perfumes ?= { save_scope_as = hp_holder }
+	}
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:verse }
+		}
+		scope:hp_arts_liege.var:hp_art_star_verse ?= { save_scope_as = hp_holder }
+	}
+	if = {
+		limit = {
+			scope:hp_artist = { var:hp_art ?= flag:gardens }
+		}
+		scope:hp_arts_liege.var:hp_art_star_gardens ?= { save_scope_as = hp_holder }
+	}
+}

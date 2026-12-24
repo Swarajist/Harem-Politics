@@ -12978,7 +12978,7 @@ harem_politics.0012 = {
 				}
 			}
 			20 = {
-				desc = harem_politics.0012.a.defeat
+				desc = harem_politics.0012.b.defeat
 				compare_modifier = {
 					value = scope:duel_value
 				}
@@ -17589,6 +17589,7 @@ harem_politics.0017 = {
 	immediate = {
 		save_scope_as = harem_liege
 		save_scope_as = liege
+		save_scope_as = hp_arts_liege
 		#Create Yanwan
 		create_yanwan_effect = yes
 	}
@@ -17602,6 +17603,9 @@ harem_politics.0017 = {
 		take_special_concubine_event_effect = {
 			RECIPIENT = scope:yanwan
 			FLAG = yanwan
+		}
+		scope:yanwan = {
+			hp_art_arrive_effect = { ART = needlework }
 		}
 		had_sex_with_effect = {
 			CHARACTER = scope:yanwan
@@ -29505,6 +29509,7 @@ harem_politics.0032 = {
 	immediate = {
 		save_scope_as = harem_liege
 		save_scope_as = liege
+		save_scope_as = hp_arts_liege
 		every_consort = { #Find Hui
 			limit = {
 				harem_politics_hui_gui_fei_trigger = yes
@@ -29587,6 +29592,9 @@ harem_politics.0032 = {
 			RECIPIENT = scope:mei_pin
 			CURRENT_CONSORT = scope:hui_gui_fei
 			FLAG = mei
+		}
+		scope:mei_pin = {
+			hp_art_arrive_effect = { ART = music }
 		}
 		had_sex_with_effect = {
 			CHARACTER = scope:mei_pin
@@ -33831,6 +33839,7 @@ harem_politics.0038 = {
 	}
 	
 	immediate = {
+		save_scope_as = hp_arts_liege
 		play_music_cue = mx_cue_banquet
 		stress_impact = {
 			base = minor_stress_impact_loss
@@ -34045,6 +34054,9 @@ harem_politics.0038 = {
 		harem_politics_0038_make_concubine_effect = {
 			JARYA = scope:jarya_1
 		}
+		scope:jarya_1 = {
+			hp_art_arrive_effect = { ART = dance }
+		}
 
 		ai_chance = {
             base = 10
@@ -34165,6 +34177,9 @@ harem_politics.0038 = {
 		harem_politics_0038_make_concubine_effect = {
 			JARYA = scope:jarya_2
 		}
+		scope:jarya_2 = {
+			hp_art_arrive_effect = { ART = dance }
+		}
 
 		ai_chance = {
             base = 10
@@ -34284,6 +34299,9 @@ harem_politics.0038 = {
 		}
 		harem_politics_0038_make_concubine_effect = {
 			JARYA = scope:jarya_3
+		}
+		scope:jarya_3 = {
+			hp_art_arrive_effect = { ART = dance }
 		}
 
 		ai_chance = {
@@ -36444,6 +36462,7 @@ harem_politics.0043 = {
 	immediate = {
 		save_scope_as = harem_liege
 		save_scope_as = liege
+		save_scope_as = hp_arts_liege
 		play_music_cue = "mx_cue_seduction"
 
 		#Create Nurbanu
@@ -36460,6 +36479,9 @@ harem_politics.0043 = {
 		take_special_concubine_event_effect = {
 			RECIPIENT = scope:nurbanu
 			FLAG = nurbanu
+		}
+		scope:nurbanu = {
+			hp_art_arrive_effect = { ART = music }
 		}
 		stress_impact = {
 			chaste = minor_stress_impact_gain 
@@ -41453,7 +41475,7 @@ scripted_trigger yang_shufei_murder_trigger = {
 		}
 		any_court_position_holder = {
 			type = food_taster_court_position
-			aptitude:hp_harem_keeper_court_position = 5
+			aptitude:food_taster_court_position = 5
 			this != scope:yang_shufei
 		}
 	}
@@ -41704,7 +41726,7 @@ harem_politics.0051 = {
 					modifier = {
 						any_court_position_holder = {
 							type = food_taster_court_position
-							aptitude:hp_harem_keeper_court_position >= 3
+							aptitude:food_taster_court_position >= 3
 							this != scope:yang_shufei
 						}
 						add = -2
@@ -41712,7 +41734,7 @@ harem_politics.0051 = {
 					modifier = {
 						any_court_position_holder = {
 							type = food_taster_court_position
-							aptitude:hp_harem_keeper_court_position >= 4
+							aptitude:food_taster_court_position >= 4
 							this != scope:yang_shufei
 						}
 						add = -1

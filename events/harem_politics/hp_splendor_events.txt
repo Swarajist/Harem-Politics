@@ -64,6 +64,159 @@ hp_splendor.0001 = {
 			trigger = { scope:hp_beauty_wits ?= flag:skilled }
 			desc = hp_splendor.0001.wits_skilled
 		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:music }
+			}
+			desc = hp_splendor.0001.art_music
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:storytelling }
+			}
+			desc = hp_splendor.0001.art_storytelling
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:riding
+				}
+			}
+			desc = hp_splendor.0001.art_riding
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:falconry
+				}
+			}
+			desc = hp_splendor.0001.art_falconry
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:polo
+				}
+			}
+			desc = hp_splendor.0001.art_polo
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:archery
+				}
+			}
+			desc = hp_splendor.0001.art_archery
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:ball_games
+				}
+			}
+			desc = hp_splendor.0001.art_ball_games
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:pitch_pot
+				}
+			}
+			desc = hp_splendor.0001.art_pitch_pot
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:swings
+				}
+			}
+			desc = hp_splendor.0001.art_swings
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:boating
+				}
+			}
+			desc = hp_splendor.0001.art_boating
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:sledging
+				}
+			}
+			desc = hp_splendor.0001.art_sledging
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:board_games }
+			}
+			desc = hp_splendor.0001.art_board_games
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:needlework }
+			}
+			desc = hp_splendor.0001.art_needlework
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:cooking }
+			}
+			desc = hp_splendor.0001.art_cooking
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:dance }
+			}
+			desc = hp_splendor.0001.art_dance
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:perfumes }
+			}
+			desc = hp_splendor.0001.art_perfumes
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:verse }
+			}
+			desc = hp_splendor.0001.art_verse
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_beauty_wits ?= flag:art
+				scope:bride = { var:hp_art ?= flag:gardens }
+			}
+			desc = hp_splendor.0001.art_gardens
+		}
 		# Whom the Head has chosen for
 		first_valid = {
 			triggered_desc = {
@@ -95,6 +248,7 @@ hp_splendor.0001 = {
 
 	immediate = {
 		save_scope_as = liege
+		save_scope_as = hp_arts_liege
 		var:hp_task_head = { save_scope_as = hp_presenter }
 		hidden_effect = {
 			calyver_create_candidate_effect = yes

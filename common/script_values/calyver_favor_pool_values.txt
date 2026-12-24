@@ -246,7 +246,7 @@ hp_raised_primary_favor_floor = {
 # None of these values reads root: the Harem window's refresh runs them from character interactions, which have none.
 # The ruler is this (prev inside their lists); the kin values take the ruler as prev.
 
-# Root = a consort. Her worth to the harem's splendor: beauty, birth and education.
+# Root = a consort. Her worth to the harem's splendor: beauty, birth, education and her art.
 calyver_harem_splendor_consort_quality = {
 	value = 5
 	if = {
@@ -293,9 +293,20 @@ calyver_harem_splendor_consort_quality = {
 		limit = { has_character_modifier = hp_harem_graces_modifier }
 		add = 3
 	}
+	if = { # Accomplished or Renowned in an art
+		limit = { has_variable = hp_art_step }
+		if = {
+			limit = { var:hp_art_step = 3 }
+			add = 4
+		}
+		else_if = {
+			limit = { var:hp_art_step = 2 }
+			add = 2
+		}
+	}
 }
 # Root = a consort. What they are worth to the harem: 1 for an ordinary consort, from 0.5 to 3
-# by beauty, birth and education (calyver_harem_splendor_consort_quality)
+# by beauty, birth, education and art (calyver_harem_splendor_consort_quality)
 hp_spl_consort_worth = {
 	value = calyver_harem_splendor_consort_quality
 	subtract = 5

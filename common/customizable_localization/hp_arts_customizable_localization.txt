@@ -1,0 +1,736 @@
+﻿## Harem Politics: the consorts' arts, by name. Written by a script ##
+
+# Their art: music, the swings
+hp_art_name = {
+	type = character
+
+	text = {
+		trigger = { var:hp_art ?= flag:music }
+		localization_key = hp_art_name_music
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:storytelling }
+		localization_key = hp_art_name_storytelling
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:riding
+		}
+		localization_key = hp_art_name_riding
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+		}
+		localization_key = hp_art_name_falconry
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:polo
+		}
+		localization_key = hp_art_name_polo
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+		}
+		localization_key = hp_art_name_archery
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:ball_games
+		}
+		localization_key = hp_art_name_ball_games
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:pitch_pot
+		}
+		localization_key = hp_art_name_pitch_pot
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:swings
+		}
+		localization_key = hp_art_name_swings
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:boating
+		}
+		localization_key = hp_art_name_boating
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:sledging
+		}
+		localization_key = hp_art_name_sledging
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:board_games }
+		localization_key = hp_art_name_board_games
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:needlework }
+		localization_key = hp_art_name_needlework
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:cooking }
+		localization_key = hp_art_name_cooking
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:dance }
+		localization_key = hp_art_name_dance
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:perfumes }
+		localization_key = hp_art_name_perfumes
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:verse }
+		localization_key = hp_art_name_verse
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:gardens }
+		localization_key = hp_art_name_gardens
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_name_none
+	}
+}
+
+# In their art: in Music, on the Swings
+hp_art_in = {
+	type = character
+
+	text = {
+		trigger = { var:hp_art ?= flag:music }
+		localization_key = hp_art_in_music
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:storytelling }
+		localization_key = hp_art_in_storytelling
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:riding
+		}
+		localization_key = hp_art_in_riding
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+		}
+		localization_key = hp_art_in_falconry
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:polo
+		}
+		localization_key = hp_art_in_polo
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+		}
+		localization_key = hp_art_in_archery
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:ball_games
+		}
+		localization_key = hp_art_in_ball_games
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:pitch_pot
+		}
+		localization_key = hp_art_in_pitch_pot
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:swings
+		}
+		localization_key = hp_art_in_swings
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:boating
+		}
+		localization_key = hp_art_in_boating
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:sledging
+		}
+		localization_key = hp_art_in_sledging
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:board_games }
+		localization_key = hp_art_in_board_games
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:needlework }
+		localization_key = hp_art_in_needlework
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:cooking }
+		localization_key = hp_art_in_cooking
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:dance }
+		localization_key = hp_art_in_dance
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:perfumes }
+		localization_key = hp_art_in_perfumes
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:verse }
+		localization_key = hp_art_in_verse
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:gardens }
+		localization_key = hp_art_in_gardens
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_in_none
+	}
+}
+
+# What they would like for being the best at it
+hp_art_reward = {
+	type = character
+
+	text = {
+		trigger = { var:hp_art ?= flag:music }
+		localization_key = hp_art_reward_music
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:storytelling }
+		localization_key = hp_art_reward_storytelling
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:riding
+		}
+		localization_key = hp_art_reward_riding
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+		}
+		localization_key = hp_art_reward_falconry
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:polo
+		}
+		localization_key = hp_art_reward_polo
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+		}
+		localization_key = hp_art_reward_archery
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:ball_games
+		}
+		localization_key = hp_art_reward_ball_games
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:pitch_pot
+		}
+		localization_key = hp_art_reward_pitch_pot
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:swings
+		}
+		localization_key = hp_art_reward_swings
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:boating
+		}
+		localization_key = hp_art_reward_boating
+	}
+	text = {
+		trigger = {
+			var:hp_art ?= flag:activity
+			var:hp_art_activity ?= flag:sledging
+		}
+		localization_key = hp_art_reward_sledging
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:board_games }
+		localization_key = hp_art_reward_board_games
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:needlework }
+		localization_key = hp_art_reward_needlework
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:cooking }
+		localization_key = hp_art_reward_cooking
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:dance }
+		localization_key = hp_art_reward_dance
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:perfumes }
+		localization_key = hp_art_reward_perfumes
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:verse }
+		localization_key = hp_art_reward_verse
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:gardens }
+		localization_key = hp_art_reward_gardens
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_reward_none
+	}
+}
+
+# The art they lean to most
+hp_art_pick_1_name = {
+	type = character
+
+	text = {
+		trigger = { var:hp_art_pick_1 ?= flag:music }
+		localization_key = hp_art_name_music
+	}
+	text = {
+		trigger = { var:hp_art_pick_1 ?= flag:storytelling }
+		localization_key = hp_art_name_storytelling
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_1 ?= flag:activity
+			var:hp_art_activity ?= flag:riding
+		}
+		localization_key = hp_art_name_riding
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_1 ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+		}
+		localization_key = hp_art_name_falconry
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_1 ?= flag:activity
+			var:hp_art_activity ?= flag:polo
+		}
+		localization_key = hp_art_name_polo
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_1 ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+		}
+		localization_key = hp_art_name_archery
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_1 ?= flag:activity
+			var:hp_art_activity ?= flag:ball_games
+		}
+		localization_key = hp_art_name_ball_games
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_1 ?= flag:activity
+			var:hp_art_activity ?= flag:pitch_pot
+		}
+		localization_key = hp_art_name_pitch_pot
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_1 ?= flag:activity
+			var:hp_art_activity ?= flag:swings
+		}
+		localization_key = hp_art_name_swings
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_1 ?= flag:activity
+			var:hp_art_activity ?= flag:boating
+		}
+		localization_key = hp_art_name_boating
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_1 ?= flag:activity
+			var:hp_art_activity ?= flag:sledging
+		}
+		localization_key = hp_art_name_sledging
+	}
+	text = {
+		trigger = { var:hp_art_pick_1 ?= flag:board_games }
+		localization_key = hp_art_name_board_games
+	}
+	text = {
+		trigger = { var:hp_art_pick_1 ?= flag:needlework }
+		localization_key = hp_art_name_needlework
+	}
+	text = {
+		trigger = { var:hp_art_pick_1 ?= flag:cooking }
+		localization_key = hp_art_name_cooking
+	}
+	text = {
+		trigger = { var:hp_art_pick_1 ?= flag:dance }
+		localization_key = hp_art_name_dance
+	}
+	text = {
+		trigger = { var:hp_art_pick_1 ?= flag:perfumes }
+		localization_key = hp_art_name_perfumes
+	}
+	text = {
+		trigger = { var:hp_art_pick_1 ?= flag:verse }
+		localization_key = hp_art_name_verse
+	}
+	text = {
+		trigger = { var:hp_art_pick_1 ?= flag:gardens }
+		localization_key = hp_art_name_gardens
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_name_none
+	}
+}
+
+# The second
+hp_art_pick_2_name = {
+	type = character
+
+	text = {
+		trigger = { var:hp_art_pick_2 ?= flag:music }
+		localization_key = hp_art_name_music
+	}
+	text = {
+		trigger = { var:hp_art_pick_2 ?= flag:storytelling }
+		localization_key = hp_art_name_storytelling
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_2 ?= flag:activity
+			var:hp_art_activity ?= flag:riding
+		}
+		localization_key = hp_art_name_riding
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_2 ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+		}
+		localization_key = hp_art_name_falconry
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_2 ?= flag:activity
+			var:hp_art_activity ?= flag:polo
+		}
+		localization_key = hp_art_name_polo
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_2 ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+		}
+		localization_key = hp_art_name_archery
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_2 ?= flag:activity
+			var:hp_art_activity ?= flag:ball_games
+		}
+		localization_key = hp_art_name_ball_games
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_2 ?= flag:activity
+			var:hp_art_activity ?= flag:pitch_pot
+		}
+		localization_key = hp_art_name_pitch_pot
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_2 ?= flag:activity
+			var:hp_art_activity ?= flag:swings
+		}
+		localization_key = hp_art_name_swings
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_2 ?= flag:activity
+			var:hp_art_activity ?= flag:boating
+		}
+		localization_key = hp_art_name_boating
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_2 ?= flag:activity
+			var:hp_art_activity ?= flag:sledging
+		}
+		localization_key = hp_art_name_sledging
+	}
+	text = {
+		trigger = { var:hp_art_pick_2 ?= flag:board_games }
+		localization_key = hp_art_name_board_games
+	}
+	text = {
+		trigger = { var:hp_art_pick_2 ?= flag:needlework }
+		localization_key = hp_art_name_needlework
+	}
+	text = {
+		trigger = { var:hp_art_pick_2 ?= flag:cooking }
+		localization_key = hp_art_name_cooking
+	}
+	text = {
+		trigger = { var:hp_art_pick_2 ?= flag:dance }
+		localization_key = hp_art_name_dance
+	}
+	text = {
+		trigger = { var:hp_art_pick_2 ?= flag:perfumes }
+		localization_key = hp_art_name_perfumes
+	}
+	text = {
+		trigger = { var:hp_art_pick_2 ?= flag:verse }
+		localization_key = hp_art_name_verse
+	}
+	text = {
+		trigger = { var:hp_art_pick_2 ?= flag:gardens }
+		localization_key = hp_art_name_gardens
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_name_none
+	}
+}
+
+# The one to the ruler's taste
+hp_art_pick_3_name = {
+	type = character
+
+	text = {
+		trigger = { var:hp_art_pick_3 ?= flag:music }
+		localization_key = hp_art_name_music
+	}
+	text = {
+		trigger = { var:hp_art_pick_3 ?= flag:storytelling }
+		localization_key = hp_art_name_storytelling
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_3 ?= flag:activity
+			var:hp_art_activity ?= flag:riding
+		}
+		localization_key = hp_art_name_riding
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_3 ?= flag:activity
+			var:hp_art_activity ?= flag:falconry
+		}
+		localization_key = hp_art_name_falconry
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_3 ?= flag:activity
+			var:hp_art_activity ?= flag:polo
+		}
+		localization_key = hp_art_name_polo
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_3 ?= flag:activity
+			var:hp_art_activity ?= flag:archery
+		}
+		localization_key = hp_art_name_archery
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_3 ?= flag:activity
+			var:hp_art_activity ?= flag:ball_games
+		}
+		localization_key = hp_art_name_ball_games
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_3 ?= flag:activity
+			var:hp_art_activity ?= flag:pitch_pot
+		}
+		localization_key = hp_art_name_pitch_pot
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_3 ?= flag:activity
+			var:hp_art_activity ?= flag:swings
+		}
+		localization_key = hp_art_name_swings
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_3 ?= flag:activity
+			var:hp_art_activity ?= flag:boating
+		}
+		localization_key = hp_art_name_boating
+	}
+	text = {
+		trigger = {
+			var:hp_art_pick_3 ?= flag:activity
+			var:hp_art_activity ?= flag:sledging
+		}
+		localization_key = hp_art_name_sledging
+	}
+	text = {
+		trigger = { var:hp_art_pick_3 ?= flag:board_games }
+		localization_key = hp_art_name_board_games
+	}
+	text = {
+		trigger = { var:hp_art_pick_3 ?= flag:needlework }
+		localization_key = hp_art_name_needlework
+	}
+	text = {
+		trigger = { var:hp_art_pick_3 ?= flag:cooking }
+		localization_key = hp_art_name_cooking
+	}
+	text = {
+		trigger = { var:hp_art_pick_3 ?= flag:dance }
+		localization_key = hp_art_name_dance
+	}
+	text = {
+		trigger = { var:hp_art_pick_3 ?= flag:perfumes }
+		localization_key = hp_art_name_perfumes
+	}
+	text = {
+		trigger = { var:hp_art_pick_3 ?= flag:verse }
+		localization_key = hp_art_name_verse
+	}
+	text = {
+		trigger = { var:hp_art_pick_3 ?= flag:gardens }
+		localization_key = hp_art_name_gardens
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_name_none
+	}
+}
+
+# What the ruler gains when they are Renowned
+hp_art_star_name = {
+	type = character
+
+	text = {
+		trigger = { var:hp_art ?= flag:music }
+		localization_key = hp_art_star_name_music
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:storytelling }
+		localization_key = hp_art_star_name_storytelling
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:activity }
+		localization_key = hp_art_star_name_activity
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:board_games }
+		localization_key = hp_art_star_name_board_games
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:needlework }
+		localization_key = hp_art_star_name_needlework
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:cooking }
+		localization_key = hp_art_star_name_cooking
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:dance }
+		localization_key = hp_art_star_name_dance
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:perfumes }
+		localization_key = hp_art_star_name_perfumes
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:verse }
+		localization_key = hp_art_star_name_verse
+	}
+	text = {
+		trigger = { var:hp_art ?= flag:gardens }
+		localization_key = hp_art_star_name_gardens
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_name_none
+	}
+}
+
+# Their step
+hp_art_step_name = {
+	type = character
+
+	text = {
+		trigger = {
+			has_variable = hp_art_step
+			var:hp_art_step = 1
+		}
+		localization_key = hp_art_step_1
+	}
+	text = {
+		trigger = {
+			has_variable = hp_art_step
+			var:hp_art_step = 2
+		}
+		localization_key = hp_art_step_2
+	}
+	text = {
+		trigger = {
+			has_variable = hp_art_step
+			var:hp_art_step = 3
+		}
+		localization_key = hp_art_step_3
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_art_name_none
+	}
+}

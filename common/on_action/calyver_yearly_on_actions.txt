@@ -135,7 +135,6 @@ calyver_consort_events_on_actions = {
 				limit = {
 					NOT = {
 						any_consort = {
-							is_ai = yes
 							highest_held_title_tier > tier_barony
 							is_landed_or_landless_administrative_or_theocratic = yes
 							has_settled_harem_trigger = yes

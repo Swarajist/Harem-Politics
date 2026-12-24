@@ -1,0 +1,538 @@
+﻿## Harem Politics: the consorts' arts (docs/harem-arts-spec.md) ##
+
+# The favor an art brings, flat, for as long as they have it (part of hp_fav_buckets_value, but it doesn't fade), and what it
+# brings if it is to the ruler's taste: one of the two arts of the ruler's own education
+hp_art_favor_1 = 20
+hp_art_favor_1_taste = 30
+hp_art_favor_2 = 45
+hp_art_favor_2_taste = 70
+hp_art_favor_3 = 80
+hp_art_favor_3_taste = 120
+# What talent each step asks for, of 100
+hp_art_accomplished_talent = 40
+hp_art_renowned_talent = 60
+
+# Scope: a consort in a player's harem. The favor their art brings
+hp_art_favor_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = hp_art_step
+			var:hp_fav_liege ?= { is_ai = no }
+		}
+		if = {
+			limit = { var:hp_art_step = 1 }
+			value = hp_art_favor_1
+			if = {
+				limit = { hp_art_to_taste_trigger = { LIEGE = var:hp_fav_liege } }
+				value = hp_art_favor_1_taste
+			}
+		}
+		else_if = {
+			limit = { var:hp_art_step = 2 }
+			value = hp_art_favor_2
+			if = {
+				limit = { hp_art_to_taste_trigger = { LIEGE = var:hp_fav_liege } }
+				value = hp_art_favor_2_taste
+			}
+		}
+		else_if = {
+			limit = { var:hp_art_step = 3 }
+			value = hp_art_favor_3
+			if = {
+				limit = { hp_art_to_taste_trigger = { LIEGE = var:hp_fav_liege } }
+				value = hp_art_favor_3_taste
+			}
+		}
+	}
+}
+
+### Talent, 0 to 100: scope = a character ###
+# The art's skill, 2.5 a point up to 50; a hidden gift 30; two traits that help and two that hinder, 10 each; a tradition of
+# their culture 10. Education and intellect are in the skill already
+hp_art_talent_music = {
+	value = 0
+	add = {
+		value = diplomacy
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:music }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = gregarious }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = lifestyle_reveler }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = shy }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_tradition = tradition_music_theory }
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+hp_art_talent_storytelling = {
+	value = 0
+	add = {
+		value = diplomacy
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:storytelling }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = eccentric }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = deceitful }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = stuttering }
+		add = -10
+	}
+	if = {
+		limit = { has_trait = lisping }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_tradition = tradition_storytellers }
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+hp_art_talent_activity = {
+	value = 0
+	add = {
+		value = martial
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:activity }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = athletic }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = brave }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = craven }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = {
+				OR = {
+					has_cultural_tradition = tradition_horse_lords
+					has_cultural_tradition = tradition_devoted_horsemanship
+					has_cultural_tradition = tradition_ep2_avid_falconers
+					has_cultural_tradition = tradition_land_of_the_bow
+				}
+			}
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+hp_art_talent_board_games = {
+	value = 0
+	add = {
+		value = martial
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:board_games }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = patient }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = strategist }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = impatient }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_tradition = tradition_fp2_strategy_gamers }
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+hp_art_talent_needlework = {
+	value = 0
+	add = {
+		value = stewardship
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:needlework }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = patient }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = diligent }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = lazy }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_tradition = tradition_artisans }
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+hp_art_talent_cooking = {
+	value = 0
+	add = {
+		value = stewardship
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:cooking }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = gluttonous }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = generous }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = inappetetic }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_tradition = tradition_culinary_art }
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+hp_art_talent_dance = {
+	value = 0
+	add = {
+		value = intrigue
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:dance }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = lustful }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = athletic }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = clubfooted }
+		add = -10
+	}
+	if = {
+		limit = { has_trait = shy }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_tradition = tradition_festivities }
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+hp_art_talent_perfumes = {
+	value = 0
+	add = {
+		value = intrigue
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:perfumes }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = seducer }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = arrogant }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = humble }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_tradition = tradition_ce1_ritual_washing }
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+hp_art_talent_verse = {
+	value = 0
+	add = {
+		value = learning
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:verse }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = lifestyle_poet }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = journaller }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = impatient }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_tradition = tradition_poetry }
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+hp_art_talent_gardens = {
+	value = 0
+	add = {
+		value = learning
+		multiply = 2.5
+		min = 0
+		max = 50
+	}
+	if = {
+		limit = { var:hp_art_gift ?= flag:gardens }
+		add = 30
+	}
+	if = {
+		limit = { has_trait = lifestyle_gardener }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = lifestyle_herbalist }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = lazy }
+		add = -10
+	}
+	if = {
+		limit = {
+			culture = {
+				OR = {
+					has_cultural_tradition = tradition_gardening
+					has_cultural_tradition = tradition_medicinal_plants
+				}
+			}
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+
+# Scope: a consort with an art. Their talent for it
+hp_art_talent_own = {
+	value = 0
+	if = {
+		limit = { var:hp_art ?= flag:music }
+		value = hp_art_talent_music
+	}
+	else_if = {
+		limit = { var:hp_art ?= flag:storytelling }
+		value = hp_art_talent_storytelling
+	}
+	else_if = {
+		limit = { var:hp_art ?= flag:activity }
+		value = hp_art_talent_activity
+	}
+	else_if = {
+		limit = { var:hp_art ?= flag:board_games }
+		value = hp_art_talent_board_games
+	}
+	else_if = {
+		limit = { var:hp_art ?= flag:needlework }
+		value = hp_art_talent_needlework
+	}
+	else_if = {
+		limit = { var:hp_art ?= flag:cooking }
+		value = hp_art_talent_cooking
+	}
+	else_if = {
+		limit = { var:hp_art ?= flag:dance }
+		value = hp_art_talent_dance
+	}
+	else_if = {
+		limit = { var:hp_art ?= flag:perfumes }
+		value = hp_art_talent_perfumes
+	}
+	else_if = {
+		limit = { var:hp_art ?= flag:verse }
+		value = hp_art_talent_verse
+	}
+	else_if = {
+		limit = { var:hp_art ?= flag:gardens }
+		value = hp_art_talent_gardens
+	}
+}
+
+# Scope: a consort with var:hp_art_pick_3 (hp_art_choose_picks_effect). Their talent for that one
+hp_art_talent_pick_3 = {
+	value = 0
+	if = {
+		limit = { var:hp_art_pick_3 ?= flag:music }
+		value = hp_art_talent_music
+	}
+	else_if = {
+		limit = { var:hp_art_pick_3 ?= flag:storytelling }
+		value = hp_art_talent_storytelling
+	}
+	else_if = {
+		limit = { var:hp_art_pick_3 ?= flag:activity }
+		value = hp_art_talent_activity
+	}
+	else_if = {
+		limit = { var:hp_art_pick_3 ?= flag:board_games }
+		value = hp_art_talent_board_games
+	}
+	else_if = {
+		limit = { var:hp_art_pick_3 ?= flag:needlework }
+		value = hp_art_talent_needlework
+	}
+	else_if = {
+		limit = { var:hp_art_pick_3 ?= flag:cooking }
+		value = hp_art_talent_cooking
+	}
+	else_if = {
+		limit = { var:hp_art_pick_3 ?= flag:dance }
+		value = hp_art_talent_dance
+	}
+	else_if = {
+		limit = { var:hp_art_pick_3 ?= flag:perfumes }
+		value = hp_art_talent_perfumes
+	}
+	else_if = {
+		limit = { var:hp_art_pick_3 ?= flag:verse }
+		value = hp_art_talent_verse
+	}
+	else_if = {
+		limit = { var:hp_art_pick_3 ?= flag:gardens }
+		value = hp_art_talent_gardens
+	}
+}
+
+# Scope: a consort with an art; scope:hp_arts_liege = the ruler. The practice a month brings, of the 100 a step asks for
+hp_art_month_practice = {
+	value = hp_art_talent_own
+	divide = 20
+	if = {
+		limit = {
+			OR = {
+				has_trait = diligent
+				has_trait = ambitious
+			}
+		}
+		multiply = 1.25
+	}
+	if = {
+		limit = { has_trait = lazy }
+		multiply = 0.5
+	}
+	# Too little to eat
+	if = {
+		limit = {
+			OR = {
+				has_character_modifier = hp_neglect_underfed_modifier
+				has_character_modifier = hp_neglect_malnourished_modifier
+			}
+		}
+		multiply = 0.5
+	}
+	# Self-taught, and not yet versed in the harem's ways
+	if = {
+		limit = { hp_art_has_graces_trigger = no }
+		multiply = 0.5
+	}
+	min = 0.5
+}
+
+# Scope: scope:hp_artist or scope:hp_holder. How well they do on the day of the contest (hp_arts.0211)
+hp_art_contest_score = {
+	value = hp_art_talent_own
+	add = {
+		integer_range = {
+			min = 0
+			max = 30
+		}
+	}
+}

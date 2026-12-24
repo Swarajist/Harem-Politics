@@ -846,6 +846,8 @@ hp_fav_buckets_value = {
 		limit = { has_variable = hp_fav_b_events }
 		add = var:hp_fav_b_events
 	}
+	# Their art, for as long as they have it: it doesn't fade (hp_arts_values.txt)
+	add = hp_art_favor_value
 }
 hp_fav_shown_value = {
 	value = 0

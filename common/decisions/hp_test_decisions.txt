@@ -467,3 +467,57 @@ hp_test_beauty_found_decision = {
 
 	ai_check_interval = 0
 }
+
+# Debug: a message for each consort with their art, practice and talent
+hp_test_arts_report_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { count >= 1 }
+	}
+
+	effect = { hp_test_arts_report_effect = yes }
+
+	ai_check_interval = 0
+}
+
+# Debug: everyone has Harem Graces and an art, or 50 practice; a month of the arts goes by, and an event may come
+hp_test_arts_advance_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { count >= 1 }
+	}
+
+	effect = { hp_test_arts_advance_effect = yes }
+
+	ai_check_interval = 0
+}
+
+# Debug: somebody is ready to be Renowned, or to challenge whoever is
+hp_test_arts_ready_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_consort = { count >= 1 }
+	}
+
+	effect = { hp_test_arts_ready_effect = yes }
+
+	ai_check_interval = 0
+}

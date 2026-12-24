@@ -3,7 +3,10 @@
  # Harem window: a consort's favor (the favor bar's tooltip)
  HP_FAV_TT_EMPTY: ""
  HP_HAREM_FAVOR_TT: "#T [consort_favor|E]#!\n[Character.GetShortUIName] has [Character.MakeScope.Var('favor').GetValue|0] of 964: [Character.Custom('consort_favor_level')][SelectLocalization( Character.MakeScope.Var('hp_fav_points').IsSet, 'HP_FAV_TT_DETAIL', 'HP_FAV_TT_EMPTY' )]"
- HP_FAV_TT_DETAIL: "\nEarned favor #V [Character.MakeScope.Var('hp_fav_earned').GetValue|0]#!, plus her bonus favor\n$HP_FAV_TT_CLAIM$\n$HP_FAV_TT_INCOME$"
+ HP_FAV_TT_DETAIL: "\nEarned favor #V [Character.MakeScope.Var('hp_fav_earned').GetValue|0]#!, plus her bonus favor$HP_FAV_TT_ART$\n$HP_FAV_TT_CLAIM$\n$HP_FAV_TT_INCOME$"
+ HP_FAV_TT_ART: "[SelectLocalization( Character.MakeScope.Var('hp_art_step').IsSet, 'HP_FAV_TT_ART_LINE', 'HP_FAV_TT_EMPTY' )]"
+ HP_FAV_TT_ART_LINE: "\n[Character.Custom('hp_art_step_name')] [Character.Custom('hp_art_in')]: [Character.MakeScope.ScriptValue('hp_art_favor_value')|=+0] of the bonus[SelectLocalization( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_art_step').GetValue, '(CFixedPoint)3' ), 'HP_FAV_TT_EMPTY', 'HP_FAV_TT_ART_PRACTICE' )]"
+ HP_FAV_TT_ART_PRACTICE: " #weak ([Character.MakeScope.Var('hp_art_progress').GetValue|0]% of the way to the next step)#!"
  HP_FAV_TT_CLAIM: "\n#T Her claim#!\nWhat she asks of the household's favor each month: #V [Character.MakeScope.Var('hp_fav_points').GetValue|1]#! claim points, weighed by her personality.$HP_FAV_PTS_RANK$$HP_FAV_PTS_HEAD$$HP_FAV_PTS_AGE$$HP_FAV_PTS_LOOKS$$HP_FAV_PTS_BODY$$HP_FAV_PTS_MATCH$$HP_FAV_PTS_MOTHERHOOD$$HP_FAV_PTS_NOVELTY$$HP_FAV_PTS_BACKING$$HP_FAV_PTS_HEALTH$$HP_FAV_PTS_INTELLECT$$HP_FAV_PTS_OTHER$\nClaim #V [Character.MakeScope.Var('hp_fav_claim').GetValue|1]#![SelectLocalization( GreaterThan_CFixedPoint( Character.MakeScope.Var('hp_fav_claim_kids').GetValue, '(CFixedPoint)0' ), 'HP_FAV_TT_CLAIM_KIDS', 'HP_FAV_TT_EMPTY' )], received #V [Character.MakeScope.Var('hp_fav_received').GetValue|1]#![SelectLocalization( GetPlayer.MakeScope.Var('hp_fav_short').IsSet, 'HP_FAV_TT_SHORT', 'HP_FAV_TT_EMPTY' )]"
  HP_FAV_PTS_RANK: "[SelectLocalization( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_fav_pts_rank').GetValue, '(CFixedPoint)0' ), 'HP_FAV_TT_EMPTY', 'HP_FAV_PTS_RANK_LINE' )]"
  HP_FAV_PTS_RANK_LINE: "\n  Rank [Character.MakeScope.Var('hp_fav_pts_rank').GetValue|=+0]"

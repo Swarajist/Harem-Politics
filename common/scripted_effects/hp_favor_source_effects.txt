@@ -2112,6 +2112,7 @@ hp_favor_clear_player_state_effect = {
 		limit = { has_variable = hp_head_seat }
 		remove_variable = hp_head_seat
 	}
+	hp_art_stars_clear_effect = yes
 	calyver_favor_pool_clear_effect = yes
 	every_consort = {
 		limit = { has_variable = hp_fav_earned }
@@ -2156,12 +2157,17 @@ hp_favor_player_change_effect = {
 	# next quarterly pulse
 	calyver_harem_upkeep_update_effect = yes
 	calyver_household_ensure_tick_effect = yes
-	# Entering the full system: each consort starts from the favor she shows, with no buckets
+	# Entering the full system: each consort starts from the favor she shows, with no buckets (what her art brings is on top
+	# of what she has earned)
 	every_consort = {
 		limit = { has_variable = favor }
 		set_variable = {
 			name = hp_fav_earned
-			value = var:favor
+			value = {
+				value = var:favor
+				subtract = hp_art_favor_value
+				min = 0
+			}
 		}
 		hp_favor_remove_buckets_effect = yes
 	}

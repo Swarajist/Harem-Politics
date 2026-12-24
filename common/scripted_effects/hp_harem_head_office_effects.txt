@@ -128,7 +128,7 @@ hp_beauty_search_kind_effect = {
 # and in one form of several. Saved for the event's text, as flags:
 #	hp_beauty_looks: beauty, fecund, poet, lustful (18 or older), gregarious, graces
 #	hp_beauty_blood: house (then scope:hp_beauty_kinsman is set), physique, strong, giant, pure
-#	hp_beauty_wits: clever, learned, skilled
+#	hp_beauty_wits: clever, learned, skilled, art (hp_art_beauty_effect; scope:hp_arts_liege is the ruler)
 hp_beauty_qualities_effect = {
 	if = {
 		limit = {
@@ -164,6 +164,20 @@ hp_beauty_qualities_effect = {
 		random = {
 			chance = hp_task_beauties_quality_chance
 			hp_beauty_wits_effect = yes
+		}
+	}
+	# A poet has taken up verse, if there isn't another art
+	scope:bride = {
+		if = {
+			limit = {
+				has_trait = lifestyle_poet
+				NOT = { has_variable = hp_art_step }
+			}
+			set_variable = {
+				name = hp_art
+				value = flag:verse
+			}
+			hp_art_begin_effect = { PROGRESS = 0 }
 		}
 	}
 }
@@ -465,6 +479,13 @@ hp_beauty_wits_effect = {
 			save_scope_value_as = {
 				name = hp_beauty_wits
 				value = flag:skilled
+			}
+		}
+		22 = {
+			scope:bride = { hp_art_beauty_effect = yes }
+			save_scope_value_as = {
+				name = hp_beauty_wits
+				value = flag:art
 			}
 		}
 	}

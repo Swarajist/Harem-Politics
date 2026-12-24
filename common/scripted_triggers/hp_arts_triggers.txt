@@ -1,0 +1,191 @@
+﻿## Harem Politics: the consorts' arts (docs/harem-arts-spec.md) ##
+# scope:hp_arts_liege is the ruler whose harem it is, a player
+
+# Scope: a consort with an art. It is one of the two arts of LIEGE's own education
+hp_art_to_taste_trigger = {
+	OR = {
+		AND = {
+			OR = {
+				var:hp_art ?= flag:music
+				var:hp_art ?= flag:storytelling
+			}
+			$LIEGE$ = { has_education_diplomacy_trigger = yes }
+		}
+		AND = {
+			OR = {
+				var:hp_art ?= flag:activity
+				var:hp_art ?= flag:board_games
+			}
+			$LIEGE$ = { has_education_martial_trigger = yes }
+		}
+		AND = {
+			OR = {
+				var:hp_art ?= flag:needlework
+				var:hp_art ?= flag:cooking
+			}
+			$LIEGE$ = { has_education_stewardship_trigger = yes }
+		}
+		AND = {
+			OR = {
+				var:hp_art ?= flag:dance
+				var:hp_art ?= flag:perfumes
+			}
+			$LIEGE$ = { has_education_intrigue_trigger = yes }
+		}
+		AND = {
+			OR = {
+				var:hp_art ?= flag:verse
+				var:hp_art ?= flag:gardens
+			}
+			$LIEGE$ = { has_education_learning_trigger = yes }
+		}
+	}
+}
+# Scope: a consort with an art. It goes by their diplomacy
+hp_art_skill_is_diplomacy_trigger = {
+	OR = {
+		var:hp_art ?= flag:music
+		var:hp_art ?= flag:storytelling
+	}
+}
+# Scope: a consort with an art. It goes by their martial
+hp_art_skill_is_martial_trigger = {
+	OR = {
+		var:hp_art ?= flag:activity
+		var:hp_art ?= flag:board_games
+	}
+}
+# Scope: a consort with an art. It goes by their stewardship
+hp_art_skill_is_stewardship_trigger = {
+	OR = {
+		var:hp_art ?= flag:needlework
+		var:hp_art ?= flag:cooking
+	}
+}
+# Scope: a consort with an art. It goes by their intrigue
+hp_art_skill_is_intrigue_trigger = {
+	OR = {
+		var:hp_art ?= flag:dance
+		var:hp_art ?= flag:perfumes
+	}
+}
+# Scope: a consort with an art. It goes by their learning
+hp_art_skill_is_learning_trigger = {
+	OR = {
+		var:hp_art ?= flag:verse
+		var:hp_art ?= flag:gardens
+	}
+}
+
+# Scope: a consort. Versed in the ways of the harem: taught by the Head, or the Head themselves
+hp_art_has_graces_trigger = {
+	OR = {
+		has_character_modifier = hp_harem_graces_modifier
+		scope:hp_arts_liege.var:hp_task_head ?= this
+	}
+}
+
+# Scope: a consort. Close enough to the ruler to ask what they think
+hp_art_close_trigger = {
+	OR = {
+		has_any_good_relationship_with_character_trigger = { CHARACTER = scope:hp_arts_liege }
+		AND = {
+			has_variable = favor
+			var:favor >= favorite_consort_lower_limit
+		}
+	}
+}
+# Scope: a consort. Close enough for the ruler to ask something of them
+hp_art_very_close_trigger = {
+	OR = {
+		has_relation_lover = scope:hp_arts_liege
+		has_relation_best_friend = scope:hp_arts_liege
+		has_relation_soulmate = scope:hp_arts_liege
+		AND = {
+			has_variable = favor
+			var:favor >= beloved_consort_lower_limit
+		}
+	}
+}
+
+# Scope: a consort. Still learning their art, and able to
+hp_art_learning_trigger = {
+	has_variable = hp_art_step
+	var:hp_art_step < 3
+	NOT = { has_trait = incapable }
+}
+# Scope: a consort. A lesson would help them
+hp_art_lesson_trigger = {
+	hp_art_learning_trigger = yes
+	var:hp_art_progress < 100
+}
+
+# Scope: a consort of LIEGE's. Accomplished, and as good as anyone who is Renowned: ready to be proved
+hp_art_ready_trigger = {
+	hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+	is_available_adult = yes
+	has_variable = hp_art_step
+	var:hp_art_step = 2
+	var:hp_art_progress >= 100
+	hp_art_talent_own >= hp_art_renowned_talent
+	hp_art_has_graces_trigger = yes
+	NOT = { has_variable = hp_art_beaten }
+}
+
+# Scope: a consort. Has a gift for an art, or the talent to teach it to themselves
+hp_art_self_taught_trigger = {
+	OR = {
+		has_variable = hp_art_gift
+		hp_art_talent_music >= hp_art_accomplished_talent
+		hp_art_talent_storytelling >= hp_art_accomplished_talent
+		hp_art_talent_activity >= hp_art_accomplished_talent
+		hp_art_talent_board_games >= hp_art_accomplished_talent
+		hp_art_talent_needlework >= hp_art_accomplished_talent
+		hp_art_talent_cooking >= hp_art_accomplished_talent
+		hp_art_talent_dance >= hp_art_accomplished_talent
+		hp_art_talent_perfumes >= hp_art_accomplished_talent
+		hp_art_talent_verse >= hp_art_accomplished_talent
+		hp_art_talent_gardens >= hp_art_accomplished_talent
+	}
+}
+
+# Scope: a character. Renowned in ART, in the harem of scope:hp_arts_liege
+hp_art_is_star_trigger = {
+	is_alive = yes
+	is_consort_of = scope:hp_arts_liege
+	has_variable = hp_art_step
+	var:hp_art_step = 3
+	var:hp_art ?= flag:$ART$
+}
+# Scope: a ruler; scope:hp_arts_liege. Whoever is Renowned in ART is here, free, and not Forgotten: the ruler has the good of it
+hp_art_star_shines_trigger = {
+	var:hp_art_star_$ART$ ?= {
+		hp_art_is_star_trigger = { ART = $ART$ }
+		is_courtier_of = scope:hp_arts_liege
+		is_imprisoned = no
+		NOT = { has_character_modifier = forgotten_consort_modifier }
+	}
+}
+
+# Scope: a consort. One of the arts that are shown to guests, and not to the ruler alone
+hp_art_is_shown_trigger = {
+	OR = {
+		var:hp_art ?= flag:music
+		var:hp_art ?= flag:activity
+		var:hp_art ?= flag:needlework
+		var:hp_art ?= flag:dance
+		var:hp_art ?= flag:verse
+	}
+}
+
+# Scope: a consort; scope:hp_arts_liege. Nobody hunts at a court whose faith forbids it
+hp_art_falconry_allowed_trigger = {
+	scope:hp_arts_liege = {
+		rite = {
+			NOR = {
+				rite_has_tenet = tenet_dharmic_pacifism
+				rite_has_tenet = tenet_pacifism
+			}
+		}
+	}
+}

@@ -1,0 +1,14 @@
+﻿## Harem Politics: the consorts' arts (docs/harem-arts-spec.md). The monthly tick is in calyver_household_monthly_effect ##
+
+on_death = {
+	on_actions = { hp_arts_on_ruler_death }
+}
+
+# A player ruler dies: nobody is Renowned in a harem that is no more, and the heir's begins with Accomplished consorts
+hp_arts_on_ruler_death = {
+	trigger = {
+		is_ruler = yes
+		is_ai = no
+	}
+	effect = { hp_art_stars_clear_effect = yes }
+}

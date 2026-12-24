@@ -1,0 +1,1696 @@
+﻿namespace = hp_arts
+
+# Harem Politics: the consorts' arts (docs/harem-arts-spec.md, docs/harem-arts-events.md). Root = a player ruler,
+# scope:hp_artist = the consort it is about. hp_arts_event_effect picks them, on the household's monthly tick
+
+##################################################
+# Taking up an art
+##################################################
+
+### Something of Her Own: versed in the harem's ways, and close to the ruler ###
+hp_arts.0001 = {
+	type = character_event
+	title = hp_arts.0001.t
+	desc = {
+		desc = hp_arts.0001.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:music }
+				}
+				desc = hp_arts.0001.one_music
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:storytelling }
+				}
+				desc = hp_arts.0001.one_storytelling
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:riding
+					}
+				}
+				desc = hp_arts.0001.one_riding
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:falconry
+					}
+				}
+				desc = hp_arts.0001.one_falconry
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:polo
+					}
+				}
+				desc = hp_arts.0001.one_polo
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:archery
+					}
+				}
+				desc = hp_arts.0001.one_archery
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:ball_games
+					}
+				}
+				desc = hp_arts.0001.one_ball_games
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:pitch_pot
+					}
+				}
+				desc = hp_arts.0001.one_pitch_pot
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:swings
+					}
+				}
+				desc = hp_arts.0001.one_swings
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:boating
+					}
+				}
+				desc = hp_arts.0001.one_boating
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:sledging
+					}
+				}
+				desc = hp_arts.0001.one_sledging
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:board_games }
+				}
+				desc = hp_arts.0001.one_board_games
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:needlework }
+				}
+				desc = hp_arts.0001.one_needlework
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:cooking }
+				}
+				desc = hp_arts.0001.one_cooking
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:dance }
+				}
+				desc = hp_arts.0001.one_dance
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:perfumes }
+				}
+				desc = hp_arts.0001.one_perfumes
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:verse }
+				}
+				desc = hp_arts.0001.one_verse
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:gardens }
+				}
+				desc = hp_arts.0001.one_gardens
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:music }
+				}
+				desc = hp_arts.0001.two_music
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:storytelling }
+				}
+				desc = hp_arts.0001.two_storytelling
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_2 ?= flag:activity
+						var:hp_art_activity ?= flag:riding
+					}
+				}
+				desc = hp_arts.0001.two_riding
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_2 ?= flag:activity
+						var:hp_art_activity ?= flag:falconry
+					}
+				}
+				desc = hp_arts.0001.two_falconry
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_2 ?= flag:activity
+						var:hp_art_activity ?= flag:polo
+					}
+				}
+				desc = hp_arts.0001.two_polo
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_2 ?= flag:activity
+						var:hp_art_activity ?= flag:archery
+					}
+				}
+				desc = hp_arts.0001.two_archery
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_2 ?= flag:activity
+						var:hp_art_activity ?= flag:ball_games
+					}
+				}
+				desc = hp_arts.0001.two_ball_games
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_2 ?= flag:activity
+						var:hp_art_activity ?= flag:pitch_pot
+					}
+				}
+				desc = hp_arts.0001.two_pitch_pot
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_2 ?= flag:activity
+						var:hp_art_activity ?= flag:swings
+					}
+				}
+				desc = hp_arts.0001.two_swings
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_2 ?= flag:activity
+						var:hp_art_activity ?= flag:boating
+					}
+				}
+				desc = hp_arts.0001.two_boating
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_2 ?= flag:activity
+						var:hp_art_activity ?= flag:sledging
+					}
+				}
+				desc = hp_arts.0001.two_sledging
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:board_games }
+				}
+				desc = hp_arts.0001.two_board_games
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:needlework }
+				}
+				desc = hp_arts.0001.two_needlework
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:cooking }
+				}
+				desc = hp_arts.0001.two_cooking
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:dance }
+				}
+				desc = hp_arts.0001.two_dance
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:perfumes }
+				}
+				desc = hp_arts.0001.two_perfumes
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:verse }
+				}
+				desc = hp_arts.0001.two_verse
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_2 ?= flag:gardens }
+				}
+				desc = hp_arts.0001.two_gardens
+			}
+		}
+	}
+	theme = family
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = scope:hp_artist
+		animation = thinking
+	}
+	right_portrait = {
+		character = root
+		animation = interested
+	}
+
+	trigger = {
+		scope:hp_artist = {
+			hp_duty_consort_trigger = { LIEGE = root }
+			NOT = { has_variable = hp_art_step }
+		}
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+		scope:hp_artist = { hp_art_choose_picks_effect = yes }
+	}
+
+	option = { # The first
+		name = hp_arts.0001.a
+		scope:hp_artist = {
+			custom_tooltip = hp_art_takes_up_1_tt
+			hidden_effect = {
+				hp_art_take_pick_effect = {
+					PICK = 1
+					PROGRESS = 0
+				}
+			}
+			add_opinion = {
+				target = root
+				modifier = pleased_opinion
+				opinion = 10
+			}
+		}
+	}
+	option = { # The second
+		name = hp_arts.0001.b
+		scope:hp_artist = {
+			custom_tooltip = hp_art_takes_up_2_tt
+			hidden_effect = {
+				hp_art_take_pick_effect = {
+					PICK = 2
+					PROGRESS = 0
+				}
+			}
+			add_opinion = {
+				target = root
+				modifier = pleased_opinion
+				opinion = 10
+			}
+		}
+	}
+	option = { # What the ruler would like
+		name = hp_arts.0001.c
+		trigger = {
+			scope:hp_artist = {
+				has_variable = hp_art_pick_3
+				hp_art_very_close_trigger = yes
+			}
+		}
+		scope:hp_artist = {
+			custom_tooltip = hp_art_takes_up_3_tt
+			# Not everyone is made for it
+			if = {
+				limit = { hp_art_talent_pick_3 < 20 }
+				add_opinion = {
+					target = root
+					modifier = disappointed_opinion
+					opinion = -10
+				}
+			}
+			hidden_effect = {
+				hp_art_take_pick_effect = {
+					PICK = 3
+					PROGRESS = 0
+				}
+			}
+		}
+	}
+	option = { # Whichever they like
+		name = hp_arts.0001.d
+		scope:hp_artist = {
+			custom_tooltip = hp_art_takes_up_1_tt
+			hidden_effect = {
+				hp_art_take_pick_effect = {
+					PICK = 1
+					PROGRESS = 0
+				}
+			}
+			add_opinion = {
+				target = root
+				modifier = pleased_opinion
+				opinion = 15
+			}
+		}
+	}
+}
+
+### Lessons in Secret: teaching themselves, before the harem has taught them anything ###
+hp_arts.0002 = {
+	type = character_event
+	title = hp_arts.0002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						OR = {
+							var:hp_art_pick_1 ?= flag:activity
+							var:hp_art_pick_1 ?= flag:gardens
+						}
+					}
+				}
+				desc = hp_arts.0002.outdoors
+			}
+			desc = hp_arts.0002.desc
+		}
+	}
+	theme = family
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = scope:hp_artist
+		animation = shame
+	}
+	right_portrait = {
+		character = root
+		animation = interested
+	}
+
+	trigger = {
+		scope:hp_artist = {
+			hp_duty_consort_trigger = { LIEGE = root }
+			NOT = { has_variable = hp_art_step }
+		}
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+		scope:hp_artist = {
+			hp_art_choose_picks_effect = yes
+			if = {
+				limit = { has_variable = hp_art_gift }
+				hp_art_pick_gift_effect = yes
+			}
+		}
+	}
+
+	option = { # A teacher
+		name = hp_arts.0002.a
+		scope:hp_artist = {
+			custom_tooltip = hp_art_takes_up_1_tt
+			custom_tooltip = hp_art_next_graces_tt
+			hidden_effect = {
+				hp_art_take_pick_effect = {
+					PICK = 1
+					PROGRESS = 0
+				}
+				set_variable = hp_art_next_graces
+			}
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 10
+			}
+		}
+	}
+	option = { # A room of their own
+		name = hp_arts.0002.b
+		remove_short_term_gold = tiny_gold_value
+		scope:hp_artist = {
+			custom_tooltip = hp_art_takes_up_1_tt
+			custom_tooltip = hp_art_practice_25_tt
+			hidden_effect = {
+				hp_art_take_pick_effect = {
+					PICK = 1
+					PROGRESS = 25
+				}
+			}
+			calyver_favor_moderate_gain_effect = yes
+		}
+	}
+	option = { # No more of it
+		name = hp_arts.0002.c
+		scope:hp_artist = {
+			custom_tooltip = hp_art_forbidden_tt
+			hidden_effect = { set_variable = hp_art_forbidden }
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -15
+			}
+		}
+	}
+}
+
+### A Natural Talent: a gift is noticed ###
+hp_arts.0003 = {
+	type = character_event
+	title = hp_arts.0003.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:music }
+				}
+				desc = hp_arts.0003.music
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:storytelling }
+				}
+				desc = hp_arts.0003.storytelling
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:riding
+					}
+				}
+				desc = hp_arts.0003.riding
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:falconry
+					}
+				}
+				desc = hp_arts.0003.falconry
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:polo
+					}
+				}
+				desc = hp_arts.0003.polo
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:archery
+					}
+				}
+				desc = hp_arts.0003.archery
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:ball_games
+					}
+				}
+				desc = hp_arts.0003.ball_games
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:pitch_pot
+					}
+				}
+				desc = hp_arts.0003.pitch_pot
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:swings
+					}
+				}
+				desc = hp_arts.0003.swings
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:boating
+					}
+				}
+				desc = hp_arts.0003.boating
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art_pick_1 ?= flag:activity
+						var:hp_art_activity ?= flag:sledging
+					}
+				}
+				desc = hp_arts.0003.sledging
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:board_games }
+				}
+				desc = hp_arts.0003.board_games
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:needlework }
+				}
+				desc = hp_arts.0003.needlework
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:cooking }
+				}
+				desc = hp_arts.0003.cooking
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:dance }
+				}
+				desc = hp_arts.0003.dance
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:perfumes }
+				}
+				desc = hp_arts.0003.perfumes
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:verse }
+				}
+				desc = hp_arts.0003.verse
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_pick_1 ?= flag:gardens }
+				}
+				desc = hp_arts.0003.gardens
+			}
+		}
+		desc = hp_arts.0003.end
+	}
+	theme = family
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = scope:hp_artist
+		animation = happiness
+	}
+	right_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	trigger = {
+		scope:hp_artist = {
+			hp_duty_consort_trigger = { LIEGE = root }
+			has_variable = hp_art_gift
+			NOT = { has_variable = hp_art_gift_seen }
+		}
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+		scope:hp_artist = {
+			hp_art_clear_picks_effect = yes
+			hp_art_pick_gift_effect = yes
+			set_variable = hp_art_gift_seen
+		}
+		# Who taught them the board game
+		if = {
+			limit = {
+				var:hp_task_head ?= {
+					is_alive = yes
+					this != scope:hp_artist
+				}
+			}
+			var:hp_task_head = { save_scope_as = hp_art_teacher }
+		}
+		else = {
+			random_courtier = {
+				limit = {
+					is_adult = yes
+					this != scope:hp_artist
+				}
+				weight = {
+					base = 1
+					modifier = {
+						add = 100
+						is_consort_of = root
+					}
+				}
+				save_scope_as = hp_art_teacher
+			}
+		}
+	}
+
+	option = { # This instead of what they practice now
+		name = hp_arts.0003.a
+		trigger = {
+			scope:hp_artist = {
+				has_variable = hp_art_step
+				NOT = { var:hp_art = var:hp_art_gift }
+			}
+		}
+		scope:hp_artist = {
+			custom_tooltip = hp_art_switches_1_tt
+			hidden_effect = {
+				hp_art_switch_effect = { PICK = 1 }
+			}
+		}
+	}
+	option = { # The best teacher
+		name = hp_arts.0003.b
+		trigger = {
+			scope:hp_artist = {
+				trigger_if = {
+					limit = { has_variable = hp_art_step }
+					var:hp_art = var:hp_art_gift
+				}
+			}
+		}
+		remove_short_term_gold = minor_gold_value
+		scope:hp_artist = {
+			if = {
+				limit = { NOT = { has_variable = hp_art_step } }
+				custom_tooltip = hp_art_takes_up_1_tt
+				custom_tooltip = hp_art_practice_50_tt
+				hidden_effect = {
+					hp_art_take_pick_effect = {
+						PICK = 1
+						PROGRESS = 50
+					}
+				}
+			}
+			else = {
+				hp_art_practice_gain_effect = { AMOUNT = 50 }
+			}
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 10
+			}
+		}
+	}
+	option = { # Leave it at that
+		name = hp_arts.0003.c
+		custom_tooltip = hp_art_nothing_changes_tt
+	}
+}
+
+### No Better Than Before: three years at it, and no talent ###
+hp_arts.0004 = {
+	type = character_event
+	title = hp_arts.0004.t
+	desc = hp_arts.0004.desc
+	theme = family
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = scope:hp_artist
+		animation = sadness
+	}
+	right_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+
+	trigger = {
+		scope:hp_artist = {
+			hp_duty_consort_trigger = { LIEGE = root }
+			has_variable = hp_art_step
+			var:hp_art_step = 1
+		}
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+		scope:hp_artist = { hp_art_choose_picks_effect = yes }
+	}
+
+	option = { # Something they would rather do
+		name = hp_arts.0004.a
+		scope:hp_artist = {
+			custom_tooltip = hp_art_switches_half_1_tt
+			hidden_effect = {
+				hp_art_take_pick_effect = {
+					PICK = 1
+					PROGRESS = 50
+				}
+			}
+		}
+	}
+	option = { # What the ruler would like
+		name = hp_arts.0004.b
+		trigger = {
+			scope:hp_artist = {
+				has_variable = hp_art_pick_3
+				hp_art_close_trigger = yes
+			}
+		}
+		scope:hp_artist = {
+			random_list = {
+				75 = {
+					modifier = {
+						factor = 0.1
+						has_trait = stubborn
+					}
+					custom_tooltip = hp_art_switches_half_3_tt
+					hidden_effect = {
+						hp_art_take_pick_effect = {
+							PICK = 3
+							PROGRESS = 50
+						}
+					}
+				}
+				25 = {
+					custom_tooltip = hp_art_says_no_tt
+					hidden_effect = { set_variable = hp_art_content }
+					add_opinion = {
+						target = root
+						modifier = pleased_opinion
+						opinion = 5
+					}
+				}
+			}
+		}
+	}
+	option = { # More time
+		name = hp_arts.0004.c
+		scope:hp_artist = {
+			custom_tooltip = hp_art_asks_later_tt
+			hidden_effect = {
+				set_variable = {
+					name = hp_art_early
+					days = 1095
+				}
+				if = {
+					limit = { var:hp_art_gift ?= var:hp_art }
+					set_variable = hp_art_gift_seen
+				}
+			}
+			hp_art_practice_gain_effect = { AMOUNT = 25 }
+		}
+	}
+	option = { # It doesn't matter
+		name = hp_arts.0004.d
+		scope:hp_artist = {
+			custom_tooltip = hp_art_stays_tt
+			hidden_effect = { set_variable = hp_art_content }
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 20
+			}
+			add_stress = minor_stress_loss
+		}
+	}
+}
+
+##################################################
+# Provings and contests
+##################################################
+
+### Before the Guests: ready, in an art that is shown ###
+hp_arts.0201 = {
+	type = character_event
+	title = hp_arts.0201.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:music }
+				}
+				desc = hp_arts.0201.music
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art ?= flag:activity
+						var:hp_art_activity ?= flag:riding
+					}
+				}
+				desc = hp_arts.0201.riding
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art ?= flag:activity
+						var:hp_art_activity ?= flag:falconry
+					}
+				}
+				desc = hp_arts.0201.falconry
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art ?= flag:activity
+						var:hp_art_activity ?= flag:polo
+					}
+				}
+				desc = hp_arts.0201.polo
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art ?= flag:activity
+						var:hp_art_activity ?= flag:archery
+					}
+				}
+				desc = hp_arts.0201.archery
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art ?= flag:activity
+						var:hp_art_activity ?= flag:ball_games
+					}
+				}
+				desc = hp_arts.0201.ball_games
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art ?= flag:activity
+						var:hp_art_activity ?= flag:pitch_pot
+					}
+				}
+				desc = hp_arts.0201.pitch_pot
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art ?= flag:activity
+						var:hp_art_activity ?= flag:swings
+					}
+				}
+				desc = hp_arts.0201.swings
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art ?= flag:activity
+						var:hp_art_activity ?= flag:boating
+					}
+				}
+				desc = hp_arts.0201.boating
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = {
+						var:hp_art ?= flag:activity
+						var:hp_art_activity ?= flag:sledging
+					}
+				}
+				desc = hp_arts.0201.sledging
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:needlework }
+				}
+				desc = hp_arts.0201.needlework
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:dance }
+				}
+				desc = hp_arts.0201.dance
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:verse }
+				}
+				desc = hp_arts.0201.verse
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hp_art_head }
+				desc = hp_arts.0201.head
+			}
+			desc = hp_arts.0201.no_head
+		}
+	}
+	theme = party
+	override_background = {
+		trigger = {
+			scope:hp_artist = { var:hp_art_activity ?= flag:falconry var:hp_art ?= flag:activity }
+		}
+		reference = ep2_hunt_falconry_mews
+	}
+	override_background = {
+		trigger = {
+			scope:hp_artist = { var:hp_art_activity ?= flag:archery var:hp_art ?= flag:activity }
+		}
+		reference = contest_bg_archery
+	}
+	override_background = {
+		trigger = {
+			scope:hp_artist = { var:hp_art_activity ?= flag:boating var:hp_art ?= flag:activity }
+		}
+		reference = bp3_riverside
+	}
+	override_background = {
+		trigger = {
+			scope:hp_artist = { var:hp_art ?= flag:activity }
+		}
+		reference = courtyard
+	}
+	override_background = { reference = feast }
+	left_portrait = {
+		character = scope:hp_artist
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:music
+					culture = { culture_has_east_asian_heritage_pillar_trigger = yes }
+				}
+			}
+			animation = guqin_active
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:music
+					culture = { culture_has_mena_heritage_pillar_trigger = yes }
+				}
+			}
+			animation = qanun_active
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:music
+				}
+			}
+			animation = lute_active
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:dance
+				}
+			}
+			animation = dancing
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:storytelling
+				}
+			}
+			animation = storyteller
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:verse
+				}
+			}
+			animation = reading
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:board_games
+				}
+			}
+			animation = chess_certain_win
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:cooking
+				}
+			}
+			animation = serving_tray
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:riding
+				}
+			}
+			animation = standing_horse
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:polo
+				}
+			}
+			animation = standing_horse
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:falconry
+				}
+			}
+			animation = hunting_falcon
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:archery
+				}
+			}
+			animation = bow_idle
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:ball_games
+				}
+			}
+			animation = clutching_ball
+		}
+		animation = happiness
+	}
+	right_portrait = {
+		character = root
+		animation = admiration
+	}
+	lower_right_portrait = {
+		character = scope:hp_art_head
+		trigger = { exists = scope:hp_art_head }
+	}
+
+	trigger = {
+		scope:hp_arts_liege = { is_ai = no }
+		scope:hp_artist = { hp_art_ready_trigger = yes }
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+		hp_art_save_head_effect = yes
+	}
+
+	option = { # Say so
+		name = hp_arts.0201.a
+		hp_art_renown_effect = yes
+		scope:hp_artist = { calyver_favor_medium_gain_effect = yes }
+		add_prestige = minor_prestige_gain
+	}
+	option = { # Let the Head say it
+		name = hp_arts.0201.b
+		trigger = { exists = scope:hp_art_head }
+		hp_art_renown_effect = yes
+		scope:hp_artist = {
+			if = {
+				limit = { has_trait = shy }
+				calyver_favor_medium_gain_effect = yes
+			}
+			else = { calyver_favor_minor_gain_effect = yes }
+			progress_towards_friend_effect = {
+				REASON = consort_friendship_reason
+				CHARACTER = scope:hp_art_head
+				OPINION = 15
+			}
+		}
+	}
+	option = { # A reward
+		name = hp_arts.0201.c
+		hp_art_renown_effect = yes
+		custom_tooltip = hp_art_reward_tt
+		remove_short_term_gold = minor_gold_value
+		scope:hp_artist = { calyver_favor_big_gain_effect = yes }
+	}
+	option = { # Not there yet
+		name = hp_arts.0201.d
+		scope:hp_artist = { hp_art_not_yet_effect = yes }
+	}
+}
+
+### Better Than Any of Them: ready, in an art for the ruler alone ###
+hp_arts.0202 = {
+	type = character_event
+	title = hp_arts.0202.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:storytelling }
+				}
+				desc = hp_arts.0202.storytelling
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:board_games }
+				}
+				desc = hp_arts.0202.board_games
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:cooking }
+				}
+				desc = hp_arts.0202.cooking
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:perfumes }
+				}
+				desc = hp_arts.0202.perfumes
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art ?= flag:gardens }
+				}
+				desc = hp_arts.0202.gardens
+			}
+		}
+		desc = hp_arts.0202.end
+	}
+	theme = family
+	override_background = {
+		trigger = {
+			scope:hp_artist = { var:hp_art ?= flag:gardens }
+		}
+		reference = garden
+	}
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = scope:hp_artist
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:music
+					culture = { culture_has_east_asian_heritage_pillar_trigger = yes }
+				}
+			}
+			animation = guqin_active
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:music
+					culture = { culture_has_mena_heritage_pillar_trigger = yes }
+				}
+			}
+			animation = qanun_active
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:music
+				}
+			}
+			animation = lute_active
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:dance
+				}
+			}
+			animation = dancing
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:storytelling
+				}
+			}
+			animation = storyteller
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:verse
+				}
+			}
+			animation = reading
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:board_games
+				}
+			}
+			animation = chess_certain_win
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:cooking
+				}
+			}
+			animation = serving_tray
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:riding
+				}
+			}
+			animation = standing_horse
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:polo
+				}
+			}
+			animation = standing_horse
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:falconry
+				}
+			}
+			animation = hunting_falcon
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:archery
+				}
+			}
+			animation = bow_idle
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_artist = {
+					var:hp_art ?= flag:activity
+					var:hp_art_activity ?= flag:ball_games
+				}
+			}
+			animation = clutching_ball
+		}
+		animation = happiness
+	}
+	right_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	trigger = {
+		scope:hp_artist = { hp_art_ready_trigger = yes }
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+	}
+
+	option = { # Say so
+		name = hp_arts.0202.a
+		hp_art_renown_effect = yes
+		scope:hp_artist = { calyver_favor_medium_gain_effect = yes }
+		add_prestige = minor_prestige_gain
+	}
+	option = { # A reward
+		name = hp_arts.0202.b
+		hp_art_renown_effect = yes
+		custom_tooltip = hp_art_reward_tt
+		remove_short_term_gold = minor_gold_value
+		scope:hp_artist = { calyver_favor_big_gain_effect = yes }
+	}
+	option = { # Nearly there
+		name = hp_arts.0202.c
+		scope:hp_artist = { hp_art_not_yet_effect = yes }
+	}
+}
+
+### A Challenge: ready, but scope:hp_holder has the name ###
+hp_arts.0210 = {
+	type = character_event
+	title = hp_arts.0210.t
+	desc = hp_arts.0210.desc
+	theme = family
+	override_background = { reference = feast }
+	left_portrait = {
+		character = scope:hp_artist
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:hp_holder
+		animation = eyeroll
+	}
+
+	trigger = {
+		scope:hp_artist = { hp_art_ready_trigger = yes }
+		scope:hp_holder = {
+			hp_duty_consort_trigger = { LIEGE = root }
+			var:hp_art_step ?= 3
+			var:hp_art = scope:hp_artist.var:hp_art
+		}
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+	}
+
+	option = { # Tomorrow
+		name = hp_arts.0210.a
+		custom_tooltip = hp_art_contest_tomorrow_tt
+		trigger_event = {
+			id = hp_arts.0211
+			days = 1
+		}
+	}
+	option = { # No need for it
+		name = hp_arts.0210.b
+		scope:hp_artist = {
+			custom_tooltip = hp_art_no_contest_tt
+			hidden_effect = {
+				set_variable = {
+					name = hp_art_beaten
+					days = 730
+				}
+			}
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -10
+			}
+		}
+		scope:hp_holder = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -10
+			}
+		}
+	}
+}
+
+### The Judge ###
+hp_arts.0211 = {
+	type = character_event
+	title = hp_arts.0211.t
+	desc = hp_arts.0211.desc
+	theme = family
+	override_background = { reference = feast }
+	left_portrait = {
+		character = scope:hp_artist
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hp_holder
+		animation = worry
+	}
+
+	trigger = {
+		scope:hp_artist = { hp_duty_consort_trigger = { LIEGE = root } }
+		scope:hp_holder = { hp_duty_consort_trigger = { LIEGE = root } }
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+		# How it went; whoever has the name keeps it if they are as good as each other
+		hidden_effect = {
+			save_scope_value_as = {
+				name = hp_art_score_artist
+				value = scope:hp_artist.hp_art_contest_score
+			}
+			save_scope_value_as = {
+				name = hp_art_score_holder
+				value = scope:hp_holder.hp_art_contest_score
+			}
+		}
+	}
+
+	option = { # The better one
+		name = hp_arts.0211.a
+		custom_tooltip = hp_art_contest_fair_tt
+		hidden_effect = {
+			if = {
+				limit = { scope:hp_art_score_artist > scope:hp_art_score_holder }
+				scope:hp_artist = { save_scope_as = hp_winner }
+				scope:hp_holder = { save_scope_as = hp_loser }
+			}
+			else = {
+				scope:hp_holder = { save_scope_as = hp_winner }
+				scope:hp_artist = { save_scope_as = hp_loser }
+			}
+			send_interface_toast = {
+				type = event_generic_neutral
+				title = hp_art_contest_won_title
+				left_icon = scope:hp_winner
+				right_icon = scope:hp_loser
+				hp_art_contest_end_effect = {
+					WINNER = scope:hp_winner
+					LOSER = scope:hp_loser
+				}
+				scope:hp_loser = {
+					add_opinion = {
+						target = scope:hp_winner
+						modifier = jealousy_opinion
+						opinion = -20
+					}
+				}
+			}
+		}
+	}
+	option = { # The one who has the name
+		name = hp_arts.0211.b
+		hidden_effect = {
+			save_scope_value_as = {
+				name = hp_art_chosen
+				value = yes
+			}
+		}
+		hp_art_contest_end_effect = {
+			WINNER = scope:hp_holder
+			LOSER = scope:hp_artist
+		}
+		scope:hp_artist = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -20
+			}
+			add_opinion = {
+				target = scope:hp_holder
+				modifier = jealousy_opinion
+				opinion = -20
+			}
+		}
+	}
+	option = { # The one who wants it
+		name = hp_arts.0211.c
+		hidden_effect = {
+			save_scope_value_as = {
+				name = hp_art_chosen
+				value = yes
+			}
+		}
+		hp_art_contest_end_effect = {
+			WINNER = scope:hp_artist
+			LOSER = scope:hp_holder
+		}
+		scope:hp_holder = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -30
+			}
+			add_opinion = {
+				target = scope:hp_artist
+				modifier = jealousy_opinion
+				opinion = -30
+			}
+		}
+	}
+	option = { # Neither
+		name = hp_arts.0211.d
+		scope:hp_holder = {
+			calyver_favor_minor_gain_effect = yes
+			hidden_effect = {
+				set_variable = {
+					name = hp_art_contested
+					days = 1825
+				}
+			}
+		}
+		scope:hp_artist = { calyver_favor_minor_gain_effect = yes }
+		add_prestige = minor_prestige_loss
+	}
+}
+
+### After the Contest: the loser, one to three months later ###
+hp_arts.0212 = {
+	type = character_event
+	title = hp_arts.0212.t
+	desc = {
+		desc = hp_arts.0212.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_loser = {
+						OR = {
+							has_trait = vengeful
+							has_trait = arrogant
+							has_trait = wrathful
+						}
+					}
+				}
+				desc = hp_arts.0212.angry
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_loser = {
+						OR = {
+							has_trait = calm
+							has_trait = humble
+							has_trait = content
+						}
+					}
+				}
+				desc = hp_arts.0212.calm
+			}
+			desc = hp_arts.0212.other
+		}
+	}
+	theme = family
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = scope:hp_loser
+		triggered_animation = {
+			trigger = {
+				scope:hp_loser = {
+					OR = {
+						has_trait = vengeful
+						has_trait = arrogant
+						has_trait = wrathful
+					}
+				}
+			}
+			animation = anger
+		}
+		animation = sadness
+	}
+	lower_right_portrait = scope:hp_winner
+
+	trigger = {
+		scope:hp_loser = {
+			hp_duty_consort_trigger = { LIEGE = root }
+			has_variable = hp_art_step
+			var:hp_art_step = 2
+		}
+		scope:hp_winner = { is_consort_of = root }
+	}
+
+	immediate = {
+		save_scope_as = hp_arts_liege
+		scope:hp_loser = {
+			save_scope_as = hp_artist
+			hp_art_choose_picks_effect = yes
+		}
+	}
+
+	option = { # Try again
+		name = hp_arts.0212.a
+		scope:hp_loser = {
+			hp_art_practice_gain_effect = { AMOUNT = 25 }
+			custom_tooltip = hp_art_sooner_tt
+			hidden_effect = {
+				set_variable = {
+					name = hp_art_beaten
+					days = 730
+				}
+			}
+		}
+	}
+	option = { # Something else
+		name = hp_arts.0212.b
+		scope:hp_loser = {
+			custom_tooltip = hp_art_switches_half_1_tt
+			hidden_effect = {
+				hp_art_take_pick_effect = {
+					PICK = 1
+					PROGRESS = 50
+				}
+				if = {
+					limit = { has_variable = hp_art_beaten }
+					remove_variable = hp_art_beaten
+				}
+			}
+		}
+	}
+	option = { # Let it go
+		name = hp_arts.0212.c
+		scope:hp_loser = {
+			add_stress = minor_stress_loss
+			if = {
+				limit = {
+					has_trait = vengeful
+					can_set_relation_rival_trigger = { CHARACTER = scope:hp_winner }
+				}
+				set_relation_rival = {
+					reason = hp_rival_art_contest
+					target = scope:hp_winner
+				}
+			}
+		}
+	}
+	option = { # The ruler's mistake
+		name = hp_arts.0212.d
+		trigger = { exists = scope:hp_art_chosen }
+		scope:hp_loser = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+		scope:hp_winner = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -15
+			}
+		}
+	}
+}

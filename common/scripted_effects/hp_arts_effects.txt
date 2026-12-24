@@ -1,0 +1,757 @@
+﻿## Harem Politics: the consorts' arts (docs/harem-arts-spec.md) ##
+# A consort versed in Harem Graces takes up one of ten arts, and practices it: Practiced, Accomplished, Renowned. Only the
+# consorts of players do. What has to be said once for each art is in hp_arts_generated_effects.txt.
+# On a consort (they keep it all if they leave, but nobody stays Renowned outside the harem):
+#	hp_art: flag:music, storytelling, activity, board_games, needlework, cooking, dance, perfumes, verse or gardens
+#	hp_art_activity: what Courtly Activity is for them (hp_art_choose_activity_effect)
+#	hp_art_step: 1 Practiced, 2 Accomplished, 3 Renowned; hp_art_progress: practice toward the next, 0 to 100
+#	hp_art_gift: the art they have a hidden gift for; hp_art_gift_seen: it was noticed; hp_art_rolled: it was drawn
+#	hp_art_due: months until they take up an art; hp_art_next_graces: the Head teaches them Harem Graces next
+#	hp_art_early: not long at it yet; hp_art_content: happy as they are; hp_art_forbidden: told to stop teaching themselves
+#	hp_art_beaten: can't ask for a contest yet; hp_art_contested: has just been through one
+#	hp_art_pick_1 to 3: the arts to choose from (hp_art_choose_picks_effect)
+# On the ruler: hp_art_star_<art>, whoever is Renowned in it; hp_arts_quiet: no events of the arts for now
+
+# Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect), after the officers' tasks
+hp_arts_monthly_effect = {
+	save_scope_as = hp_arts_liege
+	every_consort = {
+		limit = { hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege } }
+		hp_art_month_effect = yes
+	}
+	hp_art_stars_effect = yes
+	hp_arts_event_effect = yes
+}
+
+# Scope: a consort; scope:hp_arts_liege. A month of theirs
+hp_art_month_effect = {
+	# One in five has a gift nobody knows of
+	if = {
+		limit = { NOT = { has_variable = hp_art_rolled } }
+		set_variable = hp_art_rolled
+		random = {
+			chance = 20
+			hp_art_roll_gift_effect = yes
+		}
+	}
+	if = {
+		limit = { hp_art_learning_trigger = yes }
+		hp_art_practice_effect = { AMOUNT = hp_art_month_practice }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = hp_art_step }
+			hp_art_has_graces_trigger = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = hp_art_due } }
+			set_variable = {
+				name = hp_art_due
+				value = {
+					integer_range = {
+						min = 3
+						max = 12
+					}
+				}
+			}
+		}
+		else = {
+			change_variable = {
+				name = hp_art_due
+				add = -1
+			}
+		}
+		# One who is close to the ruler asks them first (hp_arts.0001), unless a year goes by without the chance
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						var:hp_art_due <= 0
+						hp_art_close_trigger = no
+					}
+					var:hp_art_due <= -12
+				}
+			}
+			hp_art_choose_picks_effect = yes
+			hp_art_take_pick_effect = {
+				PICK = 1
+				PROGRESS = 0
+			}
+			save_scope_as = hp_artist
+			scope:hp_arts_liege = {
+				send_interface_message = {
+					type = event_generic_neutral
+					title = hp_art_taken_up_title
+					desc = hp_art_taken_up_desc
+					left_icon = scope:hp_artist
+				}
+			}
+		}
+	}
+}
+
+### Learning ###
+
+# Scope: a consort; scope:hp_arts_liege. The art picked (var:hp_art_pick_$PICK$) is theirs from now on, Practiced
+hp_art_take_pick_effect = {
+	set_variable = {
+		name = hp_art
+		value = var:hp_art_pick_$PICK$
+	}
+	hp_art_begin_effect = { PROGRESS = $PROGRESS$ }
+}
+# Scope: a consort with var:hp_art; scope:hp_arts_liege. From the beginning
+hp_art_begin_effect = {
+	if = {
+		limit = { var:hp_art = flag:activity }
+		hp_art_choose_activity_effect = yes
+	}
+	set_variable = {
+		name = hp_art_step
+		value = 1
+	}
+	set_variable = {
+		name = hp_art_progress
+		value = $PROGRESS$
+	}
+	# They have three years before anyone asks whether they get any better
+	set_variable = {
+		name = hp_art_early
+		days = 1095
+	}
+	if = {
+		limit = { has_variable = hp_art_due }
+		remove_variable = hp_art_due
+	}
+	if = {
+		limit = { has_variable = hp_art_content }
+		remove_variable = hp_art_content
+	}
+	hp_art_clear_picks_effect = yes
+	hp_art_show_effect = yes
+}
+# Scope: a consort; scope:hp_arts_liege. The art picked in place of theirs, and nothing is lost by it
+hp_art_switch_effect = {
+	set_variable = {
+		name = hp_art
+		value = var:hp_art_pick_$PICK$
+	}
+	if = {
+		limit = { var:hp_art = flag:activity }
+		hp_art_choose_activity_effect = yes
+	}
+	hp_art_clear_picks_effect = yes
+	hp_art_show_effect = yes
+}
+# Scope: a character. What their art and step bring: the modifier, and the favor
+hp_art_show_effect = {
+	hp_art_sync_effect = yes
+	hp_favor_refresh_effect = yes
+}
+
+# Scope: a consort with an art; scope:hp_arts_liege. AMOUNT of practice, 0 to 100, and what comes of it
+hp_art_practice_effect = {
+	set_variable = {
+		name = hp_art_progress
+		value = {
+			value = var:hp_art_progress
+			add = $AMOUNT$
+			min = 0
+			max = 100
+		}
+	}
+	if = {
+		limit = {
+			var:hp_art_step = 1
+			var:hp_art_progress >= 100
+			hp_art_talent_own >= hp_art_accomplished_talent
+		}
+		hp_art_set_step_effect = {
+			STEP = 2
+			PROGRESS = 0
+		}
+		save_scope_as = hp_artist
+		scope:hp_arts_liege = {
+			send_interface_message = {
+				type = event_generic_good
+				title = hp_art_accomplished_title
+				desc = hp_art_accomplished_desc
+				left_icon = scope:hp_artist
+			}
+		}
+	}
+}
+# The same in an event's option: 10, 15, 20, 25 or 50, and it says so
+hp_art_practice_gain_effect = {
+	custom_tooltip = hp_art_practice_$AMOUNT$_tt
+	hidden_effect = {
+		hp_art_practice_effect = { AMOUNT = $AMOUNT$ }
+	}
+}
+hp_art_set_step_effect = {
+	set_variable = {
+		name = hp_art_step
+		value = $STEP$
+	}
+	set_variable = {
+		name = hp_art_progress
+		value = $PROGRESS$
+	}
+	hp_art_show_effect = yes
+}
+
+# Scope: a consort whom a lesson would help (hp_art_lesson_trigger); scope:hp_arts_liege. A lesson of Cultivate Graces: 25 practice,
+# 50 from a Head who is at least Accomplished in the same art, and a point of the art's skill, up to the lessons' own limit
+hp_art_lesson_effect = {
+	save_scope_as = hp_artist
+	hp_art_skill_point_effect = { SKILL = diplomacy }
+	hp_art_skill_point_effect = { SKILL = martial }
+	hp_art_skill_point_effect = { SKILL = stewardship }
+	hp_art_skill_point_effect = { SKILL = intrigue }
+	hp_art_skill_point_effect = { SKILL = learning }
+	if = {
+		limit = {
+			scope:hp_arts_liege.var:hp_task_head ?= {
+				has_variable = hp_art_step
+				var:hp_art_step >= 2
+				var:hp_art = scope:hp_artist.var:hp_art
+			}
+		}
+		hp_art_practice_gain_effect = { AMOUNT = 50 }
+	}
+	else = {
+		hp_art_practice_gain_effect = { AMOUNT = 25 }
+	}
+}
+hp_art_skill_point_effect = {
+	if = {
+		limit = {
+			hp_art_skill_is_$SKILL$_trigger = yes
+			$SKILL$ < hp_task_graces_skill_cap
+		}
+		add_$SKILL$_skill = 1
+	}
+}
+
+# Scope: someone who joins a player's harem by an event; scope:hp_arts_liege. They come with ART, at STEP
+hp_art_arrive_effect = {
+	if = {
+		limit = {
+			scope:hp_arts_liege = { is_ai = no }
+			NOT = { has_variable = hp_art_step }
+		}
+		custom_tooltip = hp_art_arrives_$ART$_tt
+		hidden_effect = {
+			set_variable = {
+				name = hp_art
+				value = flag:$ART$
+			}
+			hp_art_begin_effect = { PROGRESS = 0 }
+		}
+	}
+}
+
+# Scope: scope:bride of Select Palace Beauties; scope:hp_arts_liege. They come with the art they are best at
+hp_art_beauty_effect = {
+	hp_art_choose_picks_effect = yes
+	hp_art_take_pick_effect = {
+		PICK = 1
+		PROGRESS = 0
+	}
+	random = {
+		chance = 25
+		hp_art_set_step_effect = {
+			STEP = 2
+			PROGRESS = 0
+		}
+	}
+}
+
+# Scope: a character with a gift; scope:hp_arts_liege. The gift is what they lean to (hp_art_pick_1)
+hp_art_pick_gift_effect = {
+	set_variable = {
+		name = hp_art_pick_1
+		value = var:hp_art_gift
+	}
+	if = {
+		limit = { var:hp_art_gift = flag:activity }
+		hp_art_choose_activity_effect = yes
+	}
+}
+# Root = the ruler of an event; scope:hp_artist. The Head of the Harem, if there is one at court and it isn't them
+hp_art_save_head_effect = {
+	if = {
+		limit = {
+			var:hp_task_head ?= {
+				is_alive = yes
+				is_courtier_of = root
+				this != scope:hp_artist
+			}
+		}
+		var:hp_task_head = { save_scope_as = hp_art_head }
+	}
+}
+
+### Renowned ###
+
+# Scope: a ruler; scope:hp_arts_liege, the same. Whoever is Renowned in ART: a name goes with whoever has died, left or lost it; one
+# who is Renowned without having the name takes it up, if nobody else has; and the ruler has the good of it while they are
+# here and not Forgotten
+hp_art_star_effect = {
+	if = {
+		limit = {
+			has_variable = hp_art_star_$ART$
+			NOT = {
+				var:hp_art_star_$ART$ ?= {
+					hp_art_is_star_trigger = { ART = $ART$ }
+				}
+			}
+		}
+		var:hp_art_star_$ART$ ?= { hp_art_fall_effect = yes }
+		remove_variable = hp_art_star_$ART$
+		send_interface_message = {
+			type = event_generic_neutral
+			title = hp_art_none_renowned_title
+			desc = hp_art_none_renowned_$ART$_desc
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = hp_art_star_$ART$ } }
+		random_consort = {
+			limit = {
+				hp_art_is_star_trigger = { ART = $ART$ }
+			}
+			save_scope_as = hp_art_new_star
+		}
+		if = {
+			limit = { exists = scope:hp_art_new_star }
+			set_variable = {
+				name = hp_art_star_$ART$
+				value = scope:hp_art_new_star
+			}
+			clear_saved_scope = hp_art_new_star
+		}
+	}
+	every_consort = {
+		limit = {
+			hp_art_is_star_trigger = { ART = $ART$ }
+			NOT = { scope:hp_arts_liege.var:hp_art_star_$ART$ ?= this }
+		}
+		hp_art_fall_effect = yes
+	}
+	if = {
+		limit = {
+			hp_art_star_shines_trigger = { ART = $ART$ }
+		}
+		if = {
+			limit = { NOT = { has_character_modifier = hp_art_star_$ART$_modifier } }
+			add_character_modifier = hp_art_star_$ART$_modifier
+		}
+	}
+	else_if = {
+		limit = { has_character_modifier = hp_art_star_$ART$_modifier }
+		remove_character_modifier = hp_art_star_$ART$_modifier
+	}
+}
+hp_art_star_clear_effect = {
+	if = {
+		limit = { has_variable = hp_art_star_$ART$ }
+		var:hp_art_star_$ART$ ?= { hp_art_fall_effect = yes }
+		remove_variable = hp_art_star_$ART$
+	}
+	if = {
+		limit = { has_character_modifier = hp_art_star_$ART$_modifier }
+		remove_character_modifier = hp_art_star_$ART$_modifier
+	}
+}
+# Scope: a character. Renowned no longer, but still Accomplished, halfway back
+hp_art_fall_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			has_variable = hp_art_step
+			var:hp_art_step = 3
+		}
+		hp_art_set_step_effect = {
+			STEP = 2
+			PROGRESS = 50
+		}
+	}
+}
+
+# scope:hp_arts_liege; scope:hp_artist, ready, in an art nobody is Renowned in. In an event's option
+hp_art_renown_effect = {
+	scope:hp_artist = {
+		custom_tooltip = hp_art_renown_tt
+		hidden_effect = {
+			hp_art_set_step_effect = {
+				STEP = 3
+				PROGRESS = 0
+			}
+		}
+	}
+	custom_tooltip = hp_art_star_gain_tt
+	hidden_effect = {
+		scope:hp_arts_liege = { hp_art_stars_effect = yes }
+	}
+}
+# Scope: scope:hp_artist, told that they aren't there yet
+hp_art_not_yet_effect = {
+	custom_tooltip = hp_art_not_yet_tt
+	hidden_effect = {
+		set_variable = {
+			name = hp_art_progress
+			value = 75
+		}
+	}
+	if = {
+		limit = {
+			NOR = {
+				has_trait = diligent
+				has_trait = ambitious
+			}
+		}
+		add_opinion = {
+			target = scope:hp_arts_liege
+			modifier = disappointed_opinion
+			opinion = -10
+		}
+	}
+}
+
+# scope:hp_arts_liege; WINNER and LOSER of a contest (kept as scope:hp_winner and scope:hp_loser). The name goes to the one,
+# and the other is Accomplished
+hp_art_contest_end_effect = {
+	$WINNER$ = {
+		custom_tooltip = hp_art_contest_winner_tt
+		calyver_favor_medium_gain_effect = yes
+	}
+	$LOSER$ = {
+		custom_tooltip = hp_art_contest_loser_tt
+		calyver_favor_moderate_loss_effect = yes
+	}
+	hidden_effect = {
+		$WINNER$ = { save_scope_as = hp_winner }
+		$LOSER$ = { save_scope_as = hp_loser }
+		hp_art_name_star_effect = yes
+		scope:hp_winner = {
+			if = {
+				limit = { var:hp_art_step < 3 }
+				hp_art_set_step_effect = {
+					STEP = 3
+					PROGRESS = 0
+				}
+			}
+			set_variable = {
+				name = hp_art_contested
+				days = 1825
+			}
+		}
+		scope:hp_loser = {
+			hp_art_set_step_effect = {
+				STEP = 2
+				PROGRESS = 50
+			}
+			set_variable = {
+				name = hp_art_beaten
+				days = 1825
+			}
+			# Not everyone can lose
+			if = {
+				limit = {
+					OR = {
+						has_trait = vengeful
+						has_trait = arrogant
+						has_trait = wrathful
+					}
+					scope:hp_arts_liege = {
+						NOT = { var:hp_head_task ?= flag:peace }
+					}
+					can_set_relation_rival_trigger = { CHARACTER = scope:hp_winner }
+				}
+				random = {
+					chance = 50
+					set_relation_rival = {
+						reason = hp_rival_art_contest
+						target = scope:hp_winner
+					}
+				}
+			}
+		}
+		scope:hp_arts_liege = {
+			hp_art_stars_effect = yes
+			trigger_event = {
+				id = hp_arts.0212
+				days = { 30 90 }
+			}
+		}
+	}
+}
+
+### Events ###
+
+# Root = a player ruler; scope:hp_arts_liege, the same. At most one event of the arts in three months, the most pressing first
+hp_arts_event_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = hp_arts_quiet }
+			is_available_adult = yes
+		}
+		if = {
+			limit = { exists = scope:hp_artist }
+			clear_saved_scope = hp_artist
+		}
+		if = {
+			limit = { exists = scope:hp_holder }
+			clear_saved_scope = hp_holder
+		}
+		# Ready to be Renowned. Whoever has the name isn't challenged again within five years
+		random_consort = {
+			limit = {
+				hp_art_ready_trigger = yes
+			}
+			save_scope_as = hp_artist
+		}
+		if = {
+			limit = { exists = scope:hp_artist }
+			hp_art_find_holder_effect = yes
+			if = {
+				limit = { NOT = { exists = scope:hp_holder } }
+				if = {
+					limit = {
+						scope:hp_artist = { hp_art_is_shown_trigger = yes }
+					}
+					hp_arts_fire_effect = { EVENT = 0201 }
+				}
+				else = { hp_arts_fire_effect = { EVENT = 0202 } }
+			}
+			else_if = {
+				limit = {
+					scope:hp_holder = {
+						hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+						is_available_adult = yes
+						NOT = { has_variable = hp_art_contested }
+					}
+				}
+				hp_arts_fire_effect = { EVENT = 0210 }
+			}
+		}
+		# Taking up an art
+		if = {
+			limit = { NOT = { has_variable = hp_arts_quiet } }
+			random_consort = {
+				limit = {
+					hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+					is_available_adult = yes
+					NOT = { has_variable = hp_art_step }
+					has_variable = hp_art_due
+					var:hp_art_due <= 0
+					hp_art_has_graces_trigger = yes
+					hp_art_close_trigger = yes
+				}
+				save_scope_as = hp_artist
+				scope:hp_arts_liege = { hp_arts_fire_effect = { EVENT = 0001 } }
+			}
+		}
+		# A gift is noticed
+		if = {
+			limit = { NOT = { has_variable = hp_arts_quiet } }
+			random = {
+				chance = 12
+				random_consort = {
+					limit = {
+						hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+						is_available_adult = yes
+						has_variable = hp_art_gift
+						NOT = { has_variable = hp_art_gift_seen }
+						NOT = { has_variable = hp_art_forbidden }
+						trigger_if = {
+							limit = { has_variable = hp_art_step }
+							var:hp_art_step < 3
+						}
+					}
+					save_scope_as = hp_artist
+					scope:hp_arts_liege = { hp_arts_fire_effect = { EVENT = 0003 } }
+				}
+			}
+		}
+		# Someone has been teaching themselves
+		if = {
+			limit = { NOT = { has_variable = hp_arts_quiet } }
+			random = {
+				chance = 6
+				random_consort = {
+					limit = {
+						hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+						is_available_adult = yes
+						NOR = {
+							has_variable = hp_art_step
+							has_variable = hp_art_forbidden
+						}
+						hp_art_has_graces_trigger = no
+						hp_art_self_taught_trigger = yes
+					}
+					save_scope_as = hp_artist
+					scope:hp_arts_liege = { hp_arts_fire_effect = { EVENT = 0002 } }
+				}
+			}
+		}
+		# Someone gets no better
+		if = {
+			limit = { NOT = { has_variable = hp_arts_quiet } }
+			random_consort = {
+				limit = {
+					hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+					is_available_adult = yes
+					has_variable = hp_art_step
+					var:hp_art_step = 1
+					NOR = {
+						has_variable = hp_art_early
+						has_variable = hp_art_content
+					}
+					hp_art_talent_own < hp_art_accomplished_talent
+				}
+				save_scope_as = hp_artist
+				scope:hp_arts_liege = { hp_arts_fire_effect = { EVENT = 0004 } }
+			}
+		}
+	}
+}
+# Scope: the ruler
+hp_arts_fire_effect = {
+	set_variable = {
+		name = hp_arts_quiet
+		days = 90
+	}
+	trigger_event = {
+		id = hp_arts.$EVENT$
+		days = { 1 15 }
+	}
+}
+
+### Debug (hp_test_arts_*) ###
+
+# Root = a player ruler. What every consort's art stands at
+hp_test_arts_report_effect = {
+	save_scope_as = hp_arts_liege
+	every_consort = {
+		save_scope_as = hp_artist
+		save_scope_value_as = {
+			name = hp_test_art_month
+			value = hp_art_month_practice
+		}
+		scope:hp_arts_liege = {
+			send_interface_message = {
+				type = event_generic_neutral
+				title = hp_test_arts_report_title
+				desc = hp_test_arts_report_desc
+				left_icon = scope:hp_artist
+			}
+		}
+	}
+}
+# Root = a player ruler. Everyone has Harem Graces and an art to take up, or 50 practice; then a month goes by, and the next event may come
+hp_test_arts_advance_effect = {
+	save_scope_as = hp_arts_liege
+	if = {
+		limit = { has_variable = hp_arts_quiet }
+		remove_variable = hp_arts_quiet
+	}
+	every_consort = {
+		limit = { hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege } }
+		if = {
+			limit = { NOT = { has_character_modifier = hp_harem_graces_modifier } }
+			add_character_modifier = hp_harem_graces_modifier
+		}
+		if = {
+			limit = { hp_art_learning_trigger = yes }
+			hp_art_practice_effect = { AMOUNT = 50 }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = hp_art_step } }
+			set_variable = {
+				name = hp_art_due
+				value = 0
+			}
+		}
+	}
+	hp_arts_monthly_effect = yes
+}
+# Root = a player ruler. Someone is ready to be proved: in the art of whoever is Renowned already (a contest), or in their own
+hp_test_arts_ready_effect = {
+	save_scope_as = hp_arts_liege
+	if = {
+		limit = { has_variable = hp_arts_quiet }
+		remove_variable = hp_arts_quiet
+	}
+	random_consort = {
+		limit = {
+			hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+			has_variable = hp_art_step
+			var:hp_art_step = 3
+		}
+		save_scope_as = hp_test_star
+		if = {
+			limit = { has_variable = hp_art_contested }
+			remove_variable = hp_art_contested
+		}
+	}
+	random_consort = {
+		limit = {
+			hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
+			is_available_adult = yes
+			trigger_if = {
+				limit = { has_variable = hp_art_step }
+				var:hp_art_step < 3
+			}
+		}
+		if = {
+			limit = { exists = scope:hp_test_star }
+			set_variable = {
+				name = hp_art
+				value = scope:hp_test_star.var:hp_art
+			}
+			hp_art_begin_effect = { PROGRESS = 0 }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = hp_art_step } }
+			hp_art_choose_picks_effect = yes
+			hp_art_take_pick_effect = {
+				PICK = 1
+				PROGRESS = 0
+			}
+		}
+		set_variable = {
+			name = hp_art_gift
+			value = var:hp_art
+		}
+		set_variable = hp_art_gift_seen
+		if = {
+			limit = { has_variable = hp_art_beaten }
+			remove_variable = hp_art_beaten
+		}
+		if = {
+			limit = { NOT = { has_character_modifier = hp_harem_graces_modifier } }
+			add_character_modifier = hp_harem_graces_modifier
+		}
+		hp_test_arts_skill_effect = { SKILL = diplomacy }
+		hp_test_arts_skill_effect = { SKILL = martial }
+		hp_test_arts_skill_effect = { SKILL = stewardship }
+		hp_test_arts_skill_effect = { SKILL = intrigue }
+		hp_test_arts_skill_effect = { SKILL = learning }
+		hp_art_set_step_effect = {
+			STEP = 2
+			PROGRESS = 100
+		}
+	}
+	hp_arts_event_effect = yes
+}
+hp_test_arts_skill_effect = {
+	if = {
+		limit = {
+			hp_art_skill_is_$SKILL$_trigger = yes
+			hp_art_talent_own < 80
+		}
+		add_$SKILL$_skill = 16
+	}
+}

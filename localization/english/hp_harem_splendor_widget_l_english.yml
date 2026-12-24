@@ -130,7 +130,7 @@
  HP_SPLENDOR_PANEL_EXPECTED: "Expected of your rank and realm: #high [GetPlayer.Custom('hp_splendor_expected_level_name')]#! #weak ([GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level')|0]/7, [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0] Splendor)#!"
  HP_SPLENDOR_PANEL_LEVELS: "Levels"
  HP_SPLENDOR_PANEL_MEMBERS: "What Each Brings"
- HP_SPLENDOR_PANEL_MEMBERS_TT: "Consorts bring more the better their beauty, birth and education, and the better they are kept; children and unmarried kin, by their care. No one takes any away.\n\nHousehold spending, crowding and the rest are in the Baseline's breakdown"
+ HP_SPLENDOR_PANEL_MEMBERS_TT: "Consorts bring more the better their beauty, birth, education and art, and the better they are kept; children and unmarried kin, by their care. No one takes any away.\n\nHousehold spending, crowding and the rest are in the Baseline's breakdown"
  HP_SPLENDOR_PANEL_NO_MEMBERS: "No one lives in your harem"
  HP_SPLENDOR_PANEL_STORES: "Endowment: [GetPlayer.MakeScope.ScriptValue('hp_spl_endowment_term')|V0]/[GetPlayer.MakeScope.ScriptValue('hp_spl_endowment_max')|0]    Favor to spare: [GetPlayer.MakeScope.ScriptValue('hp_spl_surplus_term')|V0]/100"
  HP_SPLENDOR_PANEL_STORES_TT: "#T Endowment#!\nWhat the $hp_harem_keeper_court_position$ laid by for the quarters in earlier years. Nothing is added to it now. Your heir inherits it.\n\n#T Favor to Spare#!\nThe [consort_favor|E] your household had to give at the last update and no one could take. It shows in the harem's Splendor instead"
