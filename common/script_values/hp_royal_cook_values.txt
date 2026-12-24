@@ -70,8 +70,7 @@ feast_activity_cost = {
 	multiply = hp_royal_cook_feasts_cost_value
 }
 
-# The food at court, from 1 (bland) to 5 (exotic). Without a royal court it goes by rank: 1 for a count, 2 for a duke and 3 above.
-# Root is the ruler
+# The food at court, from 1 (bland) to 5 (exotic). Without a royal court it counts as modest, 2. Root is the ruler
 hp_royal_cook_food_level_value = {
 	value = 1
 	if = {
@@ -101,14 +100,7 @@ hp_royal_cook_food_level_value = {
 			value = 2
 		}
 	}
-	else_if = {
-		limit = { highest_held_title_tier >= tier_kingdom }
-		value = 3
-	}
-	else_if = {
-		limit = { highest_held_title_tier = tier_duchy }
-		value = 2
-	}
+	else = { value = 2 }
 }
 
 # Prestige a month from lively feasts: by the food and, as the cost of every task does, by the ruler's rank. Root is the ruler

@@ -1,6 +1,6 @@
 ﻿## Harem Politics: the consorts' arts, by name. Written by a script ##
 
-# Their art: music, the swings
+# Their art: music, riding
 hp_art_name = {
 	type = character
 
@@ -22,20 +22,6 @@ hp_art_name = {
 	text = {
 		trigger = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-		}
-		localization_key = hp_art_name_falconry
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:polo
-		}
-		localization_key = hp_art_name_polo
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
 			var:hp_art_activity ?= flag:archery
 		}
 		localization_key = hp_art_name_archery
@@ -43,37 +29,9 @@ hp_art_name = {
 	text = {
 		trigger = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:ball_games
+			var:hp_art_activity ?= flag:swordplay
 		}
-		localization_key = hp_art_name_ball_games
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:pitch_pot
-		}
-		localization_key = hp_art_name_pitch_pot
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:swings
-		}
-		localization_key = hp_art_name_swings
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:boating
-		}
-		localization_key = hp_art_name_boating
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:sledging
-		}
-		localization_key = hp_art_name_sledging
+		localization_key = hp_art_name_swordplay
 	}
 	text = {
 		trigger = { var:hp_art ?= flag:board_games }
@@ -109,7 +67,7 @@ hp_art_name = {
 	}
 }
 
-# In their art: in Music, on the Swings
+# In their art: in Music, in Riding
 hp_art_in = {
 	type = character
 
@@ -131,20 +89,6 @@ hp_art_in = {
 	text = {
 		trigger = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-		}
-		localization_key = hp_art_in_falconry
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:polo
-		}
-		localization_key = hp_art_in_polo
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
 			var:hp_art_activity ?= flag:archery
 		}
 		localization_key = hp_art_in_archery
@@ -152,37 +96,9 @@ hp_art_in = {
 	text = {
 		trigger = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:ball_games
+			var:hp_art_activity ?= flag:swordplay
 		}
-		localization_key = hp_art_in_ball_games
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:pitch_pot
-		}
-		localization_key = hp_art_in_pitch_pot
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:swings
-		}
-		localization_key = hp_art_in_swings
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:boating
-		}
-		localization_key = hp_art_in_boating
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:sledging
-		}
-		localization_key = hp_art_in_sledging
+		localization_key = hp_art_in_swordplay
 	}
 	text = {
 		trigger = { var:hp_art ?= flag:board_games }
@@ -240,20 +156,6 @@ hp_art_reward = {
 	text = {
 		trigger = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-		}
-		localization_key = hp_art_reward_falconry
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:polo
-		}
-		localization_key = hp_art_reward_polo
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
 			var:hp_art_activity ?= flag:archery
 		}
 		localization_key = hp_art_reward_archery
@@ -261,37 +163,9 @@ hp_art_reward = {
 	text = {
 		trigger = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:ball_games
+			var:hp_art_activity ?= flag:swordplay
 		}
-		localization_key = hp_art_reward_ball_games
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:pitch_pot
-		}
-		localization_key = hp_art_reward_pitch_pot
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:swings
-		}
-		localization_key = hp_art_reward_swings
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:boating
-		}
-		localization_key = hp_art_reward_boating
-	}
-	text = {
-		trigger = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:sledging
-		}
-		localization_key = hp_art_reward_sledging
+		localization_key = hp_art_reward_swordplay
 	}
 	text = {
 		trigger = { var:hp_art ?= flag:board_games }
@@ -349,20 +223,6 @@ hp_art_pick_1_name = {
 	text = {
 		trigger = {
 			var:hp_art_pick_1 ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-		}
-		localization_key = hp_art_name_falconry
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_1 ?= flag:activity
-			var:hp_art_activity ?= flag:polo
-		}
-		localization_key = hp_art_name_polo
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_1 ?= flag:activity
 			var:hp_art_activity ?= flag:archery
 		}
 		localization_key = hp_art_name_archery
@@ -370,37 +230,9 @@ hp_art_pick_1_name = {
 	text = {
 		trigger = {
 			var:hp_art_pick_1 ?= flag:activity
-			var:hp_art_activity ?= flag:ball_games
+			var:hp_art_activity ?= flag:swordplay
 		}
-		localization_key = hp_art_name_ball_games
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_1 ?= flag:activity
-			var:hp_art_activity ?= flag:pitch_pot
-		}
-		localization_key = hp_art_name_pitch_pot
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_1 ?= flag:activity
-			var:hp_art_activity ?= flag:swings
-		}
-		localization_key = hp_art_name_swings
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_1 ?= flag:activity
-			var:hp_art_activity ?= flag:boating
-		}
-		localization_key = hp_art_name_boating
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_1 ?= flag:activity
-			var:hp_art_activity ?= flag:sledging
-		}
-		localization_key = hp_art_name_sledging
+		localization_key = hp_art_name_swordplay
 	}
 	text = {
 		trigger = { var:hp_art_pick_1 ?= flag:board_games }
@@ -458,20 +290,6 @@ hp_art_pick_2_name = {
 	text = {
 		trigger = {
 			var:hp_art_pick_2 ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-		}
-		localization_key = hp_art_name_falconry
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_2 ?= flag:activity
-			var:hp_art_activity ?= flag:polo
-		}
-		localization_key = hp_art_name_polo
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_2 ?= flag:activity
 			var:hp_art_activity ?= flag:archery
 		}
 		localization_key = hp_art_name_archery
@@ -479,37 +297,9 @@ hp_art_pick_2_name = {
 	text = {
 		trigger = {
 			var:hp_art_pick_2 ?= flag:activity
-			var:hp_art_activity ?= flag:ball_games
+			var:hp_art_activity ?= flag:swordplay
 		}
-		localization_key = hp_art_name_ball_games
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_2 ?= flag:activity
-			var:hp_art_activity ?= flag:pitch_pot
-		}
-		localization_key = hp_art_name_pitch_pot
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_2 ?= flag:activity
-			var:hp_art_activity ?= flag:swings
-		}
-		localization_key = hp_art_name_swings
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_2 ?= flag:activity
-			var:hp_art_activity ?= flag:boating
-		}
-		localization_key = hp_art_name_boating
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_2 ?= flag:activity
-			var:hp_art_activity ?= flag:sledging
-		}
-		localization_key = hp_art_name_sledging
+		localization_key = hp_art_name_swordplay
 	}
 	text = {
 		trigger = { var:hp_art_pick_2 ?= flag:board_games }
@@ -567,20 +357,6 @@ hp_art_pick_3_name = {
 	text = {
 		trigger = {
 			var:hp_art_pick_3 ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-		}
-		localization_key = hp_art_name_falconry
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_3 ?= flag:activity
-			var:hp_art_activity ?= flag:polo
-		}
-		localization_key = hp_art_name_polo
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_3 ?= flag:activity
 			var:hp_art_activity ?= flag:archery
 		}
 		localization_key = hp_art_name_archery
@@ -588,37 +364,9 @@ hp_art_pick_3_name = {
 	text = {
 		trigger = {
 			var:hp_art_pick_3 ?= flag:activity
-			var:hp_art_activity ?= flag:ball_games
+			var:hp_art_activity ?= flag:swordplay
 		}
-		localization_key = hp_art_name_ball_games
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_3 ?= flag:activity
-			var:hp_art_activity ?= flag:pitch_pot
-		}
-		localization_key = hp_art_name_pitch_pot
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_3 ?= flag:activity
-			var:hp_art_activity ?= flag:swings
-		}
-		localization_key = hp_art_name_swings
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_3 ?= flag:activity
-			var:hp_art_activity ?= flag:boating
-		}
-		localization_key = hp_art_name_boating
-	}
-	text = {
-		trigger = {
-			var:hp_art_pick_3 ?= flag:activity
-			var:hp_art_activity ?= flag:sledging
-		}
-		localization_key = hp_art_name_sledging
+		localization_key = hp_art_name_swordplay
 	}
 	text = {
 		trigger = { var:hp_art_pick_3 ?= flag:board_games }
@@ -683,6 +431,14 @@ hp_art_ask_name = {
 		localization_key = hp_art_post_hp_entertainments
 	}
 	text = {
+		trigger = { var:hp_art_ask ?= flag:champion }
+		localization_key = hp_art_post_champion
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:bodyguard }
+		localization_key = hp_art_post_bodyguard
+	}
+	text = {
 		trigger = { var:hp_art_ask ?= flag:court_tutor }
 		localization_key = hp_art_post_court_tutor
 	}
@@ -743,6 +499,14 @@ hp_art_ask_skill = {
 	text = {
 		trigger = { var:hp_art_ask ?= flag:hp_entertainments }
 		localization_key = hp_art_post_skill_diplomacy
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:champion }
+		localization_key = hp_art_post_skill_prowess
+	}
+	text = {
+		trigger = { var:hp_art_ask ?= flag:bodyguard }
+		localization_key = hp_art_post_skill_prowess
 	}
 	text = {
 		trigger = { var:hp_art_ask ?= flag:court_tutor }

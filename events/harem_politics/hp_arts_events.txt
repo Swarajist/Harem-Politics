@@ -39,24 +39,6 @@ hp_arts.0001 = {
 				trigger = {
 					scope:hp_artist = {
 						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:falconry
-					}
-				}
-				desc = hp_arts.0001.one_falconry
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:polo
-					}
-				}
-				desc = hp_arts.0001.one_polo
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
 						var:hp_art_activity ?= flag:archery
 					}
 				}
@@ -66,46 +48,10 @@ hp_arts.0001 = {
 				trigger = {
 					scope:hp_artist = {
 						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:ball_games
+						var:hp_art_activity ?= flag:swordplay
 					}
 				}
-				desc = hp_arts.0001.one_ball_games
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:pitch_pot
-					}
-				}
-				desc = hp_arts.0001.one_pitch_pot
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:swings
-					}
-				}
-				desc = hp_arts.0001.one_swings
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:boating
-					}
-				}
-				desc = hp_arts.0001.one_boating
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:sledging
-					}
-				}
-				desc = hp_arts.0001.one_sledging
+				desc = hp_arts.0001.one_swordplay
 			}
 			triggered_desc = {
 				trigger = {
@@ -176,24 +122,6 @@ hp_arts.0001 = {
 				trigger = {
 					scope:hp_artist = {
 						var:hp_art_pick_2 ?= flag:activity
-						var:hp_art_activity ?= flag:falconry
-					}
-				}
-				desc = hp_arts.0001.two_falconry
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_2 ?= flag:activity
-						var:hp_art_activity ?= flag:polo
-					}
-				}
-				desc = hp_arts.0001.two_polo
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_2 ?= flag:activity
 						var:hp_art_activity ?= flag:archery
 					}
 				}
@@ -203,46 +131,10 @@ hp_arts.0001 = {
 				trigger = {
 					scope:hp_artist = {
 						var:hp_art_pick_2 ?= flag:activity
-						var:hp_art_activity ?= flag:ball_games
+						var:hp_art_activity ?= flag:swordplay
 					}
 				}
-				desc = hp_arts.0001.two_ball_games
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_2 ?= flag:activity
-						var:hp_art_activity ?= flag:pitch_pot
-					}
-				}
-				desc = hp_arts.0001.two_pitch_pot
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_2 ?= flag:activity
-						var:hp_art_activity ?= flag:swings
-					}
-				}
-				desc = hp_arts.0001.two_swings
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_2 ?= flag:activity
-						var:hp_art_activity ?= flag:boating
-					}
-				}
-				desc = hp_arts.0001.two_boating
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_2 ?= flag:activity
-						var:hp_art_activity ?= flag:sledging
-					}
-				}
-				desc = hp_arts.0001.two_sledging
+				desc = hp_arts.0001.two_swordplay
 			}
 			triggered_desc = {
 				trigger = {
@@ -487,12 +379,8 @@ hp_arts.0003 = {
 								var:hp_art ?= flag:activity
 								OR = {
 									var:hp_art_activity ?= flag:riding
-									var:hp_art_activity ?= flag:polo
 									var:hp_art_activity ?= flag:archery
-									var:hp_art_activity ?= flag:pitch_pot
-									var:hp_art_activity ?= flag:swings
-									var:hp_art_activity ?= flag:boating
-									var:hp_art_activity ?= flag:sledging
+									var:hp_art_activity ?= flag:swordplay
 								}
 							}
 						}
@@ -525,24 +413,6 @@ hp_arts.0003 = {
 				trigger = {
 					scope:hp_artist = {
 						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:falconry
-					}
-				}
-				desc = hp_arts.0003.falconry
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:polo
-					}
-				}
-				desc = hp_arts.0003.polo
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
 						var:hp_art_activity ?= flag:archery
 					}
 				}
@@ -552,46 +422,10 @@ hp_arts.0003 = {
 				trigger = {
 					scope:hp_artist = {
 						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:ball_games
+						var:hp_art_activity ?= flag:swordplay
 					}
 				}
-				desc = hp_arts.0003.ball_games
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:pitch_pot
-					}
-				}
-				desc = hp_arts.0003.pitch_pot
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:swings
-					}
-				}
-				desc = hp_arts.0003.swings
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:boating
-					}
-				}
-				desc = hp_arts.0003.boating
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art_pick_1 ?= flag:activity
-						var:hp_art_activity ?= flag:sledging
-					}
-				}
-				desc = hp_arts.0003.sledging
+				desc = hp_arts.0003.swordplay
 			}
 			triggered_desc = {
 				trigger = {
@@ -901,24 +735,6 @@ hp_arts.0201 = {
 				trigger = {
 					scope:hp_artist = {
 						var:hp_art ?= flag:activity
-						var:hp_art_activity ?= flag:falconry
-					}
-				}
-				desc = hp_arts.0201.falconry
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art ?= flag:activity
-						var:hp_art_activity ?= flag:polo
-					}
-				}
-				desc = hp_arts.0201.polo
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art ?= flag:activity
 						var:hp_art_activity ?= flag:archery
 					}
 				}
@@ -928,46 +744,10 @@ hp_arts.0201 = {
 				trigger = {
 					scope:hp_artist = {
 						var:hp_art ?= flag:activity
-						var:hp_art_activity ?= flag:ball_games
+						var:hp_art_activity ?= flag:swordplay
 					}
 				}
-				desc = hp_arts.0201.ball_games
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art ?= flag:activity
-						var:hp_art_activity ?= flag:pitch_pot
-					}
-				}
-				desc = hp_arts.0201.pitch_pot
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art ?= flag:activity
-						var:hp_art_activity ?= flag:swings
-					}
-				}
-				desc = hp_arts.0201.swings
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art ?= flag:activity
-						var:hp_art_activity ?= flag:boating
-					}
-				}
-				desc = hp_arts.0201.boating
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = {
-						var:hp_art ?= flag:activity
-						var:hp_art_activity ?= flag:sledging
-					}
-				}
-				desc = hp_arts.0201.sledging
+				desc = hp_arts.0201.swordplay
 			}
 			triggered_desc = {
 				trigger = {
@@ -999,27 +779,30 @@ hp_arts.0201 = {
 	theme = party
 	override_background = {
 		trigger = {
-			scope:hp_artist = { var:hp_art_activity ?= flag:falconry var:hp_art ?= flag:activity }
+			scope:hp_artist = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:riding
+			}
 		}
-		reference = ep2_hunt_falconry_mews
+		reference = contest_bg_horseracing
 	}
 	override_background = {
 		trigger = {
-			scope:hp_artist = { var:hp_art_activity ?= flag:archery var:hp_art ?= flag:activity }
+			scope:hp_artist = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:archery
+			}
 		}
 		reference = contest_bg_archery
 	}
 	override_background = {
 		trigger = {
-			scope:hp_artist = { var:hp_art_activity ?= flag:boating var:hp_art ?= flag:activity }
+			scope:hp_artist = {
+				var:hp_art ?= flag:activity
+				var:hp_art_activity ?= flag:swordplay
+			}
 		}
-		reference = bp3_riverside
-	}
-	override_background = {
-		trigger = {
-			scope:hp_artist = { var:hp_art ?= flag:activity }
-		}
-		reference = courtyard
+		reference = contest_bg_melee
 	}
 	override_background = { reference = feast }
 	left_portrait = {
@@ -1103,24 +886,6 @@ hp_arts.0201 = {
 			trigger = {
 				scope:hp_artist = {
 					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:polo
-				}
-			}
-			animation = standing_horse
-		}
-		triggered_animation = {
-			trigger = {
-				scope:hp_artist = {
-					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:falconry
-				}
-			}
-			animation = hunting_falcon
-		}
-		triggered_animation = {
-			trigger = {
-				scope:hp_artist = {
-					var:hp_art ?= flag:activity
 					var:hp_art_activity ?= flag:archery
 				}
 			}
@@ -1130,10 +895,10 @@ hp_arts.0201 = {
 			trigger = {
 				scope:hp_artist = {
 					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:ball_games
+					var:hp_art_activity ?= flag:swordplay
 				}
 			}
-			animation = clutching_ball
+			animation = marshal_wooden_sword
 		}
 		animation = happiness
 	}
@@ -1320,24 +1085,6 @@ hp_arts.0202 = {
 			trigger = {
 				scope:hp_artist = {
 					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:polo
-				}
-			}
-			animation = standing_horse
-		}
-		triggered_animation = {
-			trigger = {
-				scope:hp_artist = {
-					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:falconry
-				}
-			}
-			animation = hunting_falcon
-		}
-		triggered_animation = {
-			trigger = {
-				scope:hp_artist = {
-					var:hp_art ?= flag:activity
 					var:hp_art_activity ?= flag:archery
 				}
 			}
@@ -1347,10 +1094,10 @@ hp_arts.0202 = {
 			trigger = {
 				scope:hp_artist = {
 					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:ball_games
+					var:hp_art_activity ?= flag:swordplay
 				}
 			}
-			animation = clutching_ball
+			animation = marshal_wooden_sword
 		}
 		animation = happiness
 	}
@@ -1772,6 +1519,18 @@ hp_arts.0601 = {
 					scope:hp_artist = { var:hp_art_ask ?= flag:hp_entertainments }
 				}
 				desc = hp_arts.0601.hp_entertainments
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:champion }
+				}
+				desc = hp_arts.0601.champion
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_artist = { var:hp_art_ask ?= flag:bodyguard }
+				}
+				desc = hp_arts.0601.bodyguard
 			}
 			triggered_desc = {
 				trigger = {

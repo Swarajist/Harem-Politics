@@ -93,26 +93,6 @@ hp_splendor.0001 = {
 				scope:hp_beauty_wits ?= flag:art
 				scope:bride = {
 					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:falconry
-				}
-			}
-			desc = hp_splendor.0001.art_falconry
-		}
-		triggered_desc = {
-			trigger = {
-				scope:hp_beauty_wits ?= flag:art
-				scope:bride = {
-					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:polo
-				}
-			}
-			desc = hp_splendor.0001.art_polo
-		}
-		triggered_desc = {
-			trigger = {
-				scope:hp_beauty_wits ?= flag:art
-				scope:bride = {
-					var:hp_art ?= flag:activity
 					var:hp_art_activity ?= flag:archery
 				}
 			}
@@ -123,50 +103,10 @@ hp_splendor.0001 = {
 				scope:hp_beauty_wits ?= flag:art
 				scope:bride = {
 					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:ball_games
+					var:hp_art_activity ?= flag:swordplay
 				}
 			}
-			desc = hp_splendor.0001.art_ball_games
-		}
-		triggered_desc = {
-			trigger = {
-				scope:hp_beauty_wits ?= flag:art
-				scope:bride = {
-					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:pitch_pot
-				}
-			}
-			desc = hp_splendor.0001.art_pitch_pot
-		}
-		triggered_desc = {
-			trigger = {
-				scope:hp_beauty_wits ?= flag:art
-				scope:bride = {
-					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:swings
-				}
-			}
-			desc = hp_splendor.0001.art_swings
-		}
-		triggered_desc = {
-			trigger = {
-				scope:hp_beauty_wits ?= flag:art
-				scope:bride = {
-					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:boating
-				}
-			}
-			desc = hp_splendor.0001.art_boating
-		}
-		triggered_desc = {
-			trigger = {
-				scope:hp_beauty_wits ?= flag:art
-				scope:bride = {
-					var:hp_art ?= flag:activity
-					var:hp_art_activity ?= flag:sledging
-				}
-			}
-			desc = hp_splendor.0001.art_sledging
+			desc = hp_splendor.0001.art_swordplay
 		}
 		triggered_desc = {
 			trigger = {

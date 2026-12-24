@@ -158,8 +158,9 @@ hp_art_talent_activity = {
 				OR = {
 					has_cultural_tradition = tradition_horse_lords
 					has_cultural_tradition = tradition_devoted_horsemanship
-					has_cultural_tradition = tradition_ep2_avid_falconers
 					has_cultural_tradition = tradition_land_of_the_bow
+					has_cultural_tradition = tradition_longbow_competitions
+					has_cultural_tradition = tradition_martial_admiration
 				}
 			}
 		}

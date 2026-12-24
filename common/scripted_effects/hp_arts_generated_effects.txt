@@ -54,30 +54,6 @@ hp_art_sync_effect = {
 			limit = {
 				var:hp_art_post ?= flag:master_of_hunt
 				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:falconry
-			}
-			hp_art_give_post_modifier_effect = { IN_POST = falconry_master_of_hunt }
-		}
-		else_if = {
-			limit = {
-				var:hp_art_post ?= flag:hp_entertainments
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:falconry
-			}
-			hp_art_give_post_modifier_effect = { IN_POST = falconry_hp_entertainments }
-		}
-		else_if = {
-			limit = {
-				var:hp_art_post ?= flag:master_of_horse
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:polo
-			}
-			hp_art_give_post_modifier_effect = { IN_POST = polo_master_of_horse }
-		}
-		else_if = {
-			limit = {
-				var:hp_art_post ?= flag:master_of_hunt
-				var:hp_art ?= flag:activity
 				var:hp_art_activity ?= flag:archery
 			}
 			hp_art_give_post_modifier_effect = { IN_POST = archery_master_of_hunt }
@@ -92,43 +68,19 @@ hp_art_sync_effect = {
 		}
 		else_if = {
 			limit = {
-				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art_post ?= flag:champion
 				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:ball_games
+				var:hp_art_activity ?= flag:swordplay
 			}
-			hp_art_give_post_modifier_effect = { IN_POST = ball_games_hp_entertainments }
+			hp_art_give_post_modifier_effect = { IN_POST = swordplay_champion }
 		}
 		else_if = {
 			limit = {
-				var:hp_art_post ?= flag:hp_entertainments
+				var:hp_art_post ?= flag:bodyguard
 				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:pitch_pot
+				var:hp_art_activity ?= flag:swordplay
 			}
-			hp_art_give_post_modifier_effect = { IN_POST = pitch_pot_hp_entertainments }
-		}
-		else_if = {
-			limit = {
-				var:hp_art_post ?= flag:hp_entertainments
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:swings
-			}
-			hp_art_give_post_modifier_effect = { IN_POST = swings_hp_entertainments }
-		}
-		else_if = {
-			limit = {
-				var:hp_art_post ?= flag:hp_entertainments
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:boating
-			}
-			hp_art_give_post_modifier_effect = { IN_POST = boating_hp_entertainments }
-		}
-		else_if = {
-			limit = {
-				var:hp_art_post ?= flag:hp_entertainments
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:sledging
-			}
-			hp_art_give_post_modifier_effect = { IN_POST = sledging_hp_entertainments }
+			hp_art_give_post_modifier_effect = { IN_POST = swordplay_bodyguard }
 		}
 		else_if = {
 			limit = {
@@ -204,20 +156,6 @@ hp_art_sync_effect = {
 		else_if = {
 			limit = {
 				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:falconry
-			}
-			hp_art_give_modifier_effect = { KEY = falconry }
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:polo
-			}
-			hp_art_give_modifier_effect = { KEY = polo }
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
 				var:hp_art_activity ?= flag:archery
 			}
 			hp_art_give_modifier_effect = { KEY = archery }
@@ -225,37 +163,9 @@ hp_art_sync_effect = {
 		else_if = {
 			limit = {
 				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:ball_games
+				var:hp_art_activity ?= flag:swordplay
 			}
-			hp_art_give_modifier_effect = { KEY = ball_games }
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:pitch_pot
-			}
-			hp_art_give_modifier_effect = { KEY = pitch_pot }
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:swings
-			}
-			hp_art_give_modifier_effect = { KEY = swings }
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:boating
-			}
-			hp_art_give_modifier_effect = { KEY = boating }
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:sledging
-			}
-			hp_art_give_modifier_effect = { KEY = sledging }
+			hp_art_give_modifier_effect = { KEY = swordplay }
 		}
 		else_if = {
 			limit = { var:hp_art ?= flag:board_games }
@@ -309,14 +219,8 @@ hp_art_clear_modifiers_effect = {
 	hp_art_clear_modifier_effect = { KEY = music }
 	hp_art_clear_modifier_effect = { KEY = storytelling }
 	hp_art_clear_modifier_effect = { KEY = riding }
-	hp_art_clear_modifier_effect = { KEY = falconry }
-	hp_art_clear_modifier_effect = { KEY = polo }
 	hp_art_clear_modifier_effect = { KEY = archery }
-	hp_art_clear_modifier_effect = { KEY = ball_games }
-	hp_art_clear_modifier_effect = { KEY = pitch_pot }
-	hp_art_clear_modifier_effect = { KEY = swings }
-	hp_art_clear_modifier_effect = { KEY = boating }
-	hp_art_clear_modifier_effect = { KEY = sledging }
+	hp_art_clear_modifier_effect = { KEY = swordplay }
 	hp_art_clear_modifier_effect = { KEY = board_games }
 	hp_art_clear_modifier_effect = { KEY = needlework }
 	hp_art_clear_modifier_effect = { KEY = cooking }
@@ -328,16 +232,10 @@ hp_art_clear_modifiers_effect = {
 	hp_art_clear_post_modifier_effect = { IN_POST = storytelling_chronicler }
 	hp_art_clear_post_modifier_effect = { IN_POST = storytelling_hp_warden }
 	hp_art_clear_post_modifier_effect = { IN_POST = riding_master_of_horse }
-	hp_art_clear_post_modifier_effect = { IN_POST = falconry_master_of_hunt }
-	hp_art_clear_post_modifier_effect = { IN_POST = falconry_hp_entertainments }
-	hp_art_clear_post_modifier_effect = { IN_POST = polo_master_of_horse }
 	hp_art_clear_post_modifier_effect = { IN_POST = archery_master_of_hunt }
 	hp_art_clear_post_modifier_effect = { IN_POST = archery_hp_entertainments }
-	hp_art_clear_post_modifier_effect = { IN_POST = ball_games_hp_entertainments }
-	hp_art_clear_post_modifier_effect = { IN_POST = pitch_pot_hp_entertainments }
-	hp_art_clear_post_modifier_effect = { IN_POST = swings_hp_entertainments }
-	hp_art_clear_post_modifier_effect = { IN_POST = boating_hp_entertainments }
-	hp_art_clear_post_modifier_effect = { IN_POST = sledging_hp_entertainments }
+	hp_art_clear_post_modifier_effect = { IN_POST = swordplay_champion }
+	hp_art_clear_post_modifier_effect = { IN_POST = swordplay_bodyguard }
 	hp_art_clear_post_modifier_effect = { IN_POST = board_games_court_tutor }
 	hp_art_clear_post_modifier_effect = { IN_POST = needlework_antiquarian }
 	hp_art_clear_post_modifier_effect = { IN_POST = cooking_hp_royal_cook }
@@ -652,314 +550,41 @@ hp_art_clear_picks_effect = {
 	}
 }
 
-# Scope: a consort; scope:hp_arts_liege. What Courtly Activity is for them, once and for all: by a tradition of their culture, or
-# by its heritage. A faith that forbids the hunt has no falconry
+# Scope: a consort; scope:hp_arts_liege. Which of the Martial Pursuits is theirs, once and for all: riding for about half of them,
+# archery for most others, and swordplay for a few
 hp_art_choose_activity_effect = {
 	if = {
-		limit = {
-			var:hp_art_activity ?= flag:falconry
-			hp_art_falconry_allowed_trigger = no
-		}
-		remove_variable = hp_art_activity
-	}
-	if = {
-		limit = { NOT = { has_variable = hp_art_activity } }
-		if = {
-			limit = {
-				culture = { has_cultural_tradition = tradition_ep2_avid_falconers }
-				hp_art_falconry_allowed_trigger = yes
+		limit = { hp_art_activity_known_trigger = no }
+		random_list = {
+			50 = {
+				hp_art_set_activity_effect = { ACTIVITY = riding }
 			}
-			hp_art_set_activity_effect = { ACTIVITY = falconry }
-		}
-		else_if = {
-			limit = {
-				culture = {
+			40 = {
+				hp_art_set_activity_effect = { ACTIVITY = archery }
+			}
+			10 = {
+				trigger = { hp_art_swordplay_trigger = yes }
+				modifier = {
+					add = 20
+					prowess >= decent_skill_rating
+				}
+				modifier = {
+					add = 10
+					has_trait = brave
+				}
+				modifier = {
+					add = 60
 					OR = {
-						has_cultural_tradition = tradition_horse_lords
-						has_cultural_tradition = tradition_devoted_horsemanship
+						has_trait = shieldmaiden
+						has_trait = lifestyle_blademaster
 					}
 				}
+				modifier = {
+					add = 20
+					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:hp_arts_liege }
+				}
+				hp_art_set_activity_effect = { ACTIVITY = swordplay }
 			}
-			hp_art_set_activity_effect = { ACTIVITY = riding }
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_tradition = tradition_land_of_the_bow
-						has_cultural_tradition = tradition_longbow_competitions
-					}
-				}
-			}
-			hp_art_set_activity_effect = { ACTIVITY = archery }
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_chinese
-						has_cultural_pillar = heritage_hmongic
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = swings }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = polo }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = pitch_pot }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_korean
-						has_cultural_pillar = heritage_buyeo
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = swings }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = pitch_pot }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = { has_cultural_pillar = heritage_japonic }
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = boating }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = pitch_pot }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_indo_aryan
-						has_cultural_pillar = heritage_dravidian
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = ball_games }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = swings }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_viet
-						has_cultural_pillar = heritage_tai
-						has_cultural_pillar = heritage_mon_khmer
-						has_cultural_pillar = heritage_burman
-						has_cultural_pillar = heritage_austronesian
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = boating }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = swings }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = { has_cultural_pillar = heritage_iranian }
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = polo }
-				}
-				10 = {
-					trigger = { hp_art_falconry_allowed_trigger = yes }
-					hp_art_set_activity_effect = { ACTIVITY = falconry }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_arabic
-						has_cultural_pillar = heritage_berber
-						has_cultural_pillar = heritage_syriac
-						has_cultural_pillar = heritage_egyptian
-						has_cultural_pillar = heritage_israelite
-						has_cultural_pillar = heritage_phoenician
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					trigger = { hp_art_falconry_allowed_trigger = yes }
-					hp_art_set_activity_effect = { ACTIVITY = falconry }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = riding }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_turkic
-						has_cultural_pillar = heritage_mongolic
-						has_cultural_pillar = heritage_magyar
-						has_cultural_pillar = heritage_hunnic
-						has_cultural_pillar = heritage_tungusic
-						has_cultural_pillar = heritage_tibetan
-						has_cultural_pillar = heritage_qiangic
-						has_cultural_pillar = heritage_tocharian
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = riding }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = archery }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_byzantine
-						has_cultural_pillar = heritage_ancient_greek
-						has_cultural_pillar = heritage_caucasian
-						has_cultural_pillar = heritage_latin
-						has_cultural_pillar = heritage_iberian
-						has_cultural_pillar = heritage_frankish
-						has_cultural_pillar = heritage_gothic
-						has_cultural_pillar = heritage_central_germanic
-						has_cultural_pillar = heritage_west_germanic
-						has_cultural_pillar = heritage_brythonic
-						has_cultural_pillar = heritage_goidelic
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					trigger = { hp_art_falconry_allowed_trigger = yes }
-					hp_art_set_activity_effect = { ACTIVITY = falconry }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = riding }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_east_slavic
-						has_cultural_pillar = heritage_west_slavic
-						has_cultural_pillar = heritage_south_slavic
-						has_cultural_pillar = heritage_baltic
-						has_cultural_pillar = heritage_albanian
-						has_cultural_pillar = heritage_vlach
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = swings }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = riding }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_north_germanic
-						has_cultural_pillar = heritage_balto_finnic
-						has_cultural_pillar = heritage_volga_finnic
-						has_cultural_pillar = heritage_ugro_permian
-						has_cultural_pillar = heritage_nivkh
-						has_cultural_pillar = heritage_ainuic
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = sledging }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = archery }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_sahelian
-						has_cultural_pillar = heritage_senegambian
-						has_cultural_pillar = heritage_somalian
-						has_cultural_pillar = heritage_east_african
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = riding }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = archery }
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					OR = {
-						has_cultural_pillar = heritage_west_african
-						has_cultural_pillar = heritage_yoruba
-						has_cultural_pillar = heritage_akan
-						has_cultural_pillar = heritage_central_african
-						has_cultural_pillar = heritage_bantu
-					}
-				}
-			}
-			random_list = {
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = boating }
-				}
-				10 = {
-					hp_art_set_activity_effect = { ACTIVITY = ball_games }
-				}
-			}
-		}
-		else = {
-			hp_art_set_activity_effect = { ACTIVITY = riding }
 		}
 	}
 }
@@ -1023,39 +648,6 @@ hp_art_find_post_effect = {
 		else_if = {
 			limit = {
 				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:falconry
-				has_court_position = master_of_hunt_court_position
-			}
-			set_variable = {
-				name = hp_art_post
-				value = flag:master_of_hunt
-			}
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:falconry
-				has_court_position = hp_entertainments_court_position
-			}
-			set_variable = {
-				name = hp_art_post
-				value = flag:hp_entertainments
-			}
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:polo
-				has_court_position = master_of_horse_court_position
-			}
-			set_variable = {
-				name = hp_art_post
-				value = flag:master_of_horse
-			}
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
 				var:hp_art_activity ?= flag:archery
 				has_court_position = master_of_hunt_court_position
 			}
@@ -1078,56 +670,23 @@ hp_art_find_post_effect = {
 		else_if = {
 			limit = {
 				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:ball_games
-				has_court_position = hp_entertainments_court_position
+				var:hp_art_activity ?= flag:swordplay
+				has_court_position = champion_court_position
 			}
 			set_variable = {
 				name = hp_art_post
-				value = flag:hp_entertainments
+				value = flag:champion
 			}
 		}
 		else_if = {
 			limit = {
 				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:pitch_pot
-				has_court_position = hp_entertainments_court_position
+				var:hp_art_activity ?= flag:swordplay
+				has_court_position = bodyguard_court_position
 			}
 			set_variable = {
 				name = hp_art_post
-				value = flag:hp_entertainments
-			}
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:swings
-				has_court_position = hp_entertainments_court_position
-			}
-			set_variable = {
-				name = hp_art_post
-				value = flag:hp_entertainments
-			}
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:boating
-				has_court_position = hp_entertainments_court_position
-			}
-			set_variable = {
-				name = hp_art_post
-				value = flag:hp_entertainments
-			}
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:activity
-				var:hp_art_activity ?= flag:sledging
-				has_court_position = hp_entertainments_court_position
-			}
-			set_variable = {
-				name = hp_art_post
-				value = flag:hp_entertainments
+				value = flag:bodyguard
 			}
 		}
 		else_if = {
@@ -1262,39 +821,6 @@ hp_art_choose_post_effect = {
 	else_if = {
 		limit = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-			hp_art_post_open_trigger = { POST = master_of_hunt }
-		}
-		set_variable = {
-			name = hp_art_ask
-			value = flag:master_of_hunt
-		}
-	}
-	else_if = {
-		limit = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-			hp_art_post_open_trigger = { POST = hp_entertainments }
-		}
-		set_variable = {
-			name = hp_art_ask
-			value = flag:hp_entertainments
-		}
-	}
-	else_if = {
-		limit = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:polo
-			hp_art_post_open_trigger = { POST = master_of_horse }
-		}
-		set_variable = {
-			name = hp_art_ask
-			value = flag:master_of_horse
-		}
-	}
-	else_if = {
-		limit = {
-			var:hp_art ?= flag:activity
 			var:hp_art_activity ?= flag:archery
 			hp_art_post_open_trigger = { POST = master_of_hunt }
 		}
@@ -1317,56 +843,23 @@ hp_art_choose_post_effect = {
 	else_if = {
 		limit = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:ball_games
-			hp_art_post_open_trigger = { POST = hp_entertainments }
+			var:hp_art_activity ?= flag:swordplay
+			hp_art_post_open_trigger = { POST = champion }
 		}
 		set_variable = {
 			name = hp_art_ask
-			value = flag:hp_entertainments
+			value = flag:champion
 		}
 	}
 	else_if = {
 		limit = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:pitch_pot
-			hp_art_post_open_trigger = { POST = hp_entertainments }
+			var:hp_art_activity ?= flag:swordplay
+			hp_art_post_open_trigger = { POST = bodyguard }
 		}
 		set_variable = {
 			name = hp_art_ask
-			value = flag:hp_entertainments
-		}
-	}
-	else_if = {
-		limit = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:swings
-			hp_art_post_open_trigger = { POST = hp_entertainments }
-		}
-		set_variable = {
-			name = hp_art_ask
-			value = flag:hp_entertainments
-		}
-	}
-	else_if = {
-		limit = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:boating
-			hp_art_post_open_trigger = { POST = hp_entertainments }
-		}
-		set_variable = {
-			name = hp_art_ask
-			value = flag:hp_entertainments
-		}
-	}
-	else_if = {
-		limit = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:sledging
-			hp_art_post_open_trigger = { POST = hp_entertainments }
-		}
-		set_variable = {
-			name = hp_art_ask
-			value = flag:hp_entertainments
+			value = flag:bodyguard
 		}
 	}
 	else_if = {
@@ -1490,6 +983,18 @@ hp_art_find_post_holder_effect = {
 	}
 	else_if = {
 		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:champion }
+		}
+		hp_art_find_holder_of_effect = { POST = champion }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:bodyguard }
+		}
+		hp_art_find_holder_of_effect = { POST = bodyguard }
+	}
+	else_if = {
+		limit = {
 			scope:hp_artist = { var:hp_art_ask ?= flag:court_tutor }
 		}
 		hp_art_find_holder_of_effect = { POST = court_tutor }
@@ -1568,6 +1073,18 @@ hp_art_give_post_effect = {
 			scope:hp_artist = { var:hp_art_ask ?= flag:hp_entertainments }
 		}
 		hp_art_appoint_effect = { POST = hp_entertainments }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:champion }
+		}
+		hp_art_appoint_effect = { POST = champion }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:bodyguard }
+		}
+		hp_art_appoint_effect = { POST = bodyguard }
 	}
 	else_if = {
 		limit = {
@@ -1652,6 +1169,18 @@ hp_art_refuse_post_effect = {
 	}
 	else_if = {
 		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:champion }
+		}
+		hp_art_no_post_effect = { POST = champion }
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:bodyguard }
+		}
+		hp_art_no_post_effect = { POST = bodyguard }
+	}
+	else_if = {
+		limit = {
 			scope:hp_artist = { var:hp_art_ask ?= flag:court_tutor }
 		}
 		hp_art_no_post_effect = { POST = court_tutor }
@@ -1730,6 +1259,18 @@ hp_art_help_holder_effect = {
 			scope:hp_artist = { var:hp_art_ask ?= flag:hp_entertainments }
 		}
 		add_diplomacy_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:champion }
+		}
+		add_prowess_skill = 1
+	}
+	else_if = {
+		limit = {
+			scope:hp_artist = { var:hp_art_ask ?= flag:bodyguard }
+		}
+		add_prowess_skill = 1
 	}
 	else_if = {
 		limit = {

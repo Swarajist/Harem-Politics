@@ -6,7 +6,7 @@ Goes with `harem-arts-spec.md`. Built so far: 0001 to 0004, 0201 to 0212, and th
 - The texts call the ruler "you", like the quarrels between the Head and the Keeper.
 - Square brackets are people or words the script fills in. "She" is a scripted pronoun as well: consorts can be men.
 - **[consort]** has an art. **[star]** is Renowned in hers.
-- The texts for **Courtly Activity** are all in section 8, because they go by activity and religion.
+- The texts for **Martial Pursuits** are all in section 8, because they go by which one it is: riding, archery or swordplay.
 - After each option comes what it does. Favor sizes: micro 6, minor 12, moderate 24, medium 48, big 72.
 
 **How they are written:** what happened, what each person wants, who else is affected. No comparisons, no clever last line.
@@ -22,7 +22,7 @@ Options are things a ruler would really say.
 | 0501-0502 | Reputation, and its downside |
 | 0601 | Court positions |
 | 0701 | The poisoned drink |
-| 1301-1307 | Courtly Activity, by culture and religion |
+| 1301-1306 | Martial Pursuits |
 | 1101-2005 | Stories, by art |
 | Section 10 | Lines for events the mod already has, and short lines |
 
@@ -46,7 +46,7 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 |---|---|
 | Music | She could learn music. She already plays a few songs and enjoys practicing them. |
 | Storytelling | She could tell stories. The children already ask for her at bedtime. |
-| Courtly Activity | *By activity, see section 8.* |
+| Martial Pursuits | *By pursuit, see section 8.* |
 | Board Games | She could learn the board games. She has already beaten most of the harem. |
 | Needlework | She could take up needlework. She has steady hands and likes to see a thing finished. |
 | Cooking | She could learn to cook. She spends a lot of time in the kitchens, and the cooks don't mind her. |
@@ -71,7 +71,7 @@ An art to the ruler's taste, whichever option it is: the ruler loses some stress
 >
 > She has no teacher, and hadn't told anyone because she wanted to be good at it first. She is also very sorry about the candles.
 
-*For Courtly Activity and Gardens:*
+*For Martial Pursuits and Gardens:*
 
 > The guards noticed that [consort] had been slipping out of her rooms before dawn. Suspecting a lover, they followed her this morning,
 > only to find her all alone and busy with [art].
@@ -90,7 +90,7 @@ An art to the ruler's taste, whichever option it is: the ruler loses some stress
 |---|---|
 | Music | While waiting for someone else's music lesson to end, [consort] began humming along. Hearing her, the teacher paused the lesson and asked her to sing the song. Remarkably, she sang it flawlessly after hearing it just once. |
 | Storytelling | When someone at supper asked [consort] about her day, she began to tell them, and two hours later half the household was still sitting around her and listening. Nothing much had happened that day, but she told it so well that nobody wanted to leave. |
-| Courtly Activity | *By activity, see section 8.* |
+| Martial Pursuits | *By pursuit, see section 8.* |
 | Board Games | [consort] asked [teacher] to teach her a board game, and lost the first match. She has won every one since then, and [teacher] no longer wants to play against her. |
 | Needlework | When you tore your sleeve this morning, [consort] offered to mend it and was done before you had finished your meal. The work is so fine that you can no longer find the place where it was torn. |
 | Cooking | Last night's soup was so much better than usual that you asked the cook about it. He admits that [consort] came through the kitchen, tasted it and added something of her own, and he would very much like to know what it was. |
@@ -150,25 +150,17 @@ One scene for each art, for consorts who are Beginners or Accomplished. They com
 - **"All right, show me."** 25 practice. One time in four she hurts herself (wounded).
 - **"Let me have better shoes made for you."** Costs gold. 10 practice, opinion +15.
 
-## 0103. Courtly Activity: Two Versions
+## 0103. Martial Pursuits: Two Versions
 
-*With animals:*
+*Riding:*
 
 > [consort] has come back covered in mud. Her horse threw her into a ditch, and she is still laughing about it. [other], who was riding
 > with her, isn't. She says that [consort] could have broken her neck, and she wants you to put a stop to it.
 
-*(Falconry: "[consort] has come back with scratches on both arms. The new falcon doesn't trust her yet, and she doesn't seem to mind.
-[other], who was with her, does. She says that it could have been her eyes, and she wants you to put a stop to it.")*
+*Archery and swordplay:*
 
-*Games of skill:*
-
-> [consort] and [other] have been playing against each other, and now they are arguing about it. [consort] says that her last throw counted.
+> [consort] and [other] have had a match, and now they are arguing about it. [consort] says that her last shot *(or* hit*)* counted.
 > [other] says that she had stepped over the line.
-
-*Outings:*
-
-> [consort] stayed out until after dark today. [other] had promised to wait for her, and she stood in the cold for an hour. Now she is
-> angry, and [consort] says that she just forgot the time.
 
 - **"I am glad that you enjoyed yourself."** 15 practice, minor favor; [other]'s opinion -10.
 - **"Tell [other] that you are sorry."** 10 practice; the two may become friends.
@@ -268,7 +260,7 @@ court, sooner with a good Master of Entertainments.
 |---|---|
 | Music | When [consort] began to play for the guests tonight, people stopped talking one after another, and even the servants came in to listen. As soon as she had finished, the guests asked for more. |
 | Dance | [consort] danced for the guests tonight. By the end the musicians were struggling to keep up with her, and the people at the back had stood up so that they could see better. |
-| Courtly Activity | *By activity, see section 8.* |
+| Martial Pursuits | *By pursuit, see section 8.* |
 | Needlework | After more than a year of work, [consort] has finished her hanging, and tonight the guests saw it for the first time. They got up from the table to look at it closely, and two of them asked if she would make one for them. |
 | Verse | [consort] read one of her poems to the guests tonight, and it went so well that even the captain of your guard, who doesn't care for poetry, asked her to read it again. |
 
@@ -403,7 +395,7 @@ again for five years. A Vengeful, Arrogant or Wrathful loser may become a rival,
 |---|---|---|---|---|
 | Music | instrument | | Storytelling | collection of old books |
 | Dance | dancing shoes | | Board Games | board |
-| Courtly Activity | *see section 8* | | Cooking | recipe book |
+| Martial Pursuits | *see section 8* | | Cooking | recipe book |
 | Needlework | sewing box | | Perfumes | tray of bottles |
 | Verse | writing case | | Gardens | box of seeds |
 
@@ -460,7 +452,7 @@ details are in section 6 of the spec.
 |---|---|
 | Music | She could have a harp built for the hall, to her own design. Or she could write down her best songs in a small book for you. |
 | Storytelling | She could write down all of her stories for the court. Or she could write down just one, the one you always ask for, and give it to you. |
-| Courtly Activity | *By activity, see section 8.* |
+| Martial Pursuits | *By pursuit, see section 8.* |
 | Board Games | She could design a new board and pieces for the hall. Or she could make you a small one that folds, to take with you when you travel. |
 | Needlework | She could make a hanging for the great hall. Or she could design a clasp for your cloak. |
 | Cooking | She could plan a great dish for the feasts, and have the platter made to go with it. Or she could put together a case of spices for you to travel with. |
@@ -481,7 +473,7 @@ details are in section 6 of the spec.
 | Art | [material] | | Art | [material] |
 |---|---|---|---|---|
 | Music | wood | | Storytelling, Verse, Gardens | parchment *(or* paper*)* |
-| Courtly Activity | silver *(or* leather*)* | | Board Games | stone |
+| Martial Pursuits | silver *(or* leather*)* | | Board Games | stone |
 | Needlework | thread | | Cooking, Dance | bronze |
 | Perfumes | resin | | | |
 
@@ -551,7 +543,7 @@ details are in section 6 of the spec.
 |---|---|
 | Music | The harp is finished, and it stands in the hall. [star] sent the first frame back because she didn't like the sound. Tonight she played the new one for the court. |
 | Storytelling | [star]'s stories are finished, and they fill a thick book. Three scribes worked on it. She read every page, and made them take out the parts they had tried to improve. |
-| Courtly Activity | *By activity, see section 8.* |
+| Martial Pursuits | *By pursuit, see section 8.* |
 | Board Games | The new board stands in the hall. [star] designed the pieces herself, and some of them look like people at court. A few of the guests have already found themselves. |
 | Needlework | The hanging is finished, and it took six servants to put it up. It shows the day you came to power. [star] asked everyone who was there what they remembered. |
 | Cooking | The platter is finished, and it is large enough for the whole high table. [star] has taught the cooks the dish that goes with it. It was served tonight, and nothing was left. |
@@ -566,7 +558,7 @@ details are in section 6 of the spec.
 |---|---|
 | Music | [star] has written down twelve of her songs for you, in a book small enough to carry. She has marked the ones you ask for most often. |
 | Storytelling | [star] has written down the story for you, all of it, in her own hand. There is no other copy. |
-| Courtly Activity | *By activity, see section 8.* |
+| Martial Pursuits | *By pursuit, see section 8.* |
 | Board Games | [star] has made you a small board that folds shut. She has put ten problems in the lid for you to solve, and she says that the last one is hard. |
 | Needlework | [star] has given you a clasp for your cloak. A goldsmith made it from her drawing. She has already checked that it goes with everything you wear. |
 | Cooking | [star] has given you a small case of spices. Each one is marked with what it goes with, so that you can eat well when you are away from home. |
@@ -605,7 +597,7 @@ details are in section 6 of the spec.
 | Reputation | Text |
 |---|---|
 | Songs and Stories | People in the city are singing songs that were first sung in your harem. The servants learned them here and taught them to their families. [councillor] says that people speak more kindly of your household because of it. |
-| Games and Outings | Your knights have heard how well your consorts play and ride, and they talk about it as much as about their own matches. Some of your consorts' brothers have started to write and ask for news. |
+| Arms and Strategy | Your knights have heard how well your consorts ride and fight, and they talk about it as much as about their own matches. Some of your consorts' brothers have started to write and ask for news. |
 | Fine Living | At every dinner now, someone asks who made the food or the hangings, and the answer is someone in your harem. Two of your vassals have asked if their households could have the recipes and the patterns. |
 | Allure | An envoy who dined here last month wrote home about it. Most of his letter was about the dancing and the perfumes. The letter has been passed around, and other courts are talking about your harem now. |
 | Learning | Your consorts send poems and remedies home with their letters. Their families have shown them to others. Now some of the great houses are asking whether their daughters could be taught here. |
@@ -631,12 +623,12 @@ The tooltip shows both what it brings and its downside.
 - **"Bring him here."** You gain dread. Popular opinion -5 for five years.
 - **"[consort], write one that is better than his."** *With an Accomplished musician or storyteller.* Prestige, and moderate favor to her.
 
-**Games and Outings:**
+**Arms and Strategy:**
 
 > [objector] has talked about your consorts again, and this time he did it in front of the whole court. He said that people see more of
-> them than they see of you.
+> them on the training ground than they see of you.
 
-- **"They will go on as before."** Clergy's opinion -5 for five years. Moderate favor to everyone with Courtly Activity.
+- **"They will go on as before."** Clergy's opinion -5 for five years. Moderate favor to everyone with a Martial Pursuit.
 - **"They will stay in for the holy days."** Clergy's opinion +5 for five years. The same consorts lose minor favor.
 - **"Then people should see more of me."** You lose a little stress, and gain a little prestige.
 
@@ -705,6 +697,8 @@ reputation]." Title **A Reputation Lost**: "Your harem is no longer known for [r
 | Court Chronicler | She already tells the stories of the harem better than anyone else, and she would like to write yours down before they are forgotten. |
 | Master of the Horse | She is in the stables every morning anyway, and she already knows every horse there by name. |
 | Master of the Hunt | She already goes along on every hunt that she can, and she knows the woods better than most of your hunters. |
+| Personal Champion | She already spars with your guards every morning, and most of them lose. She would like to fight in your name. |
+| Bodyguard | She already spends more time beside you than any of your guards do, and she would like to be one of them. |
 | Master of Entertainments | The others already come to her when they are bored, and she has more ideas for the evenings than she knows what to do with. |
 | Tutor | She has already taught half of the harem to play, and she would like to have pupils who listen. |
 | Antiquarian | She has already mended most of the old hangings in the harem, and she would like to look after the rest of your collection too. |
@@ -734,143 +728,90 @@ You are ill for a few months in any case. Afterwards you and [star] may become f
 
 ---
 
-# 8. Courtly Activity
+# 8. Martial Pursuits
 
-Which activity, and what religion changes, is in section 4 of the spec. **[activity]** is one of the nine. **[place]** is "outside the
-walls" or "in the palace grounds". **[objector]** and **[feast]** go by religion. At a court that keeps its consorts private, "the
-guests" are the household and the families who are visiting.
+**[pursuit]** is riding, archery or swordplay (section 4 of the spec). **[objector]** is the court chaplain or whoever has that post.
 
-## Short texts, one for each activity
+## Short texts, one for each
 
 **She takes it up** (0001):
 
-| Activity | Line |
+| Pursuit | Line |
 |---|---|
 | Riding | She could ride again. She was good at it before she came here, and she misses it. |
-| Falconry | She could keep a falcon. Her family had several, and she helped to train them. |
-| Polo | She could play polo. She used to play with her brothers at home. |
 | Archery | She could take up archery. She has a good eye, and she likes being out of doors. |
-| Ball Games | She could play ball. She knows the old games, and the songs that go with them. |
-| Pitch-Pot | She could take up pitch-pot. She plays it most evenings anyway, and she usually wins. |
-| The Swings | She could spend more time on the swings. She was the best at it at home, and she isn't afraid of heights. |
-| Boating | She could take one of the boats out. She grew up beside a river, and she knows how to steer. |
-| Sledging | She could go sledging again. It is what she misses most about the winters at home. |
+| Swordplay | She could learn to use a sword. She has borrowed a wooden one from the guards, and she practices with it every morning. |
 
 **A natural talent** (0003):
 
-| Activity | Text |
+| Pursuit | Text |
 |---|---|
 | Riding | One of the new mares has thrown two grooms this week, so everyone was surprised this morning when [consort] got into the saddle and rode around the yard without any trouble. She says that she has hardly ever ridden before. |
-| Falconry | For two weeks the falconer has been trying to get a new bird to come to him. This morning it flew straight to [consort], who had only stopped to look at it, and now he is asking whether she could come back tomorrow. |
-| Polo | When one of the players had to stop early today, [consort] offered to take the empty place. Although she had never played before, she scored twice before the match was over. |
 | Archery | [consort] was watching the others shoot this morning when they offered her a turn. Her first arrow missed the target completely, but the next four all hit the middle. |
-| Ball Games | While the maids were playing ball in the courtyard, [consort] asked if she could join in. She kept the ball in the air for so long that they lost count, and in the end they all stopped just to watch her. |
-| Pitch-Pot | After a game of pitch-pot, [consort] was helping to clear up and began throwing the arrows back into the jar from across the room. She didn't miss once, although she says that she has never played. |
-| The Swings | [consort] tried the new swing for the first time today. While the others had stayed sitting down, she stood up on it and went higher than any of them had dared to. |
-| Boating | Half the household was out on the river today when the current caught the boat. [consort] took the pole from the boatman and brought everyone safely back to the bank, although she had only ever seen it done. |
-| Sledging | [consort] had never been on a sledge before, but today she went down the long slope that only the guards use. By the time the others had caught up with her, she was already on her way back up to do it again. |
+| Swordplay | One of the guards let [consort] try his wooden sword today, and meant to go easy on her. She hit him twice before he had moved, and now their captain wants to see it for himself. |
 
 **A proving** (0201):
 
-| Activity | Text |
+| Pursuit | Text |
 |---|---|
 | Riding | [consort] won today's race with plenty of room to spare. One of your guards had bet against her, and he has already had to pay. |
-| Falconry | [consort] flew her falcon for the guests today, and it caught a heron on its first flight before coming straight back to her hand. Two of the guests have since asked her how she trained it. |
-| Polo | [consort]'s side was losing today's match until she took over and led them to victory. When it ended, the captain of the other side came to congratulate her before speaking to anyone else. |
 | Archery | When the guests were invited to shoot against [consort] today, she beat every one of them. Then she had the target moved further back and did it again. |
-| Ball Games | [consort] played ball for the guests tonight while the musicians kept time. She began with two balls, went on with three and didn't drop one, and by the end the guests were counting out loud. |
-| Pitch-Pot | [consort] played pitch-pot against the guests tonight and beat every one of them. One of them insisted on a second round, and lost that as well. |
-| The Swings | The swings were put up for the guests today, with a bell hung high in front of them for anyone who could reach it. Many of them tried, but only [consort] managed to ring it. |
-| Boating | [consort] steered one of the boats in today's race. Although it was the smallest of them all, it came in first. |
-| Sledging | The whole court went out to the long slope today, and nobody was as fast as [consort]. By the afternoon the guests had given up racing her and were asking her to show them how it is done. |
+| Swordplay | [consort] sparred with three of your guards in front of the guests today, and beat all three of them. The last one is the best swordsman you have, and he has already asked her for another match. |
 
 **Her Work** (0401, 0402). The first column is what she offers for the court. She offers the second for you.
 
-| Activity | "She could..." | "Or she could..." |
+| Pursuit | "She could..." | "Or she could..." |
 |---|---|---|
 | Riding | ...give the court a cup for a yearly race. | ...have a pair of spurs made for you. |
-| Falconry | ...give the court a cup for the best falcon of the year. | ...sew you a falconer's glove. |
-| Polo | ...give the court a cup for a yearly match. | ...have a pair of spurs made for you. |
 | Archery | ...give the court a cup for a yearly match. | ...have a bow made for you, and see to it that it is a good one. |
-| Ball Games | ...give the court a cup for the yearly games. | ...make you a ball out of silk, like the ones she played with as a child. |
-| Pitch-Pot | ...give the court a cup for the yearly games. | ...have a set of arrows made for you, in a case. |
-| The Swings | ...have a silver figure made for the hall, of a woman on a swing. | ...have a clasp made for you, in the shape of a swallow. |
-| Boating | ...have a silver boat made for the hall. | ...have a clasp made for you, in the shape of her boat. |
-| Sledging | ...have a silver sledge made for the hall. | ...have a clasp made for your winter cloak. |
+| Swordplay | ...give the court a cup for a yearly match. | ...have a dagger made for you, and see to it that it is a good one. |
 
 | Finished | Text |
 |---|---|
 | A cup | The cup is finished. Every year the name of the winner will be engraved on it. [star] won this year, so her name is at the top. |
-| A silver figure | The silver figure is finished, and it stands in the hall. [star] had the silversmith come along with her for a day, so that he would get it right. |
 | Spurs | Your new spurs are finished. [star] drew them herself, and she made sure that they won't hurt the horse. |
-| A glove | [star] has sewn you a falconer's glove. She made it thicker than usual, because she has seen how you hold the bird. |
 | A bow | Your new bow is finished. [star] went to the bowyer five times to have it changed, and she tried it out herself before she let you have it. |
-| A silk ball | [star] has made you a ball out of silk. She says that it is for playing with, not for looking at, and that she expects you tomorrow. |
-| Arrows | [star] has given you a set of pitch-pot arrows in a case. She marked the one that flies best, and asked you not to tell the others. |
-| A clasp | [star] has given you a clasp for your cloak. She wears one just like it. |
+| A dagger | Your new dagger is finished. [star] had the smith start again twice, because the balance wasn't right. |
 
-**What she left behind** (0304): her saddle (Riding, Polo), glove (Falconry), bow (Archery), ball, arrows, boat or sledge. For the
-Swings, "Her swing is still up."
+**What she left behind** (0304): her saddle, her bow or her sword.
 
 **A Beauty for the Harem** (`hp_splendor.0001`):
 
-| Activity | Line |
+| Pursuit | Line |
 |---|---|
 | Riding | "She came here on horseback," they add. "The men who were sent with her arrived an hour later." |
-| Falconry | "She has brought her own falcon," they add. "It doesn't like me." |
-| Polo | "She plays polo," they add. "Her brothers were sorry to lose her. So was their team." |
 | Archery | "She is good with a bow," they add. "I let her try ours, and she says that they need new strings." |
-| Ball Games | "She plays ball," they add. "The maids have done no work since she came." |
-| Pitch-Pot | "Don't play pitch-pot with her for money," they add. "I did." |
-| The Swings | "She asked if we had a swing," they add. "We do now." |
-| Boating | "She came by river," they add. "The boatman says that she did half of the steering." |
-| Sledging | "She has been asking when it will snow," they add. "I hope you have a sledge." |
+| Swordplay | "She knows how to use a sword," they add. "She asked the guards for a match, and I didn't think that she would win." |
 
 **A Pleasant Meeting** (`harem_events.0004`, first person): "As I take a walk in its gardens, I run into [consort], on her way back from
-[the stables / the mews / the archery ground / the swings / the river / the slope]. She is out of breath, and in a good mood."
+[the stables / the archery ground / the training ground]. She is out of breath, and in a good mood."
 
-**After a good night:** With animals: "She told you about her horse *(or* falcon*)*, and you both forgot the time." Games of skill: "You
-played against each other first, and you lost." Outings: "She was still cold from being out all day, and she warmed her hands on you."
+**After a good night:** Riding: "She told you about her horse, and you both forgot the time." Archery and swordplay: "You had a match
+first, and you lost."
 
-**What she would like as a reward:** a horse of her own (Riding, Polo), a young falcon, a new bow, a proper ground to play on (Ball Games,
-Pitch-Pot), a higher swing, a boat of her own, or a new sledge.
+**What she would like as a reward:** a good horse, a new bow or a good sword.
 
-## 1301. [Feast]
+## 1301. A Day Out
 
-*When:* the feast of the ruler's religion, once in three years at most, with an Accomplished consort in this art.
+*When:* an Accomplished consort in this art, once in three years at most.
 
-> Tomorrow is [feast], and [consort] has planned a day [place] for the whole household. She has been busy with it for weeks.
+> [consort] has planned a day outside the walls for the whole household tomorrow. She has been busy with it for weeks.
 >
-> [group line] She hopes that you will come.
+> [line] She hopes that you will come.
 
-| Group | Line |
+| Pursuit | Line |
 |---|---|
-| With animals | Everyone who can ride is coming, and there will be a race in the afternoon. |
-| Games of skill | There will be games all day, and small prizes for the children. |
-| Outings | The swings have been put up *(or* the boats have been painted, *or* the sledges are ready*)*, and there is food for everyone. |
+| Riding | Everyone who can ride is coming, and there will be a race in the afternoon. |
+| Archery | There will be targets for everyone, and small prizes for the children. |
+| Swordplay | Some of your guards have agreed to a few matches, and there are wooden swords for the children. |
 
 - **"Of course I am coming."** You and your consorts lose stress. Medium favor to [consort].
 - **"Invite [vassal]'s family as well."** Costs gold. The same, and [vassal]'s opinion +20.
 - **"Go without me. I have too much to do."** Your consorts lose stress. Minor favor to [consort].
 
-## 1302. Something New
+## 1302. The Old Mare
 
-*When:* her culture isn't the ruler's, and nobody else here has her activity.
-
-> [consort] grew up with [activity], and nobody here had ever tried it. She has been teaching some of the others since the spring.
-> [other] was the first to join in, and now there is a small group that goes out every morning.
->
-> They would like you to come and see it.
-
-- **"I would like to try it myself."** Cultural acceptance rises. You lose stress, and may hurt yourself a little.
-- **"Teach the children too."** Cultural acceptance rises. One child of the household gains a point of prowess or martial.
-- **"We have our own games here."** Nothing changes. [consort]'s opinion -15.
-
-## 1303. The Mare, or the Falcon
-
-*When:* a consort with animals.
-
-**Riding and Polo: The Old Mare**
+*When:* a consort who rides.
 
 > [consort]'s mare has gone lame, and the stable master doesn't think that she will recover. [consort] has slept in the stable for three
 > nights now.
@@ -879,70 +820,49 @@ Pitch-Pot), a higher swing, a boat of her own, or a new sledge.
 - **"Let her live out her days in the meadow."** Moderate favor. [consort] gets another horse, and visits this one.
 - **"It is only a horse."** Opinion -20.
 
-**Falconry: The Lost Falcon**
+## 1303. Three Times in a Row
 
-> [consort]'s falcon flew off this morning and didn't come back. She was out calling for it until dark, and she wants to go out again
-> tomorrow.
+*When:* a consort with archery or swordplay, and a vassal or guest at court. **[guest]**
 
-- **"I will come with you."** Medium favor. Half the time you find it: you both lose stress.
-- **"I will send some men to look for it."** Costs a little gold. Moderate favor. One time in three they find it.
-- **"I will buy you another one."** Costs gold. She thanks you, but it isn't the same: opinion +5.
-
-## 1304. Three Times in a Row
-
-*When:* a consort with a game of skill, and a vassal or guest at court. **[guest]**
-
-> [guest] saw [consort] practicing her [activity] and asked if he could try to beat her. She beat him three times in a row. He laughed
+> [guest] saw [consort] practicing her [pursuit] and asked if he could try to beat her. She beat him three times in a row. He laughed
 > about it the first time.
 
 - **"[consort], let him win one."** [guest]'s opinion +15. If she is Arrogant or Stubborn, her opinion -10.
 - **"You should play for something."** Gold or a little prestige. [guest]'s opinion -10.
 - **"Try the two of you against two of my knights."** [guest]'s opinion +10 of both of you. He and [consort] may become friends.
 
-## 1305. Caught by the Weather
+## 1304. Caught by the Weather
 
-*When:* a consort with outings, and the ruler goes along on a visit.
+*When:* a consort who rides, and the ruler goes along on a visit.
 
-> It started to rain while you were out with [consort], and the two of you had to wait under a roof by the river for two hours. Nobody
+> It started to rain while you were out riding with [consort], and the two of you had to wait in a shepherd's hut for two hours. Nobody
 > knew where you were. She had some bread with her, and you shared it.
-
-*The Swings:* "...had to wait in the garden pavilion for two hours." *Sledging:* "It started to snow so hard that you and [consort] had to
-wait in a shepherd's hut for two hours."
 
 - **"We should do this more often."** Stress falls, moderate favor, and a step towards friendship or love.
 - **"What do you do out here when I am not with you?"** 20 practice, minor favor.
 - **"They will be looking for us."** Minor favor.
 
-## 1306. People Are Talking
+## 1305. People Are Talking
 
 *When:* a consort is Accomplished in this art, and the ruler has a court chaplain or the like. **[objector]**
 
 > [objector] has come to talk to you about [consort]. [reason] He says that he isn't the only one who thinks so.
 
-| Religion | Reason |
+| Pursuit | Reason |
 |---|---|
-| Christian | He thinks that too many people see her when she is out. |
-| Islamic | He says that she and the others could be heard outside the walls. |
-| Jewish | He says that she is out when she should be at home for the prayers. |
-| Hindu | He says that it isn't dignified for a consort of yours. |
-| Buddhist, Jain | He says that animals suffer for it. *(Without animals:* He says that the noise disturbs the monks.*)* |
-| Confucian, Taoist and other Chinese faiths | He has been through the rites, and says that they don't mention anything of the kind. |
-| Shinto | He says that it is the wrong season for it. |
-| Zoroastrian | He says that she has missed the prayers at the fire three times. |
-| Tengri and the steppe faiths | He says that she went across ground where nobody should go. |
-| Germanic, Slavic, Baltic, Finnic | He says that she has been in the sacred grove without asking. |
-| Anything else | He says that it isn't dignified for a consort of yours. |
+| Riding | He thinks that a consort of yours shouldn't be out so often, where anyone can see her. |
+| Archery, Swordplay | He thinks that a consort of yours shouldn't be carrying weapons. |
 
 - **"She has done nothing wrong."** You lose a little piety, and [objector]'s opinion is -10. Moderate favor to [consort].
 - **"I will ask her to be more careful."** [objector]'s opinion +10, and a little piety. [consort]'s opinion -10, and no practice for half a year.
 - **"Come along tomorrow and see for yourself."** Your diplomacy or learning. If it works, his opinion is +10 of both of you, and he won't
   bring it up again. If not, -10.
 
-## 1307. Too Young
+## 1306. Too Young
 
 *When:* a child of the household between 6 and 12. **[child]**, **[mother]**
 
-> [child] has been following [consort] around for weeks, and now wants to learn [activity] from her. [consort] would be glad to teach
+> [child] has been following [consort] around for weeks, and now wants to learn [pursuit] from her. [consort] would be glad to teach
 > it.
 >
 > [mother] says that it is too dangerous.
@@ -1396,7 +1316,7 @@ you are 10 points less likely to work for two years.
 ## A Pleasant Meeting (`harem_events.0004`): pastimes for the arts it lacks
 
 This event is told in the first person, so these are too. Music, Verse, Needlework and Gardens use the texts it has for the instrument
-or singing, poetry, embroidery and flowers. Courtly Activity is in section 8.
+or singing, poetry, embroidery and flowers. Martial Pursuits are in section 8.
 
 | Art | Line |
 |---|---|
@@ -1419,7 +1339,7 @@ Said by the one who presents her, after the other lines. The Head waits for her 
 |---|---|
 | Music | "She sings, too," they add. "I heard her through the door, and waited until she had finished." |
 | Storytelling | "She tells a good story," they add. "The maids were late with everything this morning, and that is why." |
-| Courtly Activity | *By activity, see section 8.* |
+| Martial Pursuits | *By pursuit, see section 8.* |
 | Board Games | "She plays board games," they add. "I haven't won once since she arrived." |
 | Needlework | "She made what she is wearing," they add. "I asked her twice, because I didn't believe it." |
 | Cooking | "She cooks as well," they add. "The soup last night was hers." |
@@ -1446,7 +1366,7 @@ With the game rule on, if she is Accomplished in the art.
 |---|---|
 | Music | She played you a new song before you went to sleep. |
 | Dance | She danced for you, with nobody else there. |
-| Courtly Activity | *By activity, see section 8.* |
+| Martial Pursuits | *By pursuit, see section 8.* |
 | Needlework | When you woke up, she had mended the tear in your cuff. |
 | Verse | In the morning you found a short poem she had left for you. |
 | Storytelling | You fell asleep before the end of her story. She will tell you the rest next time. |
@@ -1461,7 +1381,7 @@ With the game rule on, if she is Accomplished in the art.
 |---|---|
 | Music | A better instrument |
 | Dance | A room with a proper wooden floor |
-| Courtly Activity | *By activity, see section 8.* |
+| Martial Pursuits | *By pursuit, see section 8.* |
 | Needlework | Silk in colors she can't get here |
 | Verse | Good paper, and a quiet room to write in |
 | Storytelling | A chest of books |

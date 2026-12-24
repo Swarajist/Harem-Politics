@@ -3,7 +3,7 @@
 # consorts of players do. What has to be said once for each art is in hp_arts_generated_effects.txt.
 # On a consort (they keep it all if they leave, but nobody stays Renowned outside the harem):
 #	hp_art: flag:music, storytelling, activity, board_games, needlework, cooking, dance, perfumes, verse or gardens
-#	hp_art_activity: what Courtly Activity is for them (hp_art_choose_activity_effect)
+#	hp_art_activity: for flag:activity, the Martial Pursuits: flag:riding, archery or swordplay (hp_art_choose_activity_effect)
 #	hp_art_step: 1 Beginner, 2 Accomplished, 3 Renowned; hp_art_progress: practice toward the next, 0 to 100 (100 for Renowned)
 #	hp_art_gift: the art they have a hidden gift for; hp_art_gift_seen: it was noticed; hp_art_rolled: it was drawn
 #	hp_art_soars: the gift was noticed and seen to, and they learn that art three times as fast (hp_arts.0003)
@@ -56,6 +56,15 @@ hp_art_month_effect = {
 			chance = 10
 			hp_art_roll_gift_effect = yes
 		}
+	}
+	# One of the nine activities there were before the three Martial Pursuits
+	if = {
+		limit = {
+			var:hp_art ?= flag:activity
+			hp_art_activity_known_trigger = no
+		}
+		hp_art_choose_activity_effect = yes
+		hp_art_sync_effect = yes
 	}
 	# Two modifiers, from before there was only one
 	if = {

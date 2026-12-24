@@ -1,7 +1,7 @@
 ﻿## Harem Politics: the consorts' arts (docs/harem-arts-spec.md) ##
 # scope:hp_arts_liege is the ruler whose harem it is, a player
 
-# Scope: a consort with an art. It is one of the two arts of LIEGE's own education
+# Scope: a consort with an art. It is one of the two arts of LIEGE's own education, or a Martial Pursuit and LIEGE is Brave
 hp_art_to_taste_trigger = {
 	OR = {
 		AND = {
@@ -38,6 +38,10 @@ hp_art_to_taste_trigger = {
 				var:hp_art ?= flag:gardens
 			}
 			$LIEGE$ = { has_education_learning_trigger = yes }
+		}
+		AND = {
+			var:hp_art ?= flag:activity
+			$LIEGE$ = { has_trait = brave }
 		}
 	}
 }
@@ -78,6 +82,10 @@ hp_art_pick_to_taste_trigger = {
 				var:hp_art_pick_$PICK$ ?= flag:gardens
 			}
 			scope:hp_arts_liege = { has_education_learning_trigger = yes }
+		}
+		AND = {
+			var:hp_art_pick_$PICK$ ?= flag:activity
+			scope:hp_arts_liege = { has_trait = brave }
 		}
 	}
 }
@@ -253,15 +261,22 @@ hp_art_is_shown_trigger = {
 	}
 }
 
-# Scope: a consort; scope:hp_arts_liege. Nobody hunts at a court whose faith forbids it
-hp_art_falconry_allowed_trigger = {
-	scope:hp_arts_liege = {
-		rite = {
-			NOR = {
-				rite_has_tenet = tenet_dharmic_pacifism
-				rite_has_tenet = tenet_pacifism
-			}
-		}
+# Scope: a character with var:hp_art_activity. It is one of the three there are: saves from before have others
+hp_art_activity_known_trigger = {
+	OR = {
+		var:hp_art_activity ?= flag:riding
+		var:hp_art_activity ?= flag:archery
+		var:hp_art_activity ?= flag:swordplay
+	}
+}
+# Scope: a consort; scope:hp_arts_liege. They might take up the sword: they fight well, are brave, or may go to war here
+hp_art_swordplay_trigger = {
+	OR = {
+		prowess >= decent_skill_rating
+		has_trait = brave
+		has_trait = shieldmaiden
+		has_trait = lifestyle_blademaster
+		can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:hp_arts_liege }
 	}
 }
 
@@ -311,6 +326,14 @@ hp_art_post_kept_trigger = {
 		AND = {
 			var:hp_art_post ?= flag:hp_entertainments
 			has_court_position = hp_entertainments_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:champion
+			has_court_position = champion_court_position
+		}
+		AND = {
+			var:hp_art_post ?= flag:bodyguard
+			has_court_position = bodyguard_court_position
 		}
 		AND = {
 			var:hp_art_post ?= flag:court_tutor
@@ -364,19 +387,6 @@ hp_art_in_post_trigger = {
 		}
 		AND = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-			OR = {
-				has_court_position = master_of_hunt_court_position
-				has_court_position = hp_entertainments_court_position
-			}
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:polo
-			has_court_position = master_of_horse_court_position
-		}
-		AND = {
-			var:hp_art ?= flag:activity
 			var:hp_art_activity ?= flag:archery
 			OR = {
 				has_court_position = master_of_hunt_court_position
@@ -385,28 +395,11 @@ hp_art_in_post_trigger = {
 		}
 		AND = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:ball_games
-			has_court_position = hp_entertainments_court_position
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:pitch_pot
-			has_court_position = hp_entertainments_court_position
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:swings
-			has_court_position = hp_entertainments_court_position
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:boating
-			has_court_position = hp_entertainments_court_position
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:sledging
-			has_court_position = hp_entertainments_court_position
+			var:hp_art_activity ?= flag:swordplay
+			OR = {
+				has_court_position = champion_court_position
+				has_court_position = bodyguard_court_position
+			}
 		}
 		AND = {
 			var:hp_art ?= flag:board_games
@@ -487,6 +480,20 @@ hp_art_hp_entertainments_free_trigger = {
 	can_employ_court_position_type = hp_entertainments_court_position
 	NOT = { employs_court_position = hp_entertainments_court_position }
 }
+hp_art_champion_free_trigger = {
+	can_employ_court_position_type = champion_court_position
+	NOT = { employs_court_position = champion_court_position }
+}
+hp_art_bodyguard_free_trigger = {
+	can_employ_court_position_type = bodyguard_court_position
+	OR = {
+		NOT = { employs_court_position = bodyguard_court_position }
+		any_court_position_holder = {
+			type = bodyguard_court_position
+			count < 2
+		}
+	}
+}
 hp_art_court_tutor_free_trigger = {
 	can_employ_court_position_type = court_tutor_court_position
 	NOT = { employs_court_position = court_tutor_court_position }
@@ -553,19 +560,6 @@ hp_art_any_post_open_trigger = {
 		}
 		AND = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:falconry
-			OR = {
-				hp_art_post_open_trigger = { POST = master_of_hunt }
-				hp_art_post_open_trigger = { POST = hp_entertainments }
-			}
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:polo
-			hp_art_post_open_trigger = { POST = master_of_horse }
-		}
-		AND = {
-			var:hp_art ?= flag:activity
 			var:hp_art_activity ?= flag:archery
 			OR = {
 				hp_art_post_open_trigger = { POST = master_of_hunt }
@@ -574,28 +568,11 @@ hp_art_any_post_open_trigger = {
 		}
 		AND = {
 			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:ball_games
-			hp_art_post_open_trigger = { POST = hp_entertainments }
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:pitch_pot
-			hp_art_post_open_trigger = { POST = hp_entertainments }
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:swings
-			hp_art_post_open_trigger = { POST = hp_entertainments }
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:boating
-			hp_art_post_open_trigger = { POST = hp_entertainments }
-		}
-		AND = {
-			var:hp_art ?= flag:activity
-			var:hp_art_activity ?= flag:sledging
-			hp_art_post_open_trigger = { POST = hp_entertainments }
+			var:hp_art_activity ?= flag:swordplay
+			OR = {
+				hp_art_post_open_trigger = { POST = champion }
+				hp_art_post_open_trigger = { POST = bodyguard }
+			}
 		}
 		AND = {
 			var:hp_art ?= flag:board_games
@@ -656,6 +633,14 @@ hp_art_ask_open_trigger = {
 		AND = {
 			var:hp_art_ask ?= flag:hp_entertainments
 			hp_art_post_open_trigger = { POST = hp_entertainments }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:champion
+			hp_art_post_open_trigger = { POST = champion }
+		}
+		AND = {
+			var:hp_art_ask ?= flag:bodyguard
+			hp_art_post_open_trigger = { POST = bodyguard }
 		}
 		AND = {
 			var:hp_art_ask ?= flag:court_tutor

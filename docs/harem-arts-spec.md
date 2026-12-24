@@ -10,12 +10,12 @@ Numbers are starting values. The exact bonuses are left open until the system is
 
 - Ten arts, two to a skill. One art to a consort, shown as a modifier with three steps: Beginner, Accomplished, Renowned.
 - Favor from an art is a flat boost to the favor shown. It takes nothing from the pot and doesn't fade.
-- The ruler's taste is the two arts of their own education skill.
+- The ruler's taste is the two arts of their own education skill. A Brave ruler likes Martial Pursuits as well.
 - **Each Renowned consort gives the ruler one simple modifier. Only Renowned does:** Beginner and Accomplished are for herself.
 - **Each Renowned consort makes one Work:** a court artifact or a personal one, as the ruler chooses. It is built as an
   inspiration, like vanilla's, with our own events and without touching vanilla's.
 - **The harem gets a Reputation** from the arts it is strongest in: another simple modifier on the ruler, with a small downside.
-- **Courtly Activity** takes the place of Courtly Sport. What it is goes by culture and religion (section 4).
+- **Martial Pursuits** (riding, archery or swordplay) take the place of Courtly Activity and its nine activities by culture (section 4).
 - A beaten Renowned consort drops to Accomplished and resents it.
 - Some newcomers arrive with an art.
 - The dark uses of the quiet arts are a game rule.
@@ -27,7 +27,7 @@ Numbers are starting values. The exact bonuses are left open until the system is
 | Skill | Shown art | Quiet art |
 |---|---|---|
 | Diplomacy | Music | Storytelling |
-| Martial | Courtly Activity | Board Games |
+| Martial | Martial Pursuits | Board Games |
 | Stewardship | Needlework | Cooking |
 | Intrigue | Dance | Perfumes |
 | Learning | Verse | Gardens and Remedies |
@@ -100,8 +100,8 @@ A consort has a single modifier for all of this, and it changes with her. There 
 
 | Icon | Arts |
 |---|---|
-| Vanilla | Storytelling (book), Board Games (pawn), Needlework (cloth), Cooking (food), Verse (quill), Gardens (sprout), Riding (horseshoe), Falconry (bird), Sledging (snowflake), Harem Graces (speech bubble) |
-| New, in vanilla's style | Music, Dance, Perfumes, Polo, Archery, Ball Games, Pitch-Pot, Swings, Boating |
+| Vanilla | Storytelling (book), Board Games (pawn), Needlework (cloth), Cooking (food), Verse (quill), Gardens (sprout), Riding (horseshoe), Swordplay (prowess), Harem Graces (speech bubble) |
+| New, in vanilla's style | Music, Dance, Perfumes, Archery |
 
 ### Talent, 0 to 100, for each art
 
@@ -116,7 +116,7 @@ A consort has a single modifier for all of this, and it changes with her. There 
 |---|---|---|---|
 | Music | gregarious, lifestyle_reveler | shy | music_theory |
 | Storytelling | eccentric, deceitful | stuttering, lisping | storytellers |
-| Courtly Activity | athletic, brave | craven | horse_lords, devoted_horsemanship, ep2_avid_falconers, land_of_the_bow |
+| Martial Pursuits | athletic, brave | craven | horse_lords, devoted_horsemanship, land_of_the_bow, longbow_competitions, martial_admiration |
 | Board Games | patient, strategist | impatient | fp2_strategy_gamers |
 | Needlework | patient, diligent | lazy | artisans |
 | Cooking | gluttonous, generous | inappetetic | culinary_art |
@@ -137,97 +137,42 @@ Education and intellect are not counted again: they are already in the skill.
 
 ---
 
-## 4. Courtly Activity
+## 4. Martial Pursuits
 
-What a consort does out of doors, or for fun with others. "Sport" made it sound like a contest; most of these are not.
+One art with three forms: riding, archery or swordplay. A consort has one of them, for good. It appeals to a ruler who fights: one with
+a martial education, or a Brave one.
 
-**Culture picks the activity. Religion decides what is allowed, where it happens and on which feast.** The culture is her own, so a
-consort from abroad brings something new to the harem. The religion is the ruler's, because it is the ruler's house.
+"Martial Pursuits" is the name of the art in lists and rules. On the consort herself the player reads what she really does: "Harem
+Graces: Archery (Renowned)".
 
-"Courtly Activity" is the name of the art in lists and rules. On the consort herself the player reads what she really does:
-"Harem Graces: Falconry (Renowned)" on her modifier, "Accomplished on the Swings" in texts.
-
-### The nine activities
-
-| Group | Activities | What the events are about |
+| Form | Weight | Posts |
 |---|---|---|
-| With animals | Riding, Falconry, Polo | The animal, going out, looking after it |
-| Games of skill | Archery, Ball Games, Pitch-Pot | A steady hand, friendly matches |
-| Outings | The Swings, Boating, Sledging | The weather, being out together, not coming home on time |
+| Riding | 50 | Master of Horse |
+| Archery | 40 | Master of Hunt; Master of Entertainments where women don't hunt |
+| Swordplay | 10, and only with one of the reasons below | Personal Champion; Bodyguard (concubines only) |
 
-Longer texts are written once for each group, and short ones once for each activity, so that nine activities don't mean nine copies
-of every event.
+Swordplay needs one of these: prowess 12 or more (weight +20), Brave (+10), Shieldmaiden or Blademaster (+60), or that she may go to war at
+this court (+20). Vanilla opens the posts of Champion and Bodyguard only to those who may, so elsewhere swordplay is good for favor alone.
 
-### Which one: by her culture
+Culture and religion have no say otherwise. Until 2026-12-24 there were nine activities by heritage, with rules for each religion; that was too
+much for one art, and swings or boats didn't impress a ruler who fights. What that costs is falconry, the best attested of them for the
+noblewomen of Europe.
 
-A tradition decides first. Otherwise her heritage does, with even chances where there are two or three.
+### How it fits
 
-| Tradition | Activity |
-|---|---|
-| `tradition_ep2_avid_falconers` | Falconry |
-| `tradition_horse_lords`, `tradition_devoted_horsemanship` | Riding |
-| `tradition_land_of_the_bow`, `tradition_longbow_competitions` | Archery |
-
-| Heritage | Activities |
-|---|---|
-| Chinese | The Swings, Polo, Pitch-Pot |
-| Korean, Buyeo | The Swings, Pitch-Pot |
-| Japonic | Boating, Pitch-Pot |
-| Indo-Aryan, Dravidian | Ball Games, the Swings |
-| Viet, Tai, Mon-Khmer, Burman, Austronesian | Boating, the Swings |
-| Iranian | Polo, Falconry |
-| Arabic, Berber, Syriac, Egyptian, Israelite | Falconry, Riding |
-| Turkic, Mongolic, Magyar, Tungusic, Tibetan, Qiangic, Tocharian | Riding, Archery |
-| Byzantine, Caucasian, Latin, Iberian, Frankish, Germanic, Brythonic, Goidelic | Falconry, Riding |
-| Slavic, Baltic, Albanian, Vlach | The Swings, Riding |
-| North Germanic, Finnic, Ugrian, Nivkh, Ainu | Sledging, Archery |
-| Sahelian, Senegambian, Somali, East African | Riding, Archery |
-| West and Central African, Yoruba, Bantu | Boating, Ball Games |
-| Anything else | Riding |
-
-Women's falconry in Europe, the swings of China, the Baltic and the Slavs, pitch-pot in China, polo in Persia and China and ball
-play in India are attested. Boating in Southeast Asia and both rows for Africa are my guesses, to be corrected by whoever knows better.
-
-### What religion changes
-
-| What | Rule | Effect |
-|---|---|---|
-| **What is allowed** | The ruler's faith is pacifist (`hunt_dharmic_pacificist_trigger`, as in vanilla's hunt, or `has_pacifist_tenet_trigger`) | No Falconry: her culture's other activity instead, or the Swings. Archery is only ever at a target |
-| **Where it happens** | The ruler's faith is Islamic, the court keeps the Six Palaces, or the ruler's culture has `tradition_modest` | Inside the palace grounds, with the household and visiting families as the only guests. The proving is held before them |
-| | Everyone else | Outside the walls, with the court looking on |
-| **On which feast** | By religion | The outing of `hp_arts.1301` |
-| **Who objects** | By religion | The priest, scholar, monk or minister of `hp_arts.1306` |
-
-| Religion | Feast | Who objects, and why |
-|---|---|---|
-| Christian | Easter | The chaplain: too many people see them |
-| Islamic | Eid | The jurist: they are heard outside the walls |
-| Jewish | Sukkot | The rabbi: it takes them away from their duties |
-| Hindu | The spring festival | The priest: it isn't dignified |
-| Buddhist, Jain | The new year | The monk: the animals, or else the noise |
-| Confucian, Taoist and other Chinese faiths | The Cold Food Festival | The minister of rites: it isn't in the rites |
-| Shinto | The blossom viewing | The priest: it isn't the season for it |
-| Zoroastrian | Nowruz | The priest: they should be at prayer |
-| Tengri and the steppe faiths | The summer gathering | The shaman: they rode over the wrong ground |
-| Germanic, Slavic, Baltic, Finnic | Midsummer | The priest: they were in the sacred grove |
-| Anything else | The harvest festival | The priest: it isn't dignified |
-
-### What it is good for
-
-- **For the ruler, once she is Renowned:** you go out with her, and it keeps you fit (section 5).
-- **Culture:** when a consort from abroad teaches the others her activity (`hp_arts.1302`), cultural acceptance rises.
-- **Posts:** Riding and Polo suit the Master of Horse, Falconry and Archery the Master of Hunt, and the rest the Master of
-  Entertainments (section 9).
-- **Looks:** the game has poses for a falcon on the arm (`hunting_falcon`), a ball (`clutching_ball`), a horse (`standing_horse`) and
-  a bow, and backgrounds for the mews, an archery ground, a race track, a riverside and a winter hill. The Swings have no pose of
-  their own.
+- **Riding** fits nearly everywhere: women on horseback playing polo are among the figures of Tang tombs, noblewomen in Europe rode to
+  hunt, and on the steppe everyone rides.
+- **Archery** fits India, Japan and the steppe best. Megasthenes tells of armed women who guarded the king of Magadha, and the Kama Sutra
+  counts practice with sword, staff, bow and arrow among a woman's sixty-four arts.
+- **Swordplay** is rare on purpose. Tomoe Gozen, a warrior of the 12th century, is sometimes called her lord's concubine (it is debated
+  whether she lived), and in 1296 women with lances and shields walked in the king's procession at Angkor.
 
 ### In script
 
-- She keeps `hp_art = flag:activity` and `hp_art_activity = flag:falconry` (or another), chosen once when she takes it up.
-- Modifier names can't change with a variable, so there are three modifiers for each activity, 27 in all, with the same effects.
-  A script writes them.
-- Custom localization gives [activity], [place], [feast] and [objector] to the texts.
+- She keeps `hp_art = flag:activity` and `hp_art_activity = flag:riding`, `archery` or `swordplay` (`hp_art_choose_activity_effect`). The flag
+  still has its old name, so that saves from before go on working.
+- A consort with one of the old activities gets one of the three at the next monthly tick (`hp_art_activity_known_trigger`).
+- Modifier names can't change with a variable, so there are three modifiers for each form, with the same effects. A script writes them.
 
 ---
 
@@ -240,7 +185,7 @@ the ruler nothing directly. One stat, always good, no conditions to read. The st
 |---|---|---|
 | Music | Music in the Evening | More stress lost |
 | Storytelling | A Good Storyteller | Courtiers' and guests' opinion |
-| Courtly Activity | Out of Doors | Prowess |
+| Martial Pursuits | Training Together | Prowess |
 | Board Games | A Game Every Night | Martial |
 | Needlework | Dressed for Court | Prestige each month |
 | Cooking | Well Fed | Health |
@@ -293,8 +238,7 @@ If she dies, is imprisoned or leaves first: `hp_arts.0403`. Her pupil can finish
 |---|---|---|
 | Music | A harp (`pedestal_david_harp`) | A small book of songs (`pocket_book`) |
 | Storytelling | A book of her stories (`book`) | One story, written down (`scroll`) |
-| Courtly Activity, animals and games | A cup for a yearly race or match (`goblet`) | Riding, Polo: spurs (`pas_darmes_spurs`). Falconry: a glove (`falconry_glove`). Archery: a bow (`bow`). Ball Games: a silk ball (`pocket_toy`). Pitch-Pot: arrows in a case (`pocket_fancy_case`) |
-| Courtly Activity, outings | A silver figure (`statuette`) | A clasp: a swallow, a boat or a sledge (`brooch`) |
+| Martial Pursuits | A cup for a yearly race or match (`goblet`) | Riding: spurs (`pas_darmes_spurs`). Archery: a bow (`bow`). Swordplay: a dagger (`dagger`) |
 | Board Games | A board with carved pieces (`go_board_game_artifact`, `fp2_2p_chess_board`) | A folding travel board (`pocket_fancy_case`) |
 | Needlework | A hanging (`tapestry`) | A clasp for a cloak (`brooch`) |
 | Cooking | A serving dish (`plate`) | A case of spices (`pocket_fancy_case`) |
@@ -319,7 +263,7 @@ What the harem is known for outside its walls. Splendor says how grand the harem
 | Reputation | Arts | Brings (first ideas) | Small downside |
 |---|---|---|---|
 | Songs and Stories | Music, Storytelling | Popular opinion; tyranny fades faster | Less dread: people laugh at the songs about you |
-| Games and Outings | Courtly Activity, Board Games | Opinion of glory hound vassals; prowess | Clergy's opinion: they think your consorts are out too often |
+| Arms and Strategy | Martial Pursuits, Board Games | Opinion of glory hound vassals; prowess | Clergy's opinion: they think that your consorts shouldn't carry weapons |
 | Fine Living | Needlework, Cooking | Powerful vassals' opinion | The harem costs more to keep |
 | Allure | Dance, Perfumes | Attraction; personal schemes | Less piety each month: people talk |
 | Learning | Verse, Gardens and Remedies | Clergy's and courtly vassals' opinion | Opinion of glory hound vassals: they think you have gone soft |
@@ -373,7 +317,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 |---|---|---|
 | Music | Court Musician | Yes, for players (see below) |
 | Storytelling | Court Chronicler (Legends of the Dead), Warden of the Children (ours) | Yes |
-| Courtly Activity | Riding, Polo: Master of Horse. Falconry, Archery: Master of Hunt, or Master of Entertainments where women don't hunt. The rest: Master of Entertainments (ours) | Yes |
+| Martial Pursuits | Riding: Master of Horse. Archery: Master of Hunt, or Master of Entertainments where women don't hunt. Swordplay: Personal Champion, Bodyguard | Yes, but not the Bodyguard. Swordplay's only where women may fight |
 | Board Games | Court Tutor | Concubines only |
 | Needlework | Antiquarian | Concubines only |
 | Cooking | Royal Cook (ours) | Yes |
@@ -390,8 +334,8 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
   (costs prestige; everyone at court loses weight, and it stops a little below the middle; courtiers' opinion -10; stress loss -15%
   for everyone) and **Host Lively Feasts** (gives prestige by the food amenity and rank; costs gold by the food amenity, 0.04 a month
   and double for each level; everyone gains weight; a moderate to tiny health penalty for the ruler).
-  Without a royal court (below a king, or without the DLC) there is no food amenity: the saving is for feasts instead, and the task
-  goes by rank (a count as bland food, a duke as modest, a king and above as decent).
+  Without a royal court (below a king, or without the DLC) there is no food amenity: the saving is for feasts instead, and the food
+  counts as modest for the task.
 - **Master of Entertainments:** teaches the shown arts, a lesson (+25 practice) every 4 to 12 months by aptitude, and arranges the
   dinner for a public proving, so those come sooner with a good one: +25% practice from Accomplished for each step of aptitude.
 - **Warden of the Children:** a storyteller in this post teaches as if her aptitude were one step higher.
@@ -442,7 +386,7 @@ What each one gains. Their texts stay as they are, except where a line is named;
 | `harem_politics.0040` Forgotten Faces | Two consorts perform at a family banquet | Two with Music or Dance are picked first; 10 practice each |
 | `harem_politics.0051` A Warm Gesture | Any consort brings a drink | A cook is picked first, and her drink works for three years instead of two |
 | `harem_politics.0053` A Graceful Performance | A consort dances at a feast | A dancer is picked first. See "Provings" below |
-| `harem_events.0004` A Pleasant Meeting | A random pastime | Her own art, with new lines for the arts and activities it lacks |
+| `harem_events.0004` A Pleasant Meeting | A random pastime | Her own art, with new lines for the arts it lacks |
 | `harem_events.0011` The singer who is scolded | Any consort | A musician is picked first. Letting her finish the song gives 10 practice |
 | `harem_events.2000` Silkworm Goddess Ceremony | The leader's learning decides | A leader who is Accomplished in Needlework counts as having 4 more learning. A successful ceremony gives every needlewoman 10 practice |
 | `consort_events.0028` A consort becomes a Poet | Gains the trait | Takes up Verse if she has no art |
@@ -496,7 +440,7 @@ Storytelling.
 
 ## 13. Build order
 
-1. **Built.** Talent, practice, the modifiers (27 for nine arts, 27 for the activities), favor, Splendor, arrivals; `hp_arts.0001` to `.0004`
+1. **Built.** Talent, practice, the modifiers (27 for nine arts, 9 for the Martial Pursuits), favor, Splendor, arrivals; `hp_arts.0001` to `.0004`
 2. **Built.** Provings, contests, the ten ruler modifiers; `.0201` to `.0212`
 3. **Built.** The officers' tasks, court positions, plots and the game rule; `.0601`. Works faster (Palace Workshops) and cheaper
    (Household Spending) wait for step 4, and the lines for Summon to Chambers for step 6
