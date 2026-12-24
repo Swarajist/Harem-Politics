@@ -96,3 +96,44 @@ remove_guardian_interaction_available_ward_trigger = {
 		NOT = { hp_harem_mother_guardian_trigger = yes }
 	}
 }
+
+# The Court Musician and the Court Poet: a player's spouse can be one too, for the arts of the harem (hp_arts.0601). Everything else as
+# in vanilla's 00_court_position_triggers.txt
+court_musician_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	OR = {
+		is_landed = no
+		diplomacy >= 12
+	}
+	custom_tooltip = {
+		text = NONE_NOT_THE_SPOUSE_OF_CHARACTER_COURT_POSITION
+		OR = {
+			NOT = { is_spouse_of = $EMPLOYER$ }
+			$EMPLOYER$ = { is_ai = no }
+		}
+	}
+	custom_tooltip = {
+		text = none_does_not_have_a_full_time_job
+		trigger_if = {
+			limit = { NOT = { has_court_position = court_musician_court_position } }
+			court_position_does_not_already_have_a_job_trigger = yes # This positions is considered a job, and cannot be held at the same time as another similar position
+		}
+	}
+}
+court_poet_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	custom_tooltip = {
+		text = NONE_NOT_THE_SPOUSE_OF_CHARACTER_COURT_POSITION
+		OR = {
+			NOT = { is_spouse_of = $EMPLOYER$ }
+			$EMPLOYER$ = { is_ai = no }
+		}
+	}
+	custom_tooltip = {
+		text = none_does_not_have_a_full_time_job
+		trigger_if = {
+			limit = { NOT = { has_court_position = court_poet_court_position } }
+			court_position_does_not_already_have_a_job_trigger = yes # This positions is considered a job, and cannot be held at the same time as another similar position
+		}
+	}
+}

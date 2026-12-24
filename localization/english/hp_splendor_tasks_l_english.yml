@@ -111,6 +111,8 @@
  hp_duty_network_title: "The Harem Hears a Secret"
 
  ### The Warden of the Children (hp_warden_court_position.txt, hp_warden_tasks.txt) ###
+ hp_royal_cook_court_position: "Royal Cook"
+ hp_royal_cook_court_position_desc: "The $hp_royal_cook_court_position$ runs the kitchens of the palace, and knows how you like your food. Unlike the other posts at your table, it is open to your [spouses|E]."
  hp_warden_court_position: "Warden of the Children"
  hp_warden_court_position_desc: "The $hp_warden_court_position$ has the care of the children of the [harem|E], who need patience and a kind word as much as they need lessons."
  hp_warden_employer_desc: "$BULLET$Teaches the [children|E] of the [hp_household|E] who have no [guardian|E]"

@@ -6,10 +6,9 @@
 #	hp_art_activity: what Courtly Activity is for them (hp_art_choose_activity_effect)
 #	hp_art_step: 1 Beginner, 2 Accomplished, 3 Renowned; hp_art_progress: practice toward the next, 0 to 100 (100 for Renowned)
 #	hp_art_gift: the art they have a hidden gift for; hp_art_gift_seen: it was noticed; hp_art_rolled: it was drawn
-#	hp_art_held: the step (1 to 3) of the art they know but can't practice before they have learned Harem Graces; hp_art_held_progress,
-#		the practice that goes with it. hp_art is set, hp_art_step isn't (hp_art_hold_effect)
-#	hp_art_due: months until they take up an art; hp_art_next_graces: the Head teaches them Harem Graces next
-#	hp_art_early: not long at it yet; hp_art_content: happy as they are; hp_art_forbidden: told to stop teaching themselves
+#	hp_art_soars: the gift was noticed and seen to, and they learn that art three times as fast (hp_arts.0003)
+#	hp_art_due: months until they take up an art
+#	hp_art_early: not long at it yet; hp_art_content: happy as they are; hp_art_forbidden: told to stop teaching themselves, for three years
 #	hp_art_beaten: can't ask for a contest yet; hp_art_contested: has just been through one
 #	hp_art_pick_1 to 3: the arts to choose from (hp_art_choose_picks_effect)
 #	hp_graces: taught Harem Graces (hp_graces_learn_effect, hp_has_graces_trigger)
@@ -36,14 +35,25 @@ hp_arts_monthly_effect = {
 
 # Scope: a consort; scope:hp_arts_liege. A month of theirs
 hp_art_month_effect = {
-	# An art from before Harem Graces had to come first
-	hp_art_hold_effect = yes
-	# One in five has a gift nobody knows of
+	# Saves from before Harem Graces had to come first: no art without them
+	if = {
+		limit = {
+			hp_has_graces_trigger = no
+			has_variable = hp_art
+		}
+		hp_art_drop_effect = yes
+	}
+	if = {
+		limit = { has_variable = hp_art_held }
+		remove_variable = hp_art_held
+		remove_variable = hp_art_held_progress
+	}
+	# One in ten has a gift nobody knows of
 	if = {
 		limit = { NOT = { has_variable = hp_art_rolled } }
 		set_variable = hp_art_rolled
 		random = {
-			chance = 20
+			chance = 10
 			hp_art_roll_gift_effect = yes
 		}
 	}
@@ -458,54 +468,64 @@ hp_art_give_up_effect = {
 	hp_art_show_effect = yes
 }
 
-# Scope: a character. They are taught Harem Graces, and can practice the art they knew before, if there is one
+# Scope: a character. They are taught Harem Graces
 hp_graces_learn_effect = {
 	add_character_modifier = hp_harem_graces_modifier
-	if = {
-		limit = { has_variable = hp_art_held }
-		custom_tooltip = hp_art_held_starts_tt
-	}
 	hidden_effect = {
 		set_variable = hp_graces
-		if = {
-			limit = { has_variable = hp_art_held }
-			set_variable = {
-				name = hp_art_step
-				value = var:hp_art_held
-			}
-			set_variable = {
-				name = hp_art_progress
-				value = var:hp_art_held_progress
-			}
-			set_variable = {
-				name = hp_art_early
-				days = 1095
-			}
-			remove_variable = hp_art_held
-			remove_variable = hp_art_held_progress
-		}
-		hp_art_show_effect = yes
+		hp_art_sync_effect = yes
 	}
 }
-# Scope: a character. If they have an art and haven't learned Harem Graces, it waits until they have
-hp_art_hold_effect = {
+# Scope: a character with var:hp_art. They have no art any more
+hp_art_drop_effect = {
+	remove_variable = hp_art
+	if = {
+		limit = { has_variable = hp_art_step }
+		remove_variable = hp_art_step
+	}
+	if = {
+		limit = { has_variable = hp_art_progress }
+		remove_variable = hp_art_progress
+	}
+	hp_art_show_effect = yes
+}
+# Scope: a consort; scope:hp_arts_liege. The art they have a gift for (hp_art_pick_1) is theirs, and they soar: Accomplished at once, or
+# halfway from there to Renowned; and from then on they learn it three times as fast
+hp_art_soar_effect = {
+	if = {
+		limit = { NOT = { has_variable = hp_art_step } }
+		custom_tooltip = hp_art_takes_up_gift_tt
+	}
 	if = {
 		limit = {
-			has_variable = hp_art_step
-			hp_has_graces_trigger = no
+			trigger_if = {
+				limit = { has_variable = hp_art_step }
+				var:hp_art_step = 1
+			}
 		}
-		set_variable = {
-			name = hp_art_held
-			value = var:hp_art_step
+		if = {
+			limit = { has_variable = hp_art_step }
+			custom_tooltip = hp_art_becomes_accomplished_tt
 		}
-		set_variable = {
-			name = hp_art_held_progress
-			value = var:hp_art_progress
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_variable = hp_art_step } }
+				hp_art_take_pick_effect = {
+					PICK = 1
+					PROGRESS = 0
+				}
+			}
+			hp_art_set_step_effect = {
+				STEP = 2
+				PROGRESS = 0
+			}
 		}
-		remove_variable = hp_art_step
-		remove_variable = hp_art_progress
-		hp_art_show_effect = yes
 	}
+	else = {
+		hp_art_practice_gain_effect = { AMOUNT = 50 }
+	}
+	custom_tooltip = hp_art_soars_tt
+	hidden_effect = { set_variable = hp_art_soars }
 }
 
 hp_art_set_step_effect = {
@@ -684,19 +704,17 @@ hp_art_child_point_effect = {
 	}
 }
 
-# Scope: someone who joins a player's harem by an event; scope:hp_arts_liege. It is what they lived by: Accomplished in ART, once they
-# have learned Harem Graces
+# Scope: someone who joins a player's harem by an event; scope:hp_arts_liege. It is what they lived by: Accomplished in ART, and
+# they know Harem Graces as well
 hp_art_arrive_effect = {
 	if = {
 		limit = {
 			scope:hp_arts_liege = { is_ai = no }
-			NOR = {
-				has_variable = hp_art_step
-				has_variable = hp_art_held
-			}
+			NOT = { has_variable = hp_art_step }
 		}
 		custom_tooltip = hp_art_arrives_$ART$_tt
 		hidden_effect = {
+			hp_graces_learn_effect = yes
 			set_variable = {
 				name = hp_art
 				value = flag:$ART$
@@ -706,14 +724,17 @@ hp_art_arrive_effect = {
 				STEP = 2
 				PROGRESS = 0
 			}
-			hp_art_hold_effect = yes
 		}
 	}
 }
 
-# Scope: scope:bride of Select Palace Beauties; scope:hp_arts_liege. They come with the art they are best at, and practice it
-# once they have learned Harem Graces
+# Scope: scope:bride of Select Palace Beauties; scope:hp_arts_liege. They come with the art they are best at, and with
+# Harem Graces
 hp_art_beauty_effect = {
+	if = {
+		limit = { hp_has_graces_trigger = no }
+		hp_graces_learn_effect = yes
+	}
 	hp_art_choose_picks_effect = yes
 	hp_art_take_pick_effect = {
 		PICK = 1
@@ -726,7 +747,6 @@ hp_art_beauty_effect = {
 			PROGRESS = 0
 		}
 	}
-	hp_art_hold_effect = yes
 }
 
 # Scope: a character with a gift; scope:hp_arts_liege. The gift is what they lean to (hp_art_pick_1)
@@ -1123,11 +1143,11 @@ hp_arts_event_effect = {
 					limit = {
 						hp_duty_consort_trigger = { LIEGE = scope:hp_arts_liege }
 						is_available_adult = yes
+						hp_has_graces_trigger = yes
 						has_variable = hp_art_gift
 						NOR = {
 							has_variable = hp_art_gift_seen
 							has_variable = hp_art_forbidden
-							has_variable = hp_art_held
 						}
 						trigger_if = {
 							limit = { has_variable = hp_art_step }
@@ -1150,10 +1170,10 @@ hp_arts_event_effect = {
 						is_available_adult = yes
 						NOR = {
 							has_variable = hp_art_step
-							has_variable = hp_art_held
 							has_variable = hp_art_forbidden
+							has_character_modifier = forgotten_consort_modifier
 						}
-						hp_has_graces_trigger = no
+						hp_has_graces_trigger = yes
 						hp_art_self_taught_trigger = yes
 					}
 					save_scope_as = hp_artist

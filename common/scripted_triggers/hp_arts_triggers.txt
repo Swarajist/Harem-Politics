@@ -176,8 +176,11 @@ hp_graces_pupil_trigger = {
 	OR = {
 		hp_has_graces_trigger = no
 		AND = {
-			NOT = { has_variable = hp_art_step }
-			NOT = { has_character_modifier = forgotten_consort_modifier }
+			NOR = {
+				has_variable = hp_art_step
+				has_variable = hp_art_forbidden
+				has_character_modifier = forgotten_consort_modifier
+			}
 			trigger_if = {
 				limit = { has_variable = hp_art_due }
 				var:hp_art_due > 0
@@ -318,12 +321,8 @@ hp_art_post_kept_trigger = {
 			has_court_position = antiquarian_court_position
 		}
 		AND = {
-			var:hp_art_post ?= flag:cupbearer
-			has_court_position = cupbearer_court_position
-		}
-		AND = {
-			var:hp_art_post ?= flag:food_taster
-			has_court_position = food_taster_court_position
+			var:hp_art_post ?= flag:hp_royal_cook
+			has_court_position = hp_royal_cook_court_position
 		}
 		AND = {
 			var:hp_art_post ?= flag:lady_in_waiting
@@ -419,10 +418,7 @@ hp_art_in_post_trigger = {
 		}
 		AND = {
 			var:hp_art ?= flag:cooking
-			OR = {
-				has_court_position = cupbearer_court_position
-				has_court_position = food_taster_court_position
-			}
+			has_court_position = hp_royal_cook_court_position
 		}
 		AND = {
 			var:hp_art ?= flag:dance
@@ -499,13 +495,9 @@ hp_art_antiquarian_free_trigger = {
 	can_employ_court_position_type = antiquarian_court_position
 	NOT = { employs_court_position = antiquarian_court_position }
 }
-hp_art_cupbearer_free_trigger = {
-	can_employ_court_position_type = cupbearer_court_position
-	NOT = { employs_court_position = cupbearer_court_position }
-}
-hp_art_food_taster_free_trigger = {
-	can_employ_court_position_type = food_taster_court_position
-	NOT = { employs_court_position = food_taster_court_position }
+hp_art_hp_royal_cook_free_trigger = {
+	can_employ_court_position_type = hp_royal_cook_court_position
+	NOT = { employs_court_position = hp_royal_cook_court_position }
 }
 hp_art_lady_in_waiting_free_trigger = {
 	can_employ_court_position_type = lady_in_waiting_court_position
@@ -615,10 +607,7 @@ hp_art_any_post_open_trigger = {
 		}
 		AND = {
 			var:hp_art ?= flag:cooking
-			OR = {
-				hp_art_post_open_trigger = { POST = cupbearer }
-				hp_art_post_open_trigger = { POST = food_taster }
-			}
+			hp_art_post_open_trigger = { POST = hp_royal_cook }
 		}
 		AND = {
 			var:hp_art ?= flag:dance
@@ -677,12 +666,8 @@ hp_art_ask_open_trigger = {
 			hp_art_post_open_trigger = { POST = antiquarian }
 		}
 		AND = {
-			var:hp_art_ask ?= flag:cupbearer
-			hp_art_post_open_trigger = { POST = cupbearer }
-		}
-		AND = {
-			var:hp_art_ask ?= flag:food_taster
-			hp_art_post_open_trigger = { POST = food_taster }
+			var:hp_art_ask ?= flag:hp_royal_cook
+			hp_art_post_open_trigger = { POST = hp_royal_cook }
 		}
 		AND = {
 			var:hp_art_ask ?= flag:lady_in_waiting

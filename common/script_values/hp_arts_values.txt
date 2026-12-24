@@ -56,7 +56,7 @@ hp_art_favor_value = {
 }
 
 ### Talent, 0 to 100: scope = a character ###
-# The art's skill, 2.5 a point up to 50; a hidden gift 30; two traits that help and two that hinder, 10 each; a tradition of
+# The art's skill, 2.5 a point up to 50; a hidden gift 40; two traits that help and two that hinder, 10 each; a tradition of
 # their culture 10. Education and intellect are in the skill already
 hp_art_talent_music = {
 	value = 0
@@ -68,7 +68,7 @@ hp_art_talent_music = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:music }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = gregarious }
@@ -101,7 +101,7 @@ hp_art_talent_storytelling = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:storytelling }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = eccentric }
@@ -138,7 +138,7 @@ hp_art_talent_activity = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:activity }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = athletic }
@@ -178,7 +178,7 @@ hp_art_talent_board_games = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:board_games }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = patient }
@@ -211,7 +211,7 @@ hp_art_talent_needlework = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:needlework }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = patient }
@@ -244,7 +244,7 @@ hp_art_talent_cooking = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:cooking }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = gluttonous }
@@ -277,7 +277,7 @@ hp_art_talent_dance = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:dance }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = lustful }
@@ -314,7 +314,7 @@ hp_art_talent_perfumes = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:perfumes }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = seducer }
@@ -347,7 +347,7 @@ hp_art_talent_verse = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:verse }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = lifestyle_poet }
@@ -380,7 +380,7 @@ hp_art_talent_gardens = {
 	}
 	if = {
 		limit = { var:hp_art_gift ?= flag:gardens }
-		add = 30
+		add = 40
 	}
 	if = {
 		limit = { has_trait = lifestyle_gardener }
@@ -527,6 +527,14 @@ hp_art_month_practice = {
 		multiply = 0.5
 	}
 	multiply = hp_art_practice_time
+	# A gift that was noticed and seen to (hp_arts.0003)
+	if = {
+		limit = {
+			has_variable = hp_art_soars
+			var:hp_art_gift ?= var:hp_art
+		}
+		multiply = 3
+	}
 	min = 0.5
 }
 # How much of their time goes to it: twice as much in a post that suits them (hp_art_find_post_effect); and on the way from
@@ -593,7 +601,7 @@ hp_art_master_months = {
 # The chance in percent, each month, that a hidden gift is noticed (hp_arts.0003), and that somebody is found teaching themselves
 # (hp_arts.0002): twice as much with the Keeper's Whisper Network
 hp_art_gift_chance = {
-	value = 12
+	value = 4
 	multiply = hp_art_network_factor
 }
 hp_art_secret_chance = {

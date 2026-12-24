@@ -325,24 +325,6 @@ hp_arts.0001 = {
 			hp_art_pick_option_effect = { PICK = 2 }
 		}
 	}
-	option = { # What the ruler would like
-		name = hp_arts.0001.c
-		trigger = {
-			scope:hp_artist = { has_variable = hp_art_pick_3 }
-		}
-		scope:hp_artist = {
-			# Not everyone is made for it
-			if = {
-				limit = { hp_art_talent_pick_3 < 20 }
-				add_opinion = {
-					target = root
-					modifier = disappointed_opinion
-					opinion = -10
-				}
-			}
-			hp_art_pick_option_effect = { PICK = 3 }
-		}
-	}
 	option = { # Whichever they like
 		name = hp_arts.0001.d
 		scope:hp_artist = {
@@ -381,7 +363,7 @@ hp_arts.0001 = {
 	}
 }
 
-### Lessons in Secret: teaching themselves, before the harem has taught them anything ###
+### Lessons in Secret: versed in Harem Graces, and teaching themselves an art ###
 hp_arts.0002 = {
 	type = character_event
 	title = hp_arts.0002.t
@@ -415,11 +397,8 @@ hp_arts.0002 = {
 	trigger = {
 		scope:hp_artist = {
 			hp_duty_consort_trigger = { LIEGE = root }
-			NOR = {
-				has_variable = hp_art_step
-				has_variable = hp_art_held
-			}
-			hp_has_graces_trigger = no
+			NOT = { has_variable = hp_art_step }
+			hp_has_graces_trigger = yes
 		}
 	}
 
@@ -437,15 +416,13 @@ hp_arts.0002 = {
 	option = { # A teacher
 		name = hp_arts.0002.a
 		scope:hp_artist = {
-			custom_tooltip = hp_art_next_graces_tt
-			custom_tooltip = hp_art_after_graces_1_tt
+			custom_tooltip = hp_art_takes_up_1_tt
+			custom_tooltip = hp_art_practice_25_tt
 			hidden_effect = {
 				hp_art_take_pick_effect = {
 					PICK = 1
-					PROGRESS = 0
+					PROGRESS = 25
 				}
-				hp_art_hold_effect = yes
-				set_variable = hp_art_next_graces
 			}
 			add_opinion = {
 				target = root
@@ -458,14 +435,13 @@ hp_arts.0002 = {
 		name = hp_arts.0002.b
 		remove_short_term_gold = tiny_gold_value
 		scope:hp_artist = {
-			custom_tooltip = hp_art_after_graces_1_tt
-			custom_tooltip = hp_art_practice_25_tt
+			custom_tooltip = hp_art_takes_up_1_tt
+			custom_tooltip = hp_art_practice_50_tt
 			hidden_effect = {
 				hp_art_take_pick_effect = {
 					PICK = 1
-					PROGRESS = 25
+					PROGRESS = 50
 				}
-				hp_art_hold_effect = yes
 			}
 			calyver_favor_moderate_gain_effect = yes
 		}
@@ -474,7 +450,16 @@ hp_arts.0002 = {
 		name = hp_arts.0002.c
 		scope:hp_artist = {
 			custom_tooltip = hp_art_forbidden_tt
-			hidden_effect = { set_variable = hp_art_forbidden }
+			hidden_effect = {
+				set_variable = {
+					name = hp_art_forbidden
+					days = 1095
+				}
+				set_variable = {
+					name = hp_art_due
+					value = 36
+				}
+			}
 			add_opinion = {
 				target = root
 				modifier = disappointed_opinion
@@ -667,11 +652,9 @@ hp_arts.0003 = {
 	trigger = {
 		scope:hp_artist = {
 			hp_duty_consort_trigger = { LIEGE = root }
+			hp_has_graces_trigger = yes
 			has_variable = hp_art_gift
-			NOR = {
-				has_variable = hp_art_gift_seen
-				has_variable = hp_art_held
-			}
+			NOT = { has_variable = hp_art_gift_seen }
 		}
 	}
 
@@ -720,8 +703,10 @@ hp_arts.0003 = {
 		}
 		scope:hp_artist = {
 			custom_tooltip = hp_art_switches_1_tt
+			custom_tooltip = hp_art_soars_tt
 			hidden_effect = {
 				hp_art_switch_effect = { PICK = 1 }
+				set_variable = hp_art_soars
 			}
 		}
 	}
@@ -737,25 +722,7 @@ hp_arts.0003 = {
 		}
 		remove_short_term_gold = minor_gold_value
 		scope:hp_artist = {
-			if = {
-				limit = { NOT = { has_variable = hp_art_step } }
-				if = {
-					limit = { hp_has_graces_trigger = yes }
-					custom_tooltip = hp_art_takes_up_1_tt
-				}
-				else = { custom_tooltip = hp_art_after_graces_1_tt }
-				custom_tooltip = hp_art_practice_50_tt
-				hidden_effect = {
-					hp_art_take_pick_effect = {
-						PICK = 1
-						PROGRESS = 50
-					}
-					hp_art_hold_effect = yes
-				}
-			}
-			else = {
-				hp_art_practice_gain_effect = { AMOUNT = 50 }
-			}
+			hp_art_soar_effect = yes
 			add_opinion = {
 				target = root
 				modifier = grateful_opinion
@@ -1792,15 +1759,9 @@ hp_arts.0601 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+					scope:hp_artist = { var:hp_art_ask ?= flag:hp_royal_cook }
 				}
-				desc = hp_arts.0601.cupbearer
-			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
-				}
-				desc = hp_arts.0601.food_taster
+				desc = hp_arts.0601.hp_royal_cook
 			}
 			triggered_desc = {
 				trigger = {

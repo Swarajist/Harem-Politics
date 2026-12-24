@@ -570,7 +570,7 @@ hp_head_duty_peace_work_effect = {
 
 # Scope: a player ruler. A month of Cultivate Graces: in time one consort is taught, and goes on from where they are
 # (hp_graces_pupil_trigger). They learn Harem Graces, then take up an art, then have lessons in it (hp_art_lesson_effect); the others
-# don't have to be as far. Those without Harem Graces come up more often, and one who was promised a teacher first (hp_arts.0002).
+# don't have to be as far. Those without Harem Graces come up more often, the spouses first.
 # If nobody has any of it to learn, one of them learns more diplomacy or learning, whichever they know less of. The Head doesn't
 # teach themselves
 hp_head_duty_graces_work_effect = {
@@ -597,16 +597,8 @@ hp_head_duty_graces_work_effect = {
 					hp_has_graces_trigger = no
 					is_spouse_of = scope:hp_graces_liege
 				}
-				modifier = {
-					add = 1000
-					has_variable = hp_art_next_graces
-				}
 			}
 			save_scope_as = hp_graced
-			if = {
-				limit = { has_variable = hp_art_next_graces }
-				remove_variable = hp_art_next_graces
-			}
 		}
 		if = {
 			limit = { exists = scope:hp_graced }

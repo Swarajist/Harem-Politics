@@ -146,17 +146,10 @@ hp_art_sync_effect = {
 		}
 		else_if = {
 			limit = {
-				var:hp_art_post ?= flag:cupbearer
+				var:hp_art_post ?= flag:hp_royal_cook
 				var:hp_art ?= flag:cooking
 			}
-			hp_art_give_post_modifier_effect = { IN_POST = cooking_cupbearer }
-		}
-		else_if = {
-			limit = {
-				var:hp_art_post ?= flag:food_taster
-				var:hp_art ?= flag:cooking
-			}
-			hp_art_give_post_modifier_effect = { IN_POST = cooking_food_taster }
+			hp_art_give_post_modifier_effect = { IN_POST = cooking_hp_royal_cook }
 		}
 		else_if = {
 			limit = {
@@ -347,8 +340,7 @@ hp_art_clear_modifiers_effect = {
 	hp_art_clear_post_modifier_effect = { IN_POST = sledging_hp_entertainments }
 	hp_art_clear_post_modifier_effect = { IN_POST = board_games_court_tutor }
 	hp_art_clear_post_modifier_effect = { IN_POST = needlework_antiquarian }
-	hp_art_clear_post_modifier_effect = { IN_POST = cooking_cupbearer }
-	hp_art_clear_post_modifier_effect = { IN_POST = cooking_food_taster }
+	hp_art_clear_post_modifier_effect = { IN_POST = cooking_hp_royal_cook }
 	hp_art_clear_post_modifier_effect = { IN_POST = dance_hp_entertainments }
 	hp_art_clear_post_modifier_effect = { IN_POST = perfumes_lady_in_waiting }
 	hp_art_clear_post_modifier_effect = { IN_POST = verse_court_poet }
@@ -1161,21 +1153,11 @@ hp_art_find_post_effect = {
 		else_if = {
 			limit = {
 				var:hp_art ?= flag:cooking
-				has_court_position = cupbearer_court_position
+				has_court_position = hp_royal_cook_court_position
 			}
 			set_variable = {
 				name = hp_art_post
-				value = flag:cupbearer
-			}
-		}
-		else_if = {
-			limit = {
-				var:hp_art ?= flag:cooking
-				has_court_position = food_taster_court_position
-			}
-			set_variable = {
-				name = hp_art_post
-				value = flag:food_taster
+				value = flag:hp_royal_cook
 			}
 		}
 		else_if = {
@@ -1410,21 +1392,11 @@ hp_art_choose_post_effect = {
 	else_if = {
 		limit = {
 			var:hp_art ?= flag:cooking
-			hp_art_post_open_trigger = { POST = cupbearer }
+			hp_art_post_open_trigger = { POST = hp_royal_cook }
 		}
 		set_variable = {
 			name = hp_art_ask
-			value = flag:cupbearer
-		}
-	}
-	else_if = {
-		limit = {
-			var:hp_art ?= flag:cooking
-			hp_art_post_open_trigger = { POST = food_taster }
-		}
-		set_variable = {
-			name = hp_art_ask
-			value = flag:food_taster
+			value = flag:hp_royal_cook
 		}
 	}
 	else_if = {
@@ -1530,15 +1502,9 @@ hp_art_find_post_holder_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_royal_cook }
 		}
-		hp_art_find_holder_of_effect = { POST = cupbearer }
-	}
-	else_if = {
-		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
-		}
-		hp_art_find_holder_of_effect = { POST = food_taster }
+		hp_art_find_holder_of_effect = { POST = hp_royal_cook }
 	}
 	else_if = {
 		limit = {
@@ -1617,15 +1583,9 @@ hp_art_give_post_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_royal_cook }
 		}
-		hp_art_appoint_effect = { POST = cupbearer }
-	}
-	else_if = {
-		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
-		}
-		hp_art_appoint_effect = { POST = food_taster }
+		hp_art_appoint_effect = { POST = hp_royal_cook }
 	}
 	else_if = {
 		limit = {
@@ -1704,15 +1664,9 @@ hp_art_refuse_post_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_royal_cook }
 		}
-		hp_art_no_post_effect = { POST = cupbearer }
-	}
-	else_if = {
-		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
-		}
-		hp_art_no_post_effect = { POST = food_taster }
+		hp_art_no_post_effect = { POST = hp_royal_cook }
 	}
 	else_if = {
 		limit = {
@@ -1791,15 +1745,9 @@ hp_art_help_holder_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:cupbearer }
+			scope:hp_artist = { var:hp_art_ask ?= flag:hp_royal_cook }
 		}
-		add_diplomacy_skill = 1
-	}
-	else_if = {
-		limit = {
-			scope:hp_artist = { var:hp_art_ask ?= flag:food_taster }
-		}
-		add_intrigue_skill = 1
+		add_stewardship_skill = 1
 	}
 	else_if = {
 		limit = {

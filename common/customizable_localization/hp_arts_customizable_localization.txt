@@ -691,12 +691,8 @@ hp_art_ask_name = {
 		localization_key = hp_art_post_antiquarian
 	}
 	text = {
-		trigger = { var:hp_art_ask ?= flag:cupbearer }
-		localization_key = hp_art_post_cupbearer
-	}
-	text = {
-		trigger = { var:hp_art_ask ?= flag:food_taster }
-		localization_key = hp_art_post_food_taster
+		trigger = { var:hp_art_ask ?= flag:hp_royal_cook }
+		localization_key = hp_art_post_hp_royal_cook
 	}
 	text = {
 		trigger = { var:hp_art_ask ?= flag:lady_in_waiting }
@@ -757,12 +753,8 @@ hp_art_ask_skill = {
 		localization_key = hp_art_post_skill_learning
 	}
 	text = {
-		trigger = { var:hp_art_ask ?= flag:cupbearer }
-		localization_key = hp_art_post_skill_diplomacy
-	}
-	text = {
-		trigger = { var:hp_art_ask ?= flag:food_taster }
-		localization_key = hp_art_post_skill_intrigue
+		trigger = { var:hp_art_ask ?= flag:hp_royal_cook }
+		localization_key = hp_art_post_skill_stewardship
 	}
 	text = {
 		trigger = { var:hp_art_ask ?= flag:lady_in_waiting }

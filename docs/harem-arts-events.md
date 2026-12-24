@@ -59,30 +59,28 @@ One line for each of the two arts she leans to. The second one starts with "Or".
 - **"I think [second art] would suit you."** The same, with the other.
 - **"Choose whichever you like best."** She takes one of the two, more often the one she is better at. The option doesn't say which; a
   banner does, once she has decided. Opinion +15.
-- **"I would like it if you tried [art to the ruler's taste]."** *If neither of the two is.* She takes it up. If her talent for it is
-  under 20: opinion -10.
 
 An art to the ruler's taste, whichever option it is: the ruler loses some stress, and she starts with 25 practice.
 
 ## 0002. Lessons in Secret
 
-*When:* a consort without Graces, talent 40 or a gift. She has been teaching herself.
+*When:* a consort with Graces and no art yet, talent 40 or a gift. She has been teaching herself.
 
-> The servants keep running out of candles, and today they found out why. [consort] has been taking them so that she can practice
-> [art] at night. Nobody is teaching her. She has been working it out by herself for months.
+> For weeks the servants have been blaming each other for the missing candles. Last night one of them saw a light under a door, and
+> found [consort] practicing [art] long after everyone else had gone to bed.
 >
-> She has offered to pay for the candles.
+> She has no teacher, and hadn't told anyone because she wanted to be good at it first. She is also very sorry about the candles.
 
 *For Courtly Activity and Gardens:*
 
-> [consort] has been leaving her rooms before dawn. The guards thought that she was meeting someone, so they followed her. She was
-> practicing [art]. Nobody is teaching her, and she has been working it out by herself for months.
+> The guards noticed that [consort] had been slipping out of her rooms before dawn. Suspecting a lover, they followed her this morning,
+> only to find her all alone and busy with [art].
 >
-> She says that she didn't want anyone to see until she was better at it.
+> She has no teacher, and hadn't told anyone because she wanted to be good at it first. The guards have apologized twice.
 
-- **"Let's find you a teacher."** She is next to learn Graces, and then starts as a Beginner.
-- **"Give her a room of her own to practice in."** Costs a little gold. She starts as a Beginner, with 25 practice. Moderate favor.
-- **"This has to stop."** She stops. Opinion -15. The gift, if she has one, stays hidden.
+- **"Let's find you a teacher."** She takes it up with 25 practice. Opinion +10.
+- **"Give her a room of her own to practice in."** Costs a little gold. She takes it up with 50 practice. Moderate favor.
+- **"This has to stop."** No art for three years. Opinion -15. The gift, if she has one, stays hidden.
 
 ## 0003. A Natural Talent
 
@@ -709,8 +707,7 @@ reputation]." Title **A Reputation Lost**: "Your harem is no longer known for [r
 | Master of Entertainments | The others already come to her when they are bored, and she has more ideas for the evenings than she knows what to do with. |
 | Tutor | She has already taught half of the harem to play, and she would like to have pupils who listen. |
 | Antiquarian | She has already mended most of the old hangings in the harem, and she would like to look after the rest of your collection too. |
-| Cup-Bearer | She already knows what you like to eat and drink better than anyone else at court. |
-| Food Taster | She knows how every dish should taste, so she would notice at once if there was something wrong with yours. |
+| Royal Cook | She already cooks for half of the harem, and the kitchens run better on the days when she is in them. |
 | Lady-in-waiting | She already makes the perfumes that you wear, and she would like to help you with the rest as well. |
 | Court Poet | She already writes a poem for most of your feasts, and she would like to read them out herself. |
 | Court Gardener | She already looks after the garden of the harem, and she has plans for all the others. |

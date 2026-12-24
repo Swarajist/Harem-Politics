@@ -68,11 +68,12 @@ The circle from Reputation back to new arts can't run away: an art has one Renow
   from the family in the harem, who need no Graces themselves; if there is none, from a consort who knows them; if nobody does, from
   the ruler.
 - **Choosing an art.** She asks the ruler (`hp_arts.0001`) only if she is a friend or a lover with an opinion of 50 or more. Everyone
-  else makes up her own mind. If the ruler picks an art to the taste of their own education, the ruler loses stress and she starts with
+  else makes up her own mind. She offers the two arts she leans to; whether one is to the ruler's taste is luck. If the ruler picks an art to the taste of their own education, the ruler loses stress and she starts with
   25 practice.
-- **No exceptions.** One who arrives with an art or teaches herself has it on hold (`hp_art_held`): no modifier, favor or practice until
-  she has learned Graces, and then she goes on from the step she was at. The Head of the Harem, who teaches the others, learns them
-  when she takes the office.
+- **No exceptions.** Nobody has an art, and no event of the arts is about her, before she has learned Graces. Newcomers who arrive with
+  an art arrive with Graces too.
+- **A natural talent** is rare and goes far: once it is noticed and seen to, she is Accomplished at once (or halfway from there to
+  Renowned) and learns three times as fast.
 
 | Step | Needs | Art's skill | Favor | To the ruler's taste |
 |---|---|---|---|---|
@@ -107,7 +108,7 @@ A consort has a single modifier for all of this, and it changes with her. There 
 | Part | Points |
 |---|---|
 | The art's skill | 2.5 a point, up to 50 |
-| A hidden gift (about one consort in five, for a random art) | 30 |
+| A hidden gift (about one consort in ten, for a random art) | 40 |
 | Traits | 10 each, between -20 and +20 |
 | A fitting tradition of her culture | 10 |
 
@@ -370,19 +371,21 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 
 | Art | Court positions | Open to wives? |
 |---|---|---|
-| Music | Court Musician | Concubines only |
+| Music | Court Musician | Yes, for players (see below) |
 | Storytelling | Court Chronicler (Legends of the Dead), Warden of the Children (ours) | Yes |
 | Courtly Activity | Riding, Polo: Master of Horse. Falconry, Archery: Master of Hunt, or Master of Entertainments where women don't hunt. The rest: Master of Entertainments (ours) | Yes |
 | Board Games | Court Tutor | Concubines only |
 | Needlework | Antiquarian | Concubines only |
-| Cooking | Cupbearer, Food Taster | Concubines only |
+| Cooking | Royal Cook (ours) | Yes |
 | Dance | Master of Entertainments (ours) | Yes |
 | Perfumes | Lady-in-Waiting | Yes |
-| Verse | Court Poet | Concubines only |
+| Verse | Court Poet | Yes, for players (see below) |
 | Gardens and Remedies | Court Gardener, Court Physician | Yes |
 
-- Vanilla bars the employer's spouse from the posts marked "concubines only". That stays: it gives a concubine something a wife
-  can't have.
+- Vanilla bars the employer's spouse from the posts of Music and Verse as well. For players that is lifted
+  (`court_musician_validity_trigger` and `court_poet_validity_trigger` in `zzz_calyver_vanilla_trigger_overrides.txt`); AI courts keep
+  vanilla's rule. Tutor and Antiquarian are still for concubines only: open question.
+- **Royal Cook:** players only, from a duchy up. Stress loss and health for the ruler, by aptitude.
 - **Master of Entertainments:** teaches the shown arts, a lesson (+25 practice) every 4 to 12 months by aptitude, and arranges the
   dinner for a public proving, so those come sooner with a good one: +25% practice from Accomplished for each step of aptitude.
 - **Warden of the Children:** a storyteller in this post teaches as if her aptitude were one step higher.
