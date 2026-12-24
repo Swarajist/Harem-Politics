@@ -1149,8 +1149,9 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   (`hp_harem_support_court_position`). The game takes the prestige (1 a month) and shows it at once, and only one of the two can be on. 10 for
   that side, at once and in the balance (back when it ends), opinion +10 of the one and -10 of the other. No cooldown. It ends when either
   seat empties or the Keeper changes.
-- **Names of the hidden offices:** the game lists every office someone holds ("Your Harem Keeper, ..."), and hiding any would take a vanilla
-  override. So they are the Household Overseer (Head), the Chamberlain and the Go-Between (Keeper). One office runs one task at a time, and only
+- **Names of the hidden offices:** Household Overseer (Head), Chamberlain and Go-Between (Keeper). The game lists every office someone
+  holds ("Your Harem Keeper, ..."); the vanilla text `RELATION_COURT_POSITION` is overridden to leave these out (user's word, 2026-12-24), which
+  works while the game lists the real office last. One office runs one task at a time, and only
   tasks refresh the ruler's income at once, so they can't be merged.
 - **Rulings** (`hp_auth_rulings`): 4 moves at once, and the balance as far, less by 0.1 a month whatever it came from, 12 at most either way. Left to them, one side
   wins 3: evens, and 2.5% more for each point that backing and standing give it (10 to 90%).

@@ -1,0 +1,7 @@
+﻿# Harem Politics: text that takes no room and can't be seen (localization/replace/english/hp_relation_court_position_l_english.yml)
+textformatting = {
+	format = {
+		name = hp_gone
+		format = "size:1;color:{0.0, 0.0, 0.0, 0.0};glow_color:{0.0, 0.0, 0.0, 0.0}"
+	}
+}

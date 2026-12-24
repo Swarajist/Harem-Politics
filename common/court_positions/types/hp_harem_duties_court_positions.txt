@@ -2,8 +2,8 @@
 # A court position works at one task at a time, and theirs are Select Palace Beauties and the spending on the household. These hold
 # their other tasks (hp_harem_duties_tasks.txt), so that one of those can be under way as well.
 # Whoever holds the office itself holds this one too, and nobody else (hp_duties_sync_effect). It pays nothing,
-# and the court tab leaves it out (gui/00_hp_court_positions.gui). The game's own text on what someone is to the ruler lists it, though,
-# and cannot be told not to without overriding vanilla: so each has a name of its own there.
+# and the court tab leaves it out (gui/00_hp_court_positions.gui). The game's own text on what someone is to the ruler would
+# list it too: localization/replace/english/hp_relation_court_position_l_english.yml leaves it out.
 hp_harem_head_duties_court_position = {
 	sort_order = -1000
 	max_available_positions = 1

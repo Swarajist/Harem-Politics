@@ -63,3 +63,18 @@ hp_harem_keeper_seat = {
 	scope = character
 	is_shown = { hp_harem_keeper_seat_trigger = yes }
 }
+
+# Root = an employer. Their Head and Keeper hold these hidden offices, which the text on what someone is to them leaves out
+# (localization/replace/english/hp_relation_court_position_l_english.yml)
+hp_head_second_office = {
+	scope = character
+	is_shown = { employs_court_position = hp_harem_head_duties_court_position }
+}
+hp_keeper_second_office = {
+	scope = character
+	is_shown = { employs_court_position = hp_harem_keeper_duties_court_position }
+}
+hp_keeper_third_office = {
+	scope = character
+	is_shown = { employs_court_position = hp_harem_support_court_position }
+}
