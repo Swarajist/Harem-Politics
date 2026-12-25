@@ -1,0 +1,2527 @@
+﻿namespace = hp_visit
+
+# Harem Politics: Visit the Harem (docs/harem-visit-spec.md), a rough first version. The harem is always open; its doors aren't.
+# Every event here leads to another of them, in the window of vanilla's Visit Settlement. scope:harem_liege is the ruler throughout
+#  0001 the courtyard        0010 the private chambers   0011 in somebody's room   0013 what they ask for   0014 at somebody's door
+#  0020 the common hall      0030 the children's rooms   0031 with a child         0040 the garden
+#  0050 the officers' room   0060 the keys               0061 choosing somebody    0070 too late            0090 old plots
+
+### The courtyard ###
+hp_visit.0001 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = hp_visit_inside
+					exists = scope:hp_visit_greeter
+				}
+				desc = hp_visit.0001.back
+			}
+			triggered_desc = {
+				trigger = { has_variable = hp_visit_inside }
+				desc = hp_visit.0001.back_alone
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:hp_visit_greeter
+					var:hp_auth_keeper_char ?= scope:hp_visit_greeter
+				}
+				desc = hp_visit.0001.keeper
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:hp_visit_greeter
+					var:hp_auth_head_char ?= scope:hp_visit_greeter
+				}
+				desc = hp_visit.0001.head
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_visit_greeter }
+				desc = hp_visit.0001.consort
+			}
+			desc = hp_visit.0001.alone
+		}
+		# The news
+		triggered_desc = {
+			trigger = { has_variable = hp_visit_lit_chambers }
+			desc = hp_visit.0001.news_chambers
+		}
+		triggered_desc = {
+			trigger = { has_variable = hp_visit_lit_hall }
+			desc = hp_visit.0001.news_hall
+		}
+		triggered_desc = {
+			trigger = { has_variable = hp_visit_lit_kids }
+			desc = hp_visit.0001.news_kids
+		}
+		triggered_desc = {
+			trigger = { has_variable = hp_visit_lit_garden }
+			desc = hp_visit.0001.news_garden
+		}
+		triggered_desc = {
+			trigger = { has_variable = hp_visit_lit_office }
+			desc = hp_visit.0001.news_office
+		}
+		triggered_desc = {
+			trigger = { exists = scope:hp_visit_waiter }
+			desc = hp_visit.0001.news_waiter
+		}
+		triggered_desc = {
+			trigger = {
+				hp_visit_rooms_waiting = 0
+				NOT = { exists = scope:hp_visit_waiter }
+			}
+			desc = hp_visit.0001.quiet
+		}
+		# Whom nobody mentions
+		triggered_desc = {
+			trigger = { exists = scope:hp_visit_dark }
+			desc = hp_visit.0001.dark
+		}
+		# What the ruler has promised
+		triggered_desc = {
+			trigger = { exists = scope:hp_visit_p1 }
+			desc = hp_visit.0001.promise_1
+		}
+		triggered_desc = {
+			trigger = { exists = scope:hp_visit_p2 }
+			desc = hp_visit.0001.promise_2
+		}
+		triggered_desc = {
+			trigger = { exists = scope:hp_visit_p3 }
+			desc = hp_visit.0001.promise_3
+		}
+	}
+	theme = family
+	override_background = { reference = courtyard }
+	left_portrait = {
+		trigger = { exists = scope:hp_visit_greeter }
+		character = scope:hp_visit_greeter
+		animation = personality_honorable
+	}
+
+	immediate = {
+		hp_visit_note_done_effect = yes
+		hp_visit_greeter_effect = yes
+		hp_visit_find_dark_effect = yes
+		hp_visit_find_news_effect = yes
+	}
+
+	option = { # Somebody is waiting in your own rooms
+		name = hp_visit.0001.chambers
+		trigger = { has_variable = hp_visit_lit_chambers }
+		hp_visit_inside_effect = yes
+		hidden_effect = { hp_visit_open_chambers_effect = yes }
+	}
+	option = {
+		name = {
+			trigger = { NOT = { exists = scope:hp_visit_waiter } }
+			text = hp_visit.0001.rooms
+		}
+		name = {
+			trigger = { exists = scope:hp_visit_waiter }
+			text = hp_visit.0001.rooms_lit
+		}
+		hidden_effect = {
+			hp_visit_forget_one_effect = { NAME = hp_visit_page }
+		}
+		trigger_event = hp_visit.0010
+	}
+	option = {
+		name = {
+			trigger = { NOT = { has_variable = hp_visit_lit_hall } }
+			text = hp_visit.0001.hall
+		}
+		name = {
+			trigger = { has_variable = hp_visit_lit_hall }
+			text = hp_visit.0001.hall_lit
+		}
+		trigger = {
+			custom_tooltip = {
+				text = hp_visit_hall_closed_tt
+				OR = {
+					has_variable = hp_visit_lit_hall
+					NOT = { has_variable = hp_visit_hall_closed }
+				}
+			}
+		}
+		show_as_unavailable = { always = yes }
+		trigger_event = hp_visit.0020
+	}
+	option = {
+		name = {
+			trigger = { NOT = { has_variable = hp_visit_lit_kids } }
+			text = hp_visit.0001.kids
+		}
+		name = {
+			trigger = { has_variable = hp_visit_lit_kids }
+			text = hp_visit.0001.kids_lit
+		}
+		trigger = {
+			OR = {
+				has_variable = hp_visit_lit_kids
+				hp_visit_has_children_trigger = yes
+			}
+		}
+		trigger_event = hp_visit.0030
+	}
+	option = {
+		name = {
+			trigger = { NOT = { has_variable = hp_visit_lit_garden } }
+			text = hp_visit.0001.garden
+		}
+		name = {
+			trigger = { has_variable = hp_visit_lit_garden }
+			text = hp_visit.0001.garden_lit
+		}
+		trigger = {
+			custom_tooltip = {
+				text = hp_visit_garden_winter_tt
+				OR = {
+					has_variable = hp_visit_lit_garden
+					hp_visit_garden_in_winter_trigger = no
+				}
+			}
+			custom_tooltip = {
+				text = hp_visit_garden_closed_tt
+				OR = {
+					has_variable = hp_visit_lit_garden
+					NOT = { has_variable = hp_visit_garden_closed }
+				}
+			}
+		}
+		show_as_unavailable = { always = yes }
+		trigger_event = hp_visit.0040
+	}
+	option = {
+		name = {
+			trigger = { NOT = { has_variable = hp_visit_lit_office } }
+			text = hp_visit.0001.office
+		}
+		name = {
+			trigger = { has_variable = hp_visit_lit_office }
+			text = hp_visit.0001.office_lit
+		}
+		trigger_event = hp_visit.0050
+	}
+	option = { # Mother's rooms: the Visit the Matriarch decision, which waits for the same three years
+		name = hp_visit.0001.mother
+		trigger = {
+			hp_visit_mother_trigger = yes
+			custom_tooltip = {
+				text = hp_visit_mother_closed_tt
+				NOT = { has_variable = hp_visit_mother_closed }
+			}
+		}
+		show_as_unavailable = { hp_visit_mother_trigger = yes }
+		hidden_effect = {
+			set_variable = {
+				name = hp_visit_mother_closed
+				years = 3
+			}
+			save_scope_as = ruler_scope
+			trigger_event = harem_events.2100
+		}
+	}
+	option = { # The dark window
+		name = hp_visit.0001.go_dark
+		trigger = { exists = scope:hp_visit_dark }
+		hidden_effect = {
+			scope:hp_visit_dark = { save_scope_as = hp_visit_consort }
+			hp_visit_go_to_door_effect = yes
+		}
+	}
+	option = {
+		name = hp_visit.0001.leave
+		custom_tooltip = hp_visit_leave_tt
+		hidden_effect = { hp_visit_forget_way_effect = yes }
+	}
+}
+
+### The private chambers: whose door? ###
+hp_visit.0010 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0010.t
+	desc = {
+		desc = hp_visit.0010.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = hp_visit_by_favor }
+				desc = hp_visit.0010.by_favor
+			}
+			desc = hp_visit.0010.by_time
+		}
+	}
+	theme = family
+	override_background = { reference = corridor_night }
+	widget = {
+		gui = "event_window_widget_hp_visit_gallery"
+		container = "foreground_shader_vfx_container"
+	}
+
+	immediate = {
+		hp_visit_inside_effect = yes
+		hp_visit_fill_list_effect = yes
+	}
+
+	option = { # Whoever is clicked in the gallery comes in here too
+		name = {
+			trigger = { NOT = { has_variable = hp_visit_by_favor } }
+			text = hp_visit.0010.first
+		}
+		name = {
+			trigger = { has_variable = hp_visit_by_favor }
+			text = hp_visit.0010.first_favor
+		}
+		trigger = { always = yes }
+		reason = hp_visit_pick
+		hidden_effect = {
+			hp_visit_take_pick_effect = { SCOPE = hp_visit_consort }
+			if = {
+				limit = { exists = scope:hp_visit_consort }
+				hp_visit_go_to_door_effect = yes
+			}
+			else = { trigger_event = hp_visit.0001 }
+		}
+	}
+	option = {
+		name = {
+			trigger = { NOT = { has_variable = hp_visit_by_favor } }
+			text = hp_visit.0010.sort_favor
+		}
+		name = {
+			trigger = { has_variable = hp_visit_by_favor }
+			text = hp_visit.0010.sort_time
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_variable = hp_visit_by_favor }
+				remove_variable = hp_visit_by_favor
+			}
+			else = { set_variable = hp_visit_by_favor }
+			trigger_event = hp_visit.0010
+		}
+	}
+	option = {
+		name = hp_visit.0010.others
+		trigger = { var:hp_visit_count > 20 }
+		hidden_effect = {
+			if = {
+				limit = { has_variable = hp_visit_page }
+				remove_variable = hp_visit_page
+			}
+			else = { set_variable = hp_visit_page }
+			trigger_event = hp_visit.0010
+		}
+	}
+	option = {
+		name = hp_visit_back
+		trigger_event = hp_visit.0001
+	}
+}
+
+### In somebody's room ###
+hp_visit.0011 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0011.t
+	desc = {
+		first_valid = {
+			# What just happened
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:talked }
+				desc = {
+					random_valid = {
+						triggered_desc = {
+							trigger = { scope:hp_visit_was >= 36 }
+							desc = hp_visit.0011.talked_long
+						}
+						triggered_desc = {
+							trigger = {
+								scope:hp_visit_consort = {
+									any_child = { hp_visit_child_trigger = yes }
+								}
+							}
+							desc = hp_visit.0011.talked_child
+						}
+						triggered_desc = {
+							trigger = {
+								scope:hp_visit_consort = {
+									OR = {
+										has_trait = ambitious
+										has_trait = arrogant
+									}
+								}
+							}
+							desc = hp_visit.0011.talked_ambitious
+						}
+						triggered_desc = {
+							trigger = {
+								scope:hp_visit_consort = {
+									OR = {
+										has_trait = shy
+										has_trait = humble
+									}
+								}
+							}
+							desc = hp_visit.0011.talked_shy
+						}
+						triggered_desc = {
+							trigger = { exists = scope:hp_visit_greeter }
+							desc = hp_visit.0011.talked_gossip
+						}
+						desc = hp_visit.0011.talked_plain_1
+						desc = hp_visit.0011.talked_plain_2
+					}
+				}
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:practiced }
+				desc = hp_visit.0011.practiced
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:tidied }
+				desc = hp_visit.0011.tidied
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:promised }
+				desc = hp_visit.0011.promised
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:maybe }
+				desc = hp_visit.0011.maybe
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:refused }
+				desc = hp_visit.0011.refused
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:done_now }
+				desc = hp_visit.0011.done_now
+			}
+			# How the ruler got in
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:unlocked }
+				desc = hp_visit.0011.unlocked
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:bedside }
+				desc = hp_visit.0011.bedside
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:sorry }
+				desc = hp_visit.0011.sorry
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:amends }
+				desc = hp_visit.0011.amends
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:friend }
+				desc = hp_visit.0011.friend
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:forced }
+				desc = hp_visit.0011.forced
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:let_in }
+				desc = hp_visit.0011.let_in
+			}
+			# How long it has been
+			triggered_desc = {
+				trigger = { scope:hp_visit_was >= 999 }
+				desc = hp_visit.0011.never
+			}
+			triggered_desc = {
+				trigger = { scope:hp_visit_was >= 36 }
+				desc = hp_visit.0011.years
+			}
+			triggered_desc = {
+				trigger = { scope:hp_visit_was >= 12 }
+				desc = hp_visit.0011.long
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = {
+						OR = {
+							has_character_modifier = beloved_consort_modifier
+							has_character_modifier = favored_consort_modifier
+						}
+					}
+				}
+				desc = hp_visit.0011.favored
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = {
+						OR = {
+							has_character_modifier = unfavored_consort_modifier
+							has_character_modifier = forgotten_consort_modifier
+						}
+					}
+				}
+				desc = hp_visit.0011.unfavored
+			}
+			desc = hp_visit.0011.recent
+		}
+		# What the ruler sees there
+		triggered_desc = {
+			trigger = { NOT = { has_variable = hp_visit_last } }
+			desc = {
+				first_valid = {
+					triggered_desc = {
+						trigger = {
+							scope:hp_visit_consort = { hp_visit_is_neglected_trigger = yes }
+						}
+						desc = hp_visit.0011.sees_neglect
+					}
+					triggered_desc = {
+						trigger = {
+							scope:hp_visit_consort = { is_pregnant = yes }
+						}
+						desc = hp_visit.0011.sees_pregnant
+					}
+					triggered_desc = {
+						trigger = {
+							scope:hp_visit_consort = {
+								any_child = {
+									hp_visit_child_trigger = yes
+									age <= 3
+								}
+							}
+						}
+						desc = hp_visit.0011.sees_baby
+					}
+					triggered_desc = {
+						trigger = {
+							scope:hp_visit_consort = { stress_level >= 1 }
+						}
+						desc = hp_visit.0011.sees_stress
+					}
+					triggered_desc = {
+						trigger = {
+							scope:hp_visit_consort = { has_variable = hp_art_step }
+						}
+						desc = hp_visit.0011.sees_art
+					}
+					random_valid = {
+						desc = hp_visit.0011.sees_plain_1
+						desc = hp_visit.0011.sees_plain_2
+						desc = hp_visit.0011.sees_plain_3
+					}
+				}
+			}
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_visit_consort = { has_variable = hp_visit_waits }
+			}
+			desc = hp_visit.0011.waits
+		}
+		# The room itself
+		triggered_desc = {
+			trigger = {
+				NOT = { has_variable = hp_visit_last }
+				var:hp_visit_room_next ?= scope:hp_visit_consort
+			}
+			desc = hp_visit.0011.in_next
+		}
+		triggered_desc = {
+			trigger = {
+				NOT = { has_variable = hp_visit_last }
+				var:hp_visit_room_garden ?= scope:hp_visit_consort
+			}
+			desc = hp_visit.0011.in_garden
+		}
+		triggered_desc = {
+			trigger = {
+				NOT = { has_variable = hp_visit_last }
+				var:hp_visit_room_kids ?= scope:hp_visit_consort
+			}
+			desc = hp_visit.0011.in_kids
+		}
+		triggered_desc = {
+			trigger = {
+				NOT = { has_variable = hp_visit_last }
+				var:hp_visit_room_art ?= scope:hp_visit_consort
+			}
+			desc = hp_visit.0011.in_art
+		}
+		# The door
+		triggered_desc = {
+			trigger = {
+				scope:hp_visit_consort = { has_variable = hp_visit_closed }
+			}
+			desc = hp_visit.0011.closes
+		}
+	}
+	theme = family
+	override_background = {
+		trigger = {
+			scope:hp_visit_consort = { hp_visit_is_neglected_trigger = yes }
+		}
+		reference = corridor_night
+	}
+	override_background = {
+		trigger = { var:hp_visit_room_garden ?= scope:hp_visit_consort }
+		reference = relaxing_room
+	}
+	override_background = {
+		trigger = { var:hp_visit_room_art ?= scope:hp_visit_consort }
+		reference = sitting_room
+	}
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = scope:hp_visit_consort
+		triggered_animation = {
+			trigger = {
+				OR = {
+					var:hp_visit_last ?= flag:refused
+					var:hp_visit_last ?= flag:forced
+				}
+			}
+			animation = disapproval
+		}
+		triggered_animation = {
+			trigger = {
+				OR = {
+					var:hp_visit_last ?= flag:talked
+					var:hp_visit_last ?= flag:promised
+					var:hp_visit_last ?= flag:done_now
+				}
+			}
+			animation = happiness
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_visit_consort = { hp_visit_is_ill_trigger = yes }
+			}
+			animation = sick
+		}
+		triggered_animation = {
+			trigger = { scope:hp_visit_was >= 36 }
+			animation = shock
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_visit_consort = { has_character_modifier = beloved_consort_modifier }
+			}
+			animation = flirtation
+		}
+		triggered_animation = {
+			trigger = {
+				scope:hp_visit_consort = {
+					OR = {
+						has_character_modifier = unfavored_consort_modifier
+						has_character_modifier = forgotten_consort_modifier
+					}
+				}
+			}
+			animation = sadness
+		}
+		animation = personality_content
+	}
+
+	immediate = { hp_visit_inside_effect = yes }
+
+	option = { # What they were waiting to ask
+		name = hp_visit.0011.hear
+		trigger = {
+			scope:hp_visit_consort = { has_variable = hp_visit_waits }
+		}
+		hidden_effect = { hp_visit_open_waiting_effect = yes }
+	}
+	option = {
+		name = hp_visit.0011.talk
+		trigger = {
+			scope:hp_visit_consort = { NOT = { has_variable = hp_visit_talked } }
+		}
+		scope:hp_visit_consort = {
+			hp_visit_talk_favor_effect = yes
+			add_opinion = {
+				target = root
+				modifier = hp_visit_talk_opinion
+			}
+			custom_tooltip = hp_visit_closes_tt
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = talked }
+			scope:hp_visit_consort = {
+				set_variable = hp_visit_talked
+				hp_visit_spend_effect = yes
+				hp_visit_drop_wish_effect = yes
+				if = {
+					limit = {
+						OR = {
+							has_variable = hp_visit_will_ask
+							hp_visit_may_ask_trigger = yes
+						}
+					}
+					random = {
+						chance = 50
+						modifier = {
+							add = 100
+							has_variable = hp_visit_will_ask
+						}
+						modifier = {
+							add = 20
+							OR = {
+								has_trait = ambitious
+								has_trait = greedy
+								has_trait = brave
+							}
+						}
+						modifier = {
+							add = -20
+							OR = {
+								has_trait = shy
+								has_trait = content
+								has_trait = humble
+							}
+						}
+						hp_visit_find_wish_effect = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:hp_visit_consort = {
+						has_variable = hp_visit_wish
+						NOT = { has_variable = hp_visit_promise }
+					}
+				}
+				trigger_event = hp_visit.0013
+			}
+			else = { trigger_event = hp_visit.0011 }
+		}
+	}
+	option = {
+		name = hp_visit.0011.practice
+		trigger = {
+			scope:hp_visit_consort = {
+				has_variable = hp_art_step
+				has_variable = hp_art_progress
+				NOT = { has_variable = hp_visit_practiced }
+			}
+		}
+		scope:hp_visit_consort = {
+			if = {
+				limit = { var:hp_art_step < 3 }
+				hp_art_practice_gain_effect = { AMOUNT = 20 }
+			}
+			calyver_favor_minor_gain_effect = yes
+			custom_tooltip = hp_visit_closes_tt
+		}
+		add_stress = minor_stress_loss
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = practiced }
+			scope:hp_visit_consort = {
+				set_variable = hp_visit_practiced
+				hp_visit_spend_effect = yes
+			}
+			trigger_event = hp_visit.0011
+		}
+	}
+	option = {
+		name = hp_visit.0011.tidy
+		trigger = {
+			scope:hp_visit_consort = { hp_visit_is_neglected_trigger = yes }
+			gold >= hp_visit_order_cost
+		}
+		show_as_unavailable = {
+			scope:hp_visit_consort = { hp_visit_is_neglected_trigger = yes }
+		}
+		remove_short_term_gold = hp_visit_order_cost
+		scope:hp_visit_consort = {
+			custom_tooltip = hp_visit_tidied_tt
+			calyver_favor_minor_gain_effect = yes
+			hidden_effect = {
+				hp_neglect_clear_effect = yes
+				hp_visit_forget_modifier_effect = { NAME = hp_neglect_threadbare_modifier }
+				hp_visit_forget_modifier_effect = { NAME = hp_neglect_quarters_modifier }
+				hp_visit_forget_modifier_effect = { NAME = hp_neglect_underfed_modifier }
+				hp_visit_forget_modifier_effect = { NAME = hp_neglect_unattended_modifier }
+				hp_visit_forget_modifier_effect = { NAME = hp_neglect_malnourished_modifier }
+				hp_visit_forget_modifier_effect = { NAME = hp_neglect_forsaken_modifier }
+			}
+		}
+		if = {
+			limit = {
+				exists = var:hp_auth_keeper_char
+				NOT = { var:hp_auth_keeper_char = scope:hp_visit_consort }
+			}
+			var:hp_auth_keeper_char = {
+				add_opinion = {
+					target = root
+					modifier = hp_visit_shown_up_opinion
+				}
+			}
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = tidied }
+			trigger_event = hp_visit.0011
+		}
+	}
+	option = {
+		name = hp_visit.0011.gift
+		trigger = {
+			is_character_interaction_shown = {
+				recipient = scope:hp_visit_consort
+				interaction = hp_shower_with_gifts_interaction
+			}
+		}
+		custom_tooltip = hp_visit_gift_tt
+		hidden_effect = {
+			open_interaction_window = {
+				interaction = hp_shower_with_gifts_interaction
+				actor = root
+				recipient = scope:hp_visit_consort
+			}
+		}
+	}
+	option = {
+		name = hp_visit.0011.night
+		trigger = {
+			is_character_interaction_shown = {
+				recipient = scope:hp_visit_consort
+				interaction = summon_to_chambers_interaction
+			}
+			is_character_interaction_valid = {
+				recipient = scope:hp_visit_consort
+				interaction = summon_to_chambers_interaction
+			}
+		}
+		custom_tooltip = hp_visit_night_tt
+		hidden_effect = {
+			scope:hp_visit_consort = { hp_visit_spend_effect = yes }
+			run_interaction = {
+				interaction = summon_to_chambers_interaction
+				actor = root
+				recipient = scope:hp_visit_consort
+				execute_threshold = accept
+			}
+		}
+	}
+	option = {
+		name = hp_visit.0011.another
+		trigger_event = hp_visit.0010
+	}
+	option = {
+		name = hp_visit_back
+		trigger_event = hp_visit.0001
+	}
+}
+
+### What they ask for ###
+hp_visit.0013 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0013.t
+	desc = {
+		desc = hp_visit.0013.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_wish ?= flag:post }
+				}
+				desc = hp_visit.0013.post
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_wish ?= flag:match }
+				}
+				desc = hp_visit.0013.match
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_wish ?= flag:land }
+				}
+				desc = hp_visit.0013.land
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_wish ?= flag:relative }
+				}
+				desc = hp_visit.0013.relative
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_wish ?= flag:prisoner }
+				}
+				desc = hp_visit.0013.prisoner
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_wish ?= flag:peace }
+				}
+				desc = hp_visit.0013.peace
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_wish ?= flag:room }
+				}
+				desc = hp_visit.0013.room
+			}
+			desc = hp_visit.0013.come
+		}
+	}
+	theme = family
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = scope:hp_visit_consort
+		animation = beg
+	}
+	lower_right_portrait = {
+		trigger = {
+			exists = scope:hp_visit_wish_target
+			scope:hp_visit_consort = { exists = var:hp_visit_wish_target }
+		}
+		character = scope:hp_visit_wish_target
+	}
+
+	immediate = {
+		scope:hp_visit_consort = {
+			set_variable = {
+				name = hp_visit_asked
+				years = 2
+			}
+			hp_visit_forget_one_effect = { NAME = hp_visit_will_ask }
+		}
+	}
+
+	option = { # At once
+		name = {
+			trigger = {
+				scope:hp_visit_consort = { var:hp_visit_wish ?= flag:relative }
+			}
+			text = hp_visit.0013.now_relative
+		}
+		name = {
+			trigger = {
+				scope:hp_visit_consort = { var:hp_visit_wish ?= flag:prisoner }
+			}
+			text = hp_visit.0013.now_prisoner
+		}
+		trigger = {
+			exists = scope:hp_visit_wish_target
+			scope:hp_visit_consort = {
+				OR = {
+					var:hp_visit_wish ?= flag:relative
+					var:hp_visit_wish ?= flag:prisoner
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:hp_visit_consort = { var:hp_visit_wish ?= flag:relative }
+			}
+			add_courtier = scope:hp_visit_wish_target
+		}
+		else = {
+			scope:hp_visit_wish_target = { release_from_prison = yes }
+		}
+		scope:hp_visit_consort = {
+			calyver_favor_big_gain_effect = yes
+			add_opinion = {
+				target = root
+				modifier = hp_visit_did_see_opinion
+			}
+		}
+		hidden_effect = {
+			scope:hp_visit_consort = { hp_visit_drop_wish_effect = yes }
+			hp_visit_note_effect = { WHAT = done_now }
+			trigger_event = hp_visit.0011
+		}
+	}
+	option = { # You give your word
+		name = hp_visit.0013.word
+		trigger = {
+			custom_tooltip = {
+				text = hp_visit_too_many_promises_tt
+				hp_visit_promises_open < hp_visit_promises_most
+			}
+		}
+		show_as_unavailable = { always = yes }
+		custom_tooltip = {
+			text = hp_visit_word_tt
+			scope:hp_visit_consort = { hp_visit_promise_effect = yes }
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = promised }
+			trigger_event = hp_visit.0011
+		}
+	}
+	option = { # You will see
+		name = hp_visit.0013.see
+		custom_tooltip = {
+			text = hp_visit_see_tt
+			scope:hp_visit_consort = {
+				hp_visit_promise_effect = yes
+				set_variable = hp_visit_promise_soft
+			}
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = maybe }
+			trigger_event = hp_visit.0011
+		}
+	}
+	option = {
+		name = hp_visit.0013.no
+		scope:hp_visit_consort = {
+			add_opinion = {
+				target = root
+				modifier = hp_visit_refused_opinion
+			}
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = refused }
+			trigger_event = hp_visit.0011
+		}
+	}
+}
+
+### At somebody's door ###
+hp_visit.0014 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0014.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:not_sorry }
+				desc = hp_visit.0014.not_sorry
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:not_now }
+				desc = hp_visit.0014.not_now
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:physician }
+				desc = hp_visit.0014.physician_went
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_state = 5 }
+				}
+				desc = hp_visit.0014.locked
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_state = 6 }
+				}
+				desc = hp_visit.0014.away
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_state = 3 }
+				}
+				desc = hp_visit.0014.ill
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = {
+						var:hp_visit_state = 4
+						has_variable = hp_visit_angry
+					}
+				}
+				desc = hp_visit.0014.angry
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_consort = { var:hp_visit_state = 4 }
+				}
+				desc = hp_visit.0014.hates
+			}
+			desc = hp_visit.0014.closed
+		}
+	}
+	theme = family
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		trigger = { exists = scope:hp_visit_doctor }
+		character = scope:hp_visit_doctor
+		animation = worry
+	}
+
+	immediate = {
+		hp_visit_inside_effect = yes
+		hp_visit_clear_scope_effect = { SCOPE = hp_visit_doctor }
+		hp_visit_clear_scope_effect = { SCOPE = hp_visit_friend }
+		scope:hp_visit_consort = {
+			set_variable = {
+				name = hp_visit_state
+				value = hp_visit_door_state
+			}
+			save_scope_value_as = {
+				name = hp_visit_sorry_chance
+				value = hp_visit_apology_chance
+			}
+			save_scope_value_as = {
+				name = hp_visit_let_in_chance
+				value = hp_visit_knock_chance
+			}
+			save_scope_as = hp_visit_shut_in
+		}
+		if = {
+			limit = {
+				scope:hp_visit_consort = {
+					var:hp_visit_state = 3
+					scope:harem_liege = {
+						any_court_position_holder = {
+							type = court_physician_court_position
+							is_imprisoned = no
+						}
+					}
+				}
+			}
+			random_court_position_holder = {
+				type = court_physician_court_position
+				limit = { is_imprisoned = no }
+				save_scope_as = hp_visit_doctor
+			}
+		}
+		random_consort = {
+			limit = {
+				hp_visit_is_about_trigger = yes
+				this != scope:hp_visit_shut_in
+				OR = {
+					has_relation_friend = scope:hp_visit_shut_in
+					has_relation_best_friend = scope:hp_visit_shut_in
+				}
+				hp_visit_is_angry_trigger = no
+			}
+			save_scope_as = hp_visit_friend
+		}
+	}
+
+	# Open after all: the physician was quick
+	option = {
+		name = hp_visit.0014.enter
+		trigger = {
+			scope:hp_visit_consort = { var:hp_visit_state <= 1 }
+		}
+		hidden_effect = {
+			hp_visit_note_done_effect = yes
+			trigger_event = hp_visit.0011
+		}
+	}
+	# Locked by you
+	option = {
+		name = hp_visit.0014.unlock
+		trigger = {
+			scope:hp_visit_consort = { var:hp_visit_state = 5 }
+		}
+		scope:hp_visit_consort = {
+			custom_tooltip = hp_visit_unlocked_tt
+			add_opinion = {
+				target = root
+				modifier = hp_visit_let_out_opinion
+			}
+			hidden_effect = {
+				hp_visit_unlock_effect = yes
+				hp_visit_let_in_effect = yes
+			}
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = unlocked }
+			trigger_event = hp_visit.0011
+		}
+	}
+	# Ill
+	option = {
+		name = hp_visit.0014.go_in
+		trigger = {
+			scope:hp_visit_consort = { var:hp_visit_state = 3 }
+		}
+		scope:hp_visit_consort = {
+			calyver_favor_big_gain_effect = yes
+			add_opinion = {
+				target = root
+				modifier = hp_visit_bedside_opinion
+			}
+			hidden_effect = { hp_visit_let_in_effect = yes }
+		}
+		custom_tooltip = hp_visit_may_fall_ill_tt
+		hidden_effect = {
+			random = {
+				chance = 15
+				contract_disease_effect = {
+					DISEASE = ill
+					TREATMENT_EVENT = yes
+				}
+			}
+			hp_visit_note_effect = { WHAT = bedside }
+			trigger_event = hp_visit.0011
+		}
+	}
+	option = {
+		name = hp_visit.0014.physician
+		trigger = {
+			scope:hp_visit_consort = {
+				var:hp_visit_state = 3
+				NOT = { has_variable = hp_visit_knocked }
+			}
+			gold >= hp_visit_physician_cost
+		}
+		show_as_unavailable = {
+			scope:hp_visit_consort = {
+				var:hp_visit_state = 3
+				NOT = { has_variable = hp_visit_knocked }
+			}
+		}
+		remove_short_term_gold = hp_visit_physician_cost
+		scope:hp_visit_consort = {
+			calyver_favor_minor_gain_effect = yes
+			add_opinion = {
+				target = root
+				modifier = hp_visit_physician_opinion
+			}
+			custom_tooltip = hp_visit_physician_tt
+			hidden_effect = {
+				set_variable = {
+					name = hp_visit_knocked
+					months = 3
+				}
+				random = {
+					chance = 50
+					if = {
+						limit = { has_trait = ill }
+						remove_trait = ill
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = physician }
+			trigger_event = hp_visit.0014
+		}
+	}
+	# Doesn't open
+	option = {
+		name = hp_visit.0014.apologize
+		trigger = {
+			scope:hp_visit_consort = { var:hp_visit_state = 4 }
+			custom_tooltip = {
+				text = hp_visit_knocked_tt
+				scope:hp_visit_consort = { NOT = { has_variable = hp_visit_knocked } }
+			}
+		}
+		show_as_unavailable = {
+			scope:hp_visit_consort = { var:hp_visit_state = 4 }
+		}
+		custom_tooltip = hp_visit_sorry_tt
+		hidden_effect = {
+			scope:hp_visit_consort = {
+				set_variable = {
+					name = hp_visit_knocked
+					months = 3
+				}
+			}
+			hp_visit_note_effect = { WHAT = not_sorry }
+			random = {
+				chance = scope:hp_visit_sorry_chance
+				scope:hp_visit_consort = {
+					hp_visit_forget_one_effect = { NAME = hp_visit_angry }
+					hp_visit_let_in_effect = yes
+				}
+				hp_visit_note_effect = { WHAT = sorry }
+			}
+			if = {
+				limit = { var:hp_visit_last ?= flag:sorry }
+				trigger_event = hp_visit.0011
+			}
+			else = { trigger_event = hp_visit.0014 }
+		}
+	}
+	option = {
+		name = hp_visit.0014.amends
+		trigger = {
+			scope:hp_visit_consort = { var:hp_visit_state = 4 }
+			gold >= hp_visit_amends_cost
+		}
+		show_as_unavailable = {
+			scope:hp_visit_consort = { var:hp_visit_state = 4 }
+		}
+		remove_short_term_gold = hp_visit_amends_cost
+		scope:hp_visit_consort = {
+			custom_tooltip = hp_visit_opens_tt
+			hidden_effect = {
+				hp_visit_forget_one_effect = { NAME = hp_visit_angry }
+				hp_visit_let_in_effect = yes
+			}
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = amends }
+			trigger_event = hp_visit.0011
+		}
+	}
+	option = {
+		name = hp_visit.0014.friend
+		trigger = {
+			scope:hp_visit_consort = { var:hp_visit_state = 4 }
+			exists = scope:hp_visit_friend
+		}
+		scope:hp_visit_consort = {
+			custom_tooltip = hp_visit_opens_tt
+			hidden_effect = {
+				hp_visit_forget_one_effect = { NAME = hp_visit_angry }
+				hp_visit_let_in_effect = yes
+			}
+		}
+		scope:hp_visit_friend = {
+			custom_tooltip = hp_visit_friend_asks_tt
+			hidden_effect = {
+				# They have earned a favor in return
+				hp_visit_forget_one_effect = { NAME = hp_visit_asked }
+				set_variable = {
+					name = hp_visit_will_ask
+					years = 2
+				}
+			}
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = friend }
+			trigger_event = hp_visit.0011
+		}
+	}
+	option = {
+		name = hp_visit.0014.force
+		trigger = {
+			scope:hp_visit_consort = { var:hp_visit_state = 4 }
+		}
+		add_dread = miniscule_dread_gain
+		scope:hp_visit_consort = {
+			custom_tooltip = hp_visit_opens_tt
+			add_opinion = {
+				target = root
+				modifier = hp_visit_forced_opinion
+			}
+			hidden_effect = { hp_visit_let_in_effect = yes }
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = forced }
+			trigger_event = hp_visit.0011
+		}
+	}
+	# Closed for a while
+	option = {
+		name = hp_visit.0014.knock
+		trigger = {
+			scope:hp_visit_consort = { var:hp_visit_state = 2 }
+			custom_tooltip = {
+				text = hp_visit_knocked_tt
+				scope:hp_visit_consort = { NOT = { has_variable = hp_visit_knocked } }
+			}
+		}
+		show_as_unavailable = {
+			scope:hp_visit_consort = { var:hp_visit_state = 2 }
+		}
+		custom_tooltip = hp_visit_knock_tt
+		hidden_effect = {
+			scope:hp_visit_consort = {
+				set_variable = {
+					name = hp_visit_knocked
+					months = 3
+				}
+			}
+			hp_visit_note_effect = { WHAT = not_now }
+			random = {
+				chance = scope:hp_visit_let_in_chance
+				scope:hp_visit_consort = {
+					hp_visit_let_in_effect = yes
+				}
+				hp_visit_note_effect = { WHAT = let_in }
+			}
+			if = {
+				limit = { var:hp_visit_last ?= flag:let_in }
+				trigger_event = hp_visit.0011
+			}
+			else = { trigger_event = hp_visit.0014 }
+		}
+	}
+	option = {
+		name = hp_visit.0014.gift
+		trigger = {
+			scope:hp_visit_consort = {
+				OR = {
+					var:hp_visit_state = 2
+					var:hp_visit_state = 3
+				}
+			}
+			is_character_interaction_shown = {
+				recipient = scope:hp_visit_consort
+				interaction = hp_shower_with_gifts_interaction
+			}
+		}
+		custom_tooltip = hp_visit_gift_tt
+		hidden_effect = {
+			open_interaction_window = {
+				interaction = hp_shower_with_gifts_interaction
+				actor = root
+				recipient = scope:hp_visit_consort
+			}
+		}
+	}
+	option = {
+		name = hp_visit.0014.night
+		trigger = {
+			scope:hp_visit_consort = { var:hp_visit_state = 2 }
+			is_character_interaction_shown = {
+				recipient = scope:hp_visit_consort
+				interaction = summon_to_chambers_interaction
+			}
+			is_character_interaction_valid = {
+				recipient = scope:hp_visit_consort
+				interaction = summon_to_chambers_interaction
+			}
+		}
+		custom_tooltip = hp_visit_night_tt
+		hidden_effect = {
+			run_interaction = {
+				interaction = summon_to_chambers_interaction
+				actor = root
+				recipient = scope:hp_visit_consort
+				execute_threshold = accept
+			}
+		}
+	}
+	option = {
+		name = hp_visit.0014.another
+		trigger_event = hp_visit.0010
+	}
+	option = {
+		name = hp_visit_back
+		trigger_event = hp_visit.0001
+	}
+}
+
+### The common hall ###
+hp_visit.0020 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0020.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:sat }
+				desc = hp_visit.0020.sat
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:peace }
+				desc = hp_visit.0020.peace
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:no_peace }
+				desc = hp_visit.0020.no_peace
+			}
+			triggered_desc = {
+				trigger = {
+					var:hp_visit_last ?= flag:praised
+					exists = scope:hp_visit_jealous
+				}
+				desc = hp_visit.0020.praised_jealous
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:praised }
+				desc = hp_visit.0020.praised
+			}
+			triggered_desc = {
+				trigger = { has_variable = hp_visit_lit_hall }
+				desc = hp_visit.0020.lit
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_visit_h3 }
+				desc = hp_visit.0020.three
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_visit_h2 }
+				desc = hp_visit.0020.two
+			}
+			desc = hp_visit.0020.empty
+		}
+		triggered_desc = {
+			trigger = {
+				exists = scope:hp_visit_r1
+				NOT = { has_variable = hp_visit_last }
+			}
+			desc = hp_visit.0020.rivals
+		}
+		triggered_desc = {
+			trigger = { has_variable = hp_visit_last }
+			desc = hp_visit.0020.closes
+		}
+	}
+	theme = family
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		trigger = { exists = scope:hp_visit_h2 }
+		character = scope:hp_visit_h2
+		animation = personality_content
+	}
+	center_portrait = {
+		trigger = { exists = scope:hp_visit_h1 }
+		character = scope:hp_visit_h1
+		animation = happiness
+	}
+	right_portrait = {
+		trigger = { exists = scope:hp_visit_h3 }
+		character = scope:hp_visit_h3
+		animation = personality_honorable
+	}
+
+	immediate = {
+		hp_visit_inside_effect = yes
+		# Who is there: the two who can't stand each other, and somebody else
+		if = {
+			limit = { NOT = { has_variable = hp_visit_last } }
+			hp_visit_clear_scope_effect = { SCOPE = hp_visit_h1 }
+			hp_visit_clear_scope_effect = { SCOPE = hp_visit_h2 }
+			hp_visit_clear_scope_effect = { SCOPE = hp_visit_h3 }
+			hp_visit_clear_scope_effect = { SCOPE = hp_visit_r1 }
+			hp_visit_clear_scope_effect = { SCOPE = hp_visit_r2 }
+			random_consort = {
+				limit = {
+					hp_visit_is_about_trigger = yes
+					save_temporary_scope_as = hp_visit_one
+					scope:harem_liege = {
+						any_consort = {
+							hp_visit_is_about_trigger = yes
+							has_relation_rival = scope:hp_visit_one
+						}
+					}
+				}
+				save_scope_as = hp_visit_r1
+				save_scope_as = hp_visit_h2
+			}
+			if = {
+				limit = { exists = scope:hp_visit_r1 }
+				random_consort = {
+					limit = {
+						hp_visit_is_about_trigger = yes
+						has_relation_rival = scope:hp_visit_r1
+					}
+					save_scope_as = hp_visit_r2
+					save_scope_as = hp_visit_h3
+				}
+				scope:hp_visit_r1 = {
+					save_scope_value_as = {
+						name = hp_visit_chance
+						value = hp_visit_peace_chance
+					}
+				}
+			}
+			random_consort = {
+				limit = {
+					hp_visit_is_about_trigger = yes
+					trigger_if = {
+						limit = { exists = scope:hp_visit_h2 }
+						this != scope:hp_visit_h2
+					}
+					trigger_if = {
+						limit = { exists = scope:hp_visit_h3 }
+						this != scope:hp_visit_h3
+					}
+				}
+				save_scope_as = hp_visit_h1
+			}
+			if = {
+				limit = {
+					exists = scope:hp_visit_h1
+					NOT = { exists = scope:hp_visit_h2 }
+				}
+				random_consort = {
+					limit = {
+						hp_visit_is_about_trigger = yes
+						this != scope:hp_visit_h1
+					}
+					save_scope_as = hp_visit_h2
+				}
+				if = {
+					limit = { exists = scope:hp_visit_h2 }
+					random_consort = {
+						limit = {
+							hp_visit_is_about_trigger = yes
+							this != scope:hp_visit_h1
+							this != scope:hp_visit_h2
+						}
+						save_scope_as = hp_visit_h3
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = hp_visit_see_what
+		trigger = { has_variable = hp_visit_lit_hall }
+		hidden_effect = { hp_visit_open_hall_effect = yes }
+	}
+	option = {
+		name = hp_visit.0020.sit
+		trigger = {
+			NOT = { has_variable = hp_visit_hall_closed }
+			exists = scope:hp_visit_h1
+		}
+		custom_tooltip = hp_visit_sit_tt
+		add_stress = minor_stress_loss
+		hidden_effect = {
+			every_consort = {
+				limit = { hp_visit_is_about_trigger = yes }
+				calyver_favor_micro_gain_effect = yes
+			}
+			hp_visit_hall_close_effect = yes
+			hp_visit_note_effect = { WHAT = sat }
+			trigger_event = hp_visit.0020
+		}
+	}
+	option = {
+		name = hp_visit.0020.make_peace
+		trigger = {
+			NOT = { has_variable = hp_visit_hall_closed }
+			exists = scope:hp_visit_r1
+			exists = scope:hp_visit_r2
+		}
+		custom_tooltip = hp_visit_peace_tt
+		hidden_effect = {
+			hp_visit_hall_close_effect = yes
+			hp_visit_note_effect = { WHAT = no_peace }
+			random = {
+				chance = scope:hp_visit_chance
+				scope:hp_visit_r1 = {
+					remove_relation_rival = scope:hp_visit_r2
+					calyver_favor_minor_gain_effect = yes
+				}
+				scope:hp_visit_r2 = { calyver_favor_minor_gain_effect = yes }
+				hp_visit_note_effect = { WHAT = peace }
+			}
+			trigger_event = hp_visit.0020
+		}
+	}
+	option = {
+		name = hp_visit.0020.praise
+		trigger = {
+			NOT = { has_variable = hp_visit_hall_closed }
+			exists = scope:hp_visit_h1
+		}
+		custom_tooltip = hp_visit_praise_tt
+		hidden_effect = {
+			hp_visit_choose_effect = { MODE = praise }
+		}
+	}
+	option = { # Requesting a Performance
+		name = hp_visit.0020.performance
+		trigger = {
+			NOT = { has_variable = hp_visit_hall_closed }
+			hp_visit_can_0024_trigger = yes
+		}
+		hidden_effect = {
+			hp_visit_hall_close_effect = yes
+			trigger_event = harem_politics.0024
+		}
+	}
+	option = {
+		name = hp_visit_back
+		trigger_event = hp_visit.0001
+	}
+}
+
+### The children's rooms ###
+hp_visit.0030 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0030.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = hp_visit_lit_kids }
+				desc = hp_visit.0030.lit
+			}
+			desc = hp_visit.0030.desc
+		}
+		triggered_desc = {
+			trigger = { hp_visit_has_children_trigger = yes }
+			desc = hp_visit.0030.choose
+		}
+	}
+	theme = family
+	override_background = { reference = bp2_nursery }
+	widget = {
+		gui = "event_window_widget_hp_visit_gallery"
+		container = "foreground_shader_vfx_container"
+	}
+
+	immediate = {
+		hp_visit_inside_effect = yes
+		hp_visit_note_done_effect = yes
+		hp_visit_fill_children_effect = yes
+	}
+
+	option = {
+		name = hp_visit_see_what
+		trigger = { has_variable = hp_visit_lit_kids }
+		hidden_effect = { hp_visit_open_kids_effect = yes }
+	}
+	option = {
+		name = hp_visit.0030.eldest
+		trigger = { hp_visit_has_children_trigger = yes }
+		reason = hp_visit_pick
+		hidden_effect = {
+			hp_visit_take_pick_effect = { SCOPE = hp_visit_child }
+			if = {
+				limit = { exists = scope:hp_visit_child }
+				trigger_event = hp_visit.0031
+			}
+			else = { trigger_event = hp_visit.0001 }
+		}
+	}
+	option = {
+		name = hp_visit_back
+		trigger_event = hp_visit.0001
+	}
+}
+
+### With one of the children ###
+hp_visit.0031 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0031.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:learned }
+				desc = hp_visit.0031.learned
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:played }
+				desc = hp_visit.0031.played
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:nurses }
+				desc = hp_visit.0031.nurses_told
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_child = { has_variable = hp_visit_seen }
+				}
+				desc = hp_visit.0031.again
+			}
+			triggered_desc = {
+				trigger = { scope:hp_visit_child.age <= 3 }
+				desc = hp_visit.0031.baby
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_child = {
+						has_variable = hp_care_level
+						var:hp_care_level <= hp_care_level_hardship
+					}
+				}
+				desc = hp_visit.0031.neglected
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hp_visit_child = {
+						has_variable = hp_care_level
+						var:hp_care_level >= hp_care_level_overpampered
+					}
+				}
+				desc = hp_visit.0031.spoiled
+			}
+			triggered_desc = {
+				trigger = { scope:hp_visit_child.age <= 9 }
+				desc = hp_visit.0031.small
+			}
+			desc = hp_visit.0031.older
+		}
+	}
+	theme = family
+	override_background = { reference = bp2_nursery }
+	left_portrait = {
+		character = scope:hp_visit_child
+		triggered_animation = {
+			trigger = {
+				OR = {
+					var:hp_visit_last ?= flag:learned
+					var:hp_visit_last ?= flag:played
+				}
+			}
+			animation = happiness
+		}
+		animation = personality_content
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:hp_visit_mother }
+		character = scope:hp_visit_mother
+	}
+
+	immediate = {
+		hp_visit_clear_scope_effect = { SCOPE = hp_visit_mother }
+		scope:hp_visit_child = {
+			random_parent = {
+				limit = { hp_visit_member_trigger = yes }
+				save_scope_as = hp_visit_mother
+			}
+		}
+	}
+
+	option = {
+		name = {
+			trigger = { scope:hp_visit_child.age <= 5 }
+			text = hp_visit.0031.play
+		}
+		name = {
+			trigger = { scope:hp_visit_child.age > 5 }
+			text = hp_visit.0031.read
+		}
+		trigger = {
+			custom_tooltip = {
+				text = hp_visit_child_seen_tt
+				scope:hp_visit_child = { NOT = { has_variable = hp_visit_seen } }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		scope:hp_visit_child = {
+			add_opinion = {
+				target = root
+				modifier = hp_visit_child_opinion
+			}
+			if = {
+				limit = { age > 5 }
+				custom_tooltip = hp_visit_may_learn_tt
+			}
+		}
+		if = {
+			limit = { exists = scope:hp_visit_mother }
+			scope:hp_visit_mother = { calyver_favor_minor_gain_effect = yes }
+		}
+		add_stress = minor_stress_loss
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = played }
+			scope:hp_visit_child = {
+				set_variable = {
+					name = hp_visit_seen
+					months = 6
+				}
+			}
+			if = {
+				limit = { scope:hp_visit_child.age > 5 }
+				random = {
+					chance = 25
+					scope:hp_visit_child = {
+						random_list = {
+							1 = { add_diplomacy_skill = 1 }
+							1 = { add_martial_skill = 1 }
+							1 = { add_stewardship_skill = 1 }
+							1 = { add_intrigue_skill = 1 }
+							1 = { add_learning_skill = 1 }
+						}
+					}
+					hp_visit_note_effect = { WHAT = learned }
+				}
+			}
+			trigger_event = hp_visit.0031
+		}
+	}
+	option = {
+		name = hp_visit.0031.nurses
+		trigger = {
+			scope:hp_visit_child = {
+				has_variable = hp_care_level
+				NOT = { var:hp_care_level = hp_care_level_ordinary }
+				NOT = { has_variable = hp_visit_nursed }
+			}
+		}
+		scope:hp_visit_child = { custom_tooltip = hp_visit_nurses_tt }
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = nurses }
+			scope:hp_visit_child = {
+				set_variable = {
+					name = hp_visit_nursed
+					months = 14
+				}
+			}
+			trigger_event = hp_visit.0031
+		}
+	}
+	option = {
+		name = hp_visit.0031.another
+		trigger_event = hp_visit.0030
+	}
+	option = {
+		name = hp_visit_back
+		trigger_event = hp_visit.0001
+	}
+}
+
+### The garden: you don't choose whom you meet ###
+hp_visit.0040 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0040.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:walked }
+				desc = hp_visit.0040.walked
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:alone }
+				desc = hp_visit.0040.walked_alone
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:listened }
+				desc = hp_visit.0040.listened
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:coughed }
+				desc = hp_visit.0040.coughed
+			}
+			triggered_desc = {
+				trigger = { has_variable = hp_visit_lit_garden }
+				desc = hp_visit.0040.lit
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_visit_met }
+				desc = {
+					random_valid = {
+						desc = hp_visit.0040.meet_1
+						desc = hp_visit.0040.meet_2
+						desc = hp_visit.0040.meet_3
+					}
+				}
+			}
+			desc = hp_visit.0040.maids
+		}
+		triggered_desc = {
+			trigger = { has_variable = hp_visit_last }
+			desc = hp_visit.0040.closes
+		}
+	}
+	theme = family
+	override_background = { reference = garden }
+	left_portrait = {
+		trigger = { exists = scope:hp_visit_met }
+		character = scope:hp_visit_met
+		animation = personality_content
+	}
+
+	immediate = {
+		hp_visit_inside_effect = yes
+		if = {
+			limit = { NOT = { has_variable = hp_visit_last } }
+			hp_visit_clear_scope_effect = { SCOPE = hp_visit_met }
+			random = {
+				chance = 65
+				random_consort = {
+					limit = { hp_visit_is_about_trigger = yes }
+					weight = {
+						base = 10
+						modifier = {
+							add = 10
+							hp_visit_lives_in_trigger = { ROOM = garden }
+						}
+					}
+					save_scope_as = hp_visit_met
+				}
+			}
+		}
+	}
+
+	option = {
+		name = hp_visit_see_what
+		trigger = {
+			has_variable = hp_visit_lit_garden
+			NOT = { has_variable = hp_visit_last }
+		}
+		hidden_effect = { hp_visit_open_garden_effect = yes }
+	}
+	option = {
+		name = hp_visit.0040.walk
+		trigger = {
+			exists = scope:hp_visit_met
+			NOT = { has_variable = hp_visit_last }
+			NOT = { has_variable = hp_visit_garden_closed }
+		}
+		scope:hp_visit_met = { calyver_favor_minor_gain_effect = yes }
+		add_stress = minor_stress_loss
+		hidden_effect = {
+			hp_visit_garden_close_effect = yes
+			hp_visit_note_effect = { WHAT = walked }
+			trigger_event = hp_visit.0040
+		}
+	}
+	option = {
+		name = hp_visit.0040.alone
+		trigger = {
+			exists = scope:hp_visit_met
+			NOT = { has_variable = hp_visit_last }
+			NOT = { has_variable = hp_visit_garden_closed }
+		}
+		add_stress = medium_stress_loss
+		hidden_effect = {
+			hp_visit_garden_close_effect = yes
+			hp_visit_note_effect = { WHAT = alone }
+			hp_visit_clear_scope_effect = { SCOPE = hp_visit_met }
+			trigger_event = hp_visit.0040
+		}
+	}
+	option = {
+		name = hp_visit.0040.listen
+		trigger = {
+			NOT = { exists = scope:hp_visit_met }
+			NOT = { has_variable = hp_visit_last }
+			NOT = { has_variable = hp_visit_garden_closed }
+		}
+		custom_tooltip = hp_visit_plots_tt
+		hidden_effect = {
+			hp_visit_garden_close_effect = yes
+			hp_visit_look_into_plots_effect = yes
+			hp_visit_note_effect = { WHAT = listened }
+			trigger_event = hp_visit.0040
+		}
+	}
+	option = {
+		name = hp_visit.0040.cough
+		trigger = {
+			NOT = { exists = scope:hp_visit_met }
+			NOT = { has_variable = hp_visit_last }
+			NOT = { has_variable = hp_visit_garden_closed }
+		}
+		add_dread = miniscule_dread_gain
+		hidden_effect = {
+			hp_visit_garden_close_effect = yes
+			hp_visit_note_effect = { WHAT = coughed }
+			trigger_event = hp_visit.0040
+		}
+	}
+	option = {
+		name = hp_visit_back
+		trigger_event = hp_visit.0001
+	}
+}
+
+### The officers' room ###
+hp_visit.0050 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0050.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:asked }
+				desc = {
+					desc = hp_visit.0050.asked
+					first_valid = {
+						triggered_desc = {
+							trigger = { exists = scope:hp_visit_l3 }
+							desc = hp_visit.0050.asked_three
+						}
+						triggered_desc = {
+							trigger = { exists = scope:hp_visit_l2 }
+							desc = hp_visit.0050.asked_two
+						}
+						triggered_desc = {
+							trigger = { exists = scope:hp_visit_l1 }
+							desc = hp_visit.0050.asked_one
+						}
+						desc = hp_visit.0050.asked_none
+					}
+					first_valid = {
+						triggered_desc = {
+							trigger = {
+								exists = scope:hp_visit_dark
+								exists = scope:hp_visit_other
+							}
+							desc = hp_visit.0050.asked_dark
+						}
+						triggered_desc = {
+							trigger = { exists = scope:hp_visit_dark }
+							desc = hp_visit.0050.asked_dark_alone
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:accounts }
+				desc = hp_visit.0050.accounts_done
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:plots }
+				desc = hp_visit.0050.plots_done
+			}
+			triggered_desc = {
+				trigger = { has_variable = hp_visit_lit_office }
+				desc = hp_visit.0050.lit
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:hp_visit_head
+					exists = scope:hp_visit_keeper
+				}
+				desc = hp_visit.0050.both
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_visit_keeper }
+				desc = hp_visit.0050.keeper
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_visit_head }
+				desc = hp_visit.0050.head
+			}
+			desc = hp_visit.0050.nobody
+		}
+	}
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		trigger = { exists = scope:hp_visit_head }
+		character = scope:hp_visit_head
+		animation = personality_honorable
+	}
+	right_portrait = {
+		trigger = { exists = scope:hp_visit_keeper }
+		character = scope:hp_visit_keeper
+		animation = personality_rational
+	}
+
+	immediate = {
+		hp_visit_inside_effect = yes
+		hp_visit_officers_effect = yes
+	}
+
+	option = {
+		name = hp_visit_see_what
+		trigger = { has_variable = hp_visit_lit_office }
+		hidden_effect = { hp_visit_open_office_effect = yes }
+	}
+	option = {
+		name = hp_visit.0050.ask
+		trigger = {
+			NOT = { var:hp_visit_last ?= flag:asked }
+			OR = {
+				exists = scope:hp_visit_head
+				exists = scope:hp_visit_keeper
+			}
+		}
+		hidden_effect = {
+			hp_visit_note_effect = { WHAT = asked }
+			trigger_event = hp_visit.0050
+		}
+	}
+	option = {
+		name = hp_visit.0050.go_1
+		trigger = {
+			var:hp_visit_last ?= flag:asked
+			exists = scope:hp_visit_l1
+		}
+		hidden_effect = {
+			scope:hp_visit_l1 = { save_scope_as = hp_visit_consort }
+			hp_visit_go_to_door_effect = yes
+		}
+	}
+	option = {
+		name = hp_visit.0050.go_dark
+		trigger = {
+			var:hp_visit_last ?= flag:asked
+			exists = scope:hp_visit_dark
+		}
+		hidden_effect = {
+			scope:hp_visit_dark = { save_scope_as = hp_visit_consort }
+			hp_visit_go_to_door_effect = yes
+		}
+	}
+	option = {
+		name = hp_visit.0050.accounts
+		trigger = {
+			exists = scope:hp_visit_keeper
+			custom_tooltip = {
+				text = hp_visit_accounts_closed_tt
+				NOT = { has_variable = hp_visit_accounts_closed }
+			}
+		}
+		show_as_unavailable = { exists = scope:hp_visit_keeper }
+		add_gold = hp_visit_accounts_value
+		scope:hp_visit_keeper = {
+			add_opinion = {
+				target = root
+				modifier = hp_visit_accounts_opinion
+			}
+		}
+		hidden_effect = {
+			set_variable = {
+				name = hp_visit_accounts_closed
+				months = 12
+			}
+			hp_visit_note_effect = { WHAT = accounts }
+			trigger_event = hp_visit.0050
+		}
+	}
+	option = {
+		name = hp_visit.0050.plots
+		trigger = {
+			exists = scope:hp_visit_keeper
+			custom_tooltip = {
+				text = hp_visit_plots_closed_tt
+				NOT = { has_variable = hp_visit_plots_closed }
+			}
+		}
+		show_as_unavailable = { exists = scope:hp_visit_keeper }
+		custom_tooltip = hp_visit_plots_tt
+		hidden_effect = {
+			set_variable = {
+				name = hp_visit_plots_closed
+				months = 12
+			}
+			hp_visit_look_into_plots_effect = yes
+			hp_visit_note_effect = { WHAT = plots }
+			trigger_event = hp_visit.0050
+		}
+	}
+	option = {
+		name = hp_visit.0050.keys
+		hidden_effect = {
+			hp_visit_note_done_effect = yes
+			trigger_event = hp_visit.0060
+		}
+	}
+	option = {
+		name = hp_visit_back
+		trigger_event = hp_visit.0001
+	}
+}
+
+### The keys: who lives where, who is locked in ###
+hp_visit.0060 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0060.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:moved }
+				desc = hp_visit.0060.moved
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:locked }
+				desc = hp_visit.0060.locked
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:let_out }
+				desc = hp_visit.0060.let_out
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:barred }
+				desc = hp_visit.0060.barred
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_last ?= flag:unbarred }
+				desc = hp_visit.0060.unbarred
+			}
+			desc = hp_visit.0060.desc
+		}
+	}
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		trigger = {
+			has_variable = hp_visit_last
+			exists = scope:hp_visit_chosen
+		}
+		character = scope:hp_visit_chosen
+		triggered_animation = {
+			trigger = {
+				OR = {
+					var:hp_visit_last ?= flag:locked
+					var:hp_visit_last ?= flag:barred
+				}
+			}
+			animation = anger
+		}
+		animation = happiness
+	}
+
+	option = {
+		name = {
+			trigger = { NOT = { exists = var:hp_visit_room_next } }
+			text = hp_visit.0060.next_empty
+		}
+		name = {
+			trigger = { exists = var:hp_visit_room_next }
+			text = hp_visit.0060.next
+		}
+		custom_tooltip = hp_visit_room_next_tt
+		hidden_effect = { hp_visit_choose_effect = { MODE = next } }
+	}
+	option = {
+		name = {
+			trigger = { NOT = { exists = var:hp_visit_room_kids } }
+			text = hp_visit.0060.kids_empty
+		}
+		name = {
+			trigger = { exists = var:hp_visit_room_kids }
+			text = hp_visit.0060.kids
+		}
+		trigger = {
+			custom_tooltip = {
+				text = hp_visit_needs_splendor_2_tt
+				hp_splendor_level >= 2
+			}
+		}
+		show_as_unavailable = { always = yes }
+		custom_tooltip = hp_visit_room_kids_tt
+		hidden_effect = { hp_visit_choose_effect = { MODE = kids } }
+	}
+	option = {
+		name = {
+			trigger = { NOT = { exists = var:hp_visit_room_garden } }
+			text = hp_visit.0060.garden_empty
+		}
+		name = {
+			trigger = { exists = var:hp_visit_room_garden }
+			text = hp_visit.0060.garden
+		}
+		trigger = {
+			custom_tooltip = {
+				text = hp_visit_needs_splendor_3_tt
+				hp_splendor_level >= 3
+			}
+		}
+		show_as_unavailable = { always = yes }
+		custom_tooltip = hp_visit_room_garden_tt
+		hidden_effect = { hp_visit_choose_effect = { MODE = garden } }
+	}
+	option = {
+		name = {
+			trigger = { NOT = { exists = var:hp_visit_room_art } }
+			text = hp_visit.0060.art_empty
+		}
+		name = {
+			trigger = { exists = var:hp_visit_room_art }
+			text = hp_visit.0060.art
+		}
+		trigger = {
+			custom_tooltip = {
+				text = hp_visit_needs_splendor_4_tt
+				hp_splendor_level >= 4
+			}
+		}
+		show_as_unavailable = { always = yes }
+		custom_tooltip = hp_visit_room_art_tt
+		hidden_effect = { hp_visit_choose_effect = { MODE = art } }
+	}
+	option = {
+		name = hp_visit.0060.lock
+		custom_tooltip = hp_visit_lock_tt
+		hidden_effect = { hp_visit_choose_effect = { MODE = lock } }
+	}
+	option = {
+		name = hp_visit.0060.bar
+		custom_tooltip = hp_visit_bar_tt
+		hidden_effect = { hp_visit_choose_effect = { MODE = bar } }
+	}
+	option = {
+		name = hp_visit.0060.back
+		hidden_effect = {
+			hp_visit_note_done_effect = yes
+			trigger_event = hp_visit.0050
+		}
+	}
+}
+
+### Choosing somebody: whom to praise, who moves in, whom to lock in ###
+hp_visit.0061 = {
+	type = character_event
+	window = visit_settlement_window
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:praise }
+				desc = hp_visit.0061.t_praise
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:next }
+				desc = hp_visit.0061.t_next
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:kids }
+				desc = hp_visit.0061.t_kids
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:garden }
+				desc = hp_visit.0061.t_garden
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:art }
+				desc = hp_visit.0061.t_art
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:lock }
+				desc = hp_visit.0061.t_lock
+			}
+			desc = hp_visit.0061.t_bar
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:praise }
+				desc = hp_visit.0061.praise
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:next }
+				desc = hp_visit.0061.next
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:kids }
+				desc = hp_visit.0061.kids
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:garden }
+				desc = hp_visit.0061.garden
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:art }
+				desc = hp_visit.0061.art
+			}
+			triggered_desc = {
+				trigger = { var:hp_visit_mode ?= flag:lock }
+				desc = hp_visit.0061.lock
+			}
+			desc = hp_visit.0061.bar
+		}
+	}
+	theme = family
+	override_background = {
+		trigger = { var:hp_visit_mode ?= flag:praise }
+		reference = relaxing_room
+	}
+	override_background = { reference = study }
+	widget = {
+		gui = "event_window_widget_hp_visit_gallery"
+		container = "foreground_shader_vfx_container"
+	}
+
+	immediate = { hp_visit_fill_list_effect = yes }
+
+	option = { # Only a click in the gallery does anything
+		name = hp_visit.0061.choose
+		trigger = { always = yes }
+		reason = hp_visit_pick
+		custom_tooltip = hp_visit_choose_tt
+		hidden_effect = {
+			if = {
+				limit = { exists = var:hp_visit_pick }
+				hp_visit_take_pick_effect = { SCOPE = hp_visit_chosen }
+				hp_visit_chosen_effect = yes
+			}
+			else = { trigger_event = hp_visit.0061 }
+		}
+	}
+	option = {
+		name = hp_visit.0010.others
+		trigger = { var:hp_visit_count > 20 }
+		hidden_effect = {
+			if = {
+				limit = { has_variable = hp_visit_page }
+				remove_variable = hp_visit_page
+			}
+			else = { set_variable = hp_visit_page }
+			trigger_event = hp_visit.0061
+		}
+	}
+	option = {
+		name = hp_visit.0061.nobody
+		hidden_effect = {
+			hp_visit_note_done_effect = yes
+			if = {
+				limit = { var:hp_visit_mode ?= flag:praise }
+				trigger_event = hp_visit.0020
+			}
+			else = { trigger_event = hp_visit.0060 }
+		}
+	}
+}
+
+### Too late: what waited behind a door can't happen any more ###
+hp_visit.0070 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_visit.0070.t
+	desc = hp_visit.0070.desc
+	theme = family
+	override_background = { reference = corridor_day }
+
+	option = {
+		name = hp_visit_back
+		trigger_event = hp_visit.0001
+	}
+}
+
+### An old plot is looked into. Root = a consort, as hp_plot_yearly_discovery_effect asks; scope:harem_liege ###
+hp_visit.0090 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		exists = scope:harem_liege
+		is_consort_of = scope:harem_liege
+	}
+
+	immediate = { hp_plot_yearly_discovery_effect = yes }
+}
+
+### Hidden: the ruler as root for the interactions (hp_visit_interactions.txt) ###
+hp_visit.0091 = {
+	type = character_event
+	hidden = yes
+
+	immediate = { hp_visit_enter_room_effect = yes }
+}
+hp_visit.0092 = {
+	type = character_event
+	hidden = yes
+
+	immediate = { hp_debug_visit_light_effect = yes }
+}
+hp_visit.0093 = {
+	type = character_event
+	hidden = yes
+
+	immediate = { hp_debug_visit_open_effect = yes }
+}
+hp_visit.0094 = {
+	type = character_event
+	hidden = yes
+
+	immediate = { hp_debug_visit_year_effect = yes }
+}
+hp_visit.0095 = {
+	type = character_event
+	hidden = yes
+
+	immediate = { hp_debug_visit_wish_effect = yes }
+}
+hp_visit.0096 = {
+	type = character_event
+	hidden = yes
+
+	immediate = { hp_debug_visit_ill_effect = yes }
+}
+hp_visit.0097 = {
+	type = character_event
+	hidden = yes
+
+	immediate = { hp_debug_visit_keep_effect = yes }
+}
+hp_visit.0098 = {
+	type = character_event
+	hidden = yes
+
+	immediate = { hp_debug_visit_break_effect = yes }
+}

@@ -38,6 +38,7 @@ hp_plot_can_plot_trigger = {
 	has_variable = favor
 	is_adult = yes
 	is_incapable = no
+	NOT = { has_variable = hp_visit_locked }
 	NOT = { has_variable = hp_plot_active }
 	NOT = { has_variable = hp_plot_cooldown }
 	hp_plot_schemer_trigger = yes
@@ -64,6 +65,10 @@ hp_plot_has_child_with_trigger = {
 hp_plot_child_target_trigger = {
 	hp_is_harem_child_trigger = { LIEGE = $LIEGE$ }
 	NOT = { is_child_of = $PLOTTER$ }
+	# The ruler keeps them away from the children (hp_visit.0060)
+	NOT = {
+		$PLOTTER$ = { has_variable = hp_visit_barred }
+	}
 }
 
 # Root = a consort of LIEGE. A rival PLOTTER might strike at: a mother, pregnant, high in favor, or her rival

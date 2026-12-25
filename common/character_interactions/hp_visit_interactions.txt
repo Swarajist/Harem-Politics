@@ -1,0 +1,131 @@
+﻿## Harem Politics: Visit the Harem (docs/harem-visit-spec.md) ##
+
+# Right-click a consort: straight to their door, without the courtyard
+hp_visit_interaction = {
+	category = interaction_category_friendly
+	icon = icon_family
+	desc = hp_visit_interaction_desc
+	interface_priority = 79
+	common_interaction = yes
+	auto_accept = yes
+	use_diplomatic_range = no
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			calyver_can_open_harem_window_trigger = yes
+		}
+		scope:recipient = {
+			is_consort_of = scope:actor
+			is_adult = yes
+			is_courtier_of = scope:actor
+			is_imprisoned = no
+		}
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_available = yes
+			custom_tooltip = {
+				text = hp_visit_you_are_ill_tt
+				NOT = { has_trait_with_flag = illness }
+			}
+			custom_tooltip = {
+				text = seclusion_bride_show
+				NOT = { has_character_modifier = isolating_modifier }
+			}
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = hp_visit_consort }
+		# There the ruler is root
+		scope:actor = { trigger_event = hp_visit.0091 }
+	}
+
+	ai_will_do = { base = 0 }
+}
+
+# Debug mode. Right-click yourself: a year of visits in an afternoon
+hp_debug_visit_interaction = {
+	category = interaction_debug_main
+	icon = icon_scheme_challenge_status
+	desc = hp_debug_visit_interaction_desc
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	common_interaction = yes
+	auto_accept = yes
+
+	is_shown = {
+		debug_only = yes
+		scope:actor = {
+			is_ai = no
+			this = scope:recipient
+			calyver_can_open_harem_window_trigger = yes
+		}
+	}
+
+	send_option = {
+		flag = hp_light
+		localization = hp_debug_visit_light
+		starts_enabled = { always = yes }
+	}
+	send_option = {
+		flag = hp_open
+		localization = hp_debug_visit_open
+	}
+	send_option = {
+		flag = hp_year
+		localization = hp_debug_visit_year
+	}
+	send_option = {
+		flag = hp_wish
+		localization = hp_debug_visit_wish
+	}
+	send_option = {
+		flag = hp_ill
+		localization = hp_debug_visit_ill
+	}
+	send_option = {
+		flag = hp_keep
+		localization = hp_debug_visit_keep
+	}
+	send_option = {
+		flag = hp_break
+		localization = hp_debug_visit_break
+	}
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = { scope:hp_light = yes }
+				trigger_event = hp_visit.0092
+			}
+			else_if = {
+				limit = { scope:hp_open = yes }
+				trigger_event = hp_visit.0093
+			}
+			else_if = {
+				limit = { scope:hp_year = yes }
+				trigger_event = hp_visit.0094
+			}
+			else_if = {
+				limit = { scope:hp_wish = yes }
+				trigger_event = hp_visit.0095
+			}
+			else_if = {
+				limit = { scope:hp_ill = yes }
+				trigger_event = hp_visit.0096
+			}
+			else_if = {
+				limit = { scope:hp_keep = yes }
+				trigger_event = hp_visit.0097
+			}
+			else_if = {
+				limit = { scope:hp_break = yes }
+				trigger_event = hp_visit.0098
+			}
+		}
+	}
+
+	ai_will_do = { base = 0 }
+}

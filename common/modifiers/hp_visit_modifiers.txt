@@ -1,0 +1,24 @@
+﻿## Harem Politics: Visit the Harem. The four special rooms, and a locked door. First numbers, to be weighed later ##
+
+hp_visit_room_next_modifier = {
+	icon = love_positive
+	monthly_prestige = 0.2
+}
+hp_visit_room_garden_modifier = {
+	icon = health_positive
+	health = 0.15
+	stress_gain_mult = -0.2
+}
+hp_visit_room_kids_modifier = {
+	icon = family_positive
+	stress_loss_mult = 0.1
+}
+hp_visit_room_art_modifier = {
+	icon = learning_positive
+	monthly_prestige = 0.1
+}
+hp_visit_locked_modifier = {
+	icon = prison_negative
+	stress_gain_mult = 0.3
+	health = -0.1
+}

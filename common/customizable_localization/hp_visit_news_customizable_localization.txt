@@ -1,0 +1,207 @@
+﻿## Harem Politics: Visit the Harem. Written by a script (ck3tools/hp_visit/gen_doors.py): what the greeter tells you ##
+
+# What waits in: chambers
+hp_visit_news_chambers = {
+	type = character
+
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_0001 }
+		localization_key = hp_visit_news_0001
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_0008 }
+		localization_key = hp_visit_news_0008
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_0011 }
+		localization_key = hp_visit_news_0011
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_1013 }
+		localization_key = hp_visit_news_1013
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_0028 }
+		localization_key = hp_visit_news_0028
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_0031 }
+		localization_key = hp_visit_news_0031
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_1039 }
+		localization_key = hp_visit_news_1039
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_1042 }
+		localization_key = hp_visit_news_1042
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_0047 }
+		localization_key = hp_visit_news_0047
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_0051 }
+		localization_key = hp_visit_news_0051
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_1054 }
+		localization_key = hp_visit_news_1054
+	}
+	text = {
+		trigger = { var:hp_visit_lit_chambers ?= flag:hpv_1045 }
+		localization_key = hp_visit_news_1045
+	}
+	text = {
+		localization_key = hp_visit_news_none
+		fallback = yes
+	}
+}
+
+# What waits in: hall
+hp_visit_news_hall = {
+	type = character
+
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_0002 }
+		localization_key = hp_visit_news_0002
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_0019 }
+		localization_key = hp_visit_news_0019
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_0032 }
+		localization_key = hp_visit_news_0032
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_0036 }
+		localization_key = hp_visit_news_0036
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_0037 }
+		localization_key = hp_visit_news_0037
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_0040 }
+		localization_key = hp_visit_news_0040
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_0041 }
+		localization_key = hp_visit_news_0041
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_1050 }
+		localization_key = hp_visit_news_1050
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_0053 }
+		localization_key = hp_visit_news_0053
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_he_1011 }
+		localization_key = hp_visit_news_he_1011
+	}
+	text = {
+		trigger = { var:hp_visit_lit_hall ?= flag:hpv_he_1013 }
+		localization_key = hp_visit_news_he_1013
+	}
+	text = {
+		localization_key = hp_visit_news_none
+		fallback = yes
+	}
+}
+
+# What waits in: garden
+hp_visit_news_garden = {
+	type = character
+
+	text = {
+		trigger = { var:hp_visit_lit_garden ?= flag:hpv_0009 }
+		localization_key = hp_visit_news_0009
+	}
+	text = {
+		trigger = { var:hp_visit_lit_garden ?= flag:hpv_0010 }
+		localization_key = hp_visit_news_0010
+	}
+	text = {
+		trigger = { var:hp_visit_lit_garden ?= flag:hpv_0016 }
+		localization_key = hp_visit_news_0016
+	}
+	text = {
+		trigger = { var:hp_visit_lit_garden ?= flag:hpv_0017 }
+		localization_key = hp_visit_news_0017
+	}
+	text = {
+		trigger = { var:hp_visit_lit_garden ?= flag:hpv_0020 }
+		localization_key = hp_visit_news_0020
+	}
+	text = {
+		trigger = { var:hp_visit_lit_garden ?= flag:hpv_0043 }
+		localization_key = hp_visit_news_0043
+	}
+	text = {
+		trigger = { var:hp_visit_lit_garden ?= flag:hpv_he_0004 }
+		localization_key = hp_visit_news_he_0004
+	}
+	text = {
+		trigger = { var:hp_visit_lit_garden ?= flag:hpv_he_1014 }
+		localization_key = hp_visit_news_he_1014
+	}
+	text = {
+		trigger = { var:hp_visit_lit_garden ?= flag:hpv_he_1015 }
+		localization_key = hp_visit_news_he_1015
+	}
+	text = {
+		localization_key = hp_visit_news_none
+		fallback = yes
+	}
+}
+
+# What waits in: kids
+hp_visit_news_kids = {
+	type = character
+
+	text = {
+		trigger = { var:hp_visit_lit_kids ?= flag:hpv_0006 }
+		localization_key = hp_visit_news_0006
+	}
+	text = {
+		localization_key = hp_visit_news_none
+		fallback = yes
+	}
+}
+
+# What waits in: office
+hp_visit_news_office = {
+	type = character
+
+	text = {
+		trigger = { var:hp_visit_lit_office ?= flag:hpv_quarrel }
+		localization_key = hp_visit_news_quarrel
+	}
+	text = {
+		trigger = { var:hp_visit_lit_office ?= flag:hpv_0004 }
+		localization_key = hp_visit_news_0004
+	}
+	text = {
+		trigger = { var:hp_visit_lit_office ?= flag:hpv_0005 }
+		localization_key = hp_visit_news_0005
+	}
+	text = {
+		trigger = { var:hp_visit_lit_office ?= flag:hpv_0012 }
+		localization_key = hp_visit_news_0012
+	}
+	text = {
+		trigger = { var:hp_visit_lit_office ?= flag:hpv_1049 }
+		localization_key = hp_visit_news_1049
+	}
+	text = {
+		trigger = { var:hp_visit_lit_office ?= flag:hpv_hs_0001 }
+		localization_key = hp_visit_news_hs_0001
+	}
+	text = {
+		localization_key = hp_visit_news_none
+		fallback = yes
+	}
+}

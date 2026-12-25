@@ -1,0 +1,1488 @@
+﻿## Harem Politics: Visit the Harem (docs/harem-visit-spec.md), a rough first version. Which event waits behind which door is in
+## hp_visit_door_effects.txt. Everywhere scope:harem_liege is the ruler ##
+
+### Coming and going ###
+
+# Root = a player ruler. The Visit button (visit_harem_effect)
+hp_visit_enter_effect = {
+	hp_visit_start_effect = yes
+	hp_visit_forget_way_effect = yes
+	# There is something to see on the very first visit
+	if = {
+		limit = {
+			hp_visit_doors_on_trigger = yes
+			NOT = { has_variable = hp_visit_been }
+			hp_visit_rooms_waiting = 0
+		}
+		hp_visit_light_effect = yes
+	}
+	trigger_event = hp_visit.0001
+}
+# Root = a player ruler. Straight to somebody's door: scope:hp_visit_consort
+hp_visit_enter_room_effect = {
+	hp_visit_start_effect = yes
+	hp_visit_forget_way_effect = yes
+	hp_visit_go_to_door_effect = yes
+}
+hp_visit_start_effect = {
+	if = {
+		limit = { exists = scope:harem_liege }
+		clear_saved_scope = harem_liege
+	}
+	save_scope_as = harem_liege
+	hp_visit_setup_effect = yes
+}
+# Where the ruler has been on this visit
+hp_visit_forget_way_effect = {
+	if = {
+		limit = { has_variable = hp_visit_inside }
+		remove_variable = hp_visit_inside
+	}
+	if = {
+		limit = { has_variable = hp_visit_last }
+		remove_variable = hp_visit_last
+	}
+	if = {
+		limit = { has_variable = hp_visit_pick }
+		remove_variable = hp_visit_pick
+	}
+}
+# Scope: the ruler. What just happened, for the text of the event that comes next
+hp_visit_note_effect = {
+	set_variable = {
+		name = hp_visit_last
+		value = flag:$WHAT$
+	}
+}
+hp_visit_note_done_effect = {
+	if = {
+		limit = { has_variable = hp_visit_last }
+		remove_variable = hp_visit_last
+	}
+}
+# Root = the ruler, coming into one of the rooms
+hp_visit_inside_effect = {
+	set_variable = hp_visit_inside
+	set_variable = hp_visit_been
+}
+
+# Scope: a ruler; scope:harem_liege. The first time: nobody knows when the ruler last came, so it goes by favor
+hp_visit_setup_effect = {
+	if = {
+		limit = { NOT = { has_variable = hp_visit_started } }
+		set_variable = hp_visit_started
+		every_consort = {
+			limit = { NOT = { has_variable = hp_visit_ago } }
+			set_variable = {
+				name = hp_visit_ago
+				value = 14
+			}
+			if = {
+				limit = { has_character_modifier = beloved_consort_modifier }
+				set_variable = {
+					name = hp_visit_ago
+					value = 3
+				}
+			}
+			else_if = {
+				limit = { has_character_modifier = favored_consort_modifier }
+				set_variable = {
+					name = hp_visit_ago
+					value = 8
+				}
+			}
+			else_if = {
+				limit = { has_character_modifier = unfavored_consort_modifier }
+				set_variable = {
+					name = hp_visit_ago
+					value = 26
+				}
+			}
+			else_if = {
+				limit = { has_character_modifier = forgotten_consort_modifier }
+				set_variable = {
+					name = hp_visit_ago
+					value = 48
+				}
+			}
+		}
+	}
+	every_consort = {
+		if = {
+			limit = {
+				exists = var:hp_visit_liege
+				NOT = { var:hp_visit_liege = scope:harem_liege }
+			}
+			hp_visit_forget_effect = yes
+		}
+		if = {
+			limit = { NOT = { exists = var:hp_visit_liege } }
+			set_variable = {
+				name = hp_visit_liege
+				value = scope:harem_liege
+			}
+		}
+	}
+}
+
+### The month. Root = a player ruler, on their household tick (calyver_household_monthly_effect) ###
+
+hp_visit_monthly_effect = {
+	if = {
+		limit = { calyver_can_open_harem_window_trigger = yes }
+		hp_visit_start_effect = yes
+		every_consort = {
+			if = {
+				limit = { has_variable = hp_visit_ago }
+				change_variable = {
+					name = hp_visit_ago
+					add = 1
+				}
+			}
+			# New to the harem, and nobody has come yet
+			else_if = {
+				limit = { has_variable = hp_visit_unseen }
+				change_variable = {
+					name = hp_visit_unseen
+					add = 1
+				}
+			}
+			else = {
+				set_variable = {
+					name = hp_visit_unseen
+					value = 1
+				}
+			}
+		}
+		hp_visit_rooms_monthly_effect = yes
+		hp_visit_promises_monthly_effect = yes
+		if = {
+			limit = {
+				hp_visit_doors_on_trigger = yes
+				hp_visit_light_chance > 0
+			}
+			random = {
+				chance = hp_visit_light_chance
+				hp_visit_light_effect = yes
+			}
+		}
+	}
+}
+
+# Root = a player ruler. Something waits behind ROOM's door (hp_visit_light_effect); the same thing doesn't come again for three years
+hp_visit_light_door_effect = {
+	set_variable = {
+		name = hp_visit_lit_$ROOM$
+		value = flag:hpv_$KEY$
+		months = 6
+	}
+	set_variable = {
+		name = hp_visit_had_$KEY$
+		years = 3
+	}
+	hp_visit_waiting_message_effect = { ROOM = $ROOM$ }
+}
+hp_visit_waiting_message_effect = {
+	send_interface_message = {
+		type = event_generic_neutral
+		title = hp_visit_waiting_title
+		desc = hp_visit_waiting_$ROOM$_desc
+		left_icon = root
+	}
+}
+# Root = a player ruler. The Head and the Keeper have quarreled (calyver_harem_authority_flashpoint_check_effect)
+hp_visit_quarrel_effect = {
+	if = {
+		limit = { hp_visit_doors_on_trigger = yes }
+		set_variable = {
+			name = hp_visit_lit_office
+			value = flag:hpv_quarrel
+			months = 6
+		}
+		hp_visit_waiting_message_effect = { ROOM = office }
+	}
+	else = { trigger_event = calyver_harem_authority.0001 }
+}
+# Scope: the ruler; scope:hp_artist. A consort's question about their art (hp_arts.EVENT) waits at their own door. If nobody came
+# the first time, they come to the ruler themselves
+hp_visit_arts_fire_effect = {
+	if = {
+		limit = {
+			hp_visit_doors_on_trigger = yes
+			scope:hp_artist = { NOT = { has_variable = hp_visit_waited } }
+		}
+		set_variable = {
+			name = hp_arts_quiet
+			days = 90
+		}
+		scope:hp_artist = {
+			set_variable = {
+				name = hp_visit_waits
+				value = flag:hpv_art_$EVENT$
+				months = 6
+			}
+			set_variable = {
+				name = hp_visit_waited
+				years = 2
+			}
+		}
+		send_interface_message = {
+			type = event_generic_neutral
+			title = hp_visit_waiting_title
+			desc = hp_visit_waiting_artist_desc
+			left_icon = scope:hp_artist
+		}
+	}
+	else = { hp_arts_fire_effect = { EVENT = $EVENT$ } }
+}
+# Root = the ruler; scope:hp_visit_consort. What they were waiting for
+hp_visit_open_waiting_effect = {
+	if = {
+		limit = { exists = scope:hp_artist }
+		clear_saved_scope = hp_artist
+	}
+	if = {
+		limit = { exists = scope:hp_arts_liege }
+		clear_saved_scope = hp_arts_liege
+	}
+	save_scope_as = hp_arts_liege
+	scope:hp_visit_consort = { save_scope_as = hp_artist }
+	if = {
+		limit = {
+			scope:hp_visit_consort = { var:hp_visit_waits ?= flag:hpv_art_0001 }
+		}
+		trigger_event = hp_arts.0001
+	}
+	else_if = {
+		limit = {
+			scope:hp_visit_consort = { var:hp_visit_waits ?= flag:hpv_art_0002 }
+		}
+		trigger_event = hp_arts.0002
+	}
+	else_if = {
+		limit = {
+			scope:hp_visit_consort = { var:hp_visit_waits ?= flag:hpv_art_0003 }
+		}
+		trigger_event = hp_arts.0003
+	}
+	else_if = {
+		limit = {
+			scope:hp_visit_consort = { var:hp_visit_waits ?= flag:hpv_art_0004 }
+		}
+		trigger_event = hp_arts.0004
+	}
+	scope:hp_visit_consort = {
+		remove_variable = hp_visit_waits
+		hp_visit_spend_effect = yes
+	}
+}
+
+### Whom the ruler meets ###
+
+# Root = the ruler. Who comes to the gate with the news: whoever leads the harem, or whoever is there
+hp_visit_greeter_effect = {
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_greeter }
+	if = {
+		limit = {
+			calyver_harem_authority_active_trigger = yes
+			hp_auth_state = -1
+			var:hp_auth_keeper_char ?= { is_alive = yes }
+		}
+		var:hp_auth_keeper_char = { save_scope_as = hp_visit_greeter }
+	}
+	else_if = {
+		limit = {
+			var:hp_auth_head_char ?= {
+				is_alive = yes
+				this != root
+				is_courtier_of = root
+			}
+		}
+		var:hp_auth_head_char = { save_scope_as = hp_visit_greeter }
+	}
+	else_if = {
+		limit = {
+			var:hp_auth_keeper_char ?= { is_alive = yes }
+		}
+		var:hp_auth_keeper_char = { save_scope_as = hp_visit_greeter }
+	}
+	else = {
+		ordered_consort = {
+			limit = { hp_visit_is_about_trigger = yes }
+			order_by = {
+				value = 0
+				if = {
+					limit = { has_variable = favor }
+					value = var:favor
+				}
+			}
+			save_scope_as = hp_visit_greeter
+		}
+	}
+}
+hp_visit_clear_scope_effect = {
+	if = {
+		limit = { exists = scope:$SCOPE$ }
+		clear_saved_scope = $SCOPE$
+	}
+}
+# Root = the ruler. Somebody the ruler hasn't seen for years, and whom the leader doesn't look after: nobody mentions them
+hp_visit_find_dark_effect = {
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_dark }
+	ordered_consort = {
+		limit = {
+			hp_visit_member_trigger = yes
+			hp_visit_months_waited >= 24
+			NOT = { has_variable = hp_visit_locked }
+			hp_visit_is_away_trigger = no
+			save_temporary_scope_as = hp_visit_dark_one
+			NOT = {
+				scope:harem_liege = {
+					is_target_in_variable_list = {
+						name = hp_auth_circle
+						target = scope:hp_visit_dark_one
+					}
+				}
+			}
+			trigger_if = {
+				limit = { exists = scope:hp_visit_greeter }
+				this != scope:hp_visit_greeter
+			}
+		}
+		order_by = {
+			value = hp_visit_months_waited
+			if = {
+				limit = { has_character_modifier = forgotten_consort_modifier }
+				add = 500
+			}
+		}
+		save_scope_as = hp_visit_dark
+	}
+}
+# Root = the ruler. Up to three open promises, and a consort who is waiting, for the news in the courtyard
+hp_visit_find_news_effect = {
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_p1 }
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_p2 }
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_p3 }
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_waiter }
+	every_in_list = {
+		variable = hp_visit_promises
+		limit = { NOT = { has_variable = hp_visit_promise_soft } }
+		if = {
+			limit = { NOT = { exists = scope:hp_visit_p1 } }
+			save_scope_as = hp_visit_p1
+		}
+		else_if = {
+			limit = { NOT = { exists = scope:hp_visit_p2 } }
+			save_scope_as = hp_visit_p2
+		}
+		else_if = {
+			limit = { NOT = { exists = scope:hp_visit_p3 } }
+			save_scope_as = hp_visit_p3
+		}
+	}
+	random_consort = {
+		limit = {
+			hp_visit_member_trigger = yes
+			has_variable = hp_visit_waits
+		}
+		save_scope_as = hp_visit_waiter
+	}
+}
+
+### The gallery ###
+
+# Root = the ruler. Whom the window shows: twenty to a page
+hp_visit_fill_list_effect = {
+	clear_variable_list = hp_visit_list
+	if = {
+		limit = { has_variable = hp_visit_pick }
+		remove_variable = hp_visit_pick
+	}
+	set_variable = {
+		name = hp_visit_count
+		value = 0
+	}
+	ordered_consort = {
+		limit = { hp_visit_member_trigger = yes }
+		order_by = hp_visit_order_value
+		max = 200
+		check_range_bounds = no
+		set_variable = {
+			name = hp_visit_state
+			value = hp_visit_door_state
+		}
+		save_temporary_scope_as = hp_visit_shown
+		scope:harem_liege = {
+			change_variable = {
+				name = hp_visit_count
+				add = 1
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							NOT = { has_variable = hp_visit_page }
+							var:hp_visit_count <= 20
+						}
+						AND = {
+							has_variable = hp_visit_page
+							var:hp_visit_count > 20
+							var:hp_visit_count <= 40
+						}
+					}
+				}
+				add_to_variable_list = {
+					name = hp_visit_list
+					target = scope:hp_visit_shown
+				}
+			}
+		}
+	}
+}
+hp_visit_fill_children_effect = {
+	clear_variable_list = hp_visit_list
+	if = {
+		limit = { has_variable = hp_visit_pick }
+		remove_variable = hp_visit_pick
+	}
+	ordered_child = {
+		limit = { hp_visit_child_trigger = yes }
+		order_by = age
+		max = 20
+		check_range_bounds = no
+		save_temporary_scope_as = hp_visit_shown
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_visit_list
+				target = scope:hp_visit_shown
+			}
+		}
+	}
+}
+# Root = the ruler. Whoever was clicked, as scope:SCOPE; without a click, whoever stands first
+hp_visit_take_pick_effect = {
+	hp_visit_clear_scope_effect = { SCOPE = $SCOPE$ }
+	if = {
+		limit = { exists = var:hp_visit_pick }
+		var:hp_visit_pick = { save_scope_as = $SCOPE$ }
+		remove_variable = hp_visit_pick
+	}
+	else = {
+		ordered_in_list = {
+			variable = hp_visit_list
+			order_by = {
+				value = 0
+				if = {
+					limit = { is_adult = yes }
+					value = hp_visit_order_value
+				}
+				else = { value = age }
+			}
+			save_scope_as = $SCOPE$
+		}
+	}
+}
+
+### Somebody's door ###
+
+# Root = the ruler; scope:hp_visit_consort. Inside, or as far as the door
+hp_visit_go_to_door_effect = {
+	hp_visit_note_done_effect = yes
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_was }
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_worth }
+	scope:hp_visit_consort = {
+		if = {
+			limit = { has_variable = hp_visit_talked }
+			remove_variable = hp_visit_talked
+		}
+		if = {
+			limit = { has_variable = hp_visit_practiced }
+			remove_variable = hp_visit_practiced
+		}
+		save_scope_value_as = {
+			name = hp_visit_was
+			value = hp_visit_months_away
+		}
+		save_scope_value_as = {
+			name = hp_visit_worth
+			value = hp_visit_worth_value
+		}
+	}
+	if = {
+		limit = {
+			scope:hp_visit_consort = { hp_visit_door_opens_trigger = yes }
+		}
+		trigger_event = hp_visit.0011
+	}
+	else = { trigger_event = hp_visit.0014 }
+}
+# Scope: a consort. The ruler has been with them: their door closes for a while
+hp_visit_spend_effect = {
+	# "Come again"
+	if = {
+		limit = { var:hp_visit_promise ?= flag:come }
+		hp_visit_promise_keep_effect = yes
+	}
+	set_variable = {
+		name = hp_visit_ago
+		value = 0
+	}
+	if = {
+		limit = {
+			hp_visit_lives_in_trigger = { ROOM = next }
+		}
+		set_variable = {
+			name = hp_visit_closed
+			months = 3
+		}
+	}
+	else = {
+		set_variable = {
+			name = hp_visit_closed
+			months = 6
+		}
+	}
+	if = {
+		limit = { has_variable = hp_visit_let_in }
+		remove_variable = hp_visit_let_in
+	}
+}
+# Scope: a consort. The door opens to the ruler, whatever kept it shut, until they have been in
+hp_visit_let_in_effect = {
+	set_variable = {
+		name = hp_visit_let_in
+		months = 2
+	}
+}
+# Scope: a consort. The favor of an hour together (scope:hp_visit_worth)
+hp_visit_talk_favor_effect = {
+	if = {
+		limit = { scope:hp_visit_worth >= 4 }
+		calyver_favor_big_gain_effect = yes
+	}
+	else_if = {
+		limit = { scope:hp_visit_worth >= 3 }
+		calyver_favor_medium_gain_effect = yes
+	}
+	else_if = {
+		limit = { scope:hp_visit_worth >= 2 }
+		calyver_favor_moderate_gain_effect = yes
+	}
+	else_if = {
+		limit = { scope:hp_visit_worth >= 1 }
+		calyver_favor_minor_gain_effect = yes
+	}
+	else = { calyver_favor_micro_gain_effect = yes }
+}
+
+### What they ask for ###
+
+# Scope: a consort. Something they want from the ruler, if there is anything: var:hp_visit_wish, and var:hp_visit_wish_target
+hp_visit_find_wish_effect = {
+	hp_visit_drop_wish_effect = yes
+	random_list = {
+		20 = {
+			trigger = { hp_visit_wish_post_trigger = yes }
+			hp_visit_set_wish_effect = { WISH = post }
+		}
+		30 = {
+			trigger = {
+				any_child = { hp_visit_wish_match_child_trigger = yes }
+			}
+			hp_visit_set_wish_effect = { WISH = match }
+			random_child = {
+				limit = { hp_visit_wish_match_child_trigger = yes }
+				save_scope_as = hp_visit_wish_target
+			}
+			hp_visit_set_wish_target_effect = yes
+		}
+		25 = {
+			trigger = {
+				any_child = { hp_visit_wish_land_child_trigger = yes }
+			}
+			hp_visit_set_wish_effect = { WISH = land }
+			random_child = {
+				limit = { hp_visit_wish_land_child_trigger = yes }
+				save_scope_as = hp_visit_wish_target
+			}
+			hp_visit_set_wish_target_effect = yes
+		}
+		25 = {
+			trigger = {
+				any_close_or_extended_family_member = { hp_visit_wish_relative_trigger = yes }
+			}
+			hp_visit_set_wish_effect = { WISH = relative }
+			random_close_or_extended_family_member = {
+				limit = { hp_visit_wish_relative_trigger = yes }
+				save_scope_as = hp_visit_wish_target
+			}
+			hp_visit_set_wish_target_effect = yes
+		}
+		100 = {
+			trigger = {
+				any_close_or_extended_family_member = { hp_visit_wish_prisoner_trigger = yes }
+			}
+			hp_visit_set_wish_effect = { WISH = prisoner }
+			random_close_or_extended_family_member = {
+				limit = { hp_visit_wish_prisoner_trigger = yes }
+				save_scope_as = hp_visit_wish_target
+			}
+			hp_visit_set_wish_target_effect = yes
+		}
+		30 = {
+			trigger = {
+				save_temporary_scope_as = hp_visit_wisher
+				scope:harem_liege = {
+					any_consort = {
+						hp_visit_wish_rival_trigger = { CONSORT = scope:hp_visit_wisher }
+					}
+				}
+			}
+			hp_visit_set_wish_effect = { WISH = peace }
+			save_scope_as = hp_visit_wisher
+			scope:harem_liege = {
+				random_consort = {
+					limit = {
+						hp_visit_wish_rival_trigger = { CONSORT = scope:hp_visit_wisher }
+					}
+					save_scope_as = hp_visit_wish_target
+				}
+			}
+			hp_visit_set_wish_target_effect = yes
+		}
+		10 = {
+			trigger = { hp_visit_wish_room_trigger = yes }
+			hp_visit_set_wish_effect = { WISH = room }
+		}
+		15 = { hp_visit_set_wish_effect = { WISH = come } }
+	}
+}
+hp_visit_set_wish_effect = {
+	set_variable = {
+		name = hp_visit_wish
+		value = flag:$WISH$
+	}
+}
+hp_visit_set_wish_target_effect = {
+	set_variable = {
+		name = hp_visit_wish_target
+		value = scope:hp_visit_wish_target
+	}
+}
+hp_visit_drop_wish_effect = {
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_wish_target }
+	if = {
+		limit = { has_variable = hp_visit_wish }
+		remove_variable = hp_visit_wish
+	}
+	if = {
+		limit = { has_variable = hp_visit_wish_target }
+		remove_variable = hp_visit_wish_target
+	}
+}
+
+# Scope: a consort. The ruler gives their word, or (SOFT = yes) only says that they will see
+hp_visit_promise_effect = {
+	set_variable = {
+		name = hp_visit_promise_left
+		value = 36
+	}
+	hp_visit_promise_take_effect = { WISH = post }
+	hp_visit_promise_take_effect = { WISH = match }
+	hp_visit_promise_take_effect = { WISH = land }
+	hp_visit_promise_take_effect = { WISH = relative }
+	hp_visit_promise_take_effect = { WISH = prisoner }
+	hp_visit_promise_take_effect = { WISH = peace }
+	hp_visit_promise_take_effect = { WISH = room }
+	hp_visit_promise_take_effect = { WISH = come }
+	if = {
+		limit = { var:hp_visit_promise ?= flag:come }
+		set_variable = {
+			name = hp_visit_promise_left
+			value = 12
+		}
+	}
+	if = {
+		limit = { exists = var:hp_visit_wish_target }
+		set_variable = {
+			name = hp_visit_promise_target
+			value = var:hp_visit_wish_target
+		}
+	}
+	save_temporary_scope_as = hp_visit_wisher
+	scope:harem_liege = {
+		add_to_variable_list = {
+			name = hp_visit_promises
+			target = scope:hp_visit_wisher
+		}
+	}
+}
+hp_visit_promise_take_effect = {
+	if = {
+		limit = { var:hp_visit_wish ?= flag:$WISH$ }
+		set_variable = {
+			name = hp_visit_promise
+			value = flag:$WISH$
+		}
+	}
+}
+# Scope: a consort. The promise is over, one way or another
+hp_visit_promise_end_effect = {
+	save_temporary_scope_as = hp_visit_wisher
+	scope:harem_liege = {
+		if = {
+			limit = {
+				is_target_in_variable_list = {
+					name = hp_visit_promises
+					target = scope:hp_visit_wisher
+				}
+			}
+			remove_list_variable = {
+				name = hp_visit_promises
+				target = scope:hp_visit_wisher
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = hp_visit_promise }
+		remove_variable = hp_visit_promise
+	}
+	if = {
+		limit = { has_variable = hp_visit_promise_left }
+		remove_variable = hp_visit_promise_left
+	}
+	if = {
+		limit = { has_variable = hp_visit_promise_target }
+		remove_variable = hp_visit_promise_target
+	}
+	if = {
+		limit = { has_variable = hp_visit_promise_soft }
+		remove_variable = hp_visit_promise_soft
+	}
+}
+# Scope: a consort; scope:harem_liege. The ruler did what they asked for
+hp_visit_promise_keep_effect = {
+	save_scope_as = hp_visit_promised
+	scope:harem_liege = {
+		send_interface_message = {
+			type = event_generic_good
+			title = hp_visit_kept_title
+			desc = hp_visit_kept_desc
+			left_icon = scope:hp_visit_promised
+			scope:hp_visit_promised = {
+				if = {
+					limit = { has_variable = hp_visit_promise_soft }
+					calyver_favor_medium_gain_effect = yes
+					add_opinion = {
+						target = scope:harem_liege
+						modifier = hp_visit_did_see_opinion
+					}
+				}
+				else = {
+					calyver_favor_huge_gain_effect = yes
+					add_opinion = {
+						target = scope:harem_liege
+						modifier = hp_visit_kept_word_opinion
+					}
+					custom_tooltip = hp_visit_opens_again_tt
+				}
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = hp_visit_closed }
+		remove_variable = hp_visit_closed
+	}
+	if = {
+		limit = { has_variable = hp_visit_angry }
+		remove_variable = hp_visit_angry
+	}
+	hp_visit_promise_end_effect = yes
+}
+# Scope: a consort; scope:harem_liege. Three years, and nothing has come of it
+hp_visit_promise_break_effect = {
+	if = {
+		limit = { has_variable = hp_visit_promise_soft }
+		hp_visit_promise_end_effect = yes
+	}
+	else = {
+		save_scope_as = hp_visit_promised
+		scope:harem_liege = {
+			send_interface_message = {
+				type = event_generic_bad
+				title = hp_visit_broken_title
+				desc = hp_visit_broken_desc
+				left_icon = scope:hp_visit_promised
+				scope:hp_visit_promised = {
+					calyver_favor_big_loss_effect = yes
+					add_opinion = {
+						target = scope:harem_liege
+						modifier = hp_visit_broken_word_opinion
+					}
+					custom_tooltip = hp_visit_stays_shut_tt
+				}
+			}
+		}
+		set_variable = {
+			name = hp_visit_angry
+			years = 5
+		}
+		hp_visit_promise_end_effect = yes
+	}
+}
+# Root = a player ruler
+hp_visit_promises_monthly_effect = {
+	every_in_list = {
+		variable = hp_visit_promises
+		add_to_temporary_list = hp_visit_promises_now
+	}
+	every_in_list = {
+		list = hp_visit_promises_now
+		hp_visit_promise_check_effect = yes
+	}
+}
+hp_visit_promise_check_effect = {
+	if = {
+		limit = {
+			OR = {
+				is_alive = no
+				NOT = { is_consort_of = scope:harem_liege }
+				hp_visit_promise_void_trigger = yes
+			}
+		}
+		hp_visit_promise_end_effect = yes
+	}
+	else_if = {
+		limit = { hp_visit_promise_kept_trigger = yes }
+		hp_visit_promise_keep_effect = yes
+	}
+	else = {
+		change_variable = {
+			name = hp_visit_promise_left
+			add = -1
+		}
+		if = {
+			limit = {
+				OR = {
+					var:hp_visit_promise_left <= 0
+					# They died in your prison
+					AND = {
+						var:hp_visit_promise ?= flag:prisoner
+						NOT = {
+							var:hp_visit_promise_target ?= { is_alive = yes }
+						}
+					}
+				}
+			}
+			hp_visit_promise_break_effect = yes
+		}
+		# The last half year: a reminder
+		else_if = {
+			limit = {
+				var:hp_visit_promise_left = 6
+				NOT = { has_variable = hp_visit_promise_soft }
+			}
+			save_scope_as = hp_visit_promised
+			scope:harem_liege = {
+				send_interface_message = {
+					type = event_generic_neutral
+					title = hp_visit_due_title
+					desc = hp_visit_due_desc
+					left_icon = scope:hp_visit_promised
+				}
+			}
+		}
+	}
+}
+
+### The keys: who lives where, who is locked in ###
+
+# Scope: the ruler. SCOPE moves into ROOM, and whoever lived there moves out
+hp_visit_room_give_effect = {
+	if = {
+		limit = {
+			exists = var:hp_visit_room_$ROOM$
+			var:hp_visit_room_$ROOM$ = { this != $WHO$ }
+		}
+		var:hp_visit_room_$ROOM$ = {
+			add_opinion = {
+				target = scope:harem_liege
+				modifier = hp_visit_moved_out_opinion
+			}
+			add_opinion = {
+				target = $WHO$
+				modifier = hp_visit_moved_out_opinion
+			}
+			calyver_favor_minor_loss_effect = yes
+		}
+	}
+	hidden_effect = {
+		# They leave the room they had
+		hp_visit_room_leave_effect = {
+			ROOM = next
+			WHO = $WHO$
+		}
+		hp_visit_room_leave_effect = {
+			ROOM = garden
+			WHO = $WHO$
+		}
+		hp_visit_room_leave_effect = {
+			ROOM = kids
+			WHO = $WHO$
+		}
+		hp_visit_room_leave_effect = {
+			ROOM = art
+			WHO = $WHO$
+		}
+		hp_visit_room_empty_effect = { ROOM = $ROOM$ }
+		set_variable = {
+			name = hp_visit_room_$ROOM$
+			value = $WHO$
+		}
+	}
+	$WHO$ = {
+		add_character_modifier = { modifier = hp_visit_room_$ROOM$_modifier }
+		add_opinion = {
+			target = scope:harem_liege
+			modifier = hp_visit_moved_in_opinion
+		}
+	}
+}
+hp_visit_room_leave_effect = {
+	if = {
+		limit = { var:hp_visit_room_$ROOM$ ?= $WHO$ }
+		hp_visit_room_empty_effect = { ROOM = $ROOM$ }
+	}
+}
+hp_visit_room_empty_effect = {
+	if = {
+		limit = { has_variable = hp_visit_room_$ROOM$ }
+		var:hp_visit_room_$ROOM$ ?= {
+			if = {
+				limit = { has_character_modifier = hp_visit_room_$ROOM$_modifier }
+				remove_character_modifier = hp_visit_room_$ROOM$_modifier
+			}
+		}
+		remove_variable = hp_visit_room_$ROOM$
+	}
+}
+hp_visit_room_check_effect = {
+	if = {
+		limit = {
+			has_variable = hp_visit_room_$ROOM$
+			NOT = {
+				var:hp_visit_room_$ROOM$ ?= {
+					is_alive = yes
+					is_consort_of = scope:harem_liege
+					is_courtier_of = scope:harem_liege
+				}
+			}
+		}
+		hp_visit_room_empty_effect = { ROOM = $ROOM$ }
+	}
+}
+# Root = a player ruler
+hp_visit_rooms_monthly_effect = {
+	hp_visit_room_check_effect = { ROOM = next }
+	hp_visit_room_check_effect = { ROOM = garden }
+	hp_visit_room_check_effect = { ROOM = kids }
+	hp_visit_room_check_effect = { ROOM = art }
+	# The practice room
+	var:hp_visit_room_art ?= {
+		if = {
+			limit = {
+				has_variable = hp_art_step
+				has_variable = hp_art_progress
+				var:hp_art_step < 3
+			}
+			hp_art_practice_effect = { AMOUNT = 1 }
+		}
+	}
+	# Somebody who was locked in, or kept from the children, and has left the harem
+	every_in_list = {
+		variable = hp_visit_shut
+		limit = {
+			NOT = { is_consort_of = scope:harem_liege }
+		}
+		add_to_temporary_list = hp_visit_shut_gone
+	}
+	every_in_list = {
+		list = hp_visit_shut_gone
+		hp_visit_unlock_effect = yes
+		hp_visit_unbar_effect = yes
+	}
+}
+# Root = a child judged on their birthday, var:hp_care_level just set, scope:hp_care_liege (calyver_child_care_year_effect). The ruler
+# has spoken to the nurses, or their mother lives By the Children: a step nearer to Ordinary
+hp_visit_even_care_effect = {
+	if = {
+		limit = {
+			has_variable = hp_care_level
+			NOT = { var:hp_care_level = hp_care_level_ordinary }
+			OR = {
+				has_variable = hp_visit_nursed
+				any_parent = {
+					save_temporary_scope_as = hp_visit_lodger
+					scope:hp_care_liege = { var:hp_visit_room_kids ?= scope:hp_visit_lodger }
+				}
+			}
+		}
+		if = {
+			limit = { var:hp_care_level > hp_care_level_ordinary }
+			change_variable = {
+				name = hp_care_level
+				add = -1
+			}
+		}
+		else = {
+			change_variable = {
+				name = hp_care_level
+				add = 1
+			}
+		}
+		if = {
+			limit = { has_variable = hp_kept_bar }
+			set_variable = {
+				name = hp_kept_bar
+				value = hp_care_bar_middle_value
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = hp_visit_nursed }
+		remove_variable = hp_visit_nursed
+	}
+}
+
+# Scope: a consort. Nobody goes in to them, and they don't come out
+hp_visit_lock_effect = {
+	set_variable = hp_visit_locked
+	add_character_modifier = { modifier = hp_visit_locked_modifier }
+	hp_visit_shut_list_effect = yes
+}
+hp_visit_unlock_effect = {
+	if = {
+		limit = { has_variable = hp_visit_locked }
+		remove_variable = hp_visit_locked
+	}
+	if = {
+		limit = { has_character_modifier = hp_visit_locked_modifier }
+		remove_character_modifier = hp_visit_locked_modifier
+	}
+	hp_visit_shut_list_check_effect = yes
+}
+hp_visit_bar_effect = {
+	set_variable = hp_visit_barred
+	hp_visit_shut_list_effect = yes
+}
+hp_visit_unbar_effect = {
+	if = {
+		limit = { has_variable = hp_visit_barred }
+		remove_variable = hp_visit_barred
+	}
+	hp_visit_shut_list_check_effect = yes
+}
+hp_visit_shut_list_effect = {
+	save_temporary_scope_as = hp_visit_shut_in
+	scope:harem_liege = {
+		if = {
+			limit = {
+				NOT = {
+					is_target_in_variable_list = {
+						name = hp_visit_shut
+						target = scope:hp_visit_shut_in
+					}
+				}
+			}
+			add_to_variable_list = {
+				name = hp_visit_shut
+				target = scope:hp_visit_shut_in
+			}
+		}
+	}
+}
+hp_visit_shut_list_check_effect = {
+	if = {
+		limit = {
+			NOR = {
+				has_variable = hp_visit_locked
+				has_variable = hp_visit_barred
+			}
+		}
+		save_temporary_scope_as = hp_visit_shut_in
+		scope:harem_liege = {
+			if = {
+				limit = {
+					is_target_in_variable_list = {
+						name = hp_visit_shut
+						target = scope:hp_visit_shut_in
+					}
+				}
+				remove_list_variable = {
+					name = hp_visit_shut
+					target = scope:hp_visit_shut_in
+				}
+			}
+		}
+	}
+}
+
+### The other rooms. Root = the ruler ###
+
+hp_visit_hall_close_effect = {
+	set_variable = {
+		name = hp_visit_hall_closed
+		months = 3
+	}
+}
+hp_visit_garden_close_effect = {
+	set_variable = {
+		name = hp_visit_garden_closed
+		months = 3
+	}
+}
+# Every consort's old plots, once over (hp_plot_yearly_discovery_effect asks for them as root)
+hp_visit_look_into_plots_effect = {
+	every_consort = {
+		limit = { hp_visit_member_trigger = yes }
+		trigger_event = hp_visit.0090
+	}
+}
+# The Head and the Keeper, whom they name when they are asked who has waited longest, and whom one of them leaves out
+hp_visit_officers_effect = {
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_head }
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_keeper }
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_other }
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_l1 }
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_l2 }
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_l3 }
+	if = {
+		limit = {
+			var:hp_auth_head_char ?= {
+				is_alive = yes
+				this != root
+				is_courtier_of = root
+			}
+		}
+		var:hp_auth_head_char = { save_scope_as = hp_visit_head }
+	}
+	if = {
+		limit = {
+			var:hp_auth_keeper_char ?= { is_alive = yes }
+		}
+		var:hp_auth_keeper_char = { save_scope_as = hp_visit_keeper }
+	}
+	hp_visit_greeter_effect = yes
+	hp_visit_find_dark_effect = yes
+	# Whoever of the two doesn't lead
+	if = {
+		limit = {
+			exists = scope:hp_visit_greeter
+			exists = scope:hp_visit_head
+			exists = scope:hp_visit_keeper
+		}
+		if = {
+			limit = { scope:hp_visit_greeter = scope:hp_visit_head }
+			scope:hp_visit_keeper = { save_scope_as = hp_visit_other }
+		}
+		else = {
+			scope:hp_visit_head = { save_scope_as = hp_visit_other }
+		}
+	}
+	hp_visit_waiting_longest_effect = {
+		SCOPE = hp_visit_l1
+		PLACE = 0
+	}
+	hp_visit_waiting_longest_effect = {
+		SCOPE = hp_visit_l2
+		PLACE = 1
+	}
+	hp_visit_waiting_longest_effect = {
+		SCOPE = hp_visit_l3
+		PLACE = 2
+	}
+}
+hp_visit_waiting_longest_effect = {
+	ordered_consort = {
+		limit = {
+			hp_visit_member_trigger = yes
+			hp_visit_months_waited >= 12
+			NOT = { has_variable = hp_visit_locked }
+			hp_visit_is_away_trigger = no
+			trigger_if = {
+				limit = { exists = scope:hp_visit_dark }
+				this != scope:hp_visit_dark
+			}
+			trigger_if = {
+				limit = { exists = scope:hp_visit_greeter }
+				this != scope:hp_visit_greeter
+			}
+		}
+		order_by = hp_visit_months_waited
+		position = $PLACE$
+		check_range_bounds = no
+		save_scope_as = $SCOPE$
+	}
+}
+# The gallery, to choose somebody for MODE: praise, next, kids, garden, art, lock, bar
+hp_visit_choose_effect = {
+	set_variable = {
+		name = hp_visit_mode
+		value = flag:$MODE$
+	}
+	hp_visit_forget_one_effect = { NAME = hp_visit_page }
+	trigger_event = hp_visit.0061
+}
+# scope:hp_visit_chosen has been
+hp_visit_chosen_effect = {
+	if = {
+		limit = { var:hp_visit_mode ?= flag:praise }
+		hp_visit_praise_effect = yes
+	}
+	else_if = {
+		limit = { var:hp_visit_mode ?= flag:lock }
+		if = {
+			limit = {
+				scope:hp_visit_chosen = { has_variable = hp_visit_locked }
+			}
+			scope:hp_visit_chosen = {
+				hp_visit_unlock_effect = yes
+				add_opinion = {
+					target = root
+					modifier = hp_visit_let_out_opinion
+				}
+			}
+			hp_visit_note_effect = { WHAT = let_out }
+		}
+		else = {
+			scope:hp_visit_chosen = {
+				hp_visit_lock_effect = yes
+				add_opinion = {
+					target = root
+					modifier = hp_visit_locked_opinion
+				}
+				calyver_favor_medium_loss_effect = yes
+			}
+			every_consort = {
+				limit = {
+					hp_visit_member_trigger = yes
+					this != scope:hp_visit_chosen
+				}
+				add_opinion = {
+					target = root
+					modifier = hp_visit_locked_others_opinion
+				}
+			}
+			add_dread = minor_dread_gain
+			hp_visit_note_effect = { WHAT = locked }
+		}
+		trigger_event = hp_visit.0060
+	}
+	else_if = {
+		limit = { var:hp_visit_mode ?= flag:bar }
+		if = {
+			limit = {
+				scope:hp_visit_chosen = { has_variable = hp_visit_barred }
+			}
+			scope:hp_visit_chosen = {
+				hp_visit_unbar_effect = yes
+				add_opinion = {
+					target = root
+					modifier = hp_visit_let_out_opinion
+				}
+			}
+			hp_visit_note_effect = { WHAT = unbarred }
+		}
+		else = {
+			scope:hp_visit_chosen = {
+				hp_visit_bar_effect = yes
+				add_opinion = {
+					target = root
+					modifier = hp_visit_barred_opinion
+				}
+			}
+			hp_visit_note_effect = { WHAT = barred }
+		}
+		trigger_event = hp_visit.0060
+	}
+	else = {
+		hp_visit_chosen_room_effect = { ROOM = next }
+		hp_visit_chosen_room_effect = { ROOM = kids }
+		hp_visit_chosen_room_effect = { ROOM = garden }
+		hp_visit_chosen_room_effect = { ROOM = art }
+		hp_visit_note_effect = { WHAT = moved }
+		trigger_event = hp_visit.0060
+	}
+}
+hp_visit_chosen_room_effect = {
+	if = {
+		limit = {
+			var:hp_visit_mode ?= flag:$ROOM$
+			NOT = { var:hp_visit_room_$ROOM$ ?= scope:hp_visit_chosen }
+		}
+		hp_visit_room_give_effect = {
+			ROOM = $ROOM$
+			WHO = scope:hp_visit_chosen
+		}
+	}
+}
+# In front of everybody: good for scope:hp_visit_chosen, and somebody doesn't like it
+hp_visit_praise_effect = {
+	hp_visit_clear_scope_effect = { SCOPE = hp_visit_jealous }
+	scope:hp_visit_chosen = {
+		calyver_favor_medium_gain_effect = yes
+		add_opinion = {
+			target = root
+			modifier = hp_visit_talk_opinion
+		}
+	}
+	random_consort = {
+		limit = {
+			hp_visit_is_about_trigger = yes
+			this != scope:hp_visit_chosen
+			OR = {
+				has_trait = envious
+				has_trait = ambitious
+				has_trait = arrogant
+				has_trait = vengeful
+				has_relation_rival = scope:hp_visit_chosen
+			}
+		}
+		save_scope_as = hp_visit_jealous
+		add_opinion = {
+			target = scope:hp_visit_chosen
+			modifier = hp_visit_jealous_opinion
+		}
+	}
+	hp_visit_hall_close_effect = yes
+	hp_visit_note_effect = { WHAT = praised }
+	trigger_event = hp_visit.0020
+}
+
+### Leaving it behind ###
+
+# Scope: a consort, or somebody who was one. None of it goes with them to another harem
+hp_visit_forget_effect = {
+	hp_visit_forget_one_effect = { NAME = hp_visit_liege }
+	hp_visit_forget_one_effect = { NAME = hp_visit_ago }
+	hp_visit_forget_one_effect = { NAME = hp_visit_unseen }
+	hp_visit_forget_one_effect = { NAME = hp_visit_closed }
+	hp_visit_forget_one_effect = { NAME = hp_visit_locked }
+	hp_visit_forget_one_effect = { NAME = hp_visit_barred }
+	hp_visit_forget_one_effect = { NAME = hp_visit_angry }
+	hp_visit_forget_one_effect = { NAME = hp_visit_let_in }
+	hp_visit_forget_one_effect = { NAME = hp_visit_knocked }
+	hp_visit_forget_one_effect = { NAME = hp_visit_waits }
+	hp_visit_forget_one_effect = { NAME = hp_visit_waited }
+	hp_visit_forget_one_effect = { NAME = hp_visit_asked }
+	hp_visit_forget_one_effect = { NAME = hp_visit_will_ask }
+	hp_visit_forget_one_effect = { NAME = hp_visit_wish }
+	hp_visit_forget_one_effect = { NAME = hp_visit_wish_target }
+	hp_visit_forget_one_effect = { NAME = hp_visit_promise }
+	hp_visit_forget_one_effect = { NAME = hp_visit_promise_left }
+	hp_visit_forget_one_effect = { NAME = hp_visit_promise_target }
+	hp_visit_forget_one_effect = { NAME = hp_visit_promise_soft }
+	hp_visit_forget_modifier_effect = { NAME = hp_visit_locked_modifier }
+	hp_visit_forget_modifier_effect = { NAME = hp_visit_room_next_modifier }
+	hp_visit_forget_modifier_effect = { NAME = hp_visit_room_garden_modifier }
+	hp_visit_forget_modifier_effect = { NAME = hp_visit_room_kids_modifier }
+	hp_visit_forget_modifier_effect = { NAME = hp_visit_room_art_modifier }
+}
+hp_visit_forget_one_effect = {
+	if = {
+		limit = { has_variable = $NAME$ }
+		remove_variable = $NAME$
+	}
+}
+hp_visit_forget_modifier_effect = {
+	if = {
+		limit = { has_character_modifier = $NAME$ }
+		remove_character_modifier = $NAME$
+	}
+}
+
+### Debug (hp_debug_visit_interaction). Root = a player ruler ###
+
+hp_debug_visit_light_effect = {
+	hp_visit_start_effect = yes
+	while = {
+		count = 12
+		hp_visit_light_effect = yes
+	}
+}
+hp_debug_visit_open_effect = {
+	hp_visit_start_effect = yes
+	every_consort = {
+		hp_visit_forget_one_effect = { NAME = hp_visit_closed }
+		hp_visit_forget_one_effect = { NAME = hp_visit_angry }
+		hp_visit_forget_one_effect = { NAME = hp_visit_knocked }
+		hp_visit_forget_one_effect = { NAME = hp_visit_asked }
+		hp_visit_unlock_effect = yes
+	}
+	every_child = {
+		hp_visit_forget_one_effect = { NAME = hp_visit_seen }
+	}
+	hp_visit_forget_one_effect = { NAME = hp_visit_hall_closed }
+	hp_visit_forget_one_effect = { NAME = hp_visit_garden_closed }
+	hp_visit_forget_one_effect = { NAME = hp_visit_accounts_closed }
+	hp_visit_forget_one_effect = { NAME = hp_visit_plots_closed }
+	hp_visit_forget_one_effect = { NAME = hp_visit_mother_closed }
+}
+hp_debug_visit_year_effect = {
+	hp_debug_visit_open_effect = yes
+	every_consort = {
+		limit = { has_variable = hp_visit_ago }
+		change_variable = {
+			name = hp_visit_ago
+			add = 12
+		}
+	}
+}
+hp_debug_visit_wish_effect = {
+	hp_visit_start_effect = yes
+	every_consort = {
+		hp_visit_forget_one_effect = { NAME = hp_visit_asked }
+		hp_visit_forget_one_effect = { NAME = hp_visit_talked }
+		set_variable = {
+			name = hp_visit_will_ask
+			months = 6
+		}
+	}
+}
+hp_debug_visit_break_effect = {
+	hp_visit_start_effect = yes
+	every_in_list = {
+		variable = hp_visit_promises
+		set_variable = {
+			name = hp_visit_promise_left
+			value = 1
+		}
+	}
+	hp_visit_promises_monthly_effect = yes
+}
+hp_debug_visit_keep_effect = {
+	hp_visit_start_effect = yes
+	every_in_list = {
+		variable = hp_visit_promises
+		add_to_temporary_list = hp_visit_promises_now
+	}
+	every_in_list = {
+		list = hp_visit_promises_now
+		hp_visit_promise_keep_effect = yes
+	}
+}
+hp_debug_visit_ill_effect = {
+	hp_visit_start_effect = yes
+	random_consort = {
+		limit = { hp_visit_is_about_trigger = yes }
+		add_trait = ill
+	}
+	random_consort = {
+		limit = { hp_visit_is_about_trigger = yes }
+		set_variable = {
+			name = hp_visit_angry
+			years = 5
+		}
+	}
+}

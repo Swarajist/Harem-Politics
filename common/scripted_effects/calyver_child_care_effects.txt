@@ -63,6 +63,7 @@ calyver_child_care_year_effect = {
 		}
 	}
 	hp_children_even_care_effect = yes
+	hp_visit_even_care_effect = yes
 	# The care bar shows the judged year until the engine's next update starts the new one
 	set_variable = {
 		name = hp_care_bar

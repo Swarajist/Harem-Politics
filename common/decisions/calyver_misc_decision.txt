@@ -288,9 +288,18 @@ visit_matriarch_decision = {
 				has_character_modifier = isolating_modifier
 			}
 		}
+		# On a visit to the harem (hp_visit.0001)
+		custom_tooltip = {
+			text = hp_visit_mother_closed_tt
+			NOT = { has_variable = hp_visit_mother_closed }
+		}
 	}
 
 	effect = {
+		set_variable = {
+			name = hp_visit_mother_closed
+			years = 3
+		}
 		save_scope_as = ruler_scope
 		trigger_event = {
 			id = harem_events.2100

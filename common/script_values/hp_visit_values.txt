@@ -1,0 +1,272 @@
+﻿## Harem Politics: Visit the Harem (docs/harem-visit-spec.md). Everywhere scope:harem_liege is the ruler ##
+
+# How many doors can have something behind them at once
+hp_visit_waiting_most = 3
+hp_visit_promises_most = 3
+
+# Scope: a consort, scope:harem_liege. What the ruler finds at their door: 0 open, 1 waiting for the ruler, 2 closed for a while,
+# 3 ill, 4 doesn't open, 5 locked by the ruler, 6 away
+hp_visit_door_state = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_visit_locked }
+		value = 5
+	}
+	else_if = {
+		limit = { hp_visit_is_away_trigger = yes }
+		value = 6
+	}
+	else_if = {
+		limit = { has_variable = hp_visit_let_in }
+		value = 0
+	}
+	else_if = {
+		limit = { hp_visit_is_ill_trigger = yes }
+		value = 3
+	}
+	else_if = {
+		limit = { hp_visit_is_angry_trigger = yes }
+		value = 4
+	}
+	else_if = {
+		limit = { has_variable = hp_visit_waits }
+		value = 1
+	}
+	else_if = {
+		limit = { has_variable = hp_visit_closed }
+		value = 2
+	}
+}
+# Scope: a consort. Months since the ruler last came; a consort who was never visited has waited longest
+hp_visit_months_away = {
+	value = 999
+	if = {
+		limit = { has_variable = hp_visit_ago }
+		value = var:hp_visit_ago
+	}
+}
+# The same, but somebody new has only waited since they came
+hp_visit_months_waited = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_visit_ago }
+		value = var:hp_visit_ago
+	}
+	else_if = {
+		limit = { has_variable = hp_visit_unseen }
+		value = var:hp_visit_unseen
+	}
+}
+hp_visit_years_away = {
+	value = hp_visit_months_away
+	divide = 12
+	floor = yes
+}
+# Whom the gallery shows first
+hp_visit_order_value = {
+	value = hp_visit_months_away
+	if = {
+		limit = {
+			scope:harem_liege = { has_variable = hp_visit_by_favor }
+		}
+		value = 0
+		if = {
+			limit = { has_variable = favor }
+			value = var:favor
+		}
+	}
+}
+# Scope: a consort. How many of the others the ruler has seen in the last year
+hp_visit_others_seen = {
+	value = 0
+	scope:harem_liege = {
+		every_consort = {
+			limit = {
+				this != scope:hp_visit_consort
+				has_variable = hp_visit_ago
+				var:hp_visit_ago < 12
+			}
+			add = 1
+		}
+	}
+}
+# What sitting down together is worth, 0 to 4: more after a long time, less if the ruler goes from door to door
+hp_visit_worth_value = {
+	value = 1
+	if = {
+		limit = { hp_visit_months_away >= 36 }
+		value = 4
+	}
+	else_if = {
+		limit = { hp_visit_months_away >= 12 }
+		value = 3
+	}
+	else_if = {
+		limit = { hp_visit_months_away >= 6 }
+		value = 2
+	}
+	if = {
+		limit = { hp_visit_others_seen >= 3 }
+		subtract = 1
+	}
+}
+
+# Scope: the ruler. How many doors have something behind them
+hp_visit_rooms_waiting = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_visit_lit_chambers }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = hp_visit_lit_hall }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = hp_visit_lit_garden }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = hp_visit_lit_kids }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = hp_visit_lit_office }
+		add = 1
+	}
+}
+hp_visit_waiting_value = {
+	value = hp_visit_rooms_waiting
+	every_consort = {
+		limit = { has_variable = hp_visit_waits }
+		add = 1
+	}
+}
+# Scope: the ruler. How many times the ruler has given their word, and hasn't kept it yet
+hp_visit_promises_open = {
+	value = 0
+	every_in_list = {
+		variable = hp_visit_promises
+		limit = { NOT = { has_variable = hp_visit_promise_soft } }
+		add = 1
+	}
+}
+# In a month: something new behind one of the doors
+hp_visit_light_chance = {
+	value = 30
+	if = {
+		limit = { hp_visit_rooms_waiting >= 1 }
+		value = 18
+	}
+	if = {
+		limit = { hp_visit_rooms_waiting >= 2 }
+		value = 10
+	}
+	if = {
+		limit = { hp_visit_rooms_waiting >= hp_visit_waiting_most }
+		value = 0
+	}
+}
+
+# An apology through the door: the ruler's diplomacy, 5 to 95
+hp_visit_apology_chance = {
+	value = 15
+	add = {
+		value = scope:harem_liege.diplomacy
+		multiply = 3
+	}
+	if = {
+		limit = { has_trait = forgiving }
+		add = 25
+	}
+	if = {
+		limit = { has_trait = compassionate }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = vengeful }
+		add = -20
+	}
+	if = {
+		limit = { has_trait = stubborn }
+		add = -10
+	}
+	min = 5
+	max = 95
+}
+# To be let in although the door is closed
+hp_visit_knock_chance = {
+	value = 25
+	if = {
+		limit = {
+			OR = {
+				has_relation_friend = scope:harem_liege
+				has_relation_best_friend = scope:harem_liege
+			}
+		}
+		add = 35
+	}
+	if = {
+		limit = {
+			OR = {
+				has_relation_lover = scope:harem_liege
+				has_relation_soulmate = scope:harem_liege
+			}
+		}
+		add = 35
+	}
+	if = {
+		limit = { has_character_modifier = beloved_consort_modifier }
+		add = 20
+	}
+	if = {
+		limit = { has_character_modifier = favored_consort_modifier }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = gregarious }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = shy }
+		add = -15
+	}
+	min = 5
+	max = 95
+}
+# Peace between two rivals: the ruler's diplomacy, 10 to 90
+hp_visit_peace_chance = {
+	value = 10
+	add = {
+		value = scope:harem_liege.diplomacy
+		multiply = 3
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = vengeful
+				has_trait = stubborn
+			}
+		}
+		add = -10
+	}
+	if = {
+		limit = { has_trait = forgiving }
+		add = 15
+	}
+	min = 10
+	max = 90
+}
+
+hp_visit_order_cost = 25
+hp_visit_physician_cost = 25
+hp_visit_amends_cost = {
+	value = hp_gift_cost_generous
+}
+hp_visit_accounts_value = {
+	value = monthly_character_income
+	multiply = 2
+	min = 10
+	max = 300
+	round = yes
+}

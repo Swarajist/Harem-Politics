@@ -292,3 +292,15 @@ hp_ai_spouses = {
 	hp_ai_spouses_enormous = {
 	}
 }
+# Whether the events of a player's harem wait behind its doors until they visit (hp_visit_doors_on_trigger), or come on their own
+hp_harem_doors = {
+	categories = {
+		harem_politics difficulty
+	}
+
+	default = hp_harem_doors_behind
+	hp_harem_doors_behind = {
+	}
+	hp_harem_doors_come = {
+	}
+}

@@ -63,9 +63,10 @@ can_visit_harem_notification = {
 			limit = {
 				has_variable = visit_harem_decision_notification
 				calyver_can_open_harem_window_trigger = yes
-				can_visit_harem_trigger = {
-					HAREM_LIEGE = root
-				}
+				is_available = yes
+				NOT = { has_trait_with_flag = illness }
+				# Somebody is waiting for you there
+				hp_visit_waiting_value >= 1
 			}
 			try_create_important_action = {
 				important_action_type = can_visit_harem_notification

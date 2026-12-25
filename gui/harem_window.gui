@@ -1796,8 +1796,8 @@ types harem_types {
 							onclick = "[CloseGameView( 'court_window' )]"
 							onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-							enabled = "[Not( Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet ) )]"
-							tooltip = "[SelectLocalization( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), 'HP_HAREM_VISIT_COOLDOWN_TT', SelectLocalization( GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet, 'HP_HAREM_VISIT_BLOCKED_TT', 'HP_HAREM_VISIT_SQUARE_TT' ) )]"
+							enabled = "[Not( GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet )]"
+							tooltip = "[SelectLocalization( GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet, 'HP_HAREM_VISIT_BLOCKED_TT', 'HP_HAREM_VISIT_SQUARE_TT' )]"
 
 							icon = {
 								parentanchor = center
@@ -2693,9 +2693,8 @@ types harem_types {
 								onclick = "[CloseGameView( 'court_window' )]"
 								onclick = "[GetScriptedGui('hp_close_harem_window').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								onclick = "[GetScriptedGui('visit_harem_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-								enabled = "[Not( Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet ) )]"
-								tooltip = "[SelectLocalization( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), 'HP_HAREM_VISIT_COOLDOWN_TT', 'HP_HAREM_VISIT_BLOCKED_TT' )]"
-								tooltip_visible = "[Or( Or( GetPlayer.MakeScope.Var('flag_visited_harem').IsSet, GetPlayer.MakeScope.Var('flag_is_visiting_harem').IsSet ), GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet )]"
+								enabled = "[Not( GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet )]"
+								tooltip = "[SelectLocalization( GetPlayer.MakeScope.Var('hp_visit_blocked').IsSet, 'HP_HAREM_VISIT_BLOCKED_TT', 'HP_HAREM_VISIT_OPEN_TT' )]"
 							}
 
 							button_checkbox = {

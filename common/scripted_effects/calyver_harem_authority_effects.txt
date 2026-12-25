@@ -1461,7 +1461,7 @@ calyver_harem_authority_flashpoint_check_effect = {
 				name = hp_auth_flashpoint_cooldown
 				months = 12
 			}
-			trigger_event = calyver_harem_authority.0001
+			hp_visit_quarrel_effect = yes
 		}
 	}
 }

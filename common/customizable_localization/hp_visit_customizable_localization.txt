@@ -1,0 +1,97 @@
+﻿## Harem Politics: Visit the Harem. What a card in the gallery says, and what a promise is about ##
+
+hp_visit_card_favor = {
+	type = character
+
+	text = {
+		trigger = { has_character_modifier = beloved_consort_modifier }
+		localization_key = hp_visit_card_favor_5
+	}
+	text = {
+		trigger = { has_character_modifier = favored_consort_modifier }
+		localization_key = hp_visit_card_favor_4
+	}
+	text = {
+		trigger = { has_character_modifier = unfavored_consort_modifier }
+		localization_key = hp_visit_card_favor_2
+	}
+	text = {
+		trigger = { has_character_modifier = forgotten_consort_modifier }
+		localization_key = hp_visit_card_favor_1
+	}
+	text = {
+		localization_key = hp_visit_card_favor_3
+		fallback = yes
+	}
+}
+
+# var:hp_visit_state (hp_visit_door_state)
+hp_visit_card_door = {
+	type = character
+
+	text = {
+		trigger = { var:hp_visit_state ?= 1 }
+		localization_key = hp_visit_card_door_1
+	}
+	text = {
+		trigger = { var:hp_visit_state ?= 2 }
+		localization_key = hp_visit_card_door_2
+	}
+	text = {
+		trigger = { var:hp_visit_state ?= 3 }
+		localization_key = hp_visit_card_door_3
+	}
+	text = {
+		trigger = { var:hp_visit_state ?= 4 }
+		localization_key = hp_visit_card_door_4
+	}
+	text = {
+		trigger = { var:hp_visit_state ?= 5 }
+		localization_key = hp_visit_card_door_5
+	}
+	text = {
+		trigger = { var:hp_visit_state ?= 6 }
+		localization_key = hp_visit_card_door_6
+	}
+	text = {
+		localization_key = hp_visit_card_door_0
+		fallback = yes
+	}
+}
+
+hp_visit_promise_about = {
+	type = character
+
+	text = {
+		trigger = { var:hp_visit_promise ?= flag:post }
+		localization_key = hp_visit_promise_post
+	}
+	text = {
+		trigger = { var:hp_visit_promise ?= flag:match }
+		localization_key = hp_visit_promise_match
+	}
+	text = {
+		trigger = { var:hp_visit_promise ?= flag:land }
+		localization_key = hp_visit_promise_land
+	}
+	text = {
+		trigger = { var:hp_visit_promise ?= flag:relative }
+		localization_key = hp_visit_promise_relative
+	}
+	text = {
+		trigger = { var:hp_visit_promise ?= flag:prisoner }
+		localization_key = hp_visit_promise_prisoner
+	}
+	text = {
+		trigger = { var:hp_visit_promise ?= flag:peace }
+		localization_key = hp_visit_promise_peace
+	}
+	text = {
+		trigger = { var:hp_visit_promise ?= flag:room }
+		localization_key = hp_visit_promise_room
+	}
+	text = {
+		localization_key = hp_visit_promise_come
+		fallback = yes
+	}
+}

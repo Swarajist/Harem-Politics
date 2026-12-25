@@ -1,0 +1,12 @@
+﻿## Harem Politics: Visit the Harem. Root = the player, scope:pick = whose portrait was clicked in the gallery ##
+
+hp_visit_pick_gui = {
+	scope = character
+	saved_scopes = { pick }
+	effect = {
+		set_variable = {
+			name = hp_visit_pick
+			value = scope:pick
+		}
+	}
+}

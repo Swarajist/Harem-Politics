@@ -4,6 +4,8 @@
 ## First event ##
 #################
 harem_events.1111 = {
+	# What the Visit button used to open; the harem is hp_visit_events.txt now
+	orphan = yes
 	hidden = yes
 	
 	# trigger = {

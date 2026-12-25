@@ -447,6 +447,7 @@ calyver_household_monthly_effect = {
 	calyver_harem_authority_monthly_effect = yes
 	hp_officer_tasks_monthly_effect = yes
 	hp_arts_monthly_effect = yes
+	hp_visit_monthly_effect = yes
 }
 
 # Root = a player ruler. Splendor's monthly drift toward the Baseline (hp_spl_monthly_change), never below 0. The

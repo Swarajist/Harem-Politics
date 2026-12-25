@@ -1,0 +1,728 @@
+﻿## Harem Politics: Visit the Harem. Written by a script (ck3tools/hp_visit/gen_doors.py): which event waits behind which door ##
+
+# Root = a player ruler. Something happens behind one of the doors that have nothing behind them yet, and it waits there for six months
+hp_visit_light_effect = {
+	random_list = {
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_0001 }
+				hp_visit_can_0001_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 0001
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_0008 }
+				hp_visit_can_0008_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 0008
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_0011 }
+				hp_visit_can_0011_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 0011
+			}
+		}
+		75 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_1013 }
+				hp_visit_can_1013_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 1013
+			}
+		}
+		150 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_0028 }
+				hp_visit_can_0028_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 0028
+			}
+		}
+		75 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_0031 }
+				hp_visit_can_0031_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 0031
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_1039 }
+				hp_visit_can_1039_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 1039
+			}
+		}
+		75 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_1042 }
+				hp_visit_can_1042_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 1042
+			}
+		}
+		50 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_0047 }
+				hp_visit_can_0047_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 0047
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_0051 }
+				hp_visit_can_0051_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 0051
+			}
+		}
+		150 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_1054 }
+				hp_visit_can_1054_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 1054
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_chambers }
+				NOT = { has_variable = hp_visit_had_1045 }
+				hp_visit_can_1045_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = chambers
+				KEY = 1045
+			}
+		}
+		75 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_0002 }
+				hp_visit_can_0002_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = 0002
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_0019 }
+				hp_visit_can_0019_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = 0019
+			}
+		}
+		75 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_0032 }
+				hp_visit_can_0032_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = 0032
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_0036 }
+				hp_visit_can_0036_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = 0036
+			}
+		}
+		120 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_0037 }
+				hp_visit_can_0037_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = 0037
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_0040 }
+				hp_visit_can_0040_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = 0040
+			}
+		}
+		150 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_0041 }
+				hp_visit_can_0041_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = 0041
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_1050 }
+				hp_visit_can_1050_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = 1050
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_0053 }
+				hp_visit_can_0053_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = 0053
+			}
+		}
+		60 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_he_1011 }
+				hp_visit_can_he_1011_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = he_1011
+			}
+		}
+		60 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_hall }
+				NOT = { has_variable = hp_visit_had_he_1013 }
+				hp_visit_can_he_1013_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = hall
+				KEY = he_1013
+			}
+		}
+		25 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_garden }
+				NOT = { has_variable = hp_visit_had_0009 }
+				hp_visit_can_0009_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = garden
+				KEY = 0009
+			}
+		}
+		25 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_garden }
+				NOT = { has_variable = hp_visit_had_0010 }
+				hp_visit_can_0010_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = garden
+				KEY = 0010
+			}
+		}
+		60 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_garden }
+				NOT = { has_variable = hp_visit_had_0016 }
+				hp_visit_can_0016_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = garden
+				KEY = 0016
+			}
+		}
+		25 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_garden }
+				NOT = { has_variable = hp_visit_had_0017 }
+				hp_visit_can_0017_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = garden
+				KEY = 0017
+			}
+		}
+		75 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_garden }
+				NOT = { has_variable = hp_visit_had_0020 }
+				hp_visit_can_0020_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = garden
+				KEY = 0020
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_garden }
+				NOT = { has_variable = hp_visit_had_0043 }
+				hp_visit_can_0043_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = garden
+				KEY = 0043
+			}
+		}
+		40 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_garden }
+				NOT = { has_variable = hp_visit_had_he_0004 }
+				hp_visit_can_he_0004_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = garden
+				KEY = he_0004
+			}
+		}
+		60 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_garden }
+				NOT = { has_variable = hp_visit_had_he_1014 }
+				hp_visit_can_he_1014_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = garden
+				KEY = he_1014
+			}
+		}
+		60 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_garden }
+				NOT = { has_variable = hp_visit_had_he_1015 }
+				hp_visit_can_he_1015_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = garden
+				KEY = he_1015
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_kids }
+				NOT = { has_variable = hp_visit_had_0006 }
+				hp_visit_can_0006_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = kids
+				KEY = 0006
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_office }
+				NOT = { has_variable = hp_visit_had_0004 }
+				hp_visit_can_0004_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = office
+				KEY = 0004
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_office }
+				NOT = { has_variable = hp_visit_had_0005 }
+				hp_visit_can_0005_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = office
+				KEY = 0005
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_office }
+				NOT = { has_variable = hp_visit_had_0012 }
+				hp_visit_can_0012_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = office
+				KEY = 0012
+			}
+		}
+		100 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_office }
+				NOT = { has_variable = hp_visit_had_1049 }
+				hp_visit_can_1049_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = office
+				KEY = 1049
+			}
+		}
+		60 = {
+			trigger = {
+				NOT = { has_variable = hp_visit_lit_office }
+				NOT = { has_variable = hp_visit_had_hs_0001 }
+				hp_visit_can_hs_0001_trigger = yes
+			}
+			hp_visit_light_door_effect = {
+				ROOM = office
+				KEY = hs_0001
+			}
+		}
+	}
+}
+
+# Root = a player ruler. What waits in: chambers. If it can't happen any more, it is over by the time you come
+hp_visit_open_chambers_effect = {
+	if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_0001
+			hp_visit_can_0001_trigger = yes
+		}
+		trigger_event = harem_politics.0001
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_0008
+			hp_visit_can_0008_trigger = yes
+		}
+		trigger_event = harem_politics.0008
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_0011
+			hp_visit_can_0011_trigger = yes
+		}
+		trigger_event = harem_politics.0011
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_1013
+			hp_visit_can_1013_trigger = yes
+		}
+		trigger_event = harem_politics.1013
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_0028
+			hp_visit_can_0028_trigger = yes
+		}
+		trigger_event = harem_politics.0028
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_0031
+			hp_visit_can_0031_trigger = yes
+		}
+		trigger_event = harem_politics.0031
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_1039
+			hp_visit_can_1039_trigger = yes
+		}
+		trigger_event = harem_politics.1039
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_1042
+			hp_visit_can_1042_trigger = yes
+		}
+		trigger_event = harem_politics.1042
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_0047
+			hp_visit_can_0047_trigger = yes
+		}
+		trigger_event = harem_politics.0047
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_0051
+			hp_visit_can_0051_trigger = yes
+		}
+		trigger_event = harem_politics.0051
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_1054
+			hp_visit_can_1054_trigger = yes
+		}
+		trigger_event = harem_politics.1054
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_chambers ?= flag:hpv_1045
+			hp_visit_can_1045_trigger = yes
+		}
+		trigger_event = harem_politics.1045
+	}
+	else = { trigger_event = hp_visit.0070 }
+	remove_variable = hp_visit_lit_chambers
+}
+
+# Root = a player ruler. What waits in: hall. If it can't happen any more, it is over by the time you come
+hp_visit_open_hall_effect = {
+	if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_0002
+			hp_visit_can_0002_trigger = yes
+		}
+		trigger_event = harem_politics.0002
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_0019
+			hp_visit_can_0019_trigger = yes
+		}
+		trigger_event = harem_politics.0019
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_0032
+			hp_visit_can_0032_trigger = yes
+		}
+		trigger_event = harem_politics.0032
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_0036
+			hp_visit_can_0036_trigger = yes
+		}
+		trigger_event = harem_politics.0036
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_0037
+			hp_visit_can_0037_trigger = yes
+		}
+		trigger_event = harem_politics.0037
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_0040
+			hp_visit_can_0040_trigger = yes
+		}
+		trigger_event = harem_politics.0040
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_0041
+			hp_visit_can_0041_trigger = yes
+		}
+		trigger_event = harem_politics.0041
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_1050
+			hp_visit_can_1050_trigger = yes
+		}
+		trigger_event = harem_politics.1050
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_0053
+			hp_visit_can_0053_trigger = yes
+		}
+		trigger_event = harem_politics.0053
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_he_1011
+			hp_visit_can_he_1011_trigger = yes
+		}
+		trigger_event = harem_events.1011
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_hall ?= flag:hpv_he_1013
+			hp_visit_can_he_1013_trigger = yes
+		}
+		trigger_event = harem_events.1013
+	}
+	else = { trigger_event = hp_visit.0070 }
+	remove_variable = hp_visit_lit_hall
+}
+
+# Root = a player ruler. What waits in: garden. If it can't happen any more, it is over by the time you come
+hp_visit_open_garden_effect = {
+	if = {
+		limit = {
+			var:hp_visit_lit_garden ?= flag:hpv_0009
+			hp_visit_can_0009_trigger = yes
+		}
+		trigger_event = harem_politics.0009
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_garden ?= flag:hpv_0010
+			hp_visit_can_0010_trigger = yes
+		}
+		trigger_event = harem_politics.0010
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_garden ?= flag:hpv_0016
+			hp_visit_can_0016_trigger = yes
+		}
+		trigger_event = harem_politics.0016
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_garden ?= flag:hpv_0017
+			hp_visit_can_0017_trigger = yes
+		}
+		trigger_event = harem_politics.0017
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_garden ?= flag:hpv_0020
+			hp_visit_can_0020_trigger = yes
+		}
+		trigger_event = harem_politics.0020
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_garden ?= flag:hpv_0043
+			hp_visit_can_0043_trigger = yes
+		}
+		trigger_event = harem_politics.0043
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_garden ?= flag:hpv_he_0004
+			hp_visit_can_he_0004_trigger = yes
+		}
+		trigger_event = harem_events.0004
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_garden ?= flag:hpv_he_1014
+			hp_visit_can_he_1014_trigger = yes
+		}
+		trigger_event = harem_events.1014
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_garden ?= flag:hpv_he_1015
+			hp_visit_can_he_1015_trigger = yes
+		}
+		trigger_event = harem_events.1015
+	}
+	else = { trigger_event = hp_visit.0070 }
+	remove_variable = hp_visit_lit_garden
+}
+
+# Root = a player ruler. What waits in: kids. If it can't happen any more, it is over by the time you come
+hp_visit_open_kids_effect = {
+	if = {
+		limit = {
+			var:hp_visit_lit_kids ?= flag:hpv_0006
+			hp_visit_can_0006_trigger = yes
+		}
+		trigger_event = harem_politics.0006
+	}
+	else = { trigger_event = hp_visit.0070 }
+	remove_variable = hp_visit_lit_kids
+}
+
+# Root = a player ruler. What waits in: office. If it can't happen any more, it is over by the time you come
+hp_visit_open_office_effect = {
+	if = {
+		limit = {
+			var:hp_visit_lit_office ?= flag:hpv_quarrel
+			calyver_harem_authority_flashpoint_trigger = yes
+		}
+		trigger_event = calyver_harem_authority.0001
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_office ?= flag:hpv_0004
+			hp_visit_can_0004_trigger = yes
+		}
+		trigger_event = harem_politics.0004
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_office ?= flag:hpv_0005
+			hp_visit_can_0005_trigger = yes
+		}
+		trigger_event = harem_politics.0005
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_office ?= flag:hpv_0012
+			hp_visit_can_0012_trigger = yes
+		}
+		trigger_event = harem_politics.0012
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_office ?= flag:hpv_1049
+			hp_visit_can_1049_trigger = yes
+		}
+		trigger_event = harem_politics.1049
+	}
+	else_if = {
+		limit = {
+			var:hp_visit_lit_office ?= flag:hpv_hs_0001
+			hp_visit_can_hs_0001_trigger = yes
+		}
+		trigger_event = hp_head_seat.0001
+	}
+	else = { trigger_event = hp_visit.0070 }
+	remove_variable = hp_visit_lit_office
+}

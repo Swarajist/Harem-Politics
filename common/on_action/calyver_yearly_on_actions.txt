@@ -29,6 +29,7 @@ random_yearly_everyone_pulse = {
 calyver_random_yearly_playable_events = {
 	trigger = {			# On_actions can have triggers. If an on_action fires and its trigger returns false, nothing happens
 		hp_accepts_harems = yes
+		hp_visit_doors_on_trigger = no	# For a player, these wait behind the doors of the harem (hp_visit_light_effect)
 	}
 	random_events = {	# A single event will be picked to fire
 		

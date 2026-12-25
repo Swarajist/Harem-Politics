@@ -1,0 +1,99 @@
+﻿## Harem Politics: Visit the Harem (hp_visit_events.txt) ##
+
+hp_visit_talk_opinion = {
+	opinion = 5
+	decaying = yes
+	years = 2
+}
+hp_visit_refused_opinion = {
+	opinion = -10
+	decaying = yes
+	years = 3
+}
+# The ruler gave their word, and kept it
+hp_visit_kept_word_opinion = {
+	opinion = 30
+	decaying = yes
+	years = 10
+}
+# The ruler promised nothing, and did it all the same
+hp_visit_did_see_opinion = {
+	opinion = 15
+	decaying = yes
+	years = 5
+}
+hp_visit_broken_word_opinion = {
+	opinion = -40
+	decaying = yes
+	years = 10
+}
+hp_visit_locked_opinion = {
+	opinion = -40
+	decaying = yes
+	years = 10
+}
+# Another of the harem was locked in
+hp_visit_locked_others_opinion = {
+	opinion = -5
+	decaying = yes
+	years = 3
+}
+hp_visit_let_out_opinion = {
+	opinion = 10
+	decaying = yes
+	years = 3
+}
+hp_visit_barred_opinion = {
+	opinion = -20
+	decaying = yes
+	years = 5
+}
+# The Keeper opened the door for the ruler
+hp_visit_forced_opinion = {
+	opinion = -20
+	decaying = yes
+	years = 5
+}
+hp_visit_bedside_opinion = {
+	opinion = 25
+	decaying = yes
+	years = 5
+}
+hp_visit_physician_opinion = {
+	opinion = 10
+	decaying = yes
+	years = 3
+}
+# The special rooms
+hp_visit_moved_in_opinion = {
+	opinion = 15
+	decaying = yes
+	years = 5
+}
+hp_visit_moved_out_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 3
+}
+hp_visit_jealous_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 3
+}
+# A child, after an afternoon with the ruler
+hp_visit_child_opinion = {
+	opinion = 15
+	decaying = yes
+	years = 5
+}
+# The Keeper: the ruler had to see to somebody's rooms themselves
+hp_visit_shown_up_opinion = {
+	opinion = -10
+	decaying = yes
+	years = 3
+}
+hp_visit_accounts_opinion = {
+	opinion = -5
+	decaying = yes
+	years = 2
+}

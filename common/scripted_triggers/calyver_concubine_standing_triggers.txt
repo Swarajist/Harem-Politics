@@ -543,8 +543,8 @@ calyver_harem_before_puberty_trigger = {
 	}
 }
 
-# Root = scope:harem_liege, the keeper. Everything that keeps them from visiting their harem, the cooldowns aside
-# (flag_visited_harem and flag_is_visiting_harem, counted down by the window itself).
+# Root = scope:harem_liege, the keeper. Everything that keeps them from visiting their harem. Whoever can't be seen there only keeps
+# their own door shut (hp_visit_door_state).
 calyver_harem_visit_blocked_trigger = {
 	OR = {
 		has_trait_with_flag = illness
@@ -553,16 +553,8 @@ calyver_harem_visit_blocked_trigger = {
 		NOT = {
 			any_consort = {
 				is_courtier_of = scope:harem_liege
-				is_available_healthy_adult = yes
-				trigger_if = {
-					limit = { is_travelling = yes }
-					current_travel_plan = { travel_plan_owner = scope:harem_liege }
-				}
-				trigger_else = {
-					scope:harem_liege = { exists = location }
-					location ?= scope:harem_liege.location
-				}
-				count >= 3
+				is_adult = yes
+				count >= 2
 			}
 		}
 	}

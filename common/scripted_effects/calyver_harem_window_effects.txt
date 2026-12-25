@@ -1643,7 +1643,7 @@ calyver_update_harem_panel_effect = {
 		set_variable = hp_harem_rel_first_asc
 	}
 
-	# Visiting: blocked by anything but the cooldown (the window counts the cooldown down itself)
+	# Visiting: what keeps the ruler themselves from it
 	if = {
 		limit = { calyver_harem_visit_blocked_trigger = yes }
 		set_variable = hp_visit_blocked
@@ -2231,19 +2231,8 @@ calyver_setup_nine_concubines_slot_effect = {
 		}
 	}
 }
-visit_harem_effect = {
-	if = {
-		limit = {
-			has_variable = harem_roll_count
-		}
-		remove_variable = harem_roll_count
-	}
-	set_variable = {
-		name = flag_is_visiting_harem
-		months = 3
-	}
-	trigger_event = harem_events.1111
-}
+# Root = the player. The Visit button: the harem is always open (hp_visit_events.txt)
+visit_harem_effect = { hp_visit_enter_effect = yes }
 add_visited_harem_variable_effect = {
 	if = {
 		limit = {

@@ -1,0 +1,30 @@
+﻿## Harem Politics: Visit the Harem. The monthly tick is in calyver_household_monthly_effect ##
+
+# What still comes to a player ruler although events wait behind the doors (game rule): a loss, and letters from outside
+random_yearly_playable_pulse = {
+	on_actions = { hp_visit_yearly_callers }
+}
+hp_visit_yearly_callers = {
+	trigger = { hp_visit_doors_on_trigger = yes }
+	random_events = {
+		chance_to_happen = 50
+		100 = harem_politics.0022	# Noble Consort Hua makes Zhen Huan miscarry
+		75 = harem_politics.0029	# A ruler asks you to promote their relative
+		100 = harem_politics.0048	# A relative of an unfavored consort writes to you
+		400 = 0
+	}
+}
+
+# A player ruler dies: the doors open, and nobody lives in a special room any more
+on_death = {
+	on_actions = { hp_visit_on_ruler_death }
+}
+hp_visit_on_ruler_death = {
+	trigger = {
+		is_ai = no
+		has_variable = hp_visit_started
+	}
+	effect = {
+		every_consort = { hp_visit_forget_effect = yes }
+	}
+}

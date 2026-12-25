@@ -1,0 +1,129 @@
+﻿### Harem Politics: Visit the Harem. The gallery of people to choose from (the ruler's variable list hp_visit_list), over the
+### upper part of the event window. A click notes who it was (hp_visit_pick_gui) and takes the option with "reason = hp_visit_pick"
+widget = {
+	name = "event_window_widget_hp_visit_gallery"
+	parentanchor = top|hcenter
+	position = { -30 44 }
+	size = { 1240 352 }
+
+	hbox = {
+		parentanchor = top|hcenter
+		ignoreinvisible = yes
+		datamodel = "[EventWindowData.GetOptions]"
+
+		item = {
+			hbox = {
+				ignoreinvisible = yes
+				datamodel = "[EventOption.Reasons]"
+
+				item = {
+					container = {
+						visible = "[ReasonItem.IsFlag( 'hp_visit_pick' )]"
+
+						fixedgridbox = {
+							name = "hp_visit_people"
+							addcolumn = 124
+							addrow = 176
+							datamodel_wrap = 10
+							flipdirection = yes
+							datamodel = "[GetPlayer.MakeScope.GetList('hp_visit_list')]"
+
+							item = {
+								widget = {
+									size = { 120 172 }
+									datacontext = "[Scope.GetCharacter]"
+
+									button_normal = {
+										size = { 100% 100% }
+										onclick = "[GetScriptedGui('hp_visit_pick_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', Character.MakeScope ).End )]"
+										onclick = "[EventOption.Select]"
+
+										background = {
+											using = Background_Area_Dark
+											alpha = 0.75
+										}
+									}
+
+									portrait_button = {
+										parentanchor = top|hcenter
+										position = { 0 2 }
+										size = { 84 105 }
+										using = portrait_base
+										mask = "gfx/portraits/portrait_mask_head_small.dds"
+										portrait_texture = "[Character.GetPortrait( 'environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+
+										blockoverride "portrait_button_template_onclick" {
+											onclick = "[GetScriptedGui('hp_visit_pick_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', Character.MakeScope ).End )]"
+											onclick = "[EventOption.Select]"
+										}
+									}
+
+									vbox = {
+										parentanchor = bottom|hcenter
+										margin_bottom = 4
+										spacing = -2
+										alwaystransparent = yes
+
+										text_single = {
+											text = "[Character.GetFirstNameNoTooltip]"
+											default_format = "#high"
+											max_width = 114
+											align = center
+											fontsize_min = 12
+											alwaystransparent = yes
+										}
+										text_single = {
+											visible = "[Character.IsAdult]"
+											text = "[Character.Custom('hp_visit_card_favor')]"
+											using = Font_Size_Small
+											max_width = 114
+											align = center
+											fontsize_min = 11
+											alwaystransparent = yes
+										}
+										text_single = {
+											visible = "[Not( Character.IsAdult )]"
+											text = "HP_VISIT_CARD_AGE"
+											using = Font_Size_Small
+											max_width = 114
+											align = center
+											alwaystransparent = yes
+										}
+										text_single = {
+											visible = "[And( Character.IsAdult, EqualTo_CFixedPoint( Character.MakeScope.Var('hp_visit_state').GetValue, '(CFixedPoint)2' ) )]"
+											text = "HP_VISIT_CARD_CLOSED"
+											using = Font_Size_Small
+											max_width = 114
+											align = center
+											fontsize_min = 11
+											alwaystransparent = yes
+										}
+										text_single = {
+											visible = "[And( Character.IsAdult, Not( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_visit_state').GetValue, '(CFixedPoint)2' ) ) )]"
+											text = "[Character.Custom('hp_visit_card_door')]"
+											using = Font_Size_Small
+											max_width = 114
+											align = center
+											fontsize_min = 11
+											alwaystransparent = yes
+										}
+										text_single = {
+											visible = "[Character.IsAdult]"
+											text = "HP_VISIT_CARD_SEEN"
+											default_format = "#low"
+											using = Font_Size_Small
+											max_width = 114
+											align = center
+											fontsize_min = 11
+											alwaystransparent = yes
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,252 @@
+﻿## Harem Politics: Visit the Harem (docs/harem-visit-spec.md), a rough first version. Everywhere scope:harem_liege is the ruler ##
+
+# Root = a ruler. Events wait behind the doors of the harem instead of coming to the ruler (game rule)
+hp_visit_doors_on_trigger = {
+	is_ai = no
+	has_game_rule = hp_harem_doors_behind
+	calyver_can_open_harem_window_trigger = yes
+}
+
+# Scope: a consort. Lives in the harem and can be called on
+hp_visit_member_trigger = {
+	hp_duty_consort_trigger = { LIEGE = scope:harem_liege }
+}
+# Scope: a consort. Not here at the moment
+hp_visit_is_away_trigger = {
+	trigger_if = {
+		limit = { is_travelling = yes }
+		NOT = { current_travel_plan ?= { travel_plan_owner = scope:harem_liege } }
+	}
+	trigger_else = {
+		NOT = { location ?= scope:harem_liege.location }
+	}
+}
+# Scope: a consort. In bed with something that keeps visitors out
+hp_visit_is_ill_trigger = {
+	OR = {
+		has_trait = ill
+		has_contagious_deadly_disease_trigger = yes
+	}
+}
+# Scope: a consort. Doesn't open to the ruler: a broken promise, or worse
+hp_visit_is_angry_trigger = {
+	OR = {
+		has_variable = hp_visit_angry
+		has_relation_rival = scope:harem_liege
+		has_relation_nemesis = scope:harem_liege
+		opinion = {
+			target = scope:harem_liege
+			value <= -50
+		}
+	}
+}
+# Scope: a consort. The ruler can go in (hp_visit_door_state)
+hp_visit_door_opens_trigger = {
+	hp_visit_door_state <= 1
+}
+# Scope: a consort. Can be met outside of their rooms: in the hall, the garden, the children's rooms
+hp_visit_is_about_trigger = {
+	hp_visit_member_trigger = yes
+	NOT = { has_variable = hp_visit_locked }
+	hp_visit_is_away_trigger = no
+	hp_visit_is_ill_trigger = no
+}
+# Scope: a consort. The Keeper has let their rooms go, or the harem has
+hp_visit_is_neglected_trigger = {
+	OR = {
+		has_character_modifier = hp_neglect_threadbare_modifier
+		has_character_modifier = hp_neglect_quarters_modifier
+		has_character_modifier = hp_neglect_underfed_modifier
+		has_character_modifier = hp_neglect_unattended_modifier
+		has_character_modifier = hp_neglect_malnourished_modifier
+		has_character_modifier = hp_neglect_forsaken_modifier
+	}
+}
+
+### Special rooms ###
+
+# Scope: a consort. Has one of the four special rooms
+hp_visit_has_room_trigger = {
+	OR = {
+		hp_visit_lives_in_trigger = { ROOM = next }
+		hp_visit_lives_in_trigger = { ROOM = garden }
+		hp_visit_lives_in_trigger = { ROOM = kids }
+		hp_visit_lives_in_trigger = { ROOM = art }
+	}
+}
+hp_visit_lives_in_trigger = {
+	save_temporary_scope_as = hp_visit_lodger
+	scope:harem_liege = { var:hp_visit_room_$ROOM$ ?= scope:hp_visit_lodger }
+}
+
+### Promises. Scope: a consort ###
+
+# What they could ask for
+hp_visit_wish_post_trigger = {
+	has_any_court_position = no
+	is_incapable = no
+	scope:harem_liege = { can_have_four_consorts_trigger = no }
+}
+hp_visit_wish_match_child_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_married = no
+	is_concubine = no
+	is_betrothed = no
+	is_imprisoned = no
+	is_ruler = no
+	is_courtier_of = scope:harem_liege
+	NOR = {
+		has_trait = devoted
+		has_trait = eunuch
+		has_trait = incapable
+	}
+}
+hp_visit_wish_land_child_trigger = {
+	is_child_of = scope:harem_liege
+	is_alive = yes
+	is_adult = yes
+	is_female = no
+	is_ruler = no
+	is_imprisoned = no
+	is_courtier_of = scope:harem_liege
+	NOR = {
+		has_trait = devoted
+		has_trait = eunuch
+		has_trait = incapable
+		has_trait = disinherited
+	}
+}
+hp_visit_wish_relative_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_ruler = no
+	is_imprisoned = no
+	is_pool_character = yes
+	is_incapable = no
+	in_diplomatic_range = scope:harem_liege
+}
+hp_visit_wish_prisoner_trigger = {
+	is_alive = yes
+	is_imprisoned_by = scope:harem_liege
+}
+hp_visit_wish_rival_trigger = {
+	hp_visit_member_trigger = yes
+	has_relation_rival = $CONSORT$
+}
+hp_visit_wish_room_trigger = {
+	hp_visit_has_room_trigger = no
+}
+hp_visit_may_ask_trigger = {
+	NOR = {
+		has_variable = hp_visit_promise
+		has_variable = hp_visit_asked
+	}
+	hp_visit_is_angry_trigger = no
+}
+
+# A promise has been kept
+hp_visit_promise_kept_trigger = {
+	OR = {
+		AND = {
+			var:hp_visit_promise ?= flag:post
+			has_any_court_position = yes
+		}
+		AND = {
+			var:hp_visit_promise ?= flag:match
+			var:hp_visit_promise_target ?= {
+				OR = {
+					is_married = yes
+					is_concubine = yes
+					is_betrothed = yes
+				}
+			}
+		}
+		AND = {
+			var:hp_visit_promise ?= flag:land
+			var:hp_visit_promise_target ?= { is_ruler = yes }
+		}
+		AND = {
+			var:hp_visit_promise ?= flag:relative
+			var:hp_visit_promise_target ?= {
+				OR = {
+					is_courtier_of = scope:harem_liege
+					is_vassal_or_below_of = scope:harem_liege
+				}
+			}
+		}
+		AND = {
+			var:hp_visit_promise ?= flag:prisoner
+			var:hp_visit_promise_target ?= {
+				is_alive = yes
+				NOT = { is_imprisoned_by = scope:harem_liege }
+			}
+		}
+		AND = {
+			var:hp_visit_promise ?= flag:peace
+			save_temporary_scope_as = hp_visit_wisher
+			var:hp_visit_promise_target ?= {
+				is_alive = yes
+				OR = {
+					NOT = { has_relation_rival = scope:hp_visit_wisher }
+					NOT = { is_consort_of = scope:harem_liege }
+				}
+			}
+		}
+		AND = {
+			var:hp_visit_promise ?= flag:room
+			hp_visit_has_room_trigger = yes
+		}
+	}
+}
+# Whoever it was about has died, and it is nobody's fault
+hp_visit_promise_void_trigger = {
+	NOR = {
+		var:hp_visit_promise ?= flag:post
+		var:hp_visit_promise ?= flag:room
+		var:hp_visit_promise ?= flag:come
+		var:hp_visit_promise ?= flag:prisoner
+	}
+	NOT = {
+		var:hp_visit_promise_target ?= { is_alive = yes }
+	}
+}
+
+### The children's rooms ###
+
+hp_visit_child_trigger = {
+	is_alive = yes
+	is_adult = no
+	is_courtier_of = scope:harem_liege
+	is_imprisoned = no
+}
+# Scope: the ruler
+hp_visit_has_children_trigger = {
+	any_child = { hp_visit_child_trigger = yes }
+}
+
+### The garden ###
+
+# Scope: the ruler
+hp_visit_garden_in_winter_trigger = {
+	OR = {
+		current_month = 12
+		current_month <= 2
+	}
+	location ?= { has_winter_trigger = yes }
+}
+
+### Mother's rooms ###
+
+# Root = the ruler
+hp_visit_mother_trigger = {
+	OR = {
+		any_parent = {
+			is_eligible_harem_member_trigger = { LIEGE = root }
+		}
+		any_ancestor = {
+			is_eligible_harem_member_trigger = { LIEGE = root }
+			is_grandparent_of = root
+		}
+	}
+}
