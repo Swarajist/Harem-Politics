@@ -5,7 +5,7 @@
 #  - side with the Head, or with the Keeper: 4 authority changes hands, less by 0.1 a month, and each remembers it
 #  - a compromise: nothing changes hands, at a little prestige
 #  - let them settle it: one side wins 3, more likely the stronger (nothing asked of the ruler)
-# All but the Rising Star are about someone who backs neither yet (scope:hp_third), who goes over to whoever wins
+# All but the Head's Place are about someone who backs neither yet (scope:hp_third), who goes over to whoever wins
 
 ### Which quarrel ###
 calyver_harem_authority.0001 = {
@@ -29,8 +29,7 @@ calyver_harem_authority.0001 = {
 			60 = {
 				trigger = {
 					NOT = { has_variable = hp_auth_head_away }
-					has_variable = hp_auth_keeper_months
-					var:hp_auth_keeper_months <= 12
+					calyver_harem_authority_new_keeper_trigger = yes
 				}
 				trigger_event = calyver_harem_authority.1004
 			}
@@ -54,7 +53,7 @@ calyver_harem_authority.0001 = {
 				}
 				trigger_event = calyver_harem_authority.1001
 			}
-			# The visiting roster
+			# Who comes to see the ruler
 			20 = {
 				trigger = { NOT = { has_variable = hp_auth_head_away } }
 				modifier = {
@@ -119,7 +118,7 @@ calyver_harem_authority.0090 = {
 	}
 }
 
-### The Purse: the Keeper trims the Head's allowance ###
+### The Head's Allowance: the Keeper trims the Head's allowance ###
 calyver_harem_authority.1001 = {
 	type = character_event
 	title = calyver_harem_authority.1001.t
@@ -150,7 +149,7 @@ calyver_harem_authority.1001 = {
 		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
-	option = { # Give the Head's allowance back
+	option = { # Give the Head the full allowance back
 		name = calyver_harem_authority.1001.a
 		calyver_harem_authority_side_effect = {
 			SIDE = head
@@ -164,7 +163,7 @@ calyver_harem_authority.1001 = {
 			OTHER = head
 		}
 	}
-	option = { # Pay the difference yourself
+	option = { # Give back half of it
 		name = calyver_harem_authority.1001.c
 		calyver_harem_authority_split_effect = yes
 	}
@@ -174,7 +173,7 @@ calyver_harem_authority.1001 = {
 	}
 }
 
-### The Visiting Roster: who decides whom the ruler sees ###
+### Two Visitors: who decides whom the ruler sees ###
 calyver_harem_authority.1002 = {
 	type = character_event
 	title = calyver_harem_authority.1002.t
@@ -229,7 +228,7 @@ calyver_harem_authority.1002 = {
 	}
 }
 
-### The Rising Star: another wife within reach of the Head's place, and the Keeper behind her ###
+### The Head's Place: another wife within reach of the Head's place, and the Keeper behind her ###
 calyver_harem_authority.1003 = {
 	type = character_event
 	title = calyver_harem_authority.1003.t
@@ -317,8 +316,7 @@ calyver_harem_authority.1004 = {
 
 	trigger = {
 		calyver_harem_authority_flashpoint_trigger = yes
-		has_variable = hp_auth_keeper_months
-		var:hp_auth_keeper_months <= 12
+		calyver_harem_authority_new_keeper_trigger = yes
 	}
 
 	immediate = {
@@ -383,14 +381,14 @@ calyver_harem_authority.1005 = {
 		calyver_harem_authority_quarrel_scopes_effect = yes
 	}
 
-	option = { # Nothing changes until the Head is back
+	option = { # No more orders in the Head's name
 		name = calyver_harem_authority.1005.a
 		calyver_harem_authority_side_effect = {
 			SIDE = head
 			OTHER = keeper
 		}
 	}
-	option = { # Someone has to be in charge
+	option = { # The Keeper gives the orders for now
 		name = calyver_harem_authority.1005.b
 		calyver_harem_authority_side_effect = {
 			SIDE = keeper

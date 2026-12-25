@@ -840,7 +840,7 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Who:** grown, free members of the harem (consorts of any rank, the household's grown kin who stand in it), not
   the Harem Keeper. Who counts as a member at all is still the realm's custom (kin only where custom admits them).
 - **Not contested:** the Four Consorts (rank decides; China later) and a wife of the overlord's family.
-- **The primary spouse** keeps her title whoever heads the harem. The Rising Star quarrel now fires for a concubine
+- **The primary spouse** keeps her title whoever heads the harem. The Head's Place (once the Rising Star) quarrel now fires for a concubine
   closing on her too.
 - **Household tab:** three headers, each shown only when it has someone: Consorts (always first), Young Children
   (renamed from Children), Family. A triangle at each header's right folds its section (UI state:
@@ -1205,10 +1205,11 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   tasks refresh the ruler's income at once, so they can't be merged.
 - **Rulings** (`hp_auth_rulings`): 4 for the winner, less by 0.1 a month whatever it came from, 12 at most either way. Left to them, one side
   wins 3: evens, and 2.5% more for each point that backing, aptitude and spending give it (10 to 90%).
-- **Whom a quarrel is about** (`scope:hp_third`; not in the Rising Star): an adult who backs neither. +25 toward the winner and -20 toward the loser,
+- **Whom a quarrel is about** (`scope:hp_third`; not in The Head's Place): an adult who backs neither. +25 toward the winner and -20 toward the loser,
   fading over five years, 35% to become the winner's friend and 20% the loser's rival.
 - **The Head away** (`hp_auth_head_away`): ill, wounded, or travelling without the ruler. The seat is kept; whoever the window shows as the Head has it.
-- **Quarrels:** 5% a month, 10% if contested or the Head is away, 10 more for rivals, a fifth for friends.
+- **Quarrels:** 5% a month, 10% if contested or the Head is away, 10 more for rivals, a fifth for friends. None while the ruler travels or is imprisoned. The planned ones,
+  and how all of them are to be written: `harem-authority-events.md`.
 - **Tasks:** each wins over someone in the harem (+20 opinion of the officer, one in four becomes their friend) and turns someone away (-15, one in
   ten becomes their rival), both fading over five years (`hp_task_wins_over_effect`, `hp_task_turns_away_effect`). Children under ten are left out.
 
