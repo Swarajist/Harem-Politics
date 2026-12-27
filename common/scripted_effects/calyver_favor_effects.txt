@@ -1263,7 +1263,7 @@ decrease_favor_modifier_effect = {
 		}
 	}
 }
-# Checked til here. Continue below
+
 ##Effect without the loss in favor##
 calyver_stop_favor_boost_event_effect = {
 	$CONSORT$ = {
@@ -1298,7 +1298,7 @@ calyver_stop_favor_boost_event_effect = {
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					harem_politics_evil_consort_trigger = yes
 				}
 				add_opinion = {
@@ -1339,3 +1339,4 @@ calyver_stop_favor_boost_effect = {
 		HAREM_LIEGE = $HAREM_LIEGE$
 	}
 }
+# Checked til here. Continue below
