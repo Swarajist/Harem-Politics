@@ -9,6 +9,7 @@
 		clear_variable_list = harem_primary_spouse_list
 		clear_variable_list = harem_top_four_consort_list
 		clear_variable_list = harem_sifei_slots_list
+		clear_variable_list = harem_nine_concubines_top_two_list
 		clear_variable_list = harem_nine_concubines_slots_list
 		clear_variable_list = harem_top_two_consort_list
 		clear_variable_list = harem_top_three_consort_list
@@ -79,6 +80,7 @@ calyver_update_harem_list_effect = {
 	clear_variable_list = harem_primary_spouse_list
 	clear_variable_list = harem_top_four_consort_list
 	clear_variable_list = harem_sifei_slots_list
+	clear_variable_list = harem_nine_concubines_top_two_list
 	clear_variable_list = harem_nine_concubines_slots_list
 	clear_variable_list = harem_top_two_consort_list
 	clear_variable_list = harem_top_three_consort_list
@@ -507,7 +509,7 @@ calyver_update_harem_list_effect = {
 		remove_from_list = harem_members_list
 	}
 }
-# Checked til here. Continue below
+
 calyver_filled_high_consort_position_effect = {
 	if = {
 		limit = {
@@ -571,88 +573,174 @@ calyver_setup_high_consort_slot_effect = {
 
 calyver_setup_nine_concubines_slot_effect = {
 	scope:harem_liege = {
-		# 1. Add all active Imperial Concubines (ordered by favor / age)
-		ordered_court_position_holder = {
-			type = imperial_concubine_court_position
-			order_by = hp_consort_base_score_value
-			max = 9
-			check_range_bounds = no
-			scope:harem_liege = {
-				add_to_variable_list = {
-					name = harem_nine_concubines_slots_list
-					target = prev
-				}
-			}
-		}
-		# 2. Add empty slots to complete the target rows
-		# Case A: 6 to 8 consorts -> 3 rows (9 frames total)
+		# Branch 1: An IC is Head of the Harem -> 2 + 3 + 3 pyramid (8 remaining slots)
 		if = {
 			limit = {
 				any_court_position_holder = {
 					type = imperial_concubine_court_position
-					count >= 6
+					scope:harem_liege = {
+						is_target_in_variable_list = {
+							name = harem_head_list
+							target = prev
+						}
+					}
 				}
 			}
+			# 1. Fill top row (up to 2 non-head ICs)
+			ordered_court_position_holder = {
+				type = imperial_concubine_court_position
+				limit = {
+					NOT = {
+						scope:harem_liege = {
+							is_target_in_variable_list = {
+								name = harem_head_list
+								target = prev
+							}
+						}
+					}
+				}
+				order_by = hp_consort_base_score_value
+				max = 2
+				check_range_bounds = no
+				scope:harem_liege = {
+					add_to_variable_list = {
+						name = harem_nine_concubines_top_two_list
+						target = prev
+					}
+				}
+			}
+			# 2. Pad top row if < 2 non-head ICs, otherwise fill lower 3x3 rows (up to 6 remaining ICs)
 			if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 6 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_3 }
+				limit = {
+					NOT = { has_variable_list = harem_nine_concubines_top_two_list }
+				}
+				add_to_variable_list = { name = harem_nine_concubines_top_two_list target = flag:empty_ic_top_1 }
+				add_to_variable_list = { name = harem_nine_concubines_top_two_list target = flag:empty_ic_top_2 }
 			}
 			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 7 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
+				limit = {
+					variable_list_size = {
+						name = harem_nine_concubines_top_two_list
+						value = 1
+					}
+				}
+				add_to_variable_list = { name = harem_nine_concubines_top_two_list target = flag:empty_ic_top_1 }
 			}
-			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 8 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-			}
-		}
-		# Case B: 3 to 5 consorts -> 2 rows (6 frames total)
-		else_if = {
-			limit = {
-				any_court_position_holder = {
+			else = {
+				ordered_court_position_holder = {
 					type = imperial_concubine_court_position
-					count >= 3
+					limit = {
+						NOR = {
+							scope:harem_liege = {
+								is_target_in_variable_list = {
+									name = harem_head_list
+									target = prev
+								}
+							}
+							scope:harem_liege = {
+								is_target_in_variable_list = {
+									name = harem_nine_concubines_top_two_list
+									target = prev
+								}
+							}
+						}
+					}
+					order_by = hp_consort_base_score_value
+					max = 6
+					check_range_bounds = no
+					scope:harem_liege = {
+						add_to_variable_list = {
+							name = harem_nine_concubines_slots_list
+							target = prev
+						}
+					}
+				}
+				# Pad lower grid to rows of 3 (0/3 -> +3, 1/4 -> +2, 2/5 -> +1, 6 -> +0)
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_variable_list = harem_nine_concubines_slots_list }
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 3 }
+						}
+					}
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_3 }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 1 }
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 4 }
+						}
+					}
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 2 }
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 5 }
+						}
+					}
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
 				}
 			}
-			if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 3 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_3 }
-			}
-			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 4 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
-			}
-			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 5 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-			}
 		}
-		# Case C: 0 to 2 consorts -> 1 row (3 frames total)
+		# Branch 2: No IC is Head of the Harem -> normal 3 + 3 + 3 grid (9 slots)
 		else = {
+			# 1. Add all active Imperial Concubines (ordered by favor)
+			ordered_court_position_holder = {
+				type = imperial_concubine_court_position
+				order_by = hp_consort_base_score_value
+				max = 9
+				check_range_bounds = no
+				scope:harem_liege = {
+					add_to_variable_list = {
+						name = harem_nine_concubines_slots_list
+						target = prev
+					}
+				}
+			}
+			# 2. Add empty slots to complete the target rows (0/3/6 -> +3, 1/4/7 -> +2, 2/5/8 -> +1, 9 -> +0)
 			if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 0 } }
+				limit = {
+					OR = {
+						NOT = { has_variable_list = harem_nine_concubines_slots_list }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 3 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 6 }
+					}
+				}
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_3 }
 			}
 			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 1 } }
+				limit = {
+					OR = {
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 1 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 4 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 7 }
+					}
+				}
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
 			}
 			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 2 } }
+				limit = {
+					OR = {
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 2 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 5 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 8 }
+					}
+				}
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
 			}
 		}
 	}
 }
+# Checked til here. Continue below
 visit_harem_effect = {
 	if = {
 		limit = {

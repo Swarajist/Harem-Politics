@@ -1,4 +1,4 @@
-window = {
+﻿window = {
     name = "harem_window"
     size = { 700 990 }
 
@@ -135,13 +135,26 @@ window = {
 							}
 						}
 
+						# THE NINE CONCUBINES - Top 2 row (shown when an IC is Head of the Harem, forming a 2+3+3 pyramid)
+						dynamicgridbox = {
+							name = "harem_nine_concubines_top_two_grid"
+							datamodel = "[GetPlayer.MakeScope.GetList('harem_nine_concubines_top_two_list')]"
+							datamodel_wrap = 2
+							flipdirection = yes
+							visible = "[And( GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet, Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_nine_concubines_top_two_list') ) ) )]"
+
+							item = {
+								harem_imperial_concubine_pedestal = {}
+							}
+						}
+
 						# THE NINE CONCUBINES (3x3 Dynamic Grid: 1 to 3 rows depending on count)
 						dynamicgridbox = {
 							name = "harem_nine_concubines_3x3_grid"
 							datamodel = "[GetPlayer.MakeScope.GetList('harem_nine_concubines_slots_list')]"
 							datamodel_wrap = 3
 							flipdirection = yes
-							visible = "[GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet]"
+							visible = "[And( GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet, Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_nine_concubines_slots_list') ) ) )]"
 
 							item = {
 								harem_imperial_concubine_pedestal = {}
