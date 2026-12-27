@@ -47,6 +47,12 @@
 		}
 		if = {
 			limit = {
+				has_variable = harem_sifei_row_of_three
+			}
+			remove_variable = harem_sifei_row_of_three
+		}
+		if = {
+			limit = {
 				has_variable = can_have_nine_concubines
 			}
 			remove_variable = can_have_nine_concubines
@@ -115,6 +121,12 @@ calyver_update_harem_list_effect = {
 			has_variable = can_have_four_consorts
 		}
 		remove_variable = can_have_four_consorts
+	}
+	if = {
+		limit = {
+			has_variable = harem_sifei_row_of_three
+		}
+		remove_variable = harem_sifei_row_of_three
 	}
 	if = {
 		limit = {
@@ -569,6 +581,22 @@ calyver_setup_high_consort_slot_effect = {
 	calyver_empty_high_consort_position_effect = { COURT_POS = pure_consort }
 	calyver_empty_high_consort_position_effect = { COURT_POS = virtuous_consort }
 	calyver_empty_high_consort_position_effect = { COURT_POS = worthy_consort }
+
+	# When a High Consort is Head of the Harem, display the remaining 3 slots in a single row of 3
+	if = {
+		limit = {
+			scope:harem_liege = {
+				has_variable_list = harem_sifei_slots_list
+				variable_list_size = {
+					name = harem_sifei_slots_list
+					value = 3
+				}
+			}
+		}
+		scope:harem_liege = {
+			set_variable = harem_sifei_row_of_three
+		}
+	}
 }
 
 calyver_setup_nine_concubines_slot_effect = {

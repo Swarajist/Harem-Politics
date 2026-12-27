@@ -105,7 +105,43 @@
 							datamodel = "[GetPlayer.MakeScope.GetList('harem_sifei_slots_list')]"
 							datamodel_wrap = 2
 							flipdirection = yes
-							visible = "[GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet]"
+							visible = "[And( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet, Not( GetPlayer.MakeScope.Var('harem_sifei_row_of_three').IsSet ) )]"
+
+							item = {
+								widget = {
+									size = { 155 190 }
+
+									harem_sifei_pedestal = {
+										visible = "[ObjectsEqual( Scope.GetFlagName, 'grand_consort' )]"
+										datacontext = "[GetPlayer.MakeScope.Var('grand_consort_char').GetCharacter]"
+										datacontext = "[GetCourtPositionType( 'grand_consort_court_position' )]"
+									}
+									harem_sifei_pedestal = {
+										visible = "[ObjectsEqual( Scope.GetFlagName, 'pure_consort' )]"
+										datacontext = "[GetPlayer.MakeScope.Var('pure_consort_char').GetCharacter]"
+										datacontext = "[GetCourtPositionType( 'pure_consort_court_position' )]"
+									}
+									harem_sifei_pedestal = {
+										visible = "[ObjectsEqual( Scope.GetFlagName, 'virtuous_consort' )]"
+										datacontext = "[GetPlayer.MakeScope.Var('virtuous_consort_char').GetCharacter]"
+										datacontext = "[GetCourtPositionType( 'virtuous_consort_court_position' )]"
+									}
+									harem_sifei_pedestal = {
+										visible = "[ObjectsEqual( Scope.GetFlagName, 'worthy_consort' )]"
+										datacontext = "[GetPlayer.MakeScope.Var('worthy_consort_char').GetCharacter]"
+										datacontext = "[GetCourtPositionType( 'worthy_consort_court_position' )]"
+									}
+								}
+							}
+						}
+
+						# THE FOUR CONSORTS (Single row of 3 when a High Consort is Head of the Harem)
+						dynamicgridbox = {
+							name = "harem_sifei_row_of_3_grid"
+							datamodel = "[GetPlayer.MakeScope.GetList('harem_sifei_slots_list')]"
+							datamodel_wrap = 3
+							flipdirection = yes
+							visible = "[And( GetPlayer.MakeScope.Var('can_have_four_consorts').IsSet, GetPlayer.MakeScope.Var('harem_sifei_row_of_three').IsSet )]"
 
 							item = {
 								widget = {
