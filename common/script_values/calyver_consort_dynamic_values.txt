@@ -7796,26 +7796,33 @@ head_of_the_harem_score_value = {
 		}
 		if = {
 			limit = {
-				scope:harem_liege.religion = religion:islam_religion
 				NOT = {
 					is_consort_of = scope:harem_liege
 				}
 			}
 			add = 700
 
-			# Mother
-			if = {
-				limit = {
-					is_parent_of = scope:harem_liege
-				}
-				add = 550
-			}
 			# Grandmother
-			else_if = {
+			if = {
 				limit = {
 					is_grandparent_of = scope:harem_liege
 				}
 				add = 700
+			}
+			# Mother
+			else_if = {
+				limit = {
+					is_parent_of = scope:harem_liege
+				}
+				add = 550
+				if = {
+					limit = {
+						scope:harem_liege = {
+							hp_uses_islamic_harem_trigger = yes
+						}
+					}
+					add = 300
+				}
 			}
 			# Aunts
 			else_if = {
@@ -7906,9 +7913,9 @@ head_of_the_harem_score_value = {
 						}
 					}
 				}
-				add = 15
+				add = 30
 			}
-			else_if = {
+			if = {
 				limit = {
 					any_close_family_member = {
 						highest_held_title_tier = tier_duchy
@@ -7937,7 +7944,7 @@ head_of_the_harem_score_value = {
 			if = { #Powerful families
 				limit = {
 					any_close_family_member = {
-						is_landed_or_landless_administrative = yes
+						is_landed_or_landless_administrative_or_theocratic = yes
 						highest_held_title_tier >= tier_county
 						NAND = { #Dominant families have another calculation
 							government_has_mechanic = administrative
@@ -7969,7 +7976,7 @@ head_of_the_harem_score_value = {
 								}
 							}
 						}
-						add = 5
+						add = 15
 					}
 					if = {
 						limit = {
@@ -7984,7 +7991,7 @@ head_of_the_harem_score_value = {
 								}
 							}
 						}
-						add = 5
+						add = 10
 					}
 				}
 			}
@@ -8029,13 +8036,19 @@ head_of_the_harem_score_value = {
 				limit = {
 					culture = scope:harem_liege.culture
 				}
-				add = 15
+				add = 10
 			}
 			if = {
 				limit = {
 					faith = scope:harem_liege.faith
 				}
-				add = 15
+				add = 5
+				if = {
+					limit = {
+						rite = scope:harem_liege.rite
+					}
+					add = 5
+				}
 			}
 
 			#Number of children
@@ -8058,7 +8071,7 @@ head_of_the_harem_score_value = {
 							limit = {
 								character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
 							}
-							add = 1
+							add = 2
 						}
 						if = { #Closer to the throne
 							limit = {
@@ -8069,13 +8082,13 @@ head_of_the_harem_score_value = {
 									}
 								}
 							}
-							add = 1
+							add = 2
 						}
 						if = { #Player heir
 							limit = {
 								is_player_heir_of = scope:harem_liege
 							}
-							add = 2
+							add = 4
 						}
 					}
 				}

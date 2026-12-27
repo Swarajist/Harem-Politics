@@ -1339,4 +1339,3 @@ calyver_stop_favor_boost_effect = {
 		HAREM_LIEGE = $HAREM_LIEGE$
 	}
 }
-# Checked til here. Continue below
