@@ -1017,7 +1017,7 @@ calyver_favor_micro_loss_effect = {
 		}
 	}
 }
-# Checked til here. Continue below
+
 clear_forgotten_consort_modifier_effect = {
 	if = { #No longer forgotten
 		limit = {
@@ -1080,7 +1080,7 @@ add_unfavored_consort_modifier_effect = {
 		}
 		add_character_modifier = {
 			modifier = unfavored_consort_modifier
-			months = $TIME$
+			months = $MONTHS$
 		}
 	}
 }
@@ -1101,7 +1101,7 @@ add_forgotten_consort_modifier_effect = {
 		}
 		add_character_modifier = {
 			modifier = forgotten_consort_modifier
-			months = $TIME$
+			months = $MONTHS$
 		}
 	}
 }
@@ -1122,7 +1122,7 @@ add_favored_consort_modifier_effect = {
 		}
 		add_character_modifier = {
 			modifier = favored_consort_modifier
-			months = $TIME$
+			months = $MONTHS$
 		}
 	}
 }
@@ -1143,7 +1143,7 @@ add_beloved_consort_modifier_effect = {
 		}
 		add_character_modifier = {
 			modifier = beloved_consort_modifier
-			months = $TIME$
+			months = $MONTHS$
 		}
 	}
 }
@@ -1161,27 +1161,19 @@ increase_favor_modifier_effect = {
 		remove_character_modifier = favored_consort_modifier
 		add_character_modifier = {
 			modifier = beloved_consort_modifier
-			months = $TIME$
+			months = $MONTHS$
 		}
 	}
-	else_if = { #Increase to favored
+	else_if = { #Increase to neutral
 		limit = {
+			has_character_modifier = unfavored_consort_modifier
 			NOR = {
 				has_character_modifier = beloved_consort_modifier
 				has_character_modifier = favored_consort_modifier
 				has_character_modifier = forgotten_consort_modifier
 			}
 		}
-		if = {
-			limit = {
-				has_character_modifier = unfavored_consort_modifier
-			}
-			remove_character_modifier = unfavored_consort_modifier
-		}
-		add_character_modifier = {
-			modifier = favored_consort_modifier
-			months = $TIME$
-		}
+		remove_character_modifier = unfavored_consort_modifier
 	}
 	else_if = { #Increase to unfavored
 		limit = {
@@ -1195,7 +1187,21 @@ increase_favor_modifier_effect = {
 		remove_character_modifier = forgotten_consort_modifier
 		add_character_modifier = {
 			modifier = unfavored_consort_modifier
-			months = $TIME$
+			months = $MONTHS$
+		}
+	}
+	else_if = { #Increase to favored
+		limit = {
+			NOR = {
+				has_character_modifier = beloved_consort_modifier
+				has_character_modifier = favored_consort_modifier
+				has_character_modifier = unfavored_consort_modifier
+				has_character_modifier = forgotten_consort_modifier
+			}
+		}
+		add_character_modifier = {
+			modifier = favored_consort_modifier
+			months = $MONTHS$
 		}
 	}
 }
@@ -1213,27 +1219,19 @@ decrease_favor_modifier_effect = {
 		remove_character_modifier = unfavored_consort_modifier
 		add_character_modifier = {
 			modifier = forgotten_consort_modifier
-			months = $TIME$
+			months = $MONTHS$
 		}
 	}
-	else_if = { #Decrease to unfavored
+	else_if = { #Decrease to neutral
 		limit = {
+			has_character_modifier = favored_consort_modifier
 			NOR = {
 				has_character_modifier = beloved_consort_modifier
 				has_character_modifier = unfavored_consort_modifier
 				has_character_modifier = forgotten_consort_modifier
 			}
 		}
-		if = {
-			limit = {
-				has_character_modifier = favored_consort_modifier
-			}
-			remove_character_modifier = favored_consort_modifier
-		}
-		add_character_modifier = {
-			modifier = unfavored_consort_modifier
-			months = $TIME$
-		}
+		remove_character_modifier = favored_consort_modifier
 	}
 	else_if = { #Decrease to favored
 		limit = {
@@ -1247,11 +1245,25 @@ decrease_favor_modifier_effect = {
 		remove_character_modifier = beloved_consort_modifier
 		add_character_modifier = {
 			modifier = favored_consort_modifier
-			months = $TIME$
+			months = $MONTHS$
+		}
+	}
+	else_if = { #Decrease to unfavored
+		limit = {
+			NOR = {
+				has_character_modifier = beloved_consort_modifier
+				has_character_modifier = favored_consort_modifier
+				has_character_modifier = unfavored_consort_modifier
+				has_character_modifier = forgotten_consort_modifier
+			}
+		}
+		add_character_modifier = {
+			modifier = unfavored_consort_modifier
+			months = $MONTHS$
 		}
 	}
 }
-
+# Checked til here. Continue below
 ##Effect without the loss in favor##
 calyver_stop_favor_boost_event_effect = {
 	$CONSORT$ = {

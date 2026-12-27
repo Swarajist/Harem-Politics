@@ -24226,7 +24226,7 @@ harem_politics.0025 = {
 				#Clear unfavored effect
 				clear_negative_consort_modifiers_effect = yes
 				#Increase favor effect
-				increase_favor_modifier_effect = { TIME = 3 }
+				increase_favor_modifier_effect = { MONTHS = 3 }
 			}
 			if = {
 				limit = { can_set_relation_potential_lover_trigger = { CHARACTER = root } }
