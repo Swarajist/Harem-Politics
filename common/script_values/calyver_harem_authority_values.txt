@@ -117,13 +117,14 @@ hp_auth_member_promise_keeper = {
 		add = hp_auth_promise_points
 	}
 }
-# Whom they already back has 10 more with them, so that votes don't go back and forth. A new Head or Keeper starts without it
+# Whom they back of their own accord (var:hp_auth_settled, calyver_harem_authority_settle_side_effect) has 10 more with them, so that votes don't go
+# back and forth. The ruler's support never counts for it, or whoever it had won over would stay so once it ends. A new Head or Keeper starts without it
 hp_auth_member_habit_head = {
 	value = 0
 	if = {
 		limit = {
-			has_variable = hp_auth_lean
-			var:hp_auth_lean > 0
+			has_variable = hp_auth_settled
+			var:hp_auth_settled > 0
 			scope:hp_auth_liege = {
 				var:hp_auth_voted_head ?= scope:hp_auth_head_now
 			}
@@ -135,8 +136,8 @@ hp_auth_member_habit_keeper = {
 	value = 0
 	if = {
 		limit = {
-			has_variable = hp_auth_lean
-			var:hp_auth_lean < 0
+			has_variable = hp_auth_settled
+			var:hp_auth_settled < 0
 			scope:hp_auth_liege = {
 				var:hp_auth_voted_keeper ?= scope:hp_auth_keeper_now
 			}
@@ -144,7 +145,7 @@ hp_auth_member_habit_keeper = {
 		add = 10
 	}
 }
-# Whom the ruler supports: up to 15 more, by how much they like the ruler, or less if they don't
+# Whom the ruler supports, while both seats are filled: up to 15 more, by how much they like the ruler, or less if they don't
 hp_auth_member_pull = {
 	value = "opinion(scope:hp_auth_liege)"
 	multiply = 0.15
@@ -155,6 +156,8 @@ hp_auth_member_pull_head = {
 	value = 0
 	if = {
 		limit = {
+			exists = scope:hp_auth_head_now
+			exists = scope:hp_auth_keeper_now
 			scope:hp_auth_liege = { var:hp_auth_support ?= flag:head }
 		}
 		add = hp_auth_member_pull
@@ -164,6 +167,8 @@ hp_auth_member_pull_keeper = {
 	value = 0
 	if = {
 		limit = {
+			exists = scope:hp_auth_head_now
+			exists = scope:hp_auth_keeper_now
 			scope:hp_auth_liege = { var:hp_auth_support ?= flag:keeper }
 		}
 		add = hp_auth_member_pull
@@ -250,6 +255,12 @@ hp_auth_member_for_keeper = {
 hp_auth_member_score = {
 	value = hp_auth_member_for_head
 	subtract = hp_auth_member_for_keeper
+}
+# The same without the ruler's support
+hp_auth_member_score_own = {
+	value = hp_auth_member_score
+	subtract = hp_auth_member_pull_head
+	add = hp_auth_member_pull_keeper
 }
 hp_auth_member_lead_least = 10
 hp_auth_member_lead_least_negative = -10
@@ -849,82 +860,55 @@ hp_auth_keeper_dismissal_factor = {
 	max = 5
 }
 
-### What authority brings ###
-# The Head's raises the Splendor Baseline, and the Keeper's makes the household cost less. Each goes by their authority, half as much again for
-# whoever leads (hp_auth_state). With the other seat empty, 50 of it counts at most
-
-# How much of an officer's authority counts for it
-hp_auth_power_leader = 1.5
-hp_auth_power_alone = 50
-hp_auth_head_power = {
+### What authority brings, or costs ###
+# The Head's raises the Splendor Baseline, and the Keeper's makes the household cost less. An officer with 25 changes nothing, and one with less does harm.
+# An empty seat does neither, and with the other seat empty 50 counts at most
+hp_auth_neutral = 25
+hp_auth_alone_most = 50
+# For each point above or below that, in percent (the tooltips write them out for ten)
+hp_auth_splendor_each = 0.4
+hp_auth_cost_each = 0.6
+hp_auth_splendor_percent = {
 	value = 0
 	if = {
 		limit = { exists = var:hp_auth_head_char }
 		value = hp_auth_head_hold
 		if = {
 			limit = { NOT = { exists = var:hp_auth_keeper_char } }
-			max = hp_auth_power_alone
+			max = hp_auth_alone_most
 		}
-		else_if = {
-			limit = { hp_auth_state = 1 }
-			multiply = hp_auth_power_leader
-		}
+		subtract = hp_auth_neutral
+		multiply = hp_auth_splendor_each
 	}
 }
-hp_auth_keeper_power = {
+hp_auth_cost_percent = {
 	value = 0
 	if = {
 		limit = { exists = var:hp_auth_keeper_char }
 		value = hp_auth_keeper_hold
 		if = {
 			limit = { NOT = { exists = var:hp_auth_head_char } }
-			max = hp_auth_power_alone
+			max = hp_auth_alone_most
 		}
-		else_if = {
-			limit = { hp_auth_state = -1 }
-			multiply = hp_auth_power_leader
-		}
+		subtract = hp_auth_neutral
+		multiply = hp_auth_cost_each
 	}
 }
-# For each point of it, in percent (the tooltips write them out for ten)
-hp_auth_splendor_each = 0.2
-hp_auth_cost_each = 0.3
-hp_auth_splendor_percent = {
-	value = hp_auth_head_power
-	multiply = hp_auth_splendor_each
-}
-hp_auth_cost_percent = {
-	value = hp_auth_keeper_power
-	multiply = hp_auth_cost_each
-}
-# As the tooltips show the Keeper's: less
+# As the tooltips show the Keeper's: less is good
 hp_auth_cost_shown = {
 	value = hp_auth_cost_percent
 	multiply = -1
 }
-# What to multiply by
-hp_auth_splendor_factor = {
-	value = hp_auth_splendor_percent
-	divide = 100
-	add = 1
-}
-# The Keeper's two savings: by their authority, and what a Tight Purse keeps from people (var:hp_auth_trimmed, a part of 1)
+# What to multiply the household's cost by
 hp_auth_cost_factor = {
 	value = hp_auth_cost_percent
 	divide = -100
 	add = 1
-	if = {
-		limit = { has_variable = hp_auth_trimmed }
-		multiply = {
-			value = 1
-			subtract = var:hp_auth_trimmed
-		}
-	}
 }
 
-### What the leader makes of it: the Head's Favoritism, the Keeper's Tight Purse ###
-# Whoever leads looks after a circle of their own: a third of those who back them, from one to six, the staunchest first (var list
-# hp_auth_circle, calyver_harem_authority_circle_effect). Everyone else gets less favor, and comes to like the leader less
+### Too much authority: the Head's Favoritism, the Keeper's Tight Purse ###
+# Whoever leads has their strongest supporters: a third of those who back them, from one to six, the staunchest first (var list hp_auth_circle,
+# calyver_harem_authority_circle_effect). An officer with 75 authority gives everyone else less favor, and with 90 much less
 hp_auth_circle_part = 3
 hp_auth_circle_most = 6
 hp_auth_circle_size = {
@@ -958,72 +942,87 @@ hp_auth_circle_count = {
 		add = 1
 	}
 }
-# How far the leader leads, past what it takes to
-hp_auth_abuse_over = {
-	value = 0
-	if = {
-		limit = { hp_auth_state = 1 }
-		value = hp_auth_gap
-		subtract = hp_auth_ascendancy_gap
-	}
-	else_if = {
-		limit = { hp_auth_state = -1 }
-		value = hp_auth_gap
-		multiply = -1
-		subtract = hp_auth_ascendancy_gap
-	}
-	min = 0
-}
-# What the others lose of their share, in percent: 5 on taking the lead, 15 at most (45 ahead)
-hp_auth_abuse_percent = {
+hp_auth_abuse_from = 75
+hp_auth_abuse_more_from = 90
+# 0 no, 1 from 75, 2 from 90 (as the bar shows it, rounded). Not with the other seat empty
+hp_auth_abuse_head = {
 	value = 0
 	if = {
 		limit = {
-			OR = {
-				hp_auth_state = 1
-				hp_auth_state = -1
+			exists = var:hp_auth_head_char
+			exists = var:hp_auth_keeper_char
+		}
+		if = {
+			limit = { hp_auth_head_rounded >= hp_auth_abuse_more_from }
+			value = 2
+		}
+		else_if = {
+			limit = { hp_auth_head_rounded >= hp_auth_abuse_from }
+			value = 1
+		}
+	}
+}
+hp_auth_abuse_keeper = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			exists = var:hp_auth_keeper_char
+		}
+		if = {
+			limit = { hp_auth_keeper_rounded >= hp_auth_abuse_more_from }
+			value = 2
+		}
+		else_if = {
+			limit = { hp_auth_keeper_rounded >= hp_auth_abuse_from }
+			value = 1
+		}
+	}
+}
+hp_auth_head_rounded = {
+	value = hp_auth_head_hold
+	round = yes
+}
+hp_auth_keeper_rounded = {
+	value = hp_auth_keeper_hold
+	round = yes
+}
+# Only one of them can have so much
+hp_auth_abuse = {
+	value = hp_auth_abuse_head
+	add = hp_auth_abuse_keeper
+}
+# What the others lose of what the pot pays them ("reduced", "majorly reduced"), and how much more a Head gets of it for that ("increased", "heavily
+# increased"), but never more than the others lose. What is left of it is gone, as is all that a Keeper skims
+hp_auth_abuse_part = {
+	value = hp_auth_abuse
+	multiply = 0.1
+}
+hp_auth_abuse_gain = {
+	value = hp_auth_abuse
+	multiply = 0.5
+}
+# 1 if the Head has a claim on the pot to get more of
+hp_auth_head_gains = {
+	value = 0
+	if = {
+		limit = {
+			hp_auth_abuse_head > 0
+			is_target_in_variable_list = {
+				name = hp_fav_claimants
+				target = var:hp_auth_head_char
 			}
 		}
-		value = hp_auth_abuse_over
-		divide = 3
-		add = 5
-		max = 15
+		value = 1
 	}
 }
-hp_auth_abuse_shown = {
-	value = hp_auth_abuse_percent
-	multiply = -1
+# How far everyone's opinion of them falls in time: 20, or 40, by 1 or 2 a month. It comes back by 0.5
+hp_auth_grudge_head = {
+	value = hp_auth_abuse_head
+	multiply = -20
 }
-# How far the others' opinion of the leader falls in time: 10 on taking the lead, 40 at most (45 ahead). The circle's rises to 15
-hp_auth_grudge_most = {
-	value = hp_auth_abuse_over
-	add = 10
-	max = 40
-	multiply = -1
+hp_auth_grudge_keeper = {
+	value = hp_auth_abuse_keeper
+	multiply = -20
 }
-hp_auth_thanks_most = 15
-hp_auth_feeling_step = 1.5 # a month, while the leader leads
-hp_auth_feeling_fade = 0.5 # a month, once they don't
-# What a Tight Purse takes from what the household costs, in percent
-hp_auth_trimmed_shown = {
-	value = 0
-	if = {
-		limit = { has_variable = hp_auth_trimmed }
-		value = var:hp_auth_trimmed
-		multiply = -100
-	}
-}
-# What a Tight Purse saves the ruler, in gold a month
-hp_auth_trimmed_gold = {
-	value = 0
-	if = {
-		limit = { has_variable = hp_auth_trimmed }
-		value = calyver_harem_upkeep_nominal
-		multiply = {
-			value = hp_auth_cost_percent
-			divide = -100
-			add = 1
-		}
-		multiply = var:hp_auth_trimmed
-	}
-}
+hp_auth_feeling_fade = 0.5

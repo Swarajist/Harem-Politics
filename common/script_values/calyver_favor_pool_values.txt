@@ -131,7 +131,7 @@ calyver_harem_upkeep_nominal = {
 	value = calyver_harem_upkeep_base
 	multiply = calyver_harem_spending_multiplier
 }
-# At each level, less what the Harem Keeper saves (hp_auth_cost_factor)
+# At each level, less what the Harem Keeper saves, or more if theirs is a weak hand (hp_auth_cost_factor)
 calyver_harem_upkeep_low = {
 	value = calyver_harem_upkeep_base
 	multiply = hp_auth_cost_factor
@@ -1095,7 +1095,7 @@ hp_spl_before_head = {
 	add = hp_spl_endowment_term
 	min = 0
 }
-# What the Head of the Harem's authority adds, in percent of the rest (hp_auth_splendor_percent)
+# What the Head of the Harem's authority adds or takes, in percent of the rest (hp_auth_splendor_percent)
 hp_spl_head_part = {
 	value = hp_spl_before_head
 	multiply = hp_auth_splendor_percent

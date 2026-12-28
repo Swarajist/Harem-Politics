@@ -331,7 +331,15 @@ calyver_harem_authority_backing_effect = {
 			}
 			add_to_temporary_list = hp_auth_members_tmp
 		}
-		# Whom each one backs
+		# Whom each would back without the ruler's support, and then whom they do. What they hold to is about whoever has the seat
+		# (hp_auth_member_habit_head and its like). An empty seat's backers have let it go
+		every_in_list = {
+			list = hp_auth_members_tmp
+			limit = { calyver_harem_authority_has_word_trigger = yes }
+			calyver_harem_authority_settle_side_effect = yes
+		}
+		calyver_harem_authority_note_voted_effect = { SEAT = head }
+		calyver_harem_authority_note_voted_effect = { SEAT = keeper }
 		every_in_list = {
 			list = hp_auth_members_tmp
 			limit = { calyver_harem_authority_has_word_trigger = yes }
@@ -492,10 +500,59 @@ calyver_harem_authority_backing_effect = {
 			}
 		}
 	}
-	# Whom they voted on (hp_auth_member_habit_head and its like). An empty seat's backers have let it go
-	calyver_harem_authority_note_voted_effect = { SEAT = head }
-	calyver_harem_authority_note_voted_effect = { SEAT = keeper }
+	else = {
+		calyver_harem_authority_note_voted_effect = { SEAT = head }
+		calyver_harem_authority_note_voted_effect = { SEAT = keeper }
+	}
 	calyver_harem_authority_weigh_effect = yes
+}
+
+# Scope: one with a vote, as the votes are counted. Whom they back of their own accord, without the ruler's support (var:hp_auth_settled, 1 the Head, -1 the
+# Keeper, 0 neither). It is kept apart from their vote, so that supporting one, then the other, then no one ends where it began
+calyver_harem_authority_settle_side_effect = {
+	# Saves from before it was kept: as they voted, unless the ruler supported someone
+	if = {
+		limit = {
+			NOT = { has_variable = hp_auth_settled }
+			has_variable = hp_auth_lean
+			scope:hp_auth_liege = {
+				NOT = { has_variable = hp_auth_support }
+			}
+		}
+		set_variable = {
+			name = hp_auth_settled
+			value = {
+				value = var:hp_auth_lean
+				min = -1
+				max = 1
+			}
+			days = 60
+		}
+	}
+	set_variable = {
+		name = hp_auth_score
+		value = hp_auth_member_score_own
+		days = 60
+	}
+	if = {
+		limit = { calyver_harem_authority_takes_side_trigger = yes }
+		set_variable = {
+			name = hp_auth_settled
+			value = {
+				value = var:hp_auth_score
+				min = -1
+				max = 1
+			}
+			days = 60
+		}
+	}
+	else = {
+		set_variable = {
+			name = hp_auth_settled
+			value = 0
+			days = 60
+		}
+	}
 }
 
 # Scope: a ruler. Who has the seat as the votes are counted
@@ -615,10 +672,9 @@ calyver_harem_authority_vacancy_effect = {
 	calyver_harem_authority_weigh_effect = yes
 }
 
-### What the leader makes of it ###
+### Too much authority ###
 
-# Scope: a ruler, once authority is weighed. Whom the leader looks after (hp_auth_circle_size): the staunchest of those who back them. No one while
-# neither leads
+# Scope: a ruler, once authority is weighed. The strongest supporters of whoever leads (hp_auth_circle_size). No one while neither does
 calyver_harem_authority_circle_effect = {
 	save_temporary_scope_as = hp_abuse_liege
 	clear_variable_list = hp_auth_circle
@@ -630,12 +686,9 @@ calyver_harem_authority_circle_effect = {
 		limit = { hp_auth_state = -1 }
 		calyver_harem_authority_circle_fill_effect = { SIDE = keeper }
 	}
-	# What a Tight Purse saved lasts as long as the Keeper leads
+	# Saves from when a Tight Purse saved the ruler gold
 	if = {
-		limit = {
-			has_variable = hp_auth_trimmed
-			NOT = { hp_auth_state = -1 }
-		}
+		limit = { has_variable = hp_auth_trimmed }
 		remove_variable = hp_auth_trimmed
 	}
 }
@@ -670,19 +723,15 @@ calyver_harem_authority_circle_fill_effect = {
 	remove_local_variable = hp_circle_room
 }
 
-# Scope: a ruler, scope:harem_liege, in the favor update, once var:hp_fav_got_reg of every claimant is set. While one leads, everyone outside their
-# circle gets less of it (hp_auth_abuse_percent). The Head's circle has it, by claim, themselves among them (and so their children); what the
-# Keeper keeps back is saved (var:hp_fav_trimmed in favor, var:hp_auth_trimmed as a part of what the household costs). What each lost or
-# gained is kept for the tooltips (var:hp_fav_swayed). Boost Favor and a favored mother's claim for her children are paid before, and left alone
+# Scope: a ruler, scope:harem_liege, in the favor update, once var:hp_fav_got_reg of every claimant is set. While the Head or the Keeper has too much
+# authority (hp_auth_abuse), everyone but their strongest supporters gets less of it (hp_auth_abuse_part). A Head gets more of it for that
+# (hp_auth_abuse_gain); what a Keeper skims is gone, and so is what the Head doesn't get (var:hp_fav_trimmed). Neither ruler nor Keeper gets gold for it. What
+# each lost or gained is kept for the tooltips (var:hp_fav_swayed). Boost Favor and a favored mother's claim for her children are paid before, and left alone
 calyver_harem_authority_abuse_favor_effect = {
 	save_temporary_scope_as = hp_abuse_liege
 	set_variable = {
 		name = hp_fav_trimmed
 		value = 0
-	}
-	if = {
-		limit = { has_variable = hp_auth_trimmed }
-		remove_variable = hp_auth_trimmed
 	}
 	every_in_list = {
 		variable = hp_fav_claimants
@@ -690,118 +739,81 @@ calyver_harem_authority_abuse_favor_effect = {
 		remove_variable = hp_fav_swayed
 	}
 	if = {
-		limit = { hp_auth_abuse_percent > 0 }
-		set_local_variable = {
-			name = hp_abuse_weight
-			value = 0
-		}
+		limit = { hp_auth_abuse > 0 }
 		set_local_variable = {
 			name = hp_abuse_taken
 			value = 0
 		}
 		save_temporary_scope_value_as = {
 			name = hp_abuse_part
-			value = {
-				value = hp_auth_abuse_percent
-				divide = 100
-			}
+			value = hp_auth_abuse_part
+		}
+		save_temporary_scope_value_as = {
+			name = hp_abuse_gain
+			value = hp_auth_abuse_gain
 		}
 		every_in_list = {
 			variable = hp_fav_claimants
-			limit = { hp_auth_in_circle_trigger = yes }
+			limit = {
+				hp_auth_in_circle_trigger = no
+				var:hp_fav_got_reg > 0
+			}
+			set_variable = {
+				name = hp_fav_swayed
+				value = {
+					value = var:hp_fav_got_reg
+					multiply = scope:hp_abuse_part
+					multiply = -1
+				}
+			}
+			change_variable = {
+				name = hp_fav_got_reg
+				add = var:hp_fav_swayed
+			}
 			change_local_variable = {
-				name = hp_abuse_weight
-				add = var:hp_fav_reg
+				name = hp_abuse_taken
+				subtract = var:hp_fav_swayed
 			}
 		}
-		# A Head whose circle claims nothing has no one to give it to
+		set_variable = {
+			name = hp_fav_trimmed
+			value = local_var:hp_abuse_taken
+		}
 		if = {
 			limit = {
-				OR = {
-					hp_auth_state = -1
-					local_var:hp_abuse_weight > 0
-				}
+				hp_auth_head_gains > 0
+				local_var:hp_abuse_taken > 0
+				var:hp_auth_head_char.var:hp_fav_got_reg > 0
 			}
-			every_in_list = {
-				variable = hp_fav_claimants
-				limit = {
-					hp_auth_in_circle_trigger = no
-					var:hp_fav_got_reg > 0
-				}
+			var:hp_auth_head_char = {
 				set_variable = {
 					name = hp_fav_swayed
 					value = {
 						value = var:hp_fav_got_reg
-						multiply = scope:hp_abuse_part
-						multiply = -1
+						multiply = scope:hp_abuse_gain
+						max = local_var:hp_abuse_taken
 					}
 				}
 				change_variable = {
 					name = hp_fav_got_reg
 					add = var:hp_fav_swayed
 				}
-				change_local_variable = {
-					name = hp_abuse_taken
-					subtract = var:hp_fav_swayed
-				}
 			}
-			if = {
-				limit = { hp_auth_state = 1 }
-				every_in_list = {
-					variable = hp_fav_claimants
-					limit = {
-						hp_auth_in_circle_trigger = yes
-						var:hp_fav_reg > 0
-					}
-					set_variable = {
-						name = hp_fav_swayed
-						value = {
-							value = local_var:hp_abuse_taken
-							multiply = var:hp_fav_reg
-							divide = local_var:hp_abuse_weight
-						}
-					}
-					change_variable = {
-						name = hp_fav_got_reg
-						add = var:hp_fav_swayed
-					}
-				}
-			}
-			else = {
-				set_variable = {
-					name = hp_fav_trimmed
-					value = local_var:hp_abuse_taken
-				}
-				if = {
-					limit = { calyver_harem_upkeep_nominal > 0 }
-					set_variable = {
-						name = hp_auth_trimmed
-						value = {
-							value = local_var:hp_abuse_taken
-							divide = hp_fav_gold_to_favor
-							divide = calyver_harem_upkeep_nominal
-							max = 0.15
-						}
-					}
-				}
+			change_variable = {
+				name = hp_fav_trimmed
+				subtract = var:hp_auth_head_char.var:hp_fav_swayed
 			}
 		}
-		remove_local_variable = hp_abuse_weight
 		remove_local_variable = hp_abuse_taken
 	}
 }
 
-# Root = a player ruler, monthly. While one leads, their circle comes to like them better and everyone else with a vote likes them less, a little each
-# month (hp_auth_feeling_step), and it wears off once they don't (hp_auth_feeling_fade)
+# Root = a player ruler, monthly. While the Head or the Keeper has too much authority, everyone in the harem comes to like them less, a little each month
+# (hp_auth_grudge_head and its like), and it wears off once they don't (hp_auth_feeling_fade)
 calyver_harem_authority_feelings_effect = {
 	save_temporary_scope_as = hp_abuse_liege
 	if = {
-		limit = {
-			OR = {
-				hp_auth_state = 1
-				hp_auth_state = -1
-			}
-		}
+		limit = { hp_auth_abuse > 0 }
 		# Long enough for the last of it to wear off
 		set_variable = {
 			name = hp_auth_feelings
@@ -812,34 +824,76 @@ calyver_harem_authority_feelings_effect = {
 	if = {
 		limit = { has_variable = hp_auth_feelings }
 		save_temporary_scope_value_as = {
-			name = hp_grudge_most
-			value = hp_auth_grudge_most
+			name = hp_grudge_head
+			value = hp_auth_grudge_head
+		}
+		save_temporary_scope_value_as = {
+			name = hp_grudge_keeper
+			value = hp_auth_grudge_keeper
+		}
+		save_temporary_scope_value_as = {
+			name = hp_grudge_step
+			value = hp_auth_abuse
 		}
 		calyver_harem_authority_feelings_list_effect = { LIST = hp_auth_side_head }
 		calyver_harem_authority_feelings_list_effect = { LIST = hp_auth_rest_head }
 		calyver_harem_authority_feelings_list_effect = { LIST = hp_auth_side_keeper }
 		calyver_harem_authority_feelings_list_effect = { LIST = hp_auth_rest_keeper }
 		calyver_harem_authority_feelings_list_effect = { LIST = hp_auth_undecided }
+		# The forgotten have no vote, but they mind too
+		every_consort = {
+			limit = {
+				is_adult = yes
+				is_active_harem_member_trigger = { LIEGE = scope:hp_abuse_liege }
+				has_variable = favor
+				var:favor < unfavored_consort_lower_limit
+				NOR = {
+					scope:hp_abuse_liege.var:hp_auth_head_char ?= this
+					scope:hp_abuse_liege.var:hp_auth_keeper_char ?= this
+				}
+			}
+			calyver_harem_authority_feelings_both_effect = yes
+		}
+		# And the Head and the Keeper of each other
+		if = {
+			limit = { var:hp_auth_head_char ?= { is_alive = yes } }
+			var:hp_auth_head_char = {
+				calyver_harem_authority_feeling_effect = {
+					SEAT = keeper
+					GRUDGE = hp_auth_tight_purse_opinion
+				}
+			}
+		}
+		if = {
+			limit = { var:hp_auth_keeper_char ?= { is_alive = yes } }
+			var:hp_auth_keeper_char = {
+				calyver_harem_authority_feeling_effect = {
+					SEAT = head
+					GRUDGE = hp_auth_favoritism_opinion
+				}
+			}
+		}
 	}
 }
 calyver_harem_authority_feelings_list_effect = {
 	every_in_list = {
 		variable = $LIST$
 		limit = { is_alive = yes }
-		calyver_harem_authority_feeling_effect = {
-			SEAT = head
-			LEADS = 1
-			GRUDGE = hp_auth_favoritism_opinion
-		}
-		calyver_harem_authority_feeling_effect = {
-			SEAT = keeper
-			LEADS = -1
-			GRUDGE = hp_auth_tight_purse_opinion
-		}
+		calyver_harem_authority_feelings_both_effect = yes
 	}
 }
-# Scope: one with a vote, scope:hp_abuse_liege. What they feel about how whoever has the $SEAT$ leads or led (var:hp_auth_feel_$SEAT$, about
-# var:hp_auth_felt_$SEAT$), brought up to date and turned into their opinion. What they felt about someone who has left the seat wears off by itself
+calyver_harem_authority_feelings_both_effect = {
+	calyver_harem_authority_feeling_effect = {
+		SEAT = head
+		GRUDGE = hp_auth_favoritism_opinion
+	}
+	calyver_harem_authority_feeling_effect = {
+		SEAT = keeper
+		GRUDGE = hp_auth_tight_purse_opinion
+	}
+}
+# Scope: one of the harem, scope:hp_abuse_liege. What they feel about whoever has the $SEAT$ having, or having had, too much authority (var:hp_auth_feel_$SEAT$, 0
+# or less, about var:hp_auth_felt_$SEAT$), brought up to date and turned into their opinion. What they felt about someone who has left the seat wears off by itself
 calyver_harem_authority_feeling_effect = {
 	if = {
 		limit = {
@@ -847,7 +901,7 @@ calyver_harem_authority_feeling_effect = {
 			scope:hp_abuse_liege.var:hp_auth_$SEAT$_char = { is_alive = yes }
 			OR = {
 				has_variable = hp_auth_feel_$SEAT$
-				scope:hp_abuse_liege = { hp_auth_state = $LEADS$ }
+				scope:hp_grudge_$SEAT$ < 0
 			}
 		}
 		scope:hp_abuse_liege.var:hp_auth_$SEAT$_char = { save_temporary_scope_as = hp_felt }
@@ -856,6 +910,8 @@ calyver_harem_authority_feeling_effect = {
 				OR = {
 					NOT = { has_variable = hp_auth_feel_$SEAT$ }
 					NOT = { var:hp_auth_felt_$SEAT$ ?= scope:hp_felt }
+					# Saves from when the leader's circle came to like them better
+					var:hp_auth_feel_$SEAT$ > 0
 				}
 			}
 			set_variable = {
@@ -867,51 +923,25 @@ calyver_harem_authority_feeling_effect = {
 				value = scope:hp_felt
 			}
 		}
+		# Down to where it goes, or back up to it
 		if = {
-			limit = {
-				scope:hp_abuse_liege = { hp_auth_state = $LEADS$ }
-				hp_auth_in_circle_trigger = yes
+			limit = { var:hp_auth_feel_$SEAT$ > scope:hp_grudge_$SEAT$ }
+			change_variable = {
+				name = hp_auth_feel_$SEAT$
+				subtract = {
+					value = var:hp_auth_feel_$SEAT$
+					subtract = scope:hp_grudge_$SEAT$
+					max = scope:hp_grudge_step
+				}
 			}
+		}
+		else_if = {
+			limit = { var:hp_auth_feel_$SEAT$ < scope:hp_grudge_$SEAT$ }
 			change_variable = {
 				name = hp_auth_feel_$SEAT$
 				add = {
-					value = hp_auth_thanks_most
+					value = scope:hp_grudge_$SEAT$
 					subtract = var:hp_auth_feel_$SEAT$
-					min = 0
-					max = hp_auth_feeling_step
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				scope:hp_abuse_liege = { hp_auth_state = $LEADS$ }
-				var:hp_auth_feel_$SEAT$ > scope:hp_grudge_most
-			}
-			change_variable = {
-				name = hp_auth_feel_$SEAT$
-				subtract = {
-					value = var:hp_auth_feel_$SEAT$
-					subtract = scope:hp_grudge_most
-					max = hp_auth_feeling_step
-				}
-			}
-		}
-		else_if = {
-			limit = { var:hp_auth_feel_$SEAT$ > 0 }
-			change_variable = {
-				name = hp_auth_feel_$SEAT$
-				subtract = {
-					value = var:hp_auth_feel_$SEAT$
-					max = hp_auth_feeling_fade
-				}
-			}
-		}
-		else = {
-			change_variable = {
-				name = hp_auth_feel_$SEAT$
-				add = {
-					value = var:hp_auth_feel_$SEAT$
-					multiply = -1
 					max = hp_auth_feeling_fade
 				}
 			}
@@ -942,14 +972,6 @@ calyver_harem_authority_feeling_effect = {
 			}
 		}
 		if = {
-			limit = { var:hp_auth_feel_$SEAT$ >= 1 }
-			add_opinion = {
-				target = scope:hp_felt
-				modifier = hp_auth_circle_opinion
-				opinion = { value = var:hp_auth_feel_$SEAT$ }
-			}
-		}
-		else_if = {
 			limit = { var:hp_auth_feel_$SEAT$ <= -1 }
 			add_opinion = {
 				target = scope:hp_felt
@@ -960,7 +982,7 @@ calyver_harem_authority_feeling_effect = {
 		else_if = {
 			limit = {
 				var:hp_auth_feel_$SEAT$ = 0
-				scope:hp_abuse_liege = { NOT = { hp_auth_state = $LEADS$ } }
+				scope:hp_grudge_$SEAT$ = 0
 			}
 			remove_variable = hp_auth_feel_$SEAT$
 			remove_variable = hp_auth_felt_$SEAT$

@@ -92,7 +92,7 @@ versions in `harem-authority-events-review.md`. Dilek stands for the Head, Pulch
 - "Try, but leave me out of it." Free; lower odds
 - "Let them fight." The hostility goes on
 
-## While one leads: The Complaint
+## While one has 75 authority or more: The Complaint
 
 ### Favoritism
 

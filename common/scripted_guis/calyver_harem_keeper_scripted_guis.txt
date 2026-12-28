@@ -50,12 +50,14 @@ hp_harem_support_ready = {
 	}
 }
 
-# Root = the player, scope:hp_auth_voter = someone undecided: the buttons beside their name (hp_win_over_interaction does the same)
+# Root = the player, scope:hp_auth_voter = someone undecided: the buttons beside their name (hp_win_over_interaction does the same). No one can be
+# won over to an empty seat
 hp_auth_win_over_head = {
 	scope = character
 	saved_scopes = { hp_auth_voter }
 
 	is_valid = {
+		var:hp_auth_head_char ?= { is_alive = yes }
 		calyver_harem_authority_undecided_trigger = { VOTER = scope:hp_auth_voter }
 		scope:hp_auth_voter = { calyver_harem_authority_promised_trigger = no }
 		prestige >= scope:hp_auth_voter.hp_auth_promise_cost
@@ -77,6 +79,7 @@ hp_auth_win_over_keeper = {
 	saved_scopes = { hp_auth_voter }
 
 	is_valid = {
+		var:hp_auth_keeper_char ?= { is_alive = yes }
 		calyver_harem_authority_undecided_trigger = { VOTER = scope:hp_auth_voter }
 		scope:hp_auth_voter = { calyver_harem_authority_promised_trigger = no }
 		prestige >= scope:hp_auth_voter.hp_auth_promise_cost

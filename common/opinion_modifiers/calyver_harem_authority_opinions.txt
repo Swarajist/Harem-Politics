@@ -161,7 +161,8 @@ hp_auth_pressed_opinion = {
 	stacking = yes
 }
 
-# One of the harem, of the Head or the Keeper who leads it (calyver_harem_authority_feeling_effect gives each with its own value, every month). Left alone,
+# One of the harem, of a Head or a Keeper with too much authority (calyver_harem_authority_feeling_effect gives each with its own value, every month). The
+# first is only from saves of when the leader's circle came to like them better. Left alone,
 # as when its target has lost the seat, it fades
 hp_auth_circle_opinion = {
 	monthly_change = 0.5

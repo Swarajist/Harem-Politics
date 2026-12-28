@@ -103,8 +103,7 @@ calyver_harem_authority_flashpoint_trigger = {
 
 # Scope: a ruler. $VOTER$ is one of those in their harem who back neither the Head nor the Keeper
 calyver_harem_authority_undecided_trigger = {
-	is_ai = no
-	calyver_harem_authority_flashpoint_trigger = yes
+	calyver_harem_authority_active_trigger = yes
 	is_target_in_variable_list = {
 		name = hp_auth_undecided
 		target = $VOTER$
@@ -164,8 +163,8 @@ calyver_harem_authority_lets_go_trigger = {
 	}
 }
 
-# this = one of the harem, scope:hp_abuse_liege = its ruler, where the Head or the Keeper leads: one of those the leader looks after
-# (hp_auth_circle, and a leading Head themselves)
+# this = one of the harem, scope:hp_abuse_liege = its ruler, where the Head or the Keeper leads: the leader, or one of their strongest supporters
+# (hp_auth_circle)
 hp_auth_in_circle_trigger = {
 	save_temporary_scope_as = hp_abuse_one
 	scope:hp_abuse_liege = {
@@ -177,6 +176,10 @@ hp_auth_in_circle_trigger = {
 			AND = {
 				hp_auth_state = 1
 				var:hp_auth_head_char ?= scope:hp_abuse_one
+			}
+			AND = {
+				hp_auth_state = -1
+				var:hp_auth_keeper_char ?= scope:hp_abuse_one
 			}
 		}
 	}

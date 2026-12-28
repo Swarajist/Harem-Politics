@@ -1157,10 +1157,13 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | Close family, extended family | 25, 15 | 25, 15 |
   | Has a strong hook on the voter, a weak one | 30, 15 | 30, 15 |
   | The ruler won the voter over to them, for 3 years | 25 | 25 |
-  | Already backs them (the same person, not the seat) | 10 | 10 |
+  | Backs them of their own accord, the ruler's support left out (the same person, not the seat) | 10 | 10 |
   | The ruler supports them | the voter's opinion of the ruler x 0.15, from -15 to 15 | the same |
   | A Beloved consort wants the Head's place | -30 | |
   | A Favorite does | -10 | |
+
+  The 10 used to go to whoever they already voted for, so support left behind the votes it had won. Since 2026-12-28 each voter's own side
+  (`hp_auth_settled`) is counted without support and kept apart from their vote: supporting one, then the other, then no one ends where it began.
 
   Wanting the Head's place: twice as much if ambitious, half as much again if arrogant, not at all if content or humble (`hp_auth_member_rivalry_temper`), nor
   for a friend, lover or relative of the Head; half against a Head who is kin. Friends and rivals otherwise count through opinion alone. Counted monthly,
@@ -1170,23 +1173,28 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Winning someone over** (`calyver_harem_authority_win_over_effect`, the user's idea, 2026-12-24): only the undecided, by the Win Over interaction or the
   gold and blue buttons beside their names in the list of the undecided. 25 toward the Head or the Keeper for 3 years, about the person and not the
   seat, once at a time (again at once if that officer is replaced); a falling-out still outweighs it. Costs 25 prestige for each point of authority their vote is worth (25 Unfavored, 150
-  Beloved). They think 10 less of the ruler, fading over five years, and gain 48 favor ("noticeable"; kin 48 of their standing, or 5 of the care bar).
-- **What authority brings** (2026-12-24, one bonus each since 2026-12-28 at the user's word; `hp_auth_head_power`, `hp_auth_keeper_power`). For every 10 of an officer's authority:
+  Beloved). With one seat empty only the other can win people over; the empty one's button is faded. They think 10 less of the ruler, fading over five years, and gain 48 favor ("noticeable"; kin 48 of their standing, or 5 of the care bar).
+- **What authority brings, or costs** (one effect each and, since 2026-12-28 at the user's word, below nothing too). An officer with 25 (`hp_auth_neutral`)
+  changes nothing; every 10 above or below count:
 
-  | | | At 40 | At 60, leading |
-  |---|---|---|---|
-  | Head | Splendor Baseline +2%, on all of it | +8% | +18% |
-  | Keeper | Household cost -3% | -12% | -27% |
+  | | For 10 | At 5 | At 25 | At 50 | At 75 | At 95 |
+  |---|---|---|---|---|---|---|
+  | Head: Splendor Baseline | 4% | -8% | 0 | +10% | +20% | +28% |
+  | Keeper: Household cost | 6% | +12% | 0 | -15% | -30% | -42% |
 
-  Whoever leads (`hp_auth_state` 1 or -1, 15 ahead) brings half as much again. With the other seat empty no one leads and 50 counts at most.
-- **The leader's circle** (`hp_auth_circle`): a third of those who back them, 1 to 6, the staunchest first; a leading Head counts as in it. Only while one leads.
-  - **Favoritism** (the Head): everyone else gets 5% less from the pot on taking the lead, up to 15% at 45 ahead (`hp_auth_abuse_percent`). The circle
-    shares it by claim.
-  - **Tight Purse** (the Keeper): the same is taken from everyone else, and saved: the household costs that much less (`hp_auth_trimmed`).
-  - **Opinions** (`calyver_harem_authority_feelings_effect`): everyone else thinks 1.5 a month less of the leader, down to -10 on taking the lead and -40 at 45
-    ahead; the circle 1.5 more, up to +15. It fades by 0.5 a month once they don't lead. This is what keeps a lead from feeding on itself: simulated,
-    leads settle about a third lower. Boost Favor and a favored mother's claim for her children are left alone.
-  - It replaces Overbearing (from 65, one in ten of the undecided liked that side 15 less).
+  Leading brings nothing by itself any more. An empty seat has no effect, and with it 50 of the other's counts at most.
+- **Too much authority** (`hp_auth_abuse`; the user's rules, 2026-12-28): from 75 of an officer's own authority, and stronger from 90, in two fixed steps. Not with
+  the other seat empty.
+
+  | | From 75 | From 90 |
+  |---|---|---|
+  | Everyone but the officer and their strongest supporters gets less from the pot | -10% ("reduced") | -20% ("majorly reduced") |
+  | Favoritism: the Head gets more of it, never more than the others lose | +50% ("increased") | +100% ("heavily increased") |
+  | Tight Purse: the Keeper skims all of it; neither Keeper nor ruler gets gold | | |
+  | Everyone in the harem, strongest supporters too, thinks less of the officer | 1 a month, to -20 | 2 a month, to -40 |
+
+  The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
+  Favor and a favored mother's claim for her children are left alone.
 - **Attitude** between the two, more quarrels, and corruption are still to come.
 - **Debug** (`hp_debug_authority_interaction`, on yourself): moves 10 or 30 between the two until reset (`hp_auth_debug`), or starts a quarrel.
 - **Support** (`hp_auth_support`): the buttons at the ends of the bar, lit in the side's color while on, are two court position tasks
@@ -1222,7 +1230,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | Whisper Network | 3 authority for each secret | whoever at court had it |
   | Palace Workshops | | |
 
-- **Tooltips:** short tables, a name and a number. The bar: who holds what, how much of it from backing, and what no one holds. The Head's and the Keeper's names (blue,
+- **Tooltips:** short tables, a name and a number. The bar: "Effects from Power Balance", only effects, a bullet each, no holders and no headings (the user, 2026-12-28). The Head's and the Keeper's names (blue,
   underlined): the base, backing, aptitude, household spending, support and recent quarrels, which add up to what they hold, and the portraits of their six
   biggest backers with what each gives. "X more" and "X undecided" list the others. A name shows the character; the number shows what the Head and the Keeper each come to with them, row by row, and the opinion there what makes it (for the undecided too, whose number is what they would give). The officer's title shows their court position. The duties are registered with the real office as well as the hidden one, so that vanilla's tooltip lists every task wherever it is shown; the window's panels pick theirs by place in that list. Names of those whose portraits can be seen are plain. The decay of quarrels is in weak text after the row's name. The numbers are for building it; later more abstract.
 - **As before:** 50 can't be married off, 65 (75 until 2026-12-24) takes a child heir's regency.
