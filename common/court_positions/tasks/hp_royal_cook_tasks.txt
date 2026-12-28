@@ -1,4 +1,4 @@
-﻿## Harem Politics: the Royal Cook's tasks ##
+﻿## Harem Politics: the Master Cook's tasks ##
 # Weight works as it does for vanilla's Brewmaster (court_brewmaster_court_opinion): 5 a year for adults, and it drifts back when
 # the task stops
 

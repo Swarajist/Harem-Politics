@@ -1,0 +1,17 @@
+﻿## Harem Politics: the Court Gardener's values ##
+
+# Scope: a consort in a player's harem. The favor a perfume brings them, a noticeable boost (part of hp_fav_buckets_value): one they were given,
+# or the gardener's own
+hp_gardener_perfume_favor_value = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_character_modifier = hp_gardener_perfume_modifier
+				has_variable = hp_gardener_wears_perfume
+			}
+			var:hp_fav_liege ?= { is_ai = no }
+		}
+		value = hp_art_favor_2
+	}
+}

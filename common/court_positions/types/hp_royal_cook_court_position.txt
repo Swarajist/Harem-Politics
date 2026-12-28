@@ -1,4 +1,4 @@
-﻿## Harem Politics: the Royal Cook, for the harem's cooks (docs/harem-arts-spec.md section 9) ##
+﻿## Harem Politics: the Master Cook, for the harem's cooks (docs/harem-arts-spec.md section 9) ##
 # Players only. Food at court costs less, or feasts without a royal court (hp_royal_cook_values.txt), the ruler gains less stress, and the children at court are
 # healthier. Vanilla has no cook but the camps', and its posts of the table are not open to spouses. Tasks: hp_royal_cook_tasks.txt
 

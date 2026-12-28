@@ -340,7 +340,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 | Martial Pursuits | Riding: Master of Horse. Archery: Master of Hunt, or Master of Entertainments where women don't hunt. Swordplay: Personal Champion, Bodyguard | Yes, but not the Bodyguard. Swordplay's only where women may fight |
 | Board Games | Court Tutor | Concubines only |
 | Needlework | Antiquarian | Concubines only |
-| Cooking | Royal Cook (ours) | Yes |
+| Cooking | Master Cook (ours) | Yes |
 | Dance | Master of Entertainments (ours) | Yes |
 | Brushwork | Court Artist (ours); Court Calligrapher in China, Korea and Japan | Yes |
 | Verse | Court Poet | Yes, for players (see below) |
@@ -349,7 +349,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 - Vanilla bars the employer's spouse from the posts of Music and Verse as well. For players that is lifted
   (`court_musician_validity_trigger` and `court_poet_validity_trigger` in `zzz_calyver_vanilla_trigger_overrides.txt`); AI courts keep
   vanilla's rule. Tutor and Antiquarian are still for concubines only: open question.
-- **Royal Cook:** players only, from a county up, listed just before the Food Taster. By aptitude: food at court costs 5% to 35%
+- **Master Cook:** players only, from a county up, listed just before the Food Taster. By aptitude: food at court costs 5% to 35%
   less, the ruler gains 3% to 15% less stress, and children at court have a tiny to small health bonus. Two tasks: **Control Diet**
   (costs prestige; everyone at court loses weight, and it stops a little below the middle; courtiers' opinion -10; stress loss -15%
   for everyone) and **Host Lively Feasts** (gives prestige by the food amenity and rank; costs gold by the food amenity, 0.04 a month
@@ -357,7 +357,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
   Without a royal court (below a king, or without the DLC) there is no food amenity: the saving is for feasts instead, and the food
   counts as modest for the task.
 - **Court Artist:** players only, from a county up, listed just before the Court Poet, and open to tribes and nomads as well. China, Korea
-  and Japan have a Court Calligrapher instead: the same post under another name. Learning, with the Royal Cook's scale. By aptitude: enemy
+  and Japan have a Court Calligrapher instead: the same post under another name. Learning, with the Master Cook's scale. By aptitude: enemy
   schemes against the ruler are 2 to 10 points less likely to work. Two tasks: **Send Gifts Abroad** (costs gold; other rulers' opinion +3
   to +15, and 5% to 15% more merit where there is merit) and **Keep an Eye on the Harem** (no cost, but the other consorts' opinion of the
   ruler -5). With the second, the Court Artist is one of those who may catch a plotter, at once or in the yearly look into old plots, by
@@ -367,13 +367,14 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
   Stewardship plus twice Intrigue, up to 50 each, so about 10 / 15 / 20 in both for Average / Good / Excellent. A gardener of a culture with one of the
   traditions has 25 more. Always: courtiers' and guests' opinion +2 to +15 (vanilla: 10), a tiny to small boost to the health of the children at court, and Intrigue +2 for the
   gardener. Three tasks: **Tend the Capital's Gardens** (needs the tradition; vanilla's prosperity for having a gardener and for Public Works
-  together, 0.06 to 0.65 against 0.01 to 0.15 for Public Works, at half its cost), **Grow Medicinal Herbs** (each year a herb
-  at random, one the ruler doesn't have, for the ruler and the court: chamomile, a small health boost; mint, general opinion +5; rosemary, thyme
-  or mugwort, Learning, Martial or Intrigue +1; yarrow, Prowess +2; fennel, fertility +5%; basil, attraction +5; lavender, stress gain -10%;
-  lemon balm, stress loss +10%; garlic, disease resistance; ginger is for the Court Physician alone, Learning +5, which is what treatments go by)
-  and **Mix Perfumes** (costs prestige; the gardener has attraction +40, fertility +30%, personal schemes +10 and Intrigue +2 while at it, and
-  gives a perfume with the same each year to one adult at court, mostly the ruler, a consort or a friend, never a rival). Both work as the Court
-  Poet's poems do, with a message each year, but aptitude scales how long they last: 12 / 18 / 24 / 30 / 36 months.
+  together, 0.06 to 0.65 against 0.01 to 0.15 for Public Works, at half its cost), **Grow Medicinal Herbs** (a herb at
+  random, one the ruler doesn't have, for the ruler and the court: chamomile, a small health boost; mint, general opinion +5; rosemary, Learning
+  +1; yarrow, Prowess +2; fennel, fertility +5%; tulsi, spiritual fulfillment gain +25%, for Indian cultures with By God Alone; garlic, plague
+  resistance +5, for the ruler with Legends of the Dead; ginger, Learning +5 for the Court Physician alone, which is what treatments go by) and
+  **Mix Perfumes** (costs prestige; the gardener has attraction +40, fertility +30%, personal schemes +10 and Intrigue +2 while at it, and gives a
+  perfume with the same to one adult at court, mostly the ruler, a consort or a friend, never a rival. It is worth 45 favor to a consort, the
+  gardener included). Both work much as the Court Poet's poems do, with a message: a chance each year by aptitude, 20 / 40 / 60 / 80 / 100%, and
+  two years for each.
 - **Master of Entertainments:** teaches the shown arts, a lesson (+25 practice) every 4 to 12 months by aptitude, and arranges the
   dinner for a public proving, so those come sooner with a good one: +25% practice from Accomplished for each step of aptitude.
 - **Warden of the Children:** a storyteller in this post teaches as if her aptitude were one step higher.

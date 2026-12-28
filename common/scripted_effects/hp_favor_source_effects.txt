@@ -2157,8 +2157,8 @@ hp_favor_player_change_effect = {
 	# next quarterly pulse
 	calyver_harem_upkeep_update_effect = yes
 	calyver_household_ensure_tick_effect = yes
-	# Entering the full system: each consort starts from the favor she shows, with no buckets (what her art brings is on top
-	# of what she has earned)
+	# Entering the full system: each consort starts from the favor she shows, with no buckets (what her art and
+	# a perfume bring is on top of what she has earned)
 	every_consort = {
 		limit = { has_variable = favor }
 		set_variable = {
@@ -2166,6 +2166,7 @@ hp_favor_player_change_effect = {
 			value = {
 				value = var:favor
 				subtract = hp_art_favor_value
+				subtract = hp_gardener_perfume_favor_value
 				min = 0
 			}
 		}

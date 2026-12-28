@@ -171,7 +171,7 @@
  hp_test_arts_report_decision_desc: "A message for each consort: their art and step, their practice and talent, and the favor it brings."
  hp_test_arts_report_decision_tooltip: "$hp_test_arts_report_decision_desc$"
  hp_test_arts_report_decision_confirm: "$hp_test_arts_report_decision$"
- hp_test_cook_report_title: "Your Royal Cook"
+ hp_test_cook_report_title: "Your Master Cook"
  hp_test_cook_report_desc: "$court_food_quality_exotic$ costs [gold_i][SCOPE.ScriptValue('hp_test_cook_now')|2] a month. Without your cook it would cost [gold_i][SCOPE.ScriptValue('hp_test_cook_without')|2]."
  hp_test_arts_report_title: "[hp_artist.GetShortUIName]: [hp_artist.Custom('hp_art_step_name')] [hp_artist.Custom('hp_art_in')]"
  hp_test_arts_report_desc: "Practice [hp_artist.MakeScope.Var('hp_art_progress').GetValue|0], a month +[SCOPE.ScriptValue('hp_test_art_month')|1], talent [hp_artist.MakeScope.ScriptValue('hp_art_talent_own')|0], favor [hp_artist.MakeScope.ScriptValue('hp_art_favor_value')|0]"

@@ -1,6 +1,7 @@
-﻿## Harem Politics: what the Court Gardener gives, for one to three years by their aptitude (hp_gardener_effects.txt) ##
+﻿## Harem Politics: what the Court Gardener gives, for two years (hp_gardener_effects.txt) ##
 
-# To one person at court; the gardener has the same while mixing perfumes (hp_gardener_perfumes)
+# To one person at court; the gardener has the same while mixing perfumes (hp_gardener_perfumes). It brings a consort
+# favor as well (hp_gardener_perfume_favor_value)
 hp_gardener_perfume_modifier = {
 	icon = hp_perfume_positive
 	attraction_opinion = 40
@@ -22,14 +23,6 @@ hp_gardener_herb_rosemary_modifier = {
 	icon = learning_positive
 	learning = 1
 }
-hp_gardener_herb_thyme_modifier = {
-	icon = martial_positive
-	martial = 1
-}
-hp_gardener_herb_mugwort_modifier = {
-	icon = intrigue_positive
-	intrigue = 1
-}
 hp_gardener_herb_yarrow_modifier = {
 	icon = prowess_positive
 	prowess = 2
@@ -38,21 +31,15 @@ hp_gardener_herb_fennel_modifier = {
 	icon = fertility_positive
 	fertility = 0.05
 }
-hp_gardener_herb_basil_modifier = {
-	icon = love_positive
-	attraction_opinion = 5
+hp_gardener_herb_tulsi_modifier = {
+	icon = piety_positive
+	character_spiritual_fulfillment_gain_mult = 0.25
 }
-hp_gardener_herb_lavender_modifier = {
-	icon = stress_positive
-	stress_gain_mult = -0.1
-}
-hp_gardener_herb_lemon_balm_modifier = {
-	icon = tea_positive
-	stress_loss_mult = 0.1
-}
+
+# To the ruler alone: it is for their lands
 hp_gardener_herb_garlic_modifier = {
 	icon = treatment_positive
-	negate_health_penalty_add = 0.1
+	epidemic_resistance = 5
 }
 
 # To the Court Physician alone, whose treatments go by learning

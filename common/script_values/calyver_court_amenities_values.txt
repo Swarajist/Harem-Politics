@@ -802,7 +802,7 @@ harem_politics_food_quality_cost = {
 			multiply = 0.98
 		}
 	}
-	#Royal Cook
+	#Master Cook
 	multiply = hp_royal_cook_food_cost_value
 }
 

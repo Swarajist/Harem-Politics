@@ -84,7 +84,7 @@ hp_gardener_capital = {
 	}
 }
 
-# Once a year, one kind of herb for everyone at court (hp_gardener_harvest_effect)
+# A chance of one kind of herb for everyone at court each year (hp_gardener_harvest_effect)
 hp_gardener_herbs = {
 	court_position_types = { court_gardener_court_position }
 
@@ -134,7 +134,8 @@ hp_gardener_herbs = {
 	}
 }
 
-# What was once the art of Perfumes: a perfume for the gardener, and another for someone at court once a year (hp_gardener_perfume_effect)
+# What was once the art of Perfumes: a perfume for the gardener, and a chance of another for someone at court each year
+# (hp_gardener_perfume_effect)
 hp_gardener_perfumes = {
 	court_position_types = { court_gardener_court_position }
 
@@ -161,6 +162,13 @@ hp_gardener_perfumes = {
 	}
 	on_start = {
 		custom_tooltip = hp_gardener_perfumes_tt
+		hidden_effect = { hp_gardener_perfume_wear_effect = yes }
+	}
+	on_monthly = {
+		hp_gardener_perfume_wear_effect = yes
+	}
+	on_end = {
+		hidden_effect = { hp_gardener_perfume_wear_end_effect = yes }
 	}
 
 	ai_will_do = {

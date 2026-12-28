@@ -710,7 +710,7 @@ reputation]." Title **A Reputation Lost**: "Your harem is no longer known for [r
 | Master of Entertainments | The others already come to her when they are bored, and she has more ideas for the evenings than she knows what to do with. |
 | Tutor | She has already taught half of the harem to play, and she would like to have pupils who listen. |
 | Antiquarian | She has already mended most of the old hangings in the harem, and she would like to look after the rest of your collection too. |
-| Royal Cook | She already cooks for half of the harem, and the kitchens run better on the days when she is in them. |
+| Master Cook | She already cooks for half of the harem, and the kitchens run better on the days when she is in them. |
 | Court Artist | The others already come to her with everything that has to look good, and she would like to do the same for what is sent out in your name. |
 | Court Poet | She already writes a poem for most of your feasts, and she would like to read them out herself. |
 | Court Gardener | She already looks after the garden of the harem, and she has plans for all the others. |

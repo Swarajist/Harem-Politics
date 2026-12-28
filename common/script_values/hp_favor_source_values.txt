@@ -848,6 +848,8 @@ hp_fav_buckets_value = {
 	}
 	# Their art, for as long as they have it: it doesn't fade (hp_arts_values.txt)
 	add = hp_art_favor_value
+	# A perfume from the Court Gardener, for as long as it lasts (hp_gardener_values.txt)
+	add = hp_gardener_perfume_favor_value
 }
 hp_fav_shown_value = {
 	value = 0

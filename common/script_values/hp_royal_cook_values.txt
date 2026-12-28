@@ -1,4 +1,4 @@
-﻿## Harem Politics: the Royal Cook's values (hp_royal_cook_court_position.txt, hp_royal_cook_tasks.txt) ##
+﻿## Harem Politics: the Master Cook's values (hp_royal_cook_court_position.txt, hp_royal_cook_tasks.txt) ##
 
 # What the cook leaves of a cost: 5% less with a terrible one, 35% less with an excellent one. Root is the ruler
 hp_royal_cook_saving_value = {
@@ -66,7 +66,7 @@ feast_activity_cost = {
 		}
 		multiply = 0.25
 	}
-	#Royal Cook
+	#Master Cook
 	multiply = hp_royal_cook_feasts_cost_value
 }
 

@@ -1,27 +1,18 @@
 ﻿## Harem Politics: the Court Gardener's effects ##
-# Once a year, by the gardener's task (hp_gardener_tasks.txt), as the Court Poet's poems: a modifier, and a message to the ruler. The
-# aptitude decides how long it lasts, one to three years, and not how strong it is. Root = the Court Gardener; scope:liege
+# By the gardener's task (hp_gardener_tasks.txt), much as the Court Poet's poems: each year there is a chance of one, by aptitude 20, 40, 60,
+# 80 or 100 percent. It is a modifier for two years, and a message to the ruler. Root = the Court Gardener; scope:liege
 
 # One kind of herb for the ruler and everyone at court, one they don't have yet
 hp_gardener_harvest_effect = {
 	save_scope_as = hp_gardener_from_task
-	if = {
-		limit = { aptitude:court_gardener_court_position >= 4 }
-		hp_gardener_harvest_pick_effect = { MONTHS = 36 }
+	random = {
+		chance = {
+			value = 1
+			add = "aptitude(court_gardener_court_position)" # 0 to 4
+			multiply = 20
+		}
+		hp_gardener_harvest_pick_effect = yes
 	}
-	else_if = {
-		limit = { aptitude:court_gardener_court_position >= 3 }
-		hp_gardener_harvest_pick_effect = { MONTHS = 30 }
-	}
-	else_if = {
-		limit = { aptitude:court_gardener_court_position >= 2 }
-		hp_gardener_harvest_pick_effect = { MONTHS = 24 }
-	}
-	else_if = {
-		limit = { aptitude:court_gardener_court_position >= 1 }
-		hp_gardener_harvest_pick_effect = { MONTHS = 18 }
-	}
-	else = { hp_gardener_harvest_pick_effect = { MONTHS = 12 } }
 }
 hp_gardener_harvest_pick_effect = {
 	random_list = {
@@ -31,7 +22,7 @@ hp_gardener_harvest_pick_effect = {
 					NOT = { has_character_modifier = hp_gardener_herb_chamomile_modifier }
 				}
 			}
-			hp_gardener_harvest_give_effect = { HERB = chamomile MONTHS = $MONTHS$ }
+			hp_gardener_harvest_give_effect = { HERB = chamomile }
 		}
 		10 = {
 			trigger = {
@@ -39,7 +30,7 @@ hp_gardener_harvest_pick_effect = {
 					NOT = { has_character_modifier = hp_gardener_herb_mint_modifier }
 				}
 			}
-			hp_gardener_harvest_give_effect = { HERB = mint MONTHS = $MONTHS$ }
+			hp_gardener_harvest_give_effect = { HERB = mint }
 		}
 		10 = {
 			trigger = {
@@ -47,23 +38,7 @@ hp_gardener_harvest_pick_effect = {
 					NOT = { has_character_modifier = hp_gardener_herb_rosemary_modifier }
 				}
 			}
-			hp_gardener_harvest_give_effect = { HERB = rosemary MONTHS = $MONTHS$ }
-		}
-		10 = {
-			trigger = {
-				scope:liege = {
-					NOT = { has_character_modifier = hp_gardener_herb_thyme_modifier }
-				}
-			}
-			hp_gardener_harvest_give_effect = { HERB = thyme MONTHS = $MONTHS$ }
-		}
-		10 = {
-			trigger = {
-				scope:liege = {
-					NOT = { has_character_modifier = hp_gardener_herb_mugwort_modifier }
-				}
-			}
-			hp_gardener_harvest_give_effect = { HERB = mugwort MONTHS = $MONTHS$ }
+			hp_gardener_harvest_give_effect = { HERB = rosemary }
 		}
 		10 = {
 			trigger = {
@@ -71,7 +46,7 @@ hp_gardener_harvest_pick_effect = {
 					NOT = { has_character_modifier = hp_gardener_herb_yarrow_modifier }
 				}
 			}
-			hp_gardener_harvest_give_effect = { HERB = yarrow MONTHS = $MONTHS$ }
+			hp_gardener_harvest_give_effect = { HERB = yarrow }
 		}
 		10 = {
 			trigger = {
@@ -79,39 +54,34 @@ hp_gardener_harvest_pick_effect = {
 					NOT = { has_character_modifier = hp_gardener_herb_fennel_modifier }
 				}
 			}
-			hp_gardener_harvest_give_effect = { HERB = fennel MONTHS = $MONTHS$ }
+			hp_gardener_harvest_give_effect = { HERB = fennel }
 		}
+		# In Indian courts, where there is spiritual fulfillment
 		10 = {
 			trigger = {
+				has_pam_dlc_trigger = yes
 				scope:liege = {
-					NOT = { has_character_modifier = hp_gardener_herb_basil_modifier }
+					culture = {
+						OR = {
+							has_cultural_pillar = heritage_indo_aryan
+							has_cultural_pillar = heritage_dravidian
+						}
+					}
+					NOT = { has_character_modifier = hp_gardener_herb_tulsi_modifier }
 				}
 			}
-			hp_gardener_harvest_give_effect = { HERB = basil MONTHS = $MONTHS$ }
+			hp_gardener_harvest_give_effect = { HERB = tulsi }
 		}
+		# For the ruler alone, whose lands it protects, where there are epidemics
 		10 = {
 			trigger = {
+				has_ce1_dlc_trigger = yes
 				scope:liege = {
-					NOT = { has_character_modifier = hp_gardener_herb_lavender_modifier }
-				}
-			}
-			hp_gardener_harvest_give_effect = { HERB = lavender MONTHS = $MONTHS$ }
-		}
-		10 = {
-			trigger = {
-				scope:liege = {
-					NOT = { has_character_modifier = hp_gardener_herb_lemon_balm_modifier }
-				}
-			}
-			hp_gardener_harvest_give_effect = { HERB = lemon_balm MONTHS = $MONTHS$ }
-		}
-		10 = {
-			trigger = {
-				scope:liege = {
+					is_landed = yes
 					NOT = { has_character_modifier = hp_gardener_herb_garlic_modifier }
 				}
 			}
-			hp_gardener_harvest_give_effect = { HERB = garlic MONTHS = $MONTHS$ }
+			hp_gardener_harvest_garlic_effect = yes
 		}
 		# For the Court Physician alone: nothing in the game improves treatments as such, but they go by the physician's learning
 		10 = {
@@ -123,7 +93,7 @@ hp_gardener_harvest_pick_effect = {
 					}
 				}
 			}
-			hp_gardener_harvest_ginger_effect = { MONTHS = $MONTHS$ }
+			hp_gardener_harvest_ginger_effect = yes
 		}
 	}
 }
@@ -136,7 +106,7 @@ hp_gardener_harvest_give_effect = {
 			desc = hp_gardener_harvest_toast
 			add_character_modifier = {
 				modifier = hp_gardener_herb_$HERB$_modifier
-				months = $MONTHS$
+				years = 2
 			}
 		}
 		hidden_effect = {
@@ -147,8 +117,22 @@ hp_gardener_harvest_give_effect = {
 				}
 				add_character_modifier = {
 					modifier = hp_gardener_herb_$HERB$_modifier
-					months = $MONTHS$
+					years = 2
 				}
+			}
+		}
+	}
+}
+hp_gardener_harvest_garlic_effect = {
+	scope:liege = {
+		send_interface_toast = {
+			type = event_generic_good_with_text
+			left_icon = scope:hp_gardener_from_task
+			title = hp_gardener_herb_garlic_modifier
+			desc = hp_gardener_harvest_garlic_toast
+			add_character_modifier = {
+				modifier = hp_gardener_herb_garlic_modifier
+				years = 2
 			}
 		}
 	}
@@ -168,7 +152,7 @@ hp_gardener_harvest_ginger_effect = {
 			scope:hp_gardener_physician = {
 				add_character_modifier = {
 					modifier = hp_gardener_herb_ginger_modifier
-					months = $MONTHS$
+					years = 2
 				}
 			}
 		}
@@ -178,23 +162,14 @@ hp_gardener_harvest_ginger_effect = {
 # A perfume for one adult at court who has none, but not for a rival of the gardener's. The gardener has the same from the task itself
 hp_gardener_perfume_effect = {
 	save_scope_as = hp_gardener_from_task
-	if = {
-		limit = { aptitude:court_gardener_court_position >= 4 }
-		hp_gardener_perfume_give_effect = { MONTHS = 36 }
+	random = {
+		chance = {
+			value = 1
+			add = "aptitude(court_gardener_court_position)" # 0 to 4
+			multiply = 20
+		}
+		hp_gardener_perfume_give_effect = yes
 	}
-	else_if = {
-		limit = { aptitude:court_gardener_court_position >= 3 }
-		hp_gardener_perfume_give_effect = { MONTHS = 30 }
-	}
-	else_if = {
-		limit = { aptitude:court_gardener_court_position >= 2 }
-		hp_gardener_perfume_give_effect = { MONTHS = 24 }
-	}
-	else_if = {
-		limit = { aptitude:court_gardener_court_position >= 1 }
-		hp_gardener_perfume_give_effect = { MONTHS = 18 }
-	}
-	else = { hp_gardener_perfume_give_effect = { MONTHS = 12 } }
 }
 hp_gardener_perfume_give_effect = {
 	scope:liege = {
@@ -234,10 +209,32 @@ hp_gardener_perfume_give_effect = {
 				scope:hp_gardener_perfumed = {
 					add_character_modifier = {
 						modifier = hp_gardener_perfume_modifier
-						months = $MONTHS$
+						years = 2
 					}
 				}
 			}
+			# It brings a consort favor (hp_gardener_perfume_favor_value)
+			hidden_effect = {
+				scope:hp_gardener_perfumed = { hp_favor_refresh_effect = yes }
+			}
 		}
 	}
+}
+
+# The gardener wears one of their own while they mix them, and it brings them favor too. Given anew each month, so it ends by itself for one who
+# has lost the post
+hp_gardener_perfume_wear_effect = {
+	set_variable = {
+		name = hp_gardener_wears_perfume
+		value = yes
+		days = 40
+	}
+	hp_favor_refresh_effect = yes
+}
+hp_gardener_perfume_wear_end_effect = {
+	if = {
+		limit = { has_variable = hp_gardener_wears_perfume }
+		remove_variable = hp_gardener_wears_perfume
+	}
+	hp_favor_refresh_effect = yes
 }
