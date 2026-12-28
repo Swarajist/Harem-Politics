@@ -3255,8 +3255,16 @@ types harem_types {
 				text = "HP_AUTH_BAR_GRUDGE"
 			}
 			hp_harem_authority_effect = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
-				text = "HP_AUTH_BAR_SHARED"
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_regent_side'), '(CFixedPoint)0' )]"
+				text = "HP_AUTH_BAR_REGENT_HEAD"
+			}
+			hp_harem_authority_effect = {
+				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_regent_side'), '(CFixedPoint)0' )]"
+				text = "HP_AUTH_BAR_REGENT_KEEPER"
+			}
+			hp_harem_authority_effect = {
+				visible = "[And( Or( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ), EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_regent_side'), '(CFixedPoint)0' ) )]"
+				text = "HP_AUTH_BAR_REGENT_NORMAL"
 			}
 		}
 

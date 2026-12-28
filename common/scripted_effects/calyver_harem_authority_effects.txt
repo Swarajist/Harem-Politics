@@ -1520,10 +1520,10 @@ calyver_harem_authority_quarrel_scopes_effect = {
 
 ### The regency ###
 
-# Root = a player ruler, dying (on_death). With a child heir and a seat of the harem holding 75 authority or more, its
+# Root = a player ruler, dying (on_death). With a child heir and a seat of the harem holding 65 authority or more (hp_auth_entrenched_floor), its
 # holder takes the regency, whatever the regency laws and whoever was regent or vizier before: the heir is told who
 # (var:hp_auth_regent_claim), and calyver_harem_authority.2001 installs them once the realm has passed. With neither at
-# 75 (a contested harem among them), the regency goes as it would have.
+# 65 (a contested harem among them), the regency goes as it would have.
 calyver_harem_authority_on_death_effect = {
 	if = {
 		limit = {

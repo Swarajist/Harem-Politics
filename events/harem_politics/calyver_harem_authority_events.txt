@@ -401,7 +401,7 @@ calyver_harem_authority.1005 = {
 	}
 }
 
-### The Harem's Regency: the seat of the harem that held 75 authority at the old ruler's death takes the regency ###
+### The Harem's Regency: the seat of the harem that held 65 authority at the old ruler's death takes the regency ###
 # Root = the new ruler, a child (calyver_harem_authority_on_death_effect), two days after the death: after the realm has
 # passed and vanilla's regency has begun (diarchy.0011, a day after inheritance)
 calyver_harem_authority.2001 = {

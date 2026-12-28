@@ -851,6 +851,25 @@ hp_auth_bar_keeper = {
 hp_auth_bound_floor = 50
 # 65: on the ruler's death with a child heir, the regency
 hp_auth_entrenched_floor = 65
+# Who it would be, as things are (the bar's tooltip): 1 the Head, -1 the Keeper, 0 whoever the realm's own succession gives
+# (calyver_harem_authority_on_death_effect)
+hp_auth_regent_side = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hp_auth_head_char
+			hp_auth_head_effective >= hp_auth_entrenched_floor
+		}
+		value = 1
+	}
+	else_if = {
+		limit = {
+			exists = var:hp_auth_keeper_char
+			hp_auth_keeper_effective >= hp_auth_entrenched_floor
+		}
+		value = -1
+	}
+}
 # Scope: the ruler. What dismissing the Keeper costs, in times the usual: one for every 20 authority they hold, from 1 to 5
 # (hp_harem_keeper_revoke_cost_value)
 hp_auth_keeper_dismissal_factor = {
