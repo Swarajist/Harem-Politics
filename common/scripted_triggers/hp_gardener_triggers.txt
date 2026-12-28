@@ -1,0 +1,11 @@
+﻿## Harem Politics: who the Court Gardener may give a perfume to (hp_gardener_perfume_give_effect) ##
+# Root = the Court Gardener, also scope:hp_gardener_from_task; this = the ruler or someone at court
+hp_gardener_perfume_for_trigger = {
+	is_adult = yes
+	is_imprisoned = no
+	NOR = {
+		this = scope:hp_gardener_from_task
+		has_character_modifier = hp_gardener_perfume_modifier
+		has_relation_rival = scope:hp_gardener_from_task
+	}
+}

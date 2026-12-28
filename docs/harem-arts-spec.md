@@ -365,13 +365,15 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 - **Court Gardener:** vanilla's position, overridden (`zzz_hp_vanilla_court_positions.txt`). Players of any culture but nomads can have one;
   AI rulers still need a tradition with `can_appoint_court_gardener` (Garden Architects or Ephemeral Grace). Aptitude is harder: twice
   Stewardship plus twice Intrigue, up to 50 each, so about 10 / 15 / 20 in both for Average / Good / Excellent. A gardener of a culture with one of the
-  traditions has 25 more. Always: courtiers' and guests' opinion +2 to +15 (vanilla: 10), the ruler's stress loss +10% to +50%, a tiny to small boost to the health of the children at court, and Intrigue +2 for the
+  traditions has 25 more. Always: courtiers' and guests' opinion +2 to +15 (vanilla: 10), a tiny to small boost to the health of the children at court, and Intrigue +2 for the
   gardener. Three tasks: **Tend the Capital's Gardens** (needs the tradition; vanilla's prosperity for having a gardener and for Public Works
-  together, 0.06 to 0.65 against 0.01 to 0.15 for Public Works, at half its cost), **Grow Medicinal Herbs** (each year one of six herbs at random
-  for the ruler and the court: stress gain -10%, stress loss +10%, a small health boost, Learning +1, fertility +5% or Prowess +2; the Court
-  Physician has 1 to 5 more Learning, which is what treatments go by) and **Mix Perfumes** (costs prestige; each year a perfume for the gardener
-  alone: attraction +40, fertility +30%, personal schemes +10, Intrigue +2). Both last 4 / 6 / 8 / 10 / 12 months by aptitude, and share one
-  harvest a year.
+  together, 0.06 to 0.65 against 0.01 to 0.15 for Public Works, at half its cost), **Grow Medicinal Herbs** (each year a herb
+  at random, one the ruler doesn't have, for the ruler and the court: chamomile, a small health boost; mint, general opinion +5; rosemary, thyme
+  or mugwort, Learning, Martial or Intrigue +1; yarrow, Prowess +2; fennel, fertility +5%; basil, attraction +5; lavender, stress gain -10%;
+  lemon balm, stress loss +10%; garlic, disease resistance; ginger is for the Court Physician alone, Learning +5, which is what treatments go by)
+  and **Mix Perfumes** (costs prestige; the gardener has attraction +40, fertility +30%, personal schemes +10 and Intrigue +2 while at it, and
+  gives a perfume with the same each year to one adult at court, mostly the ruler, a consort or a friend, never a rival). Both work as the Court
+  Poet's poems do, with a message each year, but aptitude scales how long they last: 12 / 18 / 24 / 30 / 36 months.
 - **Master of Entertainments:** teaches the shown arts, a lesson (+25 practice) every 4 to 12 months by aptitude, and arranges the
   dinner for a public proving, so those come sooner with a good one: +25% practice from Accomplished for each step of aptitude.
 - **Warden of the Children:** a storyteller in this post teaches as if her aptitude were one step higher.

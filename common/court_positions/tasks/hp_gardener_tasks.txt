@@ -84,8 +84,7 @@ hp_gardener_capital = {
 	}
 }
 
-# Once a year, one kind of herb for everyone at court (hp_gardener_harvest_effect). Meanwhile the Court Physician does better: nothing in the
-# game improves treatments as such, but they go by the physician's learning (hp_gardener_herbs_effect)
+# Once a year, one kind of herb for everyone at court (hp_gardener_harvest_effect)
 hp_gardener_herbs = {
 	court_position_types = { court_gardener_court_position }
 
@@ -123,23 +122,11 @@ hp_gardener_herbs = {
 		}
 	}
 
+	on_yearly = {
+		hp_gardener_harvest_effect = yes
+	}
 	on_start = {
 		custom_tooltip = hp_gardener_herbs_tt
-		hidden_effect = {
-			hp_gardener_herbs_effect = yes
-			hp_gardener_harvest_effect = yes
-		}
-	}
-
-	on_end = {
-		hidden_effect = { hp_gardener_herbs_end_effect = yes }
-	}
-
-	on_monthly = {
-		hidden_effect = {
-			hp_gardener_herbs_effect = yes
-			hp_gardener_harvest_effect = yes
-		}
 	}
 
 	ai_will_do = {
@@ -147,7 +134,7 @@ hp_gardener_herbs = {
 	}
 }
 
-# What was once the art of Perfumes: once a year, a perfume for the gardener to wear (hp_gardener_perfume_effect)
+# What was once the art of Perfumes: a perfume for the gardener, and another for someone at court once a year (hp_gardener_perfume_effect)
 hp_gardener_perfumes = {
 	court_position_types = { court_gardener_court_position }
 
@@ -162,12 +149,18 @@ hp_gardener_perfumes = {
 		}
 	}
 
+	employee_modifier = {
+		attraction_opinion = 40
+		fertility = 0.3
+		owned_personal_scheme_success_chance_add = 10
+		intrigue = 2
+	}
+
+	on_yearly = {
+		hp_gardener_perfume_effect = yes
+	}
 	on_start = {
 		custom_tooltip = hp_gardener_perfumes_tt
-		hidden_effect = { hp_gardener_perfume_effect = yes }
-	}
-	on_monthly = {
-		hidden_effect = { hp_gardener_perfume_effect = yes }
 	}
 
 	ai_will_do = {

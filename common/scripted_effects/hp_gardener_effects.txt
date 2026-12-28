@@ -1,231 +1,243 @@
 ﻿## Harem Politics: the Court Gardener's effects ##
+# Once a year, by the gardener's task (hp_gardener_tasks.txt), as the Court Poet's poems: a modifier, and a message to the ruler. The
+# aptitude decides how long it lasts, one to three years, and not how strong it is. Root = the Court Gardener; scope:liege
 
-# Root = the Court Gardener; scope:liege. The Court Physician has 1 to 5 more learning, by the gardener's aptitude. Given anew each month,
-# so it ends by itself for a physician who has left
-hp_gardener_herbs_effect = {
-	scope:liege = {
-		random_court_position_holder = {
-			type = court_physician_court_position
-			hp_gardener_herbs_clear_effect = yes
-			if = {
-				limit = {
-					root = { aptitude:court_gardener_court_position >= 4 }
-				}
-				hp_gardener_herbs_give_effect = { LEVEL = 5 }
-			}
-			else_if = {
-				limit = {
-					root = { aptitude:court_gardener_court_position >= 3 }
-				}
-				hp_gardener_herbs_give_effect = { LEVEL = 4 }
-			}
-			else_if = {
-				limit = {
-					root = { aptitude:court_gardener_court_position >= 2 }
-				}
-				hp_gardener_herbs_give_effect = { LEVEL = 3 }
-			}
-			else_if = {
-				limit = {
-					root = { aptitude:court_gardener_court_position >= 1 }
-				}
-				hp_gardener_herbs_give_effect = { LEVEL = 2 }
-			}
-			else = { hp_gardener_herbs_give_effect = { LEVEL = 1 } }
-		}
-	}
-}
-hp_gardener_herbs_end_effect = {
-	scope:liege = {
-		random_court_position_holder = {
-			type = court_physician_court_position
-			hp_gardener_herbs_clear_effect = yes
-		}
-	}
-}
-hp_gardener_herbs_give_effect = {
-	add_character_modifier = {
-		modifier = hp_gardener_herbs_$LEVEL$_modifier
-		months = 2
-	}
-}
-hp_gardener_herbs_clear_effect = {
-	if = {
-		limit = { has_character_modifier = hp_gardener_herbs_1_modifier }
-		remove_character_modifier = hp_gardener_herbs_1_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_gardener_herbs_2_modifier }
-		remove_character_modifier = hp_gardener_herbs_2_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_gardener_herbs_3_modifier }
-		remove_character_modifier = hp_gardener_herbs_3_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_gardener_herbs_4_modifier }
-		remove_character_modifier = hp_gardener_herbs_4_modifier
-	}
-	if = {
-		limit = { has_character_modifier = hp_gardener_herbs_5_modifier }
-		remove_character_modifier = hp_gardener_herbs_5_modifier
-	}
-}
-
-# Once a year, by the gardener's task. The two share the year (hp_gardener_harvested), or switching between them would give both.
-# What was given lasts its time, whoever is gardener then; how long goes by the aptitude
-# Root = the Court Gardener. A perfume of their own
-hp_gardener_perfume_effect = {
-	if = {
-		limit = {
-			NOT = { has_variable = hp_gardener_harvested }
-		}
-		# Gone by the twelfth month from now, so a year's modifier ends as the next one begins
-		set_variable = {
-			name = hp_gardener_harvested
-			value = yes
-			days = 350
-		}
-		if = {
-			limit = { aptitude:court_gardener_court_position >= 4 }
-			hp_gardener_perfume_give_effect = { MONTHS = 12 }
-		}
-		else_if = {
-			limit = { aptitude:court_gardener_court_position >= 3 }
-			hp_gardener_perfume_give_effect = { MONTHS = 10 }
-		}
-		else_if = {
-			limit = { aptitude:court_gardener_court_position >= 2 }
-			hp_gardener_perfume_give_effect = { MONTHS = 8 }
-		}
-		else_if = {
-			limit = { aptitude:court_gardener_court_position >= 1 }
-			hp_gardener_perfume_give_effect = { MONTHS = 6 }
-		}
-		else = { hp_gardener_perfume_give_effect = { MONTHS = 4 } }
-	}
-}
-hp_gardener_perfume_give_effect = {
-	if = {
-		limit = { has_character_modifier = hp_gardener_perfume_modifier }
-		remove_character_modifier = hp_gardener_perfume_modifier
-	}
-	add_character_modifier = {
-		modifier = hp_gardener_perfume_modifier
-		months = $MONTHS$
-	}
-}
-
-# Root = the Court Gardener; scope:liege. One kind of herb for the ruler and everyone at court, never the same two years running
+# One kind of herb for the ruler and everyone at court, one they don't have yet
 hp_gardener_harvest_effect = {
+	save_scope_as = hp_gardener_from_task
 	if = {
-		limit = {
-			NOT = { has_variable = hp_gardener_harvested }
-		}
-		# Gone by the twelfth month from now, so a year's modifier ends as the next one begins
-		set_variable = {
-			name = hp_gardener_harvested
-			value = yes
-			days = 350
-		}
-		if = {
-			limit = { aptitude:court_gardener_court_position >= 4 }
-			hp_gardener_harvest_pick_effect = { MONTHS = 12 }
-		}
-		else_if = {
-			limit = { aptitude:court_gardener_court_position >= 3 }
-			hp_gardener_harvest_pick_effect = { MONTHS = 10 }
-		}
-		else_if = {
-			limit = { aptitude:court_gardener_court_position >= 2 }
-			hp_gardener_harvest_pick_effect = { MONTHS = 8 }
-		}
-		else_if = {
-			limit = { aptitude:court_gardener_court_position >= 1 }
-			hp_gardener_harvest_pick_effect = { MONTHS = 6 }
-		}
-		else = { hp_gardener_harvest_pick_effect = { MONTHS = 4 } }
+		limit = { aptitude:court_gardener_court_position >= 4 }
+		hp_gardener_harvest_pick_effect = { MONTHS = 36 }
 	}
+	else_if = {
+		limit = { aptitude:court_gardener_court_position >= 3 }
+		hp_gardener_harvest_pick_effect = { MONTHS = 30 }
+	}
+	else_if = {
+		limit = { aptitude:court_gardener_court_position >= 2 }
+		hp_gardener_harvest_pick_effect = { MONTHS = 24 }
+	}
+	else_if = {
+		limit = { aptitude:court_gardener_court_position >= 1 }
+		hp_gardener_harvest_pick_effect = { MONTHS = 18 }
+	}
+	else = { hp_gardener_harvest_pick_effect = { MONTHS = 12 } }
 }
 hp_gardener_harvest_pick_effect = {
 	random_list = {
-		1 = {
+		10 = {
 			trigger = {
-				NOT = { var:hp_gardener_last_herb ?= flag:chamomile }
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_chamomile_modifier }
+				}
 			}
 			hp_gardener_harvest_give_effect = { HERB = chamomile MONTHS = $MONTHS$ }
 		}
-		1 = {
+		10 = {
 			trigger = {
-				NOT = { var:hp_gardener_last_herb ?= flag:mint }
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_mint_modifier }
+				}
 			}
 			hp_gardener_harvest_give_effect = { HERB = mint MONTHS = $MONTHS$ }
 		}
-		1 = {
+		10 = {
 			trigger = {
-				NOT = { var:hp_gardener_last_herb ?= flag:ginger }
-			}
-			hp_gardener_harvest_give_effect = { HERB = ginger MONTHS = $MONTHS$ }
-		}
-		1 = {
-			trigger = {
-				NOT = { var:hp_gardener_last_herb ?= flag:rosemary }
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_rosemary_modifier }
+				}
 			}
 			hp_gardener_harvest_give_effect = { HERB = rosemary MONTHS = $MONTHS$ }
 		}
-		1 = {
+		10 = {
 			trigger = {
-				NOT = { var:hp_gardener_last_herb ?= flag:fennel }
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_thyme_modifier }
+				}
+			}
+			hp_gardener_harvest_give_effect = { HERB = thyme MONTHS = $MONTHS$ }
+		}
+		10 = {
+			trigger = {
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_mugwort_modifier }
+				}
+			}
+			hp_gardener_harvest_give_effect = { HERB = mugwort MONTHS = $MONTHS$ }
+		}
+		10 = {
+			trigger = {
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_yarrow_modifier }
+				}
+			}
+			hp_gardener_harvest_give_effect = { HERB = yarrow MONTHS = $MONTHS$ }
+		}
+		10 = {
+			trigger = {
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_fennel_modifier }
+				}
 			}
 			hp_gardener_harvest_give_effect = { HERB = fennel MONTHS = $MONTHS$ }
 		}
-		1 = {
+		10 = {
 			trigger = {
-				NOT = { var:hp_gardener_last_herb ?= flag:yarrow }
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_basil_modifier }
+				}
 			}
-			hp_gardener_harvest_give_effect = { HERB = yarrow MONTHS = $MONTHS$ }
+			hp_gardener_harvest_give_effect = { HERB = basil MONTHS = $MONTHS$ }
+		}
+		10 = {
+			trigger = {
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_lavender_modifier }
+				}
+			}
+			hp_gardener_harvest_give_effect = { HERB = lavender MONTHS = $MONTHS$ }
+		}
+		10 = {
+			trigger = {
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_lemon_balm_modifier }
+				}
+			}
+			hp_gardener_harvest_give_effect = { HERB = lemon_balm MONTHS = $MONTHS$ }
+		}
+		10 = {
+			trigger = {
+				scope:liege = {
+					NOT = { has_character_modifier = hp_gardener_herb_garlic_modifier }
+				}
+			}
+			hp_gardener_harvest_give_effect = { HERB = garlic MONTHS = $MONTHS$ }
+		}
+		# For the Court Physician alone: nothing in the game improves treatments as such, but they go by the physician's learning
+		10 = {
+			trigger = {
+				scope:liege = {
+					any_court_position_holder = {
+						type = court_physician_court_position
+						NOT = { has_character_modifier = hp_gardener_herb_ginger_modifier }
+					}
+				}
+			}
+			hp_gardener_harvest_ginger_effect = { MONTHS = $MONTHS$ }
 		}
 	}
 }
 hp_gardener_harvest_give_effect = {
-	set_variable = {
-		name = hp_gardener_last_herb
-		value = flag:$HERB$
-	}
 	scope:liege = {
-		hp_gardener_harvest_one_effect = { HERB = $HERB$ MONTHS = $MONTHS$ }
-		every_courtier = {
-			hp_gardener_harvest_one_effect = { HERB = $HERB$ MONTHS = $MONTHS$ }
+		send_interface_toast = {
+			type = event_generic_good_with_text
+			left_icon = scope:hp_gardener_from_task
+			title = hp_gardener_herb_$HERB$_modifier
+			desc = hp_gardener_harvest_toast
+			add_character_modifier = {
+				modifier = hp_gardener_herb_$HERB$_modifier
+				months = $MONTHS$
+			}
+		}
+		hidden_effect = {
+			every_courtier = {
+				if = {
+					limit = { has_character_modifier = hp_gardener_herb_$HERB$_modifier }
+					remove_character_modifier = hp_gardener_herb_$HERB$_modifier
+				}
+				add_character_modifier = {
+					modifier = hp_gardener_herb_$HERB$_modifier
+					months = $MONTHS$
+				}
+			}
 		}
 	}
 }
-hp_gardener_harvest_one_effect = {
-	if = {
-		limit = { has_character_modifier = hp_gardener_herb_chamomile_modifier }
-		remove_character_modifier = hp_gardener_herb_chamomile_modifier
+hp_gardener_harvest_ginger_effect = {
+	scope:liege = {
+		random_court_position_holder = {
+			type = court_physician_court_position
+			save_scope_as = hp_gardener_physician
+		}
+		send_interface_toast = {
+			type = event_generic_good_with_text
+			left_icon = scope:hp_gardener_from_task
+			right_icon = scope:hp_gardener_physician
+			title = hp_gardener_herb_ginger_modifier
+			desc = hp_gardener_harvest_ginger_toast
+			scope:hp_gardener_physician = {
+				add_character_modifier = {
+					modifier = hp_gardener_herb_ginger_modifier
+					months = $MONTHS$
+				}
+			}
+		}
 	}
+}
+
+# A perfume for one adult at court who has none, but not for a rival of the gardener's. The gardener has the same from the task itself
+hp_gardener_perfume_effect = {
+	save_scope_as = hp_gardener_from_task
 	if = {
-		limit = { has_character_modifier = hp_gardener_herb_mint_modifier }
-		remove_character_modifier = hp_gardener_herb_mint_modifier
+		limit = { aptitude:court_gardener_court_position >= 4 }
+		hp_gardener_perfume_give_effect = { MONTHS = 36 }
 	}
-	if = {
-		limit = { has_character_modifier = hp_gardener_herb_ginger_modifier }
-		remove_character_modifier = hp_gardener_herb_ginger_modifier
+	else_if = {
+		limit = { aptitude:court_gardener_court_position >= 3 }
+		hp_gardener_perfume_give_effect = { MONTHS = 30 }
 	}
-	if = {
-		limit = { has_character_modifier = hp_gardener_herb_rosemary_modifier }
-		remove_character_modifier = hp_gardener_herb_rosemary_modifier
+	else_if = {
+		limit = { aptitude:court_gardener_court_position >= 2 }
+		hp_gardener_perfume_give_effect = { MONTHS = 24 }
 	}
-	if = {
-		limit = { has_character_modifier = hp_gardener_herb_fennel_modifier }
-		remove_character_modifier = hp_gardener_herb_fennel_modifier
+	else_if = {
+		limit = { aptitude:court_gardener_court_position >= 1 }
+		hp_gardener_perfume_give_effect = { MONTHS = 18 }
 	}
-	if = {
-		limit = { has_character_modifier = hp_gardener_herb_yarrow_modifier }
-		remove_character_modifier = hp_gardener_herb_yarrow_modifier
-	}
-	add_character_modifier = {
-		modifier = hp_gardener_herb_$HERB$_modifier
-		months = $MONTHS$
+	else = { hp_gardener_perfume_give_effect = { MONTHS = 12 } }
+}
+hp_gardener_perfume_give_effect = {
+	scope:liege = {
+		if = {
+			limit = { hp_gardener_perfume_for_trigger = yes }
+			add_to_temporary_list = hp_gardener_perfume_for
+		}
+		every_courtier = {
+			limit = { hp_gardener_perfume_for_trigger = yes }
+			add_to_temporary_list = hp_gardener_perfume_for
+		}
+		random_in_list = {
+			list = hp_gardener_perfume_for
+			weight = {
+				base = 1
+				# There are many at court: mostly it is the ruler, someone in the harem or a friend
+				modifier = {
+					add = 20
+					OR = {
+						this = scope:liege
+						is_consort_of = scope:liege
+						has_relation_friend = scope:hp_gardener_from_task
+						has_relation_lover = scope:hp_gardener_from_task
+					}
+				}
+			}
+			save_scope_as = hp_gardener_perfumed
+		}
+		if = {
+			limit = { exists = scope:hp_gardener_perfumed }
+			send_interface_toast = {
+				type = event_generic_good_with_text
+				left_icon = scope:hp_gardener_from_task
+				right_icon = scope:hp_gardener_perfumed
+				title = hp_gardener_perfume_modifier
+				desc = hp_gardener_perfume_toast
+				scope:hp_gardener_perfumed = {
+					add_character_modifier = {
+						modifier = hp_gardener_perfume_modifier
+						months = $MONTHS$
+					}
+				}
+			}
+		}
 	}
 }
