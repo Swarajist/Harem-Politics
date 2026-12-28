@@ -245,7 +245,7 @@
  calyver_harem_authority.1006.d: "Did it say anything interesting?"
 
  calyver_harem_authority.1007.t: "The Missing Silver"
- calyver_harem_authority.1007.desc: "Three silver cups are missing from the stores, and my Keeper already knows who took them.\n\n\"[hp_head.GetFirstName] did, my liege! [hp_head.GetSheHe|U] gives them away as presents. Last month it was the spoons!\"\n\n\"They were ugly spoons,\" says [hp_head.GetFirstName]."
+ calyver_harem_authority.1007.desc: "Three silver cups are missing from the stores, and my Keeper, [hp_keeper.GetFirstName], already knows who took them.\n\n\"[hp_head.GetFirstName] did, my liege! [hp_head.GetSheHe|U] gives them away as presents. Last month it was the spoons!\"\n\n\"They were ugly spoons,\" says [hp_head.GetFirstName]."
  calyver_harem_authority.1007.third: "\n\nOne of the cups has turned up in [hp_third.GetFirstNamePossessive] room. [hp_third.GetSheHe|U] was hoping to keep it."
  calyver_harem_authority.1007.a: "They were very ugly spoons."
  calyver_harem_authority.1007.b: "Not one more cup, [hp_head.GetFirstName]!"
@@ -259,7 +259,7 @@
  calyver_harem_authority.1008.d: "All this over a blanket?"
 
  calyver_harem_authority.1009.t: "The Gate"
- calyver_harem_authority.1009.desc: "\"I had the gate locked at sunset,\" says my Keeper, \"and [hp_head.GetFirstName] had it opened again! Anyone could have walked in, my liege!\"\n\n\"It was my seamstress,\" says [hp_head.GetFirstName]. \"She's seventy years old.\""
+ calyver_harem_authority.1009.desc: "\"I had the gate locked at sunset,\" says [hp_keeper.GetFirstName], my Keeper, \"and [hp_head.GetFirstName] had it opened again! Anyone could have walked in, my liege!\"\n\n\"It was my seamstress,\" says [hp_head.GetFirstName]. \"She's seventy years old.\""
  calyver_harem_authority.1009.third: "\n\n[hp_third.GetFirstName] was waiting for her too, and is glad to have the dress."
  calyver_harem_authority.1009.a: "Let the poor old woman in!"
  calyver_harem_authority.1009.b: "Even old women can carry poison."
@@ -280,7 +280,7 @@
  calyver_harem_authority.1011.c: "It's only a little rain."
 
  calyver_harem_authority.1012.t: "Holes in the Robe"
- calyver_harem_authority.1012.desc: "[hp_complainer.GetFirstName] holds up [hp_complainer.GetHerHis] sleeve and puts [hp_complainer.GetHerHis] whole hand through the hole in it.\n\n\"Your Keeper says there's no money for a new robe. There's never any money! But have you seen [hp_keeper.GetFirstNamePossessive] new ring?\"\n\nI have seen the ring. It's a very nice ring."
+ calyver_harem_authority.1012.desc: "[hp_complainer.GetFirstName] holds up [hp_complainer.GetHerHis] sleeve and puts [hp_complainer.GetHerHis] whole hand through the hole in it.\n\n\"[hp_keeper.GetFirstName] says there's no money for a new robe. There's never any money! But have you seen [hp_keeper.GetHerHis] new ring?\"\n\nI have seen the ring. It's a very nice ring."
  calyver_harem_authority.1012.a: "Pay them what they're owed, [hp_keeper.GetFirstName]. All of them!"
  calyver_harem_authority.1012.b: "I'll buy you a new robe myself."
  calyver_harem_authority.1012.c: "If [hp_keeper.GetFirstName] says so, there's no money."
