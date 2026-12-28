@@ -1173,7 +1173,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Winning someone over** (`calyver_harem_authority_win_over_effect`, the user's idea, 2026-12-24): only the undecided, by the Win Over interaction or the
   gold and blue buttons beside their names in the list of the undecided. 25 toward the Head or the Keeper for 3 years, about the person and not the
   seat, once at a time (again at once if that officer is replaced); a falling-out still outweighs it. Costs 25 prestige for each point of authority their vote is worth (25 Unfavored, 150
-  Beloved). With one seat empty only the other can win people over; the empty one's button is faded. They think 10 less of the ruler, fading over five years, and gain 48 favor ("noticeable"; kin 48 of their standing, or 5 of the care bar).
+  Beloved). It takes both a Head and a Keeper: with a seat empty both buttons are faded. They think 10 less of the ruler, fading over five years, and gain 48 favor ("noticeable"; kin 48 of their standing, or 5 of the care bar).
 - **What authority brings, or costs** (one effect each and, since 2026-12-28 at the user's word, below nothing too). An officer with 25 (`hp_auth_neutral`)
   changes nothing; every 10 above or below count:
 
@@ -1190,10 +1190,10 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   |---|---|---|
   | Everyone but the officer and their strongest supporters gets less from the pot | -10% ("reduced") | -20% ("majorly reduced") |
   | Favoritism: the Head gets more of it, never more than the others lose | +50% ("increased") | +100% ("heavily increased") |
-  | Tight Purse: the Keeper skims all of it; neither Keeper nor ruler gets gold | | |
+  | Tight Purse: the Keeper skims all of it, and makes a little gold of it; the ruler saves none | 0.25 a month | 0.5 a month |
   | Everyone in the harem, strongest supporters too, thinks less of the officer | 1 a month, to -20 | 2 a month, to -40 |
 
-  The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
+  Small marks on the bar show 75 (white) and 90 (red) on either side. The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
   Favor and a favored mother's claim for her children are left alone.
 - **Attitude** between the two, more quarrels, and corruption are still to come.
 - **Debug** (`hp_debug_authority_interaction`, on yourself): moves 10 or 30 between the two until reset (`hp_auth_debug`), or starts a quarrel.

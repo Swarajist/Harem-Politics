@@ -1,0 +1,23 @@
+﻿## Harem Politics: the Harem Keeper's office is empty ##
+# Root = the player, of a rank that may have one (hp_harem_keeper_court_position). Opens the choice of who is to have it
+action_hp_no_harem_keeper = {
+	priority = 300
+	combine_into_one = yes
+	check_create_action = {
+		if = {
+			limit = {
+				hp_harem_keeper_seat_trigger = yes
+				highest_held_title_tier >= tier_duchy
+				NOT = { employs_court_position = hp_harem_keeper_court_position }
+			}
+			try_create_important_action = {
+				important_action_type = action_hp_no_harem_keeper
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		open_appoint_court_position_window = hp_harem_keeper_court_position
+	}
+}

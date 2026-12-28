@@ -53,3 +53,9 @@
  hp_harem_keeper_task_spending_lavish: "Lavish"
  hp_harem_keeper_task_spending_lavish_desc: "#T Household Spending#!\nNothing is spared. A little more [Concept('consort_favor','favor')|E] than at High, for twice the cost once more, and the harem's own part of Baseline [harem_splendor|E] is half as large again as at Low."
  hp_harem_keeper_task_spending_lavish.tt: "Household spending becomes #high Lavish#!: the most [Concept('consort_favor','favor')|E] is shared out."
+
+ ### The alert for an empty office (action_hp_no_harem_keeper) ###
+ action_hp_no_harem_keeper: "Employ a $hp_harem_keeper_court_position$"
+ action_hp_no_harem_keeper_label: "You have no $hp_harem_keeper_court_position$"
+ action_hp_no_harem_keeper_desc: "Your harem has no $hp_harem_keeper_court_position$. You can appoint one.\n\n#help A $hp_harem_keeper_court_position$ sees to your household's spending and shares the running of the harem with the [harem_head|E].#!"
+ action_hp_no_harem_keeper_click: "#I Click to appoint one#!"

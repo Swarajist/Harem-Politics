@@ -25,26 +25,10 @@ hp_win_over_interaction = {
 
 	send_options_exclusive = yes
 	send_option = {
-		is_valid = {
-			scope:actor = {
-				custom_tooltip = {
-					text = hp_auth_seat_empty_tt
-					var:hp_auth_head_char ?= { is_alive = yes }
-				}
-			}
-		}
 		flag = hp_win_over_head
 		localization = hp_win_over_head
 	}
 	send_option = {
-		is_valid = {
-			scope:actor = {
-				custom_tooltip = {
-					text = hp_auth_seat_empty_tt
-					var:hp_auth_keeper_char ?= { is_alive = yes }
-				}
-			}
-		}
 		flag = hp_win_over_keeper
 		localization = hp_win_over_keeper
 	}
@@ -57,12 +41,7 @@ hp_win_over_interaction = {
 
 	on_accept = {
 		if = {
-			limit = {
-				OR = {
-					scope:hp_win_over_keeper ?= yes
-					NOT = { exists = scope:actor.var:hp_auth_head_char }
-				}
-			}
+			limit = { scope:hp_win_over_keeper ?= yes }
 			scope:actor = {
 				calyver_harem_authority_win_over_effect = {
 					VOTER = scope:recipient

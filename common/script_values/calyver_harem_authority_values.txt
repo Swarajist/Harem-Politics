@@ -1002,6 +1002,11 @@ hp_auth_abuse_gain = {
 	value = hp_auth_abuse
 	multiply = 0.5
 }
+# The gold a Keeper makes of what they skim, a month: 3 a year, or 6 (calyver_harem_authority_monthly_effect)
+hp_auth_skim_gold = {
+	value = hp_auth_abuse_keeper
+	multiply = 0.25
+}
 # 1 if the Head has a claim on the pot to get more of
 hp_auth_head_gains = {
 	value = 0

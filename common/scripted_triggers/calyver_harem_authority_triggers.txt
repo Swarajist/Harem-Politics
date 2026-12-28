@@ -103,7 +103,8 @@ calyver_harem_authority_flashpoint_trigger = {
 
 # Scope: a ruler. $VOTER$ is one of those in their harem who back neither the Head nor the Keeper
 calyver_harem_authority_undecided_trigger = {
-	calyver_harem_authority_active_trigger = yes
+	is_ai = no
+	calyver_harem_authority_flashpoint_trigger = yes
 	is_target_in_variable_list = {
 		name = hp_auth_undecided
 		target = $VOTER$

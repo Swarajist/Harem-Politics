@@ -272,6 +272,68 @@ window = {
 							spriteborder = { 2 2 }
 							alwaystransparent = yes
 						}
+
+						# Where too much authority begins (white, 75) and gets worse (red, 90): the Head's from the left, the Keeper's from the right
+						widget = {
+							size = { 100% 100% }
+
+							widget = {
+								position = { 75% 0 }
+								size = { 10 100% }
+								tooltip = "HP_AUTH_MARK_HEAD_TT"
+								using = tooltip_ne
+
+								icon = {
+									parentanchor = left|bottom
+									size = { 2 50% }
+									texture = "gfx/interface/colors/white.dds"
+									color = { 1 1 1 0.8 }
+									alwaystransparent = yes
+								}
+							}
+							widget = {
+								position = { 90% 0 }
+								size = { 10 100% }
+								tooltip = "HP_AUTH_MARK_HEAD_MORE_TT"
+								using = tooltip_ne
+
+								icon = {
+									parentanchor = left|bottom
+									size = { 2 50% }
+									texture = "gfx/interface/colors/white.dds"
+									color = { 0.95 0.25 0.2 1 }
+									alwaystransparent = yes
+								}
+							}
+							widget = {
+								position = { 25% 0 }
+								size = { 10 100% }
+								tooltip = "HP_AUTH_MARK_KEEPER_TT"
+								using = tooltip_ne
+
+								icon = {
+									parentanchor = left|bottom
+									size = { 2 50% }
+									texture = "gfx/interface/colors/white.dds"
+									color = { 1 1 1 0.8 }
+									alwaystransparent = yes
+								}
+							}
+							widget = {
+								position = { 10% 0 }
+								size = { 10 100% }
+								tooltip = "HP_AUTH_MARK_KEEPER_MORE_TT"
+								using = tooltip_ne
+
+								icon = {
+									parentanchor = left|bottom
+									size = { 2 50% }
+									texture = "gfx/interface/colors/white.dds"
+									color = { 0.95 0.25 0.2 1 }
+									alwaystransparent = yes
+								}
+							}
+						}
 					}
 
 					text_single = {
@@ -3191,6 +3253,10 @@ types harem_types {
 			hp_harem_authority_effect = {
 				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse'), '(CFixedPoint)0' )]"
 				text = "HP_AUTH_BAR_GRUDGE"
+			}
+			hp_harem_authority_effect = {
+				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				text = "HP_AUTH_BAR_SHARED"
 			}
 		}
 
