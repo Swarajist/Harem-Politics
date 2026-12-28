@@ -3327,14 +3327,6 @@ types harem_types {
 				blockoverride "row_name" { text = "HP_AUTH_ROW_AUTHORITY" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_AUTHORITY_HEAD" }
 			}
-			text_multi = {
-				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_vacant_left'), '(CFixedPoint)0' )]"
-				layoutpolicy_horizontal = expanding
-				autoresize = yes
-				max_width = 300
-				align = left
-				text = "HP_AUTH_HEAD_ALONE"
-			}
 			divider_light = {
 				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 				layoutpolicy_horizontal = expanding
@@ -3474,14 +3466,6 @@ types harem_types {
 				minimumsize = { 300 0 }
 				blockoverride "row_name" { text = "HP_AUTH_ROW_AUTHORITY" }
 				blockoverride "row_value" { text = "HP_AUTH_ROW_AUTHORITY_KEEPER" }
-			}
-			text_multi = {
-				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_vacant_left'), '(CFixedPoint)0' )]"
-				layoutpolicy_horizontal = expanding
-				autoresize = yes
-				max_width = 300
-				align = left
-				text = "HP_AUTH_KEEPER_ALONE"
 			}
 			divider_light = {
 				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
@@ -3950,6 +3934,11 @@ types harem_types {
 					blockoverride "row_value" { text = "HP_AUTH_WHY_PULL_HEAD" }
 				}
 				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_alone'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_WHY_ALONE" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_ALONE_VALUE" }
+				}
+				hp_harem_authority_row = {
 					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_habit_head'), '(CFixedPoint)0' )]"
 					blockoverride "row_name" { text = "HP_AUTH_WHY_HABIT" }
 					blockoverride "row_value" { text = "HP_AUTH_WHY_HABIT_HEAD" }
@@ -4009,6 +3998,11 @@ types harem_types {
 					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_pull_keeper'), '(CFixedPoint)0' )]"
 					blockoverride "row_name" { text = "HP_AUTH_ROW_SUPPORT" }
 					blockoverride "row_value" { text = "HP_AUTH_WHY_PULL_KEEPER" }
+				}
+				hp_harem_authority_row = {
+					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_alone'), '(CFixedPoint)0' )]"
+					blockoverride "row_name" { text = "HP_AUTH_WHY_ALONE" }
+					blockoverride "row_value" { text = "HP_AUTH_WHY_ALONE_VALUE" }
 				}
 				hp_harem_authority_row = {
 					visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_auth_show_habit_keeper'), '(CFixedPoint)0' )]"

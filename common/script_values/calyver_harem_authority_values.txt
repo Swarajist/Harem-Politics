@@ -1,7 +1,7 @@
 ﻿## Harem Politics: authority in the harem ##
 # A player's harem has 100 points of authority. Its members' votes hold part of it, for the Head of the Harem or the Harem Keeper, or for
 # no one while they are undecided; the two officers have the rest between them (calyver_harem_authority_effects.txt). It follows whatever
-# changes at once. Only an empty seat loses what it had little by little: 5 at first, then 2 a month, to the other
+# changes at once. An empty seat has none: all that isn't votes is the other's at once
 #
 # Scope: the ruler. None of it reads root but the contested seat (hp_auth_seat_contest_floor).
 # var:hp_auth_head_char and var:hp_auth_keeper_char are the Head and the Keeper as last seen
@@ -226,6 +226,21 @@ hp_auth_member_rivalry_temper = {
 	}
 }
 
+# With the other seat empty there is no side to take, and most would rather back no one
+hp_auth_alone_points = 25
+hp_auth_member_alone = {
+	value = 0
+	if = {
+		limit = {
+			NAND = {
+				exists = scope:hp_auth_head_now
+				exists = scope:hp_auth_keeper_now
+			}
+		}
+		add = hp_auth_alone_points
+	}
+}
+
 # What each of the two comes to with them (nothing for an empty seat), and how far the Head leads (below 0, the Keeper)
 hp_auth_member_for_head = {
 	value = 0
@@ -238,6 +253,7 @@ hp_auth_member_for_head = {
 		add = hp_auth_member_habit_head
 		add = hp_auth_member_pull_head
 		subtract = hp_auth_member_rivalry
+		subtract = hp_auth_member_alone
 	}
 }
 hp_auth_member_for_keeper = {
@@ -250,6 +266,7 @@ hp_auth_member_for_keeper = {
 		add = hp_auth_member_promise_keeper
 		add = hp_auth_member_habit_keeper
 		add = hp_auth_member_pull_keeper
+		subtract = hp_auth_member_alone
 	}
 }
 hp_auth_member_score = {
@@ -342,6 +359,13 @@ hp_auth_show_pull_keeper = {
 	if = {
 		limit = { hp_auth_keeper_known_trigger = yes }
 		add = hp_auth_member_pull_keeper
+	}
+}
+hp_auth_show_alone = {
+	value = 0
+	if = {
+		limit = { hp_auth_seats_known_trigger = yes }
+		subtract = hp_auth_member_alone
 	}
 }
 hp_auth_show_rivalry = {
@@ -622,9 +646,8 @@ hp_auth_rulings_decay_keeper = {
 ### Who holds what ###
 # With both seats filled, the votes hold what they are worth: whoever they back has it, and what the undecided hold is no one's. The Head and
 # the Keeper have the rest, half each but for their aptitude, the spending, the ruler's support and the quarrels. It is so at once
-# (calyver_harem_authority_weigh_effect, which keeps it in var:hp_auth_head_has and var:hp_auth_keeper_has). With a seat empty no one backs it:
-# its backers go over to the other, if they like them well enough, or back neither. What it had besides (var:hp_auth_own_head or
-# var:hp_auth_own_keeper) wears away by the month to whoever is left (calyver_harem_authority_vacancy_effect)
+# (calyver_harem_authority_weigh_effect, which keeps it in var:hp_auth_head_has and var:hp_auth_keeper_has). An empty seat holds nothing: whoever is left
+# has all that isn't votes, and the votes are counted again, with 25 less for them from everyone (hp_auth_member_alone)
 hp_auth_head_hold = {
 	value = 0
 	if = {
@@ -744,24 +767,6 @@ hp_auth_debug_most = {
 	value = hp_auth_held
 	subtract = hp_auth_head_plain
 }
-# What an empty seat still has, until the other has taken it (0 with both filled)
-hp_auth_vacant_left = {
-	value = 0
-	if = {
-		limit = {
-			exists = var:hp_auth_head_char
-			NOT = { exists = var:hp_auth_keeper_char }
-		}
-		value = hp_auth_keeper_hold
-	}
-	else_if = {
-		limit = {
-			exists = var:hp_auth_keeper_char
-			NOT = { exists = var:hp_auth_head_char }
-		}
-		value = hp_auth_head_hold
-	}
-}
 # The first line of what makes an officer's part (the tooltips): half of what the votes don't hold, or, with the other seat empty,
 # all of it that is theirs already
 hp_auth_show_base_head = {
@@ -780,10 +785,6 @@ hp_auth_show_base_keeper = {
 		subtract = hp_auth_votes_keeper
 	}
 }
-# What a seat loses to the other when its holder goes, and each month until it is filled
-hp_auth_vacancy_loss = 5
-hp_auth_vacancy_step = 2
-
 ### Who prevails ###
 # 2 no Keeper (the office empty), 1 the Head ascendant, 0 contested, -1 the Keeper ascendant, -2 the Keeper unopposed
 # (no Head); a gap of 15 makes one side ascendant

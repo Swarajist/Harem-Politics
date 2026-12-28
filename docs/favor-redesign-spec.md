@@ -1135,10 +1135,10 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   rest, half each but for aptitude, household spending, support and quarrels (`hp_auth_head_lead`, neither below 5 of it). All votes together hold 60 at most;
   in a harem with more, each counts for less (`hp_auth_votes_scale`). Kept in `hp_auth_head_has` and `hp_auth_keeper_has`
   (`calyver_harem_authority_weigh_effect`), weighed again whenever something in it changes.
-- **An empty seat** (the user's rule, 2026-12-24) has no backers. Whoever backed it, and everyone undecided, goes over to the other officer if they
-  come to more than 10 with them, or backs neither; a new officer has the votes counted afresh, as with both seats filled. What the seat had besides
-  votes (`hp_auth_own_head`, `hp_auth_own_keeper`) loses 5 at once and then 2 a month to the other side. **A new Head or Keeper** has at once what the
-  balance gives them. A side that has been alone from the first has it all but the votes of the undecided.
+- **An empty seat** (the user's rule, 2026-12-28) holds nothing. All that isn't votes (the base, aptitude, spending, support, quarrels) is the other
+  officer's at once, and nothing ticks from one side to the other. Everyone's vote is counted again with only the one to back, at 25 less for them
+  (`hp_auth_member_alone`), so most back no one unless they really like them. Filling the seat counts everything afresh with both. With the window open it happens
+  at once, otherwise the next day (`calyver_harem_authority_seats_changed_effect`).
 - **Aptitude** (2026-12-24, in place of Standing): both offices have a real one, 0 to 100 in the game's five levels, and each level one officer has
   over the other is worth 5 (20 at most). Head (`hp_harem_head_aptitude_value`): diplomacy and intrigue up to 50, place in the family,
   favor (kin: the ruler's opinion) up to 25, 5 for the heir's parent, traits. Keeper (`hp_harem_keeper_aptitude_value`): stewardship and

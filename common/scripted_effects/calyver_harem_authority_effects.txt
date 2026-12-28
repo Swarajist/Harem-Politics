@@ -9,8 +9,7 @@
 
 # Scope: a ruler, scope:harem_liege the same, scope:harem_head = the Head of the Harem as found now (if any). Nothing here
 # reads root, which may be someone else. Notes who holds each seat (the Head ill, wounded or away keeps it: var:hp_auth_head_away). With both
-# filled, each has what the balance gives them. When a seat's holder goes, their backers go over to
-# the other or back no one, 5 of what the seat had besides go to the other at once, and the rest wears away by the month while it is empty
+# filled, each has what the balance gives them; an empty one has nothing. Whenever a seat changes hands everyone's vote is counted again
 calyver_harem_authority_sync_effect = {
 	# Events carry saved scopes along: whoever held a seat before may be gone
 	if = {
@@ -174,7 +173,7 @@ calyver_harem_authority_sync_effect = {
 		remove_variable = hp_auth_balance
 		remove_variable = hp_auth_backing
 	}
-	# One alone, from the first, has it all
+	# Weighed below (calyver_harem_authority_weigh_effect)
 	if = {
 		limit = { NOT = { has_variable = hp_auth_head_has } }
 		set_variable = {
@@ -185,42 +184,15 @@ calyver_harem_authority_sync_effect = {
 			name = hp_auth_keeper_has
 			value = 0
 		}
-		if = {
-			limit = { exists = var:hp_auth_head_char }
-			set_variable = {
-				name = hp_auth_head_has
-				value = 100
-			}
-		}
-		else_if = {
-			limit = { exists = var:hp_auth_keeper_char }
-			set_variable = {
-				name = hp_auth_keeper_has
-				value = 100
-			}
-		}
+	}
+	# Saves from when an empty seat lost what it had by the month
+	if = {
+		limit = { has_variable = hp_auth_own_head }
+		remove_variable = hp_auth_own_head
 	}
 	if = {
-		limit = {
-			has_local_variable = hp_auth_gone_keeper
-			NOT = { exists = var:hp_auth_keeper_char }
-			exists = var:hp_auth_head_char
-		}
-		calyver_harem_authority_vacancy_effect = {
-			FROM = keeper
-			POINTS = hp_auth_vacancy_loss
-		}
-	}
-	if = {
-		limit = {
-			has_local_variable = hp_auth_gone_head
-			NOT = { exists = var:hp_auth_head_char }
-			exists = var:hp_auth_keeper_char
-		}
-		calyver_harem_authority_vacancy_effect = {
-			FROM = head
-			POINTS = hp_auth_vacancy_loss
-		}
+		limit = { has_variable = hp_auth_own_keeper }
+		remove_variable = hp_auth_own_keeper
 	}
 	if = {
 		limit = { has_local_variable = hp_auth_gone_keeper }
@@ -570,9 +542,8 @@ calyver_harem_authority_note_voted_effect = {
 	}
 }
 
-# Scope: a ruler. With both seats filled, each has at once what the balance gives them (hp_auth_head_balance), and what of it is not from votes is noted
-# (var:hp_auth_own_head, var:hp_auth_own_keeper). With one empty, the other has their votes and all but what the empty seat still has of its own.
-# Weighed again whenever something in it changes, since the officers' aptitude is too much work for the window to do each time it draws
+# Scope: a ruler. With both seats filled, each has at once what the balance gives them (hp_auth_head_balance). With one empty, the other has their votes and
+# all that isn't votes. Weighed again whenever something in it changes, since the officers' aptitude is too much work for the window to do each time it draws
 calyver_harem_authority_weigh_effect = {
 	if = {
 		limit = {
@@ -586,22 +557,6 @@ calyver_harem_authority_weigh_effect = {
 		set_variable = {
 			name = hp_auth_keeper_has
 			value = hp_auth_keeper_balance
-		}
-		set_variable = {
-			name = hp_auth_own_head
-			value = {
-				value = var:hp_auth_head_has
-				subtract = hp_auth_votes_head
-				min = 0
-			}
-		}
-		set_variable = {
-			name = hp_auth_own_keeper
-			value = {
-				value = var:hp_auth_keeper_has
-				subtract = hp_auth_votes_keeper
-				min = 0
-			}
 		}
 	}
 	else_if = {
@@ -622,54 +577,33 @@ calyver_harem_authority_weigh_effect = {
 }
 # Scope: a ruler. $SEAT$ is filled and $EMPTY$ is not
 calyver_harem_authority_weigh_alone_effect = {
-	# Saves from before it was noted: whatever the empty seat still had
-	if = {
-		limit = { NOT = { has_variable = hp_auth_own_$EMPTY$ } }
-		set_variable = {
-			name = hp_auth_own_$EMPTY$
-			value = 0
-		}
-		if = {
-			limit = { has_variable = hp_auth_$EMPTY$_has }
-			set_variable = {
-				name = hp_auth_own_$EMPTY$
-				value = var:hp_auth_$EMPTY$_has
-			}
-		}
-	}
 	set_variable = {
 		name = hp_auth_$EMPTY$_has
-		value = {
-			value = hp_auth_even_share
-			multiply = 2
-			max = var:hp_auth_own_$EMPTY$
-		}
+		value = 0
 	}
 	set_variable = {
 		name = hp_auth_$SEAT$_has
 		value = {
 			value = hp_auth_even_share
 			multiply = 2
-			subtract = var:hp_auth_$EMPTY$_has
 			add = hp_auth_votes_$SEAT$
 		}
 	}
 }
-# Scope: a ruler. $POINTS$ of what the empty seat ($FROM$, head or keeper) has of its own go to the other
-calyver_harem_authority_vacancy_effect = {
+
+# Scope: a player ruler (an event's root), the day after a seat of their harem changed hands: who has it now, the votes, and what the household costs
+calyver_harem_authority_seats_changed_effect = {
 	if = {
-		limit = { has_variable = hp_auth_own_$FROM$ }
-		change_variable = {
-			name = hp_auth_own_$FROM$
-			subtract = $POINTS$
+		limit = { calyver_harem_authority_active_trigger = yes }
+		if = {
+			limit = { exists = scope:harem_liege }
+			clear_saved_scope = harem_liege
 		}
-		clamp_variable = {
-			name = hp_auth_own_$FROM$
-			min = 0
-			max = 100
-		}
+		save_scope_as = harem_liege
+		calyver_harem_find_head_effect = yes
+		calyver_harem_authority_sync_effect = yes
+		calyver_harem_upkeep_update_effect = yes
 	}
-	calyver_harem_authority_weigh_effect = yes
 }
 
 ### Too much authority ###
@@ -991,7 +925,7 @@ calyver_harem_authority_feeling_effect = {
 }
 
 # Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect). The seats are checked, the
-# Keeper's service grows, an empty seat loses 2 to the other, and a quarrel may break out.
+# Keeper's service grows, and a quarrel may break out.
 calyver_harem_authority_monthly_effect = {
 	if = {
 		limit = { calyver_harem_authority_active_trigger = yes }
@@ -1029,27 +963,7 @@ calyver_harem_authority_monthly_effect = {
 			}
 		}
 		calyver_harem_authority_rulings_fade_effect = yes
-		if = {
-			limit = {
-				exists = var:hp_auth_head_char
-				NOT = { exists = var:hp_auth_keeper_char }
-			}
-			calyver_harem_authority_vacancy_effect = {
-				FROM = keeper
-				POINTS = hp_auth_vacancy_step
-			}
-		}
-		else_if = {
-			limit = {
-				exists = var:hp_auth_keeper_char
-				NOT = { exists = var:hp_auth_head_char }
-			}
-			calyver_harem_authority_vacancy_effect = {
-				FROM = head
-				POINTS = hp_auth_vacancy_step
-			}
-		}
-		else = { calyver_harem_authority_weigh_effect = yes }
+		calyver_harem_authority_weigh_effect = yes
 		calyver_harem_authority_support_effect = yes
 		calyver_harem_authority_feelings_effect = yes
 		if = {

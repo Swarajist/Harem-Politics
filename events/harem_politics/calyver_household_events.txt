@@ -30,6 +30,7 @@ calyver_household.0002 = {
 
 	immediate = {
 		calyver_harem_spending_revert_check_effect = yes
+		calyver_harem_authority_seats_changed_effect = yes
 		hp_duties_measure_effect = yes
 		hp_duties_sync_effect = { OFFICE = keeper }
 		hp_duties_refresh_effect = yes
@@ -52,6 +53,7 @@ calyver_household.0003 = {
 		save_scope_as = harem_liege
 		calyver_harem_find_head_effect = yes
 		hp_officer_tasks_note_head_effect = yes
+		calyver_harem_authority_seats_changed_effect = yes
 		hp_duties_measure_effect = yes
 		hp_duties_refresh_effect = yes
 	}
