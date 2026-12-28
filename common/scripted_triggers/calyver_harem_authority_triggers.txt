@@ -101,6 +101,32 @@ calyver_harem_authority_flashpoint_trigger = {
 	var:hp_auth_keeper_char = { is_alive = yes }
 }
 
+# Root = a ruler, with both seats filled. The Head and the Keeper are friends, or each thinks $OPINION$ or more of the other
+calyver_harem_authority_good_terms_trigger = {
+	OR = {
+		var:hp_auth_head_char = {
+			OR = {
+				has_relation_friend = root.var:hp_auth_keeper_char
+				has_relation_best_friend = root.var:hp_auth_keeper_char
+			}
+		}
+		AND = {
+			var:hp_auth_head_char = {
+				opinion = {
+					target = root.var:hp_auth_keeper_char
+					value >= $OPINION$
+				}
+			}
+			var:hp_auth_keeper_char = {
+				opinion = {
+					target = root.var:hp_auth_head_char
+					value >= $OPINION$
+				}
+			}
+		}
+	}
+}
+
 # Scope: a ruler. $VOTER$ is one of those in their harem who back neither the Head nor the Keeper
 calyver_harem_authority_undecided_trigger = {
 	is_ai = no

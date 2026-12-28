@@ -1363,8 +1363,8 @@ calyver_harem_authority_support_forget_effect = {
 ### Quarrels ###
 
 # Root = a ruler, on their monthly reckoning. With both seats filled and no quarrel in the last year, one may break out:
-# 5% a month, 10% while the harem is contested or the Head away; 10 more if the two are rivals, and a fifth of it if they are
-# friends.
+# 5% a month, 10% while the harem is contested or the Head away; 10 more if the two are rivals. Half as likely if both like each other
+# (calyver_harem_authority_good_terms_trigger), a fifth if they like each other well or are friends.
 calyver_harem_authority_flashpoint_check_effect = {
 	if = {
 		limit = {
@@ -1393,13 +1393,13 @@ calyver_harem_authority_flashpoint_check_effect = {
 				}
 			}
 			modifier = {
-				factor = 0.2
-				var:hp_auth_head_char = {
-					OR = {
-						has_relation_friend = root.var:hp_auth_keeper_char
-						has_relation_best_friend = root.var:hp_auth_keeper_char
-					}
-				}
+				factor = 0.5
+				calyver_harem_authority_good_terms_trigger = { OPINION = 25 }
+			}
+			# On top of the half: a fifth in all
+			modifier = {
+				factor = 0.4
+				calyver_harem_authority_good_terms_trigger = { OPINION = 50 }
 			}
 			set_variable = {
 				name = hp_auth_flashpoint_cooldown
