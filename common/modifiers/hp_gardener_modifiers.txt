@@ -19,3 +19,38 @@ hp_gardener_herbs_5_modifier = {
 	icon = treat_positive
 	learning = 5
 }
+
+# The gardener's own perfume (hp_gardener_perfume_effect)
+hp_gardener_perfume_modifier = {
+	icon = hp_perfume_positive
+	attraction_opinion = 40
+	fertility = 0.3
+	owned_personal_scheme_success_chance_add = 10
+	intrigue = 2
+}
+
+# The year's herb, for the ruler and the court (hp_gardener_harvest_effect)
+hp_gardener_herb_chamomile_modifier = {
+	icon = stress_positive
+	stress_gain_mult = -0.1
+}
+hp_gardener_herb_mint_modifier = {
+	icon = tea_positive
+	stress_loss_mult = 0.1
+}
+hp_gardener_herb_ginger_modifier = {
+	icon = health_positive
+	health = 0.1
+}
+hp_gardener_herb_rosemary_modifier = {
+	icon = learning_positive
+	learning = 1
+}
+hp_gardener_herb_fennel_modifier = {
+	icon = fertility_positive
+	fertility = 0.05
+}
+hp_gardener_herb_yarrow_modifier = {
+	icon = prowess_positive
+	prowess = 2
+}

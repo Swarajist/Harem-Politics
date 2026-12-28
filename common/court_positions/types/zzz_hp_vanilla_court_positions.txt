@@ -291,22 +291,47 @@ court_gardener_court_position = {
 	scaling_employer_modifiers = {
 		terrible = {
 			courtier_and_guest_opinion = 2
+			stress_loss_mult = 0.1
 		}
 		poor = {
 			courtier_and_guest_opinion = 5
+			stress_loss_mult = 0.2
 		}
 		average = {
 			courtier_and_guest_opinion = 8
+			stress_loss_mult = 0.3
 		}
 		good = {
 			courtier_and_guest_opinion = 11
+			stress_loss_mult = 0.4
 		}
 		excellent = {
 			courtier_and_guest_opinion = 15
+			stress_loss_mult = 0.5
+		}
+	}
+
+	# HP: the children of the court fall ill less badly
+	scaling_employer_court_modifiers = {
+		terrible = {
+			child_health = 0.04
+		}
+		poor = {
+			child_health = 0.08
+		}
+		average = {
+			child_health = 0.12
+		}
+		good = {
+			child_health = 0.16
+		}
+		excellent = {
+			child_health = 0.2
 		}
 	}
 
 	modifier = {
+		intrigue = 2 # HP
 		monthly_stewardship_lifestyle_xp_gain_mult = 0.1
 		character_capital_county_monthly_prosperity_growth_add = 0.02
 		stress_gain_mult = -0.25

@@ -1,6 +1,6 @@
 ﻿## Harem Politics: the Court Gardener's tasks (zzz_hp_vanilla_court_positions.txt) ##
 
-# Rulers whose culture has the tradition: what vanilla gives for having a Court Gardener, and for Public Works on top of it
+# Rulers whose culture has the tradition: what vanilla gives for having a Court Gardener, and for Public Works on top of it, at half the cost of Public Works
 hp_gardener_capital = {
 	court_position_types = { court_gardener_court_position }
 
@@ -25,7 +25,6 @@ hp_gardener_capital = {
 				}
 				add = {
 					value = monthly_court_position_task_cost
-					multiply = 2
 					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
 					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 				}
@@ -41,7 +40,6 @@ hp_gardener_capital = {
 				}
 				add = {
 					value = monthly_court_position_task_cost
-					multiply = 2
 					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
 					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
 				}
@@ -72,22 +70,22 @@ hp_gardener_capital = {
 		if = {
 			limit = {
 				has_treasury = no
-				monthly_character_income < monthly_court_position_task_cost_double
+				monthly_character_income < monthly_court_position_task_cost
 			}
 			add = -1000
 		}
 		else_if = {
 			limit = {
 				has_treasury = yes
-				monthly_character_treasury_income < monthly_court_position_task_cost_double
+				monthly_character_treasury_income < monthly_court_position_task_cost
 			}
 			add = -1000
 		}
 	}
 }
 
-# Everyone at court is a little healthier, and the Court Physician does better: nothing in the game improves treatments as such, but they
-# go by the physician's learning (hp_gardener_herbs_effect)
+# Once a year, one kind of herb for everyone at court (hp_gardener_harvest_effect). Meanwhile the Court Physician does better: nothing in the
+# game improves treatments as such, but they go by the physician's learning (hp_gardener_herbs_effect)
 hp_gardener_herbs = {
 	court_position_types = { court_gardener_court_position }
 
@@ -125,45 +123,12 @@ hp_gardener_herbs = {
 		}
 	}
 
-	scaling_employer_modifiers = {
-		terrible = {
-			health = 0.04
-		}
-		poor = {
-			health = 0.08
-		}
-		average = {
-			health = 0.12
-		}
-		good = {
-			health = 0.16
-		}
-		excellent = {
-			health = 0.2
-		}
-	}
-
-	scaling_employer_court_modifiers = {
-		terrible = {
-			health = 0.04
-		}
-		poor = {
-			health = 0.08
-		}
-		average = {
-			health = 0.12
-		}
-		good = {
-			health = 0.16
-		}
-		excellent = {
-			health = 0.2
-		}
-	}
-
 	on_start = {
 		custom_tooltip = hp_gardener_herbs_tt
-		hidden_effect = { hp_gardener_herbs_effect = yes }
+		hidden_effect = {
+			hp_gardener_herbs_effect = yes
+			hp_gardener_harvest_effect = yes
+		}
 	}
 
 	on_end = {
@@ -171,7 +136,10 @@ hp_gardener_herbs = {
 	}
 
 	on_monthly = {
-		hidden_effect = { hp_gardener_herbs_effect = yes }
+		hidden_effect = {
+			hp_gardener_herbs_effect = yes
+			hp_gardener_harvest_effect = yes
+		}
 	}
 
 	ai_will_do = {
@@ -179,8 +147,7 @@ hp_gardener_herbs = {
 	}
 }
 
-# What was once the art of Perfumes, for the whole court. More fertility doesn't fill the court with children: the game allows couples without
-# land only one living child (BASE_NR_OF_CHILDREN_PER_COUPLE), so theirs only comes sooner
+# What was once the art of Perfumes: once a year, a perfume for the gardener to wear (hp_gardener_perfume_effect)
 hp_gardener_perfumes = {
 	court_position_types = { court_gardener_court_position }
 
@@ -195,60 +162,12 @@ hp_gardener_perfumes = {
 		}
 	}
 
-	scaling_employer_modifiers = {
-		terrible = {
-			attraction_opinion = 2
-			owned_personal_scheme_success_chance_add = 2
-			fertility = 0.03
-		}
-		poor = {
-			attraction_opinion = 4
-			owned_personal_scheme_success_chance_add = 4
-			fertility = 0.06
-		}
-		average = {
-			attraction_opinion = 6
-			owned_personal_scheme_success_chance_add = 6
-			fertility = 0.09
-		}
-		good = {
-			attraction_opinion = 8
-			owned_personal_scheme_success_chance_add = 8
-			fertility = 0.12
-		}
-		excellent = {
-			attraction_opinion = 10
-			owned_personal_scheme_success_chance_add = 10
-			fertility = 0.15
-		}
+	on_start = {
+		custom_tooltip = hp_gardener_perfumes_tt
+		hidden_effect = { hp_gardener_perfume_effect = yes }
 	}
-
-	scaling_employer_court_modifiers = {
-		terrible = {
-			attraction_opinion = 2
-			owned_personal_scheme_success_chance_add = 2
-			fertility = 0.03
-		}
-		poor = {
-			attraction_opinion = 4
-			owned_personal_scheme_success_chance_add = 4
-			fertility = 0.06
-		}
-		average = {
-			attraction_opinion = 6
-			owned_personal_scheme_success_chance_add = 6
-			fertility = 0.09
-		}
-		good = {
-			attraction_opinion = 8
-			owned_personal_scheme_success_chance_add = 8
-			fertility = 0.12
-		}
-		excellent = {
-			attraction_opinion = 10
-			owned_personal_scheme_success_chance_add = 10
-			fertility = 0.15
-		}
+	on_monthly = {
+		hidden_effect = { hp_gardener_perfume_effect = yes }
 	}
 
 	ai_will_do = {

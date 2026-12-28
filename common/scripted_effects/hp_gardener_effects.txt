@@ -71,3 +71,161 @@ hp_gardener_herbs_clear_effect = {
 		remove_character_modifier = hp_gardener_herbs_5_modifier
 	}
 }
+
+# Once a year, by the gardener's task. The two share the year (hp_gardener_harvested), or switching between them would give both.
+# What was given lasts its time, whoever is gardener then; how long goes by the aptitude
+# Root = the Court Gardener. A perfume of their own
+hp_gardener_perfume_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = hp_gardener_harvested }
+		}
+		# Gone by the twelfth month from now, so a year's modifier ends as the next one begins
+		set_variable = {
+			name = hp_gardener_harvested
+			value = yes
+			days = 350
+		}
+		if = {
+			limit = { aptitude:court_gardener_court_position >= 4 }
+			hp_gardener_perfume_give_effect = { MONTHS = 12 }
+		}
+		else_if = {
+			limit = { aptitude:court_gardener_court_position >= 3 }
+			hp_gardener_perfume_give_effect = { MONTHS = 10 }
+		}
+		else_if = {
+			limit = { aptitude:court_gardener_court_position >= 2 }
+			hp_gardener_perfume_give_effect = { MONTHS = 8 }
+		}
+		else_if = {
+			limit = { aptitude:court_gardener_court_position >= 1 }
+			hp_gardener_perfume_give_effect = { MONTHS = 6 }
+		}
+		else = { hp_gardener_perfume_give_effect = { MONTHS = 4 } }
+	}
+}
+hp_gardener_perfume_give_effect = {
+	if = {
+		limit = { has_character_modifier = hp_gardener_perfume_modifier }
+		remove_character_modifier = hp_gardener_perfume_modifier
+	}
+	add_character_modifier = {
+		modifier = hp_gardener_perfume_modifier
+		months = $MONTHS$
+	}
+}
+
+# Root = the Court Gardener; scope:liege. One kind of herb for the ruler and everyone at court, never the same two years running
+hp_gardener_harvest_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = hp_gardener_harvested }
+		}
+		# Gone by the twelfth month from now, so a year's modifier ends as the next one begins
+		set_variable = {
+			name = hp_gardener_harvested
+			value = yes
+			days = 350
+		}
+		if = {
+			limit = { aptitude:court_gardener_court_position >= 4 }
+			hp_gardener_harvest_pick_effect = { MONTHS = 12 }
+		}
+		else_if = {
+			limit = { aptitude:court_gardener_court_position >= 3 }
+			hp_gardener_harvest_pick_effect = { MONTHS = 10 }
+		}
+		else_if = {
+			limit = { aptitude:court_gardener_court_position >= 2 }
+			hp_gardener_harvest_pick_effect = { MONTHS = 8 }
+		}
+		else_if = {
+			limit = { aptitude:court_gardener_court_position >= 1 }
+			hp_gardener_harvest_pick_effect = { MONTHS = 6 }
+		}
+		else = { hp_gardener_harvest_pick_effect = { MONTHS = 4 } }
+	}
+}
+hp_gardener_harvest_pick_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				NOT = { var:hp_gardener_last_herb ?= flag:chamomile }
+			}
+			hp_gardener_harvest_give_effect = { HERB = chamomile MONTHS = $MONTHS$ }
+		}
+		1 = {
+			trigger = {
+				NOT = { var:hp_gardener_last_herb ?= flag:mint }
+			}
+			hp_gardener_harvest_give_effect = { HERB = mint MONTHS = $MONTHS$ }
+		}
+		1 = {
+			trigger = {
+				NOT = { var:hp_gardener_last_herb ?= flag:ginger }
+			}
+			hp_gardener_harvest_give_effect = { HERB = ginger MONTHS = $MONTHS$ }
+		}
+		1 = {
+			trigger = {
+				NOT = { var:hp_gardener_last_herb ?= flag:rosemary }
+			}
+			hp_gardener_harvest_give_effect = { HERB = rosemary MONTHS = $MONTHS$ }
+		}
+		1 = {
+			trigger = {
+				NOT = { var:hp_gardener_last_herb ?= flag:fennel }
+			}
+			hp_gardener_harvest_give_effect = { HERB = fennel MONTHS = $MONTHS$ }
+		}
+		1 = {
+			trigger = {
+				NOT = { var:hp_gardener_last_herb ?= flag:yarrow }
+			}
+			hp_gardener_harvest_give_effect = { HERB = yarrow MONTHS = $MONTHS$ }
+		}
+	}
+}
+hp_gardener_harvest_give_effect = {
+	set_variable = {
+		name = hp_gardener_last_herb
+		value = flag:$HERB$
+	}
+	scope:liege = {
+		hp_gardener_harvest_one_effect = { HERB = $HERB$ MONTHS = $MONTHS$ }
+		every_courtier = {
+			hp_gardener_harvest_one_effect = { HERB = $HERB$ MONTHS = $MONTHS$ }
+		}
+	}
+}
+hp_gardener_harvest_one_effect = {
+	if = {
+		limit = { has_character_modifier = hp_gardener_herb_chamomile_modifier }
+		remove_character_modifier = hp_gardener_herb_chamomile_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_gardener_herb_mint_modifier }
+		remove_character_modifier = hp_gardener_herb_mint_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_gardener_herb_ginger_modifier }
+		remove_character_modifier = hp_gardener_herb_ginger_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_gardener_herb_rosemary_modifier }
+		remove_character_modifier = hp_gardener_herb_rosemary_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_gardener_herb_fennel_modifier }
+		remove_character_modifier = hp_gardener_herb_fennel_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_gardener_herb_yarrow_modifier }
+		remove_character_modifier = hp_gardener_herb_yarrow_modifier
+	}
+	add_character_modifier = {
+		modifier = hp_gardener_herb_$HERB$_modifier
+		months = $MONTHS$
+	}
+}
