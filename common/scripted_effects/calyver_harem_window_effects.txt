@@ -10,6 +10,7 @@
 		clear_variable_list = harem_primary_spouse_list
 		clear_variable_list = harem_top_four_consort_list
 		clear_variable_list = harem_sifei_slots_list
+		clear_variable_list = harem_nine_concubines_top_two_list
 		clear_variable_list = harem_nine_concubines_slots_list
 		clear_variable_list = harem_top_two_consort_list
 		clear_variable_list = harem_top_three_consort_list
@@ -44,6 +45,12 @@
 				has_variable = can_have_four_consorts
 			}
 			remove_variable = can_have_four_consorts
+		}
+		if = {
+			limit = {
+				has_variable = harem_sifei_row_of_three
+			}
+			remove_variable = harem_sifei_row_of_three
 		}
 		if = {
 			limit = {
@@ -186,24 +193,7 @@ calyver_harem_pick_head_effect = {
 			# A relative made Harem Keeper keeps the household, not heads it
 			NOT = { has_court_position = hp_harem_keeper_court_position }
 		}
-		order_by = {
-			if = {
-				limit = {
-					is_spouse_of = scope:harem_liege
-					this != scope:harem_liege.primary_spouse
-				}
-				add = head_of_the_harem_score_value
-			}
-			else_if = {
-				limit = {
-					NOT = { is_consort_of = scope:harem_liege }
-				}
-				add = age
-			}
-			else = {
-				add = 100
-			}
-		}
+		order_by = head_of_the_harem_score_value
 		max = 1
 		min = 0
 		save_scope_as = $SAVE$
@@ -235,6 +225,7 @@ calyver_update_harem_list_effect = {
 	clear_variable_list = harem_primary_spouse_list
 	clear_variable_list = harem_top_four_consort_list
 	clear_variable_list = harem_sifei_slots_list
+	clear_variable_list = harem_nine_concubines_top_two_list
 	clear_variable_list = harem_nine_concubines_slots_list
 	clear_variable_list = harem_top_two_consort_list
 	clear_variable_list = harem_top_three_consort_list
@@ -269,6 +260,12 @@ calyver_update_harem_list_effect = {
 			has_variable = can_have_four_consorts
 		}
 		remove_variable = can_have_four_consorts
+	}
+	if = {
+		limit = {
+			has_variable = harem_sifei_row_of_three
+		}
+		remove_variable = harem_sifei_row_of_three
 	}
 	if = {
 		limit = {
@@ -364,330 +361,10 @@ calyver_update_harem_list_effect = {
 						this = scope:harem_head
 					}
 				}
-				order_by = {
-					# Muslim Relatives
-					if = {
-						limit = {
-							scope:harem_liege.religion = religion:islam_religion
-							is_close_or_extended_family_of = scope:harem_liege
-							NOT = {
-								is_consort_of = scope:harem_liege
-							}
-						}
-						add = 800
-
-						# Mother
-						if = {
-							limit = {
-								is_parent_of = scope:harem_liege
-							}
-							add = 700
-						}
-						# Grandmother
-						else_if = {
-							limit = {
-								is_grandparent_of = scope:harem_liege
-							}
-							add = 550
-						}
-						# Aunts
-						else_if = {
-							limit = {
-								is_uncle_or_aunt_of = scope:harem_liege
-							}
-							add = 400
-						}
-						# Siblings
-						else_if = {
-							limit = {
-								is_sibling_of = scope:harem_liege
-							}
-							add = 200
-						}
-
-						add = age
-					}
-					# Seniority relatives below kingdom (Mother)
-					else_if = {
-						limit = {
-							scope:harem_liege = {
-								hp_is_sovereign_trigger = no
-								hp_has_seniority_based_harem_relatives_trigger = yes
-							}
-							NOT = { is_consort_of = scope:harem_liege }
-						}
-						add = 800
-						if = {
-							limit = { is_grandparent_of = scope:harem_liege }
-							add = 700
-						}
-						else_if = {
-							limit = { is_parent_of = scope:harem_liege }
-							add = 550
-						}
-					}
-					else = {
-						# Favor
-						if = {
-							limit = {
-								has_variable = favor
-							}
-							add = var:favor
-							divide = 50
-						}
-			
-						# Rank
-						if = {
-							limit = {
-								scope:harem_liege.primary_spouse ?= this
-							}
-							add = 700
-						}
-						if = {
-							limit = {
-								has_court_position = grand_consort_court_position
-							}
-							add = 400
-						}
-						if = {
-							limit = {
-								is_high_consort_trigger = {
-									LIEGE = scope:harem_liege
-								}
-								NOT = { has_court_position = grand_consort_court_position }
-							}
-							add = 300
-						}
-						if = {
-							limit = {
-								is_married = yes
-							}
-							add = 170
-						}
-			
-						# Background
-						if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier >= tier_empire
-								}
-							}
-							add = 25
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier = tier_kingdom
-								}
-							}
-							add = 20
-						}
-						if = { #Dominant families
-							limit = {
-								any_close_family_member = {
-									government_has_mechanic = administrative
-									house ?= { is_dominant_family = yes }
-									OR = {
-										AND = {
-											exists = scope:harem_liege.top_liege
-											top_liege ?= scope:harem_liege.top_liege
-										}
-										AND = {
-											is_vassal_or_below_of = scope:harem_liege
-										}
-									}
-								}
-							}
-							add = 15
-						}
-						else_if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier = tier_duchy
-								}
-							}
-							add = 15
-						}
-			
-						if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier = tier_county
-								}
-							}
-							add = 10
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier = tier_barony
-								}
-							}
-							add = 5
-						}
-						if = { # Powerful families
-							limit = {
-								any_close_family_member = {
-									OR = {
-										is_powerful_vassal_of = scope:harem_liege
-										AND = {
-											exists = scope:harem_liege.liege
-											liege ?= scope:harem_liege.liege
-											is_powerful_vassal_of = scope:harem_liege.liege
-										}
-									}
-									NAND = {
-										government_has_mechanic = administrative
-										house ?= { is_dominant_family = yes }
-										OR = {
-											AND = {
-												exists = scope:harem_liege.top_liege
-												top_liege ?= scope:harem_liege.top_liege
-											}
-											AND = {
-												is_vassal_or_below_of = scope:harem_liege
-											}
-										}
-									}
-								}
-							}
-							add = 5
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									OR = {
-										is_councillor_of = scope:harem_liege
-										AND = {
-											exists = scope:harem_liege.liege
-											liege ?= scope:harem_liege.liege
-											is_councillor_of = scope:harem_liege.liege
-										}
-									}
-									NAND = {
-										government_has_mechanic = administrative
-										house ?= { is_dominant_family = yes }
-										OR = {
-											AND = {
-												exists = scope:harem_liege.top_liege
-												top_liege ?= scope:harem_liege.top_liege
-											}
-											AND = {
-												is_vassal_or_below_of = scope:harem_liege
-											}
-										}
-									}
-								}
-							}
-							add = 5
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									is_knight_of = scope:harem_liege
-								}
-							}
-							add = {
-								value = 2
-								if = {
-									limit = {
-										any_close_family_member = {
-											is_knight_of = scope:harem_liege
-											is_acclaimed = yes
-										}
-									}
-									add = {
-										value = 5
-									}
-								}
-							}
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									is_vassal_of = scope:harem_liege
-								}
-							}
-							add = 5
-						}
-						if = {
-							limit = {
-								scope:harem_liege.faith = {
-									NOT = {
-										religion = religion:islam_religion
-									}
-								}
-								is_lowborn = no
-							}
-							add = 10
-						}
-			
-						#Culture and religion
-						if = {
-							limit = {
-								culture = scope:harem_liege.culture
-							}
-							add = 15
-						}
-						if = {
-							limit = {
-								faith = scope:harem_liege.faith
-							}
-							add = 15
-						}
-			
-						#Number of children
-						if = {
-							limit = {
-								any_child = {
-									is_child_of = scope:harem_liege
-									is_alive = yes
-									count > 0
-								}
-							}
-							every_child = {
-								limit = {
-									is_child_of = scope:harem_liege
-									is_alive = yes
-								}
-								add = {
-									value = 2
-									if = { #Eligible heirs
-										limit = {
-											character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
-										}
-										add = 1
-									}
-									if = { #Closer to the throne
-										limit = {
-											scope:harem_liege.primary_title = {
-												place_in_line_of_succession = {
-													target = prev
-													value <= 3
-												}
-											}
-										}
-										add = 1
-									}
-									if = { #Player heir
-										limit = {
-											is_player_heir_of = scope:harem_liege
-										}
-										add = 2
-									}
-									if = { # Muslims value heirs a lot
-										limit = {
-											scope:harem_liege.faith.religion = religion:islam_religion
-										}
-										add = 4
-									}
-								}
-							}
-						}
-					}
-				}
+				order_by = hp_harem_member_score_value
 				max = 2
 				min = 0
+				check_range_bounds = no
 				scope:harem_liege = {
 					add_to_variable_list = {
 						name = harem_top_two_consort_list
@@ -696,7 +373,6 @@ calyver_update_harem_list_effect = {
 				}
 			}
 		}
-
 		# The top 3 ranks (row 2 of Tier 2, if total harem count >= 5)
 		if = {
 			limit = {
@@ -749,330 +425,10 @@ calyver_update_harem_list_effect = {
 						this = scope:harem_head
 					}
 				}
-				order_by = {
-					# Muslim Relatives
-					if = {
-						limit = {
-							scope:harem_liege.religion = religion:islam_religion
-							is_close_or_extended_family_of = scope:harem_liege
-							NOT = {
-								is_consort_of = scope:harem_liege
-							}
-						}
-						add = 800
-
-						# Mother
-						if = {
-							limit = {
-								is_parent_of = scope:harem_liege
-							}
-							add = 700
-						}
-						# Grandmother
-						else_if = {
-							limit = {
-								is_grandparent_of = scope:harem_liege
-							}
-							add = 550
-						}
-						# Aunts
-						else_if = {
-							limit = {
-								is_uncle_or_aunt_of = scope:harem_liege
-							}
-							add = 400
-						}
-						# Siblings
-						else_if = {
-							limit = {
-								is_sibling_of = scope:harem_liege
-							}
-							add = 200
-						}
-
-						add = age
-					}
-					# Seniority relatives below kingdom (Mother)
-					else_if = {
-						limit = {
-							scope:harem_liege = {
-								hp_is_sovereign_trigger = no
-								hp_has_seniority_based_harem_relatives_trigger = yes
-							}
-							NOT = { is_consort_of = scope:harem_liege }
-						}
-						add = 800
-						if = {
-							limit = { is_grandparent_of = scope:harem_liege }
-							add = 700
-						}
-						else_if = {
-							limit = { is_parent_of = scope:harem_liege }
-							add = 550
-						}
-					}
-					else = {
-						# Favor
-						if = {
-							limit = {
-								has_variable = favor
-							}
-							add = var:favor
-							divide = 50
-						}
-			
-						# Rank
-						if = {
-							limit = {
-								scope:harem_liege.primary_spouse ?= this
-							}
-							add = 700
-						}
-						if = {
-							limit = {
-								has_court_position = grand_consort_court_position
-							}
-							add = 400
-						}
-						if = {
-							limit = {
-								is_high_consort_trigger = {
-									LIEGE = scope:harem_liege
-								}
-								NOT = { has_court_position = grand_consort_court_position }
-							}
-							add = 300
-						}
-						if = {
-							limit = {
-								is_married = yes
-							}
-							add = 170
-						}
-			
-						# Background
-						if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier >= tier_empire
-								}
-							}
-							add = 25
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier = tier_kingdom
-								}
-							}
-							add = 20
-						}
-						if = { #Dominant families
-							limit = {
-								any_close_family_member = {
-									government_has_mechanic = administrative
-									house ?= { is_dominant_family = yes }
-									OR = {
-										AND = {
-											exists = scope:harem_liege.top_liege
-											top_liege ?= scope:harem_liege.top_liege
-										}
-										AND = {
-											is_vassal_or_below_of = scope:harem_liege
-										}
-									}
-								}
-							}
-							add = 15
-						}
-						else_if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier = tier_duchy
-								}
-							}
-							add = 15
-						}
-			
-						if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier = tier_county
-								}
-							}
-							add = 10
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									highest_held_title_tier = tier_barony
-								}
-							}
-							add = 5
-						}
-						if = { # Powerful families
-							limit = {
-								any_close_family_member = {
-									OR = {
-										is_powerful_vassal_of = scope:harem_liege
-										AND = {
-											exists = scope:harem_liege.liege
-											liege ?= scope:harem_liege.liege
-											is_powerful_vassal_of = scope:harem_liege.liege
-										}
-									}
-									NAND = {
-										government_has_mechanic = administrative
-										house ?= { is_dominant_family = yes }
-										OR = {
-											AND = {
-												exists = scope:harem_liege.top_liege
-												top_liege ?= scope:harem_liege.top_liege
-											}
-											AND = {
-												is_vassal_or_below_of = scope:harem_liege
-											}
-										}
-									}
-								}
-							}
-							add = 5
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									OR = {
-										is_councillor_of = scope:harem_liege
-										AND = {
-											exists = scope:harem_liege.liege
-											liege ?= scope:harem_liege.liege
-											is_councillor_of = scope:harem_liege.liege
-										}
-									}
-									NAND = {
-										government_has_mechanic = administrative
-										house ?= { is_dominant_family = yes }
-										OR = {
-											AND = {
-												exists = scope:harem_liege.top_liege
-												top_liege ?= scope:harem_liege.top_liege
-											}
-											AND = {
-												is_vassal_or_below_of = scope:harem_liege
-											}
-										}
-									}
-								}
-							}
-							add = 5
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									is_knight_of = scope:harem_liege
-								}
-							}
-							add = {
-								value = 2
-								if = {
-									limit = {
-										any_close_family_member = {
-											is_knight_of = scope:harem_liege
-											is_acclaimed = yes
-										}
-									}
-									add = {
-										value = 5
-									}
-								}
-							}
-						}
-						if = {
-							limit = {
-								any_close_family_member = {
-									is_vassal_of = scope:harem_liege
-								}
-							}
-							add = 5
-						}
-						if = {
-							limit = {
-								scope:harem_liege.faith = {
-									NOT = {
-										religion = religion:islam_religion
-									}
-								}
-								is_lowborn = no
-							}
-							add = 10
-						}
-			
-						#Culture and religion
-						if = {
-							limit = {
-								culture = scope:harem_liege.culture
-							}
-							add = 15
-						}
-						if = {
-							limit = {
-								faith = scope:harem_liege.faith
-							}
-							add = 15
-						}
-			
-						#Number of children
-						if = {
-							limit = {
-								any_child = {
-									is_child_of = scope:harem_liege
-									is_alive = yes
-									count > 0
-								}
-							}
-							every_child = {
-								limit = {
-									is_child_of = scope:harem_liege
-									is_alive = yes
-								}
-								add = {
-									value = 2
-									if = { #Eligible heirs
-										limit = {
-											character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
-										}
-										add = 1
-									}
-									if = { #Closer to the throne
-										limit = {
-											scope:harem_liege.primary_title = {
-												place_in_line_of_succession = {
-													target = prev
-													value <= 3
-												}
-											}
-										}
-										add = 1
-									}
-									if = { #Player heir
-										limit = {
-											is_player_heir_of = scope:harem_liege
-										}
-										add = 2
-									}
-									if = { # Muslims value heirs a lot
-										limit = {
-											scope:harem_liege.faith.religion = religion:islam_religion
-										}
-										add = 4
-									}
-								}
-							}
-						}
-					}
-				}
+				order_by = hp_harem_member_score_value
 				max = 3
 				min = 0
+				check_range_bounds = no
 				scope:harem_liege = {
 					add_to_variable_list = {
 						name = harem_top_three_consort_list
@@ -1183,328 +539,7 @@ calyver_update_harem_list_effect = {
 					}
 				}
 			}
-			order_by = {
-				# Muslim Relatives
-				if = {
-					limit = {
-						scope:harem_liege.religion = religion:islam_religion
-						is_close_or_extended_family_of = scope:harem_liege
-						NOT = {
-							is_consort_of = scope:harem_liege
-						}
-					}
-					add = 800
-
-					# Mother
-					if = {
-						limit = {
-							is_parent_of = scope:harem_liege
-						}
-						add = 700
-					}
-					# Grandmother
-					else_if = {
-						limit = {
-							is_grandparent_of = scope:harem_liege
-						}
-						add = 550
-					}
-					# Aunts
-					else_if = {
-						limit = {
-							is_uncle_or_aunt_of = scope:harem_liege
-						}
-						add = 400
-					}
-					# Siblings
-					else_if = {
-						limit = {
-							is_sibling_of = scope:harem_liege
-						}
-						add = 200
-					}
-
-					add = age
-				}
-				# Seniority relatives below kingdom (Mother)
-				else_if = {
-					limit = {
-						scope:harem_liege = {
-							hp_is_sovereign_trigger = no
-							hp_has_seniority_based_harem_relatives_trigger = yes
-						}
-						NOT = { is_consort_of = scope:harem_liege }
-					}
-					add = 800
-					if = {
-						limit = { is_grandparent_of = scope:harem_liege }
-						add = 700
-					}
-					else_if = {
-						limit = { is_parent_of = scope:harem_liege }
-						add = 550
-					}
-				}
-				else = {
-					# Favor
-					if = {
-						limit = {
-							has_variable = favor
-						}
-						add = var:favor
-						divide = 50
-					}
-		
-					# Rank
-					if = {
-						limit = {
-							scope:harem_liege.primary_spouse ?= this
-						}
-						add = 700
-					}
-					if = {
-						limit = {
-							has_court_position = grand_consort_court_position
-						}
-						add = 400
-					}
-					if = {
-						limit = {
-							is_high_consort_trigger = {
-								LIEGE = scope:harem_liege
-							}
-							NOT = { has_court_position = grand_consort_court_position }
-						}
-						add = 300
-					}
-					if = {
-						limit = {
-							is_married = yes
-						}
-						add = 170
-					}
-		
-					# Background
-					if = {
-						limit = {
-							any_close_family_member = {
-								highest_held_title_tier >= tier_empire
-							}
-						}
-						add = 25
-					}
-					if = {
-						limit = {
-							any_close_family_member = {
-								highest_held_title_tier = tier_kingdom
-							}
-						}
-						add = 20
-					}
-					if = { #Dominant families
-						limit = {
-							any_close_family_member = {
-								government_has_mechanic = administrative
-								house ?= { is_dominant_family = yes }
-								OR = {
-									AND = {
-										exists = scope:harem_liege.top_liege
-										top_liege ?= scope:harem_liege.top_liege
-									}
-									AND = {
-										is_vassal_or_below_of = scope:harem_liege
-									}
-								}
-							}
-						}
-						add = 15
-					}
-					else_if = {
-						limit = {
-							any_close_family_member = {
-								highest_held_title_tier = tier_duchy
-							}
-						}
-						add = 15
-					}
-		
-					if = {
-						limit = {
-							any_close_family_member = {
-								highest_held_title_tier = tier_county
-							}
-						}
-						add = 10
-					}
-					if = {
-						limit = {
-							any_close_family_member = {
-								highest_held_title_tier = tier_barony
-							}
-						}
-						add = 5
-					}
-					if = { # Powerful families
-						limit = {
-							any_close_family_member = {
-								OR = {
-									is_powerful_vassal_of = scope:harem_liege
-									AND = {
-										exists = scope:harem_liege.liege
-										liege ?= scope:harem_liege.liege
-										is_powerful_vassal_of = scope:harem_liege.liege
-									}
-								}
-								NAND = {
-									government_has_mechanic = administrative
-									house ?= { is_dominant_family = yes }
-									OR = {
-										AND = {
-											exists = scope:harem_liege.top_liege
-											top_liege ?= scope:harem_liege.top_liege
-										}
-										AND = {
-											is_vassal_or_below_of = scope:harem_liege
-										}
-									}
-								}
-							}
-						}
-						add = 5
-					}
-					if = {
-						limit = {
-							any_close_family_member = {
-								OR = {
-									is_councillor_of = scope:harem_liege
-									AND = {
-										exists = scope:harem_liege.liege
-										liege ?= scope:harem_liege.liege
-										is_councillor_of = scope:harem_liege.liege
-									}
-								}
-								NAND = {
-									government_has_mechanic = administrative
-									house ?= { is_dominant_family = yes }
-									OR = {
-										AND = {
-											exists = scope:harem_liege.top_liege
-											top_liege ?= scope:harem_liege.top_liege
-										}
-										AND = {
-											is_vassal_or_below_of = scope:harem_liege
-										}
-									}
-								}
-							}
-						}
-						add = 5
-					}
-					if = {
-						limit = {
-							any_close_family_member = {
-								is_knight_of = scope:harem_liege
-							}
-						}
-						add = {
-							value = 2
-							if = {
-								limit = {
-									any_close_family_member = {
-										is_knight_of = scope:harem_liege
-										is_acclaimed = yes
-									}
-								}
-								add = {
-									value = 5
-								}
-							}
-						}
-					}
-					if = {
-						limit = {
-							any_close_family_member = {
-								is_vassal_of = scope:harem_liege
-							}
-						}
-						add = 5
-					}
-					if = {
-						limit = {
-							scope:harem_liege.faith = {
-								NOT = {
-									religion = religion:islam_religion
-								}
-							}
-							is_lowborn = no
-						}
-						add = 10
-					}
-		
-					#Culture and religion
-					if = {
-						limit = {
-							culture = scope:harem_liege.culture
-						}
-						add = 15
-					}
-					if = {
-						limit = {
-							faith = scope:harem_liege.faith
-						}
-						add = 15
-					}
-		
-					#Number of children
-					if = {
-						limit = {
-							any_child = {
-								is_child_of = scope:harem_liege
-								is_alive = yes
-								count > 0
-							}
-						}
-						every_child = {
-							limit = {
-								is_child_of = scope:harem_liege
-								is_alive = yes
-							}
-							add = {
-								value = 2
-								if = { #Eligible heirs
-									limit = {
-										character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
-									}
-									add = 1
-								}
-								if = { #Closer to the throne
-									limit = {
-										scope:harem_liege.primary_title = {
-											place_in_line_of_succession = {
-												target = prev
-												value <= 3
-											}
-										}
-									}
-									add = 1
-								}
-								if = { #Player heir
-									limit = {
-										is_player_heir_of = scope:harem_liege
-									}
-									add = 2
-								}
-								if = { # Muslims value heirs a lot
-									limit = {
-										scope:harem_liege.faith.religion = religion:islam_religion
-									}
-									add = 4
-								}
-							}
-						}
-					}
-				}
-			}
+			order_by = hp_harem_member_score_value
 			min = 0
 			scope:harem_liege = {
 				add_to_variable_list = {
@@ -1916,316 +951,188 @@ calyver_setup_high_consort_slot_effect = {
 	calyver_empty_high_consort_position_effect = { COURT_POS = pure_consort }
 	calyver_empty_high_consort_position_effect = { COURT_POS = virtuous_consort }
 	calyver_empty_high_consort_position_effect = { COURT_POS = worthy_consort }
+
+	# When a High Consort is Head of the Harem, display the remaining 3 slots in a single row of 3
+	if = {
+		limit = {
+			scope:harem_liege = {
+				has_variable_list = harem_sifei_slots_list
+				variable_list_size = {
+					name = harem_sifei_slots_list
+					value = 3
+				}
+			}
+		}
+		scope:harem_liege = {
+			set_variable = harem_sifei_row_of_three
+		}
+	}
 }
 
 calyver_setup_nine_concubines_slot_effect = {
 	scope:harem_liege = {
-		# 1. Add all active Imperial Concubines (ordered by favor / age)
-		ordered_court_position_holder = {
-			type = imperial_concubine_court_position
-			order_by = {
-				# Favor
-				if = {
-					limit = {
-						has_variable = favor
-					}
-					add = var:favor
-					divide = 50
-				}
-
-				# Background
-				if = {
-					limit = {
-						any_close_family_member = {
-							highest_held_title_tier >= tier_empire
-						}
-					}
-					add = 25
-				}
-				if = {
-					limit = {
-						any_close_family_member = {
-							highest_held_title_tier = tier_kingdom
-						}
-					}
-					add = 20
-				}
-				if = { #Dominant families
-					limit = {
-						any_close_family_member = {
-							government_has_mechanic = administrative
-							house ?= { is_dominant_family = yes }
-							OR = {
-								AND = {
-									exists = scope:harem_liege.top_liege
-									top_liege ?= scope:harem_liege.top_liege
-								}
-								AND = {
-									is_vassal_or_below_of = scope:harem_liege
-								}
-							}
-						}
-					}
-					add = 15
-				}
-				else_if = {
-					limit = {
-						any_close_family_member = {
-							highest_held_title_tier = tier_duchy
-						}
-					}
-					add = 15
-				}
-
-				if = {
-					limit = {
-						any_close_family_member = {
-							highest_held_title_tier = tier_county
-						}
-					}
-					add = 10
-				}
-				if = {
-					limit = {
-						any_close_family_member = {
-							highest_held_title_tier = tier_barony
-						}
-					}
-					add = 5
-				}
-				if = { # Powerful families
-					limit = {
-						any_close_family_member = {
-							OR = {
-								is_powerful_vassal_of = scope:harem_liege
-								AND = {
-									exists = scope:harem_liege.liege
-									liege ?= scope:harem_liege.liege
-									is_powerful_vassal_of = scope:harem_liege.liege
-								}
-							}
-							NAND = {
-								government_has_mechanic = administrative
-								house ?= { is_dominant_family = yes }
-								OR = {
-									AND = {
-										exists = scope:harem_liege.top_liege
-										top_liege ?= scope:harem_liege.top_liege
-									}
-									AND = {
-										is_vassal_or_below_of = scope:harem_liege
-									}
-								}
-							}
-						}
-					}
-					add = 5
-				}
-				if = {
-					limit = {
-						any_close_family_member = {
-							OR = {
-								is_councillor_of = scope:harem_liege
-								AND = {
-									exists = scope:harem_liege.liege
-									liege ?= scope:harem_liege.liege
-									is_councillor_of = scope:harem_liege.liege
-								}
-							}
-							NAND = {
-								government_has_mechanic = administrative
-								house ?= { is_dominant_family = yes }
-								OR = {
-									AND = {
-										exists = scope:harem_liege.top_liege
-										top_liege ?= scope:harem_liege.top_liege
-									}
-									AND = {
-										is_vassal_or_below_of = scope:harem_liege
-									}
-								}
-							}
-						}
-					}
-					add = 5
-				}
-				if = {
-					limit = {
-						any_close_family_member = {
-							is_knight_of = scope:harem_liege
-						}
-					}
-					add = {
-						value = 2
-						if = {
-							limit = {
-								any_close_family_member = {
-									is_knight_of = scope:harem_liege
-									is_acclaimed = yes
-								}
-							}
-							add = {
-								value = 5
-							}
-						}
-					}
-				}
-				if = {
-					limit = {
-						any_close_family_member = {
-							is_vassal_of = scope:harem_liege
-						}
-					}
-					add = 5
-				}
-				if = {
-					limit = {
-						scope:harem_liege.faith = {
-							NOT = {
-								religion = religion:islam_religion
-							}
-						}
-						is_lowborn = no
-					}
-					add = 10
-				}
-
-				#Culture and religion
-				if = {
-					limit = {
-						culture = scope:harem_liege.culture
-					}
-					add = 15
-				}
-				if = {
-					limit = {
-						faith = scope:harem_liege.faith
-					}
-					add = 15
-				}
-
-				#Number of children
-				if = {
-					limit = {
-						any_child = {
-							is_child_of = scope:harem_liege
-							is_alive = yes
-							count > 0
-						}
-					}
-					every_child = {
-						limit = {
-							is_child_of = scope:harem_liege
-							is_alive = yes
-						}
-						add = {
-							value = 2
-							if = { #Eligible heirs
-								limit = {
-									character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
-								}
-								add = 1
-							}
-							if = { #Closer to the throne
-								limit = {
-									scope:harem_liege.primary_title = {
-										place_in_line_of_succession = {
-											target = prev
-											value <= 3
-										}
-									}
-								}
-								add = 1
-							}
-							if = { #Player heir
-								limit = {
-									is_player_heir_of = scope:harem_liege
-								}
-								add = 2
-							}
-							if = { # Muslims value heirs a lot
-								limit = {
-									scope:harem_liege.faith.religion = religion:islam_religion
-								}
-								add = 4
-							}
-						}
-					}
-				}
-			}
-			max = 9
-			check_range_bounds = no
-			scope:harem_liege = {
-				add_to_variable_list = {
-					name = harem_nine_concubines_slots_list
-					target = prev
-				}
-			}
-		}
-		# 2. Add empty slots to complete the target rows
-		# Case A: 6 to 8 consorts -> 3 rows (9 frames total)
+		# Branch 1: An IC is Head of the Harem -> 2 + 3 + 3 pyramid (8 remaining slots)
 		if = {
 			limit = {
 				any_court_position_holder = {
 					type = imperial_concubine_court_position
-					count >= 6
+					scope:harem_liege = {
+						is_target_in_variable_list = {
+							name = harem_head_list
+							target = prev
+						}
+					}
 				}
 			}
+			# 1. Fill top row (up to 2 non-head ICs)
+			ordered_court_position_holder = {
+				type = imperial_concubine_court_position
+				limit = {
+					NOT = {
+						scope:harem_liege = {
+							is_target_in_variable_list = {
+								name = harem_head_list
+								target = prev
+							}
+						}
+					}
+				}
+				order_by = hp_consort_base_score_value
+				max = 2
+				check_range_bounds = no
+				scope:harem_liege = {
+					add_to_variable_list = {
+						name = harem_nine_concubines_top_two_list
+						target = prev
+					}
+				}
+			}
+			# 2. Pad top row if < 2 non-head ICs, otherwise fill lower 3x3 rows (up to 6 remaining ICs)
 			if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 6 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_3 }
+				limit = {
+					NOT = { has_variable_list = harem_nine_concubines_top_two_list }
+				}
+				add_to_variable_list = { name = harem_nine_concubines_top_two_list target = flag:empty_ic_top_1 }
+				add_to_variable_list = { name = harem_nine_concubines_top_two_list target = flag:empty_ic_top_2 }
 			}
 			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 7 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
+				limit = {
+					variable_list_size = {
+						name = harem_nine_concubines_top_two_list
+						value = 1
+					}
+				}
+				add_to_variable_list = { name = harem_nine_concubines_top_two_list target = flag:empty_ic_top_1 }
 			}
-			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 8 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-			}
-		}
-		# Case B: 3 to 5 consorts -> 2 rows (6 frames total)
-		else_if = {
-			limit = {
-				any_court_position_holder = {
+			else = {
+				ordered_court_position_holder = {
 					type = imperial_concubine_court_position
-					count >= 3
+					limit = {
+						NOR = {
+							scope:harem_liege = {
+								is_target_in_variable_list = {
+									name = harem_head_list
+									target = prev
+								}
+							}
+							scope:harem_liege = {
+								is_target_in_variable_list = {
+									name = harem_nine_concubines_top_two_list
+									target = prev
+								}
+							}
+						}
+					}
+					order_by = hp_consort_base_score_value
+					max = 6
+					check_range_bounds = no
+					scope:harem_liege = {
+						add_to_variable_list = {
+							name = harem_nine_concubines_slots_list
+							target = prev
+						}
+					}
+				}
+				# Pad lower grid to rows of 3 (0/3 -> +3, 1/4 -> +2, 2/5 -> +1, 6 -> +0)
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_variable_list = harem_nine_concubines_slots_list }
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 3 }
+						}
+					}
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_3 }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 1 }
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 4 }
+						}
+					}
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 2 }
+							variable_list_size = { name = harem_nine_concubines_slots_list value = 5 }
+						}
+					}
+					add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
 				}
 			}
-			if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 3 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_3 }
-			}
-			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 4 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
-			}
-			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 5 } }
-				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
-			}
 		}
-		# Case C: 0 to 2 consorts -> 1 row (3 frames total)
+		# Branch 2: No IC is Head of the Harem -> normal 3 + 3 + 3 grid (9 slots)
 		else = {
+			# 1. Add all active Imperial Concubines (ordered by favor)
+			ordered_court_position_holder = {
+				type = imperial_concubine_court_position
+				order_by = hp_consort_base_score_value
+				max = 9
+				check_range_bounds = no
+				scope:harem_liege = {
+					add_to_variable_list = {
+						name = harem_nine_concubines_slots_list
+						target = prev
+					}
+				}
+			}
+			# 2. Add empty slots to complete the target rows (0/3/6 -> +3, 1/4/7 -> +2, 2/5/8 -> +1, 9 -> +0)
 			if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 0 } }
+				limit = {
+					OR = {
+						NOT = { has_variable_list = harem_nine_concubines_slots_list }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 3 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 6 }
+					}
+				}
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_3 }
 			}
 			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 1 } }
+				limit = {
+					OR = {
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 1 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 4 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 7 }
+					}
+				}
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_2 }
 			}
 			else_if = {
-				limit = { any_court_position_holder = { type = imperial_concubine_court_position count = 2 } }
+				limit = {
+					OR = {
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 2 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 5 }
+						variable_list_size = { name = harem_nine_concubines_slots_list value = 8 }
+					}
+				}
 				add_to_variable_list = { name = harem_nine_concubines_slots_list target = flag:empty_ic_1 }
 			}
 		}
@@ -2246,6 +1153,7 @@ add_visited_harem_variable_effect = {
 		}
 	}
 }
+
 harem_random_event_effect = {
 	if = {
 		limit = {
@@ -2286,19 +1194,20 @@ harem_random_event_effect = {
 						harem_politics_0016_trigger = yes
 					}
 					modifier = {
-						any_consort = {
+						any_concubine = {
 							is_courtier_of = root
 							has_character_flag = flag_new_consort
-							count >= 3
+							count >= 5
 						}
 						add = 10
 					}
 					modifier = {
-						any_consort = {
+						any_concubine = {
 							is_courtier_of = root
-							count >= 5
+							has_character_flag = flag_new_consort
+							count >= 8
 						}
-						add = 5
+						add = 6
 					}
 					add_visited_harem_variable_effect = yes
 					trigger_event = {
@@ -2313,7 +1222,7 @@ harem_random_event_effect = {
 					modifier = {
 						any_consort = {
 							is_courtier_of = root
-							count >= 4
+							count >= 6
 						}
 						add = 10
 					}
@@ -2351,16 +1260,17 @@ harem_random_event_effect = {
 						any_consort = {
 							is_courtier_of = root
 							has_character_flag = flag_new_consort
-							count >= 3
+							count >= 5
 						}
 						add = 10
 					}
 					modifier = {
 						any_consort = {
 							is_courtier_of = root
-							count >= 5
+							has_character_flag = flag_new_consort
+							count >= 8
 						}
-						add = 10
+						add = 6
 					}
 					add_visited_harem_variable_effect = yes
 					trigger_event = {
@@ -2368,10 +1278,9 @@ harem_random_event_effect = {
 						days = { 5 14 }
 					}
 				}
-				0 = { # You find Imperial Concubine Ying playing in the garden
-					modifier = {
+				25 = { # You find Imperial Concubine Ying playing in the garden
+					trigger = {
 						is_valid_for_concubine_ying_harem_event_trigger = yes
-						add = 25
 					}
 					add_visited_harem_variable_effect = yes
 					trigger_event = {
@@ -2381,7 +1290,7 @@ harem_random_event_effect = {
 				}
 				1 = { #Generic event
 					trigger = {
-						is_landed_or_landless_administrative = yes
+						is_landed_or_landless_administrative_or_theocratic = yes
 					}
 					modifier = {
 						OR = {	
@@ -2391,6 +1300,12 @@ harem_random_event_effect = {
 							has_trait = inbred 
 						}
 						add = 20
+					}
+					modifier = {
+						any_consort = {
+							count <= 2
+						}
+						add = 50
 					}
 					modifier = {
 						any_consort = {
@@ -2418,6 +1333,7 @@ harem_random_event_effect = {
 						days = { 5 14 }
 					}
 				}
+				# Checked til here. Continue below
 				100 = { # The Empress Dowager scolds you for not visiting her
 					trigger = {
 						is_valid_for_visit_matriarch_decision_trigger = yes

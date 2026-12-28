@@ -479,6 +479,7 @@ can_be_taken_as_muslim_concubine_trigger = {
 						OR = {
 							has_trait = cynical
 							has_trait = lustful
+							culture = { has_cultural_parameter = can_appoint_four_consorts }
 						}
 					}
 					trigger_else = {
@@ -505,6 +506,7 @@ can_be_taken_as_muslim_concubine_trigger = {
 							OR = {
 								has_trait = cynical
 								has_trait = lustful
+								culture = { has_cultural_parameter = can_appoint_four_consorts }
 							}
 						}
 						trigger_else = {

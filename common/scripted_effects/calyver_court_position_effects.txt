@@ -89,6 +89,10 @@ high_consort_gained_court_position_effect = {
 													has_relation_soulmate = scope:liege
 
 													harem_politics_favored_consort_trigger = yes
+
+													scope:liege.primary_heir ?= {
+														is_child_of = scope:employee
+													}
 												}
 											}
 										}
@@ -131,9 +135,47 @@ high_consort_gained_court_position_effect = {
 									}
 								}
 							}
-							add_opinion = {
-								target = scope:employee
-								modifier = envy_consort_opinion
+							if = { # Senior IC passed over by a first-time non-IC High Consort
+								limit = {
+									is_imperial_concubine_trigger = {
+										LIEGE = scope:liege
+									}
+									var:ic_service_liege ?= scope:liege
+									consort_ic_service_months_value >= 12
+									NOR = {
+										has_trait = humble
+										has_trait = content
+										has_trait = forgiving
+										has_trait = compassionate
+									}
+									scope:employee = {
+										NOT = {
+											has_demoted_or_divorced_as_hc_opinion_trigger = {
+												TARGET = scope:liege
+											}
+										}
+										OR = {
+											NOT = { var:ic_service_liege ?= scope:liege }
+											consort_ic_service_months_value < 12
+										}
+									}
+								}
+								add_opinion = {
+									target = scope:employee
+									modifier = envy_consort_opinion
+									opinion = -15
+								}
+								add_opinion = {
+									target = scope:liege
+									modifier = disappointed_opinion
+									opinion = -10
+								}
+							}
+							else = {
+								add_opinion = {
+									target = scope:employee
+									modifier = envy_consort_opinion
+								}
 							}
 						}
 					}
@@ -230,6 +272,20 @@ high_consort_gained_court_position_effect = {
 				}
 			}
 			clear_negative_consort_modifiers_effect = yes # They're no longer unfavored
+			hidden_effect = { # Freeze earned IC seniority months upon promotion to HC
+				if = {
+					limit = {
+						var:ic_service_liege ?= scope:liege
+						has_variable = ic_service_start_month
+						NOT = { has_variable = ic_service_months_earned }
+					}
+					set_variable = {
+						name = ic_service_months_earned
+						value = consort_ic_service_months_value
+					}
+					remove_variable = ic_service_start_month
+				}
+			}
 			hidden_effect = { # Notify relatives
 				every_close_family_member = {
 					limit = {
@@ -705,10 +761,34 @@ high_consort_revoked_court_position_effect = {
 				}
 			}
 		}
+		hidden_effect = {
+			clear_ic_service_variables_effect = yes
+		}
 	}
 }
+# Helper: clears Imperial Concubine seniority tracking variables
+clear_ic_service_variables_effect = {
+	if = {
+		limit = { has_variable = ic_service_liege }
+		remove_variable = ic_service_liege
+	}
+	if = {
+		limit = { has_variable = ic_service_start_month }
+		remove_variable = ic_service_start_month
+	}
+	if = {
+		limit = { has_variable = ic_service_months_earned }
+		remove_variable = ic_service_months_earned
+	}
+}
+
 #Invalidated position
 high_consort_invalidated_court_position_effect = {
+	scope:employee = {
+		hidden_effect = {
+			clear_ic_service_variables_effect = yes
+		}
+	}
 }
 
 ranked_consort_event_appointment_effect = {
@@ -1019,7 +1099,7 @@ ranked_consort_event_appointment_effect = {
 		}
 	}
 }
-# Checked til here. Continue below
+
 # Nine Concubines effects
 imperial_concubine_gained_court_position_effect = {
 	scope:liege = {
@@ -1031,37 +1111,32 @@ imperial_concubine_gained_court_position_effect = {
 			save_scope_as = imperial_concubine
 		}
 		hidden_effect = {
-			# Shared effects
-			every_courtier = {
+			if = { # Brand new promotion of a threatening IC (hoisted to skip scanning courtiers)
 				limit = {
-					this != scope:employee
-					is_active_harem_member_trigger = {
-						LIEGE = scope:liege
+					scope:imperial_concubine = {
+						NOR = {
+							has_demoted_or_divorced_as_ps_opinion_trigger = {
+								TARGET = scope:liege
+							}
+							has_demoted_or_divorced_as_hc_opinion_trigger = {
+								TARGET = scope:liege
+							}
+						}
+						OR = {
+							has_relation_lover = scope:liege
+							has_relation_soulmate = scope:liege
+							harem_politics_favored_consort_trigger = yes
+							scope:liege.primary_heir ?= {
+								is_child_of = scope:imperial_concubine
+							}
+						}
 					}
 				}
-				add_to_list = harem_members_list
-			}
-			every_in_list = {
-				list = harem_members_list
-				if = {
-					limit = { # Brand new promotion
-						scope:imperial_concubine = {
-							NOR = {
-								has_demoted_or_divorced_as_ps_opinion_trigger = {
-									TARGET = scope:liege
-								}
-								has_demoted_or_divorced_as_hc_opinion_trigger = {
-									TARGET = scope:liege
-								}
-							}
-							OR = {
-								has_relation_lover = scope:liege
-								has_relation_soulmate = scope:liege
-
-								has_character_modifier = favored_consort_modifier
-								has_character_modifier = beloved_consort_modifier
-								has_character_modifier = favor_boost_modifier
-							}
+				every_courtier = {
+					limit = {
+						this != scope:employee
+						is_active_harem_member_trigger = {
+							LIEGE = scope:liege
 						}
 					}
 					# Update their opinion
@@ -1084,17 +1159,17 @@ imperial_concubine_gained_court_position_effect = {
 								value <= low_positive_opinion
 							}
 						}
-						# Update the head of the harem's opinion on the Grand Consort
-						if = { # The heads will feel threatened if the Imperial Concubine is highly favored
+						# Update authorities' opinion on the Imperial Concubine
+						if = { # The Head, the PS, ranked consorts, and other relatives will feel threatened
 							limit = {
 								OR = {
 									is_head_of_the_harem_trigger = {
 										LIEGE = scope:liege
 									}
+									scope:liege.primary_spouse ?= this
 									is_ranked_consort_trigger = {
 										LIEGE = scope:liege
 									}
-									scope:liege.primary_spouse ?= this
 									AND = {
 										NOT = { is_consort_of = scope:liege }
 										OR = {
@@ -1105,23 +1180,32 @@ imperial_concubine_gained_court_position_effect = {
 										}
 									}
 								}
-								OR = {
-									has_trait = craven
-									has_trait = paranoid
-									has_trait = shy
-
-									harem_politics_evil_consort_trigger = yes
-									has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:employee }
-								}
-								NOT = { has_trait = trusting }
 							}
-							add_opinion = {
-								target = scope:employee
-								modifier = threatening_consort_opinion
-								opinion = -10
+							if = {
+								limit = {
+									OR = {
+										has_trait = craven
+										has_trait = paranoid
+										has_trait = shy
+
+										harem_politics_evil_consort_trigger = yes
+										has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:employee }
+									}
+									NOT = { has_trait = trusting }
+								}
+								add_opinion = {
+									target = scope:employee
+									modifier = threatening_consort_opinion
+									opinion = -10
+								}
+								add_opinion = { #Feeling the pressure
+									modifier = respect_opinion
+									opinion = -5
+									target = scope:liege
+								}
 							}
 						}
-						# Others will lose opinion of the Imperial Concubine is favored
+						# Lower-ranked consorts may feel envy
 						else_if = {
 							limit = {
 								is_consort_of = scope:liege
@@ -1133,22 +1217,11 @@ imperial_concubine_gained_court_position_effect = {
 									hp_accepts_harems = yes
 								}
 								NOR = {
-									is_head_of_the_harem_trigger = {
-										LIEGE = scope:liege
-									}
-									is_ranked_consort_trigger = {
-										LIEGE = scope:liege
-									}
-									scope:liege.primary_spouse ?= this
+									has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:liege }
 									has_opinion_modifier = {
 										target = scope:employee
 										modifier = envy_consort_opinion
 									}
-									has_opinion_modifier = {
-										target = scope:employee
-										modifier = threatening_consort_opinion
-									}
-									has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:liege }
 								}
 							}
 							add_opinion = {
@@ -1161,12 +1234,6 @@ imperial_concubine_gained_court_position_effect = {
 						limit = {
 							scope:employee = {
 								harem_politics_evil_consort_trigger = yes
-								OR = {
-									has_character_modifier = beloved_consort_modifier
-									has_character_modifier = favor_boost_modifier
-									has_relation_lover = scope:liege
-									has_relation_soulmate = scope:liege
-								}
 							}
 						}
 						stress_impact = {
@@ -1179,7 +1246,7 @@ imperial_concubine_gained_court_position_effect = {
 		}
 
 		if = {
-			limit = { 
+			limit = {
 				has_trait = just
 				has_imprisonment_reason = scope:employee
 			}
@@ -1201,7 +1268,17 @@ imperial_concubine_gained_court_position_effect = {
 				}
 			}
 			clear_negative_consort_modifiers_effect = yes # They're no longer unfavored
-			add_character_flag = imperial_concubine_flag
+			hidden_effect = { # Track IC service start & liege for HC hierarchy aptitude
+				clear_ic_service_variables_effect = yes
+				set_variable = {
+					name = ic_service_liege
+					value = scope:liege
+				}
+				set_variable = {
+					name = ic_service_start_month
+					value = current_total_months_value
+				}
+			}
 			hidden_effect = { # Notify relatives
 				every_close_family_member = {
 					limit = {
@@ -1260,27 +1337,26 @@ imperial_concubine_gained_court_position_effect = {
 						}
 					}
 
-					hidden_effect = {
-						every_close_family_member = {
-							limit = {
-								this != scope:liege
-								hp_accepts_harems = yes
-								NOR = {
-									has_opinion_modifier = {
-										target = scope:liege
-										modifier = forced_family_concubine_marriage_opinion
-									}
-									has_opinion_modifier = {
-										target = scope:liege
-										modifier = thankful_consort_relative_opinion
-									}
+					every_close_family_member = {
+						limit = {
+							this != scope:liege
+							hp_accepts_harems = yes
+							NOR = {
+								has_opinion_modifier = {
+									target = scope:liege
+									modifier = forced_family_concubine_marriage_opinion
+								}
+								has_opinion_modifier = {
+									target = scope:liege
+									modifier = thankful_consort_relative_opinion
 								}
 							}
-							add_opinion = {
-								target = scope:liege
-								modifier = thankful_consort_relative_opinion
-								opinion = 5
-							}
+						}
+						custom = all_close_family_members_of_kicked_characters
+						add_opinion = {
+							target = scope:liege
+							modifier = thankful_consort_relative_opinion
+							opinion = 5
 						}
 					}
 				}
@@ -1367,10 +1443,12 @@ imperial_concubine_revoked_court_position_effect = {
 								scope:employee = {
 									harem_politics_evil_consort_trigger = yes
 									OR = {
-										has_character_modifier = beloved_consort_modifier
-										has_character_modifier = favor_boost_modifier
 										has_relation_lover = scope:liege
 										has_relation_soulmate = scope:liege
+										harem_politics_favored_consort_trigger = yes
+										scope:liege.primary_heir ?= {
+											is_child_of = scope:employee
+										}
 									}
 								}
 							}
@@ -1396,21 +1474,21 @@ imperial_concubine_revoked_court_position_effect = {
 					forgiving = miniscule_stress_impact_gain
 				}
 				if = {
-					limit = { 
+					limit = {
 						has_trait = just
-						NOT = { has_imprisonment_reason = scope:employee }
 					}
-					stress_impact = {
-						just = miniscule_stress_impact_gain
+					if = {
+						limit = {
+							NOT = { has_imprisonment_reason = scope:employee }
+						}
+						stress_impact = {
+							just = miniscule_stress_impact_gain
+						}
 					}
-				}
-				else_if = {
-					limit = { 
-						has_trait = just
-						has_imprisonment_reason = scope:employee
-					}
-					stress_impact = {
-						just = miniscule_stress_impact_loss
+					else = {
+						stress_impact = {
+							just = miniscule_stress_impact_loss
+						}
 					}
 				}
 			}
@@ -1419,7 +1497,7 @@ imperial_concubine_revoked_court_position_effect = {
 			add_house_unity_interaction_effect = {
 				CHARACTER = scope:liege
 				TARGET = scope:employee
-				VALUE = minor_unity_loss
+				VALUE = miniscule_unity_loss
 				DESC = clan_unity_demotion.desc
 				REVERSE_NON_HOUSE_TARGET = no
 			}
@@ -1430,7 +1508,7 @@ imperial_concubine_revoked_court_position_effect = {
 				REASON = harem_demoted_decrease
 				TITLE = scope:dummy_gender
 			}
-			
+
 			# Victim is naturally angry for being demoted.
 			add_opinion = {
 				target = scope:liege
@@ -1442,17 +1520,14 @@ imperial_concubine_revoked_court_position_effect = {
 					NOT = {
 						has_character_flag = block_favor_progress_effect_flag
 					}
-				}	
-				calyver_favor_big_loss_effect = yes
+				}
+				calyver_favor_medium_loss_effect = yes
+			}
+			else = {
+				remove_character_flag = block_favor_progress_effect_flag
 			}
 			# Demoted modifier
 			add_character_modifier = demoted_spouse_modifier
-			if = {
-				limit = {
-					has_character_flag = block_favor_progress_effect_flag
-				}
-				remove_character_flag = block_favor_progress_effect_flag
-			}
 			#Progress towards rivals
 			if = {
 				limit = {
@@ -1466,10 +1541,7 @@ imperial_concubine_revoked_court_position_effect = {
 					OPINION = default_rival_opinion
 				}
 			}
-			else_if = {
-				limit = {
-					has_character_flag = block_rival_progress_effect_flag
-				}
+			else = {
 				remove_character_flag = block_rival_progress_effect_flag
 			}
 
@@ -1484,6 +1556,7 @@ imperial_concubine_revoked_court_position_effect = {
 					add_opinion = {
 						modifier = demoted_concubine_marriage_opinion
 						target = scope:liege
+						opinion = -10
 					}
 				}
 				hidden_effect = {
@@ -1528,11 +1601,37 @@ imperial_concubine_revoked_court_position_effect = {
 			# Prestige loss
 			add_prestige = { value = minor_prestige_loss }
 		}
-		remove_character_flag = imperial_concubine_flag
+		hidden_effect = {
+			clear_ic_service_variables_effect = yes
+		}
 	}
 }
+# Invalidated IC position
 imperial_concubine_invalidated_court_position_effect = {
-
+	scope:employee = {
+		hidden_effect = {
+			if = { # Promoted directly to High Consort: freeze earned IC seniority instead of clearing
+				limit = {
+					has_high_consort_position_trigger = yes
+				}
+				if = {
+					limit = {
+						var:ic_service_liege ?= scope:liege
+						has_variable = ic_service_start_month
+						NOT = { has_variable = ic_service_months_earned }
+					}
+					set_variable = {
+						name = ic_service_months_earned
+						value = consort_ic_service_months_value
+					}
+					remove_variable = ic_service_start_month
+				}
+			}
+			else = { # Lost IC via imprisonment, kidnapping, marriage, divorce, etc.: clear IC seniority
+				clear_ic_service_variables_effect = yes
+			}
+		}
+	}
 }
 
 # Task effects #
@@ -1541,6 +1640,8 @@ grand_consort_improve_relationship_effect = {
 	if = {
 		limit = { 
 			this != $TARGET$
+			is_alive = yes
+			$TARGET$ = { is_alive = yes }
 		}
 		#Nemesis -> Rival
 		if = {
@@ -1587,6 +1688,16 @@ grand_consort_improve_relationship_effect = {
 				has_relation_potential_rival = $TARGET$
 			}
 			remove_relation_potential_rival = $TARGET$
+			add_opinion = {
+				target = $TARGET$
+				modifier = friendliness_opinion
+				opinion = 15
+			}
+			reverse_add_opinion = {
+				target = $TARGET$
+				modifier = friendliness_opinion
+				opinion = 15
+			}
 		}
 		#Potential Friend -> Friend
 		else_if = {
@@ -1650,6 +1761,8 @@ grand_consort_worsen_relationship_effect = {
 	if = {
 		limit = { 
 			this != $TARGET$
+			is_alive = yes
+			$TARGET$ = { is_alive = yes }
 		}
 		#Best Friend -> Friend
 		if = {
@@ -1660,7 +1773,7 @@ grand_consort_worsen_relationship_effect = {
 			set_relation_friend = { 
 				target = $TARGET$
 				reason = $REASON$
-			} 
+			}
 			add_opinion = {
 				target = $TARGET$
 				modifier = unfriendly_opinion
@@ -1697,6 +1810,16 @@ grand_consort_worsen_relationship_effect = {
 				NOT = { has_relation_potential_rival = $TARGET$ }
 			}
 			remove_relation_potential_friend = $TARGET$
+			add_opinion = {
+				target = $TARGET$
+				modifier = unfriendly_opinion
+				opinion = -15
+			}
+			reverse_add_opinion = {
+				target = $TARGET$
+				modifier = unfriendly_opinion
+				opinion = -15
+			}
 		}
 		#Potential Rival -> Rival
 		else_if = {

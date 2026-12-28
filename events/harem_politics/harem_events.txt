@@ -2794,7 +2794,7 @@ harem_events.0010 = {
 	}
 	
 	trigger = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 	}
 	on_trigger_fail = {
 		on_trigger_fail_visit_harem_fallback_effect = yes
@@ -7174,22 +7174,12 @@ scripted_trigger is_valid_matriarch_relative_for_title_grant_trigger = {
 scripted_trigger is_valid_for_title_request_trigger = {
 	OR = {
 		any_held_title = {
-			tier = tier_barony
-			is_capital_barony = no
-			is_leased_out = no
-			NOR = { 
-				THIS = ROOT.capital_barony 
-				title_province = { 
-					OR = {
-						has_holding_type = city_holding 
-						has_holding_type = church_holding
-					}
-				}
-			}
+			hp_valid_grantable_barony_trigger = { LIEGE = root }
 		}
 		any_held_title = {
 			count >= 4
 			tier = tier_county
+			is_landless_type_title = no
 		}
 	}
 	scope:matriarch = {
@@ -8801,11 +8791,7 @@ harem_events.2104 = {
 					add = 20
 				}
 				modifier = {
-					house ?= {
-						any_house_member = {
-							this = scope:matriarch
-						}
-					}
+					house ?= scope:matriarch.house
 					add = 10
 				}
 				modifier = {
@@ -8840,12 +8826,7 @@ harem_events.2104 = {
 				}
 				modifier = {
 					any_child = {
-						house ?= {
-							any_house_member = {
-								this = scope:matriarch
-							}
-						}
-						count > 0
+						house ?= scope:matriarch.house
 					}
 					add = 10
 				}
@@ -9301,11 +9282,7 @@ harem_events.2105 = {
 					add = 20
 				}
 				modifier = {
-					house ?= {
-						any_house_member = {
-							this = scope:matriarch
-						}
-					}
+					house ?= scope:matriarch.house
 					add = 10
 				}
 				modifier = {
@@ -9746,11 +9723,7 @@ harem_events.2106 = {
 					add = 20
 				}
 				modifier = {
-					house ?= {
-						any_house_member = {
-							this = scope:matriarch
-						}
-					}
+					house ?= scope:matriarch.house
 					add = 10
 				}
 				modifier = {
@@ -10447,11 +10420,7 @@ harem_events.2107 = {
 					add = 20
 				}
 				modifier = {
-					house ?= {
-						any_house_member = {
-							this = scope:matriarch
-						}
-					}
+					house ?= scope:matriarch.house
 					add = 10
 				}
 				modifier = {

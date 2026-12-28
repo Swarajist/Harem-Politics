@@ -1,7 +1,7 @@
 ﻿calyver_create_candidate_effect = {
 	if = {
 		limit = {
-			scope:liege.religion != religion:islam_religion
+			scope:liege = { hp_uses_islamic_harem_trigger = no }
 		}
 		create_character = {
 			location = scope:liege.capital_province

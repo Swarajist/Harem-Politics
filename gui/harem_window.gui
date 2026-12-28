@@ -414,9 +414,40 @@ window = {
 								}
 							}
 
-							# The Nine Concubines: portraits, or empty seats
+							# The Nine Concubines: portraits, or empty seats. With one of them at the head of the harem, the others stand as a
+							# pyramid: two, then rows of three
 							dynamicgridbox = {
-								visible = "[GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet]"
+								visible = "[And( GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet, Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_nine_concubines_top_two_list') ) ) )]"
+								datamodel_wrap = 2
+								flipdirection = yes
+								datamodel = "[GetPlayer.MakeScope.GetList('harem_nine_concubines_top_two_list')]"
+
+								item = {
+									widget = {
+										size = { 104 124 }
+
+										harem_imperial_concubine_pedestal = {}
+									}
+								}
+							}
+
+							dynamicgridbox = {
+								visible = "[And( GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet, And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_nine_concubines_top_two_list') ) ), Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_nine_concubines_slots_list') ) ) ) )]"
+								datamodel_wrap = 3
+								flipdirection = yes
+								datamodel = "[GetPlayer.MakeScope.GetList('harem_nine_concubines_slots_list')]"
+
+								item = {
+									widget = {
+										size = { 104 124 }
+
+										harem_imperial_concubine_pedestal = {}
+									}
+								}
+							}
+
+							dynamicgridbox = {
+								visible = "[And( GetPlayer.MakeScope.Var('can_have_nine_concubines').IsSet, IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_nine_concubines_top_two_list') ) )]"
 								datamodel_wrap = 5
 								flipdirection = yes
 								datamodel = "[GetPlayer.MakeScope.GetList('harem_nine_concubines_slots_list')]"

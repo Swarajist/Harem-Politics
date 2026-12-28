@@ -157,7 +157,6 @@ is_active_harem_member_trigger = {
 	is_eligible_harem_member_trigger = {
 		LIEGE = $LIEGE$
 	}
-	is_imprisoned = no
 	trigger_if = { # Consorts are always part of the harem
 		limit = {
 			is_consort_of = $LIEGE$
@@ -173,13 +172,27 @@ is_active_harem_member_trigger = {
 		}
 		OR = {
 			is_grandparent_of = $LIEGE$
-			is_parent_of = $LIEGE$
+			AND = {
+				is_parent_of = $LIEGE$
+				$LIEGE$ = {
+					NOT = {
+						any_ancestor = {
+							is_grandparent_of = $LIEGE$
+							is_eligible_harem_member_trigger = {
+								LIEGE = $LIEGE$
+							}
+							NOT = { is_consort_of = $LIEGE$ }
+						}
+					}
+				}
+			}
 		}
 		$LIEGE$ = {
-			NOR = {
-				exists = primary_spouse
+			NOT = {
 				any_spouse = {
-					is_courtier_of = $LIEGE$
+					is_eligible_harem_member_trigger = {
+						LIEGE = $LIEGE$
+					}
 				}
 			}
 			employs_high_consort_court_position_trigger = no
@@ -202,20 +215,43 @@ is_active_harem_member_trigger = {
 				hp_has_seniority_based_harem_relatives_trigger = yes
 			}
 		}
-		trigger_if = { # Your elders will manage the harem only if it's small
+		OR = {
+			is_grandparent_of = $LIEGE$
+			AND = {
+				is_parent_of = $LIEGE$
+				$LIEGE$ = {
+					NOT = {
+						any_ancestor = {
+							is_grandparent_of = $LIEGE$
+							is_eligible_harem_member_trigger = {
+								LIEGE = $LIEGE$
+							}
+							NOT = { is_consort_of = $LIEGE$ }
+						}
+					}
+				}
+			}
+		}
+		trigger_if = { # Sovereign kings and above: elders only step in if no active spouse or Grand Consort exists
 			limit = {
-				NOR = {
-					is_parent_of = $LIEGE$
-					is_grandparent_of = $LIEGE$
+				$LIEGE$ = {
+					hp_is_sovereign_trigger = yes
+					highest_held_title_tier >= tier_kingdom
 				}
 			}
 			$LIEGE$ = {
-				hp_is_sovereign_trigger = yes
-				highest_held_title_tier >= tier_kingdom
+				NOT = {
+					any_spouse = {
+						is_eligible_harem_member_trigger = {
+							LIEGE = $LIEGE$
+						}
+					}
+				}
+				employs_high_consort_court_position_trigger = no
 			}
 		}
-		trigger_else = { # Else, it would be more filial to let a consort manage the harem
-			always = no
+		trigger_else = { # Regular households (non-sovereign or below kingdom): Grandmother/Mother are always active
+			always = yes
 		}
 	}
 	trigger_else = {
@@ -381,6 +417,7 @@ grand_consort_validity_trigger = {
 			limit = {
 				$EMPLOYER$ = {
 					religion = religion:islam_religion
+					can_have_four_consorts_trigger = no
 					primary_spouse ?= {
 						is_courtier_of = $EMPLOYER$
 						NOT = {
@@ -411,7 +448,10 @@ grand_consort_validity_trigger = {
 			# Cannot have another court position that's not IC
 			OR = {
 				NOT = { has_any_court_position = yes }
-				has_court_position = imperial_concubine_court_position
+				AND = {
+					has_court_position = imperial_concubine_court_position
+					NOT = { has_high_consort_position_trigger = yes }
+				}
 			}
 		}
 	}
@@ -439,7 +479,10 @@ high_consort_validity_trigger = {
 			# Cannot have another court position that's not IC
 			OR = {
 				NOT = { has_any_court_position = yes }
-				has_court_position = imperial_concubine_court_position
+				AND = {
+					has_court_position = imperial_concubine_court_position
+					NOT = { has_high_consort_position_trigger = yes }
+				}
 			}
 		}
 	}
@@ -894,11 +937,12 @@ hp_head_by_custom_trigger = {
 			}
 		}
 
-		# 3. Seniority System (Kings and above): Primary Spouse > Four Consorts / Grand Consort > Other Spouses
+		# 3. Seniority System (Kings and above): Primary Spouse > Grand Consort > High Consorts > Grandmother > Mother > Imperial Concubine > Other Spouses
 		trigger_else_if = {
 			limit = {
 				$LIEGE$ = {
 					hp_is_sovereign_trigger = yes
+					highest_held_title_tier >= tier_kingdom
 					hp_has_seniority_based_harem_relatives_trigger = yes
 				}
 			}
@@ -926,6 +970,34 @@ hp_head_by_custom_trigger = {
 				}
 				is_high_consort_trigger = { LIEGE = $LIEGE$ }
 			}
+			# Grandmother (only active if no active spouse or HC exists)
+			trigger_else_if = {
+				limit = {
+					$LIEGE$ = {
+						any_ancestor = {
+							is_grandparent_of = $LIEGE$
+							is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+							NOT = { is_consort_of = $LIEGE$ }
+						}
+					}
+				}
+				is_grandparent_of = $LIEGE$
+				NOT = { is_consort_of = $LIEGE$ }
+			}
+			# Mother (only active if no active spouse, HC, or Grandmother exists)
+			trigger_else_if = {
+				limit = {
+					$LIEGE$ = {
+						any_parent = {
+							is_parent_of = $LIEGE$
+							is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
+							NOT = { is_consort_of = $LIEGE$ }
+						}
+					}
+				}
+				is_parent_of = $LIEGE$
+				NOT = { is_consort_of = $LIEGE$ }
+			}
 			trigger_else_if = {
 				limit = {
 					$LIEGE$ = {
@@ -943,34 +1015,6 @@ hp_head_by_custom_trigger = {
 					}
 				}
 				is_spouse_of = $LIEGE$
-			}
-			# Grandmother (only active if only unranked concubines exist)
-			trigger_else_if = {
-				limit = {
-					$LIEGE$ = {
-						any_ancestor = {
-							is_grandparent_of = $LIEGE$
-							is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
-							NOT = { is_consort_of = $LIEGE$ }
-						}
-					}
-				}
-				is_grandparent_of = $LIEGE$
-				NOT = { is_consort_of = $LIEGE$ }
-			}
-			# Mother (only active if only unranked concubines exist)
-			trigger_else_if = {
-				limit = {
-					$LIEGE$ = {
-						any_parent = {
-							is_parent_of = $LIEGE$
-							is_active_harem_member_trigger = { LIEGE = $LIEGE$ }
-							NOT = { is_consort_of = $LIEGE$ }
-						}
-					}
-				}
-				is_parent_of = $LIEGE$
-				NOT = { is_consort_of = $LIEGE$ }
 			}
 			trigger_else = {
 				always = no
@@ -1498,6 +1542,8 @@ has_settled_harem_trigger = {
 			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_herder
 			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_mandala
+			government_has_flag = cannot_be_vassal_or_liege
 		}
 	}
 }
@@ -1517,6 +1563,11 @@ can_have_four_consorts_trigger = {
 can_have_imperial_concubines_trigger = {
 	can_have_four_consorts_trigger = yes
 	highest_held_title_tier > tier_empire
+}
+# True if the character follows Islamic harem customs (false if they adopted Chinese Cosmic Order)
+hp_uses_islamic_harem_trigger = {
+	religion = religion:islam_religion
+	NOT = { culture = { has_cultural_parameter = can_appoint_four_consorts } }
 }
 can_have_retired_imperial_consorts = {
 	can_have_imperial_consorts_trigger = yes

@@ -37,9 +37,7 @@ hp_set_consort_to_lowborn_effect = {
 				add = 50
 			}
 			modifier = {
-				scope:liege = {
-					religion = religion:islam_religion
-				}
+				scope:liege.religion = religion:islam_religion
 				add = 100
 			}
 			set_to_lowborn = yes
@@ -222,11 +220,16 @@ hp_sovereign_bride_genetics_effect = {
 		}
 	}
 }
+
 # Regular jarya have a lower chance of having good traits
 hp_regular_jarya_genetics_effect = {
 	# Lower chance genetic traits for regular Muslim concubines (dukes/below)
 	random = {
 		chance = 10  # Lower base chance
+		modifier = {
+			scope:liege = { has_variable = beauty_important }
+			add = 5
+		}
 		random_list = {
 			1 = { # Superior genetics
 				random_list = {
@@ -273,6 +276,7 @@ hp_regular_jarya_genetics_effect = {
 		}
 	}
 }
+
 # Chance of having better skills for sovereign lieges
 add_random_skill_to_sovereign_candidate_effect = {
 	if = { # Skills
@@ -280,6 +284,7 @@ add_random_skill_to_sovereign_candidate_effect = {
 			scope:liege = { has_variable = personality_skills_important }
 			min_personality_and_skills_trigger = no
 		}
+		save_temporary_scope_as = temp_bride
 		random_list = {
 			2 = { # Diplomacy
 				modifier = {
@@ -290,10 +295,11 @@ add_random_skill_to_sovereign_candidate_effect = {
 					name = skill_gain
 					value = {
 						value = average_skill_level
-						subtract = diplomacy
+						subtract = scope:temp_bride.diplomacy
 						add = {
 							integer_range = { min = 0 max = 7 }
 						}
+						min = 0
 					}
 				}
 				add_diplomacy_skill = scope:skill_gain
@@ -307,10 +313,11 @@ add_random_skill_to_sovereign_candidate_effect = {
 					name = skill_gain
 					value = {
 						value = average_skill_level
-						subtract = learning
+						subtract = scope:temp_bride.learning
 						add = {
 							integer_range = { min = 0 max = 7 }
 						}
+						min = 0
 					}
 				}
 				add_learning_skill = scope:skill_gain
@@ -323,34 +330,54 @@ add_random_skill_to_sovereign_candidate_effect = {
 					name = skill_gain
 					value = {
 						value = average_skill_level
-						subtract = prowess
+						subtract = scope:temp_bride.prowess
 						add = {
 							integer_range = { min = 0 max = 7 }
 						}
+						min = 0
 					}
 				}
 				add_prowess_skill = scope:skill_gain
 			}
 			14 = { # Nothing
+				modifier = {
+					scope:liege = { hp_is_sovereign_trigger = no }
+					add = 6
+				}
 			}
 		}
-		random = {
-			chance = 5
-			modifier = {
-				scope:liege = { has_variable = personality_skills_important }
-				add = 10
-			}
-			add_trait = lifestyle_poet
+	}
+	random = {
+		chance = 5
+		modifier = {
+			scope:liege = { has_variable = personality_skills_important }
+			add = 5
 		}
+		modifier = {
+			scope:liege = { hp_is_sovereign_trigger = yes }
+			add = 2
+		}
+		add_trait = lifestyle_poet
 	}
 }
 # Chance of having the poet trait
 add_random_skill_to_regular_candidate_effect = {
 	random = {
-		chance = 5
+		chance = 2
+		modifier = { # Tribal/Nomadic Kings+ (e.g., Khans) still appreciate poetic consorts
+			scope:liege = {
+				highest_held_title_tier >= tier_kingdom
+			}
+			add = 5
+		}
+		modifier = {
+			scope:liege = { has_variable = personality_skills_important }
+			add = 3
+		}
 		add_trait = lifestyle_poet
 	}
 }
+
 # After jarya creation. They keep the faith of the land they come from: no Muslim is made a concubine (they may convert once taken
 # in, recruit_concubines_events.txt)
 hp_after_jarya_creation_effect = {
@@ -359,23 +386,34 @@ hp_after_jarya_creation_effect = {
 		flag = abducted_non_believer
 		years = 5
 	}
-	# Liege is a sovereign
+	# Genetics: any king or above (including Tribal/Nomadic) gets better genetics & honors beauty_important
 	if = {
 		limit = {
 			scope:liege = {
-				can_have_imperial_consorts_trigger = yes
+				highest_held_title_tier >= tier_kingdom
 			}
 		}
-		# Better genetics
 		hp_sovereign_bride_genetics_effect = yes
+	}
+	else = {
+		hp_regular_jarya_genetics_effect = yes
+	}
+	# Skills & conversion: settled king or above gets palace-trained candidates
+	if = {
+		limit = {
+			scope:liege = {
+				has_settled_harem_trigger = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
 		add_random_skill_to_sovereign_candidate_effect = yes
 	}
 	else = {
-		# Regular chance of good genetics
-		hp_regular_jarya_genetics_effect = yes
+		# Regular chance of poet trait
 		add_random_skill_to_regular_candidate_effect = yes
 	}
 }
+
 # For easter egg consorts
 hp_after_special_consort_creation_effect = {
 	hp_set_consort_to_lowborn_effect = yes
@@ -401,27 +439,33 @@ hp_after_special_consort_creation_effect = {
 		set_character_rite = scope:liege.rite
 	}
 }
+
 # For the bride show decision
 bs_after_consort_creation_effect = {
 	hp_set_consort_to_lowborn_effect = yes
-	# Sovereigns should have better traits
+	# Genetics: any king or above (including Tribal/Nomadic) gets better genetics & honors beauty_important
 	if = {
 		limit = {
 			scope:liege = {
 				highest_held_title_tier >= tier_kingdom
-				OR = {
-					is_independent_ruler = yes
-					NOT = { government_has_mechanic = administrative }
-				}
 			}
 		}
-		# Better genetics
 		hp_sovereign_bride_genetics_effect = yes
+	}
+	else = {
+		hp_regular_jarya_genetics_effect = yes
+	}
+	# Skills: settled kings and above get palace-trained candidates
+	if = {
+		limit = {
+			scope:liege = {
+				has_settled_harem_trigger = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
 		add_random_skill_to_sovereign_candidate_effect = yes
 	}
 	else = {
-		# Regular chance of good traits
-		hp_regular_jarya_genetics_effect = yes
 		add_random_skill_to_regular_candidate_effect = yes
 	}
 }
@@ -435,30 +479,7 @@ hp_select_concubine_location_effect = {
 		scope:liege = {
 			if = {
 				limit = {
-					religion = religion:islam_religion
-				}
-				# 1) CHECK FOR NEIGHBORS FIRST, THEN ADD THEIR PROVINCES
-				if = {
-					limit = {
-						any_neighboring_and_across_water_top_liege_realm_owner = {
-							religion != religion:islam_religion
-							any_realm_province = {
-								religion != religion:islam_religion
-							}
-						}
-					}
-					every_neighboring_and_across_water_top_liege_realm_owner = {
-						limit = {
-							religion != religion:islam_religion
-						}
-						every_realm_province = {
-							limit = {
-								religion != religion:islam_religion
-								county.holder ?= { in_diplomatic_range = scope:liege }
-							}
-							add_to_temporary_list = concubine_location_list
-						}
-					}
+					hp_uses_islamic_harem_trigger = yes
 				}
 				# Most come from anywhere in diplomatic range, and all of them if there is no such land near
 				if = {
@@ -466,9 +487,14 @@ hp_select_concubine_location_effect = {
 					random = {
 						chance = 75
 						modifier = {
-							any_in_list = {
-								list = concubine_location_list
-								count = 0
+							NOT = {
+								any_neighboring_and_across_water_top_liege_realm_owner = {
+									religion != religion:islam_religion
+									any_realm_province = {
+										religion != religion:islam_religion
+										county.holder ?= { in_diplomatic_range = scope:liege }
+									}
+								}
 							}
 							add = 25
 						}
@@ -495,143 +521,142 @@ hp_select_concubine_location_effect = {
 						}
 					}
 				}
-				# 2) IF FEWER THAN 3, ADD OWN REALM
+				# 1) Try a neighboring non-Muslim top liege's non-Muslim province
 				if = {
 					limit = {
-						any_in_list = {
-							list = concubine_location_list
-							count = 0
-						}
-						any_realm_province = {
-							NOR = {
-								religion = religion:islam_religion
-								is_in_list = concubine_location_list
-							}
-						}
-					}
-					every_realm_province = {
-						limit = {
-							NOR = {
-								religion = religion:islam_religion
-								is_in_list = concubine_location_list
-							}
-						}
-						add_to_temporary_list = concubine_location_list
-					}
-				}
-				# 3) IF STILL FEWER THAN 3, ADD TOP LIEGE'S REALM
-				if = {
-					limit = {
-						any_in_list = {
-							list = concubine_location_list
-							count = 0
-						}
-						top_liege ?= {
-							this != scope:liege
+						NOT = { exists = scope:concubine_location }
+						any_neighboring_and_across_water_top_liege_realm_owner = {
+							religion != religion:islam_religion
 							any_realm_province = {
-								NOR = {
-									religion = religion:islam_religion
-									is_in_list = concubine_location_list
+								religion != religion:islam_religion
+								county.holder ?= { in_diplomatic_range = scope:liege }
+							}
+						}
+					}
+					random_neighboring_and_across_water_top_liege_realm_owner = {
+						limit = {
+							religion != religion:islam_religion
+							any_realm_province = {
+								religion != religion:islam_religion
+								county.holder ?= { in_diplomatic_range = scope:liege }
+							}
+						}
+						random_realm_province = {
+							limit = {
+								religion != religion:islam_religion
+								county.holder ?= { in_diplomatic_range = scope:liege }
+							}
+							weight = {
+								base = 10
+								modifier = {
+									add = hp_non_muslim_province_weight_value
 								}
 							}
+							save_scope_as = concubine_location
+						}
+					}
+				}
+				# 2) Fallback: own realm's non-Muslim province
+				if = {
+					limit = {
+						NOT = { exists = scope:concubine_location }
+					}
+					random_realm_province = {
+						limit = {
+							religion != religion:islam_religion
+						}
+						weight = {
+							base = 10
+							modifier = {
+								add = hp_non_muslim_province_weight_value
+							}
+						}
+						save_scope_as = concubine_location
+					}
+				}
+				# 3) Fallback: top liege's non-Muslim province
+				if = {
+					limit = {
+						NOT = { exists = scope:concubine_location }
+						top_liege ?= {
+							this != scope:liege
 						}
 					}
 					top_liege = {
-						every_realm_province = {
+						random_realm_province = {
 							limit = {
-								NOR = {
-									religion = religion:islam_religion
-									is_in_list = concubine_location_list
+								religion != religion:islam_religion
+							}
+							weight = {
+								base = 10
+								modifier = {
+									add = hp_non_muslim_province_weight_value
 								}
 							}
-							add_to_temporary_list = concubine_location_list
+							save_scope_as = concubine_location
 						}
 					}
 				}
+				# 4) No such land in range: from farther still, rather than from among Muslims
+				if = {
+					limit = {
+						NOT = { exists = scope:concubine_location }
+						any_independent_ruler = {
+							religion != religion:islam_religion
+							capital_province ?= { religion != religion:islam_religion }
+						}
+					}
+					random_independent_ruler = {
+						limit = {
+							religion != religion:islam_religion
+							capital_province ?= { religion != religion:islam_religion }
+						}
+						capital_province = { save_scope_as = concubine_location }
+					}
+				}
 			}
-			# PICK A LOCATION
+			# Fallbacks (non-Islamic harems, or if no non-Muslim province was found)
 			if = {
-				limit = { exists = scope:concubine_location }
-				# From afar: nothing more to pick
-			}
-			else_if = {
 				limit = {
-					any_in_list = {
-						list = concubine_location_list
-						count = 1
-					}
+					NOT = { exists = scope:concubine_location }
 				}
-				random_in_list = {
-					list = concubine_location_list
-					save_scope_as = concubine_location
-				}
-			}
-			else_if = {
-				limit = {
-					any_in_list = {
-						list = concubine_location_list
-						count > 1
-					}
-				}
-				# The likelier lands more often, not always the same one
-				random_in_list = {
-					list = concubine_location_list
-					weight = {
-						base = 1
-						modifier = { add = recruit_muslim_concubines_county_value }
-					}
-					save_scope_as = concubine_location
-				}
-			}
-			# No such land in range: from farther still, rather than from among Muslims
-			else_if = {
-				limit = {
-					religion = religion:islam_religion
-					any_independent_ruler = {
-						religion != religion:islam_religion
-						capital_province ?= { religion != religion:islam_religion }
-					}
-				}
-				random_independent_ruler = {
+				if = {
 					limit = {
-						religion != religion:islam_religion
-						capital_province ?= { religion != religion:islam_religion }
+						exists = capital_province
 					}
-					capital_province = { save_scope_as = concubine_location }
-				}
-			}
-			else_if = {
-				limit = {
-					exists = capital_province
-				}
-				capital_province = {
-					save_scope_as = concubine_location
-				}
-			}
-			else_if = {
-				limit = {
-					exists = location.province_owner
-				}
-				location.county.title_province = {
-					save_scope_as = concubine_location
-				}
-			}
-			else_if = {
-				limit = {
-					any_neighboring_province = {
-						exists = county
+					capital_province = {
+						save_scope_as = concubine_location
 					}
 				}
-				random_neighboring_province = {
+				else_if = {
 					limit = {
-						exists = county
+						exists = location.province_owner
 					}
-					save_scope_as = concubine_location
+					location.county.title_province = {
+						save_scope_as = concubine_location
+					}
 				}
-			}
-			else = { # Last resort
-				random_province = {
-					save_scope_as = concubine_location
+				else_if = {
+					limit = {
+						location ?= {
+							any_neighboring_province = {
+								exists = county
+							}
+						}
+					}
+					location = {
+						random_neighboring_province = {
+							limit = {
+								exists = county
+							}
+							save_scope_as = concubine_location
+						}
+					}
+				}
+				else = { # Last resort
+					random_province = {
+						save_scope_as = concubine_location
+					}
 				}
 			}
 		}
@@ -656,27 +681,25 @@ had_sex_with_consort_effect = {
 		PREGNANCY_CHANCE = pregnancy_chance
 	}
 	random_list = {
-		10 = { # A very good night
+		0 = { # A very good night
 			opinion_modifier = {
 				who = scope:recipient
 				opinion_target = scope:actor
-				multiplier = 0.5
+				multiplier = 1
 			}
 			compatibility_modifier = {
 				who = scope:recipient
 				compatibility_target = scope:actor
-				min = -25
-				max = 25
-				multiplier = 0.5
+				multiplier = 1
 			}
 			opinion_modifier = {
 				who = scope:actor
 				opinion_target = scope:recipient
-				multiplier = 0.5
+				multiplier = 1
 			}
 			modifier = {
 				has_relation_soulmate = scope:recipient
-				add = 80
+				add = 15 # Stacks with lover (+65 = +80 total)
 			}
 			modifier = {
 				has_relation_lover = scope:recipient
@@ -684,11 +707,19 @@ had_sex_with_consort_effect = {
 			}
 			modifier = {
 				has_relation_best_friend = scope:recipient
-				add = 15
+				add = 15 # Stacks with friend (+50 = +65 total)
 			}
 			modifier = {
 				has_relation_friend = scope:recipient
-				add = 10
+				add = 50
+			}
+			modifier = {
+				has_relation_potential_lover = scope:recipient
+				add = 25
+			}
+			modifier = {
+				has_relation_potential_friend = scope:recipient
+				add = 12
 			}
 			modifier = {
 				has_trait = lustful
@@ -710,15 +741,20 @@ had_sex_with_consort_effect = {
 				}
 				add = 10
 			}
+			modifier = {
+				NOT = {
+					is_attracted_to_gender_of = scope:recipient
+				}
+				factor = 0.25
+			}
 			set_local_variable = {
 				name = fantastic_night_variable
 				value = yes
 			}
 			if = {
 				limit = { 
-					NOR = { 
+					NOT = { 
 						has_relation_lover = scope:recipient
-						has_relation_soulmate = scope:recipient
 					}
 				}
 				progress_towards_lover_effect = {
@@ -758,7 +794,7 @@ had_sex_with_consort_effect = {
 					}
 				}
 				stress_impact = {
-					base = minor_stress_impact_loss
+					base = medium_stress_impact_loss
 				}
 			}
 			scope:recipient = {
@@ -774,8 +810,6 @@ had_sex_with_consort_effect = {
 			compatibility_modifier = {
 				who = scope:recipient
 				compatibility_target = scope:actor
-				min = -25
-				max = 25
 				multiplier = 0.5
 			}
 			opinion_modifier = {
@@ -785,7 +819,7 @@ had_sex_with_consort_effect = {
 			}
 			modifier = {
 				has_relation_soulmate = scope:recipient
-				add = 25
+				add = 10 # Stacks with lover (+15 = +25 total)
 			}
 			modifier = {
 				has_relation_lover = scope:recipient
@@ -793,11 +827,19 @@ had_sex_with_consort_effect = {
 			}
 			modifier = {
 				has_relation_best_friend = scope:recipient
-				add = 15
+				add = 5 # Stacks with friend (+10 = +15 total)
 			}
 			modifier = {
 				has_relation_friend = scope:recipient
 				add = 10
+			}
+			modifier = {
+				has_relation_potential_lover = scope:recipient
+				add = 5
+			}
+			modifier = {
+				has_relation_potential_friend = scope:recipient
+				add = 5
 			}
 			modifier = {
 				has_trait = lustful
@@ -819,16 +861,21 @@ had_sex_with_consort_effect = {
 				}
 				add = 10
 			}
+			modifier = {
+				NOT = {
+					is_attracted_to_gender_of = scope:recipient
+				}
+				factor = 0.5
+			}
 			set_local_variable = {
 				name = good_night_variable
 				value = yes
 			}
 			if = {
 				limit = { 
-					NOR = { 
+					NOR = {
 						has_relation_potential_lover = scope:recipient
 						has_relation_lover = scope:recipient
-						has_relation_soulmate = scope:recipient
 					}
 				}
 				progress_towards_lover_effect = {
@@ -885,30 +932,11 @@ had_sex_with_consort_effect = {
 				}
 				add = 40
 			}
-			opinion_modifier = {
-				who = scope:recipient
-				opinion_target = scope:actor
-				multiplier = 0.5
-			}
-			compatibility_modifier = {
-				who = scope:recipient
-				compatibility_target = scope:actor
-				min = -25
-				max = 25
-				multiplier = 0.5
-			}
-			opinion_modifier = {
-				who = scope:actor
-				opinion_target = scope:recipient
-				multiplier = 0.5
-			}
 			modifier = {
-				has_relation_lover = scope:recipient
-				add = 65
-			}
-			modifier = {
-				has_relation_friend = scope:recipient
-				add = 10
+				NOT = {
+					is_attracted_to_gender_of = scope:recipient
+				}
+				factor = 0.75
 			}
 			set_local_variable = {
 				name = regular_night_variable
@@ -963,39 +991,37 @@ had_sex_with_consort_effect = {
 			opinion_modifier = {
 				who = scope:recipient
 				opinion_target = scope:actor
-				multiplier = -0.2
+				multiplier = -0.5
 			}
 			compatibility_modifier = {
 				who = scope:recipient
 				compatibility_target = scope:actor
-				min = -25
-				max = 25
 				multiplier = -0.5
 			}
 			opinion_modifier = {
 				who = scope:actor
 				opinion_target = scope:recipient
-				multiplier = -0.2
+				multiplier = -0.5
 			}
 			modifier = {
 				scope:recipient = { has_relation_grudge = scope:actor }
-				add = 15
+				add = 12
 			}
 			modifier = {
 				has_relation_grudge = scope:recipient
-				add = 20
+				add = 12
 			}
 			modifier = {
 				has_relation_potential_rival = scope:recipient
-				add = 45
+				add = 12
 			}
 			modifier = {
 				has_relation_rival = scope:recipient
-				add = 65
+				add = 50
 			}
 			modifier = {
 				has_relation_nemesis = scope:recipient
-				add = 85
+				add = 15 # Stacks with rival (+50 = +65 total)
 			}
 			modifier = {
 				has_trait = chaste
@@ -1021,7 +1047,7 @@ had_sex_with_consort_effect = {
 				NOT = {
 					is_attracted_to_gender_of = scope:recipient
 				}
-				add = 30
+				factor = 1.5
 			}
 			set_local_variable = {
 				name = boring_night_variable
@@ -1036,34 +1062,13 @@ hp_select_random_title_effect = {
 	if = { # Find a valid barony to give away
 		limit = {
 			any_held_title = {
-				title_tier = barony
-				is_capital_barony = no
-				is_leased_out = no
-				this != root.capital_barony
-				NOR = {
-					title_province = { 
-						OR = {
-							has_holding_type = city_holding 
-							has_holding_type = church_holding
-						}
-					}
-				}
+				hp_valid_grantable_barony_trigger = { LIEGE = root }
 			}
 		}
 		ordered_held_title = {
 			title_tier = barony
 			limit = {
-				is_capital_barony = no
-				is_leased_out = no
-				this != root.capital_barony
-				NOR = {
-					title_province = { 
-						OR = {
-							has_holding_type = city_holding 
-							has_holding_type = church_holding
-						}
-					}
-				}
+				hp_valid_grantable_barony_trigger = { LIEGE = root }
 			}
 			order_by = {
 				value = 0
@@ -1087,6 +1092,7 @@ hp_select_random_title_effect = {
 		}
 	}
 }
+
 hp_grant_worst_title_effect = {
 	send_interface_toast = {
 		type = event_generic_neutral
@@ -1156,6 +1162,13 @@ hp_grant_worst_title_effect = {
 					type = indebted_hook
 				}
 			}
+			scope:consort_relative = {
+				add_character_flag = {
+					flag = joining_faction_block
+					years = 20
+				}
+			}
+			custom_tooltip = joining_faction_block_tt
 		}
 	}
 }
