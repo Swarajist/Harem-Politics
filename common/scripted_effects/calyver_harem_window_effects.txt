@@ -768,7 +768,7 @@ calyver_setup_nine_concubines_slot_effect = {
 		}
 	}
 }
-# Checked til here. Continue below
+
 visit_harem_effect = {
 	if = {
 		limit = {
@@ -782,6 +782,7 @@ visit_harem_effect = {
 	}
 	trigger_event = harem_events.1111
 }
+
 add_visited_harem_variable_effect = {
 	if = {
 		limit = {
@@ -795,6 +796,7 @@ add_visited_harem_variable_effect = {
 		}
 	}
 }
+
 harem_random_event_effect = {
 	if = {
 		limit = {
@@ -835,19 +837,20 @@ harem_random_event_effect = {
 						harem_politics_0016_trigger = yes
 					}
 					modifier = {
-						any_consort = {
+						any_concubine = {
 							is_courtier_of = root
 							has_character_flag = flag_new_consort
-							count >= 3
+							count >= 5
 						}
 						add = 10
 					}
 					modifier = {
-						any_consort = {
+						any_concubine = {
 							is_courtier_of = root
-							count >= 5
+							has_character_flag = flag_new_consort
+							count >= 8
 						}
-						add = 5
+						add = 6
 					}
 					add_visited_harem_variable_effect = yes
 					trigger_event = {
@@ -862,7 +865,7 @@ harem_random_event_effect = {
 					modifier = {
 						any_consort = {
 							is_courtier_of = root
-							count >= 4
+							count >= 6
 						}
 						add = 10
 					}
@@ -900,16 +903,17 @@ harem_random_event_effect = {
 						any_consort = {
 							is_courtier_of = root
 							has_character_flag = flag_new_consort
-							count >= 3
+							count >= 5
 						}
 						add = 10
 					}
 					modifier = {
 						any_consort = {
 							is_courtier_of = root
-							count >= 5
+							has_character_flag = flag_new_consort
+							count >= 8
 						}
-						add = 10
+						add = 6
 					}
 					add_visited_harem_variable_effect = yes
 					trigger_event = {
@@ -917,10 +921,9 @@ harem_random_event_effect = {
 						days = { 5 14 }
 					}
 				}
-				0 = { # You find Imperial Concubine Ying playing in the garden
-					modifier = {
+				25 = { # You find Imperial Concubine Ying playing in the garden
+					trigger = {
 						is_valid_for_concubine_ying_harem_event_trigger = yes
-						add = 25
 					}
 					add_visited_harem_variable_effect = yes
 					trigger_event = {
@@ -930,7 +933,7 @@ harem_random_event_effect = {
 				}
 				1 = { #Generic event
 					trigger = {
-						is_landed_or_landless_administrative = yes
+						is_landed_or_landless_administrative_or_theocratic = yes
 					}
 					modifier = {
 						OR = {	
@@ -940,6 +943,12 @@ harem_random_event_effect = {
 							has_trait = inbred 
 						}
 						add = 20
+					}
+					modifier = {
+						any_consort = {
+							count <= 2
+						}
+						add = 50
 					}
 					modifier = {
 						any_consort = {
@@ -967,6 +976,7 @@ harem_random_event_effect = {
 						days = { 5 14 }
 					}
 				}
+				# Checked til here. Continue below
 				100 = { # The Empress Dowager scolds you for not visiting her
 					trigger = {
 						is_valid_for_visit_matriarch_decision_trigger = yes

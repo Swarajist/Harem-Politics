@@ -1114,7 +1114,7 @@ harem_politics_grand_consort_task_valid_basic_ruler_trigger = {
 harem_politics_valid_event_county_trigger = {
 	trigger_if = {
 		limit = {
-			religion = religion:islam_religion
+			hp_uses_islamic_harem_trigger = yes
 		}
 		OR = {
 			any_neighboring_and_across_water_top_liege_realm_owner = {
@@ -1141,9 +1141,7 @@ harem_politics_valid_event_county_trigger = {
 		}
 	}	
 	trigger_else = {
-		NOT = {
-			religion = religion:islam_religion
-		}
+		hp_uses_islamic_harem_trigger = no
 	}
 }
 
@@ -1237,7 +1235,7 @@ harem_events_choose_consort_trigger = {
 		valid_harem_consort_trigger = yes
 		count >= 3
 	}
-	is_landed_or_landless_administrative = yes
+	is_landed_or_landless_administrative_or_theocratic = yes
 	NOT = { has_character_flag = harem_event_0001_flag }
 }
 
@@ -1256,8 +1254,7 @@ harem_politics_valid_harem_head_trigger = {
 	}
 	
 	NOR = {
-		has_trait = ill
-		has_trait = wounded
+		has_trait_with_flag = illness
 	}
 
 	OR = {
@@ -1291,45 +1288,10 @@ harem_politics_valid_performer_trigger = {
 			this = root.primary_spouse
 		}
 		
-		has_trait = lunatic_1
-		has_trait = lunatic_genetic
-		has_trait = possessed_1
-		has_trait = possessed_genetic
-
-		has_trait = clubfooted
-		has_trait = hunchbacked
-		has_trait = wheezing
-		has_trait = spindly
-		has_trait = one_eyed
-		has_trait = one_legged
-		has_trait = disfigured
-
-		has_trait = wounded
-
-		has_trait = infirm
-		has_trait = incapable
-
-		has_trait = maimed
-		has_trait = blind
-		has_trait = ill
-		has_trait = bubonic_plague
-		has_trait = cancer
-		has_trait = consumption
-		has_trait = great_pox
-		has_trait = gout_ridden
-		has_trait = leper
-		has_trait = lovers_pox
-		has_trait = pneumonic
-		has_trait = smallpox
-		has_trait = typhus
-		has_trait = physique_bad_3
-		
-		has_trait = dysentery
-		has_trait = ergotism
-		has_trait = measles
+		has_trait_with_flag = illness
 
 		has_trait = pregnant
-
+		has_high_rank_consort_position_trigger = yes
 	}
 	OR = {
 		AND = {
@@ -1352,10 +1314,8 @@ harem_politics_0016_trigger = {
 		save_temporary_scope_as = temporary_harem_head
 	}
 	any_concubine = {
+		this != scope:temporary_harem_head
 		harem_politics_valid_performer_trigger = yes
-		NOT = {
-			this = scope:temporary_harem_head
-		}
 		count >= 3
 	}
 	NOR = {
@@ -1366,7 +1326,7 @@ harem_politics_0016_trigger = {
 	}
 	is_physically_able_adult = yes
 	is_at_war = no
-	is_landed_or_landless_administrative = yes
+	is_landed_or_landless_administrative_or_theocratic = yes
 }
 
 # You find two consorts on a walk
@@ -1381,16 +1341,7 @@ harem_politics_walking_consort_trigger = {
 
 	NOR = {
 		
-		has_trait = lunatic_1
-		has_trait = lunatic_genetic
-		has_trait = possessed_1
-		has_trait = possessed_genetic
-
-		has_trait = shy
-
-		has_trait = pregnant		
-		has_trait = wounded
-		has_trait = ill
+		has_trait_with_flag = illness
 		
 		has_relation_nemesis = root
 		has_relation_rival = root
@@ -1430,14 +1381,14 @@ harem_politics_0020_trigger = {
 	}
 	is_physically_able_adult = yes
 	is_at_war = no
-	is_landed_or_landless_administrative = yes
+	is_landed_or_landless_administrative_or_theocratic = yes
 }
 
 ## Meeting Consort Ling through Consort Chun ##
 chun_fei_trigger = {
 	OR = {
-		is_married = yes
-		is_high_consort_trigger = {
+		is_spouse_of = root
+		is_ranked_consort_trigger = {
 			LIEGE = root
 		}
 	}
@@ -1447,6 +1398,12 @@ chun_fei_trigger = {
 		is_courtier_of = root
 		is_child_of = root
 		age >= 9
+		is_hostage = no
+		NOR = {
+			has_any_illness = yes
+			has_trait = wounded
+
+		}
 		OR = {
 			AND = {
 				is_travelling = yes
@@ -1461,8 +1418,6 @@ chun_fei_trigger = {
 				}
 			}
 		}
-		is_hostage = no
-		count >= 1
 	}
 	is_demoted_consort_trigger = no
 	is_courtier_of = root
@@ -1531,8 +1486,8 @@ harem_politics_0009_trigger = {
 ## Meeting Consort Ling through Consort Jia ##
 jia_fei_trigger = {
 	OR = {
-		is_married = yes
-		is_high_consort_trigger = {
+		is_spouse_of = root
+		is_ranked_consort_trigger = {
 			LIEGE = root
 		}
 	}
@@ -1542,7 +1497,7 @@ jia_fei_trigger = {
 	is_physically_able_ai_adult = yes
 	harem_politics_forgotten_consort_trigger = no
 	NOR = {
-		has_trait = ill
+		has_any_illness = yes
 		has_trait = wounded
 		has_trait = temperate
 		has_trait = calm
@@ -1626,12 +1581,9 @@ harem_politics_yu_daying_trigger = {
 			exists = root.primary_spouse
 			this = root.primary_spouse
 		}
-		has_high_consort_position_trigger = yes
+		has_high_rank_consort_position_trigger = yes
 		
-		has_trait = lunatic_1
-		has_trait = lunatic_genetic
-		has_trait = possessed_1
-		has_trait = possessed_genetic
+		has_any_illness = yes
 		
 		has_trait = beauty_bad
 		
@@ -1643,7 +1595,6 @@ harem_politics_yu_daying_trigger = {
 
 		has_trait = pregnant		
 		has_trait = wounded
-		has_trait = ill
 		
 		has_relation_nemesis = root
 		has_relation_rival = root
@@ -1705,7 +1656,7 @@ harem_politics_wan_changzai_trigger = {
 			exists = root.primary_spouse
 			this = root.primary_spouse
 		}
-		has_high_consort_position_trigger = yes
+		has_high_rank_consort_position_trigger = yes
 
 		this = $YU_DAYING$
 		
@@ -1717,16 +1668,12 @@ harem_politics_wan_changzai_trigger = {
 		has_relation_lover = $YU_DAYING$
 		has_relation_potential_lover = $YU_DAYING$
 		
-		has_trait = lunatic_1
-		has_trait = lunatic_genetic
-		has_trait = possessed_1
-		has_trait = possessed_genetic
+		has_any_illness = yes
 		
 		has_trait = beauty_bad
 
 		has_trait = pregnant		
 		has_trait = wounded
-		has_trait = ill
 
 		has_relation_best_friend = root
 		has_relation_friend = root
@@ -1800,7 +1747,7 @@ harem_politics_0019_trigger = {
 	}
 	is_physically_able_adult = yes
 	is_at_war = no
-	is_landed_or_landless_administrative = yes
+	is_landed_or_landless_administrative_or_theocratic = yes
 }
 valid_consort_trigger = {
 	is_courtier_of = root
@@ -1963,6 +1910,7 @@ harem_politics_harem_politics_0027_trigger = {
 }
 ## You find Imperial Concubine Ying playing in the garden ##
 consort_events_ying_pin_trigger = {
+	is_courtier_of = root
 	is_physically_able_ai_adult = yes
 	is_healthy = yes
 
@@ -1985,10 +1933,9 @@ consort_events_ying_pin_trigger = {
 
 	opinion = {
 		target = root
-		value >= -15
+		value >= -10
 	}
-	
-	is_courtier_of = root
+
 	OR = {
 		AND = {
 			is_travelling = yes
@@ -2008,18 +1955,18 @@ is_valid_for_concubine_ying_harem_event_trigger = {
 	any_consort = {
 		consort_events_ying_pin_trigger = yes
 	}
-	
+
 	any_consort = {
 		is_courtier_of = root
 		count >= 3
 	}
-	
+
 	NOT = {	
 		has_character_modifier = mourner_modifier
 	}
 	is_physically_able_adult = yes
 	is_at_war = no
-	is_landed_or_landless_administrative = yes
+	is_landed_or_landless_administrative_or_theocratic = yes
 }
 
 ## Consort Hua scolds Lingron ##
@@ -2059,7 +2006,7 @@ consort_events_lingron_trigger = {
 	}
 }
 harem_events_hua_fei_lingron_trigger = {
-	is_landed_or_landless_administrative = yes
+	is_landed_or_landless_administrative_or_theocratic = yes
 	is_physically_able_adult = yes
 	is_healthy = yes
 	any_consort = {
