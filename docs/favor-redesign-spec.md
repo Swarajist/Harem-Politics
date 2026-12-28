@@ -1193,7 +1193,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | Tight Purse: the Keeper skims all of it, and makes a little gold of it; the ruler saves none | 0.25 a month | 0.5 a month |
   | Everyone in the harem, strongest supporters too, thinks less of the officer | 1 a month, to -20 | 2 a month, to -40 |
 
-  Small marks on the bar show 75 (white) and 90 (red) on either side. The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
+  Marks on the bar, like the one in its middle, show 75 and 90 on either side. The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
   Favor and a favored mother's claim for her children are left alone.
 - **Attitude** between the two, more quarrels, and corruption are still to come.
 - **Debug** (`hp_debug_authority_interaction`, on yourself): moves 10 or 30 between the two until reset (`hp_auth_debug`), or starts a quarrel.
@@ -1233,8 +1233,8 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Tooltips:** short tables, a name and a number. The bar: "Effects from Power Balance", only effects, a bullet each, no holders and no headings (the user, 2026-12-28). The Head's and the Keeper's names (blue,
   underlined): the base, backing, aptitude, household spending, support and recent quarrels, which add up to what they hold, and the portraits of their six
   biggest backers with what each gives. "X more" and "X undecided" list the others. A name shows the character; the number shows what the Head and the Keeper each come to with them, row by row, and the opinion there what makes it (for the undecided too, whose number is what they would give). The officer's title shows their court position. The duties are registered with the real office as well as the hidden one, so that vanilla's tooltip lists every task wherever it is shown; the window's panels pick theirs by place in that list. Names of those whose portraits can be seen are plain. The decay of quarrels is in weak text after the row's name. The numbers are for building it; later more abstract.
-- **As before:** 50 can't be married off, 65 (75 until 2026-12-24) takes a child heir's regency; the bar's tooltip says who it would be, or that normal regent succession is followed.
-- **Dismissing a Keeper** costs the usual price (200 prestige) once for every 20 authority they hold, from 1 to 5 times. No lock at 75 any more.
+- **As before:** 75 can't be married off (50 until 2026-12-28), 65 (75 until 2026-12-24) takes a child heir's regency; the bar's tooltip says who it would be, or that normal regent succession is followed.
+- **Dismissing a Keeper** costs the usual price (200 prestige) once up to 55 authority, twice from 70, three times from 85, four at 100 (the user, 2026-12-28). No lock at 75 any more.
 - **Bar:** gold for the Head, slate blue for the Keeper, flowing without a line into a lighter shade for what the votes give each, and plum between them what the undecided hold. No text on it.
 - **The quarrels' texts** are plain and short: what happened, what each says, who was caught in it. Changes of authority carry its icon.
 - **Next:** events with a third person; who leads shapes the harem. No new interaction for this.

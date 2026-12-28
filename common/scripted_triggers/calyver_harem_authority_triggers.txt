@@ -137,7 +137,7 @@ calyver_harem_authority_promised_trigger = {
 	}
 }
 
-# Root = a character. The Head of the Harem or the Harem Keeper of a player's harem, holding 50 authority or more: the
+# Root = a character. The Head of the Harem or the Harem Keeper of a player's harem, holding 75 authority or more: the
 # harem does not let her go, to anyone's marriage or harem but the ruler's own ($CHARACTER$ = the other party)
 calyver_harem_authority_bound_trigger = {
 	save_temporary_scope_as = hp_auth_bound_check
@@ -147,11 +147,11 @@ calyver_harem_authority_bound_trigger = {
 		OR = {
 			AND = {
 				var:hp_auth_head_char ?= scope:hp_auth_bound_check
-				hp_auth_head_effective >= hp_auth_bound_floor
+				hp_auth_head_rounded >= hp_auth_bound_floor
 			}
 			AND = {
 				var:hp_auth_keeper_char ?= scope:hp_auth_bound_check
-				hp_auth_keeper_effective >= hp_auth_bound_floor
+				hp_auth_keeper_rounded >= hp_auth_bound_floor
 			}
 		}
 	}

@@ -324,7 +324,7 @@ hp_harem_keeper_revoke_cost_value = {
 		}
 		value = minor_court_position_prestige_revoke_cost
 	}
-	# The more of the harem a Keeper holds, the dearer: up to five times as much
+	# The more of the harem a Keeper holds, the dearer: up to four times as much
 	if = {
 		limit = {
 			exists = this

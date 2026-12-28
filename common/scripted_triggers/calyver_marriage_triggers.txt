@@ -352,7 +352,7 @@ could_marry_character_trigger = {
 	# Harem Politics: Dharmashastra keeps one born to a house from marrying a lowborn, either way round
 	calyver_dharmashastra_marriage_allowed_trigger = { CHARACTER = $CHARACTER$ }
 	$CHARACTER$ = { calyver_dharmashastra_marriage_allowed_trigger = { CHARACTER = scope:can_marry_check } }
-	# Harem Politics: the Head of the Harem or the Harem Keeper holding 50 authority is not given away, either way round
+	# Harem Politics: the Head of the Harem or the Harem Keeper holding 75 authority is not given away, either way round
 	calyver_harem_authority_lets_go_trigger = { CHARACTER = $CHARACTER$ }
 	$CHARACTER$ = { calyver_harem_authority_lets_go_trigger = { CHARACTER = scope:can_marry_check } }
 }

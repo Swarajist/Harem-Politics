@@ -265,15 +265,7 @@ window = {
 							alwaystransparent = yes
 						}
 
-						icon = {
-							size = { 100% 100% }
-							texture = "gfx/interface/progressbars/progress_overlay.dds"
-							spriteType = Corneredstretched
-							spriteborder = { 2 2 }
-							alwaystransparent = yes
-						}
-
-						# Where too much authority begins (white, 75) and gets worse (red, 90): the Head's from the left, the Keeper's from the right
+						# The same where too much authority begins (75) and gets worse (90): the Head's from the left, the Keeper's from the right
 						widget = {
 							size = { 100% 100% }
 
@@ -284,10 +276,9 @@ window = {
 								using = tooltip_ne
 
 								icon = {
-									parentanchor = left|bottom
-									size = { 2 50% }
+									size = { 2 100% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 1 1 1 0.8 }
+									color = { 1 1 1 0.35 }
 									alwaystransparent = yes
 								}
 							}
@@ -298,10 +289,9 @@ window = {
 								using = tooltip_ne
 
 								icon = {
-									parentanchor = left|bottom
-									size = { 2 50% }
+									size = { 2 100% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 0.95 0.25 0.2 1 }
+									color = { 1 1 1 0.35 }
 									alwaystransparent = yes
 								}
 							}
@@ -312,10 +302,9 @@ window = {
 								using = tooltip_ne
 
 								icon = {
-									parentanchor = left|bottom
-									size = { 2 50% }
+									size = { 2 100% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 1 1 1 0.8 }
+									color = { 1 1 1 0.35 }
 									alwaystransparent = yes
 								}
 							}
@@ -326,13 +315,20 @@ window = {
 								using = tooltip_ne
 
 								icon = {
-									parentanchor = left|bottom
-									size = { 2 50% }
+									size = { 2 100% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 0.95 0.25 0.2 1 }
+									color = { 1 1 1 0.35 }
 									alwaystransparent = yes
 								}
 							}
+						}
+
+						icon = {
+							size = { 100% 100% }
+							texture = "gfx/interface/progressbars/progress_overlay.dds"
+							spriteType = Corneredstretched
+							spriteborder = { 2 2 }
+							alwaystransparent = yes
 						}
 					}
 
@@ -3221,13 +3217,13 @@ types harem_types {
 				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_dismissal_factor'), '(CFixedPoint)1' ) )]"
 				text = "HP_AUTH_BAR_DISMISS"
 			}
-			# From 50 (hp_auth_bound_floor)
+			# From 75 (hp_auth_bound_floor)
 			hp_harem_authority_effect = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_head_effective'), '(CFixedPoint)50' ) ) )]"
+				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_head_rounded'), '(CFixedPoint)75' ) ) )]"
 				text = "HP_AUTH_BAR_BOUND_HEAD"
 			}
 			hp_harem_authority_effect = {
-				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_effective'), '(CFixedPoint)50' ) ) )]"
+				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_rounded'), '(CFixedPoint)75' ) ) )]"
 				text = "HP_AUTH_BAR_BOUND_KEEPER"
 			}
 			# From 75 authority, and more from 90 (hp_auth_abuse)
@@ -3248,6 +3244,7 @@ types harem_types {
 						}
 						blockoverride "names_size" { size = { 210 24 } }
 						blockoverride "names_buttons" {}
+						blockoverride "names_note" {}
 					}
 				}
 			}
@@ -3389,11 +3386,9 @@ types harem_types {
 				blockoverride "row_value" { text = "HP_AUTH_ROW_DEBUG_HEAD" }
 			}
 			divider_light = {
-				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 				layoutpolicy_horizontal = expanding
 			}
 			hp_harem_authority_row = {
-				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKERS_HEAD" }
 				blockoverride "row_value"
 				{
@@ -3424,6 +3419,7 @@ types harem_types {
 						}
 						blockoverride "names_size" { size = { 210 24 } }
 						blockoverride "names_buttons" {}
+						blockoverride "names_note" {}
 					}
 				}
 			}
@@ -3529,11 +3525,9 @@ types harem_types {
 				blockoverride "row_value" { text = "HP_AUTH_ROW_DEBUG_KEEPER" }
 			}
 			divider_light = {
-				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
 				layoutpolicy_horizontal = expanding
 			}
 			hp_harem_authority_row = {
-				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
 				blockoverride "row_name" { text = "HP_AUTH_ROW_BACKERS_KEEPER" }
 				blockoverride "row_value"
 				{
@@ -3565,6 +3559,7 @@ types harem_types {
 						}
 						blockoverride "names_size" { size = { 210 24 } }
 						blockoverride "names_buttons" {}
+						blockoverride "names_note" {}
 					}
 				}
 			}
@@ -3754,6 +3749,18 @@ types harem_types {
 				layoutpolicy_horizontal = expanding
 				align = left|nobaseline
 				block "names_title" { text = "HP_AUTH_UNDECIDED_TITLE" }
+			}
+			# Why no one can be won over
+			block "names_note"
+			{
+				text_multi = {
+					visible = "[Not( And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet ) )]"
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					max_width = 460
+					align = left|nobaseline
+					text = "HP_AUTH_SEAT_EMPTY_NOTE"
+				}
 			}
 			divider_light = {
 				layoutpolicy_horizontal = expanding
