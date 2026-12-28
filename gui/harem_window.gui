@@ -265,7 +265,7 @@ window = {
 							alwaystransparent = yes
 						}
 
-						# The same where too much authority begins (75) and gets worse (90): the Head's from the left, the Keeper's from the right
+						# Shorter and red where too much authority begins (75) and gets worse (90): the Head's from the left, the Keeper's from the right
 						widget = {
 							size = { 100% 100% }
 
@@ -276,9 +276,10 @@ window = {
 								using = tooltip_ne
 
 								icon = {
-									size = { 2 100% }
+									parentanchor = left|vcenter
+									size = { 2 60% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 1 1 1 0.35 }
+									color = { 0.9 0.2 0.15 0.8 }
 									alwaystransparent = yes
 								}
 							}
@@ -289,9 +290,10 @@ window = {
 								using = tooltip_ne
 
 								icon = {
-									size = { 2 100% }
+									parentanchor = left|vcenter
+									size = { 2 60% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 1 1 1 0.35 }
+									color = { 0.9 0.2 0.15 0.8 }
 									alwaystransparent = yes
 								}
 							}
@@ -302,9 +304,10 @@ window = {
 								using = tooltip_ne
 
 								icon = {
-									size = { 2 100% }
+									parentanchor = left|vcenter
+									size = { 2 60% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 1 1 1 0.35 }
+									color = { 0.9 0.2 0.15 0.8 }
 									alwaystransparent = yes
 								}
 							}
@@ -315,9 +318,10 @@ window = {
 								using = tooltip_ne
 
 								icon = {
-									size = { 2 100% }
+									parentanchor = left|vcenter
+									size = { 2 60% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 1 1 1 0.35 }
+									color = { 0.9 0.2 0.15 0.8 }
 									alwaystransparent = yes
 								}
 							}

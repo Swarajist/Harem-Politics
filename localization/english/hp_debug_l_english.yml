@@ -16,7 +16,7 @@
  hp_debug_authority_quarrel: "Start a quarrel now"
  hp_debug_authority_reset: "Reset"
  hp_debug_household_interaction: "Change Favor or Care"
- hp_debug_household_interaction_desc: "Changes how [recipient.GetShortUINameNoTooltip] is kept: a [consort|E]'s [favor|E], the standing of your household's kin, or a child's care. A child's new level is judged at once, as on a birthday"
+ hp_debug_household_interaction_desc: "Changes how [recipient.GetShortUINameNoTooltip] is kept: a [consort|E]'s [consort_favor|E], the standing of your household's kin, or a child's care. A child's new level is judged at once, as on a birthday"
  hp_debug_household_level_up: "#P Next level#!"
  hp_debug_household_level_down: "#N Level before#!"
  hp_debug_household_up: "#P A little better#!"

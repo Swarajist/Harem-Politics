@@ -1189,11 +1189,11 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | | From 75 | From 90 |
   |---|---|---|
   | Everyone but the officer and their strongest supporters gets less from the pot | -10% ("reduced") | -20% ("majorly reduced") |
-  | Favoritism: the Head gets more of it, never more than the others lose | +50% ("increased") | +100% ("heavily increased") |
+  | Favoritism: the Head gets more of it, never more than the others lose | +50% ("significant boost") | +100% ("great boost") |
   | Tight Purse: the Keeper skims all of it, and makes a little gold of it; the ruler saves none | 0.25 a month | 0.5 a month |
   | Everyone in the harem, strongest supporters too, thinks less of the officer | 1 a month, to -20 | 2 a month, to -40 |
 
-  Marks on the bar, like the one in its middle, show 75 and 90 on either side. The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
+  Short red marks on the bar show 75 and 90 on either side. The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
   Favor and a favored mother's claim for her children are left alone.
 - **Attitude** between the two, more quarrels, and corruption are still to come.
 - **Debug** (`hp_debug_authority_interaction`, on yourself): moves 10 or 30 between the two until reset (`hp_auth_debug`), or starts a quarrel.
