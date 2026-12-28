@@ -3217,6 +3217,19 @@ types harem_types {
 				tooltip = "HP_AUTH_BAR_COST_TT"
 				using = tooltip_below
 			}
+			hp_harem_authority_effect = {
+				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_dismissal_factor'), '(CFixedPoint)1' ) )]"
+				text = "HP_AUTH_BAR_DISMISS"
+			}
+			# From 50 (hp_auth_bound_floor)
+			hp_harem_authority_effect = {
+				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_head_effective'), '(CFixedPoint)50' ) ) )]"
+				text = "HP_AUTH_BAR_BOUND_HEAD"
+			}
+			hp_harem_authority_effect = {
+				visible = "[And( GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet, Not( LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_keeper_effective'), '(CFixedPoint)50' ) ) )]"
+				text = "HP_AUTH_BAR_BOUND_KEEPER"
+			}
 			# From 75 authority, and more from 90 (hp_auth_abuse)
 			hp_harem_authority_effect = {
 				visible = "[And( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_circle_count'), '(CFixedPoint)0' ) )]"
