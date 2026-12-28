@@ -179,3 +179,44 @@ hp_auth_tight_purse_opinion = {
 	decaying = yes
 	stacking = no
 }
+
+# The scenes besides the quarrels (calyver_harem_authority.1011 to .1014)
+# Did something about a complaint, or didn't
+hp_complaint_heard_opinion = {
+	opinion = 15
+	decaying = yes
+	years = 5
+}
+hp_complaint_unheard_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 5
+}
+# Let two of the harem be together, or didn't
+hp_companions_left_alone_opinion = {
+	opinion = 15
+	decaying = yes
+	years = 5
+}
+hp_companions_parted_opinion = {
+	opinion = -20
+	decaying = yes
+	years = 5
+}
+# Dismissed a friend of theirs as the Keeper
+hp_companions_sent_away_opinion = {
+	opinion = -25
+	decaying = yes
+	years = 10
+}
+# Found them in bed with someone else
+hp_lovers_spared_opinion = {
+	opinion = 25
+	decaying = yes
+	years = 10
+}
+hp_lovers_punished_opinion = {
+	opinion = -40
+	decaying = yes
+	years = 10
+}

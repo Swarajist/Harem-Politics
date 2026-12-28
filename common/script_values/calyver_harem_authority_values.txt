@@ -970,13 +970,15 @@ hp_auth_circle_count = {
 }
 hp_auth_abuse_from = 75
 hp_auth_abuse_more_from = 90
-# 0 no, 1 from 75, 2 from 90 (as the bar shows it, rounded). Not with the other seat empty
+# 0 no, 1 from 75, 2 from 90 (as the bar shows it, rounded). Not with the other seat empty, nor for a year after
+# the ruler has put a stop to it (calyver_harem_authority.1011, .1012)
 hp_auth_abuse_head = {
 	value = 0
 	if = {
 		limit = {
 			exists = var:hp_auth_head_char
 			exists = var:hp_auth_keeper_char
+			NOT = { has_variable = hp_auth_abuse_paused_head }
 		}
 		if = {
 			limit = { hp_auth_head_rounded >= hp_auth_abuse_more_from }
@@ -994,6 +996,7 @@ hp_auth_abuse_keeper = {
 		limit = {
 			exists = var:hp_auth_head_char
 			exists = var:hp_auth_keeper_char
+			NOT = { has_variable = hp_auth_abuse_paused_keeper }
 		}
 		if = {
 			limit = { hp_auth_keeper_rounded >= hp_auth_abuse_more_from }

@@ -142,6 +142,18 @@ hp_debug_authority_interaction = {
 		localization = hp_debug_authority_quarrel
 	}
 	send_option = {
+		flag = hp_complaint
+		localization = hp_debug_authority_complaint
+	}
+	send_option = {
+		flag = hp_too_close
+		localization = hp_debug_authority_too_close
+	}
+	send_option = {
+		flag = hp_caught
+		localization = hp_debug_authority_caught
+	}
+	send_option = {
 		flag = hp_reset
 		localization = hp_debug_authority_reset
 	}
@@ -151,6 +163,30 @@ hp_debug_authority_interaction = {
 			if = {
 				limit = { scope:hp_quarrel = yes }
 				trigger_event = calyver_harem_authority.0001
+			}
+			else_if = {
+				limit = {
+					OR = {
+						scope:hp_complaint = yes
+						scope:hp_too_close = yes
+						scope:hp_caught = yes
+					}
+				}
+				save_scope_value_as = {
+					name = hp_debug_scene
+					value = {
+						value = 1
+						if = {
+							limit = { scope:hp_too_close = yes }
+							value = 2
+						}
+						else_if = {
+							limit = { scope:hp_caught = yes }
+							value = 3
+						}
+					}
+				}
+				trigger_event = calyver_harem_authority.0091
 			}
 			else = {
 				# What the Head gets (below 0, the Keeper). 0: all of it is undone

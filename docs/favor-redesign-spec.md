@@ -1196,7 +1196,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   Short red marks on the bar show 75 and 90 on either side. The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
   Favor and a favored mother's claim for her children are left alone.
 - **Attitude** between the two is not coming (the user, 2026-12-28): only how likely quarrels are goes by it, unseen. Corruption is still to come.
-- **Debug** (`hp_debug_authority_interaction`, on yourself): moves 10 or 30 between the two until reset (`hp_auth_debug`), or starts a quarrel.
+- **Debug** (`hp_debug_authority_interaction`, on yourself): moves 10 or 30 between the two until reset (`hp_auth_debug`), or starts a quarrel, a complaint, Supper for Two or An Unlocked Door.
 - **Support** (`hp_auth_support`): the buttons at the ends of the bar, lit in the side's color while on, are two court position tasks
   (`hp_harem_support_head_task`, `hp_harem_support_keeper_task`) of a third hidden office the Keeper holds while both seats are filled
   (`hp_harem_support_court_position`). The game takes the prestige (1 a month) and shows it at once, and only one of the two can be on. 5 for
@@ -1214,6 +1214,8 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Whom a quarrel is about** (`scope:hp_third`; not in The Head's Place): an adult who backs neither. +25 toward the winner and -20 toward the loser,
   fading over five years, 35% to become the winner's friend and 20% the loser's rival.
 - **The Head away** (`hp_auth_head_away`): ill, wounded, or travelling without the ruler. The seat is kept; whoever the window shows as the Head has it.
+- **Quarrels and scenes built** (2026-12-28): ten quarrels (`.1001` to `.1010`) and four scenes that come by themselves (`.1011` to `.1014`, `calyver_harem_scenes_check_effect`), listed in `harem-authority-events.md`. After a complaint the ruler can end the leader's favoritism or skimming
+  for a year (`hp_auth_abuse_paused_head`, `_keeper`: `hp_auth_abuse_*` reads 0).
 - **Quarrels:** 5% a month, 10% if contested or the Head is away, 10 more for rivals; half as likely while each thinks 25 or more of the other, a fifth from 50 or for friends (hidden). None while the ruler travels or is imprisoned. The planned ones,
   and how all of them are to be written: `harem-authority-events.md`.
 - **Tasks:** each wins over someone in the harem (+20 opinion of the officer, one in four becomes their friend) and turns someone away (-15, one in

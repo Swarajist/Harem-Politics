@@ -1,16 +1,53 @@
-# Events about Harem Authority: planned texts (2026-12-25)
+# Events about Harem Authority: how the texts are written, and what is built (2026-12-28)
 
-Not built yet; they come with attitude (section 22l of `favor-redesign-spec.md`). Reviewed for tone at the user's word; every text has two or three other
-versions in `harem-authority-events-review.md`. Dilek stands for the Head, Pulchera for a third person; the game fills in names and pronouns.
+Attitude (Cooperative, Civil, Hostile) was dropped as redundant. Quarrels are only less likely while the Head and the Keeper like each other.
+Every text of the first round has two or three other versions in `harem-authority-events-review.md`.
 
 ## How they are written
 
+- **In the first person, like the game's own events** ("my servants", "she tells me"). About 94 in 100 of vanilla's event texts are. Tooltips say "you".
 - Plain and natural: what happened, what each side says, what they want from the ruler. No metaphors, set phrases, lists of three or hints.
 - No short closing sentence that lands a point. End on a request, a question or an ordinary fact.
+- **What gave the first drafts away** in a blind test against vanilla (2026-12-28, all twelve were spotted): no contractions, nobody saying "my liege", every
+  text built as complaint, bridging sentence ("X does not deny it"), reply; the same four answers each time; answers that read as rulings, without a temper.
+  So: "can't" and "she's"; servants say "my liege"; name the actual cups, blanket or order; people get angry, rude or silly; a ruler may be cruel, amused,
+  bored or loving in the answers; leave out the compromise or "settle it yourselves" from some events.
 - Not every event in the same shape. Vary who speaks first, and use "Settle it between yourselves" once.
 - The answers reply to what was asked, in nine words or fewer.
 - Nothing that may be false in play: the Head may be a relative, ill at home, or new; there may be no children; the harem may be tiny or in a hot country.
 - Whoever wins is remembered by the third person as having stood up for them, so the text never shows one side harming them.
+
+## Built
+
+The texts are in `localization/english/calyver_harem_authority_l_english.yml`, `calyver_harem_authority.` and the number.
+
+Quarrels, one at a time from `.0001` (a year apart at least):
+
+| | | When |
+|---|---|---|
+| 1001 | The Head's Allowance | any time; likelier while the Keeper leads or spending is low |
+| 1002 | Two Visitors | any time; likelier while the Head leads |
+| 1003 | The Head's Place | another wife within reach of the Head's place |
+| 1004 | The New Keeper | the Keeper's first year |
+| 1005 | In the Head's Name | the Head ill, wounded or away |
+| 1006 | Broken Seals | any time (the Head accuses the Keeper) |
+| 1007 | The Missing Silver | any time (the Keeper accuses the Head) |
+| 1008 | Whom They Ask | the Keeper 15 ahead; the Head complains |
+| 1009 | The Gate | the Head 15 ahead; the Keeper complains |
+| 1010 | The Keeper or Me | the Head is the ruler's friend or lover, and the Head and the Keeper are rivals or both at -25 opinion or less; once in ten years at most. Keeping the Keeper is 70% to cost the friendship or love, keeping both 35% |
+
+By themselves (`calyver_harem_scenes_check_effect`, monthly, at home; whom it is about is only looked for once the chance has come up, so no lag):
+
+| | | When |
+|---|---|---|
+| 1011 | The Leaking Roof | the Head has 75 authority or more: 5% a month, two years apart. The ruler can end the favoritism for a year |
+| 1012 | Holes in the Robe | the same of a Keeper |
+| 1013 | Supper for Two | a eunuch Keeper and a consort who likes them: 1% a month, 3% for a Paranoid ruler, ten years apart |
+| 1014 | An Unlocked Door | the Head and a consort who are lovers or could be: 1 in 150 a month, ten years apart. The ruler learns of the secret here, so the game's own confrontation is held back |
+
+In debug mode, Change Harem Authority on yourself starts a quarrel, a complaint, 1013 or 1014.
+
+# Not built: ideas left from the time of attitude
 
 ## New answers for events already in the game
 
@@ -50,37 +87,7 @@ versions in `harem-authority-events-review.md`. Dilek stands for the Head, Pulch
 - "Then I should be thanking the Keeper." The Keeper gains authority, the Head is hurt
 - "I still want to thank you, Dilek." The Head gains authority, the Keeper is hurt
 
-### Whom They Listen To (was The Balance Shifts; for the Head's version, swap the two)
-
-> People in the harem now listen to the Keeper more than to Dilek. When Dilek gives an order, they ask the Keeper whether to follow it.
->
-> The Keeper has come to tell you about it before Dilek does, and wants to know if you mind.
-
-- "No, but be kind to Dilek." They warm to each other, the leader loses a little authority
-- "No. You have earned it." The leader is pleased, the other resents them
-- "That is for you and Dilek to sort out." Nothing changes
-
 ## Hostile
-
-### The Accusation (the Head's version; the Keeper's needs another accusation)
-
-> "Look at the seal," Dilek says, and gives you a letter. "The Keeper has opened it. Our letters are being read before we get them."
->
-> "It was broken when it came," the Keeper says. "Ask her why she waited until you were here to complain about it."
-
-- "I believe Dilek." The Head gains authority, the Keeper resents them
-- "I will find out who is lying." By the ruler's intrigue; whoever lied loses authority. Needs a result for finding nothing
-- "I do not want to hear any more." Prestige; both cool down a little
-
-### One of Them Has to Go (was Him or Me; the Head's version)
-
-> Dilek waits until everyone else has left, and then asks you to send the Keeper away. They argued again this morning, this time about firewood.
->
-> "If it is not the firewood, it is something else," she says. "I am tired of it, and I do not want to go on like this."
-
-- "Then the Keeper goes." The Keeper is dismissed
-- "The Keeper stays." The Head loses authority and thinks less of the ruler
-- "Nobody is leaving. You will have to manage." Prestige; the hostility goes on
 
 ### A Truce
 
@@ -91,31 +98,3 @@ versions in `harem-authority-events-review.md`. Dilek stands for the Head, Pulch
 - "Tell them I expect them to listen." Prestige; good odds of peace
 - "Try, but leave me out of it." Free; lower odds
 - "Let them fight." The hostility goes on
-
-## While one has 75 authority or more: The Complaint
-
-### Favoritism
-
-> "I have been asking Dilek for another room since the roof began to leak," Pulchera says. "She told me that there was none. Then she gave one to a friend of hers."
->
-> You ask if this has happened before. "It happens to everyone who is not her friend. You can ask the others."
-
-- "This stops now." The abuse ends for a year (say so in the tooltip), the leader loses authority
-- "I will find you a better room." Helps only Pulchera
-- "I trust Dilek to run the harem." Pulchera resents the leader more
-
-### Tight Purse (from Medium spending, or the Keeper's excuse is the ruler's own doing)
-
-> You find Pulchera mending an old robe that is hardly worth mending. You ask why she does not get a new one.
->
-> She did ask, she says, but the Keeper told her that there was no money left. She believed it until she saw that the Keeper's friends had new robes. She has asked the others, and they were told the same as she was.
-
-- "This stops now."
-- "I will get you a new one."
-- "I trust the Keeper with the money."
-
-## Open
-
-- What the Keeper accuses the Head of.
-- What the Keeper can ask for in One of Them Has to Go: the Head may be the ruler's spouse, parent or sibling and can't be dismissed.
-- Whether dismissing the Keeper there costs what it usually does.

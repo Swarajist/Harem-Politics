@@ -975,6 +975,7 @@ calyver_harem_authority_monthly_effect = {
 			var:hp_auth_keeper_char = { add_gold = scope:hp_skim_gold }
 		}
 		calyver_harem_authority_flashpoint_check_effect = yes
+		calyver_harem_scenes_check_effect = yes
 	}
 	else = {
 		calyver_harem_authority_clear_effect = yes
@@ -987,6 +988,8 @@ calyver_harem_authority_clear_effect = {
 	calyver_harem_authority_support_stop_effect = yes
 	remove_variable = hp_auth_rulings
 	remove_variable = hp_auth_started
+	remove_variable = hp_auth_abuse_paused_head
+	remove_variable = hp_auth_abuse_paused_keeper
 	remove_variable = hp_auth_keeper_inherited
 	remove_variable = hp_auth_head_has
 	remove_variable = hp_auth_keeper_has
@@ -1429,6 +1432,260 @@ calyver_harem_authority_quarrel_scopes_effect = {
 			this != scope:hp_keeper
 		}
 		save_scope_as = hp_third
+	}
+}
+
+# Root = a ruler, in The Keeper or Me: $CHANCE$ in a hundred that the Head (scope:hp_head) is no longer their friend or lover
+calyver_harem_authority_falling_out_effect = {
+	random = {
+		chance = $CHANCE$
+		if = {
+			limit = { has_relation_soulmate = scope:hp_head }
+			remove_relation_soulmate = scope:hp_head
+		}
+		else_if = {
+			limit = { has_relation_lover = scope:hp_head }
+			remove_relation_lover = scope:hp_head
+		}
+		if = {
+			limit = { has_relation_best_friend = scope:hp_head }
+			remove_relation_best_friend = scope:hp_head
+		}
+		else_if = {
+			limit = { has_relation_friend = scope:hp_head }
+			remove_relation_friend = scope:hp_head
+		}
+	}
+}
+
+### Scenes besides the quarrels ###
+
+# Root = a player ruler, monthly, at home. While the Head or the Keeper has too much authority, one of those who suffer for it may complain: 5% a
+# month, and then not for two years. The two others are rare, and each comes once in ten years at most: Supper for Two at 1% a month (3% for a
+# Paranoid ruler), An Unlocked Door at 1 in 150. Who it is about is only looked for once the die has fallen
+calyver_harem_scenes_check_effect = {
+	if = {
+		limit = {
+			is_travelling = no
+			is_imprisoned = no
+		}
+		if = {
+			limit = {
+				hp_auth_abuse > 0
+				NOT = { has_variable = hp_complaint_cooldown }
+			}
+			random = {
+				chance = 5
+				calyver_harem_complaint_start_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				exists = var:hp_auth_keeper_char
+				NOT = { has_variable = hp_too_close_cooldown }
+			}
+			random = {
+				chance = 1
+				modifier = {
+					add = 2
+					has_trait = paranoid
+				}
+				calyver_harem_too_close_start_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				exists = var:hp_auth_head_char
+				NOT = { has_variable = hp_auth_head_away }
+				NOT = { has_variable = hp_caught_cooldown }
+			}
+			random_list = {
+				1 = { calyver_harem_caught_start_effect = yes }
+				149 = {}
+			}
+		}
+	}
+}
+
+# Root = a player ruler. One of the consorts whom the Head or the Keeper gives less, if there is any
+calyver_harem_complaint_start_effect = {
+	if = {
+		limit = {
+			hp_auth_abuse > 0
+			exists = var:hp_auth_head_char
+			exists = var:hp_auth_keeper_char
+		}
+		calyver_harem_scene_clear_effect = { SCOPE = hp_complainer }
+		calyver_harem_authority_flashpoint_scopes_effect = yes
+		save_temporary_scope_as = hp_abuse_liege
+		random_consort = {
+			limit = {
+				calyver_harem_scene_consort_trigger = yes
+				has_variable = favor
+				hp_auth_in_circle_trigger = no
+			}
+			save_scope_as = hp_complainer
+		}
+		if = {
+			limit = { exists = scope:hp_complainer }
+			set_variable = {
+				name = hp_complaint_cooldown
+				years = 2
+			}
+			if = {
+				limit = { hp_auth_abuse_head > 0 }
+				trigger_event = calyver_harem_authority.1011
+			}
+			else = { trigger_event = calyver_harem_authority.1012 }
+		}
+	}
+}
+# Root = a player ruler. A Keeper who is a eunuch, and a consort who likes them
+calyver_harem_too_close_start_effect = {
+	calyver_harem_scene_clear_effect = { SCOPE = hp_companion }
+	if = {
+		limit = {
+			var:hp_auth_keeper_char ?= {
+				is_alive = yes
+				is_eunuch_trigger = yes
+				is_imprisoned = no
+			}
+		}
+		var:hp_auth_keeper_char = { save_scope_as = hp_keeper }
+		random_consort = {
+			limit = {
+				calyver_harem_scene_consort_trigger = yes
+				NOR = {
+					has_relation_rival = scope:hp_keeper
+					is_close_or_extended_family_of = scope:hp_keeper
+				}
+				opinion = {
+					target = scope:hp_keeper
+					value >= 20
+				}
+				scope:hp_keeper = {
+					opinion = {
+						target = prev
+						value >= 0
+					}
+				}
+			}
+			weight = {
+				base = 10
+				modifier = {
+					add = 30
+					has_relation_friend = scope:hp_keeper
+				}
+			}
+			save_scope_as = hp_companion
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_companion }
+		set_variable = {
+			name = hp_too_close_cooldown
+			years = 10
+		}
+		trigger_event = calyver_harem_authority.1013
+	}
+}
+# Root = a player ruler. The Head and a consort who are lovers, or might be: both grown, drawn to each other, fond of each other and no kin
+calyver_harem_caught_start_effect = {
+	calyver_harem_scene_clear_effect = { SCOPE = hp_companion }
+	if = {
+		limit = {
+			var:hp_auth_head_char ?= {
+				is_alive = yes
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no
+				is_courtier_of = root
+				is_travelling = no
+			}
+		}
+		var:hp_auth_head_char = { save_scope_as = hp_head }
+		random_consort = {
+			limit = {
+				calyver_harem_scene_consort_trigger = yes
+				NOT = { is_close_or_extended_family_of = scope:hp_head }
+				OR = {
+					has_relation_lover = scope:hp_head
+					has_relation_soulmate = scope:hp_head
+					AND = {
+						can_set_relation_lover_trigger = { CHARACTER = scope:hp_head }
+						NOT = { has_trait = chaste }
+						scope:hp_head = {
+							NOT = { has_trait = chaste }
+							opinion = {
+								target = prev
+								value >= 25
+							}
+						}
+						opinion = {
+							target = scope:hp_head
+							value >= 25
+						}
+					}
+				}
+			}
+			weight = {
+				base = 10
+				modifier = {
+					add = 200
+					has_relation_lover = scope:hp_head
+				}
+			}
+			save_scope_as = hp_companion
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_companion }
+		set_variable = {
+			name = hp_caught_cooldown
+			years = 10
+		}
+		trigger_event = calyver_harem_authority.1014
+	}
+}
+# Events carry saved scopes along: whoever it was the last time
+calyver_harem_scene_clear_effect = {
+	if = {
+		limit = { exists = scope:$SCOPE$ }
+		clear_saved_scope = $SCOPE$
+	}
+}
+# Root = the ruler. They know that $ONE$ is $OTHER$'s lover. The flag keeps the game's own confrontation over it away
+# (start_infidelity_confrontation_story_discovery_effect), since the event is one
+calyver_harem_know_lovers_effect = {
+	$ONE$ = {
+		if = {
+			limit = { NOT = { has_character_flag = block_infidelity_flag } }
+			add_character_flag = {
+				flag = block_infidelity_flag
+				days = 5
+			}
+		}
+		random_secret = {
+			type = secret_lover
+			limit = {
+				secret_target = $OTHER$
+				NOT = { is_known_by = root }
+			}
+			reveal_to = root
+		}
+	}
+}
+# scope:hp_head and scope:hp_companion are lovers no more
+calyver_harem_part_lovers_effect = {
+	scope:hp_head = {
+		if = {
+			limit = { has_relation_soulmate = scope:hp_companion }
+			remove_relation_soulmate = scope:hp_companion
+		}
+		else_if = {
+			limit = { has_relation_lover = scope:hp_companion }
+			remove_relation_lover = scope:hp_companion
+		}
 	}
 }
 

@@ -211,3 +211,46 @@ hp_auth_in_circle_trigger = {
 		}
 	}
 }
+
+# Root = a ruler, with both seats filled. The Head is their friend or lover, and the Head and the Keeper can't stand each other
+calyver_harem_authority_keeper_or_me_trigger = {
+	calyver_harem_authority_flashpoint_trigger = yes
+	hp_auth_friend_of_trigger = { WHOM = var:hp_auth_head_char }
+	OR = {
+		var:hp_auth_head_char = {
+			OR = {
+				has_relation_rival = root.var:hp_auth_keeper_char
+				has_relation_nemesis = root.var:hp_auth_keeper_char
+			}
+		}
+		AND = {
+			var:hp_auth_head_char = {
+				opinion = {
+					target = root.var:hp_auth_keeper_char
+					value <= -25
+				}
+			}
+			var:hp_auth_keeper_char = {
+				opinion = {
+					target = root.var:hp_auth_head_char
+					value <= -25
+				}
+			}
+		}
+	}
+}
+
+# this = one of the consorts of root, a ruler: grown, at court, and neither the Head nor the Keeper (calyver_harem_scenes_check_effect)
+calyver_harem_scene_consort_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
+	is_travelling = no
+	is_courtier_of = root
+	is_active_harem_member_trigger = { LIEGE = root }
+	NOR = {
+		root.var:hp_auth_head_char ?= this
+		root.var:hp_auth_keeper_char ?= this
+	}
+}

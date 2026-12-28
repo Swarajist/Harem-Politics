@@ -1,11 +1,12 @@
 ﻿namespace = calyver_harem_authority
 
 # Harem Politics: quarrels between the Head of the Harem and the Harem Keeper over the harem's authority
-# (calyver_harem_authority_flashpoint_check_effect). Each offers the same four answers:
+# (calyver_harem_authority_flashpoint_check_effect). Each offers two to four of the same answers:
 #  - side with the Head, or with the Keeper: 4 authority changes hands, less by 0.1 a month, and each remembers it
 #  - a compromise: nothing changes hands, at a little prestige
 #  - let them settle it: one side wins 3, more likely the stronger (nothing asked of the ruler)
-# All but the Head's Place are about someone who backs neither yet (scope:hp_third), who goes over to whoever wins
+# All but the Head's Place and The Keeper or Me are about someone who backs neither yet (scope:hp_third), who goes over to whoever wins.
+# 1011 to 1014 aren't quarrels, and come by themselves (calyver_harem_scenes_check_effect)
 
 ### Which quarrel ###
 calyver_harem_authority.0001 = {
@@ -62,6 +63,46 @@ calyver_harem_authority.0001 = {
 				}
 				trigger_event = calyver_harem_authority.1002
 			}
+			# The Head's letters
+			20 = {
+				trigger = { NOT = { has_variable = hp_auth_head_away } }
+				trigger_event = calyver_harem_authority.1006
+			}
+			# The stores
+			20 = {
+				trigger = { NOT = { has_variable = hp_auth_head_away } }
+				trigger_event = calyver_harem_authority.1007
+			}
+			# Whoever is the weaker of the two has had enough
+			40 = {
+				trigger = {
+					NOT = { has_variable = hp_auth_head_away }
+					hp_auth_state = -1
+				}
+				trigger_event = calyver_harem_authority.1008
+			}
+			40 = {
+				trigger = {
+					NOT = { has_variable = hp_auth_head_away }
+					hp_auth_state = 1
+				}
+				trigger_event = calyver_harem_authority.1009
+			}
+			# A Head who is dear to the ruler wants the Keeper gone. Once in ten years at most
+			20 = {
+				trigger = {
+					NOR = {
+						has_variable = hp_auth_head_away
+						has_variable = hp_keeper_or_me_cooldown
+					}
+					calyver_harem_authority_keeper_or_me_trigger = yes
+				}
+				set_variable = {
+					name = hp_keeper_or_me_cooldown
+					years = 10
+				}
+				trigger_event = calyver_harem_authority.1010
+			}
 		}
 	}
 }
@@ -115,6 +156,31 @@ calyver_harem_authority.0090 = {
 		# What the household costs and Splendor's Baseline, at once. Favor follows with the month
 		calyver_harem_upkeep_update_effect = yes
 		calyver_refresh_open_harem_window_effect = yes
+	}
+}
+
+### Debug: one of the rarer scenes at once (hp_debug_authority_interaction). Root = a player ruler, scope:hp_debug_scene = 1 a complaint, 2 Supper
+# for Two, 3 An Unlocked Door. Nothing happens if there is no one for it ###
+calyver_harem_authority.0091 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_ai = no
+		exists = scope:hp_debug_scene
+		calyver_harem_authority_flashpoint_trigger = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { scope:hp_debug_scene = 1 }
+			calyver_harem_complaint_start_effect = yes
+		}
+		else_if = {
+			limit = { scope:hp_debug_scene = 2 }
+			calyver_harem_too_close_start_effect = yes
+		}
+		else = { calyver_harem_caught_start_effect = yes }
 	}
 }
 
@@ -398,6 +464,649 @@ calyver_harem_authority.1005 = {
 	option = { # Let them settle it
 		name = calyver_harem_authority.1005.d
 		calyver_harem_authority_settle_effect = yes
+	}
+}
+
+### Broken Seals: the Head says that the Keeper opens the harem's letters ###
+calyver_harem_authority.1006 = {
+	type = character_event
+	title = calyver_harem_authority.1006.t
+	desc = {
+		desc = calyver_harem_authority.1006.desc
+		triggered_desc = {
+			trigger = { exists = scope:hp_third }
+			desc = calyver_harem_authority.1006.third
+		}
+	}
+	theme = family
+	left_portrait = {
+		character = scope:hp_head
+		animation = rage
+	}
+	right_portrait = {
+		character = scope:hp_keeper
+		animation = disapproval
+	}
+	lower_right_portrait = {
+		character = scope:hp_third
+		trigger = { exists = scope:hp_third }
+	}
+
+	trigger = { calyver_harem_authority_flashpoint_trigger = yes }
+
+	immediate = {
+		calyver_harem_authority_quarrel_scopes_effect = yes
+	}
+
+	option = {
+		name = calyver_harem_authority.1006.a
+		calyver_harem_authority_side_effect = {
+			SIDE = head
+			OTHER = keeper
+		}
+	}
+	option = {
+		name = calyver_harem_authority.1006.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+	}
+	option = { # Let them settle it
+		name = calyver_harem_authority.1006.d
+		calyver_harem_authority_settle_effect = yes
+	}
+}
+
+### The Missing Silver: the Keeper says that the Head has been giving it away ###
+calyver_harem_authority.1007 = {
+	type = character_event
+	title = calyver_harem_authority.1007.t
+	desc = {
+		desc = calyver_harem_authority.1007.desc
+		triggered_desc = {
+			trigger = { exists = scope:hp_third }
+			desc = calyver_harem_authority.1007.third
+		}
+	}
+	theme = family
+	left_portrait = {
+		character = scope:hp_head
+		animation = rage
+	}
+	right_portrait = {
+		character = scope:hp_keeper
+		animation = worry
+	}
+	lower_right_portrait = {
+		character = scope:hp_third
+		trigger = { exists = scope:hp_third }
+	}
+
+	trigger = { calyver_harem_authority_flashpoint_trigger = yes }
+
+	immediate = {
+		calyver_harem_authority_quarrel_scopes_effect = yes
+	}
+
+	option = {
+		name = calyver_harem_authority.1007.a
+		calyver_harem_authority_side_effect = {
+			SIDE = head
+			OTHER = keeper
+		}
+	}
+	option = {
+		name = calyver_harem_authority.1007.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+	}
+	option = {
+		name = calyver_harem_authority.1007.c
+		calyver_harem_authority_split_effect = yes
+	}
+}
+
+### Whom They Ask: the Keeper leads, and the Head complains of it ###
+calyver_harem_authority.1008 = {
+	type = character_event
+	title = calyver_harem_authority.1008.t
+	desc = {
+		desc = calyver_harem_authority.1008.desc
+		triggered_desc = {
+			trigger = { exists = scope:hp_third }
+			desc = calyver_harem_authority.1008.third
+		}
+	}
+	theme = family
+	left_portrait = {
+		character = scope:hp_head
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:hp_keeper
+		animation = eyeroll
+	}
+	lower_right_portrait = {
+		character = scope:hp_third
+		trigger = { exists = scope:hp_third }
+	}
+
+	trigger = {
+		calyver_harem_authority_flashpoint_trigger = yes
+		hp_auth_state = -1
+	}
+
+	immediate = {
+		calyver_harem_authority_quarrel_scopes_effect = yes
+	}
+
+	option = {
+		name = calyver_harem_authority.1008.a
+		calyver_harem_authority_side_effect = {
+			SIDE = head
+			OTHER = keeper
+		}
+	}
+	option = {
+		name = calyver_harem_authority.1008.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+	}
+	option = { # Let them settle it
+		name = calyver_harem_authority.1008.d
+		calyver_harem_authority_settle_effect = yes
+	}
+}
+
+### The Gate: the Head leads, and the Keeper complains of it ###
+calyver_harem_authority.1009 = {
+	type = character_event
+	title = calyver_harem_authority.1009.t
+	desc = {
+		desc = calyver_harem_authority.1009.desc
+		triggered_desc = {
+			trigger = { exists = scope:hp_third }
+			desc = calyver_harem_authority.1009.third
+		}
+	}
+	theme = family
+	left_portrait = {
+		character = scope:hp_head
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:hp_keeper
+		animation = worry
+	}
+	lower_right_portrait = {
+		character = scope:hp_third
+		trigger = { exists = scope:hp_third }
+	}
+
+	trigger = {
+		calyver_harem_authority_flashpoint_trigger = yes
+		hp_auth_state = 1
+	}
+
+	immediate = {
+		calyver_harem_authority_quarrel_scopes_effect = yes
+	}
+
+	option = {
+		name = calyver_harem_authority.1009.a
+		calyver_harem_authority_side_effect = {
+			SIDE = head
+			OTHER = keeper
+		}
+	}
+	option = {
+		name = calyver_harem_authority.1009.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+	}
+	option = {
+		name = calyver_harem_authority.1009.c
+		calyver_harem_authority_split_effect = yes
+	}
+}
+
+### The Keeper or Me: a Head who is dear to the ruler can't stand the Keeper. Saying no is likely to cost the ruler that friendship or love ###
+calyver_harem_authority.1010 = {
+	type = character_event
+	title = calyver_harem_authority.1010.t
+	desc = {
+		desc = calyver_harem_authority.1010.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_relation_lover = scope:hp_head
+						has_relation_soulmate = scope:hp_head
+					}
+				}
+				desc = calyver_harem_authority.1010.lover
+			}
+			desc = calyver_harem_authority.1010.friend
+		}
+	}
+	theme = family
+	left_portrait = {
+		character = scope:hp_head
+		animation = beg
+	}
+	lower_right_portrait = scope:hp_keeper
+
+	trigger = { calyver_harem_authority_keeper_or_me_trigger = yes }
+
+	immediate = {
+		calyver_harem_authority_flashpoint_scopes_effect = yes
+	}
+
+	option = { # The Keeper goes
+		name = calyver_harem_authority.1010.a
+		revoke_court_position = {
+			recipient = scope:hp_keeper
+			court_position = hp_harem_keeper_court_position
+		}
+		scope:hp_head = {
+			add_opinion = {
+				target = root
+				modifier = hp_auth_sided_with_opinion
+			}
+		}
+	}
+	option = { # The Keeper stays
+		name = calyver_harem_authority.1010.b
+		calyver_harem_authority_side_effect = {
+			SIDE = keeper
+			OTHER = head
+		}
+		calyver_harem_authority_falling_out_effect = { CHANCE = 70 }
+	}
+	option = { # Try again, both of you
+		name = calyver_harem_authority.1010.c
+		calyver_harem_authority_split_effect = yes
+		calyver_harem_authority_falling_out_effect = { CHANCE = 35 }
+	}
+}
+
+### The Leaking Roof: a Head with 75 authority or more favors their own, and one of the others has had enough ###
+calyver_harem_authority.1011 = {
+	type = character_event
+	title = calyver_harem_authority.1011.t
+	desc = calyver_harem_authority.1011.desc
+	theme = family
+	left_portrait = {
+		character = scope:hp_complainer
+		animation = disapproval
+	}
+	lower_right_portrait = scope:hp_head
+
+	trigger = {
+		calyver_harem_authority_flashpoint_trigger = yes
+		hp_auth_abuse_head > 0
+		exists = scope:hp_complainer
+		scope:hp_complainer = {
+			is_alive = yes
+			is_consort_of = root
+		}
+	}
+
+	immediate = {
+		calyver_harem_authority_flashpoint_scopes_effect = yes
+	}
+
+	option = { # It stops, for a year
+		name = calyver_harem_authority.1011.a
+		calyver_harem_authority_shift_effect = {
+			TO = keeper
+			AMOUNT = 4
+		}
+		custom_tooltip = hp_auth_abuse_paused_head_tt
+		set_variable = {
+			name = hp_auth_abuse_paused_head
+			years = 1
+		}
+		scope:hp_head = {
+			add_opinion = {
+				target = root
+				modifier = hp_auth_sided_against_opinion
+			}
+		}
+		scope:hp_complainer = {
+			add_opinion = {
+				target = root
+				modifier = hp_complaint_heard_opinion
+			}
+		}
+	}
+	option = { # Help for the one who asked
+		name = calyver_harem_authority.1011.b
+		remove_short_term_gold = minor_gold_value
+		scope:hp_complainer = {
+			add_opinion = {
+				target = root
+				modifier = hp_complaint_heard_opinion
+			}
+			calyver_favor_minor_gain_effect = yes
+		}
+	}
+	option = { # Nothing is done about it
+		name = calyver_harem_authority.1011.c
+		scope:hp_head = {
+			add_opinion = {
+				target = root
+				modifier = hp_auth_sided_with_opinion
+			}
+		}
+		scope:hp_complainer = {
+			add_opinion = {
+				target = root
+				modifier = hp_complaint_unheard_opinion
+			}
+		}
+	}
+}
+
+### Holes in the Robe: the same of a Keeper ###
+calyver_harem_authority.1012 = {
+	type = character_event
+	title = calyver_harem_authority.1012.t
+	desc = calyver_harem_authority.1012.desc
+	theme = family
+	left_portrait = {
+		character = scope:hp_complainer
+		animation = worry
+	}
+	lower_right_portrait = scope:hp_keeper
+
+	trigger = {
+		calyver_harem_authority_flashpoint_trigger = yes
+		hp_auth_abuse_keeper > 0
+		exists = scope:hp_complainer
+		scope:hp_complainer = {
+			is_alive = yes
+			is_consort_of = root
+		}
+	}
+
+	immediate = {
+		calyver_harem_authority_flashpoint_scopes_effect = yes
+	}
+
+	option = { # It stops, for a year
+		name = calyver_harem_authority.1012.a
+		calyver_harem_authority_shift_effect = {
+			TO = head
+			AMOUNT = 4
+		}
+		custom_tooltip = hp_auth_abuse_paused_keeper_tt
+		set_variable = {
+			name = hp_auth_abuse_paused_keeper
+			years = 1
+		}
+		scope:hp_keeper = {
+			add_opinion = {
+				target = root
+				modifier = hp_auth_sided_against_opinion
+			}
+		}
+		scope:hp_complainer = {
+			add_opinion = {
+				target = root
+				modifier = hp_complaint_heard_opinion
+			}
+		}
+	}
+	option = { # Help for the one who asked
+		name = calyver_harem_authority.1012.b
+		remove_short_term_gold = minor_gold_value
+		scope:hp_complainer = {
+			add_opinion = {
+				target = root
+				modifier = hp_complaint_heard_opinion
+			}
+			calyver_favor_minor_gain_effect = yes
+		}
+	}
+	option = { # Nothing is done about it
+		name = calyver_harem_authority.1012.c
+		scope:hp_keeper = {
+			add_opinion = {
+				target = root
+				modifier = hp_auth_sided_with_opinion
+			}
+		}
+		scope:hp_complainer = {
+			add_opinion = {
+				target = root
+				modifier = hp_complaint_unheard_opinion
+			}
+		}
+	}
+}
+
+### Supper for Two: the Keeper, a eunuch, and one of the consorts are too close for some (calyver_harem_too_close_start_effect) ###
+calyver_harem_authority.1013 = {
+	type = character_event
+	title = calyver_harem_authority.1013.t
+	desc = {
+		desc = calyver_harem_authority.1013.desc
+		triggered_desc = {
+			trigger = { has_trait = paranoid }
+			desc = calyver_harem_authority.1013.paranoid
+		}
+	}
+	theme = family
+	left_portrait = {
+		character = scope:hp_keeper
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:hp_companion
+		animation = happiness
+	}
+
+	trigger = {
+		exists = scope:hp_keeper
+		exists = scope:hp_companion
+		scope:hp_keeper = {
+			is_alive = yes
+			has_court_position = hp_harem_keeper_court_position
+		}
+		scope:hp_companion = {
+			is_alive = yes
+			is_consort_of = root
+		}
+	}
+
+	option = { # Let them be
+		name = calyver_harem_authority.1013.a
+		scope:hp_keeper = {
+			add_opinion = {
+				target = root
+				modifier = hp_companions_left_alone_opinion
+			}
+			if = {
+				limit = { can_set_relation_friend_trigger = { CHARACTER = scope:hp_companion } }
+				set_relation_friend = {
+					reason = hp_companions_friend_reason
+					target = scope:hp_companion
+				}
+			}
+		}
+		scope:hp_companion = {
+			add_opinion = {
+				target = root
+				modifier = hp_companions_left_alone_opinion
+			}
+		}
+		stress_impact = { paranoid = medium_stress_impact_gain }
+	}
+	option = { # Never alone again
+		name = calyver_harem_authority.1013.b
+		scope:hp_keeper = {
+			add_opinion = {
+				target = root
+				modifier = hp_companions_parted_opinion
+			}
+		}
+		scope:hp_companion = {
+			add_opinion = {
+				target = root
+				modifier = hp_companions_parted_opinion
+			}
+		}
+		stress_impact = { compassionate = minor_stress_impact_gain }
+	}
+	option = { # Another Keeper
+		name = calyver_harem_authority.1013.c
+		revoke_court_position = {
+			recipient = scope:hp_keeper
+			court_position = hp_harem_keeper_court_position
+		}
+		scope:hp_companion = {
+			add_opinion = {
+				target = root
+				modifier = hp_companions_sent_away_opinion
+			}
+		}
+		stress_impact = {
+			paranoid = minor_stress_impact_loss
+			compassionate = minor_stress_impact_gain
+		}
+	}
+}
+
+### An Unlocked Door: the Head and one of the consorts, in bed together (calyver_harem_caught_start_effect) ###
+calyver_harem_authority.1014 = {
+	type = character_event
+	title = calyver_harem_authority.1014.t
+	desc = calyver_harem_authority.1014.desc
+	theme = secret
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = scope:hp_head
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:hp_companion
+		animation = shock
+	}
+
+	trigger = {
+		exists = scope:hp_head
+		exists = scope:hp_companion
+		scope:hp_head = {
+			is_alive = yes
+			is_adult = yes
+		}
+		scope:hp_companion = {
+			is_alive = yes
+			is_adult = yes
+			is_consort_of = root
+		}
+	}
+
+	# They are lovers from here on, if they weren't, and the ruler knows: without the game's own confrontation, since this is one
+	immediate = {
+		hidden_effect = {
+			scope:hp_head = {
+				if = {
+					limit = {
+						NOR = {
+							has_relation_lover = scope:hp_companion
+							has_relation_soulmate = scope:hp_companion
+						}
+					}
+					set_relation_lover = scope:hp_companion
+				}
+			}
+			calyver_harem_know_lovers_effect = {
+				ONE = scope:hp_head
+				OTHER = scope:hp_companion
+			}
+			calyver_harem_know_lovers_effect = {
+				ONE = scope:hp_companion
+				OTHER = scope:hp_head
+			}
+		}
+	}
+
+	option = { # Say nothing of it
+		name = calyver_harem_authority.1014.a
+		scope:hp_head = {
+			add_opinion = {
+				target = root
+				modifier = hp_lovers_spared_opinion
+			}
+		}
+		scope:hp_companion = {
+			add_opinion = {
+				target = root
+				modifier = hp_lovers_spared_opinion
+			}
+		}
+		stress_impact = {
+			paranoid = medium_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+		}
+	}
+	option = { # It has to end
+		name = calyver_harem_authority.1014.b
+		calyver_harem_part_lovers_effect = yes
+		scope:hp_head = {
+			add_opinion = {
+				target = root
+				modifier = hp_companions_parted_opinion
+			}
+		}
+		scope:hp_companion = {
+			add_opinion = {
+				target = root
+				modifier = hp_companions_parted_opinion
+			}
+			calyver_favor_minor_loss_effect = yes
+		}
+	}
+	option = { # Both pay for it
+		name = calyver_harem_authority.1014.c
+		calyver_harem_part_lovers_effect = yes
+		if = {
+			limit = { calyver_harem_authority_flashpoint_trigger = yes }
+			calyver_harem_authority_shift_effect = {
+				TO = keeper
+				AMOUNT = 4
+			}
+		}
+		if = {
+			limit = {
+				scope:hp_head = { is_consort_of = root }
+			}
+			scope:hp_head = { calyver_favor_medium_loss_effect = yes }
+		}
+		scope:hp_companion = { calyver_favor_medium_loss_effect = yes }
+		scope:hp_head = {
+			add_opinion = {
+				target = root
+				modifier = hp_lovers_punished_opinion
+			}
+		}
+		scope:hp_companion = {
+			add_opinion = {
+				target = root
+				modifier = hp_lovers_punished_opinion
+			}
+		}
+		stress_impact = { compassionate = minor_stress_impact_gain }
 	}
 }
 
