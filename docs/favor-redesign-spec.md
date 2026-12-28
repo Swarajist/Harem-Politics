@@ -1214,6 +1214,11 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Whom a quarrel is about** (`scope:hp_third`; not in The Head's Place): an adult who backs neither. +25 toward the winner and -20 toward the loser,
   fading over five years, 35% to become the winner's friend and 20% the loser's rival.
 - **The Head away** (`hp_auth_head_away`): ill, wounded, or travelling without the ruler. The seat is kept; whoever the window shows as the Head has it.
+- **Costs in the window** (2026-12-29): below the Keeper, gold and prestige a month together: Harem Upkeep and every task under way of the two officers and the
+  support (`hp_harem_costs_gold`, `hp_harem_costs_prestige`); hovering it lists each, and Harem Upkeep there its own breakdown. Without a Keeper spending is None at once
+  (`calyver_harem_spending_level`), and its year-long lock ends with them.
+- **The hidden offices** are taken away by script whenever their holder leaves (`hp_offices_leave_effect`), so the game doesn't announce them, and always given
+  after the real one, or "Your Harem Keeper, and" shows.
 - **Quarrels and scenes built** (2026-12-28): ten quarrels (`.1001` to `.1010`) and four scenes that come by themselves (`.1011` to `.1014`, `calyver_harem_scenes_check_effect`), listed in `harem-authority-events.md`. After a complaint the ruler can end the leader's favoritism or skimming
   for a year (`hp_auth_abuse_paused_head`, `_keeper`: `hp_auth_abuse_*` reads 0).
 - **Quarrels:** 5% a month, 10% if contested or the Head is away, 10 more for rivals; half as likely while each thinks 25 or more of the other, a fifth from 50 or for friends (hidden). None while the ruler travels or is imprisoned. The planned ones,

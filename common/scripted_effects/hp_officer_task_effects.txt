@@ -1006,3 +1006,22 @@ hp_harem_fete_splendor_effect = {
 		calyver_refresh_open_harem_window_effect = yes
 	}
 }
+
+# Scope: a ruler. $WHO$, who is leaving their office in the harem or dying, loses the hidden ones that go with it. The game says nothing
+# of an office that is taken away, only of one that ends by itself
+hp_offices_leave_effect = {
+	hp_office_leave_effect = { WHO = $WHO$ OFFICE = hp_harem_head_duties_court_position }
+	hp_office_leave_effect = { WHO = $WHO$ OFFICE = hp_harem_keeper_duties_court_position }
+	hp_office_leave_effect = { WHO = $WHO$ OFFICE = hp_harem_support_court_position }
+}
+hp_office_leave_effect = {
+	if = {
+		limit = {
+			$WHO$ = { has_court_position = $OFFICE$ }
+		}
+		revoke_court_position = {
+			recipient = $WHO$
+			court_position = $OFFICE$
+		}
+	}
+}

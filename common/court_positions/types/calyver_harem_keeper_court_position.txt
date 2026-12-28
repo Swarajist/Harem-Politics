@@ -142,6 +142,8 @@ hp_harem_keeper_court_position = {
 		basic_gained_court_position_effect = yes
 		hidden_effect = {
 			scope:liege = {
+				# Left from before, they would be listed after this office, where they can't be hidden (RELATION_COURT_POSITION)
+				hp_offices_leave_effect = { WHO = scope:employee }
 				hp_duties_sync_effect = { OFFICE = keeper }
 				calyver_refresh_open_harem_window_effect = yes
 			}
@@ -157,16 +159,8 @@ hp_harem_keeper_court_position = {
 		basic_revoked_court_position_effect = yes
 		# Their other tasks go with the office
 		hidden_effect = {
-			if = {
-				limit = {
-					scope:employee = { has_court_position = hp_harem_keeper_duties_court_position }
-				}
-				scope:liege = {
-					revoke_court_position = {
-						recipient = scope:employee
-						court_position = hp_harem_keeper_duties_court_position
-					}
-				}
+			scope:liege = {
+				hp_offices_leave_effect = { WHO = scope:employee }
 			}
 		}
 		scope:liege = {

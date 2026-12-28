@@ -2412,7 +2412,10 @@ types harem_types {
 							parentanchor = bottom|hcenter
 							position = { 12 -10 }
 							text = "HP_HAREM_KEEPER_UPKEEP"
-							tooltip = "HP_HAREM_UPKEEP_BREAKDOWN_TT"
+							tooltipwidget = {
+								hp_harem_costs_tooltip = {}
+							}
+							using = tooltip_ne
 							using = Font_Size_Medium
 							max_width = 200
 						}
@@ -3172,6 +3175,82 @@ types harem_types {
 		max_width = 380
 		align = left|nobaseline
 		fonttintcolor = "[TooltipInfo.GetTintColor]"
+	}
+
+	# On the costs below the Keeper: what the household and each task under way take a month
+	type hp_harem_costs_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 18 10 }
+			margin_bottom = 14
+			spacing = 4
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				fonttintcolor = "[TooltipInfo.GetTintColor]"
+				text = "HP_HAREM_COSTS_TITLE"
+			}
+			divider_light = {
+				layoutpolicy_horizontal = expanding
+			}
+			text_single = {
+				visible = "[Not( Or( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_harem_costs_gold'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_harem_costs_prestige'), '(CFixedPoint)0' ) ) )]"
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				fonttintcolor = "[TooltipInfo.GetTintColor]"
+				text = "HP_HAREM_COSTS_NONE"
+			}
+			hp_harem_authority_row = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_value'), '(CFixedPoint)0' )]"
+				tooltip = "HP_HAREM_UPKEEP_BREAKDOWN_TT"
+				using = tooltip_below
+				blockoverride "row_name" { text = "HP_HAREM_COSTS_UPKEEP" }
+				blockoverride "row_value" { text = "HP_HAREM_COSTS_UPKEEP_VALUE" }
+			}
+			hp_harem_authority_row = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_harem_cost_children'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "hp_harem_head_duty_children" }
+				blockoverride "row_value" { text = "HP_HAREM_COSTS_CHILDREN_VALUE" }
+			}
+			hp_harem_authority_row = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_harem_cost_network'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "hp_harem_keeper_duty_network" }
+				blockoverride "row_value" { text = "HP_HAREM_COSTS_NETWORK_VALUE" }
+			}
+			hp_harem_authority_row = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_harem_cost_workshops'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "hp_harem_head_duty_workshops" }
+				blockoverride "row_value" { text = "HP_HAREM_COSTS_WORKSHOPS_VALUE" }
+			}
+			hp_harem_authority_row = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_harem_cost_beauties'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_HAREM_COSTS_BEAUTIES" }
+				blockoverride "row_value" { text = "HP_HAREM_COSTS_BEAUTIES_VALUE" }
+			}
+			hp_harem_authority_row = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_harem_cost_support'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_HAREM_COSTS_SUPPORT" }
+				blockoverride "row_value" { text = "HP_HAREM_COSTS_SUPPORT_VALUE" }
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
 	}
 
 	# On the bar: what the Head's and the Keeper's authority does, and nothing else

@@ -112,7 +112,7 @@ hp_debug_authority_interaction = {
 		debug_only = yes
 		scope:actor = {
 			is_ai = no
-			calyver_harem_authority_flashpoint_trigger = yes
+			calyver_harem_authority_active_trigger = yes
 			OR = {
 				this = scope:recipient
 				is_consort_of = scope:recipient
@@ -161,12 +161,9 @@ hp_debug_authority_interaction = {
 	on_accept = {
 		scope:actor = {
 			if = {
-				limit = { scope:hp_quarrel = yes }
-				trigger_event = calyver_harem_authority.0001
-			}
-			else_if = {
 				limit = {
 					OR = {
+						scope:hp_quarrel = yes
 						scope:hp_complaint = yes
 						scope:hp_too_close = yes
 						scope:hp_caught = yes
@@ -175,8 +172,12 @@ hp_debug_authority_interaction = {
 				save_scope_value_as = {
 					name = hp_debug_scene
 					value = {
-						value = 1
+						value = 0
 						if = {
+							limit = { scope:hp_complaint = yes }
+							value = 1
+						}
+						else_if = {
 							limit = { scope:hp_too_close = yes }
 							value = 2
 						}
@@ -185,6 +186,14 @@ hp_debug_authority_interaction = {
 							value = 3
 						}
 					}
+				}
+				trigger_event = calyver_harem_authority.0091
+			}
+			else_if = {
+				limit = { calyver_harem_authority_flashpoint_trigger = no }
+				save_scope_value_as = {
+					name = hp_debug_scene
+					value = 0
 				}
 				trigger_event = calyver_harem_authority.0091
 			}

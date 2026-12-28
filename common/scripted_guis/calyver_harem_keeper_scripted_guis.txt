@@ -115,3 +115,9 @@ hp_keeper_third_office = {
 	scope = character
 	is_shown = { employs_court_position = hp_harem_support_court_position }
 }
+
+# The ruler supports the Head of the Harem, and not the Keeper (HP_HAREM_COSTS_SUPPORT)
+hp_harem_supports_head = {
+	scope = character
+	is_shown = { var:hp_auth_support ?= flag:head }
+}

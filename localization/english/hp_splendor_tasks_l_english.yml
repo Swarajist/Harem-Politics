@@ -67,8 +67,6 @@
  hp_harem_head_duties_court_position_desc: "The Head of the Harem's work among the people of the household, chosen in the Harem window."
  hp_harem_keeper_duties_court_position: "Chamberlain"
  hp_harem_keeper_duties_court_position_desc: "The $hp_harem_keeper_court_position$'s work in the chambers and at the doors, chosen in the Harem window."
- hp_harem_head_duties_holder_tt: "Is your $hp_harem_head_court_position$"
- hp_harem_keeper_duties_holder_tt: "Is your $hp_harem_keeper_court_position$"
  hp_duties_aptitude_authority: "Authority in the harem"
  hp_duties_strength_desc: "Authority in the harem, and Splendor"
 

@@ -5,6 +5,15 @@
 calyver_harem_spending_level = {
 	value = 0
 	if = {
+		limit = { employs_court_position = hp_harem_keeper_court_position }
+		value = hp_harem_spending_kept
+	}
+}
+# The level they were last at, still kept for a day after a Keeper is gone: a new one appointed at once goes on with it
+# (calyver_harem_spending_revert_check_effect)
+hp_harem_spending_kept = {
+	value = 0
+	if = {
 		limit = { has_variable = hp_harem_spending }
 		value = var:hp_harem_spending
 	}
@@ -212,6 +221,80 @@ calyver_harem_upkeep_value = {
 		limit = { calyver_harem_spending_level >= 4 }
 		value = calyver_harem_upkeep_lavish
 	}
+}
+
+# Root = a ruler. What the tasks under way in their harem cost a month, for the Harem window (HP_HAREM_KEEPER_UPKEEP): each what the
+# task itself costs (hp_harem_head_tasks.txt, hp_harem_duties_tasks.txt, hp_harem_support_tasks.txt), and 0 while it isn't under way
+hp_harem_cost_children = {
+	value = 0
+	if = {
+		limit = {
+			employs_court_position = hp_harem_head_duties_court_position
+			var:hp_head_task ?= flag:children
+		}
+		value = hp_task_children_cost
+	}
+}
+hp_harem_cost_network = {
+	value = 0
+	if = {
+		limit = {
+			employs_court_position = hp_harem_keeper_duties_court_position
+			var:hp_keeper_task ?= flag:network
+		}
+		value = hp_task_network_cost
+	}
+}
+hp_harem_cost_workshops = {
+	value = 0
+	if = {
+		limit = {
+			employs_court_position = hp_harem_head_duties_court_position
+			var:hp_head_task ?= flag:workshops
+		}
+		value = hp_task_workshops_cost
+	}
+}
+hp_harem_cost_beauties = {
+	value = 0
+	if = {
+		limit = {
+			employs_court_position = hp_harem_head_court_position
+			var:hp_beauty_search ?= flag:paragon
+		}
+		value = hp_task_beauties_paragon_cost
+	}
+	else_if = {
+		limit = {
+			employs_court_position = hp_harem_head_court_position
+			OR = {
+				var:hp_beauty_search ?= flag:looks
+				var:hp_beauty_search ?= flag:lineage
+				var:hp_beauty_search ?= flag:wits
+			}
+		}
+		value = hp_task_beauties_cost
+	}
+}
+hp_harem_cost_support = {
+	value = 0
+	if = {
+		limit = {
+			employs_court_position = hp_harem_support_court_position
+			has_variable = hp_auth_support
+		}
+		value = hp_auth_support_cost
+	}
+}
+hp_harem_costs_gold = {
+	value = calyver_harem_upkeep_value
+	add = hp_harem_cost_children
+	add = hp_harem_cost_network
+}
+hp_harem_costs_prestige = {
+	value = hp_harem_cost_workshops
+	add = hp_harem_cost_beauties
+	add = hp_harem_cost_support
 }
 
 ### Primary spouse by favor ###

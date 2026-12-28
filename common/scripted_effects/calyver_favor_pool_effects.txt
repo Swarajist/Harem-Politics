@@ -56,10 +56,10 @@ calyver_favor_pool_clear_effect = {
 # resentment for a cut, each replacing the other).
 calyver_harem_apply_spending_effect = {
 	if = { # The level already set changes nothing
-		limit = { NOT = { calyver_harem_spending_level = $LEVEL$ } }
+		limit = { NOT = { hp_harem_spending_kept = $LEVEL$ } }
 		save_temporary_scope_value_as = {
 			name = hp_old_spending
-			value = calyver_harem_spending_level
+			value = hp_harem_spending_kept
 		}
 		set_variable = {
 			name = hp_harem_spending
@@ -201,35 +201,36 @@ calyver_harem_keeper_task_end_effect = {
 	}
 }
 
-# Root = a player ruler. Without a Keeper's spending task, spending is Low with a Keeper and None without one: once any
-# lock has run out, it returns there (a change not yet locked in is simply undone). Until then Harem Upkeep charges the
+# Root = a player ruler. Without a Keeper, spending is None, whatever it was changed to and when. With one but none of their spending
+# tasks it is Low, once any lock has run out (a change not yet locked in is simply undone); until then Harem Upkeep charges the
 # level that holds.
 calyver_harem_spending_revert_check_effect = {
 	if = {
 		limit = {
-			has_variable = hp_harem_spending_task
 			NOT = { employs_court_position = hp_harem_keeper_court_position }
 		}
 		remove_variable = hp_harem_spending_task
+		remove_variable = hp_harem_spending_lock_months
+		remove_variable = hp_harem_spending_pending
+		if = {
+			limit = {
+				NOT = { hp_harem_spending_kept = 0 }
+			}
+			calyver_harem_apply_spending_effect = { LEVEL = 0 }
+		}
 	}
-	if = {
+	else_if = {
 		limit = {
-			NOT = { has_variable = hp_harem_spending_task }
-			NOT = { has_variable = hp_harem_spending_lock_months }
+			NOR = {
+				has_variable = hp_harem_spending_task
+				has_variable = hp_harem_spending_lock_months
+			}
 		}
 		if = {
 			limit = {
-				employs_court_position = hp_harem_keeper_court_position
-				NOT = { calyver_harem_spending_level = 1 }
+				NOT = { hp_harem_spending_kept = 1 }
 			}
 			calyver_harem_apply_spending_effect = { LEVEL = 1 }
-		}
-		else_if = {
-			limit = {
-				NOT = { employs_court_position = hp_harem_keeper_court_position }
-				NOT = { calyver_harem_spending_level = 0 }
-			}
-			calyver_harem_apply_spending_effect = { LEVEL = 0 }
 		}
 		remove_variable = hp_harem_spending_pending
 	}

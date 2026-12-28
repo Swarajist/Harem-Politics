@@ -11,6 +11,21 @@ on_death = {
 
 calyver_harem_authority_on_death = {
 	effect = {
+		# The Head or the Keeper of a player's harem: their hidden offices, before the game announces the end of each
+		if = {
+			limit = {
+				OR = {
+					has_court_position = hp_harem_head_duties_court_position
+					has_court_position = hp_harem_keeper_duties_court_position
+					has_court_position = hp_harem_support_court_position
+				}
+				exists = court_owner
+			}
+			save_temporary_scope_as = hp_office_dying
+			court_owner = {
+				hp_offices_leave_effect = { WHO = scope:hp_office_dying }
+			}
+		}
 		# One with a vote in a player's harem: it is counted without them the next day
 		if = {
 			limit = {

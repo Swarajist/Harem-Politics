@@ -159,8 +159,8 @@ calyver_harem_authority.0090 = {
 	}
 }
 
-### Debug: one of the rarer scenes at once (hp_debug_authority_interaction). Root = a player ruler, scope:hp_debug_scene = 1 a complaint, 2 Supper
-# for Two, 3 An Unlocked Door. Nothing happens if there is no one for it ###
+### Debug: a quarrel or one of the rarer scenes at once (hp_debug_authority_interaction). Root = a player ruler, scope:hp_debug_scene = 0 a quarrel, 1 a
+# complaint, 2 Supper for Two, 3 An Unlocked Door. The last two take whoever there is if no one fits, and a message says when there is no one ###
 calyver_harem_authority.0091 = {
 	type = character_event
 	hidden = yes
@@ -168,19 +168,80 @@ calyver_harem_authority.0091 = {
 	trigger = {
 		is_ai = no
 		exists = scope:hp_debug_scene
-		calyver_harem_authority_flashpoint_trigger = yes
 	}
 
 	immediate = {
+		calyver_harem_scene_clear_effect = { SCOPE = hp_companion }
+		calyver_harem_scene_clear_effect = { SCOPE = hp_complainer }
 		if = {
+			limit = { scope:hp_debug_scene = 0 }
+			if = {
+				limit = { calyver_harem_authority_flashpoint_trigger = yes }
+				trigger_event = calyver_harem_authority.0001
+			}
+			else = {
+				hp_debug_no_one_effect = { WHY = seats }
+			}
+		}
+		else_if = {
 			limit = { scope:hp_debug_scene = 1 }
 			calyver_harem_complaint_start_effect = yes
+			if = {
+				limit = { NOT = { exists = scope:hp_complainer } }
+				hp_debug_no_one_effect = { WHY = complaint }
+			}
 		}
 		else_if = {
 			limit = { scope:hp_debug_scene = 2 }
 			calyver_harem_too_close_start_effect = yes
+			if = {
+				limit = {
+					NOT = { exists = scope:hp_companion }
+					var:hp_auth_keeper_char ?= { is_alive = yes }
+				}
+				var:hp_auth_keeper_char = { save_scope_as = hp_keeper }
+				random_consort = {
+					limit = { calyver_harem_scene_consort_trigger = yes }
+					save_scope_as = hp_companion
+				}
+				if = {
+					limit = { exists = scope:hp_companion }
+					trigger_event = calyver_harem_authority.1013
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:hp_companion } }
+				hp_debug_no_one_effect = { WHY = too_close }
+			}
 		}
-		else = { calyver_harem_caught_start_effect = yes }
+		else = {
+			calyver_harem_caught_start_effect = yes
+			if = {
+				limit = {
+					NOT = { exists = scope:hp_companion }
+					var:hp_auth_head_char ?= {
+						is_alive = yes
+						is_adult = yes
+					}
+				}
+				var:hp_auth_head_char = { save_scope_as = hp_head }
+				random_consort = {
+					limit = {
+						calyver_harem_scene_consort_trigger = yes
+						NOT = { is_close_or_extended_family_of = scope:hp_head }
+					}
+					save_scope_as = hp_companion
+				}
+				if = {
+					limit = { exists = scope:hp_companion }
+					trigger_event = calyver_harem_authority.1014
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:hp_companion } }
+				hp_debug_no_one_effect = { WHY = caught }
+			}
+		}
 	}
 }
 
@@ -990,11 +1051,11 @@ calyver_harem_authority.1014 = {
 	override_background = { reference = bedchamber }
 	left_portrait = {
 		character = scope:hp_head
-		animation = shame
+		animation = shock
 	}
 	right_portrait = {
 		character = scope:hp_companion
-		animation = shock
+		animation = shame
 	}
 
 	trigger = {
