@@ -1046,7 +1046,8 @@ After a design review. Principle: the game never forces the player to work the s
   - The Head has the harem's people, the Keeper its doors. Oversee Children and Order the Chambers are on opposite sides so
     that both can be under way. The harem's events ask hp_duty_going_trigger beside the Grand Consort's tasks (91 places).
   - The Head at Oversee Children has +3 diplomacy, +25% stress gain and -10% fertility.
-  - The Keeper has three for now; the place at Splendor 3 is open.
+  - The Keeper's fourth, Maintain Decorum, stands just above household spending (2026-12-29): only the button and its tooltip's layout, with X and Y
+    where the effects will be. It can't be chosen ("Not ready yet"). Its second effect is written for Splendor 3, the place still open.
   - A new Head or Keeper starts without a task.
 - **The Head's office** (hp_harem_head_court_position, hp_harem_head_office_*): a court position that goes with the seat.
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.

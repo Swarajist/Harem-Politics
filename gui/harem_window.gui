@@ -2431,9 +2431,8 @@ types harem_types {
 						size = { 52 244 }
 						scissor = yes
 
-						# With three tasks: for a fourth, 6, 6 and 184 high, as the Head's
 						flowcontainer = {
-							position = { 3 52 }
+							position = { 3 6 }
 							direction = vertical
 
 							state = {
@@ -2441,7 +2440,7 @@ types harem_types {
 								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ) )]"
 								duration = 0.3
 								using = Animation_Curve_Default
-								position_y = 52
+								position_y = 6
 								alpha = 1
 							}
 							state = {
@@ -2461,7 +2460,7 @@ types harem_types {
 							}
 
 							widget = {
-								size = { 46 138 }
+								size = { 46 184 }
 
 								flowcontainer = {
 									datacontext = "[GetCourtPositionType( 'hp_harem_keeper_duties_court_position' )]"

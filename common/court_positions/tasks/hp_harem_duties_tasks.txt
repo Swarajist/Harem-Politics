@@ -14,7 +14,8 @@
 #	The second waits for a level of Harem Splendor (hp_duty_second_trigger, hp_duties_refresh_effect).
 #		Run the Palace Workshops has one more, two levels sooner, and its mark goes with the last
 # The Harem window lists them in the order they are written, and marks those whose second effect still waits by that order
-# (gui/harem_window.gui): 5, 4, 3, 2 for the Head, and 5, 4, 2 for the Keeper, who has three for now.
+# (gui/harem_window.gui): 5, 4, 3, 2 for the Head, and 5, 4, 2 for the Keeper,
+# whose fourth, Maintain Decorum, has no effects yet and so no mark.
 
 # What they do is told in their descriptions (X_desc), under "When started", and not by on_start, which the game would head
 # with the officer's name. The Harem window's own tooltip shows them (hp_harem_duty_tooltip): keep the numbers in step
@@ -226,6 +227,38 @@ hp_harem_keeper_duty_guard = {
 	on_monthly = {
 		hidden_effect = { hp_duty_keep_effect = { OFFICE = keeper DUTY = guard } }
 		scope:liege = { hp_keeper_duty_guard_work_effect = yes }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+# A place kept for it, just above household spending: it does nothing yet, and can't be chosen. Its description holds the tooltip's layout, with
+# X and Y where the effects will stand. When it has some: drop is_valid_showing_failures_only, add its work to on_monthly as the others have it,
+# and its mark in the window (hp_harem_duty_mark) if its second effect waits for Splendor
+hp_harem_keeper_duty_decorum = {
+	court_position_types = { hp_harem_keeper_duties_court_position hp_harem_keeper_court_position }
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = hp_duty_not_ready_tt
+			always = no
+		}
+	}
+
+	on_start = {
+		hidden_effect = {
+			hp_duty_start_effect = { OFFICE = keeper DUTY = decorum }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_duty_end_effect = { OFFICE = keeper DUTY = decorum }
+		}
+	}
+	on_monthly = {
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = keeper DUTY = decorum } }
 	}
 
 	ai_will_do = {

@@ -213,11 +213,11 @@
  calyver_harem_authority.1002.third: "\n\n[hp_third.GetFirstName], who is one of the visitors, looks very uncomfortable."
  calyver_harem_authority.1002.a: "I trust [hp_head.GetFirstName] to choose for me."
  calyver_harem_authority.1002.b: "[hp_keeper.GetFirstName] should be the one to decide."
- calyver_harem_authority.1002.c: "You could choose together, could you not?"
+ calyver_harem_authority.1002.c: "Can't you just choose someone together?"
  calyver_harem_authority.1002.d: "Out, all of you! I want to be alone!"
 
  calyver_harem_authority.1003.t: "The Head's Place"
- calyver_harem_authority.1003.desc: "[hp_head.GetFirstName] has been avoiding me lately, and when I finally ask [hp_head.GetHerHim] what is wrong, [hp_head.GetSheHe] bursts into tears.\n\n\"It's [rising_star.GetFirstName]! You spend so much time with [rising_star.GetHerHim], and now [hp_keeper.GetFirstName] has given [rising_star.GetHerHim] a better room and a seat at your side. Everyone says that [rising_star.GetSheHe] is going to be the Head of the Harem soon, and that you will forget all about me!\"\n\nI had no idea that [hp_head.GetSheHe] felt this way. It is true that I have become very fond of [rising_star.GetFirstName], and my Keeper clearly has high hopes for [rising_star.GetHerHim]..."
+ calyver_harem_authority.1003.desc: "[hp_head.GetFirstName] has been avoiding me lately, and when I ask [hp_head.GetHerHim] what is wrong [hp_head.GetSheHe] bursts into tears.\n\n\"It's [rising_star.GetFirstName]! You spend all your time with [rising_star.GetHerHim], and now [hp_keeper.GetFirstName] has given [rising_star.GetHerHim] a better room and a seat next to you! Everyone says that [rising_star.GetSheHe] will be the Head of the Harem before the year is over, and then you will forget all about me!\"\n\nI had no idea that [hp_head.GetSheHe] felt this way. I do like [rising_star.GetFirstName] a lot, that much is true, but the room and the seat were my Keeper's idea and I never gave them much thought."
  calyver_harem_authority.1003.a: "You have nothing to fear, my dear [hp_head.GetFirstName]."
  calyver_harem_authority.1003.b: "Well, [rising_star.GetFirstName] would make a good Head of the Harem."
  calyver_harem_authority.1003.d: "I don't want to talk about this right now."
@@ -266,8 +266,8 @@
 
  calyver_harem_authority.1010.t: "The Keeper or Me"
  calyver_harem_authority.1010.desc: "I am about to go to sleep when there is a knock on my door. It is [hp_head.GetFirstName], and [hp_head.GetSheHe] has clearly been crying.\n\n\"I'm sorry to bother you with this,\" [hp_head.GetSheHe] says, \"but I just can't take it anymore! [hp_keeper.GetFirstName] hates me, and [hp_keeper.GetSheHe] does everything [hp_keeper.GetSheHe] can to make my life miserable. Please, you have to dismiss [hp_keeper.GetHerHim]!\""
- calyver_harem_authority.1010.lover: "\n\nIt breaks my heart to see [hp_head.GetHerHim] like this, but I don't want to lose my Keeper either. If I refuse, will [hp_head.GetFirstName] still love me?"
- calyver_harem_authority.1010.friend: "\n\nI hate to see my friend like this, but I don't want to lose my Keeper either. If I refuse, will [hp_head.GetFirstName] ever forgive me?"
+ calyver_harem_authority.1010.lover: "\n\nI love [hp_head.GetFirstName], and I'm afraid that [hp_head.GetSheHe] will never forgive me if I refuse. But I don't want to lose my Keeper either!"
+ calyver_harem_authority.1010.friend: "\n\n[hp_head.GetFirstName] is a dear friend of mine, and I'm afraid that [hp_head.GetSheHe] will never forgive me if I refuse. But I don't want to lose my Keeper either!"
  calyver_harem_authority.1010.a: "I will dismiss [hp_keeper.GetFirstName] right away!"
  calyver_harem_authority.1010.b: "I'm sorry, [hp_head.GetFirstName], but I need [hp_keeper.GetFirstName]."
  calyver_harem_authority.1010.c: "I can't choose between the two of you!"
@@ -292,7 +292,7 @@
  calyver_harem_authority.1013.c: "[hp_keeper.GetFirstName] has to go. I will find another Keeper."
 
  calyver_harem_authority.1014.t: "An Unlocked Door"
- calyver_harem_authority.1014.desc: "I am looking for [hp_head.GetFirstName], but [hp_head.GetSheHe] is nowhere to be found. One of the maids tells me that [hp_head.GetSheHe] is in [hp_head.GetHerHis] room and doesn't want to be disturbed, but surely that doesn't apply to me?\n\nI open the door and freeze. [hp_head.GetFirstName] is in bed, and [hp_head.GetSheHe] is not alone! [hp_companion.GetFirstName] is with [hp_head.GetHerHim], and quickly hides [hp_companion.GetHerHis] face in [hp_companion.GetHerHis] hands when [hp_companion.GetSheHe] sees me.\n\n\"I... I didn't expect you!\" [hp_head.GetFirstName] stammers."
+ calyver_harem_authority.1014.desc: "I am looking for [hp_head.GetFirstName], but nobody seems to know where [hp_head.GetSheHe] is. In the end one of the maids tells me that [hp_head.GetSheHe] is in [hp_head.GetHerHis] room and doesn't want to be disturbed, but I am sure that she didn't mean me, so I go in anyway.\n\nThat was a mistake. [hp_head.GetFirstName] is in bed with [hp_companion.GetFirstName]! They both stare at me, and [hp_companion.GetFirstName] turns bright red and hides [hp_companion.GetHerHis] face behind the blanket.\n\n\"You could have knocked!\" [hp_head.GetFirstName] shouts at me. As if this were my fault!"
  calyver_harem_authority.1014.a: "I didn't see anything. Nothing at all."
  calyver_harem_authority.1014.b: "Get out, [hp_companion.GetFirstName]! You will never see [hp_head.GetHerHim] again!"
  calyver_harem_authority.1014.c: "How could you do this to me?! You will pay for this!"
