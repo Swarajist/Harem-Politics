@@ -127,37 +127,37 @@ hp_gardener_herbs = {
 
 	scaling_employer_modifiers = {
 		terrible = {
-			health = 0.02
-		}
-		poor = {
 			health = 0.04
 		}
-		average = {
-			health = 0.06
-		}
-		good = {
+		poor = {
 			health = 0.08
 		}
+		average = {
+			health = 0.12
+		}
+		good = {
+			health = 0.16
+		}
 		excellent = {
-			health = 0.1
+			health = 0.2
 		}
 	}
 
 	scaling_employer_court_modifiers = {
 		terrible = {
-			health = 0.02
-		}
-		poor = {
 			health = 0.04
 		}
-		average = {
-			health = 0.06
-		}
-		good = {
+		poor = {
 			health = 0.08
 		}
+		average = {
+			health = 0.12
+		}
+		good = {
+			health = 0.16
+		}
 		excellent = {
-			health = 0.1
+			health = 0.2
 		}
 	}
 
@@ -179,86 +179,8 @@ hp_gardener_herbs = {
 	}
 }
 
-# Remedies for those who hope for a child
-hp_gardener_remedies = {
-	court_position_types = { court_gardener_court_position }
-
-	cost = {
-		round = no
-		gold = {
-			value = 0
-			if = {
-				limit = {
-					scope:liege = {
-						has_treasury = no
-					}
-				}
-				add = {
-					value = monthly_court_position_task_cost
-					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
-					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-				}
-			}
-		}
-		treasury = {
-			value = 0
-			if = {
-				limit = {
-					scope:liege = {
-						has_treasury = yes
-					}
-				}
-				add = {
-					value = monthly_court_position_task_cost
-					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
-					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-				}
-			}
-		}
-	}
-
-	scaling_employer_modifiers = {
-		terrible = {
-			fertility = 0.05
-		}
-		poor = {
-			fertility = 0.1
-		}
-		average = {
-			fertility = 0.15
-		}
-		good = {
-			fertility = 0.2
-		}
-		excellent = {
-			fertility = 0.25
-		}
-	}
-
-	scaling_employer_court_modifiers = {
-		terrible = {
-			fertility = 0.02
-		}
-		poor = {
-			fertility = 0.04
-		}
-		average = {
-			fertility = 0.06
-		}
-		good = {
-			fertility = 0.08
-		}
-		excellent = {
-			fertility = 0.1
-		}
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-# What was once the art of Perfumes
+# What was once the art of Perfumes, for the whole court. More fertility doesn't fill the court with children: the game allows couples without
+# land only one living child (BASE_NR_OF_CHILDREN_PER_COUPLE), so theirs only comes sooner
 hp_gardener_perfumes = {
 	court_position_types = { court_gardener_court_position }
 
@@ -277,22 +199,55 @@ hp_gardener_perfumes = {
 		terrible = {
 			attraction_opinion = 2
 			owned_personal_scheme_success_chance_add = 2
+			fertility = 0.03
 		}
 		poor = {
 			attraction_opinion = 4
 			owned_personal_scheme_success_chance_add = 4
+			fertility = 0.06
 		}
 		average = {
 			attraction_opinion = 6
 			owned_personal_scheme_success_chance_add = 6
+			fertility = 0.09
 		}
 		good = {
 			attraction_opinion = 8
 			owned_personal_scheme_success_chance_add = 8
+			fertility = 0.12
 		}
 		excellent = {
 			attraction_opinion = 10
 			owned_personal_scheme_success_chance_add = 10
+			fertility = 0.15
+		}
+	}
+
+	scaling_employer_court_modifiers = {
+		terrible = {
+			attraction_opinion = 2
+			owned_personal_scheme_success_chance_add = 2
+			fertility = 0.03
+		}
+		poor = {
+			attraction_opinion = 4
+			owned_personal_scheme_success_chance_add = 4
+			fertility = 0.06
+		}
+		average = {
+			attraction_opinion = 6
+			owned_personal_scheme_success_chance_add = 6
+			fertility = 0.09
+		}
+		good = {
+			attraction_opinion = 8
+			owned_personal_scheme_success_chance_add = 8
+			fertility = 0.12
+		}
+		excellent = {
+			attraction_opinion = 10
+			owned_personal_scheme_success_chance_add = 10
+			fertility = 0.15
 		}
 	}
 
