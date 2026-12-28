@@ -172,19 +172,19 @@ hp_art_dance_3_modifier = {
 hp_art_brushwork_1_modifier = {
 	icon = hp_art_brushwork_positive
 	diplomacy = 2
-	intrigue = 1
+	learning = 1
 	attraction_opinion = 5
 }
 hp_art_brushwork_2_modifier = {
 	icon = hp_art_brushwork_positive
 	diplomacy = 2
-	intrigue = 2
+	learning = 2
 	attraction_opinion = 5
 }
 hp_art_brushwork_3_modifier = {
 	icon = hp_art_brushwork_positive
 	diplomacy = 2
-	intrigue = 3
+	learning = 3
 	attraction_opinion = 5
 }
 
@@ -210,19 +210,19 @@ hp_art_verse_3_modifier = {
 hp_art_gardens_1_modifier = {
 	icon = county_modifier_prosperity_positive
 	diplomacy = 2
-	learning = 1
+	intrigue = 1
 	attraction_opinion = 5
 }
 hp_art_gardens_2_modifier = {
 	icon = county_modifier_prosperity_positive
 	diplomacy = 2
-	learning = 2
+	intrigue = 2
 	attraction_opinion = 5
 }
 hp_art_gardens_3_modifier = {
 	icon = county_modifier_prosperity_positive
 	diplomacy = 2
-	learning = 3
+	intrigue = 3
 	attraction_opinion = 5
 }
 
@@ -379,13 +379,13 @@ hp_art_dance_hp_entertainments_3_modifier = {
 hp_art_brushwork_hp_court_artist_2_modifier = {
 	icon = hp_art_brushwork_positive
 	diplomacy = 2
-	intrigue = 5
+	learning = 5
 	attraction_opinion = 5
 }
 hp_art_brushwork_hp_court_artist_3_modifier = {
 	icon = hp_art_brushwork_positive
 	diplomacy = 2
-	intrigue = 6
+	learning = 6
 	attraction_opinion = 5
 }
 hp_art_verse_court_poet_2_modifier = {
@@ -403,27 +403,29 @@ hp_art_verse_court_poet_3_modifier = {
 hp_art_gardens_court_gardener_2_modifier = {
 	icon = county_modifier_prosperity_positive
 	diplomacy = 2
-	learning = 2
+	intrigue = 2
 	stewardship = 3
 	attraction_opinion = 5
 }
 hp_art_gardens_court_gardener_3_modifier = {
 	icon = county_modifier_prosperity_positive
 	diplomacy = 2
-	learning = 3
+	intrigue = 3
 	stewardship = 3
 	attraction_opinion = 5
 }
 hp_art_gardens_court_physician_2_modifier = {
 	icon = county_modifier_prosperity_positive
 	diplomacy = 2
-	learning = 5
+	intrigue = 2
+	learning = 3
 	attraction_opinion = 5
 }
 hp_art_gardens_court_physician_3_modifier = {
 	icon = county_modifier_prosperity_positive
 	diplomacy = 2
-	learning = 6
+	intrigue = 3
+	learning = 3
 	attraction_opinion = 5
 }
 

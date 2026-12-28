@@ -28,14 +28,14 @@ hp_art_to_taste_trigger = {
 		AND = {
 			OR = {
 				var:hp_art ?= flag:dance
-				var:hp_art ?= flag:brushwork
+				var:hp_art ?= flag:gardens
 			}
 			$LIEGE$ = { has_education_intrigue_trigger = yes }
 		}
 		AND = {
 			OR = {
+				var:hp_art ?= flag:brushwork
 				var:hp_art ?= flag:verse
-				var:hp_art ?= flag:gardens
 			}
 			$LIEGE$ = { has_education_learning_trigger = yes }
 		}
@@ -72,14 +72,14 @@ hp_art_pick_to_taste_trigger = {
 		AND = {
 			OR = {
 				var:hp_art_pick_$PICK$ ?= flag:dance
-				var:hp_art_pick_$PICK$ ?= flag:brushwork
+				var:hp_art_pick_$PICK$ ?= flag:gardens
 			}
 			scope:hp_arts_liege = { has_education_intrigue_trigger = yes }
 		}
 		AND = {
 			OR = {
+				var:hp_art_pick_$PICK$ ?= flag:brushwork
 				var:hp_art_pick_$PICK$ ?= flag:verse
-				var:hp_art_pick_$PICK$ ?= flag:gardens
 			}
 			scope:hp_arts_liege = { has_education_learning_trigger = yes }
 		}
@@ -114,14 +114,14 @@ hp_art_skill_is_stewardship_trigger = {
 hp_art_skill_is_intrigue_trigger = {
 	OR = {
 		var:hp_art ?= flag:dance
-		var:hp_art ?= flag:brushwork
+		var:hp_art ?= flag:gardens
 	}
 }
 # Scope: a consort with an art. It goes by their learning
 hp_art_skill_is_learning_trigger = {
 	OR = {
+		var:hp_art ?= flag:brushwork
 		var:hp_art ?= flag:verse
-		var:hp_art ?= flag:gardens
 	}
 }
 

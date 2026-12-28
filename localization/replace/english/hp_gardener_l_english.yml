@@ -1,0 +1,3 @@
+﻿l_english:
+ # VANILLA OVERRIDE (cultural_traditions_l_english.yml, 1.21.2): players can have a Court Gardener without the tradition (zzz_hp_vanilla_court_positions.txt)
+ culture_parameter_can_appoint_court_gardener: "[characters|E] of this [culture|E] are much better as [GetCourtPositionType('court_gardener_court_position').GetName()], and [rulers|E] can have theirs tend the gardens of the capital"

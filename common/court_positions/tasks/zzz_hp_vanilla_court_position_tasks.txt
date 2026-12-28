@@ -1,0 +1,78 @@
+﻿## Harem Politics: VANILLA OVERRIDE (00_royal_architect_tasks.txt, 1.21.2). The last file wins, by key ##
+# The only change: Public Works is for the Royal Architect alone. A Court Gardener has hp_gardener_capital instead (hp_gardener_tasks.txt)
+royal_architect_public_works = {
+	court_position_types = { royal_architect_court_position }
+
+	# Monthly cost for the task
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					multiply = 2
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					multiply = 2
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			character_capital_county_monthly_prosperity_growth_add = 0.01
+		}
+		poor = {
+			character_capital_county_monthly_prosperity_growth_add = 0.02
+		}
+		average = {
+			character_capital_county_monthly_prosperity_growth_add = 0.05
+		}
+		good = {
+			character_capital_county_monthly_prosperity_growth_add = 0.1
+		}
+		excellent = {
+			character_capital_county_monthly_prosperity_growth_add = 0.15
+		}
+	}
+
+	ai_will_do = {
+		value = 50 # Always good
+		if = {
+			limit = {
+				has_treasury = no
+				monthly_character_income < monthly_court_position_task_cost_double
+			}
+			add = -1000
+		}
+		else_if = {
+			limit = {
+				has_treasury = yes
+				monthly_character_treasury_income < monthly_court_position_task_cost_double
+			}
+			add = -1000
+		}
+	}
+}

@@ -1,0 +1,73 @@
+﻿## Harem Politics: the Court Gardener's effects ##
+
+# Root = the Court Gardener; scope:liege. The Court Physician has 1 to 5 more learning, by the gardener's aptitude. Given anew each month,
+# so it ends by itself for a physician who has left
+hp_gardener_herbs_effect = {
+	scope:liege = {
+		random_court_position_holder = {
+			type = court_physician_court_position
+			hp_gardener_herbs_clear_effect = yes
+			if = {
+				limit = {
+					root = { aptitude:court_gardener_court_position >= 4 }
+				}
+				hp_gardener_herbs_give_effect = { LEVEL = 5 }
+			}
+			else_if = {
+				limit = {
+					root = { aptitude:court_gardener_court_position >= 3 }
+				}
+				hp_gardener_herbs_give_effect = { LEVEL = 4 }
+			}
+			else_if = {
+				limit = {
+					root = { aptitude:court_gardener_court_position >= 2 }
+				}
+				hp_gardener_herbs_give_effect = { LEVEL = 3 }
+			}
+			else_if = {
+				limit = {
+					root = { aptitude:court_gardener_court_position >= 1 }
+				}
+				hp_gardener_herbs_give_effect = { LEVEL = 2 }
+			}
+			else = { hp_gardener_herbs_give_effect = { LEVEL = 1 } }
+		}
+	}
+}
+hp_gardener_herbs_end_effect = {
+	scope:liege = {
+		random_court_position_holder = {
+			type = court_physician_court_position
+			hp_gardener_herbs_clear_effect = yes
+		}
+	}
+}
+hp_gardener_herbs_give_effect = {
+	add_character_modifier = {
+		modifier = hp_gardener_herbs_$LEVEL$_modifier
+		months = 2
+	}
+}
+hp_gardener_herbs_clear_effect = {
+	if = {
+		limit = { has_character_modifier = hp_gardener_herbs_1_modifier }
+		remove_character_modifier = hp_gardener_herbs_1_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_gardener_herbs_2_modifier }
+		remove_character_modifier = hp_gardener_herbs_2_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_gardener_herbs_3_modifier }
+		remove_character_modifier = hp_gardener_herbs_3_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_gardener_herbs_4_modifier }
+		remove_character_modifier = hp_gardener_herbs_4_modifier
+	}
+	if = {
+		limit = { has_character_modifier = hp_gardener_herbs_5_modifier }
+		remove_character_modifier = hp_gardener_herbs_5_modifier
+	}
+}

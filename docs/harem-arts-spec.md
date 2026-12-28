@@ -29,8 +29,8 @@ Numbers are starting values. The exact bonuses are left open until the system is
 | Diplomacy | Music | Storytelling |
 | Martial | Martial Pursuits | Board Games |
 | Stewardship | Needlework | Cooking |
-| Intrigue | Dance | Brushwork |
-| Learning | Verse | Gardens and Remedies |
+| Intrigue | Dance | Gardens and Remedies |
+| Learning | Verse | Brushwork |
 
 ---
 
@@ -121,7 +121,7 @@ A consort has a single modifier for all of this, and it changes with her. There 
 | Needlework | patient, diligent | lazy | artisans |
 | Cooking | gluttonous, generous | inappetetic | culinary_art |
 | Dance | lustful, athletic | clubfooted, shy | festivities |
-| Brushwork | shy, deceitful | blind, impatient | scholar_officials, artisans |
+| Brushwork | shy, patient | blind, impatient | scholar_officials, artisans |
 | Verse | lifestyle_poet, journaller | impatient | poetry |
 | Gardens and Remedies | lifestyle_gardener, lifestyle_herbalist | lazy | gardening, medicinal_plants, ce1_ritual_washing |
 
@@ -285,8 +285,8 @@ What the harem is known for outside its walls. Splendor says how grand the harem
 | Songs and Stories | Music, Storytelling | Popular opinion; tyranny fades faster | Less dread: people laugh at the songs about you |
 | Arms and Strategy | Martial Pursuits, Board Games | Opinion of glory hound vassals; prowess | Clergy's opinion: they think that your consorts shouldn't carry weapons |
 | Fine Living | Needlework, Cooking | Powerful vassals' opinion | The harem costs more to keep |
-| Allure | Dance, Brushwork | Attraction; personal schemes | Less piety each month: people talk |
-| Learning | Verse, Gardens and Remedies | Clergy's and courtly vassals' opinion | Opinion of glory hound vassals: they think you have gone soft |
+| Allure | Dance, Gardens and Remedies (perfumes) | Attraction; personal schemes | Less piety each month: people talk |
+| Learning | Verse, Brushwork | Clergy's and courtly vassals' opinion | Opinion of glory hound vassals: they think you have gone soft |
 
 - **Points:** Beginner 1, Accomplished 2, Renowned 4, each Work 2.
 - **To gain one:** 8 points in its two arts, 2 more than any other, and Splendor 3. So it takes more than one consort: one who is
@@ -344,7 +344,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 | Dance | Master of Entertainments (ours) | Yes |
 | Brushwork | Court Artist (ours); Court Calligrapher in China, Korea and Japan | Yes |
 | Verse | Court Poet | Yes, for players (see below) |
-| Gardens and Remedies | Court Gardener, Court Physician | Yes |
+| Gardens and Remedies | Court Gardener (vanilla's, changed), otherwise Court Physician | Yes |
 
 - Vanilla bars the employer's spouse from the posts of Music and Verse as well. For players that is lifted
   (`court_musician_validity_trigger` and `court_poet_validity_trigger` in `zzz_calyver_vanilla_trigger_overrides.txt`); AI courts keep
@@ -357,11 +357,19 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
   Without a royal court (below a king, or without the DLC) there is no food amenity: the saving is for feasts instead, and the food
   counts as modest for the task.
 - **Court Artist:** players only, from a county up, listed just before the Court Poet, and open to tribes and nomads as well. China, Korea
-  and Japan have a Court Calligrapher instead: the same post under another name. Intrigue, with the Royal Cook's scale. By aptitude: enemy
+  and Japan have a Court Calligrapher instead: the same post under another name. Learning, with the Royal Cook's scale. By aptitude: enemy
   schemes against the ruler are 2 to 10 points less likely to work. Two tasks: **Send Gifts Abroad** (costs gold; other rulers' opinion +3
   to +15, and 5% to 15% more merit where there is merit) and **Keep an Eye on the Harem** (no cost, but the other consorts' opinion of the
   ruler -5). With the second, the Court Artist is one of those who may catch a plotter, at once or in the yearly look into old plots, by
   their intrigue. If they plot themselves, they are harder to catch: 10 points less at once, and half the chance each year.
+- **Court Gardener:** vanilla's position, overridden (`zzz_hp_vanilla_court_positions.txt`). Players of any culture but nomads can have one;
+  AI rulers still need a tradition with `can_appoint_court_gardener` (Garden Architects or Ephemeral Grace). Aptitude is harder: twice
+  Stewardship plus twice Intrigue, up to 50 each, so about 10 / 15 / 20 in both for Average / Good / Excellent. A gardener of a culture with one of the
+  traditions has 25 more. Always: courtiers' and guests' opinion +2 to +15 (vanilla: 10). Four tasks: **Tend the Capital's Gardens** (needs the
+  tradition; vanilla's prosperity for having a gardener and for Public Works together, which is the Royal Architect's alone now), **Grow
+  Medicinal Herbs** (a little health for the court; the Court Physician has 1 to 5 more Learning, which is what treatments go by), **Prepare
+  Fertility Remedies** (ruler +5% to +25%, everyone else at court +2% to +10%) and **Mix Perfumes** (costs prestige; attraction +2 to +10, and
+  personal schemes 2 to 10 points more likely to work).
 - **Master of Entertainments:** teaches the shown arts, a lesson (+25 practice) every 4 to 12 months by aptitude, and arranges the
   dinner for a public proving, so those come sooner with a good one: +25% practice from Accomplished for each step of aptitude.
 - **Warden of the Children:** a storyteller in this post teaches as if her aptitude were one step higher.

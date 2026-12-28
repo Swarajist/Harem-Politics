@@ -522,7 +522,7 @@ hp_art_ask_skill = {
 	}
 	text = {
 		trigger = { var:hp_art_ask ?= flag:hp_court_artist }
-		localization_key = hp_art_post_skill_intrigue
+		localization_key = hp_art_post_skill_learning
 	}
 	text = {
 		trigger = { var:hp_art_ask ?= flag:court_poet }

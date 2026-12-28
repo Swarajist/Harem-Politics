@@ -1,0 +1,21 @@
+﻿## Harem Politics: the Court Physician, while the Court Gardener grows herbs for them, by the gardener's aptitude (hp_gardener_herbs_effect) ##
+hp_gardener_herbs_1_modifier = {
+	icon = treat_positive
+	learning = 1
+}
+hp_gardener_herbs_2_modifier = {
+	icon = treat_positive
+	learning = 2
+}
+hp_gardener_herbs_3_modifier = {
+	icon = treat_positive
+	learning = 3
+}
+hp_gardener_herbs_4_modifier = {
+	icon = treat_positive
+	learning = 4
+}
+hp_gardener_herbs_5_modifier = {
+	icon = treat_positive
+	learning = 5
+}

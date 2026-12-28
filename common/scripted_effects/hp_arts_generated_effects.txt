@@ -393,21 +393,21 @@ hp_art_choose_picks_effect = {
 		limit = {
 			NOR = {
 				var:hp_art_pick_1 ?= flag:dance
-				var:hp_art_pick_1 ?= flag:brushwork
+				var:hp_art_pick_1 ?= flag:gardens
 			}
 		}
 		hp_art_weigh_second_effect = { ART = dance }
-		hp_art_weigh_second_effect = { ART = brushwork }
+		hp_art_weigh_second_effect = { ART = gardens }
 	}
 	if = {
 		limit = {
 			NOR = {
+				var:hp_art_pick_1 ?= flag:brushwork
 				var:hp_art_pick_1 ?= flag:verse
-				var:hp_art_pick_1 ?= flag:gardens
 			}
 		}
+		hp_art_weigh_second_effect = { ART = brushwork }
 		hp_art_weigh_second_effect = { ART = verse }
-		hp_art_weigh_second_effect = { ART = gardens }
 	}
 	save_scope_value_as = {
 		name = hp_art_best
@@ -439,14 +439,14 @@ hp_art_choose_picks_effect = {
 			scope:hp_arts_liege = { has_education_intrigue_trigger = yes }
 		}
 		hp_art_weigh_taste_effect = { ART = dance }
-		hp_art_weigh_taste_effect = { ART = brushwork }
+		hp_art_weigh_taste_effect = { ART = gardens }
 	}
 	if = {
 		limit = {
 			scope:hp_arts_liege = { has_education_learning_trigger = yes }
 		}
+		hp_art_weigh_taste_effect = { ART = brushwork }
 		hp_art_weigh_taste_effect = { ART = verse }
-		hp_art_weigh_taste_effect = { ART = gardens }
 	}
 	if = {
 		limit = {
@@ -1294,7 +1294,7 @@ hp_art_help_holder_effect = {
 		limit = {
 			scope:hp_artist = { var:hp_art_ask ?= flag:hp_court_artist }
 		}
-		add_intrigue_skill = 1
+		add_learning_skill = 1
 	}
 	else_if = {
 		limit = {

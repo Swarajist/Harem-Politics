@@ -7,7 +7,7 @@ hp_court_artist_court_position = {
 	sort_order = 181 # Just before vanilla's Court Poet (180)
 	max_available_positions = 1
 	minimum_rank = county
-	skill = intrigue
+	skill = learning
 
 	court_position_asset = {
 		trigger = {
@@ -75,10 +75,10 @@ hp_court_artist_court_position = {
 	aptitude = {
 		value = 0
 		add = {
-			value = intrigue
+			value = learning
 			multiply = 3.5
 			max = 90
-			desc = court_position_skill_intrigue
+			desc = court_position_skill_learning
 		}
 		if = {
 			limit = { has_trait = patient }

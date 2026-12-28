@@ -308,7 +308,7 @@ hp_art_talent_dance = {
 hp_art_talent_brushwork = {
 	value = 0
 	add = {
-		value = intrigue
+		value = learning
 		multiply = 2.5
 		min = 0
 		max = 50
@@ -322,7 +322,7 @@ hp_art_talent_brushwork = {
 		add = 10
 	}
 	if = {
-		limit = { has_trait = deceitful }
+		limit = { has_trait = patient }
 		add = 10
 	}
 	if = {
@@ -383,7 +383,7 @@ hp_art_talent_verse = {
 hp_art_talent_gardens = {
 	value = 0
 	add = {
-		value = learning
+		value = intrigue
 		multiply = 2.5
 		min = 0
 		max = 50

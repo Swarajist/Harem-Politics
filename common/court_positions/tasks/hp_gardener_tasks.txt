@@ -1,0 +1,302 @@
+﻿## Harem Politics: the Court Gardener's tasks (zzz_hp_vanilla_court_positions.txt) ##
+
+# Rulers whose culture has the tradition: what vanilla gives for having a Court Gardener, and for Public Works on top of it
+hp_gardener_capital = {
+	court_position_types = { court_gardener_court_position }
+
+	is_valid_showing_failures_only = {
+		scope:liege = {
+			custom_tooltip = {
+				text = hp_gardener_capital_culture_tt
+				culture = { has_cultural_parameter = can_appoint_court_gardener }
+			}
+		}
+	}
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					multiply = 2
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					multiply = 2
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			character_capital_county_monthly_prosperity_growth_add = 0.06
+		}
+		poor = {
+			character_capital_county_monthly_prosperity_growth_add = 0.12
+		}
+		average = {
+			character_capital_county_monthly_prosperity_growth_add = 0.25
+		}
+		good = {
+			character_capital_county_monthly_prosperity_growth_add = 0.45
+		}
+		excellent = {
+			character_capital_county_monthly_prosperity_growth_add = 0.65
+		}
+	}
+
+	ai_will_do = {
+		value = 50 # Always good
+		if = {
+			limit = {
+				has_treasury = no
+				monthly_character_income < monthly_court_position_task_cost_double
+			}
+			add = -1000
+		}
+		else_if = {
+			limit = {
+				has_treasury = yes
+				monthly_character_treasury_income < monthly_court_position_task_cost_double
+			}
+			add = -1000
+		}
+	}
+}
+
+# Everyone at court is a little healthier, and the Court Physician does better: nothing in the game improves treatments as such, but they
+# go by the physician's learning (hp_gardener_herbs_effect)
+hp_gardener_herbs = {
+	court_position_types = { court_gardener_court_position }
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			health = 0.02
+		}
+		poor = {
+			health = 0.04
+		}
+		average = {
+			health = 0.06
+		}
+		good = {
+			health = 0.08
+		}
+		excellent = {
+			health = 0.1
+		}
+	}
+
+	scaling_employer_court_modifiers = {
+		terrible = {
+			health = 0.02
+		}
+		poor = {
+			health = 0.04
+		}
+		average = {
+			health = 0.06
+		}
+		good = {
+			health = 0.08
+		}
+		excellent = {
+			health = 0.1
+		}
+	}
+
+	on_start = {
+		custom_tooltip = hp_gardener_herbs_tt
+		hidden_effect = { hp_gardener_herbs_effect = yes }
+	}
+
+	on_end = {
+		hidden_effect = { hp_gardener_herbs_end_effect = yes }
+	}
+
+	on_monthly = {
+		hidden_effect = { hp_gardener_herbs_effect = yes }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+# Remedies for those who hope for a child
+hp_gardener_remedies = {
+	court_position_types = { court_gardener_court_position }
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			fertility = 0.05
+		}
+		poor = {
+			fertility = 0.1
+		}
+		average = {
+			fertility = 0.15
+		}
+		good = {
+			fertility = 0.2
+		}
+		excellent = {
+			fertility = 0.25
+		}
+	}
+
+	scaling_employer_court_modifiers = {
+		terrible = {
+			fertility = 0.02
+		}
+		poor = {
+			fertility = 0.04
+		}
+		average = {
+			fertility = 0.06
+		}
+		good = {
+			fertility = 0.08
+		}
+		excellent = {
+			fertility = 0.1
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+# What was once the art of Perfumes
+hp_gardener_perfumes = {
+	court_position_types = { court_gardener_court_position }
+
+	cost = {
+		round = no
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			attraction_opinion = 2
+			owned_personal_scheme_success_chance_add = 2
+		}
+		poor = {
+			attraction_opinion = 4
+			owned_personal_scheme_success_chance_add = 4
+		}
+		average = {
+			attraction_opinion = 6
+			owned_personal_scheme_success_chance_add = 6
+		}
+		good = {
+			attraction_opinion = 8
+			owned_personal_scheme_success_chance_add = 8
+		}
+		excellent = {
+			attraction_opinion = 10
+			owned_personal_scheme_success_chance_add = 10
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
