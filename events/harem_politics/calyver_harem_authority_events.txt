@@ -407,10 +407,6 @@ calyver_harem_authority.1004 = {
 		name = calyver_harem_authority.1004.c
 		calyver_harem_authority_split_effect = yes
 	}
-	option = { # Let them settle it
-		name = calyver_harem_authority.1004.d
-		calyver_harem_authority_settle_effect = yes
-	}
 }
 
 ### In the Head's Name: the Head ill, wounded or away, and the Keeper gives the orders ###

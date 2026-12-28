@@ -12,6 +12,8 @@ Every text of the first round has two or three other versions in `harem-authorit
   text built as complaint, bridging sentence ("X does not deny it"), reply; the same four answers each time; answers that read as rulings, without a temper.
   So: "can't" and "she's"; servants say "my liege"; name the actual cups, blanket or order; people get angry, rude or silly; a ruler may be cruel, amused,
   bored or loving in the answers; leave out the compromise or "settle it yourselves" from some events.
+- **And the second drafts** (all fourteen spotted again, less surely): they read like a household comedy. So: no punchline or comeback to end on, a bored answer
+  in few of them, a line of what the ruler feels or notices, servants more formal than consorts, no "a hundred times". The third drafts haven't been tested.
 - Not every event in the same shape. Vary who speaks first, and use "Settle it between yourselves" once.
 - The answers reply to what was asked, in nine words or fewer.
 - Nothing that may be false in play: the Head may be a relative, ill at home, or new; there may be no children; the harem may be tiny or in a hot country.
