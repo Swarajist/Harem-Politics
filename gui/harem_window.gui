@@ -3125,25 +3125,19 @@ types harem_types {
 			block "row_value" {}
 		}
 	}
-	# A line under it
-	type hp_harem_authority_line = hbox {
+	# An effect under them, as the game writes effects: a bullet, its name, its icon and value
+	type hp_harem_authority_effect = hbox {
 		layoutpolicy_horizontal = expanding
-		margin_left = 20
 
 		text_single = {
+			align = nobaseline
 			fonttintcolor = "[TooltipInfo.GetTintColor]"
-			block "row_name" {}
+			block "effect_text" {}
 		}
 		expand = {}
-		text_single = {
-			align = right
-			margin_left = 30
-			fonttintcolor = "[TooltipInfo.GetTintColor]"
-			block "row_value" {}
-		}
 	}
 
-	# On the bar: who holds what and what it brings, and what whoever leads makes of it
+	# On the bar: who holds what, what it brings, and what whoever leads makes of it
 	type hp_harem_authority_tooltip = widget {
 		alwaystransparent = no
 		using = GeneralTooltipSetup
@@ -3157,12 +3151,12 @@ types harem_types {
 
 		vbox = {
 			set_parent_size_to_minimum = yes
-			margin = { 20 12 }
-			margin_bottom = 18
-			spacing = 5
+			margin = { 18 10 }
+			margin_bottom = 14
+			spacing = 2
 
 			hp_harem_authority_row = {
-				minimumsize = { 330 0 }
+				minimumsize = { 290 0 }
 				blockoverride "row_name" { text = "HP_AUTH_BAR_TITLE" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_STATE" }
 			}
@@ -3174,85 +3168,56 @@ types harem_types {
 				blockoverride "row_name" { text = "HP_AUTH_BAR_HEAD_NAME" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_HEAD_VALUE" }
 			}
-			hp_harem_authority_line = {
-				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_votes_head'), '(CFixedPoint)0' )]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_VOTES" }
-				blockoverride "row_value" { text = "HP_AUTH_BAR_HEAD_VOTES" }
-			}
-			hp_harem_authority_line = {
-				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_FAVOR" }
-				blockoverride "row_value"
-				{
-					text = "HP_AUTH_BAR_FAVOR_VALUE"
-					tooltip = "HP_AUTH_BAR_FAVOR_TT"
-					using = tooltip_below
-				}
-			}
-			hp_harem_authority_line = {
-				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_SPLENDOR" }
-				blockoverride "row_value"
-				{
-					text = "HP_AUTH_BAR_SPLENDOR_VALUE"
-					tooltip = "HP_AUTH_BAR_SPLENDOR_TT"
-					using = tooltip_below
-				}
-			}
 			hp_harem_authority_officer = {
-				margin_top = 6
 				blockoverride "row_color" { texture = "gfx/interface/progressbars/hp_authority_keeper.dds" }
 				blockoverride "row_name" { text = "HP_AUTH_BAR_KEEPER_NAME" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_KEEPER_VALUE" }
 			}
-			hp_harem_authority_line = {
-				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_votes_keeper'), '(CFixedPoint)0' )]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_VOTES" }
-				blockoverride "row_value" { text = "HP_AUTH_BAR_KEEPER_VOTES" }
-			}
-			hp_harem_authority_line = {
-				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_COST" }
-				blockoverride "row_value"
-				{
-					text = "HP_AUTH_BAR_COST_VALUE"
-					tooltip = "HP_AUTH_BAR_COST_TT"
-					using = tooltip_below
-				}
-			}
-			hp_harem_authority_line = {
-				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_FALL" }
-				blockoverride "row_value"
-				{
-					text = "HP_AUTH_BAR_FALL_VALUE"
-					tooltip = "HP_AUTH_BAR_FALL_TT"
-					using = tooltip_below
-				}
-			}
 			hp_harem_authority_officer = {
 				visible = "[NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_unclaimed'), '(CFixedPoint)0' )]"
-				margin_top = 6
 				blockoverride "row_color" { texture = "gfx/interface/progressbars/hp_authority_undecided.dds" }
 				blockoverride "row_name" { text = "HP_AUTH_BAR_NONE" }
 				blockoverride "row_value" { text = "HP_AUTH_BAR_NONE_VALUE" }
+			}
+			divider_light = {
+				visible = "[Or( GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet, GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet )]"
+				layoutpolicy_horizontal = expanding
+			}
+			hp_harem_authority_effect = {
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_head_char').IsSet]"
+				blockoverride "effect_text"
+				{
+					text = "HP_AUTH_BAR_SPLENDOR"
+					tooltip = "HP_AUTH_BAR_SPLENDOR_TT"
+					using = tooltip_below
+				}
+			}
+			hp_harem_authority_effect = {
+				visible = "[GetPlayer.MakeScope.Var('hp_auth_keeper_char').IsSet]"
+				blockoverride "effect_text"
+				{
+					text = "HP_AUTH_BAR_COST"
+					tooltip = "HP_AUTH_BAR_COST_TT"
+					using = tooltip_below
+				}
 			}
 			# While one of them leads: whom they look after, and whom not
 			divider_light = {
 				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
 				layoutpolicy_horizontal = expanding
 			}
-			hp_harem_authority_row = {
+			hp_harem_authority_effect = {
 				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_ABUSE" }
-				blockoverride "row_value" { text = "HP_AUTH_BAR_ABUSE_WHO" }
-			}
-			hp_harem_authority_line = {
-				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_CIRCLE" }
-				blockoverride "row_value"
+				blockoverride "effect_text"
 				{
-					text = "HP_AUTH_BAR_CIRCLE_VALUE"
+					text = "HP_AUTH_BAR_ABUSE"
+				}
+			}
+			hp_harem_authority_effect = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
+				blockoverride "effect_text"
+				{
+					text = "HP_AUTH_BAR_CIRCLE"
 					using = tooltip_below
 					tooltipwidget = {
 						hp_harem_authority_names = {
@@ -3271,30 +3236,30 @@ types harem_types {
 					}
 				}
 			}
-			hp_harem_authority_line = {
+			hp_harem_authority_effect = {
 				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_OTHERS" }
-				blockoverride "row_value"
+				blockoverride "effect_text"
 				{
-					text = "HP_AUTH_BAR_OTHERS_VALUE"
+					text = "HP_AUTH_BAR_OTHERS"
 					tooltip = "HP_AUTH_BAR_OTHERS_TT"
 					using = tooltip_below
 				}
 			}
-			hp_harem_authority_line = {
+			hp_harem_authority_effect = {
 				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' )]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_GRUDGE" }
-				blockoverride "row_value"
+				blockoverride "effect_text"
 				{
-					text = "HP_AUTH_BAR_GRUDGE_VALUE"
+					text = "HP_AUTH_BAR_GRUDGE"
 					tooltip = "HP_AUTH_BAR_GRUDGE_TT"
 					using = tooltip_below
 				}
 			}
-			hp_harem_authority_line = {
+			hp_harem_authority_effect = {
 				visible = "[And( And( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_abuse_percent'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_state'), '(CFixedPoint)0' ) ) ), GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_auth_trimmed_gold'), '(CFixedPoint)0' ) )]"
-				blockoverride "row_name" { text = "HP_AUTH_BAR_SAVED" }
-				blockoverride "row_value" { text = "HP_AUTH_BAR_SAVED_VALUE" }
+				blockoverride "effect_text"
+				{
+					text = "HP_AUTH_BAR_SAVED"
+				}
 			}
 		}
 

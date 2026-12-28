@@ -140,11 +140,6 @@ hp_favor_fade_bucket_effect = {
 			value = {
 				value = hp_fav_$BUCKET$_fade
 				multiply = $MONTHS$
-				# What is lost wears off as fast as ever
-				if = {
-					limit = { var:hp_fav_b_$BUCKET$ > 0 }
-					multiply = scope:harem_liege.var:hp_fav_fall
-				}
 			}
 		}
 		save_temporary_scope_value_as = {
@@ -341,11 +336,6 @@ hp_favor_player_update_effect = {
 	set_variable = {
 		name = hp_fav_step
 		value = hp_fav_step_value
-	}
-	# How much of that is left for whoever stands above where they are going: the Harem Keeper's authority slows the fall
-	set_variable = {
-		name = hp_fav_fall
-		value = hp_auth_fall_factor
 	}
 	# Who claims a share this update: the consorts, and the household's grown kin (hp_kin_claimant_trigger). Kin who no
 	# longer claim lose what they kept for it.
@@ -942,10 +932,6 @@ hp_favor_pay_consort_effect = {
 			value = var:hp_fav_target
 			subtract = var:hp_fav_earned
 			multiply = scope:harem_liege.var:hp_fav_step
-			if = {
-				limit = { var:hp_fav_target < var:hp_fav_earned }
-				multiply = scope:harem_liege.var:hp_fav_fall
-			}
 		}
 	}
 	set_variable = {
@@ -1241,10 +1227,6 @@ hp_kin_pay_effect = {
 			value = var:hp_fav_target
 			subtract = var:hp_kept_earned
 			multiply = scope:harem_liege.var:hp_fav_step
-			if = {
-				limit = { var:hp_fav_target < var:hp_kept_earned }
-				multiply = scope:harem_liege.var:hp_fav_fall
-			}
 		}
 	}
 	set_variable = {
@@ -2094,7 +2076,7 @@ hp_favor_clear_player_state_effect = {
 		remove_variable = hp_fav_surplus
 		remove_variable = hp_fav_rate
 		remove_variable = hp_fav_step
-		remove_variable = hp_fav_fall
+		remove_variable = hp_fav_fall # from saves of 2026-12-24 to 28
 		remove_variable = hp_fav_kid_stake
 		remove_variable = hp_fav_sharp
 		remove_variable = hp_fav_members

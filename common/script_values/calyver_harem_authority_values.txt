@@ -850,9 +850,8 @@ hp_auth_keeper_dismissal_factor = {
 }
 
 ### What authority brings ###
-# The Head's makes the household give more favor and raises the Splendor Baseline; the Keeper's makes the household cost less, and favor and
-# condition fall slower (not rise slower). Each goes by their authority, half as much again for whoever leads (hp_auth_state). With the other
-# seat empty, 50 of it counts at most
+# The Head's raises the Splendor Baseline, and the Keeper's makes the household cost less. Each goes by their authority, half as much again for
+# whoever leads (hp_auth_state). With the other seat empty, 50 of it counts at most
 
 # How much of an officer's authority counts for it
 hp_auth_power_leader = 1.5
@@ -888,14 +887,8 @@ hp_auth_keeper_power = {
 	}
 }
 # For each point of it, in percent (the tooltips write them out for ten)
-hp_auth_favor_each = 0.1
 hp_auth_splendor_each = 0.2
 hp_auth_cost_each = 0.3
-hp_auth_fall_each = 0.4
-hp_auth_favor_percent = {
-	value = hp_auth_head_power
-	multiply = hp_auth_favor_each
-}
 hp_auth_splendor_percent = {
 	value = hp_auth_head_power
 	multiply = hp_auth_splendor_each
@@ -904,33 +897,15 @@ hp_auth_cost_percent = {
 	value = hp_auth_keeper_power
 	multiply = hp_auth_cost_each
 }
-hp_auth_fall_percent = {
-	value = hp_auth_keeper_power
-	multiply = hp_auth_fall_each
-}
 # As the tooltips show the Keeper's: less
 hp_auth_cost_shown = {
 	value = hp_auth_cost_percent
 	multiply = -1
 }
-hp_auth_fall_shown = {
-	value = hp_auth_fall_percent
-	multiply = -1
-}
 # What to multiply by
-hp_auth_favor_factor = {
-	value = hp_auth_favor_percent
-	divide = 100
-	add = 1
-}
 hp_auth_splendor_factor = {
 	value = hp_auth_splendor_percent
 	divide = 100
-	add = 1
-}
-hp_auth_fall_factor = {
-	value = hp_auth_fall_percent
-	divide = -100
 	add = 1
 }
 # The Keeper's two savings: by their authority, and what a Tight Purse keeps from people (var:hp_auth_trimmed, a part of 1)

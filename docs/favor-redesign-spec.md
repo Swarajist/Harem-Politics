@@ -1171,14 +1171,12 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   gold and blue buttons beside their names in the list of the undecided. 25 toward the Head or the Keeper for 3 years, about the person and not the
   seat, once at a time (again at once if that officer is replaced); a falling-out still outweighs it. Costs 25 prestige for each point of authority their vote is worth (25 Unfavored, 150
   Beloved). They think 10 less of the ruler, fading over five years, and gain 48 favor ("noticeable"; kin 48 of their standing, or 5 of the care bar).
-- **What authority brings** (2026-12-24; `hp_auth_head_power`, `hp_auth_keeper_power`). For every 10 of an officer's authority:
+- **What authority brings** (2026-12-24, one bonus each since 2026-12-28 at the user's word; `hp_auth_head_power`, `hp_auth_keeper_power`). For every 10 of an officer's authority:
 
   | | | At 40 | At 60, leading |
   |---|---|---|---|
-  | Head | Favor of the household (base and spending pot) +1% | +4% | +9% |
   | Head | Splendor Baseline +2%, on all of it | +8% | +18% |
   | Keeper | Household cost -3% | -12% | -27% |
-  | Keeper | Favor, kin's standing and the kept bar fall 4% slower (never rise slower) | -16% | -36% |
 
   Whoever leads (`hp_auth_state` 1 or -1, 15 ahead) brings half as much again. With the other seat empty no one leads and 50 counts at most.
 - **The leader's circle** (`hp_auth_circle`): a third of those who back them, 1 to 6, the staunchest first; a leading Head counts as in it. Only while one leads.
