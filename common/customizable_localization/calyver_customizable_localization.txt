@@ -2342,19 +2342,13 @@ hp_step_relation_to_player = {
 	text = {
 		trigger = {
 			is_female = yes
-			any_relation = {
-				type = hp_step_child
-				is_ai = no
-			}
+			hp_is_step_parent_of_player_trigger = yes
 		}
 		localization_key = HP_REL_STEP_MOTHER
 	}
 	text = {
 		trigger = {
-			any_relation = {
-				type = hp_step_child
-				is_ai = no
-			}
+			hp_is_step_parent_of_player_trigger = yes
 		}
 		localization_key = HP_REL_STEP_FATHER
 	}

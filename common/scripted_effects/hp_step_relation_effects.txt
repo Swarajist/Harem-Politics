@@ -1,5 +1,5 @@
 ﻿## Harem Politics: step-family scripted relations (hp_step_relations.txt) ##
-# hp_step_parent <-> hp_step_child:			the target is or was married to the owner's parent
+# hp_step_mother/_father, and hp_step_daughter/_son back:	the target is or was married to the owner's parent
 # hp_parent_concubine <-> hp_keeper_child:	the target is or was a concubine of the owner's parent
 # hp_concubine_in_law <-> hp_keeper_parent:	the target is or was a concubine of the owner's child
 # Hooks are in hp_step_relations_on_actions.txt and only run for player families, to keep saves small.
@@ -45,18 +45,14 @@ hp_step_relations_link_parent_partner_effect = {
 				limit = { has_relation_hp_parent_concubine = $PARTNER$ }
 				remove_relation_hp_parent_concubine = $PARTNER$
 			}
-			if = {
-				limit = { NOT = { has_relation_hp_step_parent = $PARTNER$ } }
-				set_relation_hp_step_parent = {
-					target = $PARTNER$
-					reason = hp_step_parent_reason
-					involved_character = $PARENT$
-				}
-			}
+			hp_step_relations_set_step_effect = { PARENT = $PARENT$ PARTNER = $PARTNER$ }
 		}
 		else_if = {
 			limit = {
-				NOT = { has_relation_hp_step_parent = $PARTNER$ }
+				NOR = {
+					has_relation_hp_step_mother = $PARTNER$
+					has_relation_hp_step_father = $PARTNER$
+				}
 				NOT = { has_relation_hp_parent_concubine = $PARTNER$ }
 				OR = {
 					$PARENT$ = { any_concubine = { this = $PARTNER$ } }
@@ -67,6 +63,57 @@ hp_step_relations_link_parent_partner_effect = {
 			set_relation_hp_parent_concubine = {
 				target = $PARTNER$
 				reason = hp_parent_concubine_reason
+				involved_character = $PARENT$
+			}
+		}
+	}
+}
+
+# Scope: a child, saved as scope:hp_sr_owner. PARENT = their parent, PARTNER = a current or former spouse of that parent.
+# Both sides, each by the sex of the one it names. An older save's hp_step_parent and hp_step_child go with it (opposites).
+hp_step_relations_set_step_effect = {
+	if = {
+		limit = {
+			$PARTNER$ = { is_female = yes }
+			NOT = { has_relation_hp_step_mother = $PARTNER$ }
+		}
+		set_relation_hp_step_mother = {
+			target = $PARTNER$
+			reason = hp_step_parent_reason
+			involved_character = $PARENT$
+		}
+	}
+	else_if = {
+		limit = {
+			$PARTNER$ = { is_male = yes }
+			NOT = { has_relation_hp_step_father = $PARTNER$ }
+		}
+		set_relation_hp_step_father = {
+			target = $PARTNER$
+			reason = hp_step_parent_reason
+			involved_character = $PARENT$
+		}
+	}
+	$PARTNER$ = {
+		if = {
+			limit = {
+				scope:hp_sr_owner = { is_female = yes }
+				NOT = { has_relation_hp_step_daughter = scope:hp_sr_owner }
+			}
+			set_relation_hp_step_daughter = {
+				target = scope:hp_sr_owner
+				reason = hp_step_child_reason
+				involved_character = $PARENT$
+			}
+		}
+		else_if = {
+			limit = {
+				scope:hp_sr_owner = { is_male = yes }
+				NOT = { has_relation_hp_step_son = scope:hp_sr_owner }
+			}
+			set_relation_hp_step_son = {
+				target = scope:hp_sr_owner
+				reason = hp_step_child_reason
 				involved_character = $PARENT$
 			}
 		}
@@ -178,6 +225,15 @@ hp_step_relations_update_player_family_effect = {
 	every_child = {
 		hp_step_relations_link_parent_partners_effect = { PARENT = scope:hp_sr_player }
 	}
+	# What an older save still calls Step-parent, for the children's other parents and the siblings
+	every_child = {
+		limit = { any_relation = { type = hp_step_parent } }
+		hp_step_relations_update_child_effect = yes
+	}
+	every_sibling = {
+		limit = { any_relation = { type = hp_step_parent } }
+		hp_step_relations_update_child_effect = yes
+	}
 }
 
 # Scope: a player who just married or took a concubine. PARTNER = the new spouse or concubine (a saved scope).
@@ -202,8 +258,13 @@ hp_step_relations_newborn_effect = {
 }
 
 # Scope: one of two characters who just became consorts of each other. OTHER = the other one.
-# Drops any step-family link between them; the corresponding side goes with it.
+# Drops any step-family link between them, from both sides.
 hp_step_relations_supersede_effect = {
+	save_temporary_scope_as = hp_sr_superseding
+	hp_step_relations_drop_step_effect = { OTHER = $OTHER$ }
+	$OTHER$ = {
+		hp_step_relations_drop_step_effect = { OTHER = scope:hp_sr_superseding }
+	}
 	if = {
 		limit = { has_relation_hp_step_parent = $OTHER$ }
 		remove_relation_hp_step_parent = $OTHER$
@@ -227,5 +288,25 @@ hp_step_relations_supersede_effect = {
 	if = {
 		limit = { has_relation_hp_keeper_parent = $OTHER$ }
 		remove_relation_hp_keeper_parent = $OTHER$
+	}
+}
+
+# Scope: one of two characters. OTHER = the other one. Drops this one's step relation toward them.
+hp_step_relations_drop_step_effect = {
+	if = {
+		limit = { has_relation_hp_step_mother = $OTHER$ }
+		remove_relation_hp_step_mother = $OTHER$
+	}
+	if = {
+		limit = { has_relation_hp_step_father = $OTHER$ }
+		remove_relation_hp_step_father = $OTHER$
+	}
+	if = {
+		limit = { has_relation_hp_step_daughter = $OTHER$ }
+		remove_relation_hp_step_daughter = $OTHER$
+	}
+	if = {
+		limit = { has_relation_hp_step_son = $OTHER$ }
+		remove_relation_hp_step_son = $OTHER$
 	}
 }

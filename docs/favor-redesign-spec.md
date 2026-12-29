@@ -736,7 +736,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   Rows for the ruler's children name their other parent; rows for other minors name their living mother, or "Orphan". A child of the ruler's with no other parent on
   record has "Unknown". Names are linked.
 - **Headings that stay:** each section has a list of its own under its heading, since the interface can't read how far a list is scrolled. The first
-  section takes the room there is; the second what it needs, up to 265 px, or all of it when the first is folded or empty.
+  section takes the room there is; the second always shows two rows (233 px), or takes all of it when the first is folded or empty.
+- **Relation line:** one relation only, vanilla's `RelationToMeShort` ("Your Daughter"); the step relations' own names come first.
   Lists: `hp_harem_by_*` (consorts), `hp_harem_kin_list`, `hp_harem_young_by_*`, `hp_harem_kids_by_*` (grown).
 - **Starting values:** a harem child's care starts on joining (birth, the window, or the next update) from the mother's
   favor (Favored/Beloved Pampered, Neutral Ordinary, Unfavored Hardship, Forgotten Harsh), seeded into the care-year as
@@ -865,7 +866,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   rites differ.
 - **Elevated concubines** remember who raised them (`var:hp_elevated_by`), named in the Elevated and Former Elevated
   descriptions; a new keeper clears it.
-- **Step relations** (scripted relations, `hp_step_relations.txt`): Step-parent/Step-child, Parent's Concubine/Keeper's
+- **Step relations** (scripted relations, `hp_step_relations.txt`): Stepmother or Stepfather/Stepdaughter or Stepson (four relations
+  without a corresponding one, both sides set by script; Step-parent/Step-child until 2026-12-30 are converted), Parent's Concubine/Keeper's
   Child, Concubine-in-law/Keeper's Parent. Set only where a player's family is involved (marriage, concubinage, birth,
   game start, player change); they persist after the parent's death. Shown as portrait relation icons (redefined
   `disciple_relation_icon[_small]`, `gui/shared/00_hp_portrait_relations.gui`) and as the relation line of Household rows.
@@ -895,7 +897,7 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   (`hp_no_former_spouse_concubinage`); only the Side Chambers allow it.
 - **Removed:** the Consanguinity parent's-partner rule (Cynical/Lustful bullets); the Affinity doctrines cover it.
 - **Affinity names:** Strict / Vertical / Lineal Affinity Taboo, No Affinity Taboo (one name in list and tooltip).
-- **Step relations** use `special_guest` so a courtier shows as "Step-parent" rather than "Courtier and Step-parent".
+- **Step relations** use `special_guest` so a courtier shows as "Stepmother" rather than "Courtier and Stepmother".
 
 - **Follow-up (same day):** Tolerated opinion costs uncapped (tiers to 100 concubines / 99 extra spouses); the "can have
   several" line is a parameter listed first so the costs come last. Vanilla's Too Few Spouses charge is off

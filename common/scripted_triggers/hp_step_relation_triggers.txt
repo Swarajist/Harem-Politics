@@ -1,0 +1,19 @@
+﻿## Harem Politics: step-family relations (hp_step_relations.txt) ##
+
+# Root = a character. They are or were married to a parent of a player (hp_step_child: a save from before 2026-12-30)
+hp_is_step_parent_of_player_trigger = {
+	OR = {
+		any_relation = {
+			type = hp_step_daughter
+			is_ai = no
+		}
+		any_relation = {
+			type = hp_step_son
+			is_ai = no
+		}
+		any_relation = {
+			type = hp_step_child
+			is_ai = no
+		}
+	}
+}

@@ -4,6 +4,37 @@
 # Only player families get them. They outlive the parent who linked the two, and are only dropped
 # when the two become consorts of each other. A step-parent link replaces a parent's-concubine link.
 
+# The name of a relation can't ask who it is about, so the step relations come by sex. No corresponding: both sides are
+# set and dropped together in hp_step_relation_effects.txt.
+# Owner -> target: the target, a woman, is or was married to the owner's parent
+hp_step_mother = {
+	opposites = { hp_parent_concubine hp_keeper_child hp_step_parent hp_step_child }
+	opinion = 0
+	special_guest = yes
+}
+
+# Owner -> target: the target, a man, is or was married to the owner's parent
+hp_step_father = {
+	opposites = { hp_parent_concubine hp_keeper_child hp_step_parent hp_step_child }
+	opinion = 0
+	special_guest = yes
+}
+
+# Owner -> target: the owner is or was married to the parent of the target, a woman
+hp_step_daughter = {
+	opposites = { hp_parent_concubine hp_keeper_child hp_step_parent hp_step_child }
+	opinion = 0
+	special_guest = yes
+}
+
+# Owner -> target: the owner is or was married to the parent of the target, a man
+hp_step_son = {
+	opposites = { hp_parent_concubine hp_keeper_child hp_step_parent hp_step_child }
+	opinion = 0
+	special_guest = yes
+}
+
+# Retired 2026-12-30 for the four above: kept so older saves load, never set. Setting one of the four drops them
 # Owner -> target: the target is or was married to the owner's parent
 hp_step_parent = {
 	corresponding = hp_step_child

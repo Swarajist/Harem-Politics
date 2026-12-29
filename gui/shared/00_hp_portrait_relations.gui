@@ -2,7 +2,7 @@
 # after vanilla's last one. Redefines vanilla 1.21.1's disciple_relation_icon and disciple_relation_icon_small (gui/shared/
 # portraits.gui): the first loaded definition of a type wins, and this file sorts before portraits.gui in the same
 # folder. Vanilla's icon is kept as it was, inside a flowcontainer with ours after it. The character window's relation
-# row reuses disciple_relation_icon with its own "icon_template", which our icons follow too. All six share one icon,
+# row reuses disciple_relation_icon with its own "icon_template", which our icons follow too. All eight share one icon,
 # vanilla's family teardrop in dark blue (hp_affinity_relation.dds).
 
 types hp_portrait_relation_types
@@ -26,8 +26,8 @@ types hp_portrait_relation_types
 		}
 
 		icon = {
-			name = "hp_step_parent"
-			datacontext = "[GetRelation( 'hp_step_parent' )]"
+			name = "hp_step_mother"
+			datacontext = "[GetRelation( 'hp_step_mother' )]"
 			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
 			frame = 1
 
@@ -37,8 +37,30 @@ types hp_portrait_relation_types
 		}
 
 		icon = {
-			name = "hp_step_child"
-			datacontext = "[GetRelation( 'hp_step_child' )]"
+			name = "hp_step_father"
+			datacontext = "[GetRelation( 'hp_step_father' )]"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Normal_Size
+			}
+		}
+
+		icon = {
+			name = "hp_step_daughter"
+			datacontext = "[GetRelation( 'hp_step_daughter' )]"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Normal_Size
+			}
+		}
+
+		icon = {
+			name = "hp_step_son"
+			datacontext = "[GetRelation( 'hp_step_son' )]"
 			texture = "gfx/interface/icons/portraits/hp_affinity_relation.dds"
 			frame = 1
 
@@ -111,8 +133,8 @@ types hp_portrait_relation_types
 		}
 
 		icon = {
-			name = "hp_step_parent"
-			datacontext = "[GetRelation( 'hp_step_parent' )]"
+			name = "hp_step_mother"
+			datacontext = "[GetRelation( 'hp_step_mother' )]"
 			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
 			frame = 1
 
@@ -122,8 +144,30 @@ types hp_portrait_relation_types
 		}
 
 		icon = {
-			name = "hp_step_child"
-			datacontext = "[GetRelation( 'hp_step_child' )]"
+			name = "hp_step_father"
+			datacontext = "[GetRelation( 'hp_step_father' )]"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Small_Size
+			}
+		}
+
+		icon = {
+			name = "hp_step_daughter"
+			datacontext = "[GetRelation( 'hp_step_daughter' )]"
+			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
+			frame = 1
+
+			block "icon_template" {
+				using = Portrait_Relation_Icon_Small_Size
+			}
+		}
+
+		icon = {
+			name = "hp_step_son"
+			datacontext = "[GetRelation( 'hp_step_son' )]"
 			texture = "gfx/interface/icons/portraits/hp_affinity_relation_small.dds"
 			frame = 1
 

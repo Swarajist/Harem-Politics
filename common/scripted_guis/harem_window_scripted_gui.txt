@@ -414,10 +414,7 @@ hp_harem_has_step_relation = {
 	scope = character
 	is_shown = {
 		OR = {
-			any_relation = {
-				type = hp_step_child
-				is_ai = no
-			}
+			hp_is_step_parent_of_player_trigger = yes
 			any_relation = {
 				type = hp_keeper_child
 				is_ai = no

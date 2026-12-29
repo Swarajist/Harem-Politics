@@ -67,6 +67,16 @@
 		}
 	}
 	else = {
+		# A save from before 2026-12-30: Step-parent becomes Stepmother or Stepfather now, not at the yearly check
+		if = {
+			limit = {
+				OR = {
+					any_relation = { type = hp_step_parent }
+					any_relation = { type = hp_step_child }
+				}
+			}
+			hp_step_relations_update_player_family_effect = yes
+		}
 		calyver_update_harem_list_effect = yes
 		set_variable = show_harem_window
 		calyver_harem_upkeep_update_effect = yes # Harem Politics: the household's cost, at once

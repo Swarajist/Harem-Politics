@@ -576,7 +576,18 @@ hp_spl_legacy_list_effect = {
 	}
 	# Step-siblings: the children of a step-parent who are not siblings
 	every_relation = {
-		type = hp_step_parent
+		type = hp_step_mother
+		every_child = {
+			limit = {
+				NOT = { this = scope:hp_spl_ruler }
+				NOT = { is_sibling_of = scope:hp_spl_ruler }
+				NOT = { is_in_list = hp_spl_kin_tmp }
+			}
+			add_to_temporary_list = hp_spl_kin_tmp
+		}
+	}
+	every_relation = {
+		type = hp_step_father
 		every_child = {
 			limit = {
 				NOT = { this = scope:hp_spl_ruler }

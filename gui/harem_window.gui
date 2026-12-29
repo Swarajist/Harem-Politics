@@ -1621,8 +1621,7 @@ window = {
 					scrollbox = {
 						visible = "[And( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kin_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_family' ) ) ), And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_type_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ) ) )]"
 						layoutpolicy_horizontal = expanding
-						autoresizescrollarea = yes
-						maximumsize = { -1 265 }
+						size = { 0 233 } # Always two rows of 100, the 3 between them and the margins
 
 						blockoverride "scrollbox_content" { hp_harem_family_rows = {} }
 					}
@@ -1827,8 +1826,7 @@ window = {
 					scrollbox = {
 						visible = "[And( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_grown' ) ) ), And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_young_by_age_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_kids' ) ) ) )]"
 						layoutpolicy_horizontal = expanding
-						autoresizescrollarea = yes
-						maximumsize = { -1 265 }
+						size = { 0 233 } # Always two rows of 100, the 3 between them and the margins
 
 						blockoverride "scrollbox_content" { hp_harem_grown_rows = {} }
 					}
