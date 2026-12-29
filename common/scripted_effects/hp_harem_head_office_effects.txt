@@ -623,8 +623,8 @@ hp_beauty_noble_house_effect = {
 	}
 }
 
-# Root = a child of a player's household who has just come of age, three days on, with their new education trait. Rank 5 needs Lavish spending on
-# education, under way now and behind enough of their good years (hp_study_lavish_years): without it a perfect score still means rank 4
+# Root = a child of a player's household who has just come of age, three days on, with their new education trait. Rank 5 needs enough years of
+# study under Lavish spending on education (hp_study_lavish_years): without them a perfect score still means rank 4
 hp_children_rank_5_effect = {
 	if = {
 		limit = {
@@ -633,7 +633,6 @@ hp_children_rank_5_effect = {
 			var:hp_study_lavish >= hp_study_lavish_years
 			court_owner ?= {
 				is_ai = no
-				hp_harem_education_level >= 4
 			}
 		}
 		random = {

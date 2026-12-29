@@ -8,8 +8,7 @@ hp_study_least = 5
 hp_study_most = 95
 hp_study_good_year = 2
 
-# Rank 5: Lavish spending on education, as vanilla asks for a university. It has to be under way when they come of age, and to have seen this many of
-# their years go well (var:hp_study_lavish), so that it can't be turned on at the last moment. Then the chance in percent, vanilla's own
+# Rank 5: this many years of study under Lavish spending on education (var:hp_study_lavish), and rank 4. Then the chance in percent, vanilla's own
 hp_study_lavish_years = 5
 hp_study_rank_5_chance = 50
 
@@ -242,3 +241,6 @@ hp_study_chance_value = {
 	min = hp_study_least
 	max = hp_study_most
 }
+
+# A teacher below this in a skill is poor at it, as the game calls it (Steer Education)
+hp_warden_poor_skill = 8

@@ -46,22 +46,101 @@ hp_peace_friend_possible_trigger = {
 }
 
 # Root = a courtier of LIEGE's. A child without a guardian, about to start their lessons or in the middle of them. Those of the household whose mother
-# or father at court teaches them already have no need of one
+# or father at court teaches them already have no need of one, unless the Warden chose their subject and that teacher is no good at it
 hp_warden_ward_trigger = {
 	is_adult = no
 	age >= 5
 	is_imprisoned = no
 	NOT = { exists = var:ward_travelling_to_guardian }
-	NOT = {
-		any_relation = { type = guardian }
+	trigger_if = {
+		limit = { has_variable = hp_warden_steered }
+		NOT = { hp_warden_well_taught_trigger = { LIEGE = $LIEGE$ } }
 	}
-	NAND = {
-		hp_study_household_trigger = yes
-		any_parent = {
-			NOT = { this = $LIEGE$ }
-			is_courtier_of = $LIEGE$
-			hp_study_can_teach_trigger = yes
+	trigger_else = {
+		NOT = {
+			any_relation = { type = guardian }
 		}
+		NAND = {
+			hp_study_household_trigger = yes
+			any_parent = { hp_warden_parent_teaches_trigger = { LIEGE = $LIEGE$ } }
+		}
+	}
+}
+
+# Root = a child's mother or father. They teach them at LIEGE's court when there is no guardian (hp_study_find_teacher_effect)
+hp_warden_parent_teaches_trigger = {
+	NOT = { this = $LIEGE$ }
+	is_courtier_of = $LIEGE$
+	hp_study_can_teach_trigger = yes
+}
+
+# Root = a child at LIEGE's court. Whoever teaches them, their guardian or else a parent, is up to their subject: not poor in both that skill and Learning
+hp_warden_well_taught_trigger = {
+	save_temporary_scope_as = hp_warden_child
+	OR = {
+		any_relation = {
+			type = guardian
+			hp_study_can_teach_trigger = yes
+			OR = { # The ruler isn't sent away from a child they teach themselves
+				this = $LIEGE$
+				hp_warden_fit_to_teach_trigger = yes
+			}
+		}
+		AND = {
+			NOT = {
+				any_relation = {
+					type = guardian
+					hp_study_can_teach_trigger = yes
+				}
+			}
+			any_parent = {
+				hp_warden_parent_teaches_trigger = { LIEGE = $LIEGE$ }
+				hp_warden_fit_to_teach_trigger = yes
+			}
+		}
+	}
+}
+
+# Root = a teacher, scope:hp_warden_child = the child
+hp_warden_fit_to_teach_trigger = {
+	OR = {
+		learning >= hp_warden_poor_skill
+		AND = {
+			scope:hp_warden_child = { has_focus = education_diplomacy }
+			diplomacy >= hp_warden_poor_skill
+		}
+		AND = {
+			scope:hp_warden_child = { has_focus = education_martial }
+			martial >= hp_warden_poor_skill
+		}
+		AND = {
+			scope:hp_warden_child = { has_focus = education_stewardship }
+			stewardship >= hp_warden_poor_skill
+		}
+		AND = {
+			scope:hp_warden_child = { has_focus = education_intrigue }
+			intrigue >= hp_warden_poor_skill
+		}
+	}
+}
+
+# Root = a courtier of LIEGE's. A child of the household whose subject isn't one of the two that suit their childhood trait (Steer Education). An heir
+# whose subject is the ruler's own to choose is left alone
+hp_warden_steer_trigger = {
+	hp_study_pupil_trigger = yes
+	has_education_focus_trigger = yes
+	is_imprisoned = no
+	OR = {
+		has_trait = charming
+		has_trait = curious
+		has_trait = rowdy
+		has_trait = bossy
+		has_trait = pensive
+	}
+	NOT = { hp_study_subject_suits_trigger = yes }
+	NAND = {
+		has_game_rule = calyver_harem_education_heir
+		is_primary_heir_of = $LIEGE$
 	}
 }
 

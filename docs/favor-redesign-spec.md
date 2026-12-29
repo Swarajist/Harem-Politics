@@ -598,7 +598,7 @@ Murder and miscarriage plots are kept, as decided.
 | Favor updates (existing) | **Monthly** (default), bimonthly, … |
 | Child Mortality (existing) | Off / Low / Normal / High / Very High |
 | **Harem Education** (new) | Section 14 |
-| **Titles for Harem Children** (new) | **Blocked under 13** (default) / Blocked under 16 / Allowed |
+| **Titles for Harem Children** (new) | **Blocked** until they come of age (default; the option from 13 went 2026-12-30) / Allowed. At a player's court it covers every child of the household |
 
 **Why the title rule:** granting a title to a young child would pull them out of the household and the mother's
 guardianship, which escapes the system. Inherited titles are unaffected; only titles the ruler grants are blocked.
@@ -1023,7 +1023,7 @@ After a design review. Principle: the game never forces the player to work the s
   - 0.15 gold a month at Low for each child from 6 until they come of age, of the ruler's or of the household, x2, x4 and x8 above; not by authority
     (2026-12-30).
   - It adds to the Warden's aptitude (below).
-  - **Tooltips** (2026-12-30): education in words, Improved, Superior, Outstanding, Unrivaled; no cost is shown at None. The levels of Harem Upkeep (the
+  - **Tooltips** (2026-12-30): education in words, Improved, Superior, Outstanding, Unrivaled; a cost of 0 at None. The levels of Harem Upkeep (the
     Keeper's, shown as "Household Spending" until then) have the same layout and words, and each of the two buttons has a small tooltip with its level.
   - It lasts while the task does (var:hp_harem_education): no Head or no task, no education and no cost. A change holds for a year from the next
     month; the same level can be taken up again meanwhile.
@@ -1091,7 +1091,14 @@ After a design review. Principle: the game never forces the player to work the s
   - They no longer teach children themselves. Once a year (`hp_warden_yearly`), for each child at court from 5 on without a guardian, 30% at terrible to 90%
     at excellent that they appoint one from the court, the fittest for the child's focus with fewer than two wards (`hp_warden_guardians_effect`). The
     household's children with a mother or father at court to teach them are left out.
-  - Their task, Teach the Children, gives each of the household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday.
+  - Teach the Children (task): gives each of the household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday.
+  - Steer Education (task, 2026-12-30, `hp_warden_steer_effect`): once a year, 30-90% by aptitude, one child of the household whose subject doesn't suit
+    their childhood trait takes up one that does, those it goes against first. Of the two that suit, the one their teacher knows better. They lose none of
+    their points. Only if that teacher is poor (below 8) both in the skill and in Learning does someone else at court become their guardian; the ruler is
+    never replaced, and an heir whose focus is the ruler's to choose (rule) is left alone.
+  - A guardian found by the Warden (`var:hp_warden_guardian` on the child) isn't undone by the mother. When they die or leave the court, the Warden finds
+    another the next day if anyone there is fit; otherwise the mother takes the child back, the subject stays, and for a child who was steered
+    (`var:hp_warden_steered`) with a teacher poor at it the Warden looks again every year, whatever their task.
   - Oversee Children is gone (2026-12-30), and with it its easing of care, its bonus to studies and the lessons in a mother's art.
 - **Harem Masterpiece** (hp_harem_masterpiece_decision): once per ruler. A tapestry for a royal court (grandeur +5), a
   brooch without one (attraction +10); both prestige gain +5% and stress loss +10%.
@@ -1255,9 +1262,9 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
 
 - **Default D ("unpredictable"), the user's choice:** average rank 1.9 with a middling mother, 1.4 with a poor one, 2.6 with a great one. Spending adds up
   with the mother: High brings the middling to about 2.4 (vanilla's average), Lavish and a great mother to about 3.5.
-- **Rank 5** needs Lavish spending on education, as vanilla asks for a university: half of the rank 4 children reach it if Lavish is under way when they
-  come of age **and** at least five of their years went well under it (`var:hp_study_lavish`), so that it can't be turned on at the last moment. Without
-  it a perfect score is still rank 4. Three days after the 16th birthday, with a message (`hp_children_rank_5_effect`). Not from Oversee Children any more.
+- **Rank 5** (changed 2026-12-30): half of the rank 4 children reach it if at least five of their years of study were spent under Lavish
+  (`var:hp_study_lavish`), however those years went and whatever is spent when they come of age. Without them a perfect score is still rank 4. Three days
+  after the 16th birthday, with a message (`hp_children_rank_5_effect`).
 - Spending gives no yearly skill points any more.
 - **Court Tutor and Warden are fully separate** (the user's word) at the court of a player with a harem. The Tutor keeps the adults: Improve Others and
   languages for the ruler. Everything vanilla's Tutor does for children is the Warden's alone: guardians for those without one, and lessons (Educate Children is hidden for the Tutor,

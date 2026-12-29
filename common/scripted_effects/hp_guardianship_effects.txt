@@ -58,7 +58,12 @@ hp_guardianship_choose_focus_effect = {
 		}
 		hp_guardianship_best_skill_focus_effect = yes
 	}
-	else_if = {
+	else = { hp_guardianship_interest_focus_effect = yes }
+}
+
+# Root = as above. The one she is better at of the two that suit their childhood trait, or her best skill if they have none
+hp_guardianship_interest_focus_effect = {
+	if = {
 		limit = { has_trait = charming }
 		if = {
 			limit = {

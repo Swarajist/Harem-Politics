@@ -105,10 +105,8 @@
  setting_calyver_harem_education_vanilla_desc: "Rulers assign the [guardians|E] and [education_focus|E] of their harem's children as in the base game. The [harem|E] still drives their care"
 
  rule_calyver_harem_child_titles: "#V Harem Politics:#! Titles for Harem Children"
- setting_calyver_harem_child_titles_13: "#high Blocked Under 13"
- setting_calyver_harem_child_titles_13_desc: "A ruler cannot grant [titles|E] to a child of their [harem|E] under 13, who would leave the household and their mother's care. Inherited titles are unaffected"
- setting_calyver_harem_child_titles_16: "#high Blocked Under 16"
- setting_calyver_harem_child_titles_16_desc: "A ruler cannot grant [titles|E] to a child of their [harem|E] until they come of age at 16. Inherited titles are unaffected"
+ setting_calyver_harem_child_titles_16: "#high Blocked"
+ setting_calyver_harem_child_titles_16_desc: "A ruler cannot grant [titles|E] to a child of their [harem|E] until they come of age. Inherited titles are unaffected"
  setting_calyver_harem_child_titles_allowed: "#high Allowed"
  setting_calyver_harem_child_titles_allowed_desc: "Children of a [harem|E] can be granted [titles|E] at any age, as in the base game"
  rule_hp_concubine_cap: "#V Harem Politics: #! Concubine Cap"

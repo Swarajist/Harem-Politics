@@ -40,3 +40,36 @@ hp_warden_teach_children = {
 		value = 0
 	}
 }
+
+# Once a year the Warden may bring a child of the household to a subject that suits their childhood trait, and find them someone who can teach it
+# (hp_warden_steer_effect)
+hp_warden_steer_education = {
+	court_position_types = { hp_warden_court_position }
+
+	cost = {
+		round = no
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	employee_modifier = {
+		stress_gain_mult = 0.25
+	}
+
+	on_start = {
+		custom_tooltip = hp_warden_steer_education_tt
+	}
+
+	on_yearly = {
+		scope:liege = { hp_warden_steer_effect = yes }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

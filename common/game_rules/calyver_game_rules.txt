@@ -200,15 +200,13 @@ calyver_harem_education = {
 	}
 }
 
-# Harem Politics: from what age a ruler may grant titles to a child of their harem (inherited titles are unaffected)
+# Harem Politics: whether a ruler may grant titles to a child of their harem before they come of age (inherited titles are unaffected)
 calyver_harem_child_titles = {
 	categories = {
 		harem_politics
 	}
 
-	default = calyver_harem_child_titles_13
-	calyver_harem_child_titles_13 = {
-	}
+	default = calyver_harem_child_titles_16
 	calyver_harem_child_titles_16 = {
 	}
 	calyver_harem_child_titles_allowed = {

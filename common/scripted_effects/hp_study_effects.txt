@@ -65,23 +65,23 @@ hp_study_year_in_effect = {
 				name = hp_study
 				add = hp_study_good_year
 			}
-			# Towards rank 5 (hp_children_rank_5_effect)
-			if = {
-				limit = {
-					scope:hp_care_liege = { hp_harem_education_level >= 4 }
-				}
-				if = {
-					limit = { NOT = { has_variable = hp_study_lavish } }
-					set_variable = {
-						name = hp_study_lavish
-						value = 0
-					}
-				}
-				change_variable = {
-					name = hp_study_lavish
-					add = 1
-				}
+		}
+	}
+	# Towards rank 5 (hp_children_rank_5_effect): a year under Lavish, however it went
+	if = {
+		limit = {
+			scope:hp_care_liege = { hp_harem_education_level >= 4 }
+		}
+		if = {
+			limit = { NOT = { has_variable = hp_study_lavish } }
+			set_variable = {
+				name = hp_study_lavish
+				value = 0
 			}
+		}
+		change_variable = {
+			name = hp_study_lavish
+			add = 1
 		}
 	}
 	set_variable = {
@@ -209,6 +209,39 @@ hp_study_close_year_in_effect = {
 				min = 0
 			}
 		}
+	}
+}
+
+# Root = a child whose subject has just changed: what they have learned so far goes with them whole
+hp_study_carry_over_effect = {
+	if = {
+		limit = { has_variable = hp_study }
+		if = {
+			limit = { has_focus = education_diplomacy }
+			hp_study_carry_over_in_effect = { SKILL = diplomacy }
+		}
+		else_if = {
+			limit = { has_focus = education_martial }
+			hp_study_carry_over_in_effect = { SKILL = martial }
+		}
+		else_if = {
+			limit = { has_focus = education_stewardship }
+			hp_study_carry_over_in_effect = { SKILL = stewardship }
+		}
+		else_if = {
+			limit = { has_focus = education_intrigue }
+			hp_study_carry_over_in_effect = { SKILL = intrigue }
+		}
+		else_if = {
+			limit = { has_focus = education_learning }
+			hp_study_carry_over_in_effect = { SKILL = learning }
+		}
+	}
+}
+hp_study_carry_over_in_effect = {
+	set_variable = {
+		name = education_$SKILL$_variable
+		value = var:hp_study
 	}
 }
 

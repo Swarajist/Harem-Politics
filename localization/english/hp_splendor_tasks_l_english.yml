@@ -180,6 +180,13 @@
  hp_warden_teach_children: "Teach the Children"
  hp_warden_teach_children_desc: "The $hp_warden_court_position$ sits with the children of the household, one by one, for as long as it takes."
  hp_warden_teach_children_tt: "Each birthday from six, a [child|E] of the [hp_household|E] has a #P 5%#! to #P 65%#! chance to gain #P +1#! in the skill of their [education|E] #weak (based on [aptitude|E])#!. Someone who is Accomplished in Storytelling teaches better: #P +15%#!"
+ hp_warden_steer_education: "Steer Education"
+ hp_warden_steer_education_desc: "The $hp_warden_court_position$ watches what each child does when nobody makes them do anything, and arranges their lessons to match."
+ hp_warden_steer_education_tt: "Each year, tries to steer the [education|E] of a [child|E] of the [harem|E] toward one of their interests #weak (what suits their childhood trait)#! (based on [aptitude|E])\n$EFFECT_LIST_BULLET$If whoever teaches the [child|E] is poor both in that [skill|E] and in [learning|E], a better [guardian|E] is found for them at court"
+ hp_warden_steer_title: "[hp_steered.GetFirstNameNoTooltip] Finds a Calling"
+ hp_warden_steer_desc: "The $hp_warden_court_position$ has turned [hp_steered.GetHerHis] lessons to [hp_steered.GetFocus.GetName]"
+ hp_warden_steer_guardian_desc: "The $hp_warden_court_position$ has turned [hp_steered.GetHerHis] lessons to [hp_steered.GetFocus.GetName], with [hp_orphan_guardian.GetShortUIName] as the new [guardian|E]"
+ hp_warden_guardian_desc: "[hp_orphan_guardian.GetShortUIName] is now the [guardian|E] of [hp_orphan.GetShortUIName]"
  hp_warden_guardian_title: "A Guardian for [hp_orphan.GetFirstNameNoTooltip]"
  hp_warden_lesson_title: "A Lesson Learned"
 

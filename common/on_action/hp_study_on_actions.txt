@@ -80,3 +80,85 @@ hp_study_end_year = {
 		}
 	}
 }
+
+### Guardians found by the Warden (var:hp_warden_guardian on the child) ###
+# Root = the character leaving, scope:old_employer = the court they left (vanilla; not fired on death)
+on_leave_court = {
+	on_actions = {
+		hp_warden_guardian_left
+	}
+}
+hp_warden_guardian_left = {
+	trigger = {
+		scope:old_employer ?= { is_ai = no }
+		any_relation = {
+			type = ward
+			has_variable = hp_warden_guardian
+		}
+	}
+	effect = {
+		save_scope_as = hp_guardian_leaving
+		every_relation = {
+			type = ward
+			limit = {
+				has_variable = hp_warden_guardian
+				is_courtier_of = scope:old_employer
+			}
+			remove_relation_guardian = scope:hp_guardian_leaving
+			trigger_event = {
+				on_action = hp_warden_guardian_lost
+				days = 1
+			}
+		}
+	}
+}
+# Root = a guardian about to die, scope:target = the ward (vanilla)
+on_death_relation_ward = {
+	on_actions = {
+		hp_warden_guardian_died
+	}
+}
+hp_warden_guardian_died = {
+	trigger = {
+		scope:target = {
+			is_alive = yes
+			has_variable = hp_warden_guardian
+		}
+	}
+	effect = {
+		scope:target = {
+			trigger_event = {
+				on_action = hp_warden_guardian_lost
+				days = 1
+			}
+		}
+	}
+}
+# Root = the child
+hp_warden_guardian_lost = {
+	trigger = {
+		is_alive = yes
+		is_adult = no
+		exists = court_owner
+	}
+	effect = {
+		hp_warden_guardian_lost_effect = yes
+	}
+}
+on_16th_birthday = {
+	on_actions = {
+		hp_warden_coming_of_age
+	}
+}
+hp_warden_coming_of_age = {
+	trigger = {
+		OR = {
+			has_variable = hp_warden_guardian
+			has_variable = hp_warden_steered
+		}
+	}
+	effect = {
+		remove_variable = hp_warden_guardian
+		remove_variable = hp_warden_steered
+	}
+}
