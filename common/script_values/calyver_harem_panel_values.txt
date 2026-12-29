@@ -195,21 +195,71 @@ hp_harem_young_opinion_key_neg = {
 	value = hp_harem_young_group_value
 	subtract = hp_harem_child_opinion_key
 }
-# Root = the parent of some of them (var:hp_harem_rel_parent). The keeper's consorts first, by age
-hp_harem_young_parent_key = {
-	value = age
+# How they are kept: a child by their care bar, one the household itself keeps by their kept bar; no such bar (grown and gone) comes last either way
+hp_harem_condition_value = {
+	value = 0
 	if = {
-		limit = { is_consort_of = scope:harem_liege }
-		add = 1000
+		limit = { has_variable = hp_kept_bar }
+		value = var:hp_kept_bar
+	}
+	else_if = {
+		limit = {
+			is_adult = no
+			has_variable = hp_care_bar
+		}
+		value = var:hp_care_bar
+	}
+	else = {
+		value = -1
 	}
 }
-hp_harem_young_parent_key_neg = {
-	value = 0
-	subtract = age
+# Condition, then age
+hp_harem_child_condition_key = {
+	value = hp_harem_condition_value
+	multiply = 1000
+	add = age
+}
+hp_harem_child_condition_key_neg = {
+	value = hp_harem_child_condition_key
 	if = {
-		limit = { is_consort_of = scope:harem_liege }
-		add = 1000
+		limit = { hp_harem_condition_value >= 0 }
+		multiply = -1
 	}
+	else = {
+		subtract = 200000
+	}
+}
+hp_harem_young_condition_key = {
+	value = hp_harem_young_group_value
+	add = hp_harem_child_condition_key
+}
+hp_harem_young_condition_key_neg = {
+	value = hp_harem_young_group_value
+	add = hp_harem_child_condition_key_neg
+}
+# Root = one of the Family. Condition, then kinship
+hp_harem_kin_condition_key = {
+	value = hp_harem_condition_value
+	multiply = 10000
+	add = hp_harem_relative_key
+}
+hp_harem_kin_condition_key_neg = {
+	value = hp_harem_kin_condition_key
+	multiply = -1
+}
+# Living children, then age
+hp_harem_kin_children_key = {
+	value = 0
+	every_child = {
+		limit = { is_alive = yes }
+		add = 1
+	}
+	multiply = 1000
+	add = age
+}
+hp_harem_kin_children_key_neg = {
+	value = hp_harem_kin_children_key
+	multiply = -1
 }
 
 # Root = one of the Family in the household of scope:harem_liege: a parent, then aunts or uncles, siblings, daughters and other grown kin; eldest

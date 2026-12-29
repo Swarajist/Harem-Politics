@@ -38,6 +38,18 @@ hp_may_set_harem_focus_trigger = {
 	}
 }
 
+# Root = a child. One of a player's household whom no consort claims for: their mother is dead or gone, or they are a brother, sister or other kin.
+# Their focus isn't the ruler's either; vanilla gives them one at six
+hp_harem_focus_household_trigger = {
+	is_adult = no
+	exists = employer
+	employer = {
+		hp_favor_full_system_trigger = yes
+		save_temporary_scope_as = hp_edu_keeper
+	}
+	hp_household_member_trigger = { LIEGE = scope:hp_edu_keeper }
+}
+
 # Root = a child. Yes if their education focus is locked: the Harem Education rule keeps their liege from choosing it, before six as well. The focus
 # they hold stays valid (each focus checks has_focus first). Open only for a child of six with none yet: vanilla's default on the 6th birthday
 # (childhood_education.9001). hp_focus_unlocked lets the mother's own choice through.
@@ -51,7 +63,10 @@ hp_harem_focus_locked_trigger = {
 		has_game_rule = calyver_harem_education_harem
 		has_game_rule = calyver_harem_education_heir
 	}
-	hp_education_by_harem_trigger = yes
+	OR = {
+		hp_education_by_harem_trigger = yes
+		hp_harem_focus_household_trigger = yes
+	}
 	employer = {
 		hp_may_set_harem_focus_trigger = no
 	}

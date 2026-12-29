@@ -163,14 +163,12 @@ hp_harem_has_guardian = {
 	is_shown = { num_of_relation_guardian > 0 }
 }
 
-# Root = a child under 16, scope:liege = the player. A harem child (var:hp_fav_hkid, set by each favor update) whom the
-# harem educates: their guardian button is locked (unless the Harem Education rule is Vanilla). Cheap: runs every frame.
+# Root = a child under 16, scope:liege = the player. The Harem Education rule leaves no guardian to the ruler: the Household shows no guardian
+# buttons (they are there with Vanilla only). Cheap: runs every frame.
 hp_harem_education_by_harem = {
 	scope = character
 	saved_scopes = { liege }
 	is_shown = {
-		has_variable = hp_fav_hkid
-		var:hp_fav_hkid = scope:liege
 		NOT = { has_game_rule = calyver_harem_education_vanilla }
 	}
 }

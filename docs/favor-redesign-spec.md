@@ -730,8 +730,11 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   - This replaces the old puberty rules (siblings before puberty; a parent, aunt or sibling of the harem's sex past it).
 - **Tabs and sections (rebuilt 2026-12-29):** Household has the Consorts and the Family (grown kin); **Children**, in place of Adults, has the Young
   Children (everyone under 16 in the household: the ruler's own, then their brothers and sisters, then the others; the care bars are here) and the
-  Grown Children (the old Adults rows, wherever they live). One set of sort buttons for both sections: Age, Mother, Gender, Opinion.
-  Rows for the ruler's children name their other parent; rows for other minors name their living mother, or "Orphan". Names are linked.
+  Grown Children (the old Adults rows, wherever they live). One set of sort buttons for both sections of a tab, in matching places: Condition (default: favor,
+  or the kept bar), Rank (or kinship), Age, Children for the Household; Condition (care), Gender, Age (default), Opinion for the Children.
+  Guardian buttons only with the Vanilla education rule.
+  Rows for the ruler's children name their other parent; rows for other minors name their living mother, or "Orphan". A child of the ruler's with no other parent on
+  record has "Unknown". Names are linked.
 - **Headings that stay:** each section has a list of its own under its heading, since the interface can't read how far a list is scrolled. The first
   section takes the room there is; the second what it needs, up to 265 px, or all of it when the first is folded or empty.
   Lists: `hp_harem_by_*` (consorts), `hp_harem_kin_list`, `hp_harem_young_by_*`, `hp_harem_kids_by_*` (grown).
@@ -1259,7 +1262,8 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
   `is_shown`). Children are born with their own culture's language, nearly always their father's, and in vanilla may pick up their mother's from six on
   (`childhood.2300`, `childhood.2100`). In a player's household they learn the language of each parent at court on the 6th birthday, for certain
   (`hp_care_mother_tongue_effect`; older children on their next birthday).
-- **The focus is closed before six too** (`hp_harem_focus_locked_trigger`); open for a moment on the 6th birthday, for vanilla's default.
+- **The focus is closed before six too** (`hp_harem_focus_locked_trigger`); open for a moment on the 6th birthday, for vanilla's
+  default. It covers every child of a player's household, those whose mother is dead or gone and kin included (`hp_harem_focus_household_trigger`).
 - **A child's care icon and word follow the bar** (this year so far, `hp_care_level_shown_value`), and so does the level in force with its health modifier
   (`hp_care_follow_bar_effect`, on the monthly favor update; for a child no one claims for, by the kept bar). Studies, conditions, mortality and Weak
   are still judged once a year, by the whole year. When the Warden or the ruler eased the judgement, the bar stands as many steps (22 points each)
