@@ -469,6 +469,28 @@ hp_test_beauty_found_decision = {
 	ai_check_interval = 0
 }
 
+# Debug: the Head has someone to recommend now
+hp_test_head_recommends_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		var:hp_task_head ?= { is_alive = yes }
+	}
+
+	is_valid = { allowed_more_concubines = yes }
+
+	effect = {
+		hidden_effect = { hp_head_recommends_now_effect = yes }
+	}
+
+	ai_check_interval = 0
+}
+
 # Debug: a message for each consort with their art, practice and talent
 hp_test_arts_report_decision = {
 	decision_group_type = debug

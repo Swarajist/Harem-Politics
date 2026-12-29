@@ -316,7 +316,7 @@ Each of the nine tasks does one thing for the arts, on top of what it does now.
 | Oversee Children (Warden) | **Built.** From the age of six, a child whose mother is Accomplished may gain a point in her art's skill on their birthday: 6 to 20% by the strength of the task, and twice that if she is Renowned |
 | Order the Chambers (Keeper) | **Built.** The quiet arts are proved to the ruler alone, so those provings come sooner: practice from Accomplished to Renowned counts double |
 | Whisper Network (Keeper) | **Built.** Hidden gifts and consorts who teach themselves are noticed twice as often |
-| Guard the Household (Keeper) | **Built.** The quiet arts lose their edge in plots (section 10) |
+| Maintain Decorum (Keeper) | **Built.** The quiet arts lose their edge in plots (section 10) |
 | Household Spending (Keeper) | A Work costs a quarter less |
 
 The strength of the task (60 to 140% by authority, more with Splendor) already sets how often lessons come. The rest is
@@ -395,7 +395,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 - **Neglect.** Underfed or Malnourished halves practice, and a cook may help someone who is (`hp_arts.0301`).
 - **Plots.** **Built.** A beaten holder who becomes a rival is already someone the plot system looks at. With the game rule **Arts in Harem
   Plots** on (the default), a consort Accomplished in one of the arts below also picks the plots below twice as often, and they work 15
-  points more often. Guard the Household cancels that.
+  points more often. Maintain Decorum cancels that.
 
 | Art | Plots |
 |---|---|

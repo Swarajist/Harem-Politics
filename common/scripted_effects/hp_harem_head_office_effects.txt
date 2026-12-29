@@ -160,27 +160,42 @@ hp_keeper_duty_beauties_work_effect = {
 }
 
 # Root = a player ruler, scope:bride = whom the Keeper found (hp_splendor.0001). From Splendor 2 they may have looks, from 4 good blood or wits,
-# each by a chance of its own (hp_task_beauties_quality_chance), and in one form of several. Saved for the event's text, as flags:
+# and whomever the Head recommends (scope:hp_by_head) may have any of it, whatever the Splendor: each by a chance of its own (hp_task_beauties_quality_chance), and in one form of several. Saved for the event's text, as flags:
 #	hp_beauty_looks: beauty, fecund, poet, lustful (18 or older), gregarious, graces
 #	hp_beauty_blood: house (then scope:hp_beauty_kinsman is set), physique, strong, giant, pure
 #	hp_beauty_wits: clever, learned, skilled, art (hp_art_beauty_effect; scope:hp_arts_liege is the ruler)
 hp_beauty_qualities_effect = {
 	if = {
-		limit = { hp_duties_splendor_level >= 2 }
+		limit = {
+			OR = {
+				exists = scope:hp_by_head
+				hp_duties_splendor_level >= 2
+			}
+		}
 		random = {
 			chance = hp_task_beauties_quality_chance
 			hp_beauty_looks_effect = yes
 		}
 	}
 	if = {
-		limit = { hp_duties_splendor_level >= 4 }
+		limit = {
+			OR = {
+				exists = scope:hp_by_head
+				hp_duties_splendor_level >= 4
+			}
+		}
 		random = {
 			chance = hp_task_beauties_quality_chance
 			hp_beauty_blood_effect = yes
 		}
 	}
 	if = {
-		limit = { hp_duties_splendor_level >= 4 }
+		limit = {
+			OR = {
+				exists = scope:hp_by_head
+				hp_duties_splendor_level >= 4
+			}
+		}
 		random = {
 			chance = hp_task_beauties_quality_chance
 			hp_beauty_wits_effect = yes

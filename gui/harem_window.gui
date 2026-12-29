@@ -2430,9 +2430,9 @@ types harem_types {
 						}
 					}
 
-					# The Keeper's five tasks, on their right (their second office's, hp_harem_duties_tasks.txt), the one under way
-					# lit, and household spending; the first to unlock is at the bottom. One more than the Head has, so each is a
-					# little smaller. They rise out of the toggle below them when opened, and sink back into it when closed.
+					# The Keeper's four tasks, on their right (their second office's, hp_harem_duties_tasks.txt), the one under way
+					# lit, and household spending; the first to unlock is at the bottom. They rise out of the
+					# toggle below them when opened, and sink back into it when closed.
 					widget = {
 						visible = "[CourtPosition.IsValid]"
 						parentanchor = bottom|right
@@ -2441,7 +2441,7 @@ types harem_types {
 						scissor = yes
 
 						flowcontainer = {
-							position = { 3 4 }
+							position = { 3 6 }
 							direction = vertical
 
 							state = {
@@ -2449,7 +2449,7 @@ types harem_types {
 								trigger_when = "[Not( GetVariableSystem.Exists( 'hp_harem_keeper_options_collapsed' ) )]"
 								duration = 0.3
 								using = Animation_Curve_Default
-								position_y = 4
+								position_y = 6
 								alpha = 1
 							}
 							state = {
@@ -2462,14 +2462,14 @@ types harem_types {
 							}
 
 							background = {
-								margin = { 3 4 }
+								margin = { 3 6 }
 								using = Background_Area_Dark
 								using = Mask_Rough_Edges
 								alpha = 0.85
 							}
 
 							widget = {
-								size = { 46 190 }
+								size = { 46 184 }
 
 								flowcontainer = {
 									datacontext = "[GetCourtPositionType( 'hp_harem_keeper_duties_court_position' )]"
@@ -2479,9 +2479,7 @@ types harem_types {
 
 									item = {
 										hp_harem_duty_task = {
-											size = { 46 38 }
-											blockoverride "duty_halo_size" { size = { 44 44 } }
-											blockoverride "duty_button_size" { size = { 36 36 } }
+											size = { 46 46 }
 										}
 									}
 								}
@@ -2492,20 +2490,16 @@ types harem_types {
 									alwaystransparent = yes
 
 									hp_harem_duty_mark = {
-										size = { 46 38 }
 										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)5', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 									}
 									hp_harem_duty_mark = {
-										size = { 46 38 }
 										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)4', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 									}
 									hp_harem_duty_mark = {
-										size = { 46 38 }
-										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)2', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)5', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 									}
 									hp_harem_duty_mark = {
-										size = { 46 38 }
-										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)5', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
+										blockoverride "duty_waits" { visible = "[GreaterThan_CFixedPoint( '(CFixedPoint)2', GetPlayer.MakeScope.ScriptValue('hp_duties_splendor_level') )]" }
 									}
 								}
 							}
@@ -2513,10 +2507,10 @@ types harem_types {
 							# Household spending: always shown pressed, with the icon of the level that holds. Hovering it opens the
 							# Keeper's spending tasks; without a Keeper it appoints one.
 							widget = {
-								size = { 46 38 }
+								size = { 46 46 }
 
 								icon = {
-									size = { 50 50 }
+									size = { 54 54 }
 									parentanchor = center
 									texture = "gfx/particles/halo.dds"
 									color = { 1 0.85 0.6 1 }
@@ -2529,7 +2523,7 @@ types harem_types {
 									onmousehierarchyenter = "[GetVariableSystem.Set( 'hp_harem_spending_panel', 'hover' )]"
 									onmousehierarchyleave = "[GetVariableSystem.Set( 'hp_harem_spending_panel', 'leaving' )]"
 									parentanchor = center
-									size = { 36 36 }
+									size = { 40 40 }
 									down = yes
 									gfxtype = togglepushbuttongfx
 									upframe = 1
@@ -2542,35 +2536,35 @@ types harem_types {
 										visible = "[GetScriptedGui('hp_harem_spending_is_none').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_none.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_low.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_medium').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_medium.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_high').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_high.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_lavish').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_lavish.dds"
 									}
 								}
@@ -2581,7 +2575,7 @@ types harem_types {
 									onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
 									tooltip = "HP_HAREM_KEEPER_VACANT_TT"
 									parentanchor = center
-									size = { 36 36 }
+									size = { 40 40 }
 									down = yes
 									gfxtype = togglepushbuttongfx
 									upframe = 1
@@ -2594,35 +2588,35 @@ types harem_types {
 										visible = "[GetScriptedGui('hp_harem_spending_is_none').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_none.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_low').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_low.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_medium').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_medium.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_high').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_high.dds"
 									}
 									icon = {
 										visible = "[GetScriptedGui('hp_harem_spending_is_lavish').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 										alwaystransparent = yes
 										parentanchor = center
-										size = { 30 30 }
+										size = { 34 34 }
 										texture = "gfx/interface/icons/court_position_task_types/hp_harem_keeper_task_spending_lavish.dds"
 									}
 								}
@@ -2983,14 +2977,14 @@ types harem_types {
 	type hp_harem_duty_task = widget {
 		icon = {
 			visible = "[CourtPosition.IsActiveTask( CourtPositionTaskType.Self )]"
-			block "duty_halo_size" { size = { 48 48 } }
+			size = { 48 48 }
 			parentanchor = center
 			texture = "gfx/particles/halo.dds"
 			color = { 1 0.85 0.6 1 }
 		}
 
 		button_round = {
-			block "duty_button_size" { size = { 40 40 } }
+			size = { 40 40 }
 			parentanchor = center
 			upframe = 1
 			downframe = 1

@@ -96,7 +96,7 @@ hp_warden_teaches_trigger = {
 	hp_court_tutor_teaches_trigger = no
 }
 
-# Root = a character. A consort or child of LIEGE's, living at their court: whom the Keeper's Guard the Household covers
+# Root = a character. A consort or child of LIEGE's, living at their court: whom the Keeper's Maintain Decorum covers
 hp_guarded_kin_trigger = {
 	is_alive = yes
 	is_courtier_of = $LIEGE$

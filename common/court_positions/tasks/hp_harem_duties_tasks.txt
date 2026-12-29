@@ -15,7 +15,7 @@
 #		Run the Palace Workshops has one more, two levels sooner, and its mark goes with the last
 #		Select Palace Beauties has one at each level from 2 to 5, and its mark goes with the last
 # The Harem window lists them in the order they are written, and marks those whose second effect still waits by that order
-# (gui/harem_window.gui): 5, none, 3, 2 for the Head, and 5, 4, 2, 5 for the Keeper. Charity and Endowments and Maintain Decorum have no
+# (gui/harem_window.gui): 5, none, 3, 2 for the Head, and 5, 4, 5, 2 for the Keeper. Charity and Endowments has no
 # effects yet, and so no mark.
 
 # What they do is told in their descriptions (X_desc), under "When started", and not by on_start, which the game would head
@@ -59,8 +59,9 @@ hp_harem_head_duty_workshops = {
 	}
 }
 
-# A place kept for it, where Oversee Children was (the Warden has that now, hp_warden_tasks.txt): it does nothing yet, and can't be chosen,
-# as Maintain Decorum below
+# A place kept for it, where Oversee Children was (the Warden has that now, hp_warden_tasks.txt): it does nothing yet, and can't be chosen.
+# Its description holds the tooltip's layout, with X and Y where the effects will stand. When it has some: drop is_valid_showing_failures_only,
+# and give it its mark in the window (hp_harem_duty_mark) if its second effect waits for Splendor
 hp_harem_head_duty_charity = {
 	court_position_types = { hp_harem_head_duties_court_position hp_harem_head_court_position }
 
@@ -198,29 +199,6 @@ hp_harem_keeper_duty_chambers = {
 	}
 }
 
-hp_harem_keeper_duty_guard = {
-	court_position_types = { hp_harem_keeper_duties_court_position hp_harem_keeper_court_position }
-
-	on_start = {
-		hidden_effect = {
-			hp_duty_start_effect = { OFFICE = keeper DUTY = guard }
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			hp_duty_end_effect = { OFFICE = keeper DUTY = guard }
-		}
-	}
-	on_monthly = {
-		hidden_effect = { hp_duty_keep_effect = { OFFICE = keeper DUTY = guard } }
-		scope:liege = { hp_keeper_duty_guard_work_effect = yes }
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
 # Whoever the Keeper finds: how often and of what kind goes by Splendor (hp_task_beauties_chance, hp_beauty_qualities_effect)
 hp_harem_keeper_duty_beauties = {
 	court_position_types = { hp_harem_keeper_duties_court_position hp_harem_keeper_court_position }
@@ -257,18 +235,9 @@ hp_harem_keeper_duty_beauties = {
 	}
 }
 
-# A place kept for it, just above household spending: it does nothing yet, and can't be chosen. Its description holds the tooltip's layout, with
-# X and Y where the effects will stand. When it has some: drop is_valid_showing_failures_only, add its work to on_monthly as the others have it,
-# and its mark in the window (hp_harem_duty_mark) if its second effect waits for Splendor
+# With what was once Guard the Household's: the doors are watched, and so is everyone who uses them
 hp_harem_keeper_duty_decorum = {
 	court_position_types = { hp_harem_keeper_duties_court_position hp_harem_keeper_court_position }
-
-	is_valid_showing_failures_only = {
-		custom_tooltip = {
-			text = hp_duty_not_ready_tt
-			always = no
-		}
-	}
 
 	on_start = {
 		hidden_effect = {
@@ -282,6 +251,7 @@ hp_harem_keeper_duty_decorum = {
 	}
 	on_monthly = {
 		hidden_effect = { hp_duty_keep_effect = { OFFICE = keeper DUTY = decorum } }
+		scope:liege = { hp_keeper_duty_decorum_work_effect = yes }
 	}
 
 	ai_will_do = {

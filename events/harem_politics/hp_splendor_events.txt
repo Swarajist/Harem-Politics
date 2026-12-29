@@ -2,12 +2,27 @@
 
 ## Harem Politics: what Harem Splendor brings (spec section 22k) ##
 
-### Select Palace Beauties: the Harem Keeper presents someone new (root = a player ruler) ###
+### Someone new for the harem (root = a player ruler): the Harem Keeper has found them (Select Palace Beauties), or the Head of the Harem
+# recommends them (scope:hp_by_head, hp_head_recommends_effect), and then they are friends ###
 hp_splendor.0001 = {
 	type = character_event
-	title = hp_splendor.0001.t
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hp_by_head }
+				desc = hp_splendor.0001.t_head
+			}
+			desc = hp_splendor.0001.t
+		}
+	}
 	desc = {
-		desc = hp_splendor.0001.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hp_by_head }
+				desc = hp_splendor.0001.desc_head
+			}
+			desc = hp_splendor.0001.desc
+		}
 		triggered_desc = {
 			trigger = { scope:hp_beauty_looks ?= flag:beauty }
 			desc = hp_splendor.0001.looks_beauty
@@ -166,20 +181,18 @@ hp_splendor.0001 = {
 			}
 			desc = hp_splendor.0001.art_gardens
 		}
-		# Whom the Keeper has chosen for, if they are one of the harem or the family
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					scope:hp_presenter = { is_consort_of = root }
-				}
-				desc = hp_splendor.0001.by_consort
+		# Why the Head speaks for them
+		triggered_desc = {
+			trigger = {
+				scope:hp_by_head ?= { is_consort_of = root }
 			}
-			triggered_desc = {
-				trigger = {
-					scope:hp_presenter = { is_close_or_extended_family_of = root }
-				}
-				desc = hp_splendor.0001.by_kin
+			desc = hp_splendor.0001.by_consort
+		}
+		triggered_desc = {
+			trigger = {
+				scope:hp_by_head ?= { NOT = { is_consort_of = root } }
 			}
+			desc = hp_splendor.0001.by_kin
 		}
 	}
 	theme = family
@@ -196,13 +209,25 @@ hp_splendor.0001 = {
 	trigger = {
 		is_ai = no
 		allowed_more_concubines = yes
-		court_position:hp_harem_keeper_court_position ?= { is_alive = yes }
+		OR = {
+			scope:hp_by_head ?= { is_alive = yes }
+			AND = {
+				NOT = { exists = scope:hp_by_head }
+				court_position:hp_harem_keeper_court_position ?= { is_alive = yes }
+			}
+		}
 	}
 
 	immediate = {
 		save_scope_as = liege
 		save_scope_as = hp_arts_liege
-		court_position:hp_harem_keeper_court_position = { save_scope_as = hp_presenter }
+		if = {
+			limit = { exists = scope:hp_by_head }
+			scope:hp_by_head = { save_scope_as = hp_presenter }
+		}
+		else = {
+			court_position:hp_harem_keeper_court_position = { save_scope_as = hp_presenter }
+		}
 		hidden_effect = {
 			calyver_create_candidate_effect = yes
 			hp_beauty_qualities_effect = yes
@@ -211,11 +236,21 @@ hp_splendor.0001 = {
 
 	# A place in the harem
 	option = {
-		name = hp_splendor.0001.a
+		name = {
+			trigger = { exists = scope:hp_by_head }
+			text = hp_splendor.0001.a_head
+		}
+		name = {
+			trigger = { NOT = { exists = scope:hp_by_head } }
+			text = hp_splendor.0001.a
+		}
 		trigger = { allowed_more_concubines = yes }
 		make_concubine = scope:bride
-		hp_patron_friends_effect = yes
-		hp_patron_start_effect = yes
+		if = {
+			limit = { exists = scope:hp_by_head }
+			hp_patron_friends_effect = yes
+			hp_patron_start_effect = yes
+		}
 		scope:hp_presenter = {
 			add_opinion = {
 				target = root
@@ -227,19 +262,36 @@ hp_splendor.0001 = {
 
 	# A place at court only
 	option = {
-		name = hp_splendor.0001.b
+		name = {
+			trigger = { exists = scope:hp_by_head }
+			text = hp_splendor.0001.b_head
+		}
+		name = {
+			trigger = { NOT = { exists = scope:hp_by_head } }
+			text = hp_splendor.0001.b
+		}
 		add_courtier = scope:bride
-		hp_patron_friends_effect = yes
+		if = {
+			limit = { exists = scope:hp_by_head }
+			hp_patron_friends_effect = yes
+		}
 	}
 
 	# Sent home
 	option = {
-		name = hp_splendor.0001.c
+		name = {
+			trigger = { exists = scope:hp_by_head }
+			text = hp_splendor.0001.c_head
+		}
+		name = {
+			trigger = { NOT = { exists = scope:hp_by_head } }
+			text = hp_splendor.0001.c
+		}
 		custom_tooltip = hp_splendor.0001.c.tt
-		# A consort chose them for herself; the others take no offense
+		# A consort had her heart set on it; kin take no offense, nor does the Keeper
 		if = {
 			limit = {
-				scope:hp_presenter = { is_consort_of = root }
+				scope:hp_by_head ?= { is_consort_of = root }
 			}
 			scope:hp_presenter = {
 				add_opinion = {

@@ -92,7 +92,7 @@
  HP_SPLENDOR_GIVES_6: "Monthly [prestige|E] gain: #P +5%#!"
  HP_SPLENDOR_GIVES_7: "Monthly [dynasty_prestige|E]: #P +0.15#! more, and opinion of others of your [faith|E]: #P +5#!"
  HP_SPLENDOR_OPENS_0: "Opens: $HP_HAREM_EDUCATION$ (Head), Household Spending ($hp_harem_keeper_court_position$), and the first effect of their other tasks"
- HP_SPLENDOR_OPENS_2: "Second effect of $hp_harem_head_duty_peace$ (Head) and $hp_harem_keeper_duty_guard$ ($hp_harem_keeper_court_position$). $hp_harem_keeper_duty_beauties$ ($hp_harem_keeper_court_position$) can find people with looks"
+ HP_SPLENDOR_OPENS_2: "Second effect of $hp_harem_head_duty_peace$ (Head) and $hp_harem_keeper_duty_decorum$ ($hp_harem_keeper_court_position$). $hp_harem_keeper_duty_beauties$ ($hp_harem_keeper_court_position$) can find people with looks"
  HP_SPLENDOR_OPENS_3: "Second effect of $hp_harem_head_duty_graces$ (Head), and the first of $hp_harem_head_duty_workshops$ (Head)'s two. $hp_harem_keeper_duty_beauties$ ($hp_harem_keeper_court_position$) finds someone sooner. Opens: the $hp_harem_fete_decision$ [decision|E]"
  HP_SPLENDOR_OPENS_4: "Second effect of $hp_harem_keeper_duty_chambers$ ($hp_harem_keeper_court_position$). $hp_harem_keeper_duty_beauties$ ($hp_harem_keeper_court_position$) can find people with good blood or wits. Opens: the $hp_warden_court_position$ [court_position|E], and presenting a jariya to a vassal or ally"
  HP_SPLENDOR_OPENS_5: "Last effect of $hp_harem_head_duty_workshops$ (Head) and $hp_harem_keeper_duty_beauties$ ($hp_harem_keeper_court_position$), and second effect of $hp_harem_keeper_duty_network$ ($hp_harem_keeper_court_position$). Opens: Lavish household spending and Lavish education"

@@ -1017,7 +1017,7 @@ After a design review. Principle: the game never forces the player to work the s
 |---|---|---|
 | 0 Squalid | - | Children's Education; Household Spending |
 | 1 Meagre | spouse and close family opinion +5 | - |
-| 2 Modest | stress loss +10% | second effect of Keep the Peace, Guard the Household; beauties with looks |
+| 2 Modest | stress loss +10% | second effect of Keep the Peace, Maintain Decorum; beauties with looks |
 | 3 Respectable | courtier opinion +5 | second effect of Cultivate Graces; first of Run the Palace Workshops; beauties found sooner; Harem Fête |
 | 4 Graceful | independent ruler opinion +5 | second effect of Order the Chambers; beauties with good blood or wits; Warden of the Children; Present a Jariya |
 | 5 Opulent | dynasty prestige +0.15 a month | second effect of Run the Palace Workshops, Whisper Network; beauties sooner still, and better; Lavish household spending and education |
@@ -1028,7 +1028,7 @@ After a design review. Principle: the game never forces the player to work the s
   their offices themselves (the spending on the children's education, and on the household). They are court position tasks with vanilla's buttons. An office can
   only work at one task at a time, so each officer also holds a hidden second office for these
   (hp_harem_duties_court_positions.txt, kept in step by hp_duties_sync_effect; the court tab leaves it out).
-  - All can be chosen from the start, but for the two places kept. Each has two effects: the first by the officer's authority in the harem (which
+  - All can be chosen from the start, but for the one place kept. Each has two effects: the first by the officer's authority in the harem (which
     is the second office's aptitude), the second at a level of Splendor (hp_duties_refresh_effect). In the window a red
     mark on the button shows that the second still waits.
   - Strength of the first effects: by authority 60% under 20, 80% from 20, 100% from 40, 120% from 60, 140% from 80; and 10% more a
@@ -1040,17 +1040,15 @@ After a design review. Principle: the game never forces the player to work the s
 | Cultivate Graces (Head) | every 6 months a consort learns Harem Graces, then +1 diplomacy or learning (up to 15) | 3: +0.15 prestige a month for each consort with Graces, up to 10 |
 | Charity and Endowments (Head) | a place kept, no effects yet | |
 | Run the Palace Workshops (Head; replaced Instill Grace) | capital prosperity growth +0.1 a month, for 0.04 prestige x the domain limit squared (without the holding it adds) | 3: urban taxes +20% and popular opinion baseline +8 in the capital county, by authority too (hp_workshops_capital_effect); 5: domain limit +1 |
-| Guard the Household (Keeper) | hostile schemes against you: -5 success, -5 secrecy | 2: consorts and children at court guarded too |
+| Maintain Decorum (Keeper; it took over Guard the Household's on 2026-12-29) | hostile schemes against you: -5 success, -5 secrecy | 2: consorts and children at court guarded too |
 | Order the Chambers (Keeper) | consorts' claims move 20% of the way to their average (hp_favor_even_claims_effect); fewer events of neglect | 4: fertility +10% |
 | Whisper Network (Keeper), 1 gold | every 12 months a secret from court, vassals or their courts | 5: also from foreign courts where kin or a presented jariya live |
 | Select Palace Beauties (Keeper), 1 prestige and 0.1 for each consort | below | 2, 3, 4, 5 |
 
   - The Head has the harem's people, the Keeper its doors.
     The harem's events ask hp_duty_going_trigger beside the Grand Consort's tasks (91 places).
-  - The Keeper has five and the Head four, so the Keeper's buttons are a little smaller: the banner has no more height.
-  - Charity and Endowments stands where Oversee Children did (2026-12-29): only the button and its tooltip's layout, as Maintain Decorum.
-  - The Keeper's fifth, Maintain Decorum, stands just above household spending (2026-12-29): only the button and its tooltip's layout, with X and Y
-    where the effects will be. It can't be chosen ("Not ready yet"). Its second effect is written for Splendor 3, the place still open.
+  - Both have four. Charity and Endowments stands where Oversee Children did (2026-12-29): only the button and its tooltip's layout, with X and Y
+    where the effects will be. It can't be chosen ("Not ready yet").
   - A new Head or Keeper starts without a task.
 - **The Head's office** (hp_harem_head_court_position, hp_harem_head_office_*): a court position that goes with the seat.
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
@@ -1071,15 +1069,18 @@ After a design review. Principle: the game never forces the player to work the s
     - Wits: intellect trait 22/9/2, Shrewd 20, education of rank 3 or 4 25, the skill of their education at 15 to 18 22.
   - This comes on top of what any candidate may be created with (hp_regular_jarya_genetics_effect and its like).
   - The tooltips say "a chance", without the percentages.
-  - Whoever is taken in likes the Keeper better (opinion +25, +40 if the Keeper is the ruler's kin) and may become their friend: about two in five,
-    more if their characters agree (`hp_patron_friend_chance`, 10 to 75%; the user, 2026-12-24: not a certainty). While that Keeper keeps the
-    office, they have 2 more claim points (kin 4) without a word of it in the tooltips but "Other" (var:hp_patron, hp_patron_effects.txt).
-    Those the Head brought before 2026-12-29 keep theirs while the Head has the seat. Passing a consort who brought them in favor ends it, with an even
-    chance of a rivalry. A friend, or one they brought in, who takes the Head's seat (raised to it by the
-    ruler or not) loses the friendship for certain, -25 opinion and 75% a rivalry, less for the forgiving, content or humble (`hp_seat_from_friend_effect`). Sending someone home costs a consort's
-    opinion (-10), and nobody else's. To be tied to authority later.
+  - Whoever is taken in owes the Keeper nothing: no friendship, no gratitude, no word for them in the favor.
   - Cost a month: 1 prestige, and 0.1 for each consort. Nothing while no more concubines can be taken.
   - The office's aptitude is the Head's authority, as in the second office.
+- **The Head's recommendations** (hp_head_recommends_effect, hp_splendor.0001 with scope:hp_by_head; the user, 2026-12-29): whatever the Head is at, 3% a
+  month while there is a place for another, two years apart at least, about one in five years. Of any kind, by chance: 25% each for looks,
+  good blood and wits (40% from Splendor 5).
+  - Whoever is taken in, into the harem or to court, becomes the Head's friend for certain (opinion +25, +40 if the Head is the ruler's kin). Into the harem, a
+    consort high in favor turns away from the Head, and while that Head keeps the seat the newcomer has 2 more claim points (kin 4) without a word of it in the
+    tooltips but "Other" (var:hp_patron, hp_patron_effects.txt).
+  - Passing a consort Head in favor ends it, with an even chance of a rivalry; kin don't mind. A friend, or one they recommended, who takes the seat itself (raised to
+    it by the ruler or not) loses the friendship for certain, -25 opinion and 75% a rivalry, less for the forgiving, content or humble
+    (`hp_seat_from_friend_effect`). Sending someone home costs a consort Head's opinion (-10), not kin's. To be tied to authority later.
 - **The Grand Consort** is gone, but for the Noble Consort of the Four Consorts: the Head of the Harem has taken its place. The
   position (grand_consort_court_position) asks for can_have_four_consorts_trigger; what the events ask of it is false elsewhere.
 - **Raising a consort** (harem_politics.0004, hp_raise_consort_effect): in place of making her Grand Consort, a huge gain in favor and
@@ -1245,9 +1246,9 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | Keep the Peace | the two consorts | |
   | Cultivate Graces | the consort taught | her rivals in the harem |
   | Oversee Children (the Warden) | a child whose care improves, and the mother | the mother of an Over-pampered child |
-  | Palace Beauties (the Keeper) | whoever is taken in | one of the six highest in favor |
+  | A recommendation of the Head's (no task) | whoever is taken in | one of the six highest in favor |
   | Order the Chambers, every 10 to 4 months | a consort low in favor | one of the six highest in favor |
-  | Guard the Household, every 10 to 4 months | a mother or one of the family | a consort with a lover or a hostile scheme |
+  | Maintain Decorum, every 10 to 4 months | a mother or one of the family | a consort with a lover or a hostile scheme |
   | Whisper Network | 3 authority for each secret | whoever at court had it |
   | Palace Workshops | | |
 

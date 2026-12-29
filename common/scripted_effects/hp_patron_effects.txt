@@ -1,10 +1,38 @@
-﻿## Harem Politics: the Harem Keeper and those they brought (Select Palace Beauties) ##
-# var:hp_patron on a consort: who brought them in, the Keeper, or the Head of the Harem before 2026-12-29. While that one keeps their office
-# or the seat, they press the newcomer's claim (hp_claim_pts_other), the ruler's kin harder than others. A newcomer who passes a consort who
-# brought them in favor loses it, and may turn rival; the others have nothing to fear from one who rises
+﻿## Harem Politics: the Head of the Harem and those they recommend to the ruler ##
+# var:hp_patron on a consort: the Head who brought them in. While that Head keeps the seat they press the newcomer's claim
+# (hp_claim_pts_other), kin harder than a consort does. A consort's own newcomer who passes them in favor loses it, and may turn
+# rival; kin have nothing to fear from one who rises
 
-# Root = the ruler, scope:bride taken in, scope:hp_presenter who found them. They are thankful, and may become friends
-# (hp_patron_friend_chance)
+# Root = a player ruler, monthly, their Head up to date (var:hp_task_head). Now and then the Head has someone to recommend, whatever they are at,
+# while there is a place for another (hp_splendor.0001). Those the Keeper finds owe nobody anything
+hp_head_recommends_effect = {
+	random = {
+		chance = hp_head_recommends_chance
+		if = {
+			limit = {
+				NOT = { has_variable = hp_head_recommended }
+				allowed_more_concubines = yes
+				is_available = yes
+				var:hp_task_head ?= {
+					is_available_adult = yes
+					is_courtier_of = root
+				}
+			}
+			hp_head_recommends_now_effect = yes
+		}
+	}
+}
+hp_head_recommends_now_effect = {
+	set_variable = {
+		name = hp_head_recommended
+		years = hp_head_recommends_years
+	}
+	var:hp_task_head = { save_scope_as = hp_by_head }
+	trigger_event = hp_splendor.0001
+	clear_saved_scope = hp_by_head
+}
+
+# Root = the ruler, scope:bride taken in, scope:hp_presenter the Head who recommended them. They are thankful, and become friends
 hp_patron_friends_effect = {
 	scope:bride = {
 		add_opinion = {
@@ -14,33 +42,17 @@ hp_patron_friends_effect = {
 				value = 25
 				if = {
 					limit = {
-						scope:hp_presenter = { is_close_or_extended_family_of = root }
+						scope:hp_presenter = { NOT = { is_consort_of = root } }
 					}
 					value = 40
 				}
 			}
 		}
-	}
-	if = {
-		limit = {
-			scope:bride = { can_set_relation_friend_trigger = { CHARACTER = scope:hp_presenter } }
-		}
-		custom_tooltip = hp_patron_may_befriend_tt
-		hidden_effect = {
-			random = {
-				chance = scope:bride.hp_patron_friend_chance
-				send_interface_message = {
-					type = event_generic_good
-					title = hp_duty_peace_friends_title
-					left_icon = scope:hp_presenter
-					right_icon = scope:bride
-					scope:bride = {
-						set_relation_friend = {
-							reason = consort_friendship_reason
-							target = scope:hp_presenter
-						}
-					}
-				}
+		if = {
+			limit = { can_set_relation_friend_trigger = { CHARACTER = scope:hp_presenter } }
+			set_relation_friend = {
+				reason = consort_friendship_reason
+				target = scope:hp_presenter
 			}
 		}
 	}
@@ -59,17 +71,14 @@ hp_patron_start_effect = {
 	}
 }
 
-# Root = a player ruler, monthly, their Head up to date (var:hp_task_head). It lasts while the one who brought them is the Head or the Keeper
+# Root = a player ruler, monthly, their Head up to date (var:hp_task_head)
 hp_patron_monthly_effect = {
 	every_consort = {
 		limit = { has_variable = hp_patron }
 		if = {
 			limit = {
 				OR = {
-					NOR = {
-						root.var:hp_task_head ?= var:hp_patron
-						root.court_position:hp_harem_keeper_court_position ?= var:hp_patron
-					}
+					NOT = { root.var:hp_task_head ?= var:hp_patron }
 					var:hp_patron = { is_alive = no }
 				}
 			}

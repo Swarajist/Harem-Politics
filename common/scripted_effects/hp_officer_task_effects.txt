@@ -4,7 +4,7 @@
 # chosen for the player, and nothing is lost without one.
 #	hp_head_task: flag:peace, graces or workshops, while it is under way. Beside it the Head sets the spending on the
 #		children's education, with the tasks of their office itself (hp_harem_head_office_effects.txt)
-#	hp_keeper_task: flag:beauties, guard, chambers or network
+#	hp_keeper_task: flag:decorum, beauties, chambers or network
 #	hp_head_task_progress, hp_keeper_task_progress: the work done toward the task's next result
 #	hp_sent_jariyas (list): whom the ruler presented to others (hp_present_jariya_interaction), for the Whisper Network
 #	hp_head_task_authority, hp_keeper_task_authority: their authority in the harem, which the first effects go by
@@ -45,6 +45,7 @@ hp_officer_tasks_monthly_effect = {
 				var:hp_keeper_task ?= flag:ear
 				var:hp_keeper_task ?= flag:flatter
 				var:hp_keeper_task ?= flag:endow
+				var:hp_keeper_task ?= flag:guard
 			}
 		}
 		hp_duty_forget_effect = { OFFICE = keeper }
@@ -52,6 +53,7 @@ hp_officer_tasks_monthly_effect = {
 	hp_duties_refresh_effect = yes
 	hp_harem_education_monthly_effect = yes
 	hp_patron_monthly_effect = yes
+	hp_head_recommends_effect = yes
 	# The Head's Select Palace Beauties, the Keeper's since 2026-12-29
 	if = {
 		limit = {
@@ -108,19 +110,19 @@ hp_duties_measure_effect = {
 	}
 }
 
-# Scope: a ruler (not root). The modifiers of the tasks under way: Run the Palace Workshops' prosperity and Guard the Household, by
+# Scope: a ruler (not root). The modifiers of the tasks under way: Run the Palace Workshops' prosperity and Maintain Decorum, by
 # strength, and the second effects: given at the level of Splendor each asks for, and
 # taken back without it. The others are looked up where they matter: Keep the Peace (hp_plot_start_chance_value), Select
 # Palace Beauties (hp_beauty_qualities_effect) and Whisper Network (below)
 hp_duties_refresh_effect = {
 	hp_duty_strength_modifier_effect = { OFFICE = head DUTY = workshops MODIFIER = prosperity }
-	hp_duty_strength_modifier_effect = { OFFICE = keeper DUTY = guard MODIFIER = guard }
+	hp_duty_strength_modifier_effect = { OFFICE = keeper DUTY = decorum MODIFIER = guard }
 	hp_workshops_capital_effect = yes
 	hp_duty_second_modifier_effect = { OFFICE = head DUTY = workshops LEVEL = 5 MODIFIER = workshops }
 	hp_duty_graces_effect = yes
 	hp_duty_second_modifier_effect = { OFFICE = keeper DUTY = chambers LEVEL = 4 MODIFIER = chambers }
 	if = {
-		limit = { hp_duty_second_trigger = { OFFICE = keeper DUTY = guard LEVEL = 2 } }
+		limit = { hp_duty_second_trigger = { OFFICE = keeper DUTY = decorum LEVEL = 2 } }
 		hp_guard_kin_effect = yes
 	}
 	else = { hp_guard_kin_end_effect = yes }
@@ -444,9 +446,9 @@ hp_keeper_duty_chambers_work_effect = {
 	}
 }
 
-# Scope: a player ruler. A month of Guard the Household: in time a mother of the ruler's children or one of the family feels the
+# Scope: a player ruler. A month of Maintain Decorum: in time a mother of the ruler's children or one of the family feels the
 # safer for it, and whoever has a lover or a hostile scheme feels watched
-hp_keeper_duty_guard_work_effect = {
+hp_keeper_duty_decorum_work_effect = {
 	hp_duty_progress_effect = { OFFICE = keeper WORK = hp_task_sway_work }
 	if = {
 		limit = {
@@ -945,7 +947,7 @@ hp_network_court_effect = {
 	}
 }
 
-# Scope: a player ruler. Guard the Household: their consorts and children at court are guarded too (its second effect), renewed each month
+# Scope: a player ruler. Maintain Decorum: their consorts and children at court are guarded too (its second effect), renewed each month
 hp_guard_kin_effect = {
 	save_temporary_scope_as = hp_guard_liege
 	every_courtier = {

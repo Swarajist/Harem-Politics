@@ -669,14 +669,14 @@ hp_art_ask_open_trigger = {
 
 ### Plots (hp_harem_plot_effects.txt) ###
 # Scope: a plotter; scope:harem_liege. Accomplished in ART, and it is of use to them: the game rule allows it, and the Keeper isn't
-# guarding the household
+# maintaining decorum
 hp_art_plot_edge_trigger = {
 	NOT = { has_game_rule = hp_arts_in_plots_off }
 	var:hp_art ?= flag:$ART$
 	hp_art_accomplished_trigger = yes
 	scope:harem_liege ?= {
 		NOT = {
-			hp_duty_going_trigger = { OFFICE = keeper DUTY = guard APTITUDE = 0 }
+			hp_duty_going_trigger = { OFFICE = keeper DUTY = decorum APTITUDE = 0 }
 		}
 	}
 }

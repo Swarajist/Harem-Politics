@@ -63,7 +63,7 @@ hp_duties_splendor_level = {
 hp_task_peace_work = 12
 hp_task_graces_work = 6
 hp_task_network_work = 12
-# Order the Chambers and Guard the Household: until they win someone over, and turn someone away
+# Order the Chambers and Maintain Decorum: until they win someone over, and turn someone away
 hp_task_sway_work = 6
 hp_task_peace_months = {
 	value = hp_task_peace_work
@@ -83,14 +83,10 @@ hp_task_sway_months = {
 	divide = hp_keeper_duties_strength
 }
 
-# Whoever the Keeper brings in. Scope: scope:bride, already thankful to scope:hp_presenter (25, or 40 to the ruler's kin). The chance in percent
-# that they become friends: about two in five, more if their characters agree
-hp_patron_friend_chance = {
-	value = 15
-	add = "opinion(scope:hp_presenter)"
-	min = 10
-	max = 75
-}
+# The Head's recommendations (hp_head_recommends_effect): the chance in percent each month, and the years after one without another. About one in
+# five years
+hp_head_recommends_chance = 3
+hp_head_recommends_years = 2
 # Scope: a Head whose seat a friend has taken (hp_seat_from_friend_effect). The chance in percent that they turn rivals
 hp_seat_rival_chance = {
 	value = 75
@@ -314,7 +310,7 @@ hp_task_workshops_cost = {
 	multiply = 0.04
 }
 # What the tasks' own modifiers come to now, for their descriptions (hp_duty_prosperity_modifier, hp_duty_guard_modifier):
-# Run the Palace Workshops' prosperity, and the points of Guard the Household
+# Run the Palace Workshops' prosperity, and the points of Maintain Decorum
 hp_task_workshops_prosperity = {
 	value = 0.1
 	multiply = hp_head_duties_strength
