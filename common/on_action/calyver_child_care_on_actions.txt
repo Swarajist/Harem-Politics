@@ -59,10 +59,16 @@ calyver_child_care_birthday = {
 			}
 			calyver_child_care_year_effect = yes
 		}
-		# No longer a harem child: vanilla's education rolls go back to their own odds
-		else_if = {
-			limit = { has_variable = hp_edu_chance }
-			remove_variable = hp_edu_chance
+		# A player's household: the year's studies, once vanilla has made its own roll (hp_study_on_actions.txt)
+		if = {
+			limit = {
+				age >= childhood_education_start_age
+				scope:hp_care_liege = { is_ai = no }
+			}
+			trigger_event = {
+				on_action = hp_study_begin_year
+				days = 2
+			}
 		}
 	}
 }

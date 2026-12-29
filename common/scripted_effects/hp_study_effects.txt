@@ -1,0 +1,274 @@
+﻿## Harem Politics: the studies of a player's household ##
+# Vanilla's education is left as it is, for everyone else and for AI harems. The children of a player's household study by our own rules instead: the
+# score is ours (var:hp_study), and vanilla's points (education_<skill>_variable) are set to it after each birthday, so that its own roll of that day
+# comes to nothing. Whatever its events give through the year is kept. At 16 vanilla reads the points and gives the education.
+
+# Root = a child who studies in the household of scope:hp_care_liege, two days after a birthday: the year behind them is judged
+hp_study_year_effect = {
+	if = {
+		limit = { has_focus = education_diplomacy }
+		hp_study_year_in_effect = { SKILL = diplomacy }
+	}
+	else_if = {
+		limit = { has_focus = education_martial }
+		hp_study_year_in_effect = { SKILL = martial }
+	}
+	else_if = {
+		limit = { has_focus = education_stewardship }
+		hp_study_year_in_effect = { SKILL = stewardship }
+	}
+	else_if = {
+		limit = { has_focus = education_intrigue }
+		hp_study_year_in_effect = { SKILL = intrigue }
+	}
+	else_if = {
+		limit = { has_focus = education_learning }
+		hp_study_year_in_effect = { SKILL = learning }
+	}
+}
+
+hp_study_year_in_effect = {
+	hp_study_find_teacher_effect = { SKILL = $SKILL$ }
+	set_variable = {
+		name = hp_study_chance
+		value = hp_study_chance_value
+	}
+	# An excellent teacher in the last years: a gifted child may reach rank 5 (hp_study_prodigy_trigger)
+	if = {
+		limit = { hp_study_teacher_value >= hp_study_teacher_excellent }
+		set_variable = hp_study_master
+	}
+	else_if = {
+		limit = { has_variable = hp_study_master }
+		remove_variable = hp_study_master
+	}
+	# New to the household's lessons past six: they go on from what they have learned
+	if = {
+		limit = {
+			NOT = { has_variable = hp_study }
+			age > childhood_education_start_age
+		}
+		set_variable = {
+			name = hp_study
+			value = 0
+		}
+		if = {
+			limit = { has_variable = education_$SKILL$_variable }
+			set_variable = {
+				name = hp_study
+				value = var:education_$SKILL$_variable
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { NOT = { has_variable = hp_study } }
+			set_variable = {
+				name = hp_study
+				value = 0
+			}
+		}
+		random = {
+			chance = var:hp_study_chance
+			change_variable = {
+				name = hp_study
+				add = hp_study_good_year
+			}
+		}
+	}
+	set_variable = {
+		name = education_$SKILL$_variable
+		value = var:hp_study
+	}
+}
+
+# Root = as above. scope:hp_study_teacher: their guardian; without one a parent who lives at court, and then the Warden of the Children. With
+# scope:hp_study_teacher_skill and scope:hp_study_helpers
+hp_study_find_teacher_effect = {
+	save_scope_as = hp_study_child
+	if = {
+		limit = {
+			any_relation = {
+				type = guardian
+				hp_study_can_teach_trigger = yes
+			}
+		}
+		random_relation = {
+			type = guardian
+			limit = { hp_study_can_teach_trigger = yes }
+			save_scope_as = hp_study_teacher
+		}
+	}
+	else_if = {
+		limit = {
+			any_parent = {
+				NOT = { this = scope:hp_care_liege }
+				is_courtier_of = scope:hp_care_liege
+				hp_study_can_teach_trigger = yes
+			}
+		}
+		random_parent = {
+			limit = {
+				NOT = { this = scope:hp_care_liege }
+				is_courtier_of = scope:hp_care_liege
+				hp_study_can_teach_trigger = yes
+			}
+			save_scope_as = hp_study_teacher
+		}
+	}
+	else_if = {
+		limit = {
+			scope:hp_care_liege = { employs_court_position = hp_warden_court_position }
+		}
+		scope:hp_care_liege.court_position:hp_warden_court_position ?= { save_scope_as = hp_study_teacher }
+	}
+
+	set_local_variable = {
+		name = hp_study_helpers
+		value = 0
+	}
+	if = {
+		limit = { exists = scope:hp_study_teacher }
+		save_scope_value_as = {
+			name = hp_study_teacher_skill
+			value = scope:hp_study_teacher.$SKILL$
+		}
+		# A mother's friends at court who know the subject better than she does
+		if = {
+			limit = {
+				scope:hp_study_teacher = { is_parent_of = scope:hp_study_child }
+			}
+			set_local_variable = {
+				name = hp_study_helper_slots
+				value = scope:hp_study_teacher.hp_study_helper_slots_value
+			}
+			scope:hp_study_teacher = {
+				every_relation = {
+					type = friend
+					limit = {
+						local_var:hp_study_helpers < local_var:hp_study_helper_slots
+						court_owner ?= scope:hp_care_liege
+						$SKILL$ > scope:hp_study_teacher.$SKILL$
+					}
+					change_local_variable = {
+						name = hp_study_helpers
+						add = 1
+					}
+				}
+			}
+			# In case the loop checked every limit before counting
+			set_local_variable = {
+				name = hp_study_helpers
+				value = {
+					value = local_var:hp_study_helpers
+					max = local_var:hp_study_helper_slots
+				}
+			}
+		}
+	}
+	save_scope_value_as = {
+		name = hp_study_helpers
+		value = local_var:hp_study_helpers
+	}
+}
+
+# Root = a child who studies in the household, a week before a birthday: what vanilla's events have added is theirs to keep
+hp_study_close_year_effect = {
+	if = {
+		limit = { has_focus = education_diplomacy }
+		hp_study_close_year_in_effect = { SKILL = diplomacy }
+	}
+	else_if = {
+		limit = { has_focus = education_martial }
+		hp_study_close_year_in_effect = { SKILL = martial }
+	}
+	else_if = {
+		limit = { has_focus = education_stewardship }
+		hp_study_close_year_in_effect = { SKILL = stewardship }
+	}
+	else_if = {
+		limit = { has_focus = education_intrigue }
+		hp_study_close_year_in_effect = { SKILL = intrigue }
+	}
+	else_if = {
+		limit = { has_focus = education_learning }
+		hp_study_close_year_in_effect = { SKILL = learning }
+	}
+}
+
+hp_study_close_year_in_effect = {
+	if = {
+		limit = { has_variable = education_$SKILL$_variable }
+		set_variable = {
+			name = hp_study
+			value = {
+				value = var:education_$SKILL$_variable
+				min = 0
+			}
+		}
+	}
+	# The last week before 16: room for the points a Court Tutor gives everyone at court
+	if = {
+		limit = {
+			age >= 15
+			scope:hp_care_liege = {
+				OR = {
+					employs_court_position = court_tutor_court_position
+					employs_court_position = court_guru_court_position
+				}
+			}
+		}
+		set_variable = {
+			name = education_$SKILL$_variable
+			value = {
+				value = var:hp_study
+				subtract = hp_study_court_tutor_points
+				min = 0
+			}
+		}
+	}
+}
+
+# Root = anyone. Their studies with the household are over
+hp_study_forget_effect = {
+	remove_variable = hp_study
+	remove_variable = hp_study_chance
+	remove_variable = hp_study_master
+}
+
+### What a player's household does without: the Wet Nurse, and the Court Tutor's Teach the Children ###
+# Root = a player ruler, on their monthly household tick. Both are closed to them (wet_nurse_court_position_unlocked_trigger,
+# court_tutor_teach_kids); this ends what was under way
+hp_study_close_vanilla_posts_effect = {
+	if = {
+		limit = { hp_favor_full_system_trigger = yes }
+		if = {
+			limit = { employs_court_position = wet_nurse_court_position }
+			save_scope_as = hp_nurse_liege
+			random_court_position_holder = {
+				type = wet_nurse_court_position
+				save_scope_as = hp_nurse
+			}
+			# It isn't held against the ruler
+			scope:hp_nurse ?= {
+				add_character_flag = {
+					flag = no_revoke_opinion_loss
+					days = 5
+				}
+				scope:hp_nurse_liege = {
+					revoke_court_position = {
+						recipient = scope:hp_nurse
+						court_position = wet_nurse_court_position
+					}
+				}
+			}
+			clear_saved_scope = hp_nurse
+		}
+		court_position:court_tutor_court_position ?= {
+			if = {
+				limit = { has_variable = court_tutor_teach_kids }
+				remove_variable = court_tutor_teach_kids
+			}
+		}
+	}
+}

@@ -76,3 +76,49 @@ royal_architect_public_works = {
 		}
 	}
 }
+
+# 00_court_tutor_tasks.txt, 1.21.2. The only change: closed to a player with a harem, whose Court Tutor would otherwise give points in a skill to
+# the children of the household as well (hp_study_effects.txt)
+court_tutor_teach_kids = {
+	court_position_types = { court_tutor_court_position }
+
+	# Monthly cost for the task
+	cost = {
+		round = no
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	# Harem Politics: the household of a player's harem teaches its own children
+	is_valid_showing_failures_only = {
+		scope:liege = {
+			custom_tooltip = {
+				text = hp_tutor_household_teaches_tt
+				NOT = { hp_favor_full_system_trigger = yes }
+			}
+		}
+	}
+
+	employee_modifier = {
+		stress_gain_mult = 0.25
+		child_opinion = 5
+	}
+
+	on_start = {
+		set_variable = court_tutor_teach_kids
+		custom_tooltip = court_tutor_teach_kids_tt
+	}
+
+	on_end = {
+		remove_variable = court_tutor_teach_kids
+	}
+
+	ai_will_do = {
+		value = 0 # Never used by AI
+	}
+}

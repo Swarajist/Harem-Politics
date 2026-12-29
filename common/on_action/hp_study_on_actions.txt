@@ -1,0 +1,40 @@
+﻿## Harem Politics: the studies of a player's household (hp_study_effects.txt) ##
+# Two looks a year at each of its children from 6 to 15: two days after a birthday (hp_study_begin_year, sent by calyver_child_care_birthday, when the
+# mother has chosen a six-year-old's focus and vanilla has made its own roll), and a week before the next one.
+
+# Root = a child
+hp_study_begin_year = {
+	trigger = {
+		hp_study_pupil_trigger = yes
+		has_education_focus_trigger = yes
+	}
+	effect = {
+		court_owner = { save_scope_as = hp_care_liege }
+		hp_study_year_effect = yes
+		trigger_event = {
+			on_action = hp_study_end_year
+			days = 355
+		}
+	}
+}
+
+# Root = a child who has studied this year
+hp_study_end_year = {
+	trigger = {
+		is_alive = yes
+		is_adult = no
+		has_variable = hp_study
+	}
+	effect = {
+		if = {
+			limit = {
+				hp_study_pupil_trigger = yes
+				has_education_focus_trigger = yes
+			}
+			court_owner = { save_scope_as = hp_care_liege }
+			hp_study_close_year_effect = yes
+		}
+		# They left the household: vanilla goes on from the points they have
+		else = { hp_study_forget_effect = yes }
+	}
+}

@@ -419,6 +419,7 @@ calyver_household_monthly_effect = {
 		id = calyver_household.0001
 		months = 1
 	}
+	hp_study_close_vanilla_posts_effect = yes
 	calyver_harem_spending_revert_check_effect = yes
 	hp_tolerated_concubines_refresh_effect = yes
 	hp_tolerated_spouses_refresh_effect = yes

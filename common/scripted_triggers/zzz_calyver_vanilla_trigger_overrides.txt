@@ -137,3 +137,13 @@ court_poet_validity_trigger = {
 		}
 	}
 }
+
+# 00_court_position_triggers.txt: the Wet Nurse, both the court position and the choice to look for one in Recruit for a Court Position. A player's
+# harem does without
+wet_nurse_court_position_unlocked_trigger = {
+	NOT = { hp_favor_full_system_trigger = yes }
+	OR = {
+		has_bp2_dlc_trigger = yes
+		rite = { rite_has_parameter = free_wet_nurse_court_position }
+	}
+}

@@ -758,7 +758,7 @@ hp_plot_apply_effect = {
 	}
 	else_if = {
 		limit = { scope:hp_plot_kind = flag:bribe_tutor }
-		# -15% on the education roll for a year
+		# -15% on the chance that their year of studies goes well (hp_study_care_value)
 		scope:hp_plot_victim = {
 			set_variable = {
 				name = hp_edu_plot_penalty

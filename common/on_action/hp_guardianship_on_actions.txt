@@ -1,5 +1,5 @@
 ﻿## Harem Politics: mothers are the guardians of their harem children (hp_guardianship_effects.txt) ##
-# A mother fills her ward slots when a harem child is born or turns 6, once a year for every harem (player and AI),
+# A mother takes up her children when a harem child is born or turns 6, once a year for every harem (player and AI),
 # and a day after one of her wards comes of age, dies, leaves her or leaves the court (duplicate calls are harmless).
 # Nothing runs under the Vanilla Harem Education rule.
 
@@ -59,7 +59,7 @@ on_remove_relation_ward = {
 	}
 }
 
-# Root = a child. Their mother takes them as a ward if she has a free slot.
+# Root = a child. Their mother takes them as a ward.
 hp_guardianship_child_check = {
 	trigger = {
 		NOT = { has_game_rule = calyver_harem_education_vanilla }
@@ -86,7 +86,7 @@ hp_guardianship_child_check = {
 	}
 }
 
-# Root = a ruler. Each harem mother with young children fills her ward slots (and frees the slots of wards who left).
+# Root = a ruler. Each harem mother with young children takes up those who are not her wards (and lets go of those who left).
 hp_guardianship_yearly = {
 	trigger = {
 		NOT = { has_game_rule = calyver_harem_education_vanilla }
@@ -107,7 +107,7 @@ hp_guardianship_yearly = {
 }
 
 # Root = a child who left a court, scope:old_employer = that court's owner. If their guardian is their mother, a
-# consort at that court, the ward leaves her: their slot frees and she takes her next waiting child.
+# consort at that court, the ward leaves her.
 hp_guardianship_left_court = {
 	trigger = {
 		NOT = { has_game_rule = calyver_harem_education_vanilla }
@@ -138,7 +138,7 @@ hp_guardianship_left_court = {
 	}
 }
 
-# A ward left a guardian: if she is a harem mother, she takes her next waiting child a day later
+# A ward left a guardian: if she is a harem mother, she looks to her children a day later
 hp_guardianship_ward_freed = {
 	trigger = {
 		NOT = { has_game_rule = calyver_harem_education_vanilla }

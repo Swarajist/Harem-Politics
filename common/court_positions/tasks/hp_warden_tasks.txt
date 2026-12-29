@@ -54,7 +54,7 @@ hp_warden_teach_children = {
 
 # The Head of the Harem's until 2026-12-29, and as it was there, but by the Warden's aptitude; still to be balanced against Teach the
 # Children and the spending on education. Care, guardians for orphans, and their education (hp_children_even_care_effect,
-# hp_child_edu_chance_value, hp_children_rank_5_effect): hp_children_overseen_trigger
+# hp_study_chance_value, hp_children_rank_5_effect): hp_children_overseen_trigger
 hp_warden_oversee_children = {
 	court_position_types = { hp_warden_court_position }
 

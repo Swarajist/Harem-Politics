@@ -1,0 +1,88 @@
+﻿## Harem Politics: the studies of a player's household (hp_study_effects.txt) ##
+
+# Root = a child; saves scope:hp_care_liege. They live in a player's household and study with it: a harem child, a child its grown kin claim for, or
+# one the household keeps. AI harems leave their children's education to vanilla.
+hp_study_pupil_trigger = {
+	is_alive = yes
+	is_adult = no
+	age >= childhood_education_start_age
+	exists = court_owner
+	court_owner = {
+		hp_favor_full_system_trigger = yes
+		save_temporary_scope_as = hp_care_liege
+	}
+	OR = {
+		var:hp_fav_hkid ?= scope:hp_care_liege
+		hp_is_harem_child_trigger = { LIEGE = scope:hp_care_liege }
+		hp_care_kept_child_trigger = yes
+	}
+}
+
+# Root = a child with a focus. Vanilla's own pairs of childhood trait and education
+hp_study_subject_suits_trigger = {
+	OR = {
+		AND = {
+			has_focus = education_diplomacy
+			has_diplomacy_education_affinity_childhood_trait_trigger = yes
+		}
+		AND = {
+			has_focus = education_martial
+			has_martial_education_affinity_childhood_trait_trigger = yes
+		}
+		AND = {
+			has_focus = education_stewardship
+			has_stewardship_education_affinity_childhood_trait_trigger = yes
+		}
+		AND = {
+			has_focus = education_intrigue
+			has_intrigue_education_affinity_childhood_trait_trigger = yes
+		}
+		AND = {
+			has_focus = education_learning
+			has_learning_education_affinity_childhood_trait_trigger = yes
+		}
+	}
+}
+hp_study_subject_clashes_trigger = {
+	OR = {
+		AND = {
+			has_focus = education_diplomacy
+			has_diplomacy_education_disaffinity_childhood_trait_trigger = yes
+		}
+		AND = {
+			has_focus = education_martial
+			has_martial_education_disaffinity_childhood_trait_trigger = yes
+		}
+		AND = {
+			has_focus = education_stewardship
+			has_stewardship_education_disaffinity_childhood_trait_trigger = yes
+		}
+		AND = {
+			has_focus = education_intrigue
+			has_intrigue_education_disaffinity_childhood_trait_trigger = yes
+		}
+		AND = {
+			has_focus = education_learning
+			has_learning_education_disaffinity_childhood_trait_trigger = yes
+		}
+	}
+}
+
+# Root = a child, scope:hp_care_liege. A gifted child, taught by an excellent teacher to the last (var:hp_study_master)
+hp_study_prodigy_trigger = {
+	has_variable = hp_study_master
+	OR = {
+		has_trait = intellect_good_1
+		has_trait = intellect_good_2
+		has_trait = intellect_good_3
+		has_trait = shrewd
+	}
+}
+
+# Root = someone who might teach a child
+hp_study_can_teach_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { has_trait = incapable }
+}

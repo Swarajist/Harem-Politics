@@ -71,12 +71,6 @@ hp_guardian_waiting_child_trigger = {
 	NOT = { exists = var:ward_travelling_to_guardian }
 }
 
-# Root = a child of scope:hp_guard_liege. A Kingmaker mother takes these first: sons who can inherit from him.
-hp_guardian_heir_son_trigger = {
-	is_male = yes
-	character_gender_can_inherit_from_trigger = { CHARACTER = scope:hp_guard_liege }
-}
-
 # Root = a character, RULER = who would grant them a title. Yes if the Titles for Harem Children rule keeps RULER from
 # granting them one: a harem child of RULER who is too young. Inherited titles are unaffected.
 hp_harem_child_title_blocked_trigger = {

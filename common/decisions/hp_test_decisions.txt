@@ -305,6 +305,112 @@ hp_test_dump_child_care_decision = {
 	ai_check_interval = 0
 }
 
+# Pick a harem child from six: a year of their studies is judged now (hp_study_year_effect), and what went into it is shown
+hp_test_study_year_decision = {
+	decision_group_type = debug
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		debug_only = yes
+		any_child = { age >= 6 hp_is_harem_child_trigger = { LIEGE = root } has_education_focus_trigger = yes }
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_child = {
+					limit = {
+						age >= 6
+						hp_is_harem_child_trigger = { LIEGE = scope:actor }
+						has_education_focus_trigger = yes
+					}
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				random_child = {
+					limit = {
+						age >= 6
+						hp_is_harem_child_trigger = { LIEGE = scope:actor }
+						has_education_focus_trigger = yes
+					}
+					save_scope_as = selected_item
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_child = {
+					limit = {
+						age >= 6
+						hp_is_harem_child_trigger = { LIEGE = scope:actor }
+						has_education_focus_trigger = yes
+					}
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+
+	effect = {
+		save_scope_as = hp_care_liege
+		scope:selected_item ?= {
+			save_scope_as = hp_test_child
+			hp_study_year_effect = yes
+			save_scope_value_as = {
+				name = hp_test_study_teacher
+				value = hp_study_teacher_value
+			}
+			save_scope_value_as = {
+				name = hp_test_study_subject
+				value = hp_study_subject_value
+			}
+			save_scope_value_as = {
+				name = hp_test_study_wits
+				value = hp_study_wits_value
+			}
+			save_scope_value_as = {
+				name = hp_test_study_spending
+				value = hp_study_spending_value
+			}
+			save_scope_value_as = {
+				name = hp_test_study_care
+				value = hp_study_care_value
+			}
+		}
+		if = {
+			limit = { exists = scope:hp_study_teacher }
+			send_interface_message = {
+				type = event_generic_neutral
+				title = hp_test_study_title
+				desc = hp_test_study_desc
+				left_icon = scope:hp_test_child
+				right_icon = scope:hp_study_teacher
+			}
+		}
+		else = {
+			send_interface_message = {
+				type = event_generic_neutral
+				title = hp_test_study_title
+				desc = hp_test_study_desc
+				left_icon = scope:hp_test_child
+			}
+		}
+	}
+
+	ai_check_interval = 0
+}
+
 # Pick a harem child: their coming of age (outcomes from the conditions held, rising above it) runs now, without ageing them
 hp_test_coming_of_age_decision = {
 	decision_group_type = debug

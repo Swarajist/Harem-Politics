@@ -387,59 +387,22 @@ All are our own `hp_` modifiers, **with no fertility effects** (the tiers alread
 
 Replaced every birthday; everything ends at 16.
 
-| Level | Health | Mortality | Education success chance |
+| Level | Health | Mortality | Studies (section 22m) |
 |---|---|---|---|
-| Over-pampered | +0.25 | ×0.3 | **−10% all; +10% back for Diplomacy and Stewardship (net 0)**; −2 prowess |
-| Pampered | +0.5 | ×0.3 | +10% all |
+| Over-pampered | +0.25 | ×0.3 | −5%, none for Diplomacy and Stewardship; −2 prowess |
+| Pampered | +0.5 | ×0.3 | +5% |
 | Ordinary | — | ×1 | — |
-| Hardship | −0.25 | ×2 | +10% Martial and Intrigue |
-| Harsh | −0.5 | ×3 | +5% all, +15% Martial and Intrigue |
+| Hardship | −0.25 | ×2 | −5%, none for Martial and Intrigue |
+| Harsh | −0.5 | ×3 | −10%, −5% for Martial and Intrigue |
 
 - **Mortality** works as now: base 3%/yr under 6, half that from 6 to 9, scaled by the Child Mortality game rule.
 - Weak, rolled during childhood, is kept.
 - **The old lifelong upbringing modifiers are removed:** Pampered, Spoiled, Hard Upbringing, Forged in Adversity,
   and the adult skill-growth birthday rolls. *Save migration:* strip them from existing characters.
 
-### Education: reference scale and changes
+### Education
 
-**How vanilla works:**
-- A child rolls once a year from 6 to 15 (10 rolls). Each success adds **2 points**; the base success chance is 60%.
-- Ranks: 1 at 7 points or fewer, 2 at 8–12, 3 at 13–17, 4 at 18+ (with a chance of 5).
-- An average child gets about 12 points, the top of rank 2.
-- Each +10% success chance ≈ +2 points over a childhood ≈ 0.4 of a rank.
-- Vanilla's guardian adds +0.4% per point of her skill in the focus, plus +0.2% per point of Learning (a 15-skill,
-  10-Learning guardian gives +8%). A matching childhood trait gives +20%; a Genius child +20%.
-
-**Problem in the current code:**
-- Each Pampered year adds **+6 points** directly (in Diplomacy or Stewardship; +4 in other focuses). That's three
-  successful years in one; four Pampered years guarantee about a rank.
-- It's replaced by the success-chance modifiers below.
-
-| Source | Success chance |
-|---|---|
-| Care level | Table above |
-| The Children's Education (the Head's spending, section 22k) | +3% Low, +6% Medium, +10% High, +14% Lavish |
-| Oversee Children (the Warden's task, section 22k), by aptitude | +4% to +12% |
-| Learning mother | Vanilla's Learning term counted twice (+0.4% per point) |
-| Diplomacy helpers | +3% each when a helper's skill in the focus beats hers, up to 3 helpers |
-| Tutored / Tutors Dismissed | +10% / −10% (section 13) |
-
-Implementation: add a modifier term to vanilla's success roll (`education_point_acquisition_support_effect`), or roll
-our own extra +2 with the computed chance on the birthday. *(Pick whichever overrides less.)*
-
-**Yearly skill gain** (separate from education): a chance of +1 in the focus skill each year from 6 to 15, 10% for each level of the
-Children's Education (40% at Lavish), and 12% to 40% more under the Warden's Oversee Children.
-
-For scale, each education rank gives +2 in its skill.
-
-**Examples** (a 15-skill, 10-Learning mother):
-
-| Child | Success chance | Points | Rank |
-|---|---|---|---|
-| Pampered, High education | 88% | about 17.6 | Rank 3/4 border |
-| Harsh, Martial focus, Low education | 91% | about 18 | Rank 4 (just) |
-| Over-pampered, High education, Diplomacy | 78% | about 15.6 | Rank 3 |
-| Over-pampered, High education, Martial | 68% | about 13.6 | Rank 3 (just) |
+Since 2026-12-29 the household's studies are our own system: section 22m.
 
 ---
 
@@ -481,7 +444,7 @@ For scale, each education rank gives +2 in its skill.
 | Pampered | Over-pampered | Effect until 16 | Lifelong outcomes |
 |---|---|---|---|
 | **Well-Fed**: +0.25 health, +1 prowess | **Overfed**: −1 prowess | | Strong (3% a year) / Gluttonous |
-| **Tutored**: +10% education | **Tutors Dismissed**: −10% education | | +1 in the focus skill / learning lifestyle XP lost |
+| **Tutored**: +5% studies | **Tutors Dismissed**: −5% studies | | +1 in the focus skill / learning lifestyle XP lost |
 | **Attended**: mortality ×0.5 | **Sheltered**: −1 martial, −1 prowess | | Physician's lessons (learning XP) / Craven, Shy or Trusting |
 | **Doted Upon** | **Indulged** | | Gregarious, Trusting or Content; friend with mother / Lazy, Arrogant, Impatient or Greedy |
 | **Courtly Manners**: +1 diplomacy | **Haughty**: −1 diplomacy | | +1 diplomacy permanently; Honest or Patient / Arrogant |
@@ -515,15 +478,14 @@ Strong.
 
 ### Mothers are guardians
 
-- Each mother is guardian of her own children under 16, with **5 ward slots**.
-- She fills them by personality: Kingmaker puts sons who can inherit first; otherwise eldest first.
-- **When a slot frees** (a ward turns 16, dies or leaves), she takes her next waiting child.
-- **Children still waiting** have no guardian. They're handled with orphans later.
-- Vanilla's guardian interactions (Educate Child, Offer Ward, Remove Guardian) are hidden for harem children.
+- Each mother is guardian of all her own children under 16.
+- Offer Ward, Offer Guardianship and Remove Guardian are closed for harem children. Educate Child is vanilla's own: it is only for children without
+  a guardian.
 
 ### Focus
 
-- **The mother chooses** from the two focuses matching the child's childhood trait, taking the one she's better at:
+- **In a player's harem the mother teaches her best skill**, whatever the child is like (Mothers' Choice, 2026-12-29; the user has plans for two
+  more policies). In an AI's she chooses from the two focuses matching the child's childhood trait, taking the one she's better at:
 
   | Childhood trait | The two options |
   |---|---|
@@ -559,8 +521,8 @@ Strong.
 
 | Skill | Effect on her children |
 |---|---|
-| **Learning** | Education bonus in any focus (vanilla's Learning term counted twice). Lower child mortality (her medical knowledge). Quick, Intelligent and Genius add to it: a hook for the future intellect system. |
-| **Diplomacy** | Recruits helpers: her friends at court and the Court Tutor (1 helper, +1 per 6 Diplomacy, max 3). +3% education each when better than her in the focus. Helpers can never be guardians. |
+| **Learning** | Counts for her teaching, whatever the subject (section 22m). Lower child mortality (her medical knowledge). Quick, Intelligent and Genius add to it: a hook for the future intellect system. |
+| **Diplomacy** | Recruits helpers: her friends at court (1 helper, +1 per 6 Diplomacy, max 3). +3% studies each when better than her in the focus. Helpers can never be guardians. |
 | **Stewardship** | Need ×(1 − 1.5% per point), never below 0.6. Her children reach the same care level on less, and she keeps the rest. |
 | **Intrigue** | Plots (section 16). Also her children's defence. |
 | **Martial** | Section 13: immunity from poor-condition lifelong traits, plus prowess growth. |
@@ -598,7 +560,7 @@ Harem characters aren't playable, so plots are **hidden events**, not schemes.
 |---|---|
 | Starve the Nursery | Diverts part of the child's share; care drops for a year |
 | Bitter Milk | Fevers (vanilla Sickly under 6) or vanilla Ill |
-| Bribe the Tutor | −15% education for a year |
+| Bribe the Tutor | −15% studies for a year |
 | Turn the Nurses | Underfed or Teased |
 | Encourage the Bully | Vanilla bully relation against the child |
 | Poison Tongue | The father's opinion of the child −15 |
@@ -741,16 +703,14 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
     of former consorts runs once a year (January).
   - Jealousy runs only when a consort rises into Favored or Beloved. Leper: no claim. Landed-son backing is sons only
     (a daughter who is or married a ruler gives 2).
-  - Education: our adjustment now changes vanilla's own success roll (override of
-    `education_point_acquisition_support_effect` by key) instead of an extra roll; the mother's Learning term counts
-    twice only when she is the educator.
   - Focus lock keeps the focus the child already holds valid and locks every harem child under the harem/heir rules;
     a ward leaving court frees the slot at once (`on_leave_court`); harem children are filtered out of the guardian
     pickers.
   - More debug decisions (19 in all) in `common/decisions/hp_test_decisions.txt`.
 - **Vanilla overrides, full list** (compatch): `common/focuses/00_education_focuses.txt` (whole file); by key
-  `educate_child_interaction`, `offer_ward_interaction`, `offer_guardianship_interaction`,
-  `remove_guardian_interaction_available_ward_trigger`, `education_point_acquisition_support_effect`;
+  `offer_ward_interaction`, `offer_guardianship_interaction`,
+  `remove_guardian_interaction_available_ward_trigger`; since 2026-12-29 `wet_nurse_court_position_unlocked_trigger` and the task
+  `court_tutor_teach_kids` (section 22m), and no longer `educate_child_interaction` or vanilla's education effects;
   `can_be_granted_titles_by` (already overridden).
 - **Deliberate simplifications:** Mocked is −5 opinion from everyone (a modifier can't target harem members only);
   the base counts consorts, not every household member.
@@ -1053,8 +1013,7 @@ After a design review. Principle: the game never forces the player to work the s
 - **The Head's office** (hp_harem_head_court_position, hp_harem_head_office_*): a court position that goes with the seat.
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
 - **The Children's Education** (hp_harem_head_task_education_*; back since 2026-12-29): the office's five tasks, one for each level of spending. For
-  the children of the harem: success of their education +3/6/10/14%, and 10/20/30/40% a birthday from six of +1 in its skill; Lavish, from
-  Splendor 5, brings half of the ruler's own children at rank 4 to rank 5.
+  the children of the harem: +5/10/15/20% that a year of studies goes well, the same for each of them (section 22m).
   - 0.15 gold a month at Low for each child from 5 to 15, of the ruler's or of the household, x2, x4 and x8 above; x1.2 to x0.8 by the Head's authority.
   - It lasts while the task does (var:hp_harem_education): no Head or no task, no education and no cost. A change holds for a year from the next
     month; the same level can be taken up again meanwhile.
@@ -1263,13 +1222,47 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Ideas not built:** the favorites as a third party; steadier kin and livelier consort Heads; the patron's
   boost by authority.
 
+## 22m. The studies of a player's household (2026-12-29)
+
+The user's vision: left alone, the harem raises poor scholars, often in subjects of little use, and the ruler steers them by household decisions and
+not child by child. Vanilla's education stays as it is for everyone else, and for AI harems.
+
+- **Who:** every child of a player's household from 6 to 15 (`hp_study_pupil_trigger`), under any Harem Education rule. The rule only decides who picks
+  guardians and focus.
+- **How:** each birthday judges the year. A good one is worth 2 points on vanilla's scale (rank 2 from 8, 3 from 13, 4 from 18), kept as `var:hp_study`.
+  Two days after the birthday vanilla's own points are set to it, which wipes out vanilla's roll; a week before the next one whatever vanilla's
+  events have given is taken over. At 16 vanilla reads the points and gives the trait. No vanilla effect is overridden.
+- **The chance of a good year** (5 to 95%): 46, and
+
+  | What | Points |
+  |---|---|
+  | Teacher (guardian, else a parent at court, else the Warden) | 2.5 × (skill taught − 13) + 1.5 × (Learning − 7); Genius +10, Intelligent +7, Quick or Shrewd +4, the same down for the slow; Storytellers +5; −20 to +20. No teacher: −20 |
+  | Subject | suits their childhood trait +8, clashes −12 |
+  | Own wits | Genius +12, Intelligent +8, Quick or Shrewd +5; −12, −8, −5 for the slow |
+  | Spending on education | +5 a level; every child has the same of it, and nothing of it is lost on the way |
+  | Care | section 12's table; Tutored +5, Tutors Dismissed −5; Bribe the Tutor −15 |
+  | Mother's friends at court who know the subject better | +3 each, 1 to 3 by her Diplomacy |
+  | The Warden's Oversee Children | +4 to +12 (as before; the office is to be reworked) |
+
+- **Default D ("unpredictable"), the user's choice:** average rank 1.9 with a middling mother, 1.4 with a poor one, 2.6 with a great one. Spending adds up
+  with the mother: High brings the middling to about 2.4 (vanilla's average), Lavish and a great mother to about 3.5.
+- **Rank 5:** half of the rank 4 children who are gifted (Quick, Intelligent, Genius, Shrewd) and had an excellent teacher (+12 or more) to the last; or, as
+  before, any under Oversee Children at Splendor 4. Three days after the 16th birthday, with a message (`hp_children_rank_5_effect`). No longer from
+  Lavish spending, and spending gives no yearly skill points any more.
+- **The Court Tutor has no part in it.** Their Teach the Children is closed to a player with a harem (it gives points to every child at court), and 2 points
+  are taken off before 16 against the 2 to 4 vanilla gives with a Tutor at court. Languages, adults and other children stay theirs.
+- **No Wet Nurse** for a player with a harem: `wet_nurse_court_position_unlocked_trigger` hides both the position and the choice in Recruit for a Court
+  Position. One in office is let go on the next monthly tick, without a loss of opinion. No one takes over her work (the user's word).
+- **Performance:** two looks a year at each child, none in between.
+- **Debug:** Test: Judge a Year of Studies.
+- **Still open:** two more policies on what they learn (the user has plans), raising one child oneself, the Warden's rework.
+
 ## 23. Implementation notes
 
 - **Overrides needed:**
   - vanilla education focuses (5 entries);
-  - the guardian interactions (Educate Child, Offer Ward, Remove Guardian) for the is_shown checks;
-  - the grant-title interaction(s);
-  - the education success roll, unless we roll our own.
+  - the guardian interactions (Offer Ward, Offer Guardianship, Remove Guardian) for the is_shown checks;
+  - the grant-title interaction(s).
   Prefer a key-level override in a `zz_` file where the database allows it; note each in the compatch list.
 - **Performance:** *r* is computed once per ruler; claims need one pass to store and one to pay. This is far lighter
   than the current formula's "count the other consorts" checks, which run for every consort against every consort.

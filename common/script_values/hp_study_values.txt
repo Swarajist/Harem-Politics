@@ -1,0 +1,256 @@
+﻿## Harem Politics: the studies of a player's household (hp_study_effects.txt, spec section 22m) ##
+# From 6 to 15 each child of the household studies for a year at a time. A year goes well or it doesn't, and a good one is worth 2
+# points, on vanilla's scale: rank 1 of an education up to 7 points, 2 up to 12, 3 up to 17, 4 above.
+# An ordinary child of a middling mother, with nothing spent, comes out at rank 1.9 on average (vanilla: about 2.4).
+
+hp_study_base = 46 # the chance in percent of a good year, before everything below
+hp_study_least = 5
+hp_study_most = 95
+hp_study_good_year = 2
+
+# Who teaches: worth nothing at 13 in the skill taught and 7 Learning, about what a consort has
+hp_study_teacher_skill_even = 13
+hp_study_teacher_learning_even = 7
+hp_study_teacher_most = 20
+hp_study_teacher_least = -20
+hp_study_no_teacher = -20
+hp_study_teacher_excellent = 12 # a gifted child of rank 4 needs one to reach rank 5
+
+# Root = a child of the household with a focus; scope:hp_study_teacher if they have one, scope:hp_study_teacher_skill = the teacher's skill in the
+# focus. What the teacher is worth, in points of the chance
+hp_study_teacher_value = {
+	value = hp_study_no_teacher
+	if = {
+		limit = { exists = scope:hp_study_teacher }
+		value = 0
+		add = {
+			value = scope:hp_study_teacher_skill
+			subtract = hp_study_teacher_skill_even
+			multiply = 2.5
+		}
+		add = {
+			value = scope:hp_study_teacher.learning
+			subtract = hp_study_teacher_learning_even
+			multiply = 1.5
+		}
+		if = {
+			limit = {
+				scope:hp_study_teacher = { has_trait = intellect_good_3 }
+			}
+			add = 10
+		}
+		else_if = {
+			limit = {
+				scope:hp_study_teacher = { has_trait = intellect_good_2 }
+			}
+			add = 7
+		}
+		else_if = {
+			limit = {
+				scope:hp_study_teacher = {
+					OR = {
+						has_trait = intellect_good_1
+						has_trait = shrewd
+					}
+				}
+			}
+			add = 4
+		}
+		else_if = {
+			limit = {
+				scope:hp_study_teacher = { has_trait = intellect_bad_3 }
+			}
+			add = -10
+		}
+		else_if = {
+			limit = {
+				scope:hp_study_teacher = { has_trait = intellect_bad_2 }
+			}
+			add = -7
+		}
+		else_if = {
+			limit = {
+				scope:hp_study_teacher = {
+					OR = {
+						has_trait = intellect_bad_1
+						has_trait = dull
+					}
+				}
+			}
+			add = -4
+		}
+		# The Storytellers
+		if = {
+			limit = {
+				scope:hp_study_teacher.culture = { has_cultural_parameter = better_ward_education }
+			}
+			add = 5
+		}
+		min = hp_study_teacher_least
+		max = hp_study_teacher_most
+	}
+}
+
+# Root = as above. The subject against their nature (the childhood trait): a mother teaches what she knows, whomever she teaches it to
+hp_study_subject_value = {
+	value = 0
+	if = {
+		limit = { hp_study_subject_suits_trigger = yes }
+		value = 8
+	}
+	else_if = {
+		limit = { hp_study_subject_clashes_trigger = yes }
+		value = -12
+	}
+}
+
+# Root = a child. Their own wits
+hp_study_wits_value = {
+	value = 0
+	if = {
+		limit = { has_trait = intellect_good_3 }
+		value = 12
+	}
+	else_if = {
+		limit = { has_trait = intellect_good_2 }
+		value = 8
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_trait = intellect_good_1
+				has_trait = shrewd
+			}
+		}
+		value = 5
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_trait = intellect_bad_3
+				has_trait = inbred
+			}
+		}
+		value = -12
+	}
+	else_if = {
+		limit = { has_trait = intellect_bad_2 }
+		value = -8
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_trait = intellect_bad_1
+				has_trait = dull
+			}
+		}
+		value = -5
+	}
+}
+
+# Root = as above. The Children's Education: every child of the household has the same of it, whoever their mother is
+hp_study_spending_value = {
+	value = scope:hp_care_liege.hp_harem_education_level
+	multiply = 5
+	max = 20
+}
+
+# Root = as above. How they have been kept (var:hp_care_level), their tutors, and a rival mother's plot against them
+hp_study_care_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = hp_care_level
+			var:hp_care_level = hp_care_level_pampered
+		}
+		add = 5
+	}
+	# Spoiled: no harm to those who learn diplomacy or stewardship
+	else_if = {
+		limit = {
+			has_variable = hp_care_level
+			var:hp_care_level = hp_care_level_overpampered
+			NOR = {
+				has_focus = education_diplomacy
+				has_focus = education_stewardship
+			}
+		}
+		add = -5
+	}
+	# Hard years teach some martial and intrigue
+	else_if = {
+		limit = {
+			has_variable = hp_care_level
+			var:hp_care_level = hp_care_level_hardship
+			NOR = {
+				has_focus = education_martial
+				has_focus = education_intrigue
+			}
+		}
+		add = -5
+	}
+	else_if = {
+		limit = {
+			has_variable = hp_care_level
+			var:hp_care_level = hp_care_level_harsh
+		}
+		add = -10
+		if = {
+			limit = {
+				OR = {
+					has_focus = education_martial
+					has_focus = education_intrigue
+				}
+			}
+			add = 5
+		}
+	}
+	if = {
+		limit = { has_character_modifier = hp_child_cond_tutored_modifier }
+		add = 5
+	}
+	if = {
+		limit = { has_character_modifier = hp_child_cond_tutors_dismissed_modifier }
+		add = -5
+	}
+	if = {
+		limit = { has_variable = hp_edu_plot_penalty }
+		add = -15
+	}
+}
+
+# Root = a mother. Friends she can bring to her children's lessons: 1, and 1 more for every 6 Diplomacy, up to 3.
+hp_study_helper_slots_value = {
+	value = diplomacy
+	divide = 6
+	floor = yes
+	add = 1
+	max = 3
+}
+
+# Root = as above, scope:hp_study_helpers = how many of them help. The chance in percent that the year goes well
+hp_study_chance_value = {
+	value = hp_study_base
+	add = hp_study_teacher_value
+	add = hp_study_subject_value
+	add = hp_study_wits_value
+	add = hp_study_spending_value
+	add = hp_study_care_value
+	add = {
+		value = scope:hp_study_helpers
+		multiply = 3
+	}
+	# The Warden's Oversee Children
+	if = {
+		limit = {
+			scope:hp_care_liege = { hp_children_overseen_trigger = yes }
+		}
+		add = scope:hp_care_liege.hp_task_children_success
+	}
+	min = hp_study_least
+	max = hp_study_most
+}
+
+# At 16 vanilla gives any child at a court with a Court Tutor 2 to 4 points more. The Tutor has no part in the household's lessons, so about as
+# much is taken off beforehand
+hp_study_court_tutor_points = 2
