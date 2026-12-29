@@ -378,7 +378,7 @@ hp_harem_care_has_kin_parent = {
 		var:hp_harem_rel_parent ?= { has_variable = hp_kept_earned }
 	}
 }
-# Root = a grown child of scope:liege. Of the harem's sex: may live in the household while unmarried (Adults tab)
+# Root = a grown child of scope:liege. Of the harem's sex: may live in the household while unmarried (Children tab)
 hp_harem_sex_child = {
 	scope = character
 	saved_scopes = { liege }

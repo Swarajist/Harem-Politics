@@ -1442,11 +1442,12 @@ window = {
 					}
 				}
 
-				### Consorts
+				### Household: the consorts and the Family
 				vbox = {
 					visible = "[Or( GetVariableSystem.HasValue( 'hp_harem_tab', 'consorts' ), And( Not( GetVariableSystem.Exists( 'hp_harem_tab' ) ), Not( GetPlayer.IsAdult ) ) )]"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
+					ignoreinvisible = yes
 					using = Animation_Tab_Switch
 
 					hbox = {
@@ -1524,97 +1525,135 @@ window = {
 						}
 					}
 
+					# Two sections, each with a list of its own under its heading, so that both headings stay on the screen. The first takes the
+					# room there is and the second what it needs, up to two and a half rows; with the first folded or empty, the second has it all
+					hp_harem_section = {
+						visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_type_list') ) )]"
+						margin_top = 4
+						blockoverride "section_text" { text = "HP_HAREM_SECTION_HOUSEHOLD_CONSORTS" }
+						blockoverride "section_end"
+						{
+							button_expand = {
+								frame = "[BoolTo1And2( Not( GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ) )]"
+								onclick = "[GetVariableSystem.Toggle( 'hp_hh_fold_consorts' )]"
+								tooltip = "HP_HAREM_SECTION_FOLD_TT"
+							}
+						}
+					}
 					scrollbox = {
+						visible = "[And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_type_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ) )]"
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = expanding
 
 						blockoverride "scrollbox_content"
 						{
-							# The consorts head every order; their section folds like the others (hp_harem_household_item)
-							hp_harem_section = {
-								visible = "[Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_all_spouses_list') ) ), Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_all_concubines_list') ) ) )]"
-								margin_top = 4
-								blockoverride "section_text" { text = "HP_HAREM_SECTION_HOUSEHOLD_CONSORTS" }
-								blockoverride "section_end"
-								{
-									button_expand = {
-										frame = "[BoolTo1And2( Not( GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ) )]"
-										onclick = "[GetVariableSystem.Toggle( 'hp_hh_fold_consorts' )]"
-										tooltip = "HP_HAREM_SECTION_FOLD_TT"
-									}
-								}
-							}
 							vbox = {
 								visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_sort' ) ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
-								spacing = 0
+								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_type_list')]"
-								item = { hp_harem_household_item = {} }
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_sort' ) ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
 								layoutpolicy_horizontal = expanding
-								spacing = 0
+								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_type_list_asc')]"
-								item = { hp_harem_household_item = {} }
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'favor' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
-								spacing = 0
+								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_favor_list')]"
-								item = { hp_harem_household_item = {} }
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'favor' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
 								layoutpolicy_horizontal = expanding
-								spacing = 0
+								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_favor_list_asc')]"
-								item = { hp_harem_household_item = {} }
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'age' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
-								spacing = 0
+								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_age_list')]"
-								item = { hp_harem_household_item = {} }
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'age' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
 								layoutpolicy_horizontal = expanding
-								spacing = 0
+								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_age_list_asc')]"
-								item = { hp_harem_household_item = {} }
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'children' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
-								spacing = 0
+								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_children_list')]"
-								item = { hp_harem_household_item = {} }
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'children' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
 								layoutpolicy_horizontal = expanding
-								spacing = 0
+								spacing = 3
 								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_children_list_asc')]"
-								item = { hp_harem_household_item = {} }
+								item = { hp_harem_row = {} }
 							}
 						}
-
-						blockoverride "scrollbox_empty"
+					}
+					hp_harem_section = {
+						visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kin_list') ) )]"
+						margin_top = 4
+						blockoverride "section_text" { text = "HP_HAREM_SECTION_HOUSEHOLD_FAMILY" }
+						blockoverride "section_end"
 						{
-							visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_type_list') )]"
-							text = "HP_HAREM_NO_CONSORTS"
+							button_expand = {
+								frame = "[BoolTo1And2( Not( GetVariableSystem.Exists( 'hp_hh_fold_family' ) ) )]"
+								onclick = "[GetVariableSystem.Toggle( 'hp_hh_fold_family' )]"
+								tooltip = "HP_HAREM_SECTION_FOLD_TT"
+							}
 						}
+					}
+					scrollbox = {
+						visible = "[And( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kin_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_family' ) ) ), And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_type_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ) ) )]"
+						layoutpolicy_horizontal = expanding
+						autoresizescrollarea = yes
+						maximumsize = { -1 265 }
+
+						blockoverride "scrollbox_content" { hp_harem_family_rows = {} }
+					}
+					scrollbox = {
+						visible = "[And( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kin_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_family' ) ) ), Not( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_type_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ) ) ) )]"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						blockoverride "scrollbox_content" { hp_harem_family_rows = {} }
+					}
+					text_single = {
+						visible = "[Not( Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_type_list') ) ), Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kin_list') ) ) ) )]"
+						text = "HP_HAREM_NO_CONSORTS"
+						default_format = "#weak"
+						margin = { 0 20 }
+					}
+					# Nothing open: the headings stay at the top
+					widget = {
+						visible = "[Not( Or( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_by_type_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ) ), And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kin_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_family' ) ) ) ) )]"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						size = { 0 0 }
 					}
 				}
 
-				### Children
+				### Children: those under 16 in the household, and the keeper's grown children
 				vbox = {
 					visible = "[GetVariableSystem.HasValue( 'hp_harem_tab', 'children' )]"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
+					ignoreinvisible = yes
 					using = Animation_Tab_Switch
 
 					hbox = {
@@ -1692,7 +1731,23 @@ window = {
 						}
 					}
 
+					# Two sections, each with a list of its own under its heading, so that both headings stay on the screen. The first takes the
+					# room there is and the second what it needs, up to two and a half rows; with the first folded or empty, the second has it all
+					hp_harem_section = {
+						visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_young_by_age_list') ) )]"
+						margin_top = 4
+						blockoverride "section_text" { text = "HP_HAREM_SECTION_HOUSEHOLD_CHILDREN" }
+						blockoverride "section_end"
+						{
+							button_expand = {
+								frame = "[BoolTo1And2( Not( GetVariableSystem.Exists( 'hp_hh_fold_kids' ) ) )]"
+								onclick = "[GetVariableSystem.Toggle( 'hp_hh_fold_kids' )]"
+								tooltip = "HP_HAREM_SECTION_FOLD_TT"
+							}
+						}
+					}
 					scrollbox = {
+						visible = "[And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_young_by_age_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_kids' ) ) )]"
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = expanding
 
@@ -1702,65 +1757,100 @@ window = {
 								visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_kid_sort' ) ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list')]"
-								item = { hp_harem_child_row = {} }
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_young_by_age_list')]"
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_kid_sort' ) ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list_asc')]"
-								item = { hp_harem_child_row = {} }
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_young_by_age_list_asc')]"
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'mother' ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_parent_list')]"
-								item = { hp_harem_child_row = {} }
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_young_by_parent_list')]"
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'mother' ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_parent_list_asc')]"
-								item = { hp_harem_child_row = {} }
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_young_by_parent_list_asc')]"
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'gender' ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_gender_list')]"
-								item = { hp_harem_child_row = {} }
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_young_by_gender_list')]"
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'gender' ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_gender_list_asc')]"
-								item = { hp_harem_child_row = {} }
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_young_by_gender_list_asc')]"
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'opinion' ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_opinion_list')]"
-								item = { hp_harem_child_row = {} }
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_young_by_opinion_list')]"
+								item = { hp_harem_row = {} }
 							}
 							vbox = {
 								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'opinion' ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_opinion_list_asc')]"
-								item = { hp_harem_child_row = {} }
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_young_by_opinion_list_asc')]"
+								item = { hp_harem_row = {} }
 							}
 						}
-
-						blockoverride "scrollbox_empty"
+					}
+					hp_harem_section = {
+						visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list') ) )]"
+						margin_top = 4
+						blockoverride "section_text" { text = "HP_HAREM_SECTION_HOUSEHOLD_GROWN" }
+						blockoverride "section_end"
 						{
-							visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list') )]"
-							text = "HP_HAREM_NO_CHILDREN"
+							button_expand = {
+								frame = "[BoolTo1And2( Not( GetVariableSystem.Exists( 'hp_hh_fold_grown' ) ) )]"
+								onclick = "[GetVariableSystem.Toggle( 'hp_hh_fold_grown' )]"
+								tooltip = "HP_HAREM_SECTION_FOLD_TT"
+							}
 						}
+					}
+					scrollbox = {
+						visible = "[And( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_grown' ) ) ), And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_young_by_age_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_kids' ) ) ) )]"
+						layoutpolicy_horizontal = expanding
+						autoresizescrollarea = yes
+						maximumsize = { -1 265 }
+
+						blockoverride "scrollbox_content" { hp_harem_grown_rows = {} }
+					}
+					scrollbox = {
+						visible = "[And( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_grown' ) ) ), Not( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_young_by_age_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_kids' ) ) ) ) )]"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						blockoverride "scrollbox_content" { hp_harem_grown_rows = {} }
+					}
+					text_single = {
+						visible = "[Not( Or( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_young_by_age_list') ) ), Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list') ) ) ) )]"
+						text = "HP_HAREM_NO_CHILDREN"
+						default_format = "#weak"
+						margin = { 0 20 }
+					}
+					# Nothing open: the headings stay at the top
+					widget = {
+						visible = "[Not( Or( And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_young_by_age_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_kids' ) ) ), And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list') ) ), Not( GetVariableSystem.Exists( 'hp_hh_fold_grown' ) ) ) ) )]"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						size = { 0 0 }
 					}
 				}
 
@@ -4872,53 +4962,89 @@ types harem_types {
 		}
 	}
 
-	### A Household entry: the row, under the Children divider when it is the first of the keeper's children in the
-	### current order, or the Family divider when the first of the other relatives (the default order's:
-	### hp_harem_panel_type_list_effect; the others': calyver_refresh_harem_window_effect)
-	type hp_harem_household_item = vbox {
+	### The Family's rows in either order, and the grown children's in every order: each is in two lists (a short one and one with all the room)
+	type hp_harem_family_rows = vbox {
 		layoutpolicy_horizontal = expanding
 		ignoreinvisible = yes
-		datacontext = "[Scope.GetCharacter]"
 
-		hp_harem_section = {
-			visible = "[Or( Or( And( Character.MakeScope.Var('hp_harem_kid_first').IsSet, And( Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ), GetVariableSystem.Exists( 'hp_harem_sort' ) ) ), And( Character.MakeScope.Var('hp_harem_kid_first_type').IsSet, And( Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ), Not( GetVariableSystem.Exists( 'hp_harem_sort' ) ) ) ) ), And( Character.MakeScope.Var('hp_harem_kid_first_asc').IsSet, GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
-			margin_top = 8
-			blockoverride "section_text" { text = "HP_HAREM_SECTION_HOUSEHOLD_CHILDREN" }
-			blockoverride "section_end"
-			{
-				button_expand = {
-					frame = "[BoolTo1And2( Not( GetVariableSystem.Exists( 'hp_hh_fold_kids' ) ) )]"
-					onclick = "[GetVariableSystem.Toggle( 'hp_hh_fold_kids' )]"
-					tooltip = "HP_HAREM_SECTION_FOLD_TT"
-				}
-			}
-		}
-		hp_harem_section = {
-			visible = "[Or( Or( And( Character.MakeScope.Var('hp_harem_rel_first').IsSet, And( Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ), GetVariableSystem.Exists( 'hp_harem_sort' ) ) ), And( Character.MakeScope.Var('hp_harem_rel_first_type').IsSet, And( Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ), Not( GetVariableSystem.Exists( 'hp_harem_sort' ) ) ) ) ), And( Character.MakeScope.Var('hp_harem_rel_first_asc').IsSet, GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
-			margin_top = 8
-			blockoverride "section_text" { text = "HP_HAREM_SECTION_HOUSEHOLD_FAMILY" }
-			blockoverride "section_end"
-			{
-				button_expand = {
-					frame = "[BoolTo1And2( Not( GetVariableSystem.Exists( 'hp_hh_fold_family' ) ) )]"
-					onclick = "[GetVariableSystem.Toggle( 'hp_hh_fold_family' )]"
-					tooltip = "HP_HAREM_SECTION_FOLD_TT"
-				}
-			}
-		}
-
-		# Hidden while its section is folded: a consort (not one of the household's relatives), one of the Young Children
-		# (hp_harem_hh_kid), or one of the Family
 		vbox = {
-			visible = "[Not( Or( Or( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ), And( Character.MakeScope.Var('hp_harem_hh_kid').IsSet, GetVariableSystem.Exists( 'hp_hh_fold_kids' ) ) ), And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.MakeScope.Var('hp_harem_hh_kid').IsSet ) ), GetVariableSystem.Exists( 'hp_hh_fold_family' ) ) ) )]"
+			visible = "[Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
 			layoutpolicy_horizontal = expanding
-			margin_top = 3
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kin_list')]"
+			item = { hp_harem_row = {} }
+		}
+		vbox = {
+			visible = "[GetVariableSystem.Exists( 'hp_harem_sort_asc' )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kin_list_asc')]"
+			item = { hp_harem_row = {} }
+		}
+	}
+	type hp_harem_grown_rows = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
 
-			hp_harem_row = {}
+		vbox = {
+			visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_kid_sort' ) ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list')]"
+			item = { hp_harem_child_row = {} }
+		}
+		vbox = {
+			visible = "[And( Not( GetVariableSystem.Exists( 'hp_harem_kid_sort' ) ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_age_list_asc')]"
+			item = { hp_harem_child_row = {} }
+		}
+		vbox = {
+			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'mother' ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_parent_list')]"
+			item = { hp_harem_child_row = {} }
+		}
+		vbox = {
+			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'mother' ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_parent_list_asc')]"
+			item = { hp_harem_child_row = {} }
+		}
+		vbox = {
+			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'gender' ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_gender_list')]"
+			item = { hp_harem_child_row = {} }
+		}
+		vbox = {
+			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'gender' ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_gender_list_asc')]"
+			item = { hp_harem_child_row = {} }
+		}
+		vbox = {
+			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'opinion' ), Not( GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_opinion_list')]"
+			item = { hp_harem_child_row = {} }
+		}
+		vbox = {
+			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_kid_sort', 'opinion' ), GetVariableSystem.Exists( 'hp_harem_kid_sort_asc' ) )]"
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kids_by_opinion_list_asc')]"
+			item = { hp_harem_child_row = {} }
 		}
 	}
 
-	### Row: the Adults tab (grown children)
+	### Row: a grown child (Children tab)
 	type hp_harem_child_row = widget {
 		layoutpolicy_horizontal = expanding
 		size = { 0 100 }

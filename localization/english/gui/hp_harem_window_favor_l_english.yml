@@ -106,7 +106,7 @@
  # Harem window: a harem child's guardian button
  HP_HAREM_EDUCATION_BY_HAREM_TT: "#T $educate_child_interaction$#!\n#N The harem handles the education of the child.#!"
 
- # Harem window: an Adults row whose mother (father, for a female keeper) is in the harem
+ # Harem window: a Grown Children row whose mother (father, for a female keeper) is in the harem
  # Harem window: the household's grown kin, who claim like consorts (their kept bar shows their standing)
  HP_KIN_TT: "#T Standing: $HP_KEPT_LEVEL_LABEL$#!\n[Character.GetFirstNameNoTooltip] is of your family and claims a share of the pot as a consort does, for [Character.GetHerselfHimself] and for [Character.GetHerHis] children in the household. What [Character.GetSheHe] keeps of it sets [Character.GetHerHis] standing, on the scale of a consort's favor: #V [Character.MakeScope.Var('hp_kept_earned').GetValue|0]#! of 964.[SelectLocalization( Character.MakeScope.Var('hp_fav_points').IsSet, 'HP_KIN_TT_DETAIL', 'HP_FAV_TT_EMPTY' )]\n\n#T How [Character.GetSheHe] takes it#!\nKept Harsh or in Hardship, [Character.GetSheHe] resents you; Pampered or better, [Character.GetSheHe] is grateful."
  HP_KIN_TT_DETAIL: "\n$HP_KIN_TT_CLAIM$\n$HP_KIN_TT_INCOME$"

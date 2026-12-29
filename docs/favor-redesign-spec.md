@@ -728,11 +728,13 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
     kin living there) or they are orphans (no living mother; the other parent may live); past 16 only if of the
     harem's sex.
   - This replaces the old puberty rules (siblings before puberty; a parent, aunt or sibling of the harem's sex past it).
-- **Sections:** consorts, then Children (the ruler's own; in the default order grouped by their other parent in the
-  consorts' order, then those whose other parent is not in the harem), then Family. Each order has its own Children
-  and Family divider (`hp_harem_kid_first*`, `hp_harem_rel_first*`). Rows for the ruler's children name their other
-  parent; rows for other minors name their living mother, or "Orphan". Names are linked, as on the Adults tab; the
-  Adults tab no longer shows "backs her claim".
+- **Tabs and sections (rebuilt 2026-12-29):** Household has the Consorts and the Family (grown kin); **Children**, in place of Adults, has the Young
+  Children (everyone under 16 in the household: the ruler's own, then their brothers and sisters, then the others; the care bars are here) and the
+  Grown Children (the old Adults rows, wherever they live). One set of sort buttons for both sections: Age, Mother, Gender, Opinion.
+  Rows for the ruler's children name their other parent; rows for other minors name their living mother, or "Orphan". Names are linked.
+- **Headings that stay:** each section has a list of its own under its heading, since the interface can't read how far a list is scrolled. The first
+  section takes the room there is; the second what it needs, up to 265 px, or all of it when the first is folded or empty.
+  Lists: `hp_harem_by_*` (consorts), `hp_harem_kin_list`, `hp_harem_young_by_*`, `hp_harem_kids_by_*` (grown).
 - **Starting values:** a harem child's care starts on joining (birth, the window, or the next update) from the mother's
   favor (Favored/Beloved Pampered, Neutral Ordinary, Unfavored Hardship, Forgotten Harsh), seeded into the care-year as
   one month at that level's middle (`hp_care_start_effect`).
@@ -803,9 +805,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Not contested:** the Four Consorts (rank decides; China later) and a wife of the overlord's family.
 - **The primary spouse** keeps her title whoever heads the harem. The Head's Place (once the Rising Star) quarrel now fires for a concubine
   closing on her too.
-- **Household tab:** three headers, each shown only when it has someone: Consorts (always first), Young Children
-  (renamed from Children), Family. A triangle at each header's right folds its section (UI state:
-  `hp_hh_fold_consorts`, `_kids`, `_family`); rows of the Young Children carry `hp_harem_hh_kid`.
+- **Household tab:** a triangle at each header's right folds its section (UI state: `hp_hh_fold_consorts`, `_family`, and on the Children tab `_kids`,
+  `_grown`).
 
 ## 22f. General harem rules; the overlord's kin; row buttons (2026-12-21)
 
@@ -1263,7 +1264,7 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
   (`hp_care_follow_bar_effect`, on the monthly favor update; for a child no one claims for, by the kept bar). Studies, conditions, mortality and Weak
   are still judged once a year, by the whole year. When the Warden or the ruler eased the judgement, the bar stands as many steps (22 points each)
   nearer to Ordinary for the year (`var:hp_care_eased`). Ordinary has a modifier without effects (`hp_care_ordinary_childhood_modifier`, players only).
-- The ruler's brothers and sisters under 16 are among the Young Children in the Household, after the ruler's own.
+- The ruler's brothers and sisters under 16 are among the Young Children, after the ruler's own (Children tab, section 22c).
 - **The Warden** can be appointed from the start, with any rank, and no longer from Splendor 4. The rest of the office waits for the user's rework.
 - **No Wet Nurse** for a player with a harem: `wet_nurse_court_position_unlocked_trigger` hides both the position and the choice in Recruit for a Court
   Position. One in office is let go on the next monthly tick, without a loss of opinion. No one takes over her work (the user's word).

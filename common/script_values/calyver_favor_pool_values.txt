@@ -1377,9 +1377,17 @@ hp_harem_household_count = {
 		variable = hp_harem_by_type_list
 		add = 1
 	}
+	every_in_list = {
+		variable = hp_harem_kin_list
+		add = 1
+	}
 }
 hp_harem_children_count = {
 	value = 0
+	every_in_list = {
+		variable = hp_harem_young_by_age_list
+		add = 1
+	}
 	every_in_list = {
 		variable = hp_harem_kids_by_age_list
 		add = 1

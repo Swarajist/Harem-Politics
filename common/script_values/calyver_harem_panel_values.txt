@@ -93,7 +93,11 @@ hp_harem_child_gender_rank = {
 }
 # Their opinion of their parent, 0 to 200
 hp_harem_child_opinion_rank = {
-	value = "opinion(scope:harem_liege)"
+	value = 0
+	if = { # a keeper under age is among the Young Children too
+		limit = { NOT = { this = scope:harem_liege } }
+		add = "opinion(scope:harem_liege)"
+	}
 	add = 100
 	min = 0
 	max = 200
@@ -150,23 +154,69 @@ hp_harem_spouse_order_key = {
 	}
 }
 
-# Root = a relative in the household of scope:harem_liege. The Children section first (the keeper's own children, then their
-# brothers and sisters under 16, eldest first), then the Family: a parent, then aunts or uncles, siblings, other grown kin,
-# and the other children last; eldest first.
+# Root = one under 16 in the household of scope:harem_liege. The Young Children in each order: the keeper themselves if under age, then their own
+# children, their brothers and sisters, and the others; within each, as the grown children
+hp_harem_young_group_value = {
+	value = 0
+	if = {
+		limit = { this = scope:harem_liege }
+		value = 6000000
+	}
+	else_if = {
+		limit = { is_child_of = scope:harem_liege }
+		value = 4000000
+	}
+	else_if = {
+		limit = { is_sibling_of = scope:harem_liege }
+		value = 2000000
+	}
+}
+hp_harem_young_age_key = {
+	value = hp_harem_young_group_value
+	add = hp_harem_child_age_key
+}
+hp_harem_young_age_key_neg = {
+	value = hp_harem_young_group_value
+	subtract = hp_harem_child_age_key
+}
+hp_harem_young_gender_key = {
+	value = hp_harem_young_group_value
+	add = hp_harem_child_gender_key
+}
+hp_harem_young_gender_key_neg = {
+	value = hp_harem_young_group_value
+	subtract = hp_harem_child_gender_key
+}
+hp_harem_young_opinion_key = {
+	value = hp_harem_young_group_value
+	add = hp_harem_child_opinion_key
+}
+hp_harem_young_opinion_key_neg = {
+	value = hp_harem_young_group_value
+	subtract = hp_harem_child_opinion_key
+}
+# Root = the parent of some of them (var:hp_harem_rel_parent). The keeper's consorts first, by age
+hp_harem_young_parent_key = {
+	value = age
+	if = {
+		limit = { is_consort_of = scope:harem_liege }
+		add = 1000
+	}
+}
+hp_harem_young_parent_key_neg = {
+	value = 0
+	subtract = age
+	if = {
+		limit = { is_consort_of = scope:harem_liege }
+		add = 1000
+	}
+}
+
+# Root = one of the Family in the household of scope:harem_liege: a parent, then aunts or uncles, siblings, daughters and other grown kin; eldest
+# first.
 hp_harem_relative_key = {
 	value = age
 	if = {
-		limit = { is_adult = no }
-		if = {
-			limit = { is_child_of = scope:harem_liege }
-			add = 10000
-		}
-		else_if = {
-			limit = { is_sibling_of = scope:harem_liege }
-			add = 9000
-		}
-	}
-	else_if = {
 		limit = { is_parent_of = scope:harem_liege }
 		add = 4000
 	}
@@ -186,22 +236,9 @@ hp_harem_relative_key = {
 		add = 1000
 	}
 }
-# Reversed within each section, the sections kept in their order (Children, then Family)
 hp_harem_relative_key_neg = {
-	value = 0
-	if = {
-		limit = { hp_harem_household_kid_trigger = yes }
-		value = 9200
-		if = {
-			limit = { is_child_of = scope:harem_liege }
-			add = 1000
-		}
-		subtract = age
-	}
-	else = {
-		value = 5000
-		subtract = hp_harem_relative_key
-	}
+	value = hp_harem_relative_key
+	multiply = -1
 }
 
 # Root = the keeper (a player ruler). How the household keeps those in it whom no consort claims for: no mother in the
