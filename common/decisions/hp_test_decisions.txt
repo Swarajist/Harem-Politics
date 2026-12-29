@@ -446,7 +446,7 @@ hp_test_guardianship_refill_decision = {
 
 	ai_check_interval = 0
 }
-# Debug: whoever the Head looks for (Select Palace Beauties) is found now
+# Debug: whoever the Keeper looks for (Select Palace Beauties) is found now
 hp_test_beauty_found_decision = {
 	decision_group_type = debug
 	picture = {
@@ -456,7 +456,8 @@ hp_test_beauty_found_decision = {
 	is_shown = {
 		is_ai = no
 		debug_only = yes
-		has_variable = hp_beauty_search
+		exists = court_position:hp_harem_keeper_court_position
+		var:hp_keeper_task ?= flag:beauties
 	}
 
 	is_valid = { allowed_more_concubines = yes }

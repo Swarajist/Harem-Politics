@@ -180,6 +180,18 @@ hp_child_edu_helper_slots_value = {
 	max = 3
 }
 
+# Root = a harem child, scope:hp_care_liege set. What is spent on the child's education: the level a player's Head of the Harem sets
+# (hp_harem_education_level), none for an AI harem (it has no money)
+hp_care_education_value = {
+	value = 0
+	if = {
+		limit = {
+			scope:hp_care_liege = { is_ai = no }
+		}
+		value = scope:hp_care_liege.hp_harem_education_level
+	}
+}
+
 # Root = a harem child aged 5 to 15 with an education focus and var:hp_care_level; scope:hp_care_liege and
 # scope:hp_edu_helpers set, scope:hp_child_mother if any. Worked out once each birthday and kept as var:hp_edu_chance:
 # percentage points added to the success chance of vanilla's education rolls until the next birthday
@@ -229,12 +241,29 @@ hp_child_edu_chance_value = {
 			add = 15
 		}
 	}
-	# The Head's Oversee Children
+	# What is spent on their education
+	if = {
+		limit = { hp_care_education_value >= 4 }
+		add = 14
+	}
+	else_if = {
+		limit = { hp_care_education_value = 3 }
+		add = 10
+	}
+	else_if = {
+		limit = { hp_care_education_value = 2 }
+		add = 6
+	}
+	else_if = {
+		limit = { hp_care_education_value = 1 }
+		add = 3
+	}
+	# The Warden's Oversee Children
 	if = {
 		limit = {
 			scope:hp_care_liege = {
 				is_ai = no
-				hp_duty_going_trigger = { OFFICE = head DUTY = children APTITUDE = 0 }
+				hp_children_overseen_trigger = yes
 			}
 		}
 		add = scope:hp_care_liege.hp_task_children_success
@@ -290,17 +319,18 @@ hp_child_edu_failure_weight_value = {
 }
 
 # Root = a harem child, scope:hp_care_liege set. Yearly chance in percent of +1 in the focus skill from what is
-# spent on their education.
+# spent on their education, 10 a level, and from the Warden's Oversee Children.
 hp_child_skill_gain_chance_value = {
-	value = 0
+	value = hp_care_education_value
+	multiply = 10
 	if = {
 		limit = {
 			scope:hp_care_liege = {
 				is_ai = no
-				hp_duty_going_trigger = { OFFICE = head DUTY = children APTITUDE = 0 }
+				hp_children_overseen_trigger = yes
 			}
 		}
-		value = scope:hp_care_liege.hp_task_children_skill_chance
+		add = scope:hp_care_liege.hp_task_children_skill_chance
 	}
 }
 

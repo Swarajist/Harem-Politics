@@ -641,7 +641,7 @@ hp_art_child_chance = {
 			multiply = 2
 		}
 	}
-	multiply = hp_head_duties_strength
+	multiply = hp_warden_strength
 }
 
 # Scope: a woman of the ruler's court. What an AI ruler thinks of being given her (hp_present_jariya_interaction): more if she

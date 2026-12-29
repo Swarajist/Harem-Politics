@@ -68,6 +68,11 @@ hp_orphan_guardian_trigger = {
 	hp_orphan_guardian_value >= hp_orphan_guardian_least
 }
 
+# Scope: a ruler. The Warden of the Children oversees them (hp_warden_oversee_children)
+hp_children_overseen_trigger = {
+	court_position:hp_warden_court_position ?= { has_variable = hp_warden_overseeing }
+}
+
 # Root = a character. They have a secret KNOWER doesn't know (Whisper Network)
 hp_network_secret_trigger = {
 	is_alive = yes

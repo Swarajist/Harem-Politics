@@ -1,6 +1,6 @@
 ﻿## Harem Politics: the office of the Head of the Harem ##
 # It goes with the seat: whoever heads the harem holds it, and nobody else can (hp_harem_head_office_sync_effect). Its
-# five tasks are the kinds of Select Palace Beauties (hp_harem_head_tasks.txt), as the levels of household spending are the
+# five tasks are the levels of the Children's Education (hp_harem_head_tasks.txt), as the levels of household spending are the
 # Harem Keeper's; the Head's others belong to a second office (hp_harem_duties_court_positions.txt). Only players have one: the AI's harems are abstracted.
 hp_harem_head_court_position = {
 	# Last: the court tab leaves it out (gui/00_hp_court_positions.gui), and the Harem window has it instead
@@ -83,7 +83,7 @@ hp_harem_head_court_position = {
 	# A new holder goes on with the last one's task
 	on_court_position_received = {
 		hidden_effect = {
-			scope:liege = { hp_duty_hold_effect = { NAME = hp_beauty_search } }
+			scope:liege = { hp_duty_hold_effect = { NAME = hp_harem_education } }
 		}
 	}
 	# The day after, whoever heads the harem now is found

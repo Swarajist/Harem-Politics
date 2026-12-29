@@ -690,7 +690,7 @@ hp_art_child_lesson_effect = {
 			age >= childhood_education_start_age
 			scope:hp_care_liege = {
 				is_ai = no
-				hp_duty_going_trigger = { OFFICE = head DUTY = children APTITUDE = 0 }
+				hp_children_overseen_trigger = yes
 			}
 		}
 		random_parent = {

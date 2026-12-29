@@ -1,5 +1,5 @@
 ﻿## Harem Politics: the second offices of the Head of the Harem and the Harem Keeper ##
-# A court position works at one task at a time, and theirs are Select Palace Beauties and the spending on the household. These hold
+# A court position works at one task at a time, and theirs are the spending on the children's education and on the household. These hold
 # their other tasks (hp_harem_duties_tasks.txt), so that one of those can be under way as well.
 # Whoever holds the office itself holds this one too, and nobody else (hp_duties_sync_effect, calyver_harem_authority_support_office_effect).
 # That isn't asked in valid_character: the game would end these offices itself and announce each of them. They are taken away without

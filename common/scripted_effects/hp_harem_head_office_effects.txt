@@ -1,7 +1,9 @@
-﻿## Harem Politics: the office of the Head of the Harem (spec section 22k) ##
-# The office goes with the seat. Its tasks are Select Palace Beauties, one for each kind to look for (hp_harem_head_tasks.txt).
-#	hp_beauty_search_months, hp_beauty_search_kind: how long the search has gone on, and for which kind
-#	hp_beauty_search: flag:any, looks, lineage (shown as Blood), wits or paragon, while one is under way
+﻿## Harem Politics: the office of the Head of the Harem, and the Children's Education (spec section 22k) ##
+# The office goes with the seat. Its tasks are the levels of spending on the lessons of the household's children (hp_harem_head_tasks.txt).
+#	hp_harem_education: the level of the task under way, 0 None to 4 Lavish
+#	hp_harem_education_pending, hp_harem_education_lock_months, hp_harem_education_lock_level: a change made this month, and how long the
+#		last one still holds, and at which level
+# Whom the Keeper's Select Palace Beauties finds is at the end (hp_beauty_qualities_effect)
 
 # Scope: a ruler, once var:hp_task_head is up to date (not root: the Harem window refreshes the Head without one).
 # Whoever heads the harem holds the office, if they can
@@ -35,6 +37,7 @@ hp_harem_head_office_sync_effect = {
 			}
 		}
 		var:hp_task_head = { save_temporary_scope_as = hp_office_new_head }
+		hp_office_day_effect = { OFFICE = head }
 		appoint_court_position = {
 			recipient = scope:hp_office_new_head
 			court_position = hp_harem_head_court_position
@@ -43,10 +46,10 @@ hp_harem_head_office_sync_effect = {
 	# A new Head goes on with the last one's task (hp_duty_hold_effect); without a Head there is none
 	if = {
 		limit = {
-			has_variable = hp_beauty_search
+			has_variable = hp_harem_education
 			NOT = { employs_court_position = hp_harem_head_court_position }
 		}
-		remove_variable = hp_beauty_search
+		remove_variable = hp_harem_education
 	}
 	hp_duties_sync_effect = { OFFICE = head }
 }
@@ -55,38 +58,91 @@ hp_harem_head_office_sync_effect = {
 # office is given up with it
 hp_harem_head_office_clear_effect = {
 	hp_harem_head_office_sync_effect = yes
-	remove_variable = hp_beauty_search
-	remove_variable = hp_beauty_search_months
-	remove_variable = hp_beauty_search_kind
+	remove_variable = hp_harem_education
+	remove_variable = hp_harem_education_pending
+	remove_variable = hp_harem_education_lock_months
+	remove_variable = hp_harem_education_lock_level
 }
 
-# Root = the Head, scope:liege = their employer, monthly while they look for KIND: the note of it is made good (hp_duty_keep_effect)
-hp_beauty_search_keep_effect = {
+# Root = the Head, scope:liege = their employer. The task of LEVEL starts. It can be changed again until the next household tick, which
+# locks it for a year (hp_harem_education_monthly_effect)
+hp_harem_education_start_effect = {
 	scope:liege = {
-		remove_variable = hp_beauty_search
-		set_variable = {
-			name = hp_beauty_search
-			value = flag:$KIND$
+		if = {
+			limit = { NOT = { has_variable = hp_harem_education_lock_months } }
+			set_variable = hp_harem_education_pending
+		}
+		hp_harem_education_set_effect = { LEVEL = $LEVEL$ }
+	}
+}
+hp_harem_education_set_effect = {
+	remove_variable = hp_harem_education
+	set_variable = {
+		name = hp_harem_education
+		value = $LEVEL$
+	}
+}
+# The same, monthly while it is under way: the note of it is made good (hp_duty_hold_effect)
+hp_harem_education_keep_effect = {
+	scope:liege = {
+		hp_harem_education_set_effect = { LEVEL = $LEVEL$ }
+	}
+}
+# It ends. If another has started in its place, that one stands
+hp_harem_education_end_effect = {
+	scope:liege = {
+		if = {
+			limit = { var:hp_harem_education ?= $LEVEL$ }
+			remove_variable = hp_harem_education
+		}
+	}
+}
+# Root = a player ruler, on their monthly household tick. A change made since the last one is locked in for a year. A task stopped before
+# then can be taken up again at the same level, but not at another
+hp_harem_education_monthly_effect = {
+	if = {
+		limit = { has_variable = hp_harem_education_pending }
+		remove_variable = hp_harem_education_pending
+		if = {
+			limit = { has_variable = hp_harem_education }
+			set_variable = {
+				name = hp_harem_education_lock_months
+				value = 12
+			}
+			set_variable = {
+				name = hp_harem_education_lock_level
+				value = var:hp_harem_education
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = hp_harem_education_lock_months }
+		change_variable = {
+			name = hp_harem_education_lock_months
+			add = -1
+		}
+		if = {
+			limit = { var:hp_harem_education_lock_months <= 0 }
+			remove_variable = hp_harem_education_lock_months
+			remove_variable = hp_harem_education_lock_level
 		}
 	}
 }
 
-# Root = a player ruler, on their monthly household tick. A month of Select Palace Beauties, while there is a place for
-# another: hp_beauty_search_months counts them, for the kind in hp_beauty_search_kind (another kind starts over; a new Head
-# who looks for the same goes on). No one is found while the ruler is away or at war, but the months count
-hp_beauty_search_effect = {
+# Scope: a player ruler. A month of the Keeper's Select Palace Beauties, while there is a place for another: var:hp_keeper_task_progress counts
+# them. No one is found while the ruler is away or at war, but the months count
+hp_keeper_duty_beauties_work_effect = {
 	if = {
-		limit = {
-			has_variable = hp_beauty_search
-			allowed_more_concubines = yes
+		limit = { allowed_more_concubines = yes }
+		if = {
+			limit = { NOT = { has_variable = hp_keeper_task_progress } }
+			set_variable = {
+				name = hp_keeper_task_progress
+				value = 0
+			}
 		}
-		hp_beauty_search_kind_effect = { KIND = any }
-		hp_beauty_search_kind_effect = { KIND = looks }
-		hp_beauty_search_kind_effect = { KIND = lineage }
-		hp_beauty_search_kind_effect = { KIND = wits }
-		hp_beauty_search_kind_effect = { KIND = paragon }
 		change_variable = {
-			name = hp_beauty_search_months
+			name = hp_keeper_task_progress
 			add = 1
 		}
 		if = {
@@ -94,7 +150,7 @@ hp_beauty_search_effect = {
 			random = {
 				chance = hp_task_beauties_chance
 				set_variable = {
-					name = hp_beauty_search_months
+					name = hp_keeper_task_progress
 					value = 0
 				}
 				trigger_event = hp_splendor.0001
@@ -103,64 +159,28 @@ hp_beauty_search_effect = {
 	}
 }
 
-# Root = a player ruler. If KIND is looked for and was not before, the search starts over
-hp_beauty_search_kind_effect = {
-	if = {
-		limit = {
-			var:hp_beauty_search ?= flag:$KIND$
-			NAND = {
-				has_variable = hp_beauty_search_months
-				var:hp_beauty_search_kind ?= flag:$KIND$
-			}
-		}
-		set_variable = {
-			name = hp_beauty_search_kind
-			value = flag:$KIND$
-		}
-		set_variable = {
-			name = hp_beauty_search_months
-			value = 0
-		}
-	}
-}
-
-# Root = a player ruler, scope:bride = whom the Head found (hp_splendor.0001). What was looked for is there only by chance,
-# and in one form of several. Saved for the event's text, as flags:
+# Root = a player ruler, scope:bride = whom the Keeper found (hp_splendor.0001). From Splendor 2 they may have looks, from 4 good blood or wits,
+# each by a chance of its own (hp_task_beauties_quality_chance), and in one form of several. Saved for the event's text, as flags:
 #	hp_beauty_looks: beauty, fecund, poet, lustful (18 or older), gregarious, graces
 #	hp_beauty_blood: house (then scope:hp_beauty_kinsman is set), physique, strong, giant, pure
 #	hp_beauty_wits: clever, learned, skilled, art (hp_art_beauty_effect; scope:hp_arts_liege is the ruler)
 hp_beauty_qualities_effect = {
 	if = {
-		limit = {
-			OR = {
-				var:hp_beauty_search ?= flag:looks
-				var:hp_beauty_search ?= flag:paragon
-			}
-		}
+		limit = { hp_duties_splendor_level >= 2 }
 		random = {
 			chance = hp_task_beauties_quality_chance
 			hp_beauty_looks_effect = yes
 		}
 	}
 	if = {
-		limit = {
-			OR = {
-				var:hp_beauty_search ?= flag:lineage
-				var:hp_beauty_search ?= flag:paragon
-			}
-		}
+		limit = { hp_duties_splendor_level >= 4 }
 		random = {
 			chance = hp_task_beauties_quality_chance
 			hp_beauty_blood_effect = yes
 		}
 	}
 	if = {
-		limit = {
-			OR = {
-				var:hp_beauty_search ?= flag:wits
-				var:hp_beauty_search ?= flag:paragon
-			}
-		}
+		limit = { hp_duties_splendor_level >= 4 }
 		random = {
 			chance = hp_task_beauties_quality_chance
 			hp_beauty_wits_effect = yes
@@ -588,15 +608,27 @@ hp_beauty_noble_house_effect = {
 	}
 }
 
-# Root = a child coming of age, with their new education trait (post_education_bonuses_effect). Under the Head's Oversee
-# Children at Splendor 4, any child the household kept may reach rank 5 from rank 4
+# Root = a child coming of age, with their new education trait (post_education_bonuses_effect). Of those who would have rank 4 some reach
+# rank 5: under a Lavish education the ruler's own, and under the Warden's Oversee Children at Splendor 4 any child the household kept
 hp_children_rank_5_effect = {
 	if = {
 		limit = {
-			has_variable = hp_edu_chance
-			court_owner ?= {
-				is_ai = no
-				hp_duty_second_trigger = { OFFICE = head DUTY = children LEVEL = 4 }
+			OR = {
+				AND = {
+					hp_child_edu_weight_trigger = yes
+					court_owner ?= {
+						is_ai = no
+						hp_harem_education_level >= 4
+					}
+				}
+				AND = {
+					has_variable = hp_edu_chance
+					court_owner ?= {
+						is_ai = no
+						hp_children_overseen_trigger = yes
+						hp_duties_splendor_level >= 4
+					}
+				}
 			}
 		}
 		random = {

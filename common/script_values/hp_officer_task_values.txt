@@ -83,7 +83,7 @@ hp_task_sway_months = {
 	divide = hp_keeper_duties_strength
 }
 
-# Whoever the Head brings in. Scope: scope:bride, already thankful to scope:hp_presenter (25, or 40 to the ruler's kin). The chance in percent
+# Whoever the Keeper brings in. Scope: scope:bride, already thankful to scope:hp_presenter (25, or 40 to the ruler's kin). The chance in percent
 # that they become friends: about two in five, more if their characters agree
 hp_patron_friend_chance = {
 	value = 15
@@ -121,40 +121,59 @@ hp_seat_rival_chance = {
 	min = 10
 	max = 100
 }
-# Select Palace Beauties. Scope: a ruler. The chance in percent each month that someone is found: once in 24 months at a strength
-# of 1, 40 at the least and 12 at the most, and certain in the month hp_task_beauties_cap (var:hp_beauty_search_months counts them)
-hp_task_beauties_cap = 36
+# Select Palace Beauties, by Splendor. Scope: a ruler. The months by the end of which someone is certain to be found
+hp_task_beauties_cap = {
+	value = 36
+	if = {
+		limit = { hp_duties_splendor_level >= 5 }
+		value = 18
+	}
+	else_if = {
+		limit = { hp_duties_splendor_level >= 3 }
+		value = 24
+	}
+}
+# In how many months someone is found, on average, at a strength of 1
+hp_task_beauties_every = {
+	value = 24
+	if = {
+		limit = { hp_duties_splendor_level >= 5 }
+		value = 15
+	}
+	else_if = {
+		limit = { hp_duties_splendor_level >= 3 }
+		value = 18
+	}
+}
+# The chance in percent each month, and certain in the last of them (var:hp_keeper_task_progress counts them)
 hp_task_beauties_chance = {
 	value = 100
 	if = {
 		limit = {
 			NAND = {
-				has_variable = hp_beauty_search_months
-				var:hp_beauty_search_months >= hp_task_beauties_cap
+				has_variable = hp_keeper_task_progress
+				var:hp_keeper_task_progress >= hp_task_beauties_cap
 			}
 		}
-		divide = 24
-		multiply = hp_head_duties_strength
+		divide = hp_task_beauties_every
+		multiply = hp_keeper_duties_strength
 	}
 }
-# The fixed chance that they have what was looked for (for a paragon, of each of the three)
-hp_task_beauties_quality_chance = 25
-# Scope: a ruler. What it costs in prestige a month: nothing for anyone suitable; for looks, blood or wits 1, and 0.05 for
-# each consort they have; for a paragon 1, and 0.25 for each. Nothing while there is no place for another
+# The chance that they have looks, and the same for good blood and for wits (hp_beauty_qualities_effect)
+hp_task_beauties_quality_chance = {
+	value = 25
+	if = {
+		limit = { hp_duties_splendor_level >= 5 }
+		value = 40
+	}
+}
+# Scope: a ruler. What it costs in prestige a month: 1, and 0.1 for each consort they have. Nothing while there is no place for another
 hp_task_beauties_cost = {
 	value = 0
 	if = {
 		limit = { allowed_more_concubines = yes }
 		add = 1
-		every_consort = { add = 0.05 }
-	}
-}
-hp_task_beauties_paragon_cost = {
-	value = 0
-	if = {
-		limit = { allowed_more_concubines = yes }
-		add = 1
-		every_consort = { add = 0.25 }
+		every_consort = { add = 0.1 }
 	}
 }
 
@@ -170,25 +189,36 @@ hp_duty_graced_consorts = {
 	max = 10
 }
 
+# Oversee Children goes by the Warden's aptitude, 60% at terrible to 140% at excellent, and by Splendor
+hp_warden_strength = {
+	value = 1
+	if = {
+		limit = { exists = court_position:hp_warden_court_position }
+		value = court_position:hp_warden_court_position.aptitude:hp_warden_court_position
+		multiply = 0.2
+		add = 0.6
+	}
+	add = hp_duties_splendor_strength
+}
 # Oversee Children. Scope: a ruler. The chance in percent that a child's care is brought nearer to Ordinary on their
 # birthday, that an orphan is found a guardian in the year, and what it costs in gold a month
 hp_task_children_care_chance = {
 	value = 30
-	multiply = hp_head_duties_strength
+	multiply = hp_warden_strength
 }
 hp_task_children_orphan_chance = {
 	value = 50
-	multiply = hp_head_duties_strength
+	multiply = hp_warden_strength
 }
 # What it adds to the success chance of their education rolls, in points; the chance in percent of +1 in their focus skill each
-# birthday from six; and at Splendor 4 the chance that rank 4 of an education becomes rank 5
+# birthday from six; and at Splendor 4, or under a Lavish education, the chance that rank 4 of an education becomes rank 5
 hp_task_children_success = {
 	value = 6
-	multiply = hp_head_duties_strength
+	multiply = hp_warden_strength
 }
 hp_task_children_skill_chance = {
 	value = 20
-	multiply = hp_head_duties_strength
+	multiply = hp_warden_strength
 }
 hp_task_children_rank_5_chance = 50
 hp_task_children_count = {
@@ -236,8 +266,6 @@ hp_orphan_guardian_value = {
 }
 hp_orphan_guardian_least = 15
 
-# What the Head's Oversee Children adds to the aptitude of the Warden of the Children at Splendor 4
-hp_warden_oversight_bonus = 20
 
 # Order the Chambers: how far each consort's claim is moved to the average, as a share of the gap
 hp_task_chambers_share = {
@@ -639,4 +667,79 @@ hp_harem_keeper_aptitude_value = {
 
 	#add = court_position_aptitude_low_penalty_value
 	add = hp_keeper_general_aptitude_bonus
+}
+
+### The Children's Education (hp_harem_head_tasks.txt): what a player spends on the lessons of the household's children ###
+# None of these read root: the Harem window works them out without it.
+# One child's lessons at Low, in gold a month
+hp_harem_education_pupil_cost = 0.15
+
+# Scope: a ruler. The level they are taught at: 0 None, 1 Low, 2 Medium, 3 High, 4 Lavish. None while nobody holds the Head's office
+hp_harem_education_level = {
+	value = 0
+	if = {
+		limit = {
+			employs_court_position = hp_harem_head_court_position
+			has_variable = hp_harem_education
+		}
+		value = var:hp_harem_education
+	}
+}
+hp_harem_education_pupil_count = {
+	value = 0
+	save_temporary_scope_as = hp_education_ruler
+	every_courtier = {
+		limit = { hp_harem_education_pupil_trigger = { LIEGE = scope:hp_education_ruler } }
+		add = 1
+	}
+}
+# Scope: a ruler. What the lessons cost a month: x1, x2, x4 and x8, as household spending, by the children last counted
+# (hp_duties_measure_effect), and x1.2 with a Head whose authority is under 20 down to x0.8 from 80
+hp_harem_education_cost_low = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_harem_education_n }
+		add = var:hp_harem_education_n
+	}
+	else = { add = hp_harem_education_pupil_count }
+	multiply = hp_harem_education_pupil_cost
+	if = {
+		limit = { exists = court_position:hp_harem_head_duties_court_position }
+		multiply = {
+			value = court_position:hp_harem_head_duties_court_position.aptitude:hp_harem_head_duties_court_position
+			multiply = -0.1
+			add = 1.2
+		}
+	}
+}
+hp_harem_education_cost_medium = {
+	value = hp_harem_education_cost_low
+	multiply = 2
+}
+hp_harem_education_cost_high = {
+	value = hp_harem_education_cost_low
+	multiply = 4
+}
+hp_harem_education_cost_lavish = {
+	value = hp_harem_education_cost_low
+	multiply = 8
+}
+
+### The day the officers' own offices were given (hp_office_day_effect) ###
+# Scope: a ruler. How many days ago; many if it isn't known
+hp_head_office_days = {
+	value = 1000
+	if = {
+		limit = { has_variable = hp_head_office_day }
+		value = current_date
+		subtract = var:hp_head_office_day
+	}
+}
+hp_keeper_office_days = {
+	value = 1000
+	if = {
+		limit = { has_variable = hp_keeper_office_day }
+		value = current_date
+		subtract = var:hp_keeper_office_day
+	}
 }

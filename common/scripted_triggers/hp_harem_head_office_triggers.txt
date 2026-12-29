@@ -17,3 +17,24 @@ hp_beauty_house_trigger = {
 		NOT = { religion = religion:islam_religion }
 	}
 }
+
+# Scope: a ruler. Education can be set to LEVEL: it is not locked, or it is LEVEL that holds
+hp_harem_education_unlocked_trigger = {
+	custom_tooltip = {
+		text = hp_harem_education_locked_tt
+		OR = {
+			NOT = { has_variable = hp_harem_education_lock_months }
+			var:hp_harem_education_lock_level ?= $LEVEL$
+		}
+	}
+}
+
+# Root = a courtier of LIEGE. A child whose lessons are paid for: aged 5 to 15, LIEGE's own or of their household
+hp_harem_education_pupil_trigger = {
+	is_adult = no
+	age >= 5
+	OR = {
+		is_child_of = $LIEGE$
+		hp_household_member_trigger = { LIEGE = $LIEGE$ }
+	}
+}

@@ -1,7 +1,7 @@
-﻿## Harem Politics: the Head of the Harem and those they brought (Select Palace Beauties) ##
-# var:hp_patron on a consort: the Head who brought them in. While that Head keeps the seat they press the newcomer's claim
-# (hp_claim_pts_other), kin harder than a consort does. A consort's own newcomer who passes them in favor loses it, and may turn
-# rival; kin have nothing to fear from one who rises
+﻿## Harem Politics: the Harem Keeper and those they brought (Select Palace Beauties) ##
+# var:hp_patron on a consort: who brought them in, the Keeper, or the Head of the Harem before 2026-12-29. While that one keeps their office
+# or the seat, they press the newcomer's claim (hp_claim_pts_other), the ruler's kin harder than others. A newcomer who passes a consort who
+# brought them in favor loses it, and may turn rival; the others have nothing to fear from one who rises
 
 # Root = the ruler, scope:bride taken in, scope:hp_presenter who found them. They are thankful, and may become friends
 # (hp_patron_friend_chance)
@@ -14,7 +14,7 @@ hp_patron_friends_effect = {
 				value = 25
 				if = {
 					limit = {
-						scope:hp_presenter = { NOT = { is_consort_of = root } }
+						scope:hp_presenter = { is_close_or_extended_family_of = root }
 					}
 					value = 40
 				}
@@ -59,14 +59,17 @@ hp_patron_start_effect = {
 	}
 }
 
-# Root = a player ruler, monthly, their Head up to date (var:hp_task_head)
+# Root = a player ruler, monthly, their Head up to date (var:hp_task_head). It lasts while the one who brought them is the Head or the Keeper
 hp_patron_monthly_effect = {
 	every_consort = {
 		limit = { has_variable = hp_patron }
 		if = {
 			limit = {
 				OR = {
-					NOT = { root.var:hp_task_head ?= var:hp_patron }
+					NOR = {
+						root.var:hp_task_head ?= var:hp_patron
+						root.court_position:hp_harem_keeper_court_position ?= var:hp_patron
+					}
 					var:hp_patron = { is_alive = no }
 				}
 			}

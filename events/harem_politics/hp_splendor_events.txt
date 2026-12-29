@@ -2,7 +2,7 @@
 
 ## Harem Politics: what Harem Splendor brings (spec section 22k) ##
 
-### Select Palace Beauties: the Head of the Harem presents someone new (root = a player ruler) ###
+### Select Palace Beauties: the Harem Keeper presents someone new (root = a player ruler) ###
 hp_splendor.0001 = {
 	type = character_event
 	title = hp_splendor.0001.t
@@ -166,7 +166,7 @@ hp_splendor.0001 = {
 			}
 			desc = hp_splendor.0001.art_gardens
 		}
-		# Whom the Head has chosen for
+		# Whom the Keeper has chosen for, if they are one of the harem or the family
 		first_valid = {
 			triggered_desc = {
 				trigger = {
@@ -174,7 +174,12 @@ hp_splendor.0001 = {
 				}
 				desc = hp_splendor.0001.by_consort
 			}
-			desc = hp_splendor.0001.by_kin
+			triggered_desc = {
+				trigger = {
+					scope:hp_presenter = { is_close_or_extended_family_of = root }
+				}
+				desc = hp_splendor.0001.by_kin
+			}
 		}
 	}
 	theme = family
@@ -191,14 +196,13 @@ hp_splendor.0001 = {
 	trigger = {
 		is_ai = no
 		allowed_more_concubines = yes
-		exists = var:hp_task_head
-		var:hp_task_head = { is_alive = yes }
+		court_position:hp_harem_keeper_court_position ?= { is_alive = yes }
 	}
 
 	immediate = {
 		save_scope_as = liege
 		save_scope_as = hp_arts_liege
-		var:hp_task_head = { save_scope_as = hp_presenter }
+		court_position:hp_harem_keeper_court_position = { save_scope_as = hp_presenter }
 		hidden_effect = {
 			calyver_create_candidate_effect = yes
 			hp_beauty_qualities_effect = yes
@@ -232,7 +236,7 @@ hp_splendor.0001 = {
 	option = {
 		name = hp_splendor.0001.c
 		custom_tooltip = hp_splendor.0001.c.tt
-		# A consort chose them for herself; kin take no offense
+		# A consort chose them for herself; the others take no offense
 		if = {
 			limit = {
 				scope:hp_presenter = { is_consort_of = root }

@@ -103,17 +103,47 @@ hp_harem_keeper_seat = {
 
 # Root = an employer. Their Head and Keeper hold these hidden offices, which the text on what someone is to them leaves out
 # (localization/replace/english/hp_relation_court_position_l_english.yml)
-hp_head_second_office = {
+hp_head_second_before = {
 	scope = character
-	is_shown = { employs_court_position = hp_harem_head_duties_court_position }
+	is_shown = {
+		employs_court_position = hp_harem_head_duties_court_position
+		has_variable = hp_head_duties_first
+	}
 }
-hp_keeper_second_office = {
+hp_head_second_after = {
 	scope = character
-	is_shown = { employs_court_position = hp_harem_keeper_duties_court_position }
+	is_shown = {
+		employs_court_position = hp_harem_head_duties_court_position
+		NOT = { has_variable = hp_head_duties_first }
+	}
 }
-hp_keeper_third_office = {
+hp_keeper_second_before = {
 	scope = character
-	is_shown = { employs_court_position = hp_harem_support_court_position }
+	is_shown = {
+		employs_court_position = hp_harem_keeper_duties_court_position
+		has_variable = hp_keeper_duties_first
+	}
+}
+hp_keeper_second_after = {
+	scope = character
+	is_shown = {
+		employs_court_position = hp_harem_keeper_duties_court_position
+		NOT = { has_variable = hp_keeper_duties_first }
+	}
+}
+hp_keeper_third_before = {
+	scope = character
+	is_shown = {
+		employs_court_position = hp_harem_support_court_position
+		NOT = { has_variable = hp_support_last }
+	}
+}
+hp_keeper_third_after = {
+	scope = character
+	is_shown = {
+		employs_court_position = hp_harem_support_court_position
+		has_variable = hp_support_last
+	}
 }
 
 # The ruler supports the Head of the Harem, and not the Keeper (HP_HAREM_COSTS_SUPPORT)

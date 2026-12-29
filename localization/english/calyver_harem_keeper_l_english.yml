@@ -18,7 +18,6 @@
  HP_HAREM_COSTS_CHILDREN_VALUE: "#N -[GetPlayer.MakeScope.ScriptValue('hp_harem_cost_children')|1]#! [gold_i]"
  HP_HAREM_COSTS_NETWORK_VALUE: "#N -[GetPlayer.MakeScope.ScriptValue('hp_harem_cost_network')|1]#! [gold_i]"
  HP_HAREM_COSTS_WORKSHOPS_VALUE: "#N -[GetPlayer.MakeScope.ScriptValue('hp_harem_cost_workshops')|1]#! [prestige_i]"
- HP_HAREM_COSTS_BEAUTIES: "Select Palace Beauties"
  HP_HAREM_COSTS_BEAUTIES_VALUE: "#N -[GetPlayer.MakeScope.ScriptValue('hp_harem_cost_beauties')|1]#! [prestige_i]"
  HP_HAREM_COSTS_SUPPORT: "[SelectLocalization( GetScriptedGui('hp_harem_supports_head').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'hp_harem_support_head_task', 'hp_harem_support_keeper_task' )]"
  HP_HAREM_COSTS_SUPPORT_VALUE: "#N -[GetPlayer.MakeScope.ScriptValue('hp_harem_cost_support')|1]#! [prestige_i]"

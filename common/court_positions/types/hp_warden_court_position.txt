@@ -1,5 +1,5 @@
 ﻿## Harem Politics: the Warden of the Children (spec section 22k) ##
-# From Splendor level 4, with the Head's Oversee Children. Teaches the children the household keeps (hp_warden_tasks.txt), and
+# From Splendor level 4. Teaches the children the household keeps, or oversees their care (hp_warden_tasks.txt), and
 # is the teacher of those without a guardian (education_point_acquisition_support_effect). Harder to do well than a Court
 # Tutor's office: it starts from nothing and asks for two skills. Once filled, the post stays if Splendor falls.
 
@@ -81,15 +81,6 @@ hp_warden_court_position = {
 			add = {
 				value = -15
 				desc = hp_warden_trait_sadistic
-			}
-		}
-		if = {
-			limit = {
-				liege ?= { hp_duty_second_trigger = { OFFICE = head DUTY = children LEVEL = 4 } }
-			}
-			add = {
-				value = hp_warden_oversight_bonus
-				desc = hp_harem_head_duty_children
 			}
 		}
 		if = {

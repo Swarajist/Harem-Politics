@@ -1,228 +1,173 @@
-﻿## Harem Politics: the tasks of the Head of the Harem's office: Select Palace Beauties, one for each kind to look for ##
-# None is better than another; they find people of different sorts, and the last, at Splendor 5, of every sort at once. Each
-# month brings the end of the search nearer (hp_beauty_search_effect, on the household's monthly tick): how long it can take
-# goes by the Head's authority, and what is looked for is
-# there only by a fixed chance (hp_beauty_qualities_effect). var:hp_beauty_search on the ruler is the kind looked for. The
-# Head's other four tasks belong to a second office of theirs, so that one can be under way beside this
-# (hp_harem_duties_tasks.txt).
-# The window lists them in the order they are written, to the right of its Palace Beauties button.
-# What they do is told in their descriptions, as those tasks' is: keep the numbers in step
+﻿## Harem Politics: the tasks of the Head of the Harem's office: the Children's Education, one for each level of spending ##
+# Each sets the level while it is under way (hp_harem_education_start_effect) and costs what the children's lessons do at it. Without a
+# task, or without a Head, there is no education to pay for. A change holds for a year from the next month, so the other levels are locked
+# until then (hp_harem_education_unlocked_trigger). The Head's other four tasks belong to a second office of theirs, so that one can be
+# under way beside this (hp_harem_duties_tasks.txt).
+# The window lists them in the order they are written, to the right of its education button: None is nearest the button, and each level costs
+# more the further it lies, mirroring the Keeper's (calyver_harem_keeper_tasks.txt).
+# What they do is told in their descriptions, as those tasks' is: keep the numbers in step (calyver_child_care_values.txt)
 
-hp_harem_head_task_beauties_any = {
-	court_position_types = { hp_harem_head_court_position }
-
-	on_start = {
-		hidden_effect = {
-			scope:liege = {
-				set_variable = {
-					name = hp_beauty_search
-					value = flag:any
-				}
-			}
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			scope:liege = {
-				if = {
-					limit = { var:hp_beauty_search ?= flag:any }
-					remove_variable = hp_beauty_search
-				}
-			}
-		}
-	}
-	on_monthly = {
-		hidden_effect = { hp_beauty_search_keep_effect = { KIND = any } }
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-hp_harem_head_task_beauties_looks = {
-	court_position_types = { hp_harem_head_court_position }
-
-	cost = {
-		round = no
-		prestige = {
-			value = 0
-			add = {
-				value = scope:liege.hp_task_beauties_cost
-				desc = hp_task_beauties_cost_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			}
-		}
-	}
-
-	on_start = {
-		hidden_effect = {
-			scope:liege = {
-				set_variable = {
-					name = hp_beauty_search
-					value = flag:looks
-				}
-			}
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			scope:liege = {
-				if = {
-					limit = { var:hp_beauty_search ?= flag:looks }
-					remove_variable = hp_beauty_search
-				}
-			}
-		}
-	}
-	on_monthly = {
-		hidden_effect = { hp_beauty_search_keep_effect = { KIND = looks } }
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-# Shown as Blood: a noble house, or sound stock
-hp_harem_head_task_beauties_lineage = {
-	court_position_types = { hp_harem_head_court_position }
-
-	cost = {
-		round = no
-		prestige = {
-			value = 0
-			add = {
-				value = scope:liege.hp_task_beauties_cost
-				desc = hp_task_beauties_cost_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			}
-		}
-	}
-
-	on_start = {
-		hidden_effect = {
-			scope:liege = {
-				set_variable = {
-					name = hp_beauty_search
-					value = flag:lineage
-				}
-			}
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			scope:liege = {
-				if = {
-					limit = { var:hp_beauty_search ?= flag:lineage }
-					remove_variable = hp_beauty_search
-				}
-			}
-		}
-	}
-	on_monthly = {
-		hidden_effect = { hp_beauty_search_keep_effect = { KIND = lineage } }
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-hp_harem_head_task_beauties_wits = {
-	court_position_types = { hp_harem_head_court_position }
-
-	cost = {
-		round = no
-		prestige = {
-			value = 0
-			add = {
-				value = scope:liege.hp_task_beauties_cost
-				desc = hp_task_beauties_cost_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			}
-		}
-	}
-
-	on_start = {
-		hidden_effect = {
-			scope:liege = {
-				set_variable = {
-					name = hp_beauty_search
-					value = flag:wits
-				}
-			}
-		}
-	}
-	on_end = {
-		hidden_effect = {
-			scope:liege = {
-				if = {
-					limit = { var:hp_beauty_search ?= flag:wits }
-					remove_variable = hp_beauty_search
-				}
-			}
-		}
-	}
-	on_monthly = {
-		hidden_effect = { hp_beauty_search_keep_effect = { KIND = wits } }
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-hp_harem_head_task_beauties_paragon = {
+hp_harem_head_task_education_none = {
 	court_position_types = { hp_harem_head_court_position }
 
 	is_valid_showing_failures_only = {
-		# Once chosen it stays, whatever becomes of the splendor
+		scope:liege = { hp_harem_education_unlocked_trigger = { LEVEL = 0 } }
+	}
+
+	on_start = {
+		hidden_effect = { hp_harem_education_start_effect = { LEVEL = 0 } }
+	}
+	on_end = {
+		hidden_effect = { hp_harem_education_end_effect = { LEVEL = 0 } }
+	}
+	on_monthly = {
+		hidden_effect = { hp_harem_education_keep_effect = { LEVEL = 0 } }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_head_task_education_low = {
+	court_position_types = { hp_harem_head_court_position }
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.hp_harem_education_cost_low
+				desc = HP_HAREM_EDUCATION_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { hp_harem_education_unlocked_trigger = { LEVEL = 1 } }
+	}
+
+	on_start = {
+		hidden_effect = { hp_harem_education_start_effect = { LEVEL = 1 } }
+	}
+	on_end = {
+		hidden_effect = { hp_harem_education_end_effect = { LEVEL = 1 } }
+	}
+	on_monthly = {
+		hidden_effect = { hp_harem_education_keep_effect = { LEVEL = 1 } }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_head_task_education_medium = {
+	court_position_types = { hp_harem_head_court_position }
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.hp_harem_education_cost_medium
+				desc = HP_HAREM_EDUCATION_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { hp_harem_education_unlocked_trigger = { LEVEL = 2 } }
+	}
+
+	on_start = {
+		hidden_effect = { hp_harem_education_start_effect = { LEVEL = 2 } }
+	}
+	on_end = {
+		hidden_effect = { hp_harem_education_end_effect = { LEVEL = 2 } }
+	}
+	on_monthly = {
+		hidden_effect = { hp_harem_education_keep_effect = { LEVEL = 2 } }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_head_task_education_high = {
+	court_position_types = { hp_harem_head_court_position }
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.hp_harem_education_cost_high
+				desc = HP_HAREM_EDUCATION_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:liege = { hp_harem_education_unlocked_trigger = { LEVEL = 3 } }
+	}
+
+	on_start = {
+		hidden_effect = { hp_harem_education_start_effect = { LEVEL = 3 } }
+	}
+	on_end = {
+		hidden_effect = { hp_harem_education_end_effect = { LEVEL = 3 } }
+	}
+	on_monthly = {
+		hidden_effect = { hp_harem_education_keep_effect = { LEVEL = 3 } }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+hp_harem_head_task_education_lavish = {
+	court_position_types = { hp_harem_head_court_position }
+
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			add = {
+				value = scope:liege.hp_harem_education_cost_lavish
+				desc = HP_HAREM_EDUCATION_COST_DESC
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
 		scope:liege = {
+			hp_harem_education_unlocked_trigger = { LEVEL = 4 }
+			# Splendor 5 opens it; once chosen it stays, should Splendor fall
 			custom_tooltip = {
 				text = hp_officer_task_needs_level_5_tt
 				OR = {
-					var:hp_beauty_search ?= flag:paragon
+					var:hp_harem_education ?= 4
 					hp_splendor_level >= 5
 				}
 			}
 		}
 	}
 
-	cost = {
-		round = no
-		prestige = {
-			value = 0
-			add = {
-				value = scope:liege.hp_task_beauties_paragon_cost
-				desc = hp_task_beauties_cost_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			}
-		}
-	}
-
 	on_start = {
-		hidden_effect = {
-			scope:liege = {
-				set_variable = {
-					name = hp_beauty_search
-					value = flag:paragon
-				}
-			}
-		}
+		hidden_effect = { hp_harem_education_start_effect = { LEVEL = 4 } }
 	}
 	on_end = {
-		hidden_effect = {
-			scope:liege = {
-				if = {
-					limit = { var:hp_beauty_search ?= flag:paragon }
-					remove_variable = hp_beauty_search
-				}
-			}
-		}
+		hidden_effect = { hp_harem_education_end_effect = { LEVEL = 4 } }
 	}
 	on_monthly = {
-		hidden_effect = { hp_beauty_search_keep_effect = { KIND = paragon } }
+		hidden_effect = { hp_harem_education_keep_effect = { LEVEL = 4 } }
 	}
 
 	ai_will_do = {

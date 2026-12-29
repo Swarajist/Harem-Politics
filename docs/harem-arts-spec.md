@@ -310,10 +310,10 @@ Each of the nine tasks does one thing for the arts, on top of what it does now.
 | Task | What it does for the arts |
 |---|---|
 | Cultivate Graces (Head) | **Built.** Every lesson goes to one consort, and takes her on from where she is: Harem Graces, then an art to take up, then practice in it. Nobody waits for the others. Those without Graces come up twice as often. A lesson in the art is +25 practice, and +1 in its skill up to the same limit; +50 if the Head is Accomplished in it |
-| Select Palace Beauties (Head) | Newcomers may have an art (section 11) |
+| Select Palace Beauties (Keeper) | Newcomers may have an art (section 11) |
 | Run the Palace Workshops (Head) | A Work takes about ten months instead of thirteen |
 | Keep the Peace (Head) | **Built.** The loser of a contest does not become a rival |
-| Oversee Children (Head) | **Built.** From the age of six, a child whose mother is Accomplished may gain a point in her art's skill on their birthday: 6 to 20% by the strength of the task, and twice that if she is Renowned |
+| Oversee Children (Warden) | **Built.** From the age of six, a child whose mother is Accomplished may gain a point in her art's skill on their birthday: 6 to 20% by the strength of the task, and twice that if she is Renowned |
 | Order the Chambers (Keeper) | **Built.** The quiet arts are proved to the ruler alone, so those provings come sooner: practice from Accomplished to Renowned counts double |
 | Whisper Network (Keeper) | **Built.** Hidden gifts and consorts who teach themselves are noticed twice as often |
 | Guard the Household (Keeper) | **Built.** The quiet arts lose their edge in plots (section 10) |

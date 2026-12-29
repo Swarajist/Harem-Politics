@@ -2,9 +2,9 @@
 # They are court position tasks (hp_harem_duties_tasks.txt) of a second office each officer holds
 # (hp_harem_duties_court_positions.txt), chosen with the buttons beside their figures in the Harem window's banner. Nothing is
 # chosen for the player, and nothing is lost without one.
-#	hp_head_task: flag:peace, graces, children or workshops, while it is under way. Beside it the Head selects
-#		palace beauties, with the tasks of their office itself (hp_harem_head_office_effects.txt)
-#	hp_keeper_task: flag:guard, chambers or network
+#	hp_head_task: flag:peace, graces or workshops, while it is under way. Beside it the Head sets the spending on the
+#		children's education, with the tasks of their office itself (hp_harem_head_office_effects.txt)
+#	hp_keeper_task: flag:beauties, guard, chambers or network
 #	hp_head_task_progress, hp_keeper_task_progress: the work done toward the task's next result
 #	hp_sent_jariyas (list): whom the ruler presented to others (hp_present_jariya_interaction), for the Whisper Network
 #	hp_head_task_authority, hp_keeper_task_authority: their authority in the harem, which the first effects go by
@@ -34,6 +34,7 @@ hp_officer_tasks_monthly_effect = {
 				var:hp_head_task ?= flag:decorum
 				var:hp_head_task ?= flag:wellness
 				var:hp_head_task ?= flag:beauties
+				var:hp_head_task ?= flag:children
 			}
 		}
 		hp_duty_forget_effect = { OFFICE = head }
@@ -42,7 +43,6 @@ hp_officer_tasks_monthly_effect = {
 		limit = {
 			OR = {
 				var:hp_keeper_task ?= flag:ear
-				var:hp_keeper_task ?= flag:beauties
 				var:hp_keeper_task ?= flag:flatter
 				var:hp_keeper_task ?= flag:endow
 			}
@@ -50,21 +50,19 @@ hp_officer_tasks_monthly_effect = {
 		hp_duty_forget_effect = { OFFICE = keeper }
 	}
 	hp_duties_refresh_effect = yes
-	hp_beauty_search_effect = yes
+	hp_harem_education_monthly_effect = yes
 	hp_patron_monthly_effect = yes
-	# Oversee Education, gone since 2026-12-23
+	# The Head's Select Palace Beauties, the Keeper's since 2026-12-29
 	if = {
 		limit = {
 			OR = {
-				has_variable = hp_harem_education
-				has_variable = hp_harem_education_task
+				has_variable = hp_beauty_search
+				has_variable = hp_beauty_search_months
 			}
 		}
-		remove_variable = hp_harem_education
-		remove_variable = hp_harem_education_task
-		remove_variable = hp_harem_education_head
-		remove_variable = hp_harem_education_pending
-		remove_variable = hp_harem_education_lock_months
+		remove_variable = hp_beauty_search
+		remove_variable = hp_beauty_search_months
+		remove_variable = hp_beauty_search_kind
 	}
 }
 
@@ -99,7 +97,11 @@ hp_duties_measure_effect = {
 		name = hp_keeper_task_authority
 		value = hp_keeper_task_authority_value
 	}
-	# What Oversee Children costs by: the game asks for it often
+	# What the education and Oversee Children cost by: the game asks for it often
+	set_variable = {
+		name = hp_harem_education_n
+		value = hp_harem_education_pupil_count
+	}
 	set_variable = {
 		name = hp_task_children_n
 		value = hp_task_children_count
@@ -108,8 +110,8 @@ hp_duties_measure_effect = {
 
 # Scope: a ruler (not root). The modifiers of the tasks under way: Run the Palace Workshops' prosperity and Guard the Household, by
 # strength, and the second effects: given at the level of Splendor each asks for, and
-# taken back without it. The others are looked up where they matter: Keep the Peace (hp_plot_start_chance_value), Oversee
-# Children (hp_children_rank_5_effect, the Warden's aptitude) and Whisper Network (below)
+# taken back without it. The others are looked up where they matter: Keep the Peace (hp_plot_start_chance_value), Select
+# Palace Beauties (hp_beauty_qualities_effect) and Whisper Network (below)
 hp_duties_refresh_effect = {
 	hp_duty_strength_modifier_effect = { OFFICE = head DUTY = workshops MODIFIER = prosperity }
 	hp_duty_strength_modifier_effect = { OFFICE = keeper DUTY = guard MODIFIER = guard }
@@ -191,6 +193,21 @@ hp_workshops_capital_effect = {
 	}
 }
 
+# "Your Harem Keeper, Court Physician, ..." lists someone's offices by the day they were given, the newest first, and those of one day as they
+# were given. The hidden ones have to be known to stand before the real one or after it (RELATION_COURT_POSITION): they are given on the same day
+# as a rule, and stand after it, but for the Keeper's third, which comes a day later as a rule.
+#	hp_head_office_day, hp_keeper_office_day: the day the office itself was given; unknown for those given before 2026-12-29
+#	hp_head_duties_first, hp_keeper_duties_first: the second office came on a later day, and stands before it
+#	hp_support_last: the Keeper's third came on the same day, and stands after it
+# Scope: a ruler, as OFFICE = head or keeper is given
+hp_office_day_effect = {
+	set_variable = {
+		name = hp_$OFFICE$_office_day
+		value = current_date
+	}
+	remove_variable = hp_$OFFICE$_duties_first
+}
+
 # Scope: a ruler (not root). Whoever is Head of the Harem or Harem Keeper (OFFICE = head or keeper) has the second office
 # that holds their other tasks, and nobody else does
 hp_duties_sync_effect = {
@@ -212,6 +229,11 @@ hp_duties_sync_effect = {
 			NOT = { employs_court_position = hp_harem_$OFFICE$_duties_court_position }
 		}
 		court_position:hp_harem_$OFFICE$_court_position = { save_temporary_scope_as = hp_duties_new }
+		if = {
+			limit = { hp_$OFFICE$_office_days >= 1 }
+			set_variable = hp_$OFFICE$_duties_first
+		}
+		else = { remove_variable = hp_$OFFICE$_duties_first }
 		appoint_court_position = {
 			recipient = scope:hp_duties_new
 			court_position = hp_harem_$OFFICE$_duties_court_position
@@ -697,9 +719,9 @@ hp_graces_rivals_effect = {
 	}
 }
 
-# Scope: a player ruler. A year of Oversee Children: the Head looks for a guardian at court for an orphan of the household,
+# Scope: a player ruler. A year of Oversee Children: the Warden looks for a guardian at court for an orphan of the household,
 # the fittest there is
-hp_head_duty_children_work_effect = {
+hp_warden_oversee_work_effect = {
 	random = {
 		chance = hp_task_children_orphan_chance
 		save_scope_as = hp_orphan_liege
@@ -745,7 +767,7 @@ hp_children_even_care_effect = {
 		limit = {
 			scope:hp_care_liege = {
 				is_ai = no
-				hp_duty_going_trigger = { OFFICE = head DUTY = children APTITUDE = 0 }
+				hp_children_overseen_trigger = yes
 			}
 			OR = {
 				var:hp_care_level = hp_care_level_overpampered
@@ -767,7 +789,7 @@ hp_children_even_care_effect = {
 					name = hp_care_level
 					add = 1
 				}
-				hp_task_wins_over_effect = { OFFICER = scope:hp_care_liege.var:hp_task_head WHY = care }
+				hp_task_wins_over_effect = { OFFICER = scope:hp_care_liege.court_position:hp_warden_court_position WHY = care }
 				hp_children_mother_effect = { SWAY = wins_over WHY = child_care }
 			}
 			# Those no one claims for keep a bar of their own, which would undo it
@@ -782,15 +804,15 @@ hp_children_even_care_effect = {
 	}
 }
 
-# Scope: a child whose care the Head has seen to, scope:hp_care_liege. Their mother (or father) in the harem likes the Head better for it, or
+# Scope: a child whose care the Warden has seen to, scope:hp_care_liege. Their mother (or father) in the harem likes the Warden better for it, or
 # worse ($SWAY$ = wins_over or turns_away)
 hp_children_mother_effect = {
 	random_parent = {
 		limit = {
 			hp_duty_consort_trigger = { LIEGE = scope:hp_care_liege }
-			NOT = { scope:hp_care_liege.var:hp_task_head ?= this }
+			NOT = { scope:hp_care_liege.court_position:hp_warden_court_position ?= this }
 		}
-		hp_task_$SWAY$_effect = { OFFICER = scope:hp_care_liege.var:hp_task_head WHY = $WHY$ }
+		hp_task_$SWAY$_effect = { OFFICER = scope:hp_care_liege.court_position:hp_warden_court_position WHY = $WHY$ }
 	}
 }
 

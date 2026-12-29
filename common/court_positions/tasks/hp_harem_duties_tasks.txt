@@ -1,9 +1,9 @@
 ﻿## Harem Politics: the other tasks of the Head of the Harem and the Harem Keeper (spec section 22k) ##
-# An office works at one task at a time, and these offices' own are Select Palace Beauties and the household's spending. So each holds a
+# An office works at one task at a time, and these offices' own are the spending on the children's education and on the household. So each holds a
 # second office for these (hp_harem_duties_court_positions.txt), and has one of them under way beside those.
 # They are the office's own tasks too, but only so that the game's tooltip on it lists them all: nothing starts them there. The
-# window's Palace Beauties and spending panels leave them out by their place in that list, which goes by file and then by order:
-# the Head's four duties come before the kinds of beauties, the Keeper's after the five levels of spending
+# window's two spending panels leave them out by their place in that list, which goes by file and then by order:
+# the Head's four duties come before the five levels of education, the Keeper's after the five of household spending
 # The game remembers an office's last task, and goes on with it when the office changes hands. So a task is noted on the ruler when it
 # starts, and each month it makes sure of that note (hp_duty_keep_effect)
 # All can be chosen from the start. Each does two things:
@@ -13,9 +13,10 @@
 #		scaling_employer_modifiers know nothing of Splendor
 #	The second waits for a level of Harem Splendor (hp_duty_second_trigger, hp_duties_refresh_effect).
 #		Run the Palace Workshops has one more, two levels sooner, and its mark goes with the last
+#		Select Palace Beauties has one at each level from 2 to 5, and its mark goes with the last
 # The Harem window lists them in the order they are written, and marks those whose second effect still waits by that order
-# (gui/harem_window.gui): 5, 4, 3, 2 for the Head, and 5, 4, 2 for the Keeper,
-# whose fourth, Maintain Decorum, has no effects yet and so no mark.
+# (gui/harem_window.gui): 5, none, 3, 2 for the Head, and 5, 4, 2, 5 for the Keeper. Charity and Endowments and Maintain Decorum have no
+# effects yet, and so no mark.
 
 # What they do is told in their descriptions (X_desc), under "When started", and not by on_start, which the game would head
 # with the officer's name. The Harem window's own tooltip shows them (hp_harem_duty_tooltip): keep the numbers in step
@@ -58,44 +59,30 @@ hp_harem_head_duty_workshops = {
 	}
 }
 
-# Care, guardians for orphans, and their education (hp_children_even_care_effect, hp_child_edu_chance_value, hp_children_rank_5_effect)
-hp_harem_head_duty_children = {
+# A place kept for it, where Oversee Children was (the Warden has that now, hp_warden_tasks.txt): it does nothing yet, and can't be chosen,
+# as Maintain Decorum below
+hp_harem_head_duty_charity = {
 	court_position_types = { hp_harem_head_duties_court_position hp_harem_head_court_position }
 
-	cost = {
-		round = no
-		gold = {
-			value = 0
-			add = {
-				value = scope:liege.hp_task_children_cost
-				desc = hp_task_children_cost_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = hp_duty_not_ready_tt
+			always = no
 		}
-	}
-
-	employee_modifier = {
-		diplomacy = 3
-		stress_gain_mult = 0.25
-		fertility = -0.1
 	}
 
 	on_start = {
 		hidden_effect = {
-			hp_duty_start_effect = { OFFICE = head DUTY = children }
+			hp_duty_start_effect = { OFFICE = head DUTY = charity }
 		}
 	}
 	on_end = {
 		hidden_effect = {
-			hp_duty_end_effect = { OFFICE = head DUTY = children }
+			hp_duty_end_effect = { OFFICE = head DUTY = charity }
 		}
 	}
-	on_yearly = {
-		scope:liege = { hp_head_duty_children_work_effect = yes }
-	}
-
 	on_monthly = {
-		hidden_effect = { hp_duty_keep_effect = { OFFICE = head DUTY = children } }
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = head DUTY = charity } }
 	}
 
 	ai_will_do = {
@@ -227,6 +214,42 @@ hp_harem_keeper_duty_guard = {
 	on_monthly = {
 		hidden_effect = { hp_duty_keep_effect = { OFFICE = keeper DUTY = guard } }
 		scope:liege = { hp_keeper_duty_guard_work_effect = yes }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
+# Whoever the Keeper finds: how often and of what kind goes by Splendor (hp_task_beauties_chance, hp_beauty_qualities_effect)
+hp_harem_keeper_duty_beauties = {
+	court_position_types = { hp_harem_keeper_duties_court_position hp_harem_keeper_court_position }
+
+	cost = {
+		round = no
+		prestige = {
+			value = 0
+			add = {
+				value = scope:liege.hp_task_beauties_cost
+				desc = hp_task_beauties_cost_desc
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	on_start = {
+		hidden_effect = {
+			hp_duty_start_effect = { OFFICE = keeper DUTY = beauties }
+		}
+	}
+	on_end = {
+		hidden_effect = {
+			hp_duty_end_effect = { OFFICE = keeper DUTY = beauties }
+		}
+	}
+	on_monthly = {
+		hidden_effect = { hp_duty_keep_effect = { OFFICE = keeper DUTY = beauties } }
+		scope:liege = { hp_keeper_duty_beauties_work_effect = yes }
 	}
 
 	ai_will_do = {

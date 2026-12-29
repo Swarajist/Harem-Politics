@@ -1202,25 +1202,6 @@ calyver_harem_authority_settle_effect = {
 # filled, and nobody else does. Supporting a side ends with it
 calyver_harem_authority_support_office_effect = {
 	save_temporary_scope_as = hp_auth_backer
-	# Once, in saves from before 2026-12-29: it may be older than the Keeper's own office, and then a stray ", and" stood in "Your Harem Keeper".
-	# Taken away here, it is given anew below. Not while a support goes on, which would end with it
-	if = {
-		limit = {
-			NOR = {
-				has_variable = hp_support_office_renewed
-				has_variable = hp_auth_support
-			}
-		}
-		set_variable = hp_support_office_renewed
-		if = {
-			limit = { exists = court_position:hp_harem_support_court_position }
-			court_position:hp_harem_support_court_position = { save_temporary_scope_as = hp_auth_support_older }
-			revoke_court_position = {
-				recipient = scope:hp_auth_support_older
-				court_position = hp_harem_support_court_position
-			}
-		}
-	}
 	random_court_position_holder = {
 		type = hp_harem_support_court_position
 		limit = {
@@ -1244,6 +1225,15 @@ calyver_harem_authority_support_office_effect = {
 			NOT = { employs_court_position = hp_harem_support_court_position }
 		}
 		court_position:hp_harem_keeper_court_position = { save_temporary_scope_as = hp_auth_support_new }
+		# Listed after the Keeper's own office if it is given on the same day (hp_office_day_effect)
+		if = {
+			limit = {
+				has_variable = hp_keeper_office_day
+				hp_keeper_office_days < 1
+			}
+			set_variable = hp_support_last
+		}
+		else = { remove_variable = hp_support_last }
 		appoint_court_position = {
 			recipient = scope:hp_auth_support_new
 			court_position = hp_harem_support_court_position
