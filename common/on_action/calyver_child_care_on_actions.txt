@@ -59,7 +59,7 @@ calyver_child_care_birthday = {
 			}
 			calyver_child_care_year_effect = yes
 		}
-		# A player's household: the year's studies, once vanilla has made its own roll (hp_study_on_actions.txt)
+		# At a player's court: the year's studies, once vanilla has made its own roll (hp_study_on_actions.txt)
 		if = {
 			limit = {
 				age >= childhood_education_start_age

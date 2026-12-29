@@ -77,8 +77,7 @@ royal_architect_public_works = {
 	}
 }
 
-# 00_court_tutor_tasks.txt, 1.21.2. The only change: closed to a player with a harem, whose Court Tutor would otherwise give points in a skill to
-# the children of the household as well (hp_study_effects.txt)
+# 00_court_tutor_tasks.txt, 1.21.2. The only change: a player with a harem doesn't have it. Their children are the Warden's (hp_warden_tasks.txt)
 court_tutor_teach_kids = {
 	court_position_types = { court_tutor_court_position }
 
@@ -94,14 +93,9 @@ court_tutor_teach_kids = {
 		}
 	}
 
-	# Harem Politics: the household of a player's harem teaches its own children
-	is_valid_showing_failures_only = {
-		scope:liege = {
-			custom_tooltip = {
-				text = hp_tutor_household_teaches_tt
-				NOT = { hp_favor_full_system_trigger = yes }
-			}
-		}
+	# Harem Politics: root = the ruler
+	is_shown = {
+		NOT = { hp_favor_full_system_trigger = yes }
 	}
 
 	employee_modifier = {

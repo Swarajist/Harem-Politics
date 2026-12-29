@@ -1,20 +1,33 @@
 ﻿## Harem Politics: the studies of a player's household (hp_study_effects.txt) ##
 
-# Root = a child; saves scope:hp_care_liege. They live in a player's household and study with it: a harem child, a child its grown kin claim for, or
-# one the household keeps. AI harems leave their children's education to vanilla.
-hp_study_pupil_trigger = {
+# Root = a child at the court of a player with a harem (from 6 to 15)
+hp_study_at_court_trigger = {
 	is_alive = yes
 	is_adult = no
 	age >= childhood_education_start_age
-	exists = court_owner
-	court_owner = {
-		hp_favor_full_system_trigger = yes
-		save_temporary_scope_as = hp_care_liege
-	}
+	court_owner ?= { hp_favor_full_system_trigger = yes }
+}
+
+# Root = as above. One of the household: a harem child, a child its grown kin claim for, or one the household keeps. AI harems leave their children's
+# education to vanilla.
+hp_study_household_trigger = {
+	court_owner ?= { save_temporary_scope_as = hp_study_liege }
 	OR = {
-		var:hp_fav_hkid ?= scope:hp_care_liege
-		hp_is_harem_child_trigger = { LIEGE = scope:hp_care_liege }
-		hp_care_kept_child_trigger = yes
+		var:hp_fav_hkid ?= scope:hp_study_liege
+		hp_is_harem_child_trigger = { LIEGE = scope:hp_study_liege }
+		hp_household_member_trigger = { LIEGE = scope:hp_study_liege }
+	}
+}
+
+# Root = as above. They study by our rules: the household's children, and anyone else at court without a guardian, whom vanilla would have the Court
+# Tutor teach. Other children at court with a guardian are vanilla's.
+hp_study_pupil_trigger = {
+	hp_study_at_court_trigger = yes
+	OR = {
+		hp_study_household_trigger = yes
+		NOT = {
+			any_relation = { type = guardian }
+		}
 	}
 }
 
@@ -65,17 +78,6 @@ hp_study_subject_clashes_trigger = {
 			has_focus = education_learning
 			has_learning_education_disaffinity_childhood_trait_trigger = yes
 		}
-	}
-}
-
-# Root = a child, scope:hp_care_liege. A gifted child, taught by an excellent teacher to the last (var:hp_study_master)
-hp_study_prodigy_trigger = {
-	has_variable = hp_study_master
-	OR = {
-		has_trait = intellect_good_1
-		has_trait = intellect_good_2
-		has_trait = intellect_good_3
-		has_trait = shrewd
 	}
 }
 

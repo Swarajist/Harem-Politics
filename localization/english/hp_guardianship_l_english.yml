@@ -2,6 +2,9 @@
  ### Harem Politics: guardianship and education focus of harem children ###
  hp_harem_handles_education_tt: "The harem handles the education of the child."
  hp_harem_child_cannot_hold_land: "Is not a child being raised in the [harem|E]: the harem raises them before they are given land"
- hp_tutor_household_teaches_tt: "You keep no [harem|E], which would teach its children itself"
  hp_child_rank_5_title: "Brilliant at Sixteen"
  hp_child_rank_5_desc: "[hp_brilliant.GetShortUIName] has done better than any teacher could ask"
+ hp_court_tutor_effects_vanilla: "$BULLET$Acts as [guardian|E] for [children|E] without one\n$BULLET$Unlocks the #V $make_child_learn_language_interaction$#! [interaction|E]"
+ hp_court_tutor_effects_harem: "$BULLET$Teaches the adults of your court. Its [children|E] are in the care of the $hp_warden_court_position$"
+ hp_court_tutor_duty_vanilla: "is in charge of the [education|E] of all children at court, and their skill will influence how much they influence the students. Children can still have individual [guardians|E]."
+ hp_court_tutor_duty_harem: "is there for the ruler and for everyone at court who has come of age. The children are taught by others."

@@ -1,12 +1,11 @@
 ﻿## Harem Politics: the Warden of the Children (spec section 22k) ##
-# From Splendor level 4. Teaches the children the household keeps, or oversees their care (hp_warden_tasks.txt), and
-# is the teacher of those without a guardian (hp_study_find_teacher_effect). Harder to do well than a Court
-# Tutor's office: it starts from nothing and asks for two skills. Once filled, the post stays if Splendor falls.
+# Everything vanilla's Court Tutor does for children is the Warden's at the court of a player with a harem, and only theirs: the teacher of those
+# without a guardian (hp_study_find_teacher_effect), Have Child Study Language (make_child_learn_language_interaction), and lessons
+# (hp_warden_tasks.txt). The Court Tutor keeps the adults. To be reworked by the user.
 
 hp_warden_court_position = {
 	sort_order = 291
 	max_available_positions = 1
-	minimum_rank = duchy
 	skill = diplomacy
 
 	court_position_asset = {
@@ -96,18 +95,11 @@ hp_warden_court_position = {
 
 	# Is this an available position for this court? (root is court owner)
 	is_shown = {
-		is_ai = no
-		is_adult = yes
-		has_settled_harem_trigger = yes
-		NOT = { has_game_rule = consort_favor_off }
-		OR = {
-			employs_court_position = hp_warden_court_position
-			hp_splendor_level >= 4
-		}
+		hp_favor_full_system_trigger = yes
 	}
 
 	valid_position = {
-		highest_held_title_tier >= tier_duchy
+		hp_favor_full_system_trigger = yes
 	}
 
 	is_shown_character = {

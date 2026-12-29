@@ -623,24 +623,21 @@ hp_beauty_noble_house_effect = {
 	}
 }
 
-# Root = a child of a player's household who has just come of age, three days on, with their new education trait. Of those with rank 4 half reach
-# rank 5: the gifted who had an excellent teacher (hp_study_prodigy_trigger), and under the Warden's Oversee Children at Splendor 4 any of them
+# Root = a child of a player's household who has just come of age, three days on, with their new education trait. Rank 5 needs Lavish spending on
+# education, under way now and behind enough of their good years (hp_study_lavish_years): without it a perfect score still means rank 4
 hp_children_rank_5_effect = {
 	if = {
 		limit = {
 			has_education_rank_4_trigger = yes
-			has_variable = hp_study
-			court_owner ?= { is_ai = no }
-			OR = {
-				hp_study_prodigy_trigger = yes
-				court_owner = {
-					hp_children_overseen_trigger = yes
-					hp_duties_splendor_level >= 4
-				}
+			has_variable = hp_study_lavish
+			var:hp_study_lavish >= hp_study_lavish_years
+			court_owner ?= {
+				is_ai = no
+				hp_harem_education_level >= 4
 			}
 		}
 		random = {
-			chance = hp_task_children_rank_5_chance
+			chance = hp_study_rank_5_chance
 			save_scope_as = hp_brilliant
 			court_owner = {
 				send_interface_message = {

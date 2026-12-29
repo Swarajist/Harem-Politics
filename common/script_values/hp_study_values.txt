@@ -7,6 +7,13 @@ hp_study_base = 46 # the chance in percent of a good year, before everything bel
 hp_study_least = 5
 hp_study_most = 95
 hp_study_good_year = 2
+# Others at court without a guardian: about vanilla's chance, a teacher counts for half, and the household's spending and care aren't theirs
+hp_study_outsider_base = 56
+
+# Rank 5: Lavish spending on education, as vanilla asks for a university. It has to be under way when they come of age, and to have seen this many of
+# their years go well (var:hp_study_lavish), so that it can't be turned on at the last moment. Then the chance in percent, vanilla's own
+hp_study_lavish_years = 5
+hp_study_rank_5_chance = 50
 
 # Who teaches: worth nothing at 13 in the skill taught and 7 Learning, about what a consort has
 hp_study_teacher_skill_even = 13
@@ -14,7 +21,6 @@ hp_study_teacher_learning_even = 7
 hp_study_teacher_most = 20
 hp_study_teacher_least = -20
 hp_study_no_teacher = -20
-hp_study_teacher_excellent = 12 # a gifted child of rank 4 needs one to reach rank 5
 
 # Root = a child of the household with a focus; scope:hp_study_teacher if they have one, scope:hp_study_teacher_skill = the teacher's skill in the
 # focus. What the teacher is worth, in points of the chance
@@ -104,7 +110,7 @@ hp_study_subject_value = {
 	}
 }
 
-# Root = a child. Their own wits
+# Root = a child. Their own intellect trait, as vanilla has it count
 hp_study_wits_value = {
 	value = 0
 	if = {
@@ -155,18 +161,11 @@ hp_study_spending_value = {
 	max = 20
 }
 
-# Root = as above. How they have been kept (var:hp_care_level), their tutors, and a rival mother's plot against them
+# Root = as above. How they have been kept (var:hp_care_level), their tutors, and a rival mother's plot against them. Hard years make for better
+# scholars of martial and intrigue, and the harshest teach every child something
 hp_study_care_value = {
 	value = 0
 	if = {
-		limit = {
-			has_variable = hp_care_level
-			var:hp_care_level = hp_care_level_pampered
-		}
-		add = 5
-	}
-	# Spoiled: no harm to those who learn diplomacy or stewardship
-	else_if = {
 		limit = {
 			has_variable = hp_care_level
 			var:hp_care_level = hp_care_level_overpampered
@@ -175,26 +174,32 @@ hp_study_care_value = {
 				has_focus = education_stewardship
 			}
 		}
-		add = -5
+		add = -10
 	}
-	# Hard years teach some martial and intrigue
+	else_if = {
+		limit = {
+			has_variable = hp_care_level
+			var:hp_care_level = hp_care_level_pampered
+		}
+		add = 10
+	}
 	else_if = {
 		limit = {
 			has_variable = hp_care_level
 			var:hp_care_level = hp_care_level_hardship
-			NOR = {
+			OR = {
 				has_focus = education_martial
 				has_focus = education_intrigue
 			}
 		}
-		add = -5
+		add = 10
 	}
 	else_if = {
 		limit = {
 			has_variable = hp_care_level
 			var:hp_care_level = hp_care_level_harsh
 		}
-		add = -10
+		add = 5
 		if = {
 			limit = {
 				OR = {
@@ -202,16 +207,16 @@ hp_study_care_value = {
 					has_focus = education_intrigue
 				}
 			}
-			add = 5
+			add = 15
 		}
 	}
 	if = {
 		limit = { has_character_modifier = hp_child_cond_tutored_modifier }
-		add = 5
+		add = 10
 	}
 	if = {
 		limit = { has_character_modifier = hp_child_cond_tutors_dismissed_modifier }
-		add = -5
+		add = -10
 	}
 	if = {
 		limit = { has_variable = hp_edu_plot_penalty }
@@ -250,7 +255,12 @@ hp_study_chance_value = {
 	min = hp_study_least
 	max = hp_study_most
 }
-
-# At 16 vanilla gives any child at a court with a Court Tutor 2 to 4 points more. The Tutor has no part in the household's lessons, so about as
-# much is taken off beforehand
-hp_study_court_tutor_points = 2
+hp_study_outsider_chance_value = {
+	value = hp_study_teacher_value
+	multiply = 0.5
+	add = hp_study_outsider_base
+	add = hp_study_subject_value
+	add = hp_study_wits_value
+	min = hp_study_least
+	max = hp_study_most
+}

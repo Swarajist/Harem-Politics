@@ -2649,3 +2649,512 @@ offer_guardianship_interaction = {
 		}
 	}
 }
+
+# 00_education_interactions.txt, 1.21.2
+make_child_learn_language_interaction = {
+	category = interaction_category_friendly
+	icon = icon_scheme_learn_language
+
+	send_name = study_language
+
+	desc = make_child_learn_language_interaction_desc
+
+	redirect = {
+		scope:puppet_or_actor = {
+			if = {
+				limit = {
+					scope:recipient = {
+						can_start_scheme = { type = learn_language target_character = prev }
+					}
+				}
+				save_scope_as = secondary_actor
+			}
+			else_if = {
+				limit = {
+					any_courtier = {
+						scope:recipient = {
+							can_start_scheme = { type = learn_language target_character = prev }
+						}
+					}
+				}
+				random_courtier = {
+					limit = {
+						scope:recipient = {
+							can_start_scheme = { type = learn_language target_character = prev }
+						}
+					}
+					save_scope_as = secondary_actor
+				}
+			}
+			else_if = {
+				limit = {
+					any_vassal = {
+						scope:recipient = {
+							can_start_scheme = { type = learn_language target_character = prev }
+						}
+					}
+				}
+				random_vassal = {
+					limit = {
+						scope:recipient = {
+							can_start_scheme = { type = learn_language target_character = prev }
+						}
+					}
+					save_scope_as = secondary_actor
+				}
+			}
+		}
+		scope:recipient = {
+			save_scope_as = secondary_recipient
+
+			if = {
+				limit = {
+					exists = employer
+					employer != scope:recipient
+				}
+
+				employer = {
+					save_scope_as = recipient
+				}
+			}
+		}
+	}
+
+	populate_actor_list = {
+		scope:puppet_or_actor = {
+			if = {
+				limit = {
+					is_physically_able_adult = yes
+					exists = scope:secondary_recipient
+					scope:secondary_recipient = {
+						can_start_scheme = { type = learn_language target_character = prev }
+					}
+				}
+				add_to_list = characters
+			}
+			every_courtier = {
+				limit = {
+					is_physically_able_adult = yes
+					exists = scope:secondary_recipient
+					scope:secondary_recipient = {
+						can_start_scheme = { type = learn_language target_character = prev }
+					}
+				}
+				add_to_list = characters
+			}
+			every_vassal = {
+				limit = {
+					is_physically_able_adult = yes
+					exists = scope:secondary_recipient
+					scope:secondary_recipient = {
+						can_start_scheme = { type = learn_language target_character = prev }
+					}
+				}
+				add_to_list = characters
+			}
+			if = {
+				limit = {
+					NOT = {
+						exists = scope:secondary_recipient
+					}
+				}
+				every_courtier = {
+					limit = {
+						is_physically_able_adult = yes
+					}
+					add_to_list = characters
+				}
+				every_vassal = {
+					limit = {
+						is_physically_able_adult = yes
+					}
+					add_to_list = characters
+				}
+			}
+		}
+	}
+
+	populate_recipient_list = {
+		scope:recipient = {
+			every_courtier = {
+				limit = {
+					is_adult = no
+					is_physically_able = yes
+					age >= 6
+					is_close_or_extended_family_of = scope:puppet_or_actor
+					is_ai = yes
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	greeting = positive
+	notification_text = {
+		desc = MAKE_LEARN_LANGUAGE_REQUEST
+	}
+
+	prompt = {
+		desc = SELECT_TARGET_LANGUAGE_SCHEME
+	}
+
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			OR = {
+				employs_court_position = court_tutor_court_position
+				employs_court_position = court_guru_court_position
+			}
+			primary_title.tier >= tier_county
+			has_ep1_court_positions_dlc_trigger = yes
+		}
+	}
+
+	is_shown = {
+		has_ep1_court_positions_dlc_trigger = yes
+		scope:recipient = {
+			is_in_the_same_court_as = scope:puppet_or_actor
+		}
+		trigger_if = {
+			limit = {
+				exists = scope:secondary_recipient
+			}
+			scope:secondary_recipient = {
+				is_adult = no
+				is_ai = yes
+			}
+		}
+	}
+
+	is_valid = {
+		scope:puppet_or_actor = {
+			# Harem Politics: with a harem it is the Warden of the Children's, and not the Court Tutor's
+			trigger_if = {
+				limit = { hp_favor_full_system_trigger = yes }
+				employs_court_position = hp_warden_court_position
+			}
+			trigger_else = {
+				OR = {
+					employs_court_position = court_tutor_court_position
+					employs_court_position = court_guru_court_position
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_imprisoned = no
+			is_incapable = no
+		}
+		trigger_if = {
+			limit = {
+				exists = scope:secondary_actor
+			}
+			scope:secondary_actor = {
+				is_imprisoned = no
+				is_incapable = no
+			}
+		}
+		trigger_if = {
+			limit = {
+				exists = scope:secondary_recipient
+			}
+			scope:secondary_recipient = {
+				is_adult = no
+				is_physically_able = yes
+				age >= 6
+				is_close_or_extended_family_of = scope:puppet_or_actor
+				custom_description = {
+					text = already_scheming_language
+					NOT = {
+						any_scheme = {
+							type = learn_language
+						}
+					}
+				}
+			}
+			custom_description = {
+				text = no_target_language
+				scope:puppet_or_actor = {
+					OR = {
+						scope:secondary_recipient = {
+							can_start_scheme = { type = learn_language target_character = prev }
+						}
+						any_courtier = {
+							scope:secondary_recipient = {
+								can_start_scheme = { type = learn_language target_character = prev }
+							}
+						}
+						any_vassal = {
+							scope:secondary_recipient = {
+								can_start_scheme = { type = learn_language target_character = prev }
+							}
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				exists = scope:secondary_actor
+				exists = scope:secondary_recipient
+			}
+			scope:secondary_actor = {
+				scope:secondary_recipient = {
+					can_start_scheme = { type = learn_language target_character = prev }
+				}
+			}
+		}
+	}
+
+	can_be_picked = {
+		is_at_home = yes
+	}
+
+	on_accept = {
+		scope:puppet_or_actor = {
+			send_interface_message = {
+				type = event_childhood_neutral
+				title = make_child_learn_language_interaction_notification
+				left_icon = scope:secondary_recipient
+				right_icon = scope:secondary_actor
+				scope:secondary_recipient = {
+					custom_tooltip = secondary_actors_language
+					begin_scheme_basic_effect = {
+						SCHEME_TYPE = learn_language
+						TARGET_TYPE = target_character
+						TARGET_SCOPE = scope:secondary_actor
+					}
+					if = {
+						limit = {
+							scope:puppet_or_actor = {
+								OR = {
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_tutor_court_position
+										court_position:court_tutor_court_position = {
+											aptitude:court_tutor_court_position = 0
+										}
+									}
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_guru_court_position
+										court_position:court_guru_court_position = {
+											aptitude:court_guru_court_position = 0
+										}
+									}
+									# Harem Politics
+									AND = {
+										hp_favor_full_system_trigger = yes
+										exists = court_position:hp_warden_court_position
+										court_position:hp_warden_court_position = {
+											aptitude:hp_warden_court_position = 0
+										}
+									}
+								}
+							}
+						}
+						custom_tooltip = court_tutor_child_language_rank_1
+						hidden_effect = {
+							random_scheme = {
+								type = learn_language
+								add_scheme_modifier = {
+									type = court_tutor_child_language_rank_1_modifier
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							scope:puppet_or_actor = {
+								OR = {
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_tutor_court_position
+										court_position:court_tutor_court_position = {
+											aptitude:court_tutor_court_position = 1
+										}
+									}
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_guru_court_position
+										court_position:court_guru_court_position = {
+											aptitude:court_guru_court_position = 1
+										}
+									}
+									# Harem Politics
+									AND = {
+										hp_favor_full_system_trigger = yes
+										exists = court_position:hp_warden_court_position
+										court_position:hp_warden_court_position = {
+											aptitude:hp_warden_court_position = 1
+										}
+									}
+								}
+							}
+						}
+						custom_tooltip = court_tutor_child_language_rank_2
+						hidden_effect = {
+							random_scheme = {
+								type = learn_language
+								add_scheme_modifier = {
+									type = court_tutor_child_language_rank_2_modifier
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							scope:puppet_or_actor = {
+								OR = {
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_tutor_court_position
+										court_position:court_tutor_court_position = {
+											aptitude:court_tutor_court_position = 2
+										}
+									}
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_guru_court_position
+										court_position:court_guru_court_position = {
+											aptitude:court_guru_court_position = 2
+										}
+									}
+									# Harem Politics
+									AND = {
+										hp_favor_full_system_trigger = yes
+										exists = court_position:hp_warden_court_position
+										court_position:hp_warden_court_position = {
+											aptitude:hp_warden_court_position = 2
+										}
+									}
+								}
+							}
+						}
+						custom_tooltip = court_tutor_child_language_rank_3
+						hidden_effect = {
+							random_scheme = {
+								type = learn_language
+								add_scheme_modifier = {
+									type = court_tutor_child_language_rank_3_modifier
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							scope:puppet_or_actor = {
+								OR = {
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_tutor_court_position
+										court_position:court_tutor_court_position = {
+											aptitude:court_tutor_court_position = 3
+										}
+									}
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_guru_court_position
+										court_position:court_guru_court_position = {
+											aptitude:court_guru_court_position = 3
+										}
+									}
+									# Harem Politics
+									AND = {
+										hp_favor_full_system_trigger = yes
+										exists = court_position:hp_warden_court_position
+										court_position:hp_warden_court_position = {
+											aptitude:hp_warden_court_position = 3
+										}
+									}
+								}
+							}
+						}
+						custom_tooltip = court_tutor_child_language_rank_4
+						hidden_effect = {
+							random_scheme = {
+								type = learn_language
+								add_scheme_modifier = {
+									type = court_tutor_child_language_rank_4_modifier
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							scope:puppet_or_actor = {
+								OR = {
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_tutor_court_position
+										court_position:court_tutor_court_position = {
+											aptitude:court_tutor_court_position = 4
+										}
+									}
+									AND = {
+										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
+										exists = court_position:court_guru_court_position
+										court_position:court_guru_court_position = {
+											aptitude:court_guru_court_position = 4
+										}
+									}
+									# Harem Politics
+									AND = {
+										hp_favor_full_system_trigger = yes
+										exists = court_position:hp_warden_court_position
+										court_position:hp_warden_court_position = {
+											aptitude:hp_warden_court_position = 4
+										}
+									}
+								}
+							}
+						}
+						custom_tooltip = court_tutor_child_language_rank_5
+						hidden_effect = {
+							random_scheme = {
+								type = learn_language
+								add_scheme_modifier = {
+									type = court_tutor_child_language_rank_5_modifier
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_accept = {
+		base = 100
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 240
+		duchy = 72
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}
+
+	ai_targets = {
+		ai_recipients = children
+		max = 5
+	}
+
+	ai_will_do = {
+		base = 0
+
+		modifier = { # The AI wants to prepare their children for ruling their vassals
+			add = 100
+			any_vassal = {
+				primary_title.tier >= tier_county
+				knows_language_of_culture = scope:secondary_actor.culture
+			}
+		}
+	}
+}

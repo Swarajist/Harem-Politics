@@ -1,0 +1,7 @@
+﻿l_english:
+ # VANILLA OVERRIDE (court_positions_l_english.yml, 1.21.2): what the Court Tutor does. A player with a harem reads that the children are the
+ # Warden's, anyone else vanilla's own words (hp_court_tutor_customizable_localization.txt)
+ # To undo: delete this file
+ court_tutor_employer_custom_effect_description: "[GetPlayer.Custom('hp_court_tutor_effects')]"
+ court_tutor_court_position_desc: "The $court_tutor_court_position$ [GetPlayer.Custom('hp_court_tutor_duty')]"
+ court_tutor_celestial_desc: "The $court_tutor_celestial$ [GetPlayer.Custom('hp_court_tutor_duty')]"

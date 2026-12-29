@@ -82,18 +82,9 @@ hp_network_secret_trigger = {
 	}
 }
 
-# Scope: a ruler. The Court Tutor is at Teach the Children: the Warden can't teach them as well
-hp_court_tutor_teaches_trigger = {
-	any_court_position_holder = {
-		type = court_tutor_court_position
-		has_variable = court_tutor_teach_kids
-	}
-}
-
 # Scope: a ruler. The Warden of the Children teaches the household's children (hp_warden_teach_children)
 hp_warden_teaches_trigger = {
 	court_position:hp_warden_court_position ?= { has_variable = hp_warden_teaching }
-	hp_court_tutor_teaches_trigger = no
 }
 
 # Root = a character. A consort or child of LIEGE's, living at their court: whom the Keeper's Maintain Decorum covers

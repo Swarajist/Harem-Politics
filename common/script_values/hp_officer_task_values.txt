@@ -207,7 +207,7 @@ hp_task_children_orphan_chance = {
 	multiply = hp_warden_strength
 }
 # What it adds to the success chance of their education rolls, in points; the chance in percent of +1 in their focus skill each
-# birthday from six; and at Splendor 4, or under a Lavish education, the chance that rank 4 of an education becomes rank 5
+# birthday from six
 hp_task_children_success = {
 	value = 6
 	multiply = hp_warden_strength
@@ -216,7 +216,6 @@ hp_task_children_skill_chance = {
 	value = 20
 	multiply = hp_warden_strength
 }
-hp_task_children_rank_5_chance = 50
 hp_task_children_count = {
 	value = 0
 	save_temporary_scope_as = hp_children_ruler
