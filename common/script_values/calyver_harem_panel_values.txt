@@ -150,9 +150,9 @@ hp_harem_spouse_order_key = {
 	}
 }
 
-# Root = a relative in the household of scope:harem_liege. The Children section first (the keeper's own children,
-# eldest first), then the Family: a parent, then aunts or uncles, siblings, other grown kin, and the other children
-# last; eldest first.
+# Root = a relative in the household of scope:harem_liege. The Children section first (the keeper's own children, then their
+# brothers and sisters under 16, eldest first), then the Family: a parent, then aunts or uncles, siblings, other grown kin,
+# and the other children last; eldest first.
 hp_harem_relative_key = {
 	value = age
 	if = {
@@ -160,6 +160,10 @@ hp_harem_relative_key = {
 		if = {
 			limit = { is_child_of = scope:harem_liege }
 			add = 10000
+		}
+		else_if = {
+			limit = { is_sibling_of = scope:harem_liege }
+			add = 9000
 		}
 	}
 	else_if = {
@@ -187,7 +191,11 @@ hp_harem_relative_key_neg = {
 	value = 0
 	if = {
 		limit = { hp_harem_household_kid_trigger = yes }
-		value = 10200
+		value = 9200
+		if = {
+			limit = { is_child_of = scope:harem_liege }
+			add = 1000
+		}
 		subtract = age
 	}
 	else = {

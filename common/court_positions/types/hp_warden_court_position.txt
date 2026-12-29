@@ -1,7 +1,6 @@
 ﻿## Harem Politics: the Warden of the Children (spec section 22k) ##
 # Everything vanilla's Court Tutor does for children is the Warden's at the court of a player with a harem, and only theirs: the teacher of those
-# without a guardian (hp_study_find_teacher_effect), Have Child Study Language (make_child_learn_language_interaction), and lessons
-# (hp_warden_tasks.txt). The Court Tutor keeps the adults. To be reworked by the user.
+# without a guardian (hp_study_find_teacher_effect), and lessons (hp_warden_tasks.txt). No one has Have Child Study Language there. The Court Tutor keeps the adults. To be reworked by the user.
 
 hp_warden_court_position = {
 	sort_order = 291

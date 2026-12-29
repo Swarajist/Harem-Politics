@@ -1500,8 +1500,8 @@ calyver_harem_panel_consort_list_effect = {
 
 # Root = the harem's keeper (scope:harem_liege), after hp_harem_relative_list is built. Refills hp_harem_by_type_list
 # (the Household's default order): the consorts; then the Children section (the keeper's children under 16), each
-# consort's children in the consorts' order (eldest first) and then those whose other parent is not in the harem; then
-# the Family, each grown member (by hp_harem_relative_key) followed by her children, and then the children no one in
+# consort's children in the consorts' order (eldest first), then those whose other parent is not in the harem, and then
+# the keeper's brothers and sisters under 16; then the Family, each grown member (by hp_harem_relative_key) followed by her children, and then the children no one in
 # it mothers. The first child and the first of the Family carry their section's divider (hp_harem_kid_first_type,
 # hp_harem_rel_first_type).
 hp_harem_panel_type_list_effect = {
@@ -1579,6 +1579,23 @@ hp_harem_panel_type_list_effect = {
 			}
 		}
 	}
+	ordered_in_list = {
+		variable = hp_harem_relative_list
+		limit = {
+			hp_harem_household_kid_trigger = yes
+			NOT = { is_child_of = scope:harem_liege }
+		}
+		order_by = age
+		max = 100
+		check_range_bounds = no
+		hp_harem_mark_first_kid_effect = yes
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_harem_by_type_list
+				target = prev
+			}
+		}
+	}
 	# The Family: each grown member, then her children in the household
 	ordered_in_list = {
 		variable = hp_harem_relative_list
@@ -1599,7 +1616,7 @@ hp_harem_panel_type_list_effect = {
 				variable = hp_harem_relative_list
 				limit = {
 					is_adult = no
-					NOT = { is_child_of = scope:harem_liege }
+					hp_harem_household_kid_trigger = no
 					is_child_of = scope:hp_harem_row_parent
 				}
 				order_by = age
@@ -1620,7 +1637,7 @@ hp_harem_panel_type_list_effect = {
 		variable = hp_harem_relative_list
 		limit = {
 			is_adult = no
-			NOT = { is_child_of = scope:harem_liege }
+			hp_harem_household_kid_trigger = no
 			NOT = { has_variable = hp_harem_rel_under_parent }
 		}
 		order_by = age

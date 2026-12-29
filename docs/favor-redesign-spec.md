@@ -1251,10 +1251,16 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
   it a perfect score is still rank 4. Three days after the 16th birthday, with a message (`hp_children_rank_5_effect`). Not from Oversee Children any more.
 - Spending gives no yearly skill points any more.
 - **Court Tutor and Warden are fully separate** (the user's word) at the court of a player with a harem. The Tutor keeps the adults: Improve Others and
-  languages for the ruler. Everything vanilla's Tutor does for children is the Warden's alone: teaching those without a guardian, Have Child Study
-  Language (`make_child_learn_language_interaction` by key: the Warden and their aptitude), and lessons (Educate Children is hidden for the Tutor,
+  languages for the ruler. Everything vanilla's Tutor does for children is the Warden's alone: teaching those without a guardian, and lessons (Educate Children is hidden for the Tutor,
   `court_tutor_teach_kids`). The 2 to 4 points vanilla gives at 16 with a Tutor at court are taken off beforehand (2 or 3, `hp_study_without_tutor_effect`).
   The Tutor's description says so (`localization/replace/english/hp_court_tutor_l_english.yml`; vanilla's own words without a harem).
+- **No Have Child Study Language** for a player with a harem, from anyone (`make_child_learn_language_interaction` by key: vanilla's, with one line in
+  `is_shown`). Children are born with their own culture's language, nearly always their father's, and may pick up their mother's from six on, as a
+  parent's (`childhood.2300`) or as their guardian's (`childhood.2100`).
+- **The focus is closed before six too** (`hp_harem_focus_locked_trigger`); open for a moment on the 6th birthday, for vanilla's default.
+- **A child's care icon and word follow the bar** (this year so far, `hp_care_level_shown_value`); the tooltip names the level judged last, which is
+  the one in force.
+- The ruler's brothers and sisters under 16 are among the Young Children in the Household, after the ruler's own.
 - **The Warden** can be appointed from the start, with any rank, and no longer from Splendor 4. The rest of the office waits for the user's rework.
 - **No Wet Nurse** for a player with a harem: `wet_nurse_court_position_unlocked_trigger` hides both the position and the choice in Recruit for a Court
   Position. One in office is let go on the next monthly tick, without a loss of opinion. No one takes over her work (the user's word).

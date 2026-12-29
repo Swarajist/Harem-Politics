@@ -2812,6 +2812,7 @@ make_child_learn_language_interaction = {
 
 	is_shown = {
 		has_ep1_court_positions_dlc_trigger = yes
+		scope:puppet_or_actor = { NOT = { hp_favor_full_system_trigger = yes } } # Harem Politics: not for a player with a harem
 		scope:recipient = {
 			is_in_the_same_court_as = scope:puppet_or_actor
 		}
@@ -2828,16 +2829,9 @@ make_child_learn_language_interaction = {
 
 	is_valid = {
 		scope:puppet_or_actor = {
-			# Harem Politics: with a harem it is the Warden of the Children's, and not the Court Tutor's
-			trigger_if = {
-				limit = { hp_favor_full_system_trigger = yes }
-				employs_court_position = hp_warden_court_position
-			}
-			trigger_else = {
-				OR = {
-					employs_court_position = court_tutor_court_position
-					employs_court_position = court_guru_court_position
-				}
+			OR = {
+				employs_court_position = court_tutor_court_position
+				employs_court_position = court_guru_court_position
 			}
 		}
 	}
@@ -2931,25 +2925,15 @@ make_child_learn_language_interaction = {
 							scope:puppet_or_actor = {
 								OR = {
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_tutor_court_position
 										court_position:court_tutor_court_position = {
 											aptitude:court_tutor_court_position = 0
 										}
 									}
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_guru_court_position
 										court_position:court_guru_court_position = {
 											aptitude:court_guru_court_position = 0
-										}
-									}
-									# Harem Politics
-									AND = {
-										hp_favor_full_system_trigger = yes
-										exists = court_position:hp_warden_court_position
-										court_position:hp_warden_court_position = {
-											aptitude:hp_warden_court_position = 0
 										}
 									}
 								}
@@ -2970,25 +2954,15 @@ make_child_learn_language_interaction = {
 							scope:puppet_or_actor = {
 								OR = {
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_tutor_court_position
 										court_position:court_tutor_court_position = {
 											aptitude:court_tutor_court_position = 1
 										}
 									}
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_guru_court_position
 										court_position:court_guru_court_position = {
 											aptitude:court_guru_court_position = 1
-										}
-									}
-									# Harem Politics
-									AND = {
-										hp_favor_full_system_trigger = yes
-										exists = court_position:hp_warden_court_position
-										court_position:hp_warden_court_position = {
-											aptitude:hp_warden_court_position = 1
 										}
 									}
 								}
@@ -3009,25 +2983,15 @@ make_child_learn_language_interaction = {
 							scope:puppet_or_actor = {
 								OR = {
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_tutor_court_position
 										court_position:court_tutor_court_position = {
 											aptitude:court_tutor_court_position = 2
 										}
 									}
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_guru_court_position
 										court_position:court_guru_court_position = {
 											aptitude:court_guru_court_position = 2
-										}
-									}
-									# Harem Politics
-									AND = {
-										hp_favor_full_system_trigger = yes
-										exists = court_position:hp_warden_court_position
-										court_position:hp_warden_court_position = {
-											aptitude:hp_warden_court_position = 2
 										}
 									}
 								}
@@ -3048,25 +3012,15 @@ make_child_learn_language_interaction = {
 							scope:puppet_or_actor = {
 								OR = {
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_tutor_court_position
 										court_position:court_tutor_court_position = {
 											aptitude:court_tutor_court_position = 3
 										}
 									}
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_guru_court_position
 										court_position:court_guru_court_position = {
 											aptitude:court_guru_court_position = 3
-										}
-									}
-									# Harem Politics
-									AND = {
-										hp_favor_full_system_trigger = yes
-										exists = court_position:hp_warden_court_position
-										court_position:hp_warden_court_position = {
-											aptitude:hp_warden_court_position = 3
 										}
 									}
 								}
@@ -3087,25 +3041,15 @@ make_child_learn_language_interaction = {
 							scope:puppet_or_actor = {
 								OR = {
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_tutor_court_position
 										court_position:court_tutor_court_position = {
 											aptitude:court_tutor_court_position = 4
 										}
 									}
 									AND = {
-										NOT = { hp_favor_full_system_trigger = yes } # Harem Politics
 										exists = court_position:court_guru_court_position
 										court_position:court_guru_court_position = {
 											aptitude:court_guru_court_position = 4
-										}
-									}
-									# Harem Politics
-									AND = {
-										hp_favor_full_system_trigger = yes
-										exists = court_position:hp_warden_court_position
-										court_position:hp_warden_court_position = {
-											aptitude:hp_warden_court_position = 4
 										}
 									}
 								}

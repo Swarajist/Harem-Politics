@@ -171,7 +171,7 @@
  ### The Warden of the Children (hp_warden_court_position.txt, hp_warden_tasks.txt) ###
  hp_warden_court_position: "Warden of the Children"
  hp_warden_court_position_desc: "The $hp_warden_court_position$ has the care of the children of the [harem|E], who need patience and a kind word as much as they need lessons."
- hp_warden_employer_desc: "$BULLET$Acts as [guardian|E] for [children|E] without one\n$BULLET$Unlocks the #V $make_child_learn_language_interaction$#! [interaction|E]"
+ hp_warden_employer_desc: "$BULLET$Acts as [guardian|E] for [children|E] without one"
  hp_warden_trait_patient: "$trait_patient$"
  hp_warden_trait_calm: "$trait_calm$"
  hp_warden_trait_compassionate: "$trait_compassionate$"
