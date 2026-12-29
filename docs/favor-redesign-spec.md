@@ -1020,7 +1020,11 @@ After a design review. Principle: the game never forces the player to work the s
   The player neither appoints nor dismisses its holder; a Head who can't serve (imprisoned, incapable) leaves it empty.
 - **The Children's Education** (hp_harem_head_task_education_*; back since 2026-12-29): the office's five tasks, one for each level of spending. For
   the children of the harem: +5/10/15/20% that a year of studies goes well, the same for each of them (section 22m).
-  - 0.15 gold a month at Low for each child from 5 to 15, of the ruler's or of the household, x2, x4 and x8 above; x1.2 to x0.8 by the Head's authority.
+  - 0.15 gold a month at Low for each child from 6 until they come of age, of the ruler's or of the household, x2, x4 and x8 above; not by authority
+    (2026-12-30).
+  - It adds to the Warden's aptitude (below).
+  - **Tooltips** (2026-12-30): education in words, Improved, Superior, Outstanding, Unrivaled; no cost is shown at None. The levels of Harem Upkeep (the
+    Keeper's, shown as "Household Spending" until then) have the same layout and words, and each of the two buttons has a small tooltip with its level.
   - It lasts while the task does (var:hp_harem_education): no Head or no task, no education and no cost. A change holds for a year from the next
     month; the same level can be taken up again meanwhile.
 - **Select Palace Beauties** (hp_harem_keeper_duty_beauties, hp_splendor.0001): one of the Keeper's duties since 2026-12-29, in place of the Head's
@@ -1080,13 +1084,15 @@ After a design review. Principle: the game never forces the player to work the s
   some ten years; once in five years for each ruler.
 - **Master of Entertainments** (hp_entertainments_court_position): duchy and up. Stress loss 2-10% and court grandeur
   1-4 by aptitude; fêtes cost a quarter less and bring half as much Splendor again. Stays if Splendor falls.
-- **Warden of the Children** (hp_warden_court_position): from the start since 2026-12-29 (section 22m). Diplomacy and
-  learning up to 40 each from 0, patient, calm and compassionate +10, impatient, wrathful, callous and sadistic -15. Children's
-  opinion +2 to +10; teaches the household's children who have no guardian. Their task, Teach the Children, gives each of the
-  household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday. Or Oversee Children (hp_warden_oversee_children), the Head's until 2026-12-29 and still to
-  be balanced, 0.25 gold a child: by aptitude 60% to 140% and by Splendor, 30% each birthday that care moves a step nearer to Ordinary, 50% a year that an
-  orphan is found a guardian, education success +6%, 20% each birthday from 6 of +1 in their skill. The
-  Warden has +3 diplomacy, +25% stress gain and -10% fertility meanwhile.
+- **Warden** (hp_warden_court_position; "of the Children" dropped 2026-12-30): from the start since 2026-12-29 (section 22m). Children's opinion +2 to +10.
+  - Aptitude: diplomacy and learning x2, up to 30 each; patient, calm and compassionate +5; impatient, wrathful, callous and sadistic -15. The spending on
+    education adds 5 a level, Lavish no more than High (`hp_warden_education_aptitude`). Without it they come to 75 at most: excellent (80) takes 15 in both
+    skills and all three traits at Low, two at Medium, one at High or Lavish.
+  - They no longer teach children themselves. Once a year (`hp_warden_yearly`), for each child at court from 5 on without a guardian, 30% at terrible to 90%
+    at excellent that they appoint one from the court, the fittest for the child's focus with fewer than two wards (`hp_warden_guardians_effect`). The
+    household's children with a mother or father at court to teach them are left out.
+  - Their task, Teach the Children, gives each of the household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday.
+  - Oversee Children is gone (2026-12-30), and with it its easing of care, its bonus to studies and the lessons in a mother's art.
 - **Harem Masterpiece** (hp_harem_masterpiece_decision): once per ruler. A tapestry for a royal court (grandeur +5), a
   brooch without one (attraction +10); both prestige gain +5% and stress loss +10%.
 - **Window:** the banner's Splendor widget hides while the Overview is open, which shows Splendor itself. The widget
@@ -1209,7 +1215,6 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   |---|---|---|
   | Keep the Peace | the two consorts | |
   | Cultivate Graces | the consort taught | her rivals in the harem |
-  | Oversee Children (the Warden) | a child whose care improves, and the mother | the mother of an Over-pampered child |
   | A recommendation of the Head's (no task) | whoever is taken in | one of the six highest in favor |
   | Order the Chambers, every 10 to 4 months | a consort low in favor | one of the six highest in favor |
   | Maintain Decorum, every 10 to 4 months | a mother or one of the family | a consort with a lover or a hostile scheme |
@@ -1232,9 +1237,8 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 The user's vision: left alone, the harem raises poor scholars, often in subjects of little use, and the ruler steers them by household decisions and
 not child by child. Vanilla's education stays as it is for everyone else, and for AI harems.
 
-- **Who:** every child of a player's household from 6 to 15, under any Harem Education rule (the rule only decides who picks guardians and focus); and
-  anyone else at that court without a guardian (`hp_study_pupil_trigger`), whom the Warden teaches, if there is one: 56% a year, half of what a teacher
-  is worth, subject and intellect. Other children at court with a guardian are vanilla's.
+- **Who:** every child of a player's household from 6 to 15, under any Harem Education rule (the rule only decides who picks guardians and focus)
+  (`hp_study_pupil_trigger`). Other children at court are vanilla's.
 - **How:** each birthday judges the year. A good one is worth 2 points on vanilla's scale (rank 2 from 8, 3 from 13, 4 from 18), kept as `var:hp_study`.
   Two days after the birthday vanilla's own points are set to it, which wipes out vanilla's roll; a week before the next one whatever vanilla's
   events have given is taken over. At 16 vanilla reads the points and gives the trait. No vanilla effect is overridden.
@@ -1242,13 +1246,12 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
 
   | What | Points |
   |---|---|
-  | Teacher (guardian, else a parent at court, else the Warden) | 2.5 × (skill taught − 13) + 1.5 × (Learning − 7); Genius +10, Intelligent +7, Quick or Shrewd +4, the same down for the slow; Storytellers +5; −20 to +20. No teacher: −20 |
+  | Teacher (guardian, else a parent at court) | 2.5 × (skill taught − 13) + 1.5 × (Learning − 7); Genius +10, Intelligent +7, Quick or Shrewd +4, the same down for the slow; Storytellers +5; −20 to +20. No teacher: −20 |
   | Subject | suits their childhood trait +8, clashes −12 |
   | Own intellect trait (vanilla counts it too) | Genius +12, Intelligent +8, Quick or Shrewd +5; −12, −8, −5 for the slow |
   | Spending on education | +5 a level; every child has the same of it, and nothing of it is lost on the way |
   | Care | section 12's table; Tutored +10, Tutors Dismissed −10; Bribe the Tutor −15 |
   | Mother's friends at court who know the subject better | +3 each, 1 to 3 by her Diplomacy |
-  | The Warden's Oversee Children | +4 to +12 (as before; the office is to be reworked) |
 
 - **Default D ("unpredictable"), the user's choice:** average rank 1.9 with a middling mother, 1.4 with a poor one, 2.6 with a great one. Spending adds up
   with the mother: High brings the middling to about 2.4 (vanilla's average), Lavish and a great mother to about 3.5.
@@ -1257,7 +1260,7 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
   it a perfect score is still rank 4. Three days after the 16th birthday, with a message (`hp_children_rank_5_effect`). Not from Oversee Children any more.
 - Spending gives no yearly skill points any more.
 - **Court Tutor and Warden are fully separate** (the user's word) at the court of a player with a harem. The Tutor keeps the adults: Improve Others and
-  languages for the ruler. Everything vanilla's Tutor does for children is the Warden's alone: teaching those without a guardian, and lessons (Educate Children is hidden for the Tutor,
+  languages for the ruler. Everything vanilla's Tutor does for children is the Warden's alone: guardians for those without one, and lessons (Educate Children is hidden for the Tutor,
   `court_tutor_teach_kids`). The 2 to 4 points vanilla gives at 16 with a Tutor at court are taken off beforehand (2 or 3, `hp_study_without_tutor_effect`).
   The Tutor's description says so (`localization/replace/english/hp_court_tutor_l_english.yml`; vanilla's own words without a harem).
 - **No Have Child Study Language** for a player with a harem, from anyone (`make_child_learn_language_interaction` by key: vanilla's, with one line in

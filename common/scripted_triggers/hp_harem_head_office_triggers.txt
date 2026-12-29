@@ -29,10 +29,10 @@ hp_harem_education_unlocked_trigger = {
 	}
 }
 
-# Root = a courtier of LIEGE. A child whose lessons are paid for: aged 5 to 15, LIEGE's own or of their household
+# Root = a courtier of LIEGE. A child whose lessons are paid for: aged 6 to 15, LIEGE's own or of their household
 hp_harem_education_pupil_trigger = {
 	is_adult = no
-	age >= 5
+	age >= 6
 	OR = {
 		is_child_of = $LIEGE$
 		hp_household_member_trigger = { LIEGE = $LIEGE$ }

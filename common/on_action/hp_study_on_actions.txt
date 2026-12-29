@@ -2,6 +2,22 @@
 # Two looks a year at each child at its court from 6 to 15: two days after a birthday (hp_study_begin_year, sent by calyver_child_care_birthday, when the
 # mother has chosen a six-year-old's focus and vanilla has made its own roll), and a week before the next one.
 
+# Once a year for every playable ruler (vanilla): a player's Warden looks for guardians
+yearly_playable_pulse = {
+	on_actions = {
+		hp_warden_yearly
+	}
+}
+hp_warden_yearly = {
+	trigger = {
+		is_ai = no
+		employs_court_position = hp_warden_court_position
+	}
+	effect = {
+		hp_warden_guardians_effect = yes
+	}
+}
+
 # Root = a child
 hp_study_begin_year = {
 	trigger = {

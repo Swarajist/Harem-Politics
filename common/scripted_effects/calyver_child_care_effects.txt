@@ -71,7 +71,6 @@ calyver_child_care_year_effect = {
 		name = hp_care_level_raw
 		value = var:hp_care_level
 	}
-	hp_children_even_care_effect = yes
 	hp_visit_even_care_effect = yes
 	# Whoever brought their care nearer to Ordinary keeps it there for the year: the bar stands as many steps nearer (hp_care_bar_value)
 	if = {
@@ -171,8 +170,7 @@ calyver_child_care_year_effect = {
 		}
 	}
 
-	# Schooling years (their studies are judged two days later: hp_study_effects.txt): what they learn, skill under the Warden's Oversee
-	# Children, a martial mother's training
+	# Schooling years (their studies are judged two days later: hp_study_effects.txt): what they learn, a martial mother's training
 	if = {
 		limit = { age >= childhood_education_start_age }
 		if = {
@@ -208,7 +206,6 @@ calyver_child_care_year_effect = {
 	}
 
 	hp_warden_lesson_effect = yes
-	hp_art_child_lesson_effect = yes
 
 	# Early childhood is when most of a player's children are lost (AI harems keep vanilla's odds)
 	if = {
@@ -231,15 +228,11 @@ calyver_child_care_year_effect = {
 	}
 }
 
-# Root = a harem child aged 6 to 15 with the focus SKILL: kept as var:hp_care_focus for the marks of childhood, and a chance of +1 in the skill
+# Root = a harem child aged 6 to 15 with the focus SKILL: kept as var:hp_care_focus for the marks of childhood
 calyver_child_care_schooling_effect = {
 	set_variable = {
 		name = hp_care_focus
 		value = flag:$SKILL$
-	}
-	random = {
-		chance = hp_child_skill_gain_chance_value
-		add_$SKILL$_skill = 1
 	}
 }
 

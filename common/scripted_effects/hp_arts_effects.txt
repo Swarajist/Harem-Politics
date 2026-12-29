@@ -682,57 +682,6 @@ hp_art_master_lesson_effect = {
 	}
 }
 
-# Root = a child judged on their birthday; scope:hp_care_liege (calyver_child_care_year_effect). While the Head oversees the children,
-# one whose mother (or father) in the harem is Accomplished or better may learn something of the art: a point in its skill
-hp_art_child_lesson_effect = {
-	if = {
-		limit = {
-			age >= childhood_education_start_age
-			scope:hp_care_liege = {
-				is_ai = no
-				hp_children_overseen_trigger = yes
-			}
-		}
-		random_parent = {
-			limit = {
-				hp_duty_consort_trigger = { LIEGE = scope:hp_care_liege }
-				hp_art_accomplished_trigger = yes
-			}
-			save_scope_as = hp_art_parent
-		}
-		if = {
-			limit = { exists = scope:hp_art_parent }
-			random = {
-				chance = scope:hp_care_liege.hp_art_child_chance
-				save_scope_as = hp_art_pupil
-				scope:hp_care_liege = {
-					send_interface_message = {
-						type = event_generic_good
-						title = hp_art_child_lesson_title
-						left_icon = scope:hp_art_pupil
-						right_icon = scope:hp_art_parent
-						scope:hp_art_pupil = {
-							hp_art_child_point_effect = { SKILL = diplomacy }
-							hp_art_child_point_effect = { SKILL = martial }
-							hp_art_child_point_effect = { SKILL = stewardship }
-							hp_art_child_point_effect = { SKILL = intrigue }
-							hp_art_child_point_effect = { SKILL = learning }
-						}
-					}
-				}
-			}
-		}
-	}
-}
-hp_art_child_point_effect = {
-	if = {
-		limit = {
-			scope:hp_art_parent = { hp_art_skill_is_$SKILL$_trigger = yes }
-		}
-		add_$SKILL$_skill = 1
-	}
-}
-
 # Scope: someone who joins a player's harem by an event; scope:hp_arts_liege. It is what they lived by: Accomplished in ART, and
 # they know Harem Graces as well
 hp_art_arrive_effect = {

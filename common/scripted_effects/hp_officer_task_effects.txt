@@ -99,14 +99,10 @@ hp_duties_measure_effect = {
 		name = hp_keeper_task_authority
 		value = hp_keeper_task_authority_value
 	}
-	# What the education and Oversee Children cost by: the game asks for it often
+	# What the education costs by: the game asks for it often
 	set_variable = {
 		name = hp_harem_education_n
 		value = hp_harem_education_pupil_count
-	}
-	set_variable = {
-		name = hp_task_children_n
-		value = hp_task_children_count
 	}
 }
 
@@ -721,104 +717,39 @@ hp_graces_rivals_effect = {
 	}
 }
 
-# Scope: a player ruler. A year of Oversee Children: the Warden looks for a guardian at court for an orphan of the household,
-# the fittest there is
-hp_warden_oversee_work_effect = {
-	random = {
-		chance = hp_task_children_orphan_chance
-		save_scope_as = hp_orphan_liege
-		random_courtier = {
-			limit = { hp_orphan_ward_trigger = { LIEGE = scope:hp_orphan_liege } }
-			weight = {
-				base = 1
-				# Lessons begin at six
-				modifier = {
-					add = 3
-					age >= 5
-				}
-			}
-			save_scope_as = hp_orphan
-		}
-		if = {
-			limit = { exists = scope:hp_orphan }
-			ordered_courtier = {
-				limit = { hp_orphan_guardian_trigger = yes }
-				order_by = hp_orphan_guardian_value
-				save_scope_as = hp_orphan_guardian
-			}
-			if = {
-				limit = { exists = scope:hp_orphan_guardian }
-				send_interface_message = {
-					type = event_generic_good
-					title = hp_duty_children_orphan_title
-					left_icon = scope:hp_orphan
-					right_icon = scope:hp_orphan_guardian
-					scope:hp_orphan = { set_relation_guardian = scope:hp_orphan_guardian }
-				}
-			}
-		}
-		clear_saved_scope = hp_orphan
-		clear_saved_scope = hp_orphan_guardian
-	}
-}
-
-# Root = a child judged on their birthday, var:hp_care_level just set, scope:hp_care_liege (calyver_child_care_year_effect).
-# Oversee Children may bring their care a step nearer to Ordinary: the Over-pampered down, those in Hardship or Harsh care up
-hp_children_even_care_effect = {
-	if = {
-		limit = {
-			scope:hp_care_liege = {
-				is_ai = no
-				hp_children_overseen_trigger = yes
-			}
-			OR = {
-				var:hp_care_level = hp_care_level_overpampered
-				var:hp_care_level <= hp_care_level_hardship
-			}
-		}
+# Scope: a player ruler with a Warden, once a year (hp_warden_yearly). For each child at court without a guardian (hp_warden_ward_trigger) the Warden may
+# find one: the fittest there is at court
+hp_warden_guardians_effect = {
+	save_scope_as = hp_orphan_liege
+	every_courtier = {
+		limit = { hp_warden_ward_trigger = { LIEGE = scope:hp_orphan_liege } }
 		random = {
-			chance = scope:hp_care_liege.hp_task_children_care_chance
-			if = {
-				limit = { var:hp_care_level = hp_care_level_overpampered }
-				change_variable = {
-					name = hp_care_level
-					add = -1
+			chance = scope:hp_orphan_liege.hp_warden_guardian_chance
+			save_scope_as = hp_orphan
+			scope:hp_orphan_liege = {
+				ordered_courtier = {
+					limit = { hp_orphan_guardian_trigger = yes }
+					order_by = hp_orphan_guardian_value
+					save_scope_as = hp_orphan_guardian
 				}
-				hp_children_mother_effect = { SWAY = turns_away WHY = child_strict }
-			}
-			else = {
-				change_variable = {
-					name = hp_care_level
-					add = 1
-				}
-				hp_task_wins_over_effect = { OFFICER = scope:hp_care_liege.court_position:hp_warden_court_position WHY = care }
-				hp_children_mother_effect = { SWAY = wins_over WHY = child_care }
-			}
-			# Those no one claims for keep a bar of their own, which would undo it
-			if = {
-				limit = { has_variable = hp_kept_bar }
-				set_variable = {
-					name = hp_kept_bar
-					value = hp_care_bar_middle_value
+				if = {
+					limit = { exists = scope:hp_orphan_guardian }
+					send_interface_message = {
+						type = event_generic_good
+						title = hp_warden_guardian_title
+						left_icon = scope:hp_orphan
+						right_icon = scope:hp_orphan_guardian
+						scope:hp_orphan = { set_relation_guardian = scope:hp_orphan_guardian }
+					}
 				}
 			}
+			clear_saved_scope = hp_orphan_guardian
 		}
 	}
+	clear_saved_scope = hp_orphan
 }
 
-# Scope: a child whose care the Warden has seen to, scope:hp_care_liege. Their mother (or father) in the harem likes the Warden better for it, or
-# worse ($SWAY$ = wins_over or turns_away)
-hp_children_mother_effect = {
-	random_parent = {
-		limit = {
-			hp_duty_consort_trigger = { LIEGE = scope:hp_care_liege }
-			NOT = { scope:hp_care_liege.court_position:hp_warden_court_position ?= this }
-		}
-		hp_task_$SWAY$_effect = { OFFICER = scope:hp_care_liege.court_position:hp_warden_court_position WHY = $WHY$ }
-	}
-}
-
-# Root = a child judged on their birthday, scope:hp_care_liege. The Warden of the Children may teach them something of their focus
+# Root = a child judged on their birthday, scope:hp_care_liege. The Warden may teach them something of their focus
 hp_warden_lesson_effect = {
 	if = {
 		limit = {

@@ -628,21 +628,6 @@ hp_art_network_factor = {
 		add = 1
 	}
 }
-# Oversee Children: the chance in percent that a child learns something of their mother's art on a birthday, twice as much if they
-# are Renowned (scope:hp_art_parent)
-hp_art_child_chance = {
-	value = 10
-	if = {
-		limit = { exists = scope:hp_art_parent }
-		if = {
-			limit = {
-				scope:hp_art_parent = { var:hp_art_step = 3 }
-			}
-			multiply = 2
-		}
-	}
-	multiply = hp_warden_strength
-}
 
 # Scope: a woman of the ruler's court. What an AI ruler thinks of being given her (hp_present_jariya_interaction): more if she
 # was taught in the harem, and if she has an art

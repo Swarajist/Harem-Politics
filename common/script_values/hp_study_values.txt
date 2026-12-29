@@ -7,8 +7,6 @@ hp_study_base = 46 # the chance in percent of a good year, before everything bel
 hp_study_least = 5
 hp_study_most = 95
 hp_study_good_year = 2
-# Others at court without a guardian: about vanilla's chance, a teacher counts for half, and the household's spending and care aren't theirs
-hp_study_outsider_base = 56
 
 # Rank 5: Lavish spending on education, as vanilla asks for a university. It has to be under way when they come of age, and to have seen this many of
 # their years go well (var:hp_study_lavish), so that it can't be turned on at the last moment. Then the chance in percent, vanilla's own
@@ -241,22 +239,6 @@ hp_study_chance_value = {
 		value = scope:hp_study_helpers
 		multiply = 3
 	}
-	# The Warden's Oversee Children
-	if = {
-		limit = {
-			scope:hp_care_liege = { hp_children_overseen_trigger = yes }
-		}
-		add = scope:hp_care_liege.hp_task_children_success
-	}
-	min = hp_study_least
-	max = hp_study_most
-}
-hp_study_outsider_chance_value = {
-	value = hp_study_teacher_value
-	multiply = 0.5
-	add = hp_study_outsider_base
-	add = hp_study_subject_value
-	add = hp_study_wits_value
 	min = hp_study_least
 	max = hp_study_most
 }

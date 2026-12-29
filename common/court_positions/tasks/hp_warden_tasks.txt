@@ -1,4 +1,4 @@
-﻿## Harem Politics: the Warden of the Children's tasks ##
+﻿## Harem Politics: the Warden's tasks ##
 # The household's children may learn something of their focus on each birthday (hp_warden_lesson_effect). Vanilla's Court Tutor has a task like it,
 # which a player with a harem doesn't have (court_tutor_teach_kids)
 hp_warden_teach_children = {
@@ -20,7 +20,6 @@ hp_warden_teach_children = {
 	}
 
 	on_start = {
-		remove_variable = hp_warden_overseeing
 		set_variable = hp_warden_teaching
 		custom_tooltip = hp_warden_teach_children_tt
 	}
@@ -35,56 +34,6 @@ hp_warden_teach_children = {
 			limit = { NOT = { has_variable = hp_warden_teaching } }
 			set_variable = hp_warden_teaching
 		}
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
-# The Head of the Harem's until 2026-12-29, and as it was there, but by the Warden's aptitude; still to be balanced against Teach the
-# Children and the spending on education. Care, guardians for orphans, and their education (hp_children_even_care_effect,
-# hp_study_chance_value, hp_children_rank_5_effect): hp_children_overseen_trigger
-hp_warden_oversee_children = {
-	court_position_types = { hp_warden_court_position }
-
-	cost = {
-		round = no
-		gold = {
-			value = 0
-			add = {
-				value = scope:liege.hp_task_children_cost
-				desc = hp_task_children_cost_desc
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			}
-		}
-	}
-
-	employee_modifier = {
-		diplomacy = 3
-		stress_gain_mult = 0.25
-		fertility = -0.1
-	}
-
-	on_start = {
-		remove_variable = hp_warden_teaching
-		set_variable = hp_warden_overseeing
-		custom_tooltip = hp_warden_oversee_children_tt
-	}
-
-	on_end = {
-		remove_variable = hp_warden_overseeing
-	}
-
-	# The game goes on with the task for the next Warden without starting it
-	on_monthly = {
-		if = {
-			limit = { NOT = { has_variable = hp_warden_overseeing } }
-			set_variable = hp_warden_overseeing
-		}
-	}
-	on_yearly = {
-		scope:liege = { hp_warden_oversee_work_effect = yes }
 	}
 
 	ai_will_do = {

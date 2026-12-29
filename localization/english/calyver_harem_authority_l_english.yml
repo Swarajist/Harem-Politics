@@ -79,7 +79,7 @@
  HP_AUTH_APTITUDE_TITLE: "#T Aptitude#!"
  HP_AUTH_APTITUDE_LEVEL: "#underline [CourtPosition.GetAptitudeText]#!"
  HP_AUTH_APTITUDE_RULE: "#weak Each level of difference is worth 5#!"
- HP_AUTH_ROW_SPENDING: "Household spending"
+ HP_AUTH_ROW_SPENDING: "Harem upkeep"
  HP_AUTH_ROW_SPENDING_HEAD: "[GetPlayer.MakeScope.ScriptValue('hp_auth_spending_head')|+=1]"
  HP_AUTH_ROW_SPENDING_KEEPER: "[GetPlayer.MakeScope.ScriptValue('hp_auth_spending_keeper')|+=1]"
  HP_AUTH_ROW_SUPPORT: "Your support"

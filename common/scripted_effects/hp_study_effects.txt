@@ -1,7 +1,6 @@
 ﻿## Harem Politics: the studies of a player's household ##
-# Vanilla's education is left as it is, for everyone else and for AI harems. The children of a player's household study by our own rules instead, and
-# so do others at that court without a guardian, whom only the Warden of the Children teaches (hp_study_pupil_trigger): the
-# score is ours (var:hp_study), and vanilla's points (education_<skill>_variable) are set to it after each birthday, so that its own roll of that day
+# Vanilla's education is left as it is, for everyone else and for AI harems. The children of a player's household study by our own rules instead
+# (hp_study_pupil_trigger): the score is ours (var:hp_study), and vanilla's points (education_<skill>_variable) are set to it after each birthday, so that its own roll of that day
 # comes to nothing. Whatever its events give through the year is kept. At 16 vanilla reads the points and gives the education.
 
 # Root = a child who studies in the household of scope:hp_care_liege, two days after a birthday: the year behind them is judged
@@ -30,18 +29,9 @@ hp_study_year_effect = {
 
 hp_study_year_in_effect = {
 	hp_study_find_teacher_effect = { SKILL = $SKILL$ }
-	if = {
-		limit = { hp_study_household_trigger = yes }
-		set_variable = {
-			name = hp_study_chance
-			value = hp_study_chance_value
-		}
-	}
-	else = {
-		set_variable = {
-			name = hp_study_chance
-			value = hp_study_outsider_chance_value
-		}
+	set_variable = {
+		name = hp_study_chance
+		value = hp_study_chance_value
 	}
 	# New to the household's lessons past six: they go on from what they have learned
 	if = {
@@ -78,7 +68,6 @@ hp_study_year_in_effect = {
 			# Towards rank 5 (hp_children_rank_5_effect)
 			if = {
 				limit = {
-					hp_study_household_trigger = yes
 					scope:hp_care_liege = { hp_harem_education_level >= 4 }
 				}
 				if = {
@@ -101,8 +90,8 @@ hp_study_year_in_effect = {
 	}
 }
 
-# Root = as above. scope:hp_study_teacher: their guardian; without one, for the household's children, a parent
-# who lives at court; and then the Warden of the Children. With
+# Root = as above. scope:hp_study_teacher: their guardian; without one, a parent who lives at court; without either, no one, until the Warden finds
+# them a guardian (hp_warden_guardians_effect). With
 # scope:hp_study_teacher_skill and scope:hp_study_helpers
 hp_study_find_teacher_effect = {
 	save_scope_as = hp_study_child
@@ -121,7 +110,6 @@ hp_study_find_teacher_effect = {
 	}
 	else_if = {
 		limit = {
-			hp_study_household_trigger = yes
 			any_parent = {
 				NOT = { this = scope:hp_care_liege }
 				is_courtier_of = scope:hp_care_liege
@@ -136,12 +124,6 @@ hp_study_find_teacher_effect = {
 			}
 			save_scope_as = hp_study_teacher
 		}
-	}
-	else_if = {
-		limit = {
-			scope:hp_care_liege = { employs_court_position = hp_warden_court_position }
-		}
-		scope:hp_care_liege.court_position:hp_warden_court_position ?= { save_scope_as = hp_study_teacher }
 	}
 
 	set_local_variable = {

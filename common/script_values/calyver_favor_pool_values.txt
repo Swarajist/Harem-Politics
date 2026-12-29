@@ -224,7 +224,7 @@ calyver_harem_upkeep_value = {
 }
 
 # Root = a ruler. What the tasks under way in their harem cost a month, for the Harem window (HP_HAREM_KEEPER_UPKEEP): each what the
-# task itself costs (hp_harem_head_tasks.txt, hp_harem_duties_tasks.txt, hp_harem_support_tasks.txt, hp_warden_tasks.txt), and 0 while it isn't under way
+# task itself costs (hp_harem_head_tasks.txt, hp_harem_duties_tasks.txt, hp_harem_support_tasks.txt), and 0 while it isn't under way
 hp_harem_cost_education = {
 	value = 0
 	if = {
@@ -242,15 +242,6 @@ hp_harem_cost_education = {
 	else_if = {
 		limit = { hp_harem_education_level >= 4 }
 		value = hp_harem_education_cost_lavish
-	}
-}
-hp_harem_cost_children = {
-	value = 0
-	if = {
-		limit = {
-			hp_children_overseen_trigger = yes
-		}
-		value = hp_task_children_cost
 	}
 }
 hp_harem_cost_network = {
@@ -296,7 +287,6 @@ hp_harem_cost_support = {
 hp_harem_costs_gold = {
 	value = calyver_harem_upkeep_value
 	add = hp_harem_cost_education
-	add = hp_harem_cost_children
 	add = hp_harem_cost_network
 }
 hp_harem_costs_prestige = {

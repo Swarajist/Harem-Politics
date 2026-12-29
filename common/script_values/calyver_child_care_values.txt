@@ -171,20 +171,6 @@ calyver_child_care_weak_chance = {
 	}
 }
 
-# Root = a harem child, scope:hp_care_liege set. Yearly chance in percent of +1 in the focus skill from the Warden's Oversee Children.
-hp_child_skill_gain_chance_value = {
-	value = 0
-	if = {
-		limit = {
-			scope:hp_care_liege = {
-				is_ai = no
-				hp_children_overseen_trigger = yes
-			}
-		}
-		add = scope:hp_care_liege.hp_task_children_skill_chance
-	}
-}
-
 # Root = a child of a martial mother (scope:hp_child_mother). Yearly chance in percent of +1 prowess.
 hp_child_martial_prowess_chance_value = {
 	value = scope:hp_child_mother.martial

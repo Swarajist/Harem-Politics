@@ -45,18 +45,23 @@ hp_peace_friend_possible_trigger = {
 	}
 }
 
-# Root = a courtier of LIEGE's. An orphan of the household without a guardian (Oversee Children)
-hp_orphan_ward_trigger = {
+# Root = a courtier of LIEGE's. A child without a guardian, about to start their lessons or in the middle of them. Those of the household whose mother
+# or father at court teaches them already have no need of one
+hp_warden_ward_trigger = {
 	is_adult = no
-	hp_household_member_trigger = { LIEGE = $LIEGE$ }
-	NOT = {
-		any_parent = {
-			is_alive = yes
-			hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
-		}
-	}
+	age >= 5
+	is_imprisoned = no
+	NOT = { exists = var:ward_travelling_to_guardian }
 	NOT = {
 		any_relation = { type = guardian }
+	}
+	NAND = {
+		hp_study_household_trigger = yes
+		any_parent = {
+			NOT = { this = $LIEGE$ }
+			is_courtier_of = $LIEGE$
+			hp_study_can_teach_trigger = yes
+		}
 	}
 }
 
@@ -68,11 +73,6 @@ hp_orphan_guardian_trigger = {
 	hp_orphan_guardian_value >= hp_orphan_guardian_least
 }
 
-# Scope: a ruler. The Warden of the Children oversees them (hp_warden_oversee_children)
-hp_children_overseen_trigger = {
-	court_position:hp_warden_court_position ?= { has_variable = hp_warden_overseeing }
-}
-
 # Root = a character. They have a secret KNOWER doesn't know (Whisper Network)
 hp_network_secret_trigger = {
 	is_alive = yes
@@ -82,7 +82,7 @@ hp_network_secret_trigger = {
 	}
 }
 
-# Scope: a ruler. The Warden of the Children teaches the household's children (hp_warden_teach_children)
+# Scope: a ruler. The Warden teaches the household's children (hp_warden_teach_children)
 hp_warden_teaches_trigger = {
 	court_position:hp_warden_court_position ?= { has_variable = hp_warden_teaching }
 }

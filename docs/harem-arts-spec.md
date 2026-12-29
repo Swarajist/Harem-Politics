@@ -313,7 +313,6 @@ Each of the nine tasks does one thing for the arts, on top of what it does now.
 | Select Palace Beauties (Keeper) | Newcomers may have an art (section 11) |
 | Run the Palace Workshops (Head) | A Work takes about ten months instead of thirteen |
 | Keep the Peace (Head) | **Built.** The loser of a contest does not become a rival |
-| Oversee Children (Warden) | **Built.** From the age of six, a child whose mother is Accomplished may gain a point in her art's skill on their birthday: 6 to 20% by the strength of the task, and twice that if she is Renowned |
 | Order the Chambers (Keeper) | **Built.** The quiet arts are proved to the ruler alone, so those provings come sooner: practice from Accomplished to Renowned counts double |
 | Whisper Network (Keeper) | **Built.** Hidden gifts and consorts who teach themselves are noticed twice as often |
 | Maintain Decorum (Keeper) | **Built.** The quiet arts lose their edge in plots (section 10) |
@@ -336,7 +335,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 | Art | Court positions | Open to wives? |
 |---|---|---|
 | Music | Court Musician | Yes, for players (see below) |
-| Storytelling | Court Chronicler (Legends of the Dead), Warden of the Children (ours) | Yes |
+| Storytelling | Court Chronicler (Legends of the Dead), Warden (ours) | Yes |
 | Martial Pursuits | Riding: Master of Horse. Archery: Master of Hunt, or Master of Entertainments where women don't hunt. Swordplay: Personal Champion, Bodyguard | Yes, but not the Bodyguard. Swordplay's only where women may fight |
 | Board Games | Court Tutor | Concubines only |
 | Needlework | Antiquarian | Concubines only |
@@ -377,7 +376,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
   two years for each.
 - **Master of Entertainments:** teaches the shown arts, a lesson (+25 practice) every 4 to 12 months by aptitude, and arranges the
   dinner for a public proving, so those come sooner with a good one: +25% practice from Accomplished for each step of aptitude.
-- **Warden of the Children:** a storyteller in this post teaches as if her aptitude were one step higher.
+- **Warden:** a storyteller in this post teaches as if her aptitude were one step higher.
 - `hp_arts.0601`: an Accomplished consort asks for the post herself, if it is free or its holder has a poor or terrible aptitude and
   a worse one than hers. She asks once in five years, and nobody asks for a post that was refused for five years.
 

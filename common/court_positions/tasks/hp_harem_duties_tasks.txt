@@ -59,7 +59,7 @@ hp_harem_head_duty_workshops = {
 	}
 }
 
-# A place kept for it, where Oversee Children was (the Warden has that now, hp_warden_tasks.txt): it does nothing yet, and can't be chosen.
+# A place kept for it, where Oversee Children was (gone since 2026-12-30): it does nothing yet, and can't be chosen.
 # Its description holds the tooltip's layout, with X and Y where the effects will stand. When it has some: drop is_valid_showing_failures_only,
 # and give it its mark in the window (hp_harem_duty_mark) if its second effect waits for Splendor
 hp_harem_head_duty_charity = {

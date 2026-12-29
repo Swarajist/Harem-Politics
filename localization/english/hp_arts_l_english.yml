@@ -47,7 +47,6 @@
  hp_art_post_empty_tt: "The post stays free"
 
  # Messages
- hp_art_child_lesson_title: "[hp_art_pupil.GetFirstName] Learns from [hp_art_parent.GetFirstName]"
  hp_art_taken_up_title: "A New Art"
  hp_art_taken_up_desc: "[hp_artist.GetName] has taken up [hp_artist.Custom('hp_art_name')]"
  hp_art_chosen_title: "[hp_artist.GetFirstName] Has Decided"

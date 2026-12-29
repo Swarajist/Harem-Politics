@@ -19,16 +19,10 @@ hp_study_household_trigger = {
 	}
 }
 
-# Root = as above. They study by our rules: the household's children, and anyone else at court without a guardian, whom vanilla would have the Court
-# Tutor teach. Other children at court with a guardian are vanilla's.
+# Root = as above. They study by our rules: the household's children. Other children at court are vanilla's.
 hp_study_pupil_trigger = {
 	hp_study_at_court_trigger = yes
-	OR = {
-		hp_study_household_trigger = yes
-		NOT = {
-			any_relation = { type = guardian }
-		}
-	}
+	hp_study_household_trigger = yes
 }
 
 # Root = a child with a focus. Vanilla's own pairs of childhood trait and education
