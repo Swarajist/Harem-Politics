@@ -132,6 +132,7 @@ hp_debug_child_care_effect = {
 			name = hp_care_bar
 			value = hp_care_bar_value
 		}
+		hp_care_follow_bar_effect = { LEVEL = hp_care_level_shown_value }
 	}
 }
 

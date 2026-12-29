@@ -4,6 +4,8 @@
  hp_care_overpampered_childhood_modifier_desc: "Nothing is too good for this child, and nothing is ever asked of them. Fat silk cushions make for poor sword drills\n\n$EFFECT_LIST_BULLET$Child mortality #P x0.3#!\n$EFFECT_LIST_BULLET$[education|E] success chance #N -10%#!, except in [diplomacy|E] and [stewardship|E]\n$EFFECT_LIST_BULLET$Ends at 16"
  hp_care_pampered_childhood_modifier: "Pampered"
  hp_care_pampered_childhood_modifier_desc: "Well fed, well dressed and well taught, this child has a mother who stands high in the harem and a household that spares no expense\n\n$EFFECT_LIST_BULLET$Child mortality #P x0.3#!\n$EFFECT_LIST_BULLET$[education|E] success chance #P +10%#!\n$EFFECT_LIST_BULLET$Ends at 16"
+ hp_care_ordinary_childhood_modifier: "Ordinary"
+ hp_care_ordinary_childhood_modifier_desc: "This child has enough to eat, warm clothes and someone to keep an eye on them, as most children of the harem do\n\n$EFFECT_LIST_BULLET$Ends at 16"
  hp_care_hardship_childhood_modifier: "Hardship"
  hp_care_hardship_childhood_modifier_desc: "Thin blankets and cold suppers: what reaches this child from the harem's purse is never quite enough, and they have learned to look out for themselves\n\n$EFFECT_LIST_BULLET$Child mortality #N x2#!\n$EFFECT_LIST_BULLET$[education|E] success chance #P +10%#! in [martial|E] and [intrigue|E]\n$EFFECT_LIST_BULLET$Ends at 16"
  hp_care_harsh_childhood_modifier: "Harsh Childhood"

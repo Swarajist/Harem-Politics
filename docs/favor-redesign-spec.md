@@ -1255,11 +1255,14 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
   `court_tutor_teach_kids`). The 2 to 4 points vanilla gives at 16 with a Tutor at court are taken off beforehand (2 or 3, `hp_study_without_tutor_effect`).
   The Tutor's description says so (`localization/replace/english/hp_court_tutor_l_english.yml`; vanilla's own words without a harem).
 - **No Have Child Study Language** for a player with a harem, from anyone (`make_child_learn_language_interaction` by key: vanilla's, with one line in
-  `is_shown`). Children are born with their own culture's language, nearly always their father's, and may pick up their mother's from six on, as a
-  parent's (`childhood.2300`) or as their guardian's (`childhood.2100`).
+  `is_shown`). Children are born with their own culture's language, nearly always their father's, and in vanilla may pick up their mother's from six on
+  (`childhood.2300`, `childhood.2100`). In a player's household they learn the language of each parent at court on the 6th birthday, for certain
+  (`hp_care_mother_tongue_effect`; older children on their next birthday).
 - **The focus is closed before six too** (`hp_harem_focus_locked_trigger`); open for a moment on the 6th birthday, for vanilla's default.
-- **A child's care icon and word follow the bar** (this year so far, `hp_care_level_shown_value`); the tooltip names the level judged last, which is
-  the one in force.
+- **A child's care icon and word follow the bar** (this year so far, `hp_care_level_shown_value`), and so does the level in force with its health modifier
+  (`hp_care_follow_bar_effect`, on the monthly favor update; for a child no one claims for, by the kept bar). Studies, conditions, mortality and Weak
+  are still judged once a year, by the whole year. When the Warden or the ruler eased the judgement, the bar stands as many steps (22 points each)
+  nearer to Ordinary for the year (`var:hp_care_eased`). Ordinary has a modifier without effects (`hp_care_ordinary_childhood_modifier`, players only).
 - The ruler's brothers and sisters under 16 are among the Young Children in the Household, after the ruler's own.
 - **The Warden** can be appointed from the start, with any rank, and no longer from Splendor 4. The rest of the office waits for the user's rework.
 - **No Wet Nurse** for a player with a harem: `wet_nurse_court_position_unlocked_trigger` hides both the position and the choice in Recruit for a Court

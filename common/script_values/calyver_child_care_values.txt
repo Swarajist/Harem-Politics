@@ -343,7 +343,7 @@ hp_kept_level_from_bar_value = {
 }
 
 # Root = a child with a care bar. The care level the bar stands at this year, for their icon and its word (by the bands above); before they have a
-# bar, the level last judged (var:hp_care_level, which holds until the next birthday)
+# bar, var:hp_care_level. For a player's child that variable follows (hp_care_follow_bar_effect)
 hp_care_level_shown_value = {
 	value = hp_care_level_ordinary
 	if = {
@@ -364,6 +364,20 @@ hp_care_level_shown_value = {
 			limit = { var:hp_care_bar < 40 }
 			value = hp_care_level_hardship
 		}
+	}
+	else_if = {
+		limit = { has_variable = hp_care_level }
+		value = var:hp_care_level
+	}
+}
+
+# Root = a child. The level their birthday judged, for the studies two days later (var:hp_care_judged, kept for those days: the monthly update may
+# have moved the level in force already); at any other time the level in force
+hp_care_level_judged_value = {
+	value = hp_care_level_ordinary
+	if = {
+		limit = { has_variable = hp_care_judged }
+		value = var:hp_care_judged
 	}
 	else_if = {
 		limit = { has_variable = hp_care_level }

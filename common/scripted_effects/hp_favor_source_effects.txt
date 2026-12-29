@@ -1513,6 +1513,7 @@ hp_favor_pass_to_children_effect = {
 			name = hp_care_bar
 			value = hp_care_bar_value
 		}
+		hp_care_follow_bar_effect = { LEVEL = hp_care_level_shown_value }
 		remove_variable = hp_care_month
 	}
 	remove_variable = hp_fav_kid_need

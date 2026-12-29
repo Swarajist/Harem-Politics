@@ -11,6 +11,9 @@ hp_care_pampered_childhood_modifier = {
 	icon = family_positive
 	health = 0.5
 }
+hp_care_ordinary_childhood_modifier = { # Only says so
+	icon = family_mixed
+}
 hp_care_hardship_childhood_modifier = {
 	icon = family_negative
 	health = -0.25
