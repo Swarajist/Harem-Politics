@@ -20,3 +20,30 @@ action_hp_no_harem_keeper = {
 		open_appoint_court_position_window = hp_harem_keeper_court_position
 	}
 }
+
+## The Warden's office is empty, and there are children in the household. As vanilla's for the Court Astrologer (09_mpo_actions.txt) ##
+action_hp_no_warden = {
+	priority = 250
+	combine_into_one = yes
+	is_dangerous = yes
+	check_create_action = {
+		if = {
+			limit = {
+				hp_favor_full_system_trigger = yes
+				NOT = { employs_court_position = hp_warden_court_position }
+				any_courtier = {
+					is_adult = no
+					hp_household_member_trigger = { LIEGE = root }
+				}
+			}
+			try_create_important_action = {
+				important_action_type = action_hp_no_warden
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		open_appoint_court_position_window = hp_warden_court_position
+	}
+}

@@ -52,3 +52,30 @@ hp_untaught = {
 		localization_key = HP_FAV_TT_EMPTY
 	}
 }
+# Assist Consorts: the Learning it brings a consort for each child, with the Tutor there is (hp_tutor_raising_value). Without one, from least to most
+hp_tutor_raising = {
+	type = character
+
+	text = {
+		trigger = {
+			court_position:court_tutor_court_position ?= { aptitude:court_tutor_court_position >= 4 }
+		}
+		localization_key = HP_TUTOR_RAISING_3
+	}
+	text = {
+		trigger = {
+			court_position:court_tutor_court_position ?= { aptitude:court_tutor_court_position >= 2 }
+		}
+		localization_key = HP_TUTOR_RAISING_2
+	}
+	text = {
+		trigger = {
+			court_position:court_tutor_court_position ?= { is_alive = yes }
+		}
+		localization_key = HP_TUTOR_RAISING_1
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TUTOR_RAISING_RANGE
+	}
+}

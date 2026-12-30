@@ -192,6 +192,16 @@ hp_entertainments_court_position = {
 		}
 	}
 
+	# hp_art_master_months, hp_art_master_share
+	custom_scaling_employer_modifier_description = {
+		terrible = hp_entertainments_teaches_terrible
+		poor = hp_entertainments_teaches_poor
+		average = hp_entertainments_teaches_average
+		good = hp_entertainments_teaches_good
+		excellent = hp_entertainments_teaches_excellent
+		range = hp_entertainments_teaches_range
+	}
+
 	custom_employer_modifier_description = hp_entertainments_employer_desc
 
 	on_court_position_received = {

@@ -368,6 +368,8 @@ All are our own `hp_` modifiers, **with no fertility effects** (the tiers alread
 
 ## 12. Care (replaces the old care input and the lifelong upbringing modifiers)
 
+Names in the game since 2026-12-30 (the user's choice; this document and the keys keep the old ones): Harsh = **Neglected**, Hardship = **Overlooked**, Ordinary = **Ordinary**, Pampered = **Cherished**, Over-pampered = **Spoiled**.
+
 ### Input
 
 - **Need** is 1.0 a month.
@@ -1085,8 +1087,11 @@ After a design review. Principle: the game never forces the player to work the s
 - **Master of Entertainments** (hp_entertainments_court_position): duchy and up. Stress loss 2-10% and court grandeur
   1-4 by aptitude; fêtes cost a quarter less and bring half as much Splendor again. Stays if Splendor falls.
 - **Names** (2026-12-30, user's choice): "Harem Head" and "Harem Keeper" in all texts of the game; "Head of the Harem" stays only in comments and here.
-- **Warden** (hp_warden_court_position; "of the Children" dropped 2026-12-30): from the start since 2026-12-29 (section 22m). Children's opinion +2 to +10.
-  - For the Warden themselves: stewardship +1, children's opinion +10, learning lifestyle experience +10%.
+- **Full time** (2026-12-30): the Harem Keeper and the Warden are full time offices, so nobody has another one beside them (court_position_does_not_already_have_a_job_trigger, a vanilla trigger, copied with these two added).
+- **Numbers by aptitude** (2026-12-30): texts show the range only while the office is empty, and the one number that holds once it is filled (custom_scaling_employer_modifier_description, or a customizable localization for a task).
+- **Empty Warden** (2026-12-30): action_hp_no_warden, while a child lives in the household.
+- **Warden** (hp_warden_court_position; "of the Children" dropped 2026-12-30): from the start since 2026-12-29 (section 22m). The bonus to children's opinion was taken out on 2026-12-30.
+  - For the Warden themselves: stewardship +1, learning lifestyle experience +10%.
   - Aptitude: diplomacy and learning x2, up to 30 each; patient, calm and compassionate +5; impatient, wrathful, callous and sadistic -15. The spending on
     education adds 5 a level, Lavish no more than High (`hp_warden_education_aptitude`). Without it they come to 75 at most: excellent (80) takes 15 in both
     skills and all three traits at Low, two at Medium, one at High or Lavish.

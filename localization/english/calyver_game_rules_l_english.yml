@@ -89,7 +89,7 @@
  setting_calyver_child_mortality_low: "#high Low"
  setting_calyver_child_mortality_low_desc: "Half the normal chance that a young child of your [harem|E] dies of illness"
  setting_calyver_child_mortality_normal: "#high Normal"
- setting_calyver_child_mortality_normal_desc: "Each year a child of your [harem|E] under 6 has a 3% chance to die of illness: 1% if pampered, 6% in hardship, 10% in harsh hardship. Half that from 6 to 9"
+ setting_calyver_child_mortality_normal_desc: "Each year a child of your [harem|E] under 6 has a 3% chance to die of illness: 1% if Cherished or Spoiled, 6% if Overlooked, 9% if Neglected. Half that from 6 to 9"
  setting_calyver_child_mortality_high: "#high High"
  setting_calyver_child_mortality_high_desc: "One and a half times the normal chance that a young child of your [harem|E] dies of illness"
  setting_calyver_child_mortality_very_high: "#high Very High"

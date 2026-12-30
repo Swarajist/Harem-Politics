@@ -186,22 +186,14 @@ hp_warden_court_position = {
 		round = no
 	}
 
-	scaling_employer_modifiers = {
-		terrible = {
-			child_opinion = 2
-		}
-		poor = {
-			child_opinion = 4
-		}
-		average = {
-			child_opinion = 6
-		}
-		good = {
-			child_opinion = 8
-		}
-		excellent = {
-			child_opinion = 10
-		}
+	# hp_guardianship_wards_most
+	custom_scaling_employer_modifier_description = {
+		terrible = hp_warden_wards_terrible
+		poor = hp_warden_wards_poor
+		average = hp_warden_wards_average
+		good = hp_warden_wards_good
+		excellent = hp_warden_wards_excellent
+		range = hp_warden_wards_range
 	}
 
 	custom_employer_modifier_description = hp_warden_employer_desc
@@ -209,7 +201,6 @@ hp_warden_court_position = {
 	# For the Warden. No skill their aptitude goes by
 	modifier = {
 		stewardship = 1
-		child_opinion = 10
 		monthly_learning_lifestyle_xp_gain_mult = 0.1
 	}
 

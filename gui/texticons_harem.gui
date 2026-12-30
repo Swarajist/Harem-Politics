@@ -80,3 +80,12 @@ texticon = { # Splendor (gui/hp_harem_splendor.gui), as vanilla's legitimacy_ico
 		uv = { 0.05 0.05 1 1 }
 	}
 }
+texticon = { # The Warden, as vanilla's court_astrologer_icon
+	icon = hp_warden_icon
+	iconsize = {
+		texture = "gfx/interface/icons/court_position_types/hp_warden_court_position.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}

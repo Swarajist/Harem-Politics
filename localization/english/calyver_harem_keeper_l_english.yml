@@ -66,6 +66,11 @@
  action_hp_no_harem_keeper_label: "Empty $hp_harem_keeper_court_position$ Position"
  action_hp_no_harem_keeper_desc: "Your harem has no $hp_harem_keeper_court_position$. You can appoint one.\n\n#help A $hp_harem_keeper_court_position$ sees to your household's spending and shares the running of the harem with the [harem_head|E].#!"
  action_hp_no_harem_keeper_click: "#I Click to appoint one#!"
+ ### and for an empty Warden's (action_hp_no_warden) ###
+ action_hp_no_warden: "@hp_warden_icon! Employ a $hp_warden_court_position$"
+ action_hp_no_warden_label: "@hp_warden_icon! You are not employing a $hp_warden_court_position$"
+ action_hp_no_warden_desc: "You are not employing anyone in the $hp_warden_court_position$ [court_position|E], and there are [children|E] in your [hp_household|E] who could use one.\n\n#help A $hp_warden_court_position$ looks after the care and the [education|E] of these [children|E], and helps your [consorts|E] to raise more of them.#!"
+ action_hp_no_warden_click: "#I Click to view#!"
  # What a task costs a month; with nothing to pay its description says so in vanilla's words (COST_RESULT_NOTHING)
  HP_COST_HAREM_UPKEEP_LOW: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_low')|2]/month #weak (for each member of the [hp_household|E] and [child|E] in the [harem|E])#!"
  HP_COST_HAREM_UPKEEP_MEDIUM: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_medium')|2]/month #weak (for each member of the [hp_household|E] and [child|E] in the [harem|E])#!"

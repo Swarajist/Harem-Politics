@@ -1,5 +1,5 @@
 ﻿l_english:
- ### Childhood conditions: Hardship and Harsh ###
+ ### Childhood conditions: Overlooked and Neglected ###
  hp_child_cond_underfed_modifier: "Underfed"
  hp_child_cond_underfed_modifier_desc: "The nursery's portions shrink by the time they reach this child's bowl\n\n$EFFECT_LIST_BULLET$Each year a chance of growing [GetTrait('weak').GetName( GetNullCharacter )]\n$EFFECT_LIST_BULLET$Ends at 16, but may cost a point of [prowess|E] for life"
  hp_child_cond_malnourished_modifier: "Malnourished"
@@ -27,13 +27,13 @@
  hp_child_cond_envious_modifier: "Envious"
  hp_child_cond_envious_modifier_desc: "This child sees what their half-siblings are given, and counts every gift\n\n$EFFECT_LIST_BULLET$Ends at 16, but it may leave them vengeful, ambitious, or with a rival for life"
  hp_child_cond_resentful_modifier: "Resentful"
- hp_child_cond_resentful_modifier_desc: "Envy has curdled. This child blames the ruler, and every pampered half-sibling, for what they lack\n\n$EFFECT_LIST_BULLET$Thinks less of the ruler and their Pampered half-siblings\n$EFFECT_LIST_BULLET$Ends at 16, but it may leave them vengeful, ambitious, or with a rival for life"
+ hp_child_cond_resentful_modifier_desc: "Envy has curdled. This child blames the ruler, and every cherished half-sibling, for what they lack\n\n$EFFECT_LIST_BULLET$Thinks less of the ruler and their Cherished half-siblings\n$EFFECT_LIST_BULLET$Ends at 16, but it may leave them vengeful, ambitious, or with a rival for life"
  hp_child_cond_chores_modifier: "Chores"
  hp_child_cond_chores_modifier_desc: "With too few servants to go round, this child mends, fetches and counts linen like any maid\n\n$EFFECT_LIST_BULLET$Each year a chance of growing [GetTrait('strong').GetName( GetNullCharacter )]\n$EFFECT_LIST_BULLET$Ends at 16, but it may leave them diligent and careful with coin"
  hp_child_cond_drudgery_modifier: "Drudgery"
  hp_child_cond_drudgery_modifier_desc: "Hauling water and scrubbing floors: this child works the harem like a servant\n\n$EFFECT_LIST_BULLET$Each year a chance of growing [GetTrait('strong').GetName( GetNullCharacter )]\n$EFFECT_LIST_BULLET$Ends at 16, but it may leave them diligent and careful with coin"
 
- ### Childhood conditions: Pampered and Over-pampered ###
+ ### Childhood conditions: Cherished and Spoiled ###
  hp_child_cond_well_fed_modifier: "Well-Fed"
  hp_child_cond_well_fed_modifier_desc: "Rosy cheeks and a healthy appetite, with the best of the kitchens\n\n$EFFECT_LIST_BULLET$Each year a chance of growing [GetTrait('strong').GetName( GetNullCharacter )]\n$EFFECT_LIST_BULLET$Ends at 16"
  hp_child_cond_overfed_modifier: "Overfed"
