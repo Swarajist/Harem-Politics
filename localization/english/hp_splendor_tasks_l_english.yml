@@ -173,7 +173,11 @@
  ### Assist Consorts (hp_court_tutor_tasks.txt) ###
  hp_tutor_assist_consorts: "Assist Consorts"
  hp_tutor_assist_consorts_desc: "The $court_tutor_court_position$ helps your [consorts|E] with their own studies, and with raising their children."
- hp_tutor_assist_consorts_tt: "Every year, one of your [consorts|E] may improve their [education_trait|E] or gain [skills|E] in it$HP_NEXT_BULLET$[consorts|E] gain [learning_i]#P +1#! to [learning_i]#P +3#! [learning|E] for each of their [children|E] they are raising (based on [aptitude|E])$HP_NEXT_BULLET$[courtiers|E] of the same sex have #P +10#! [opinion|E] of the $court_tutor_court_position$"
+ hp_tutor_assist_consorts_tt: "Every year, one of your [consorts|E] may improve their [education_trait|E] or gain [skills|E] in it$HP_NEXT_BULLET$[consorts|E] gain [learning_i]#P +1#! to [learning_i]#P +3#! [learning|E] for each of their [children|E] they are raising (based on [aptitude|E])$HP_TUTOR_ASSIST_ON_TUTOR$"
+ # The section vanilla has for an employee_modifier. It closes the last bullet and the list; the last #N is closed by what the game puts after the text
+ HP_TUTOR_ASSIST_ON_TUTOR: "#!#!\n#S Effect on [GetCourtPositionType('court_tutor_court_position').GetName()]:#!#indent_newline:2 \nSame Gender Opinion: #P +10#!\n$MOD_STRESS_GAIN_MULT$: $MOD_STRESS_GAIN_PREFIX$#N +25%"
+ hp_tutor_assist_modifier: "$hp_tutor_assist_consorts$"
+ hp_tutor_assist_modifier_desc: "This character is helping the [consorts|E] with their studies and their children"
  hp_tutor_assist_opinion: "Assists Consorts"
  hp_tutor_same_sex_tt: "Is of the same sex as an adult [consort|E] at your court"
  hp_tutor_assist_title: "Time Well Spent"

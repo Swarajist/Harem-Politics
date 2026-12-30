@@ -97,6 +97,12 @@ hp_harem_masterpiece_worn_modifier = {
 	attraction_opinion = 10
 }
 
+# Assist Consorts: on the Tutor (hp_tutor_raising_effect)
+hp_tutor_assist_modifier = {
+	icon = stress_negative
+	stress_gain_mult = 0.25
+}
+
 # Assist Consorts: the Learning of a consort who raises children of their own (hp_tutor_raising_effect)
 hp_tutor_raising_modifier = {
 	icon = learning_positive

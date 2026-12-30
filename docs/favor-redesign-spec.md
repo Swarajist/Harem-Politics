@@ -1123,7 +1123,8 @@ After a design review. Principle: the game never forces the player to work the s
     of their education: +3 below 10, +2 below 16, +1 below 22, nothing from there on. The ruler gets a message.
   - Consorts who are guardian to children of their own have +1/+2/+3 Learning (terrible or poor/average or good/excellent) for each, up to five, while the
     task lasts (`hp_tutor_raising_modifier`, renewed monthly). That Learning doesn't count when it is judged how much they still have to learn.
-  - Courtiers of the Tutor's sex have +10 opinion of them (`hp_tutor_assist_opinion`, renewed monthly; the game has no such modifier).
+  - On the Tutor: Same Gender Opinion +10 (`hp_tutor_assist_opinion`: the ruler, courtiers and guests of their sex; the game has no such modifier) and
+    stress gain +25% (`hp_tutor_assist_modifier`), both renewed monthly. Their section of the tooltip is part of the task's own text.
 - **Task tooltips:** the game goes through on_start and on_end (hidden_effect too) for the tooltip of a post nobody holds, and even `exists = this`
   is an error in the log then: leave everything but the text and set_variable out, and let on_monthly give what is timed.
   One custom_tooltip per task, with `$HP_NEXT_BULLET$` between effects. Two of them make the game show an empty name and a colon.

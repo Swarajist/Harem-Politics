@@ -88,8 +88,25 @@ hp_tutor_teach_effect = {
 # Tutor leaves without the task ending
 hp_tutor_raising_effect = {
 	save_scope_as = hp_tutor_liege
-	# The courtiers of the Tutor's sex
-	every_courtier = {
+	# On the Tutor: more stress, and the opinion of everyone of their sex at court
+	scope:hp_tutor = {
+		if = {
+			limit = { has_character_modifier = hp_tutor_assist_modifier }
+			remove_character_modifier = hp_tutor_assist_modifier
+		}
+		add_character_modifier = {
+			modifier = hp_tutor_assist_modifier
+			days = 45
+		}
+	}
+	if = {
+		limit = { sex_same_as = scope:hp_tutor }
+		add_opinion = {
+			target = scope:hp_tutor
+			modifier = hp_tutor_assist_opinion
+		}
+	}
+	every_courtier_or_guest = {
 		limit = {
 			sex_same_as = scope:hp_tutor
 			NOT = { this = scope:hp_tutor }

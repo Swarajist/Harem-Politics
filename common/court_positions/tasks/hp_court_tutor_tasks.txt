@@ -33,9 +33,8 @@ hp_tutor_assist_consorts = {
 		}
 	}
 
-	employee_modifier = {
-		stress_gain_mult = 0.25
-	}
+	# What it does to the Tutor is given by hp_tutor_raising_effect and written out in the text of on_start: a line of our own can't stand among those of
+	# an employee_modifier, and there is no modifier for the opinion of one's own sex
 
 	on_start = {
 		# One text for all effects (HP_NEXT_BULLET)
