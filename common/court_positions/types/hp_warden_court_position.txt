@@ -216,6 +216,13 @@ hp_warden_court_position = {
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
 		# From an earlier time in the post: the task sets its own again if it is going (hp_warden_tasks.txt)
+		# The mothers have more room for their children (hp_guardianship_wards_most)
+		scope:liege = {
+			trigger_event = {
+				on_action = hp_guardianship_yearly
+				days = 1
+			}
+		}
 		scope:employee = {
 			if = {
 				limit = { has_variable = hp_warden_in_footsteps }

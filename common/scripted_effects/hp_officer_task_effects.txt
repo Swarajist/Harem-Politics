@@ -1090,30 +1090,83 @@ hp_wet_nurse_virtue_effect = {
 	}
 }
 
-# Scope: a ruler, once a month while Instill Virtue goes on. Their spiritual fulfillment grows faster with each virtuous child at court; gone within 45 days
-# of the end. Only with the DLC that has it (pam)
+# Scope: a ruler, once a month while Instill Virtue goes on. Their spiritual fulfillment grows faster with each virtuous child (hp_laws.txt). Only with the
+# DLC that has it (pam)
 hp_virtuous_children_effect = {
 	if = {
 		limit = {
 			is_ai = no
 			has_pam_dlc_trigger = yes
 		}
-		if = {
-			limit = { has_character_modifier = hp_virtuous_children_modifier }
-			remove_character_modifier = hp_virtuous_children_modifier
-		}
 		set_variable = {
 			name = hp_virtuous_children
-			value = hp_virtuous_children_value
+			value = {
+				value = hp_virtuous_children_value
+				max = 20
+			}
 			days = 45
 		}
 		if = {
-			limit = { var:hp_virtuous_children > 0 }
-			add_character_modifier = {
-				modifier = hp_virtuous_children_modifier
-				days = 45
-			}
+			limit = { var:hp_virtuous_children = 0 }
+			hp_virtuous_children_end_effect = yes
 		}
+		hp_virtuous_children_law_effect = { N = 1 }
+		hp_virtuous_children_law_effect = { N = 2 }
+		hp_virtuous_children_law_effect = { N = 3 }
+		hp_virtuous_children_law_effect = { N = 4 }
+		hp_virtuous_children_law_effect = { N = 5 }
+		hp_virtuous_children_law_effect = { N = 6 }
+		hp_virtuous_children_law_effect = { N = 7 }
+		hp_virtuous_children_law_effect = { N = 8 }
+		hp_virtuous_children_law_effect = { N = 9 }
+		hp_virtuous_children_law_effect = { N = 10 }
+		hp_virtuous_children_law_effect = { N = 11 }
+		hp_virtuous_children_law_effect = { N = 12 }
+		hp_virtuous_children_law_effect = { N = 13 }
+		hp_virtuous_children_law_effect = { N = 14 }
+		hp_virtuous_children_law_effect = { N = 15 }
+		hp_virtuous_children_law_effect = { N = 16 }
+		hp_virtuous_children_law_effect = { N = 17 }
+		hp_virtuous_children_law_effect = { N = 18 }
+		hp_virtuous_children_law_effect = { N = 19 }
+		hp_virtuous_children_law_effect = { N = 20 }
+	}
+}
+hp_virtuous_children_law_effect = {
+	if = {
+		limit = {
+			var:hp_virtuous_children = $N$
+			NOT = { has_realm_law = hp_virtuous_children_law_$N$ }
+		}
+		add_realm_law_skip_effects = hp_virtuous_children_law_$N$
+	}
+}
+hp_virtuous_children_end_effect = {
+	hp_virtuous_children_unlaw_effect = { N = 1 }
+	hp_virtuous_children_unlaw_effect = { N = 2 }
+	hp_virtuous_children_unlaw_effect = { N = 3 }
+	hp_virtuous_children_unlaw_effect = { N = 4 }
+	hp_virtuous_children_unlaw_effect = { N = 5 }
+	hp_virtuous_children_unlaw_effect = { N = 6 }
+	hp_virtuous_children_unlaw_effect = { N = 7 }
+	hp_virtuous_children_unlaw_effect = { N = 8 }
+	hp_virtuous_children_unlaw_effect = { N = 9 }
+	hp_virtuous_children_unlaw_effect = { N = 10 }
+	hp_virtuous_children_unlaw_effect = { N = 11 }
+	hp_virtuous_children_unlaw_effect = { N = 12 }
+	hp_virtuous_children_unlaw_effect = { N = 13 }
+	hp_virtuous_children_unlaw_effect = { N = 14 }
+	hp_virtuous_children_unlaw_effect = { N = 15 }
+	hp_virtuous_children_unlaw_effect = { N = 16 }
+	hp_virtuous_children_unlaw_effect = { N = 17 }
+	hp_virtuous_children_unlaw_effect = { N = 18 }
+	hp_virtuous_children_unlaw_effect = { N = 19 }
+	hp_virtuous_children_unlaw_effect = { N = 20 }
+}
+hp_virtuous_children_unlaw_effect = {
+	if = {
+		limit = { has_realm_law = hp_virtuous_children_law_$N$ }
+		remove_realm_law = hp_virtuous_children_law_$N$
 	}
 }
 

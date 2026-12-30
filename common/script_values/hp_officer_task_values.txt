@@ -742,9 +742,10 @@ hp_warden_virtue_chance = {
 		}
 	}
 }
-# Scope: a ruler. The children at their court with a virtue
+# Scope: a ruler. The children with a virtue: all at their court, and their own elsewhere
 hp_virtuous_children_value = {
 	value = 0
+	save_temporary_scope_as = hp_virtue_ruler
 	every_courtier = {
 		limit = {
 			is_adult = no
@@ -752,12 +753,13 @@ hp_virtuous_children_value = {
 		}
 		add = 1
 	}
-}
-# What hp_virtuous_children_modifier goes by
-hp_virtuous_children_scale = {
-	value = 0
-	if = {
-		limit = { has_variable = hp_virtuous_children }
-		add = var:hp_virtuous_children
+	every_child = {
+		limit = {
+			is_alive = yes
+			is_adult = no
+			num_virtuous_traits >= 1
+			NOT = { is_courtier_of = scope:hp_virtue_ruler }
+		}
+		add = 1
 	}
 }

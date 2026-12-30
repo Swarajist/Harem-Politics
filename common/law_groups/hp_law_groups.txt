@@ -1,0 +1,5 @@
+﻿## Harem Politics: laws nobody sees ##
+# No flag, so that the realm window doesn't list it, and no default, so that no ruler has one unless it is given (hp_virtuous_children_effect)
+hp_virtuous_children_laws = {
+	cumulative = no
+}

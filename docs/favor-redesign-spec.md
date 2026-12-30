@@ -1094,8 +1094,8 @@ After a design review. Principle: the game never forces the player to work the s
     ruler at court and able to teach), 50% whatever the aptitude (`hp_warden_orphan_chance`) that they appoint one from the court, the fittest for the
     child's focus with fewer than two wards (`hp_warden_guardians_effect`).
   - Wards of a mother in a player's harem (2026-12-30, `hp_guardianship_wards_most`): 2 as in vanilla, +1/+2/+3 with an average/good/excellent Warden. She takes
-    the eldest first, and those past two no more than one a year. She never gives one up, so nothing happens when the Warden dies or goes; there are only
-    no new ones past two. A child she has no room for has no teacher (-20 to the chance of a good year, about 0.7 levels of education by 16), keeps the
+    the eldest first: at a birth, a 6th birthday, a new Warden, each year, and a day after one of her wards comes of age, dies or goes. She never gives one
+    up, so nothing happens when the Warden dies or goes; there are only no new ones past two. A child she has no room for has no teacher (-20 to the chance of a good year, about 0.7 levels of education by 16), keeps the
     subject vanilla gives at six, and says so in the care tooltip. AI harems: no limit, as before.
   - Whatever their task, they may bring a child's care a step nearer to Ordinary on a birthday, 20% at terrible to 40% at excellent
     (`hp_warden_even_care_effect`, 2026-12-30): Over-pampered down, Hardship and Harsh up. It was Oversee Children's; no one's opinion changes with it now.
@@ -1109,7 +1109,7 @@ After a design review. Principle: the game never forces the player to work the s
     disinherited or a bastard; and always the primary heir.
   - Instill Virtue (task, 2026-12-30, `hp_warden_virtue_effect`): 10% at terrible to 30% at excellent on each birthday from 6: evenly a virtue gained (by the
     child's rite, while they have one personality trait at most) or a sin lost. The Warden must share the ruler's faith. With the DLC (pam) the ruler has
-    spiritual fulfillment gain +5% for each child at court with a virtue (`hp_virtuous_children_modifier`, renewed monthly, no cap). Vanilla's Wet Nurse has
+    spiritual fulfillment gain +5% for each child with a virtue, at court or their own, up to 20. It is a law nobody sees (hp_laws.txt), not a modifier. Vanilla's Wet Nurse has
     the same two additions, at vanilla's own chances (zzz_hp_vanilla_court_position_tasks.txt).
   - Teach the Children is gone (2026-12-30); something else is to take its place.
   - Steer Education (task, 2026-12-30, `hp_warden_steer_effect`): once a year, 30-90% by aptitude, one child of the household who needs it. Either their

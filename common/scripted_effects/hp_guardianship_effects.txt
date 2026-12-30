@@ -18,34 +18,16 @@ hp_guardianship_fill_slots_effect = {
 		}
 		remove_relation_guardian = scope:hp_guard_mother
 	}
-	# In a player's harem, two as with any guardian; the Warden lets her have more, but no more than one of those a year. She never gives one up, whatever
-	# becomes of the Warden
+	# In a player's harem, two as with any guardian, and more with a good Warden. She never gives one up, whatever becomes of the Warden
 	if = {
 		limit = {
 			scope:hp_guard_liege = { hp_favor_full_system_trigger = yes }
 		}
-		if = {
-			limit = { num_of_relation_ward < hp_guardianship_wards_base }
-			hp_guardianship_take_eldest_effect = yes
-		}
-		if = {
-			limit = { num_of_relation_ward < hp_guardianship_wards_base }
-			hp_guardianship_take_eldest_effect = yes
-		}
-		if = {
-			limit = {
-				num_of_relation_ward >= hp_guardianship_wards_base
-				num_of_relation_ward < scope:hp_guard_liege.hp_guardianship_wards_most
-				NOT = { has_variable = hp_guardianship_one_more }
-				any_child = { hp_guardian_waiting_child_trigger = yes }
-			}
-			hp_guardianship_take_eldest_effect = yes
-			set_variable = {
-				name = hp_guardianship_one_more
-				value = yes
-				days = 360
-			}
-		}
+		hp_guardianship_take_eldest_effect = yes
+		hp_guardianship_take_eldest_effect = yes
+		hp_guardianship_take_eldest_effect = yes
+		hp_guardianship_take_eldest_effect = yes
+		hp_guardianship_take_eldest_effect = yes
 	}
 	else = {
 		every_child = {
@@ -70,12 +52,15 @@ hp_guardianship_fill_slots_effect = {
 	}
 }
 
-# Root = as above. The eldest of those who wait for her
+# Root = as above. The eldest of those who wait for her, if she has room
 hp_guardianship_take_eldest_effect = {
-	ordered_child = {
-		limit = { hp_guardian_waiting_child_trigger = yes }
-		order_by = age
-		hp_guardianship_take_ward_effect = yes
+	if = {
+		limit = { num_of_relation_ward < scope:hp_guard_liege.hp_guardianship_wards_most }
+		ordered_child = {
+			limit = { hp_guardian_waiting_child_trigger = yes }
+			order_by = age
+			hp_guardianship_take_ward_effect = yes
+		}
 	}
 }
 

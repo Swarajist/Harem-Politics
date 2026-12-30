@@ -109,16 +109,3 @@ hp_tutor_raising_modifier = {
 		show_base_value = no
 	}
 }
-
-# Instill Virtue, the Warden's and the Wet Nurse's: for the ruler, by the virtuous children at court (hp_virtuous_children_effect)
-hp_virtuous_children_modifier = {
-	icon = piety_positive
-	character_spiritual_fulfillment_gain_mult = 0.05
-
-	scale = {
-		value = hp_virtuous_children_scale
-		desc = hp_virtuous_children_scale_desc
-		display_mode = scaled
-		show_base_value = no
-	}
-}
