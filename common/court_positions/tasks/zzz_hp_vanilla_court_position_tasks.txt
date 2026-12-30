@@ -117,9 +117,11 @@ court_tutor_teach_kids = {
 	}
 }
 
-# 00_wet_nurse_tasks.txt, 1.21.2. The changes: a child may lose a sin instead of gaining a virtue, and the ruler gains by the virtuous children at court
+# 00_wet_nurse_tasks.txt, 1.21.2. The changes: the Warden has it too, wherever the Wet Nurse is unlocked (the same DLC, or the rite); a child may have a sin
+# replaced instead of gaining a virtue; and the ruler gains by the virtuous children. For the Warden it works on the household's birthdays
+# (hp_warden_virtue_effect)
 wet_nurse_instill_virtue = {
-	court_position_types = { wet_nurse_court_position }
+	court_position_types = { wet_nurse_court_position hp_warden_court_position } # Harem Politics: the Warden
 
 	# Monthly cost for the task
 	cost = {
@@ -133,6 +135,15 @@ wet_nurse_instill_virtue = {
 		}
 	}
 
+	# Harem Politics: root = the ruler. For the Warden, what vanilla unlocks the Wet Nurse with
+	is_shown = {
+		OR = {
+			NOT = { hp_favor_full_system_trigger = yes }
+			has_bp2_dlc_trigger = yes
+			rite = { rite_has_parameter = free_wet_nurse_court_position }
+		}
+	}
+
 	is_valid_showing_failures_only = {
 		faith = scope:liege.faith
 	}
@@ -142,58 +153,72 @@ wet_nurse_instill_virtue = {
 	}
 
 	on_start = {
-		custom_tooltip = hp_wet_nurse_instill_virtue_tt # Harem Politics
+		custom_tooltip = hp_instill_virtue_tt # Harem Politics
+		set_variable = hp_warden_instilling
+	}
+
+	# Harem Politics
+	on_end = {
+		remove_variable = hp_warden_instilling
 	}
 
 	on_monthly = {
+		# Harem Politics: the game goes on with a task for the next holder without starting it
+		if = {
+			limit = { NOT = { has_variable = hp_warden_instilling } }
+			set_variable = hp_warden_instilling
+		}
 		save_scope_as = wetnurse_trait_giver
 		liege_or_court_owner = { save_scope_as = notification_character }
 		scope:notification_character = { hp_virtuous_children_effect = yes } # Harem Politics
-		scope:notification_character = {
-			random_courtier_or_guest = {
-				limit = {
-					is_adult = no
-					age >= 6
-					OR = { # Harem Politics: or a sin to lose
-						number_of_personality_traits < 3
-						num_sinful_traits >= 1
-					}
-					trigger_if = {
-						limit = {
-							any_relation = { type = guardian }
+		if = { # Harem Politics: the Warden has birthdays for it
+			limit = { has_court_position = wet_nurse_court_position }
+			scope:notification_character = {
+				random_courtier_or_guest = {
+					limit = {
+						is_adult = no
+						age >= 6
+						OR = { # Harem Politics: or a sin to lose
+							number_of_personality_traits < 3
+							num_sinful_traits >= 1
 						}
-						any_relation = {
-							type = guardian
-							NOT = { this = scope:notification_character }
-						}
-					}
-				}
-				random = {
-					chance = {
-						value = 1
-						add = {
-							value = "scope:wetnurse_trait_giver.aptitude(wet_nurse_court_position)"
-							multiply = 0.4
+						trigger_if = {
+							limit = {
+								any_relation = { type = guardian }
+							}
+							any_relation = {
+								type = guardian
+								NOT = { this = scope:notification_character }
+							}
 						}
 					}
-					hp_wet_nurse_virtue_effect = yes # Harem Politics
-				}
-			}
-			if = {
-				limit = {
-					is_adult = no
-					OR = { # Harem Politics: or a sin to lose
-						number_of_personality_traits < 3
-						num_sinful_traits >= 1
+					random = {
+						chance = {
+							value = 1
+							add = {
+								value = "scope:wetnurse_trait_giver.aptitude(wet_nurse_court_position)"
+								multiply = 0.4
+							}
+						}
+						hp_wet_nurse_virtue_effect = yes # Harem Politics
 					}
-					age >= 6
 				}
-				random = {
-					chance = {
-						value = 1
-						add = "scope:wetnurse_trait_giver.aptitude(court_tutor_court_position)"
+				if = {
+					limit = {
+						is_adult = no
+						OR = { # Harem Politics: or a sin to lose
+							number_of_personality_traits < 3
+							num_sinful_traits >= 1
+						}
+						age >= 6
 					}
-					hp_wet_nurse_virtue_effect = yes # Harem Politics
+					random = {
+						chance = {
+							value = 1
+							add = "scope:wetnurse_trait_giver.aptitude(court_tutor_court_position)"
+						}
+						hp_wet_nurse_virtue_effect = yes # Harem Politics
+					}
 				}
 			}
 		}

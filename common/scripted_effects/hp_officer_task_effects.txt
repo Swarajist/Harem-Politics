@@ -977,7 +977,7 @@ hp_warden_likeness_effect = {
 }
 
 # Root = a child judged on their birthday, scope:hp_care_liege. Instill Virtue: a virtue gained, while they have one personality trait at most
-# (hp_warden_likeness_trigger), or a sin lost
+# (hp_warden_likeness_trigger), or a sin replaced
 hp_warden_virtue_effect = {
 	if = {
 		limit = {
@@ -996,7 +996,7 @@ hp_warden_virtue_effect = {
 				}
 				50 = {
 					trigger = { num_sinful_traits >= 1 }
-					hp_lose_sin_effect = {
+					hp_replace_sin_effect = {
 						LIEGE = scope:hp_care_liege
 						TEACHER = scope:hp_care_liege.court_position:hp_warden_court_position
 					}
@@ -1042,9 +1042,11 @@ hp_gain_virtue_effect = {
 	}
 }
 
-# Root = a child. A personality trait of theirs that their rite holds for a sin goes. LIEGE hears of it; TEACHER's doing
-hp_lose_sin_effect = {
+# Root = a child. A personality trait of theirs that their rite holds for a sin makes way for one that is none, isn't against another of theirs, and that
+# vanilla has for their age (Lustful and Chaste from 13). LIEGE hears of it; TEACHER's doing
+hp_replace_sin_effect = {
 	clear_saved_scope = hp_sin_lost
+	clear_saved_scope = hp_sin_after
 	save_scope_as = hp_virtuous_child
 	random_trait_in_category = {
 		category = personality
@@ -1059,6 +1061,43 @@ hp_lose_sin_effect = {
 	}
 	if = {
 		limit = { exists = scope:hp_sin_lost }
+		random_trait_in_category = {
+			category = personality
+			limit = {
+				save_temporary_scope_as = hp_sin_maybe
+				scope:hp_virtuous_child = {
+					NOT = { has_trait = scope:hp_sin_maybe }
+					NOT = {
+						rite = { trait_is_sin_rite = scope:hp_sin_maybe }
+					}
+				}
+				NOT = {
+					any_opposite_trait = {
+						this != scope:hp_sin_lost
+						scope:hp_virtuous_child = { has_trait = prev }
+					}
+				}
+				trigger_if = {
+					limit = {
+						OR = {
+							this = trait:lustful
+							this = trait:chaste
+						}
+					}
+					scope:hp_virtuous_child = {
+						character_is_teen_or_older_trigger = yes
+						NOR = {
+							has_sexuality = none
+							has_sexuality = asexual
+						}
+					}
+				}
+			}
+			save_scope_as = hp_sin_after
+		}
+	}
+	if = {
+		limit = { exists = scope:hp_sin_after }
 		$TEACHER$ = { save_scope_as = hp_virtue_teacher }
 		$LIEGE$ = {
 			send_interface_message = {
@@ -1066,13 +1105,16 @@ hp_lose_sin_effect = {
 				title = hp_sin_lost_title
 				left_icon = scope:hp_virtuous_child
 				right_icon = scope:hp_virtue_teacher
-				scope:hp_virtuous_child = { remove_trait = scope:hp_sin_lost }
+				scope:hp_virtuous_child = {
+					remove_trait = scope:hp_sin_lost
+					add_trait = scope:hp_sin_after
+				}
 			}
 		}
 	}
 }
 
-# Root = a child at court; scope:wetnurse_trait_giver, scope:notification_character. Vanilla's Wet Nurse: its own virtue, or a sin lost
+# Root = a child at court; scope:wetnurse_trait_giver, scope:notification_character. Vanilla's Wet Nurse: its own virtue, or a sin replaced
 hp_wet_nurse_virtue_effect = {
 	random_list = {
 		50 = {
@@ -1082,7 +1124,7 @@ hp_wet_nurse_virtue_effect = {
 		}
 		50 = {
 			trigger = { num_sinful_traits >= 1 }
-			hp_lose_sin_effect = {
+			hp_replace_sin_effect = {
 				LIEGE = scope:notification_character
 				TEACHER = scope:wetnurse_trait_giver
 			}

@@ -13,7 +13,20 @@ hp_court_tutor_duty = {
 	}
 }
 
-# Instill Virtue (hp_warden_instill_virtue, wet_nurse_instill_virtue): what it does for the ruler, if they have the DLC with spiritual fulfillment
+# Instill Virtue (wet_nurse_instill_virtue): a player with a harem has it from the Warden, anyone else from the Wet Nurse
+hp_instill_virtue = {
+	type = character
+
+	text = {
+		trigger = { hp_favor_full_system_trigger = yes }
+		localization_key = HP_INSTILL_VIRTUE_WARDEN
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_INSTILL_VIRTUE_NURSE
+	}
+}
+# Instill Virtue: what it does for the ruler, if they have the DLC with spiritual fulfillment
 hp_virtue_fulfillment = {
 	type = character
 

@@ -187,7 +187,7 @@ hp_warden_likeness_trigger = {
 		}
 	}
 }
-# Scope: a ruler. The Warden teaches the household's children virtue (hp_warden_instill_virtue)
+# Scope: a ruler. The Warden teaches the household's children virtue (wet_nurse_instill_virtue)
 hp_warden_virtue_trigger = {
 	court_position:hp_warden_court_position ?= { has_variable = hp_warden_instilling }
 }

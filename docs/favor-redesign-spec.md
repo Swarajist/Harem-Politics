@@ -1108,7 +1108,8 @@ After a design review. Principle: the game never forces the player to work the s
     household. May inherit (`hp_warden_heir_trigger`): the ruler's child, of the sex their laws favor, of the ruler's own sex under equal laws, not
     disinherited or a bastard; and always the primary heir.
   - Instill Virtue (task, 2026-12-30, `hp_warden_virtue_effect`): 10% at terrible to 30% at excellent on each birthday from 6: evenly a virtue gained (by the
-    child's rite, while they have one personality trait at most) or a sin lost. The Warden must share the ruler's faith. With the DLC (pam) the ruler has
+    child's rite, while they have one personality trait at most) or a sin replaced by a trait that is none.
+    It is vanilla's own task of the Wet Nurse (wet_nurse_instill_virtue), and the Warden has it only where vanilla unlocks her (DLC bp2 or the rite). The Warden must share the ruler's faith. With the DLC (pam) the ruler has
     spiritual fulfillment gain +5% for each child with a virtue, at court or their own, up to 20. It is a law nobody sees (hp_laws.txt), not a modifier. Vanilla's Wet Nurse has
     the same two additions, at vanilla's own chances (zzz_hp_vanilla_court_position_tasks.txt).
   - Teach the Children is gone (2026-12-30); something else is to take its place.
