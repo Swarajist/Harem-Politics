@@ -104,6 +104,11 @@ hp_duties_measure_effect = {
 		name = hp_harem_education_n
 		value = hp_harem_education_pupil_count
 	}
+	# What the Warden's aptitude goes by (hp_warden_load)
+	set_variable = {
+		name = hp_warden_children
+		value = hp_warden_children_count
+	}
 }
 
 # Scope: a ruler (not root). The modifiers of the tasks under way: Run the Palace Workshops' prosperity and Maintain Decorum, by

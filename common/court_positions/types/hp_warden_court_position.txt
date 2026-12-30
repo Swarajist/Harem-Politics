@@ -22,14 +22,14 @@ hp_warden_court_position = {
 		value = 0
 		add = {
 			value = diplomacy
-			multiply = 2
-			max = 30
+			multiply = 2.5
+			max = 40
 			desc = court_position_skill_diplomacy
 		}
 		add = {
 			value = learning
-			multiply = 2
-			max = 30
+			multiply = 2.5
+			max = 40
 			desc = court_position_skill_learning
 		}
 		if = {
@@ -88,13 +88,43 @@ hp_warden_court_position = {
 				desc = court_position_incapable_trait
 			}
 		}
-		# The spending on education (hp_warden_education_aptitude): without it they come to 75 at most, and excellent is 80
+		# The more children there are to look after, the harder it is, and the spending on their education makes up for it (hp_warden_load,
+		# hp_warden_education_aptitude)
 		if = {
 			limit = {
-				employer ?= { hp_warden_education_aptitude > 0 }
+				liege ?= { hp_warden_load > 0 }
 			}
 			add = {
-				value = employer.hp_warden_education_aptitude
+				value = liege.hp_warden_load
+				multiply = -1
+				desc = hp_warden_load_desc
+			}
+		}
+		else_if = {
+			limit = {
+				host ?= { hp_warden_load > 0 }
+			}
+			add = {
+				value = host.hp_warden_load
+				multiply = -1
+				desc = hp_warden_load_desc
+			}
+		}
+		if = {
+			limit = {
+				liege ?= { hp_warden_education_aptitude > 0 }
+			}
+			add = {
+				value = liege.hp_warden_education_aptitude
+				desc = HP_HAREM_EDUCATION
+			}
+		}
+		else_if = {
+			limit = {
+				host ?= { hp_warden_education_aptitude > 0 }
+			}
+			add = {
+				value = host.hp_warden_education_aptitude
 				desc = HP_HAREM_EDUCATION
 			}
 		}

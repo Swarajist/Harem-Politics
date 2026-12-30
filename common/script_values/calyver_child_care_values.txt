@@ -193,8 +193,8 @@ hp_child_condition_cap = {
 		value = 1
 	}
 }
-hp_child_condition_chance_mild = 40 # a new condition at Hardship or Pampered
-hp_child_condition_chance_strong = 60 # at Harsh or Over-pampered
+hp_child_condition_chance_mild = 20 # a new condition at Hardship or Pampered
+hp_child_condition_chance_strong = 30 # at Harsh or Over-pampered
 hp_child_condition_linger_clear = 50 # each condition's chance to clear on an Ordinary birthday
 hp_child_cond_fevers_ill_chance = 20 # Fevers: yearly chance of falling Ill
 hp_child_cond_scrapper_wound_chance = 25 # Scrapper: yearly chance of a scuffle that leaves a mark

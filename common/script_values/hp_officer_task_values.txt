@@ -673,11 +673,69 @@ hp_harem_education_level = {
 		value = var:hp_harem_education
 	}
 }
-# Scope: a ruler. What the spending adds to their Warden's aptitude: 5 a level; Lavish adds no more than High
+# Scope: a ruler. The children under 16 of their household, whom the Warden looks after (var:hp_warden_children, counted monthly: hp_duties_measure_effect)
+hp_warden_children_count = {
+	value = 0
+	save_temporary_scope_as = hp_education_ruler
+	every_courtier = {
+		limit = {
+			is_adult = no
+			OR = {
+				is_child_of = scope:hp_education_ruler
+				hp_household_member_trigger = { LIEGE = scope:hp_education_ruler }
+			}
+		}
+		add = 1
+	}
+}
+# Scope: a ruler. What they take from the Warden's aptitude: 2.5 for each past the fourth. Past 24 it is no worse
+hp_warden_load = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_warden_children }
+		add = var:hp_warden_children
+	}
+	max = 24
+	subtract = 4
+	min = 0
+	multiply = 2.5
+}
+# Scope: a ruler. What the spending on education gives back of that: the Warden manages 8 children at Low, 12 at Medium, 16 at High and 24 at Lavish as
+# well as they do 4
+hp_warden_relief_low = {
+	value = 10
+	max = hp_warden_load
+}
+hp_warden_relief_medium = {
+	value = 20
+	max = hp_warden_load
+}
+hp_warden_relief_high = {
+	value = 30
+	max = hp_warden_load
+}
+hp_warden_relief_lavish = {
+	value = 50
+	max = hp_warden_load
+}
 hp_warden_education_aptitude = {
-	value = hp_harem_education_level
-	max = 3
-	multiply = 5
+	value = 0
+	if = {
+		limit = { hp_harem_education_level >= 4 }
+		value = hp_warden_relief_lavish
+	}
+	else_if = {
+		limit = { hp_harem_education_level = 3 }
+		value = hp_warden_relief_high
+	}
+	else_if = {
+		limit = { hp_harem_education_level = 2 }
+		value = hp_warden_relief_medium
+	}
+	else_if = {
+		limit = { hp_harem_education_level = 1 }
+		value = hp_warden_relief_low
+	}
 }
 hp_harem_education_pupil_count = {
 	value = 0

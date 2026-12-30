@@ -196,6 +196,7 @@
  hp_warden_wards_average: "$hp_warden_wards$#P +1#!"
  hp_warden_wards_good: "$hp_warden_wards$#P +2#!"
  hp_warden_wards_excellent: "$hp_warden_wards$#P +3#!"
+ hp_warden_load_desc: "[children|E] in the [hp_household|E]"
  hp_warden_trait_patient: "$trait_patient$"
  hp_warden_trait_calm: "$trait_calm$"
  hp_warden_trait_compassionate: "$trait_compassionate$"

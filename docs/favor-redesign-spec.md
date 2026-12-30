@@ -461,7 +461,7 @@ Strong.
 
 1. **Holding and gaining.** A child holds at most 1 condition at Hardship or Pampered, 2 at Harsh or Over-pampered (2026-12-30; 3 before). What is too many
    goes at random on the birthday. A plot's condition takes the place of another. Each birthday rolls one new condition from their
-   current tier: 40% at Hardship or Pampered, 60% at Harsh or Over-pampered.
+   current tier: 20% at Hardship or Pampered, 30% at Harsh or Over-pampered (2026-12-31; 40 and 60 before).
 2. **One tier on the same side:** every held condition turns into its counterpart (Underfed ↔ Malnourished, …).
 3. **Ordinary:** conditions linger; each has a 50% chance to clear on each Ordinary birthday.
 4. **Crossing sides:** all old conditions clear at once.
@@ -1093,9 +1093,9 @@ After a design review. Principle: the game never forces the player to work the s
 - **Empty Warden** (2026-12-30): action_hp_no_warden, while a child lives in the household.
 - **Warden** (hp_warden_court_position; "of the Children" dropped 2026-12-30): from the start since 2026-12-29 (section 22m). The bonus to children's opinion was taken out on 2026-12-30.
   - For the Warden themselves: stewardship +1, learning lifestyle experience +10%.
-  - Aptitude: diplomacy and learning x2, up to 30 each; patient, calm and compassionate +5; impatient, wrathful, callous and sadistic -15. The spending on
-    education adds 5 a level, Lavish no more than High (`hp_warden_education_aptitude`). Without it they come to 75 at most: excellent (80) takes 15 in both
-    skills and all three traits at Low, two at Medium, one at High or Lavish.
+  - Aptitude (2026-12-31): diplomacy and learning x2.5, up to 40 each; patient, calm and compassionate +5; impatient, wrathful, callous and sadistic -15:
+    95 at most. Each child under 16 of the household past the fourth takes 2.5 (`hp_warden_load`), counted up to 24 children (-50). The spending on education
+    gives back up to 10/20/30/50 from Low to Lavish (`hp_warden_education_aptitude`), so 8/12/16/24 children are managed as well as 4.
   - They no longer teach children themselves. Once a year (`hp_warden_yearly`), for each orphan at court from 5 on without a guardian (neither parent but the
     ruler at court and able to teach), 50% whatever the aptitude (`hp_warden_orphan_chance`) that they appoint one from the court, the fittest for the
     child's focus with fewer than two wards (`hp_warden_guardians_effect`), never one of the ruler's consorts (2026-12-30).
