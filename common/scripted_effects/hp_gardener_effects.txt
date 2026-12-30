@@ -231,10 +231,3 @@ hp_gardener_perfume_wear_effect = {
 	}
 	hp_favor_refresh_effect = yes
 }
-hp_gardener_perfume_wear_end_effect = {
-	if = {
-		limit = { has_variable = hp_gardener_wears_perfume }
-		remove_variable = hp_gardener_wears_perfume
-	}
-	hp_favor_refresh_effect = yes
-}

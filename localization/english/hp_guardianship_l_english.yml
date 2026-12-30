@@ -4,7 +4,5 @@
  hp_harem_child_cannot_hold_land: "Is not a [child|E] of the [harem|E], who can only be granted [titles|E] once they come of age"
  hp_child_rank_5_title: "Brilliant at Sixteen"
  hp_child_rank_5_desc: "[hp_brilliant.GetShortUIName] has done better than any teacher could ask"
- hp_court_tutor_effects_vanilla: "$BULLET$Acts as [guardian|E] for [children|E] without one\n$BULLET$Unlocks the #V $make_child_learn_language_interaction$#! [interaction|E]"
- hp_court_tutor_effects_harem: "$BULLET$Teaches the adults of your court. Its [children|E] are in the care of the $hp_warden_court_position$"
  hp_court_tutor_duty_vanilla: "is in charge of the [education|E] of all children at court, and their skill will influence how much they influence the students. Children can still have individual [guardians|E]."
  hp_court_tutor_duty_harem: "is there for the ruler and for everyone at court who has come of age. The children are taught by others."

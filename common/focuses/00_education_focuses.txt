@@ -81,6 +81,14 @@ education_diplomacy = {
 				is_adult = no
 			}
 			add_character_flag = diplomacy_previous_education
+			# Harem Politics: the ruler's doing, not the harem's. Steer Education leaves it alone
+			if = {
+				limit = {
+					NOT = { has_variable = hp_focus_unlocked }
+					court_owner ?= { hp_favor_full_system_trigger = yes }
+				}
+				set_variable = hp_focus_by_ruler
+			}
 			if = {
 				limit = {
 					has_variable = education_diplomacy_variable
@@ -216,6 +224,14 @@ education_martial = {
 				is_adult = no
 			}
 			add_character_flag = martial_previous_education
+			# Harem Politics: the ruler's doing, not the harem's. Steer Education leaves it alone
+			if = {
+				limit = {
+					NOT = { has_variable = hp_focus_unlocked }
+					court_owner ?= { hp_favor_full_system_trigger = yes }
+				}
+				set_variable = hp_focus_by_ruler
+			}
 			if = {
 				limit = {
 					has_variable = education_martial_variable
@@ -360,6 +376,14 @@ education_stewardship = {
 				is_adult = no
 			}
 			add_character_flag = stewardship_previous_education
+			# Harem Politics: the ruler's doing, not the harem's. Steer Education leaves it alone
+			if = {
+				limit = {
+					NOT = { has_variable = hp_focus_unlocked }
+					court_owner ?= { hp_favor_full_system_trigger = yes }
+				}
+				set_variable = hp_focus_by_ruler
+			}
 			if = {
 				limit = {
 					has_variable = education_stewardship_variable
@@ -488,6 +512,14 @@ education_learning = {
 				is_adult = no
 			}
 			add_character_flag = learning_previous_education
+			# Harem Politics: the ruler's doing, not the harem's. Steer Education leaves it alone
+			if = {
+				limit = {
+					NOT = { has_variable = hp_focus_unlocked }
+					court_owner ?= { hp_favor_full_system_trigger = yes }
+				}
+				set_variable = hp_focus_by_ruler
+			}
 			if = {
 				limit = {
 					has_variable = education_learning_variable
@@ -618,6 +650,14 @@ education_intrigue = {
 				is_adult = no
 			}
 			add_character_flag = intrigue_previous_education
+			# Harem Politics: the ruler's doing, not the harem's. Steer Education leaves it alone
+			if = {
+				limit = {
+					NOT = { has_variable = hp_focus_unlocked }
+					court_owner ?= { hp_favor_full_system_trigger = yes }
+				}
+				set_variable = hp_focus_by_ruler
+			}
 			if = {
 				limit = {
 					has_variable = education_intrigue_variable

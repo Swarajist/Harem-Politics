@@ -1,17 +1,5 @@
 ﻿## Harem Politics: what the Court Tutor's description says to a player (localization/replace/english/hp_court_tutor_l_english.yml) ##
 # With a harem the children are the Warden's (hp_warden_court_position.txt)
-hp_court_tutor_effects = {
-	type = character
-
-	text = {
-		trigger = { hp_favor_full_system_trigger = yes }
-		localization_key = hp_court_tutor_effects_harem
-	}
-	text = {
-		fallback = yes
-		localization_key = hp_court_tutor_effects_vanilla
-	}
-}
 hp_court_tutor_duty = {
 	type = character
 

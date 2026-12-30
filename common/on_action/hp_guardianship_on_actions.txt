@@ -192,9 +192,13 @@ hp_guardianship_mother_refill = {
 
 hp_guardianship_coming_of_age = {
 	trigger = {
-		has_variable = hp_focus_by_mother
+		OR = {
+			has_variable = hp_focus_by_mother
+			has_variable = hp_focus_by_ruler
+		}
 	}
 	effect = {
 		remove_variable = hp_focus_by_mother
+		remove_variable = hp_focus_by_ruler
 	}
 }

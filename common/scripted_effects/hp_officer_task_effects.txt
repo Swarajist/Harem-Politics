@@ -798,6 +798,22 @@ hp_warden_steer_effect = {
 		}
 		scope:hp_steered ?= { hp_warden_steer_child_effect = yes }
 	}
+	# And any of the children may take after the Warden. The ruler isn't told
+	court_position:hp_warden_court_position ?= { save_scope_as = hp_warden_model }
+	every_courtier = {
+		limit = {
+			hp_study_pupil_trigger = yes
+			hp_warden_likeness_trigger = { LIKE = scope:hp_warden_model }
+		}
+		random = {
+			chance = hp_warden_likeness_own_chance
+			hp_warden_likeness_effect = { LIKE = scope:hp_warden_model }
+			if = {
+				limit = { exists = scope:hp_warden_likeness }
+				add_trait = scope:hp_warden_likeness
+			}
+		}
+	}
 }
 
 # Root = the child, scope:hp_orphan_liege. They take up a subject that suits them, if theirs doesn't; and if whoever teaches them is poor both in it and
@@ -960,31 +976,31 @@ hp_warden_footsteps_effect = {
 				}
 			}
 		}
-		# And one of the ruler's personality traits, whatever it is. Only for a child who shares none with them yet; it is one of the three a child
-		# gains (hp_warden_likeness_trigger)
+		# And one of the ruler's personality traits, whatever it is
 		if = {
 			limit = { hp_warden_likeness_trigger = { LIKE = scope:hp_care_liege } }
 			random = {
 				chance = hp_warden_likeness_chance
+				save_scope_as = hp_warden_pupil
 				hp_warden_likeness_effect = { LIKE = scope:hp_care_liege }
-			}
-		}
-		# Or one of the Warden's, by the same rules
-		scope:hp_care_liege.court_position:hp_warden_court_position ?= { save_scope_as = hp_warden_model }
-		if = {
-			limit = {
-				exists = scope:hp_warden_model
-				hp_warden_likeness_trigger = { LIKE = scope:hp_warden_model }
-			}
-			random = {
-				chance = hp_warden_likeness_own_chance
-				hp_warden_likeness_effect = { LIKE = scope:hp_warden_model }
+				if = {
+					limit = { exists = scope:hp_warden_likeness }
+					scope:hp_care_liege = {
+						send_interface_message = {
+							type = event_generic_good
+							title = hp_warden_footsteps_title
+							left_icon = scope:hp_warden_pupil
+							right_icon = court_position:hp_warden_court_position
+							scope:hp_warden_pupil = { add_trait = scope:hp_warden_likeness }
+						}
+					}
+				}
 			}
 		}
 	}
 }
-# Root = a child, scope:hp_care_liege. A personality trait of LIKE's (the ruler or the Warden) that isn't against one of their own. Lustful and Chaste, which vanilla keeps for
-# 13 and later, aren't passed on
+# Root = a child. scope:hp_warden_likeness = a personality trait of LIKE's (the ruler or the Warden) that isn't against one of the child's own, if there is
+# one. Not Lustful or Chaste, which vanilla keeps for 13 and later
 hp_warden_likeness_effect = {
 	clear_saved_scope = hp_warden_likeness
 	save_scope_as = hp_warden_pupil
@@ -1001,26 +1017,6 @@ hp_warden_likeness_effect = {
 			}
 		}
 		save_scope_as = hp_warden_likeness
-	}
-	# The ruler hears of a trait of their own
-	if = {
-		limit = {
-			exists = scope:hp_warden_likeness
-			$LIKE$ = scope:hp_care_liege
-		}
-		scope:hp_care_liege = {
-			send_interface_message = {
-				type = event_generic_good
-				title = hp_warden_footsteps_title
-				left_icon = scope:hp_warden_pupil
-				right_icon = court_position:hp_warden_court_position
-				scope:hp_warden_pupil = { add_trait = scope:hp_warden_likeness }
-			}
-		}
-	}
-	else_if = {
-		limit = { exists = scope:hp_warden_likeness }
-		add_trait = scope:hp_warden_likeness
 	}
 }
 

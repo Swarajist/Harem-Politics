@@ -88,6 +88,17 @@ hp_tutor_teach_effect = {
 # Tutor leaves without the task ending
 hp_tutor_raising_effect = {
 	save_scope_as = hp_tutor_liege
+	# The courtiers of the Tutor's sex
+	every_courtier = {
+		limit = {
+			sex_same_as = scope:hp_tutor
+			NOT = { this = scope:hp_tutor }
+		}
+		add_opinion = {
+			target = scope:hp_tutor
+			modifier = hp_tutor_assist_opinion
+		}
+	}
 	every_consort = {
 		limit = {
 			OR = {
@@ -104,18 +115,12 @@ hp_tutor_raising_effect = {
 			set_variable = {
 				name = hp_tutor_raising
 				value = hp_tutor_raising_value
+				days = 45
 			}
 			add_character_modifier = {
 				modifier = hp_tutor_raising_modifier
 				days = 45
 			}
 		}
-	}
-}
-hp_tutor_raising_end_effect = {
-	every_consort = {
-		limit = { has_variable = hp_tutor_raising }
-		remove_variable = hp_tutor_raising
-		remove_character_modifier = hp_tutor_raising_modifier
 	}
 }

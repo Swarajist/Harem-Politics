@@ -139,6 +139,7 @@ hp_warden_wrong_subject_trigger = {
 		has_trait = bossy
 		has_trait = pensive
 	}
+	NOT = { has_variable = hp_focus_by_ruler } # Changed by the ruler (00_education_focuses.txt)
 	NOT = { hp_study_subject_suits_trigger = yes }
 	NAND = {
 		has_game_rule = calyver_harem_education_heir
@@ -160,7 +161,6 @@ hp_orphan_guardian_trigger = {
 	is_physically_able_adult = yes
 	is_imprisoned = no
 	num_of_relation_ward < 2
-	NOT = { has_court_position = court_tutor_court_position } # They teach the adults
 	hp_orphan_guardian_value >= hp_orphan_guardian_least
 }
 
@@ -181,24 +181,14 @@ hp_warden_teaches_trigger = {
 hp_warden_footsteps_trigger = {
 	court_position:hp_warden_court_position ?= { has_variable = hp_warden_in_footsteps }
 }
-# Root = a child of the household on a birthday. They can still take after LIKE (the ruler or the Warden): they share no personality trait, and one more leaves them with three at
-# most. Vanilla gives a child theirs at 9, 11 and 13, up to a year late, and none while they have three: at 10 and 12 a third may be on its way already
+# Root = a child of the household. They can still take after LIKE (the ruler or the Warden): they share no personality trait, and have one at most.
+# Vanilla may have another on its way already, and three is all a child should come to
 hp_warden_likeness_trigger = {
+	number_of_personality_traits < 2
 	NOT = {
 		number_of_personality_traits_in_common = {
 			target = $LIKE$
 			value >= 1
-		}
-	}
-	OR = {
-		number_of_personality_traits < 2
-		AND = {
-			number_of_personality_traits = 2
-			age <= 13
-			NOR = {
-				age = 10
-				age = 12
-			}
 		}
 	}
 }

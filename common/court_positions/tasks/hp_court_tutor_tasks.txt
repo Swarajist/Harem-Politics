@@ -16,23 +16,18 @@ hp_tutor_assist_consorts = {
 	# Root = the ruler
 	is_shown = {
 		is_ai = no
-		any_consort = { count >= 1 }
 	}
 
 	is_valid_showing_failures_only = {
 		custom_tooltip = {
 			text = hp_tutor_same_sex_tt
-			# Without a Tutor there is nobody to ask it of
-			trigger_if = {
-				limit = { exists = this }
-				save_temporary_scope_as = hp_tutor
-				scope:liege = {
-					save_temporary_scope_as = hp_tutor_liege
-					any_consort = {
-						is_adult = yes
-						is_courtier_of = scope:hp_tutor_liege
-						sex_same_as = scope:hp_tutor
-					}
+			save_temporary_scope_as = hp_tutor
+			scope:liege = {
+				save_temporary_scope_as = hp_tutor_liege
+				any_consort = {
+					is_adult = yes
+					is_courtier_of = scope:hp_tutor_liege
+					sex_same_as = scope:hp_tutor
 				}
 			}
 		}
@@ -43,27 +38,11 @@ hp_tutor_assist_consorts = {
 	}
 
 	on_start = {
-		# One text for both effects (HP_NEXT_BULLET)
+		# One text for all effects (HP_NEXT_BULLET)
 		custom_tooltip = hp_tutor_assist_consorts_tt
-		# The tooltip goes through this too, even when nobody holds the post
-		hidden_effect = {
-			if = {
-				limit = { exists = this }
-				save_scope_as = hp_tutor
-				scope:liege = { hp_tutor_raising_effect = yes }
-			}
-		}
 	}
 
-	on_end = {
-		hidden_effect = {
-			if = {
-				limit = { exists = this }
-				scope:liege = { hp_tutor_raising_end_effect = yes }
-			}
-		}
-	}
-
+	# What it gives lasts 45 days, so it ends by itself
 	on_monthly = {
 		save_scope_as = hp_tutor
 		scope:liege = { hp_tutor_raising_effect = yes }
