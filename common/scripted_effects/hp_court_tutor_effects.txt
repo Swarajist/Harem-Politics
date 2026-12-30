@@ -1,0 +1,120 @@
+﻿## Harem Politics: the Court Tutor's Assist Consorts (hp_court_tutor_tasks.txt) ##
+# Scope: a player ruler; scope:hp_tutor. A year of it: at most one consort gets something out of it, those who know least more often. Their education goes
+# up a level, or else they gain 1 to 3 of its skill
+hp_tutor_assist_effect = {
+	save_scope_as = hp_tutor_liege
+	random = {
+		chance = hp_tutor_assist_chance
+		random_consort = {
+			limit = { hp_tutor_pupil_trigger = yes }
+			weight = {
+				base = 0
+				modifier = { add = hp_tutor_need_value }
+			}
+			save_scope_as = hp_tutored
+		}
+		scope:hp_tutored ?= {
+			random = {
+				chance = hp_tutor_rank_chance
+				save_scope_value_as = {
+					name = hp_tutor_ranks
+					value = yes
+				}
+			}
+			if = {
+				limit = { has_education_diplomacy_trigger = yes }
+				hp_tutor_teach_effect = { SKILL = diplomacy }
+			}
+			else_if = {
+				limit = { has_education_martial_trigger = yes }
+				hp_tutor_teach_effect = { SKILL = martial }
+			}
+			else_if = {
+				limit = { has_education_stewardship_trigger = yes }
+				hp_tutor_teach_effect = { SKILL = stewardship }
+			}
+			else_if = {
+				limit = { has_education_intrigue_trigger = yes }
+				hp_tutor_teach_effect = { SKILL = intrigue }
+			}
+			else_if = {
+				limit = { has_education_learning_trigger = yes }
+				hp_tutor_teach_effect = { SKILL = learning }
+			}
+		}
+	}
+}
+
+# Root = the consort, scope:hp_tutor_liege, scope:hp_tutor; scope:hp_tutor_ranks if their education goes up. Nothing if it doesn't and the skill has come as far
+# as this takes it
+hp_tutor_teach_effect = {
+	if = {
+		limit = {
+			OR = {
+				exists = scope:hp_tutor_ranks
+				$SKILL$ < hp_tutor_skill_cap
+			}
+		}
+		scope:hp_tutor_liege = {
+			send_interface_message = {
+				type = event_generic_good
+				title = hp_tutor_assist_title
+				left_icon = scope:hp_tutored
+				right_icon = scope:hp_tutor
+				scope:hp_tutored = {
+					if = {
+						limit = { exists = scope:hp_tutor_ranks }
+						change_trait_rank = {
+							trait = education_$SKILL$
+							rank = 1
+						}
+					}
+					else_if = {
+						limit = { $SKILL$ < 10 }
+						add_$SKILL$_skill = 3
+					}
+					else_if = {
+						limit = { $SKILL$ < 16 }
+						add_$SKILL$_skill = 2
+					}
+					else = { add_$SKILL$_skill = 1 }
+				}
+			}
+		}
+	}
+}
+
+# Scope: a player ruler; scope:hp_tutor. The consorts who raise children of their own learn along with them: renewed each month, and gone soon after if the
+# Tutor leaves without the task ending
+hp_tutor_raising_effect = {
+	every_consort = {
+		limit = {
+			OR = {
+				has_character_modifier = hp_tutor_raising_modifier
+				hp_tutor_raises_trigger = yes
+			}
+		}
+		if = {
+			limit = { has_character_modifier = hp_tutor_raising_modifier }
+			remove_character_modifier = hp_tutor_raising_modifier
+		}
+		if = {
+			limit = { hp_tutor_raises_trigger = yes }
+			set_variable = {
+				name = hp_tutor_raising
+				value = hp_tutor_raising_value
+			}
+			add_character_modifier = {
+				modifier = hp_tutor_raising_modifier
+				days = 45
+			}
+		}
+	}
+}
+hp_tutor_raising_end_effect = {
+	every_consort = {
+		limit = { has_variable = hp_tutor_raising }
+		remove_variable = hp_tutor_raising
+		remove_character_modifier = hp_tutor_raising_modifier
+	}
+}

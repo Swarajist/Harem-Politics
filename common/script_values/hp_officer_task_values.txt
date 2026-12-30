@@ -218,9 +218,10 @@ hp_task_chambers_share = {
 # Whisper Network, in gold a month
 hp_task_network_cost = 1
 
-# The Warden (hp_warden_court_position). Scope: a ruler who has one. The chance in percent that they find a child a guardian in a year: 30 at terrible to
-# 90 at excellent
-hp_warden_guardian_chance = {
+# The Warden (hp_warden_court_position). The chance in percent that they find a child without a guardian one in a year, whoever they are
+hp_warden_orphan_chance = 50
+# Scope: a ruler who has one. The chance in percent that Steer Education gets somewhere in a year: 30 at terrible to 90 at excellent
+hp_warden_steer_chance = {
 	value = 30
 	if = {
 		limit = { exists = court_position:hp_warden_court_position }

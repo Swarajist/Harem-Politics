@@ -1,0 +1,64 @@
+﻿## Harem Politics: the Court Tutor's task Assist Consorts (hp_court_tutor_effects.txt). For any player with a consort, harem or not ##
+hp_tutor_assist_consorts = {
+	court_position_types = { court_tutor_court_position }
+
+	cost = {
+		round = no
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	# Root = the ruler
+	is_shown = {
+		is_ai = no
+		any_consort = { count >= 1 }
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = hp_tutor_same_sex_tt
+			save_temporary_scope_as = hp_tutor
+			scope:liege = {
+				any_consort = { sex_same_as = scope:hp_tutor }
+			}
+		}
+	}
+
+	employee_modifier = {
+		stress_gain_mult = 0.25
+	}
+
+	on_start = {
+		# One text for both effects (HP_NEXT_BULLET)
+		custom_tooltip = hp_tutor_assist_consorts_tt
+		hidden_effect = {
+			save_scope_as = hp_tutor
+			scope:liege = { hp_tutor_raising_effect = yes }
+		}
+	}
+
+	on_end = {
+		hidden_effect = {
+			scope:liege = { hp_tutor_raising_end_effect = yes }
+		}
+	}
+
+	on_monthly = {
+		save_scope_as = hp_tutor
+		scope:liege = { hp_tutor_raising_effect = yes }
+	}
+
+	on_yearly = {
+		save_scope_as = hp_tutor
+		scope:liege = { hp_tutor_assist_effect = yes }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

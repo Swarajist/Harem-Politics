@@ -1,0 +1,139 @@
+﻿## Harem Politics: the Court Tutor's Assist Consorts (hp_court_tutor_effects.txt) ##
+# From this much of a skill on, the Tutor adds no more to it
+hp_tutor_skill_cap = 22
+
+# Scope: a ruler; scope:hp_tutor_liege, scope:hp_tutor. The consorts the Tutor can teach
+hp_tutor_pupil_count = {
+	value = 0
+	every_consort = {
+		limit = { hp_tutor_pupil_trigger = yes }
+		add = 1
+	}
+}
+# Scope: as above. The chance in percent that a year brings something: 40 at terrible to 80 at excellent, with one consort to teach half of that, with
+# two 65% and with three 80%, as it all goes to the same few
+hp_tutor_assist_chance = {
+	value = 0
+	if = {
+		limit = { hp_tutor_pupil_count > 0 }
+		add = scope:hp_tutor.aptitude:court_tutor_court_position
+		multiply = 10
+		add = 40
+		if = {
+			limit = { hp_tutor_pupil_count = 1 }
+			multiply = 0.5
+		}
+		else_if = {
+			limit = { hp_tutor_pupil_count = 2 }
+			multiply = 0.65
+		}
+		else_if = {
+			limit = { hp_tutor_pupil_count = 3 }
+			multiply = 0.8
+		}
+	}
+}
+
+# Root = a consort. The chance in percent that it is their education that goes up, not a skill: 40, 30 and 20 from level 1, 2 and 3, and 10 more for the Quick,
+# Intelligent and Genius, who alone may go from 4 to 5
+hp_tutor_rank_chance = {
+	value = 0
+	if = {
+		limit = { has_education_rank_1_trigger = yes }
+		value = 40
+	}
+	else_if = {
+		limit = { has_education_rank_2_trigger = yes }
+		value = 30
+	}
+	else_if = {
+		limit = { has_education_rank_3_trigger = yes }
+		value = 20
+	}
+	if = {
+		limit = {
+			has_education_rank_5_trigger = no
+			hp_tutor_bright_trigger = yes
+		}
+		add = 10
+	}
+}
+
+# Root = a consort. How often the Tutor turns to them rather than to another: 8 at level 1 of their education, 6, 4, 2 and 1 at 5, and half a point more for
+# each point their skill in it is short of 16
+hp_tutor_need_value = {
+	value = 1
+	if = {
+		limit = { has_education_rank_1_trigger = yes }
+		value = 8
+	}
+	else_if = {
+		limit = { has_education_rank_2_trigger = yes }
+		value = 6
+	}
+	else_if = {
+		limit = { has_education_rank_3_trigger = yes }
+		value = 4
+	}
+	else_if = {
+		limit = { has_education_rank_4_trigger = yes }
+		value = 2
+	}
+	add = {
+		value = 16
+		if = {
+			limit = { has_education_diplomacy_trigger = yes }
+			subtract = diplomacy
+		}
+		else_if = {
+			limit = { has_education_martial_trigger = yes }
+			subtract = martial
+		}
+		else_if = {
+			limit = { has_education_stewardship_trigger = yes }
+			subtract = stewardship
+		}
+		else_if = {
+			limit = { has_education_intrigue_trigger = yes }
+			subtract = intrigue
+		}
+		else_if = {
+			limit = { has_education_learning_trigger = yes }
+			subtract = learning
+		}
+		min = 0
+		multiply = 0.5
+	}
+}
+
+# Root = a consort who raises children of their own (hp_tutor_raises_trigger); scope:hp_tutor. The Learning it brings: for each of them, up to five, 1 with a
+# terrible or poor Tutor, 2 with an average or good one, 3 with an excellent one
+hp_tutor_raising_value = {
+	value = 0
+	save_temporary_scope_as = hp_tutor_parent
+	every_relation = {
+		type = ward
+		limit = { is_child_of = scope:hp_tutor_parent }
+		add = 1
+	}
+	max = 5
+	multiply = {
+		value = 1
+		if = {
+			limit = { scope:hp_tutor.aptitude:court_tutor_court_position >= 2 }
+			add = 1
+		}
+		if = {
+			limit = { scope:hp_tutor.aptitude:court_tutor_court_position >= 4 }
+			add = 1
+		}
+	}
+}
+# What hp_tutor_raising_modifier goes by
+hp_tutor_raising_scale = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_tutor_raising }
+		add = var:hp_tutor_raising
+	}
+}

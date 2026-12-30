@@ -1089,8 +1089,8 @@ After a design review. Principle: the game never forces the player to work the s
   - Aptitude: diplomacy and learning x2, up to 30 each; patient, calm and compassionate +5; impatient, wrathful, callous and sadistic -15. The spending on
     education adds 5 a level, Lavish no more than High (`hp_warden_education_aptitude`). Without it they come to 75 at most: excellent (80) takes 15 in both
     skills and all three traits at Low, two at Medium, one at High or Lavish.
-  - They no longer teach children themselves. Once a year (`hp_warden_yearly`), for each child at court from 5 on without a guardian, 30% at terrible to 90%
-    at excellent that they appoint one from the court, the fittest for the child's focus with fewer than two wards (`hp_warden_guardians_effect`). The
+  - They no longer teach children themselves. Once a year (`hp_warden_yearly`), for each child at court from 5 on without a guardian, 50% whatever
+    the aptitude (`hp_warden_orphan_chance`) that they appoint one from the court, the fittest for the child's focus with fewer than two wards (`hp_warden_guardians_effect`). The
     household's children with a mother or father at court to teach them are left out.
   - Whatever their task, they may bring a child's care a step nearer to Ordinary on a birthday, 20% at terrible to 40% at excellent
     (`hp_warden_even_care_effect`, 2026-12-30): Over-pampered down, Hardship and Harsh up. It was Oversee Children's; no one's opinion changes with it now.
@@ -1098,8 +1098,8 @@ After a design review. Principle: the game never forces the player to work the s
     skill of the ruler's education, whatever their own focus: 10% for each level of it, 50% at level 5. Needs an education; the Warden's aptitude has no part.
     Also, on the same birthdays, 10% to take one of the ruler's personality traits (`hp_warden_likeness_effect`), whatever the aptitude or education: only a
     child who shares none with them yet, never against a trait of their own, not Lustful or Chaste. It takes one of vanilla's three places (9, 11, 13).
-    After that, 5% to take one of the Warden's, by the same rules. The tooltip gives no numbers and doesn't mention the limits.
-  - Prepare the Heirs (task, 2026-12-30, `hp_study_heirs_value`): the chance of a good year +10 for children who may inherit, -20 for the rest of the
+    After that, 5% to take one of the Warden's, by the same rules but without a message. The tooltip gives no numbers and doesn't mention the limits.
+  - Prepare the Heirs (task, 2026-12-30, `hp_study_heirs_value`): the chance of a good year +5 for children who may inherit, -20 for the rest of the
     household. May inherit (`hp_warden_heir_trigger`): the ruler's child, of the sex their laws favor, of the ruler's own sex under equal laws, not
     disinherited or a bastard; and always the primary heir.
   - Teach the Children (task): gives each of the household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday.
@@ -1111,6 +1111,14 @@ After a design review. Principle: the game never forces the player to work the s
     back a day later, whatever the Warden's task; if she is poor at the subject, Steer Education finds that by itself in a later year. A child without her
     is for the yearly look above.
   - Oversee Children is gone (2026-12-30), and with it its bonus to studies and the lessons in a mother's art.
+- **Assist Consorts** (Court Tutor's task hp_tutor_assist_consorts, 2026-12-30): for any player with a consort of the Tutor's sex, harem or not; never the AI.
+  - Once a year at most one consort at court gains (`hp_tutor_assist_effect`): 40% at terrible to 80% at excellent, times 0.5 with one consort to teach, 0.65
+    with two, 0.8 with three. Those of a low education and skill are likelier to be picked (`hp_tutor_need_value`).
+  - They go up a level of education, 40/30/20% from level 1/2/3, +10 for Quick, Intelligent and Genius, who alone can go from 4 to 5 (10%). Else the skill
+    of their education: +3 below 10, +2 below 16, +1 below 22, nothing from there on. The ruler gets a message.
+  - Consorts who are guardian to children of their own have +1/+2/+3 Learning (terrible or poor/average or good/excellent) for each, up to five, while the
+    task lasts (`hp_tutor_raising_modifier`, renewed monthly).
+- **Task tooltips:** one custom_tooltip per task, with `$HP_NEXT_BULLET$` between effects. Two of them make the game show an empty name and a colon.
 - **Harem Masterpiece** (hp_harem_masterpiece_decision): once per ruler. A tapestry for a royal court (grandeur +5), a
   brooch without one (attraction +10); both prestige gain +5% and stress loss +10%.
 - **Window:** the banner's Splendor widget hides while the Overview is open, which shows Splendor itself. The widget

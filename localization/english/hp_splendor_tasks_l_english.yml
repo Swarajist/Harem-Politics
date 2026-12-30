@@ -114,7 +114,7 @@
  hp_royal_cook_feasts_prestige_tt: "Every month you gain [prestige_i]#P +[GetPlayer.MakeScope.ScriptValue('hp_royal_cook_feast_prestige_value')|1]#! [prestige|E] #weak (based on [SelectLocalization( And( HasDlcFeature( 'royal_court' ), GetPlayer.HasRoyalCourt ), 'hp_royal_cook_by_food_and_rank', 'hp_royal_cook_by_modest_and_rank' )])#!"
  hp_royal_cook_by_food_and_rank: "your $court_food_quality$ and [title_tier|E]"
  hp_royal_cook_by_modest_and_rank: "$court_food_quality_modest$ and your [title_tier|E]"
- hp_royal_cook_feasts_tt: "$hp_royal_cook_feasts_prestige_tt$\n$EFFECT_LIST_BULLET$$hp_royal_cook_feasts_weight_tt$"
+ hp_royal_cook_feasts_tt: "$hp_royal_cook_feasts_prestige_tt$$HP_NEXT_BULLET$$hp_royal_cook_feasts_weight_tt$"
  hp_royal_cook_feasts_weight_tt: "Every year you and everyone at [court|E] #N gain#! some weight"
 
  ### The Court Artist (hp_court_artist_court_position.txt, hp_court_artist_tasks.txt) ###
@@ -128,7 +128,7 @@
  hp_court_artist_gifts_merit_desc: "$hp_court_artist_gifts_desc$"
  hp_court_artist_watch: "Keep an Eye on the Harem"
  hp_court_artist_watch_desc: "The others come for a letter or a portrait, and they talk while they wait."
- hp_court_artist_watch_tt: "Your [GetPlayer.Custom('hp_court_artist_name')] helps to uncover plots in the [harem|E], and the higher their [intrigue|E], the more they find out\n$EFFECT_LIST_BULLET$Your other [consorts|E] have #N -5#! [opinion|E] of you\n$EFFECT_LIST_BULLET$If your [GetPlayer.Custom('hp_court_artist_name')] is plotting too, it is #N harder#! to find out"
+ hp_court_artist_watch_tt: "Your [GetPlayer.Custom('hp_court_artist_name')] helps to uncover plots in the [harem|E], and the higher their [intrigue|E], the more they find out$HP_NEXT_BULLET$Your other [consorts|E] have #N -5#! [opinion|E] of you$HP_NEXT_BULLET$If your [GetPlayer.Custom('hp_court_artist_name')] is plotting too, it is #N harder#! to find out"
  hp_court_artist_watched_opinion: "Has the harem watched"
 
  ### The Court Gardener (zzz_hp_vanilla_court_positions.txt, hp_gardener_tasks.txt) ###
@@ -142,7 +142,7 @@
  hp_gardener_herbs_tt: "Every year there is a chance that the $court_gardener_court_position$ will harvest a herb, giving you and everyone at court a [modifier|E] for two years #weak (Chance increases with [aptitude|E])#!"
  hp_gardener_perfumes: "Mix Perfumes"
  hp_gardener_perfumes_desc: "Your $court_gardener_court_position$ will mix perfumes from the flowers of the garden, and always has some to wear."
- hp_gardener_perfumes_tt: "Every year there is a chance that the $court_gardener_court_position$ will make a perfume for someone at court, most often for you, one of your [consorts|E] or a [friend|E] of theirs, giving them a [modifier|E] with the same effects for two years #weak (Chance increases with [aptitude|E])#!\n$EFFECT_LIST_BULLET$A [consort|E] who wears one, the $court_gardener_court_position$ included, gains a #P noticeable boost#! in [consort_favor|E]"
+ hp_gardener_perfumes_tt: "Every year there is a chance that the $court_gardener_court_position$ will make a perfume for someone at court, most often for you, one of your [consorts|E] or a [friend|E] of theirs, giving them a [modifier|E] with the same effects for two years #weak (Chance increases with [aptitude|E])#!$HP_NEXT_BULLET$A [consort|E] who wears one, the $court_gardener_court_position$ included, gains a #P noticeable boost#! in [consort_favor|E]"
  hp_gardener_harvest_toast: "[hp_gardener_from_task.GetShortUIName|U] had a good harvest this year, and there is enough for everyone at court."
  hp_gardener_harvest_garlic_toast: "[hp_gardener_from_task.GetShortUIName|U] had a good harvest this year, and garlic hangs over every door against the plague."
  hp_gardener_harvest_ginger_toast: "[hp_gardener_from_task.GetShortUIName|U] had a good harvest this year, and all of it goes to [hp_gardener_physician.GetShortUIName] for the sick."
@@ -166,10 +166,24 @@
  hp_gardener_herb_ginger_modifier: "$court_gardener_court_position$: Ginger"
  hp_gardener_herb_ginger_modifier_desc: "With enough ginger for every patient, treatments go better"
 
+ # Between two effects of one task: the game gives a task one bullet for one custom_tooltip, and with two it puts an empty name and a colon above
+ # them. This closes the line of the first and opens one like it
+ HP_NEXT_BULLET: "#!\n#indent_newline:3 $EFFECT_LIST_BULLET$"
+
+ ### Assist Consorts (hp_court_tutor_tasks.txt) ###
+ hp_tutor_assist_consorts: "Assist Consorts"
+ hp_tutor_assist_consorts_desc: "The $court_tutor_court_position$ spends the mornings with your [consorts|E], and leaves them with plenty to pass on to the children."
+ hp_tutor_assist_consorts_tt: "Every year, one of your [consorts|E] may improve their [education_trait|E] or gain [skills|E] in it$HP_NEXT_BULLET$[consorts|E] gain [learning_i]#P +1#! to [learning_i]#P +3#! [learning|E] for each of their [children|E] they are raising"
+ hp_tutor_same_sex_tt: "Is of the same sex as one of your [consorts|E]"
+ hp_tutor_assist_title: "Time Well Spent"
+ hp_tutor_raising_modifier: "$hp_tutor_assist_consorts$"
+ hp_tutor_raising_modifier_desc: "The $court_tutor_court_position$ helps this character to raise their children"
+ hp_tutor_raising_scale_desc: "Per child raised"
+
  ### The Warden (hp_warden_court_position.txt, hp_warden_tasks.txt) ###
  hp_warden_court_position: "Warden"
  hp_warden_court_position_desc: "The $hp_warden_court_position$ has the care of the children of the [harem|E], who need patience and a kind word as much as they need lessons."
- hp_warden_employer_desc: "$BULLET$Tries to appoint a [guardian|E] from your court for [children|E] without one (based on [aptitude|E])\n$BULLET$Tries to improve the condition of [children|E] kept in poor condition and brings over-pampered [children|E] in line (based on [aptitude|E])"
+ hp_warden_employer_desc: "$BULLET$Tries to improve the condition of [children|E] kept in poor condition and brings over-pampered [children|E] in line (based on [aptitude|E])\n$BULLET$Finds a [guardian|E] from your court for [children|E] without one"
  hp_warden_trait_patient: "$trait_patient$"
  hp_warden_trait_calm: "$trait_calm$"
  hp_warden_trait_compassionate: "$trait_compassionate$"
@@ -182,12 +196,9 @@
  hp_warden_teach_children_tt: "Each birthday from six, a [child|E] of the [hp_household|E] has a #P 5%#! to #P 65%#! chance to gain #P +1#! in the skill of their [education|E] #weak (based on [aptitude|E])#!. Someone who is Accomplished in Storytelling teaches better: #P +15%#!"
  hp_warden_footsteps: "Raise in Your Image"
  hp_warden_footsteps_desc: "The $hp_warden_court_position$ guides and inspires the children of the household to be more like you."
- hp_warden_footsteps_tt: "Each year, every [child|E] of the [harem|E] above the age of 6 has a chance of [GetPlayer.Custom('hp_education_skill_gain')] (based on the level of your own [education|E])"
- hp_warden_footsteps_2_tt: "[children|E] in the [hp_household|E] have a chance to pick up one of your [personality_traits|E]"
+ hp_warden_footsteps_tt: "Each year, every [child|E] of the [harem|E] above the age of 6 has a chance of [GetPlayer.Custom('hp_education_skill_gain')] (based on the level of your own [education|E])$HP_NEXT_BULLET$[children|E] in the [hp_household|E] have a chance to pick up one of your [personality_traits|E]$HP_NEXT_BULLET$[children|E] in the [hp_household|E] have a small chance to pick up one of the $hp_warden_court_position$'s [personality_traits|E]"
  hp_warden_footsteps_educated_tt: "You have an [education_trait|E]"
- hp_warden_footsteps_3_tt: "[children|E] in the [hp_household|E] have a small chance to pick up one of the $hp_warden_court_position$'s [personality_traits|E]"
  hp_warden_footsteps_title: "Taking After You"
- hp_warden_likeness_own_title: "Taking After the $hp_warden_court_position$"
  HP_SKILL_GAIN_DIPLOMACY: "[diplomacy_i]#P +1#! [diplomacy|E]"
  HP_SKILL_GAIN_MARTIAL: "[martial_i]#P +1#! [martial|E]"
  HP_SKILL_GAIN_STEWARDSHIP: "[stewardship_i]#P +1#! [stewardship|E]"
@@ -195,14 +206,12 @@
  HP_SKILL_GAIN_LEARNING: "[learning_i]#P +1#! [learning|E]"
  hp_warden_prepare_heirs: "Prepare the Heirs"
  hp_warden_prepare_heirs_desc: "The $hp_warden_court_position$ spends the best hours of the day with those who may rule one day. The others have to make do with what is left."
- hp_warden_prepare_heirs_tt: "[children|E] who are eligible to inherit do #P slightly better#! in their [education|E][GetPlayer.Custom('hp_heirs_own_sex')]"
- hp_warden_prepare_heirs_2_tt: "The other [children|E] of the [hp_household|E] do #N noticeably worse#!"
+ hp_warden_prepare_heirs_tt: "[children|E] who are eligible to inherit do #P slightly better#! in their [education|E][GetPlayer.Custom('hp_heirs_own_sex')]$HP_NEXT_BULLET$The other [children|E] of the [hp_household|E] do #N noticeably worse#!"
  HP_HEIRS_SONS: " #weak (your sons, as both sons and daughters can inherit)#!"
  HP_HEIRS_DAUGHTERS: " #weak (your daughters, as both sons and daughters can inherit)#!"
  hp_warden_steer_education: "Steer Education"
  hp_warden_steer_education_desc: "The $hp_warden_court_position$ watches what each child does when nobody makes them do anything, and arranges their lessons to match."
- hp_warden_steer_education_tt: "Each year, tries to steer the [education|E] of a [child|E] of the [harem|E] toward one of their [Concept('childhood_trait','interests')|E] (based on [aptitude|E])"
- hp_warden_steer_education_2_tt: "Tries to find a better [guardian|E] at court for a [child|E] whose [SelectLocalization( GetPlayer.IsFemale, 'HP_CARE_WORD_FATHER', 'HP_CARE_WORD_MOTHER' )] is poor at teaching"
+ hp_warden_steer_education_tt: "Each year, tries to steer the [education|E] of a [child|E] of the [harem|E] toward one of their [Concept('childhood_trait','interests')|E] (based on [aptitude|E])$HP_NEXT_BULLET$Tries to find a better [guardian|E] at court for a [child|E] whose [SelectLocalization( GetPlayer.IsFemale, 'HP_CARE_WORD_FATHER', 'HP_CARE_WORD_MOTHER' )] is poor at teaching"
  hp_warden_steer_title: "[hp_steered.GetFirstNameNoTooltip] Finds a Calling"
  hp_warden_steer_desc: "The $hp_warden_court_position$ has turned [hp_steered.GetHerHis] lessons to [hp_steered.GetFocus.GetName]"
  hp_warden_steer_guardian_desc: "The $hp_warden_court_position$ has turned [hp_steered.GetHerHis] lessons to [hp_steered.GetFocus.GetName], with [hp_orphan_guardian.GetShortUIName] as the new [guardian|E]"

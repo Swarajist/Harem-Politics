@@ -724,7 +724,7 @@ hp_warden_guardians_effect = {
 	every_courtier = {
 		limit = { hp_warden_ward_trigger = { LIEGE = scope:hp_orphan_liege } }
 		random = {
-			chance = scope:hp_orphan_liege.hp_warden_guardian_chance
+			chance = hp_warden_orphan_chance
 			hp_warden_appoint_guardian_effect = yes
 			hp_warden_guardian_message_effect = yes
 		}
@@ -783,7 +783,7 @@ hp_warden_guardian_message_effect = {
 hp_warden_steer_effect = {
 	save_scope_as = hp_orphan_liege
 	random = {
-		chance = hp_warden_guardian_chance
+		chance = hp_warden_steer_chance
 		random_courtier = {
 			limit = { hp_warden_steer_trigger = { LIEGE = scope:hp_orphan_liege } }
 			weight = {
@@ -966,7 +966,7 @@ hp_warden_footsteps_effect = {
 			limit = { hp_warden_likeness_trigger = { LIKE = scope:hp_care_liege } }
 			random = {
 				chance = hp_warden_likeness_chance
-				hp_warden_likeness_effect = { LIKE = scope:hp_care_liege TITLE = hp_warden_footsteps_title }
+				hp_warden_likeness_effect = { LIKE = scope:hp_care_liege }
 			}
 		}
 		# Or one of the Warden's, by the same rules
@@ -978,7 +978,7 @@ hp_warden_footsteps_effect = {
 			}
 			random = {
 				chance = hp_warden_likeness_own_chance
-				hp_warden_likeness_effect = { LIKE = scope:hp_warden_model TITLE = hp_warden_likeness_own_title }
+				hp_warden_likeness_effect = { LIKE = scope:hp_warden_model }
 			}
 		}
 	}
@@ -1002,17 +1002,25 @@ hp_warden_likeness_effect = {
 		}
 		save_scope_as = hp_warden_likeness
 	}
+	# The ruler hears of a trait of their own
 	if = {
-		limit = { exists = scope:hp_warden_likeness }
+		limit = {
+			exists = scope:hp_warden_likeness
+			$LIKE$ = scope:hp_care_liege
+		}
 		scope:hp_care_liege = {
 			send_interface_message = {
 				type = event_generic_good
-				title = $TITLE$
+				title = hp_warden_footsteps_title
 				left_icon = scope:hp_warden_pupil
 				right_icon = court_position:hp_warden_court_position
 				scope:hp_warden_pupil = { add_trait = scope:hp_warden_likeness }
 			}
 		}
+	}
+	else_if = {
+		limit = { exists = scope:hp_warden_likeness }
+		add_trait = scope:hp_warden_likeness
 	}
 }
 

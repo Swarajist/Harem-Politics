@@ -227,7 +227,7 @@ hp_study_heirs_value = {
 		value = -20
 		if = {
 			limit = { hp_warden_heir_trigger = { LIEGE = scope:hp_care_liege } }
-			value = 10
+			value = 5
 		}
 	}
 }

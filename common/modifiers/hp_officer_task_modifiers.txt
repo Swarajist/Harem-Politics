@@ -96,3 +96,16 @@ hp_harem_masterpiece_worn_modifier = {
 	stress_loss_mult = 0.1
 	attraction_opinion = 10
 }
+
+# Assist Consorts: the Learning of a consort who raises children of their own (hp_tutor_raising_effect)
+hp_tutor_raising_modifier = {
+	icon = learning_positive
+	learning = 1
+
+	scale = {
+		value = hp_tutor_raising_scale
+		desc = hp_tutor_raising_scale_desc
+		display_mode = scaled
+		show_base_value = no
+	}
+}
