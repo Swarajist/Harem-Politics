@@ -218,10 +218,6 @@ hp_warden_court_position = {
 		# From an earlier time in the post: the task sets its own again if it is going (hp_warden_tasks.txt)
 		scope:employee = {
 			if = {
-				limit = { has_variable = hp_warden_teaching }
-				remove_variable = hp_warden_teaching
-			}
-			if = {
 				limit = { has_variable = hp_warden_in_footsteps }
 				remove_variable = hp_warden_in_footsteps
 			}

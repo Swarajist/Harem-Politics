@@ -1,46 +1,4 @@
 ﻿## Harem Politics: the Warden's tasks ##
-# The household's children may learn something of their focus on each birthday (hp_warden_lesson_effect). Vanilla's Court Tutor has a task like it,
-# which a player with a harem doesn't have (court_tutor_teach_kids)
-hp_warden_teach_children = {
-	court_position_types = { hp_warden_court_position }
-
-	cost = {
-		round = no
-		prestige = {
-			add = {
-				value = monthly_court_position_task_cost
-				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
-				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
-			}
-		}
-	}
-
-	employee_modifier = {
-		stress_gain_mult = 0.25
-	}
-
-	on_start = {
-		set_variable = hp_warden_teaching
-		custom_tooltip = hp_warden_teach_children_tt
-	}
-
-	on_end = {
-		remove_variable = hp_warden_teaching
-	}
-
-	# The game goes on with the task for the next Warden without starting it
-	on_monthly = {
-		if = {
-			limit = { NOT = { has_variable = hp_warden_teaching } }
-			set_variable = hp_warden_teaching
-		}
-	}
-
-	ai_will_do = {
-		value = 0
-	}
-}
-
 # On each birthday the household's children may learn something of the ruler's own education, by its level (hp_warden_footsteps_effect)
 hp_warden_footsteps = {
 	court_position_types = { hp_warden_court_position }

@@ -891,51 +891,7 @@ hp_warden_steer_to_effect = {
 	}
 }
 
-# Root = a child judged on their birthday, scope:hp_care_liege. The Warden may teach them something of their focus
-hp_warden_lesson_effect = {
-	if = {
-		limit = {
-			age >= childhood_education_start_age
-			scope:hp_care_liege = {
-				is_ai = no
-				hp_warden_teaches_trigger = yes
-			}
-		}
-		random = {
-			chance = scope:hp_care_liege.hp_warden_lesson_chance
-			save_scope_as = hp_warden_pupil
-			scope:hp_care_liege = {
-				send_interface_message = {
-					type = event_generic_good
-					title = hp_warden_lesson_title
-					left_icon = scope:hp_warden_pupil
-					right_icon = court_position:hp_warden_court_position
-					scope:hp_warden_pupil = {
-						if = {
-							limit = { has_focus = education_diplomacy }
-							add_diplomacy_skill = 1
-						}
-						else_if = {
-							limit = { has_focus = education_martial }
-							add_martial_skill = 1
-						}
-						else_if = {
-							limit = { has_focus = education_stewardship }
-							add_stewardship_skill = 1
-						}
-						else_if = {
-							limit = { has_focus = education_intrigue }
-							add_intrigue_skill = 1
-						}
-						else = { add_learning_skill = 1 }
-					}
-				}
-			}
-		}
-	}
-}
-
-# Root = as above. Raise in Your Image: something of the ruler's own education, whatever their focus
+# Root = a child judged on their birthday, scope:hp_care_liege. Raise in Your Image: something of the ruler's own education, whatever their focus
 hp_warden_footsteps_effect = {
 	if = {
 		limit = {

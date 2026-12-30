@@ -173,10 +173,6 @@ hp_network_secret_trigger = {
 	}
 }
 
-# Scope: a ruler. The Warden teaches the household's children (hp_warden_teach_children)
-hp_warden_teaches_trigger = {
-	court_position:hp_warden_court_position ?= { has_variable = hp_warden_teaching }
-}
 # Scope: a ruler. The Warden raises the household's children after them (hp_warden_footsteps)
 hp_warden_footsteps_trigger = {
 	court_position:hp_warden_court_position ?= { has_variable = hp_warden_in_footsteps }

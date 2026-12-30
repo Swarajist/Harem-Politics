@@ -173,12 +173,7 @@
  ### Assist Consorts (hp_court_tutor_tasks.txt) ###
  hp_tutor_assist_consorts: "Assist Consorts"
  hp_tutor_assist_consorts_desc: "The $court_tutor_court_position$ helps your [consorts|E] with their own studies, and with raising their children."
- hp_tutor_assist_consorts_tt: "Every year, one of your [consorts|E] may improve their [education_trait|E] or gain [skills|E] in it$HP_NEXT_BULLET$[consorts|E] gain [learning_i]#P +1#! to [learning_i]#P +3#! [learning|E] for each of their [children|E] they are raising (based on [aptitude|E])$HP_TUTOR_ASSIST_ON_TUTOR$"
- # The section vanilla has for an employee_modifier. It closes the last bullet and the list; the last #N is closed by what the game puts after the text
- HP_TUTOR_ASSIST_ON_TUTOR: "#!#!\n#S Effect on [GetCourtPositionType('court_tutor_court_position').GetName()]:#!#indent_newline:2 \nSame Gender Opinion: #P +10#!\n$MOD_STRESS_GAIN_MULT$: $MOD_STRESS_GAIN_PREFIX$#N +25%"
- hp_tutor_assist_modifier: "$hp_tutor_assist_consorts$"
- hp_tutor_assist_modifier_desc: "This character is helping the [consorts|E] with their studies and their children"
- hp_tutor_assist_opinion: "Assists Consorts"
+ hp_tutor_assist_consorts_tt: "Every year, one of your [consorts|E] may improve their [education_trait|E] or gain [skills|E] in it$HP_NEXT_BULLET$[consorts|E] gain [learning_i]#P +1#! to [learning_i]#P +3#! [learning|E] for each of their [children|E] they are raising (based on [aptitude|E])"
  hp_tutor_same_sex_tt: "Is of the same sex as an adult [consort|E] at your court"
  hp_tutor_assist_title: "Time Well Spent"
  hp_tutor_raising_modifier: "$hp_tutor_assist_consorts$"
@@ -196,9 +191,6 @@
  hp_warden_trait_wrathful: "$trait_wrathful$"
  hp_warden_trait_callous: "$trait_callous$"
  hp_warden_trait_sadistic: "$trait_sadistic$"
- hp_warden_teach_children: "Teach the Children"
- hp_warden_teach_children_desc: "The $hp_warden_court_position$ sits with the children of the household, one by one, for as long as it takes."
- hp_warden_teach_children_tt: "Each birthday from six, a [child|E] of the [hp_household|E] has a #P 5%#! to #P 65%#! chance to gain #P +1#! in the skill of their [education|E] #weak (based on [aptitude|E])#!. Someone who is Accomplished in Storytelling teaches better: #P +15%#!"
  hp_warden_footsteps: "Raise in Your Image"
  hp_warden_footsteps_desc: "The $hp_warden_court_position$ guides and inspires the children of the household to be more like you."
  hp_warden_footsteps_tt: "Each year, every [child|E] of the [harem|E] above the age of 6 has a chance of [GetPlayer.Custom('hp_education_skill_gain')] (based on your [education|E] level)$HP_NEXT_BULLET$[children|E] in the [hp_household|E] have a chance to pick up one of your [personality_traits|E]"
@@ -222,7 +214,6 @@
  hp_warden_steer_guardian_desc: "The $hp_warden_court_position$ has turned [hp_steered.GetHerHis] lessons to [hp_steered.GetFocus.GetName], with [hp_orphan_guardian.GetShortUIName] as the new [guardian|E]"
  hp_warden_guardian_desc: "[hp_orphan_guardian.GetShortUIName] is now the [guardian|E] of [hp_orphan.GetShortUIName]"
  hp_warden_guardian_title: "A Guardian for [hp_orphan.GetFirstNameNoTooltip]"
- hp_warden_lesson_title: "A Lesson Learned"
 
  hp_splendor.0001.t: "A Beauty for the Harem"
  hp_splendor.0001.desc: "[hp_presenter.GetName] has spent months asking in markets and great houses alike, and today brings someone before you.\n\n\"This is [bride.GetName],\" they say. \"Well spoken and well taught. I would not have brought just anyone.\""

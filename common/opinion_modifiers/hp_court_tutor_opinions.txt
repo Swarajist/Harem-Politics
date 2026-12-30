@@ -1,6 +1,0 @@
-﻿## Harem Politics: the Court Tutor's Assist Consorts (hp_tutor_raising_effect); given anew each month while it lasts ##
-hp_tutor_assist_opinion = {
-	opinion = 10
-	months = 2
-	stacking = no
-}

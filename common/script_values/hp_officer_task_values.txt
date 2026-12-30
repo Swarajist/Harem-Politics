@@ -271,28 +271,6 @@ hp_warden_footsteps_chance = {
 # Warden's in a year
 hp_warden_likeness_chance = 10
 hp_warden_likeness_own_chance = 5
-# Scope: a ruler who has one. The chance in percent that a child of the
-# household learns something of them on a birthday; a good storyteller does as well as somebody a step better
-hp_warden_lesson_chance = {
-	value = 5
-	if = {
-		limit = { exists = court_position:hp_warden_court_position }
-		add = {
-			value = court_position:hp_warden_court_position.aptitude:hp_warden_court_position
-			multiply = 15
-		}
-		if = {
-			limit = {
-				court_position:hp_warden_court_position = {
-					var:hp_art ?= flag:storytelling
-					hp_art_accomplished_trigger = yes
-				}
-			}
-			add = 15
-		}
-	}
-}
-
 # Scope: a ruler. What Run the Palace Workshops costs in prestige a month: 0.04 x the domain limit squared, so that each
 # holding more costs more than the last (1 at a limit of 5, 2.6 at 8, 4 at 10, 9 at 15). The holding the workshops add
 # themselves is left out, or starting them would raise their own cost

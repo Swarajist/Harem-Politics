@@ -1103,7 +1103,7 @@ After a design review. Principle: the game never forces the player to work the s
   - Prepare the Heirs (task, 2026-12-30, `hp_study_heirs_value`): the chance of a good year +5 for children who may inherit, -20 for the rest of the
     household. May inherit (`hp_warden_heir_trigger`): the ruler's child, of the sex their laws favor, of the ruler's own sex under equal laws, not
     disinherited or a bastard; and always the primary heir.
-  - Teach the Children (task): gives each of the household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday.
+  - Teach the Children is gone (2026-12-30); something else is to take its place.
   - Steer Education (task, 2026-12-30, `hp_warden_steer_effect`): once a year, 30-90% by aptitude, one child of the household who needs it. Either their
     subject doesn't suit their childhood trait (those it goes against first): they take up one of the two that do, at random, and lose none of their
     points. Or whoever teaches them is poor (below 8) both in their subject and in Learning and someone fit is at court. After a new subject the second is
@@ -1123,8 +1123,7 @@ After a design review. Principle: the game never forces the player to work the s
     of their education: +3 below 10, +2 below 16, +1 below 22, nothing from there on. The ruler gets a message.
   - Consorts who are guardian to children of their own have +1/+2/+3 Learning (terrible or poor/average or good/excellent) for each, up to five, while the
     task lasts (`hp_tutor_raising_modifier`, renewed monthly). That Learning doesn't count when it is judged how much they still have to learn.
-  - On the Tutor: Same Gender Opinion +10 (`hp_tutor_assist_opinion`: the ruler, courtiers and guests of their sex; the game has no such modifier) and
-    stress gain +25% (`hp_tutor_assist_modifier`), both renewed monthly. Their section of the tooltip is part of the task's own text.
+  - On the Tutor: courtier and guest opinion +10, stress gain +25%. (The game has no modifier for the opinion of one's own sex.)
 - **Task tooltips:** the game goes through on_start and on_end (hidden_effect too) for the tooltip of a post nobody holds, and even `exists = this`
   is an error in the log then: leave everything but the text and set_variable out, and let on_monthly give what is timed.
   One custom_tooltip per task, with `$HP_NEXT_BULLET$` between effects. Two of them make the game show an empty name and a colon.
