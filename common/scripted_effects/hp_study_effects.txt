@@ -5,6 +5,11 @@
 
 # Root = a child who studies in the household of scope:hp_care_liege, two days after a birthday: the year behind them is judged
 hp_study_year_effect = {
+	# Vanilla's The Apple Falls (bp2_yearly.1030) would change their focus and give them points past our studies: it takes each child once, by this mark
+	if = {
+		limit = { NOT = { has_variable = had_bp2_yearly_1030_focus_event } }
+		set_variable = had_bp2_yearly_1030_focus_event
+	}
 	if = {
 		limit = { has_focus = education_diplomacy }
 		hp_study_year_in_effect = { SKILL = diplomacy }

@@ -217,6 +217,21 @@ hp_study_care_value = {
 	}
 }
 
+# Root = as above. Prepare the Heirs: the Warden's time goes to those who may inherit
+hp_study_heirs_value = {
+	value = 0
+	if = {
+		limit = {
+			scope:hp_care_liege = { hp_warden_heirs_trigger = yes }
+		}
+		value = -20
+		if = {
+			limit = { hp_warden_heir_trigger = { LIEGE = scope:hp_care_liege } }
+			value = 10
+		}
+	}
+}
+
 # Root = a mother. Friends she can bring to her children's lessons: 1, and 1 more for every 6 Diplomacy, up to 3.
 hp_study_helper_slots_value = {
 	value = diplomacy
@@ -234,6 +249,7 @@ hp_study_chance_value = {
 	add = hp_study_wits_value
 	add = hp_study_spending_value
 	add = hp_study_care_value
+	add = hp_study_heirs_value
 	add = {
 		value = scope:hp_study_helpers
 		multiply = 3

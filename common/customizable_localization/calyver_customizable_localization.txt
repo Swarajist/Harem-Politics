@@ -2594,3 +2594,36 @@ hp_education_skill_gain = {
 		localization_key = HP_SKILL_GAIN_LEARNING
 	}
 }
+
+# Root = a ruler. Which of their children may inherit, where their laws favor neither sex (hp_warden_heir_trigger)
+hp_heirs_own_sex = {
+	type = character
+
+	text = {
+		trigger = {
+			NOR = {
+				has_realm_law = male_only_law
+				has_realm_law = male_preference_law
+				has_realm_law = female_only_law
+				has_realm_law = female_preference_law
+			}
+			is_female = yes
+		}
+		localization_key = HP_HEIRS_DAUGHTERS
+	}
+	text = {
+		trigger = {
+			NOR = {
+				has_realm_law = male_only_law
+				has_realm_law = male_preference_law
+				has_realm_law = female_only_law
+				has_realm_law = female_preference_law
+			}
+		}
+		localization_key = HP_HEIRS_SONS
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_FAV_TT_EMPTY
+	}
+}

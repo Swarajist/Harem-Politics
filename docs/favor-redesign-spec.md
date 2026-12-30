@@ -1096,6 +1096,12 @@ After a design review. Principle: the game never forces the player to work the s
     (`hp_warden_even_care_effect`, 2026-12-30): Over-pampered down, Hardship and Harsh up. It was Oversee Children's; no one's opinion changes with it now.
   - Raise in Your Image (task, 2026-12-30, `hp_warden_footsteps_effect`): on each birthday from 6 to 15 every child of the household has a chance of +1 in the
     skill of the ruler's education, whatever their own focus: 10% for each level of it, 50% at level 5. Needs an education; the Warden's aptitude has no part.
+    Also, on the same birthdays, 10% to take one of the ruler's personality traits (`hp_warden_likeness_effect`), whatever the aptitude or education: only a
+    child who shares none with them yet, never against a trait of their own, not Lustful or Chaste. It takes one of vanilla's three places (9, 11, 13).
+    The tooltip gives no numbers and doesn't mention the limits.
+  - Prepare the Heirs (task, 2026-12-30, `hp_study_heirs_value`): the chance of a good year +10 for children who may inherit, -20 for the rest of the
+    household. May inherit (`hp_warden_heir_trigger`): the ruler's child, of the sex their laws favor, of the ruler's own sex under equal laws, not
+    disinherited or a bastard; and always the primary heir.
   - Teach the Children (task): gives each of the household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday.
   - Steer Education (task, 2026-12-30, `hp_warden_steer_effect`): once a year, 30-90% by aptitude, one child of the household who needs it. Either their
     subject doesn't suit their childhood trait (those it goes against first): they take up one of the two that do, at random, and lose none of their

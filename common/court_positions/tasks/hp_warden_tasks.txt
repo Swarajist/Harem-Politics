@@ -89,6 +89,47 @@ hp_warden_footsteps = {
 	}
 }
 
+# The household's studies go better for the children who may inherit, and worse for the others (hp_study_heirs_value)
+hp_warden_prepare_heirs = {
+	court_position_types = { hp_warden_court_position }
+
+	cost = {
+		round = no
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	employee_modifier = {
+		stress_gain_mult = 0.25
+	}
+
+	on_start = {
+		set_variable = hp_warden_preparing_heirs
+		custom_tooltip = hp_warden_prepare_heirs_tt
+	}
+
+	on_end = {
+		remove_variable = hp_warden_preparing_heirs
+	}
+
+	# The game goes on with the task for the next Warden without starting it
+	on_monthly = {
+		if = {
+			limit = { NOT = { has_variable = hp_warden_preparing_heirs } }
+			set_variable = hp_warden_preparing_heirs
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
 # Once a year the Warden may bring a child of the household to a subject that suits their childhood trait, and find them someone who can teach it
 # (hp_warden_steer_effect)
 hp_warden_steer_education = {

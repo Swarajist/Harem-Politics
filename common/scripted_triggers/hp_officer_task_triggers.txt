@@ -178,6 +178,68 @@ hp_warden_teaches_trigger = {
 hp_warden_footsteps_trigger = {
 	court_position:hp_warden_court_position ?= { has_variable = hp_warden_in_footsteps }
 }
+# Root = a child of the household on a birthday. They can still take after LIEGE: they share no personality trait, and one more leaves them with three at
+# most. Vanilla gives a child theirs at 9, 11 and 13, up to a year late, and none while they have three
+hp_warden_likeness_trigger = {
+	NOT = {
+		number_of_personality_traits_in_common = {
+			target = $LIEGE$
+			value >= 1
+		}
+	}
+	OR = {
+		number_of_personality_traits < 2
+		AND = {
+			number_of_personality_traits = 2
+			age <= 13
+		}
+	}
+}
+# Scope: a ruler. The Warden prepares the heirs (hp_warden_prepare_heirs)
+hp_warden_heirs_trigger = {
+	court_position:hp_warden_court_position ?= { has_variable = hp_warden_preparing_heirs }
+}
+# Root = a child of the household. They may inherit from LIEGE: a child of LIEGE's of the sex their laws favor, or of LIEGE's own sex where they favor
+# neither; and whoever is first in line
+hp_warden_heir_trigger = {
+	OR = {
+		is_primary_heir_of = $LIEGE$
+		AND = {
+			is_child_of = $LIEGE$
+			NOR = {
+				has_trait = disinherited
+				has_trait = bastard
+				has_trait = hp_child_of_concubine_disinherited_female
+				has_trait = hp_child_of_concubine_disinherited_male
+			}
+			trigger_if = {
+				limit = {
+					$LIEGE$ = {
+						OR = {
+							has_realm_law = male_only_law
+							has_realm_law = male_preference_law
+						}
+					}
+				}
+				is_female = no
+			}
+			trigger_else_if = {
+				limit = {
+					$LIEGE$ = {
+						OR = {
+							has_realm_law = female_only_law
+							has_realm_law = female_preference_law
+						}
+					}
+				}
+				is_female = yes
+			}
+			trigger_else = {
+				sex_same_as = $LIEGE$
+			}
+		}
+	}
+}
 # Scope: a ruler. They have an education
 hp_warden_ruler_educated_trigger = {
 	OR = {

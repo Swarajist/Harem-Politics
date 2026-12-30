@@ -960,6 +960,46 @@ hp_warden_footsteps_effect = {
 				}
 			}
 		}
+		# And one of the ruler's personality traits, whatever it is. Only for a child who shares none with them yet; it is one of the three a child
+		# gains (hp_warden_likeness_trigger)
+		if = {
+			limit = { hp_warden_likeness_trigger = { LIEGE = scope:hp_care_liege } }
+			random = {
+				chance = hp_warden_likeness_chance
+				hp_warden_likeness_effect = yes
+			}
+		}
+	}
+}
+# Root = a child, scope:hp_care_liege. A personality trait of the ruler's that isn't against one of their own. Lustful and Chaste, which vanilla keeps for
+# 13 and later, aren't passed on
+hp_warden_likeness_effect = {
+	save_scope_as = hp_warden_pupil
+	random_trait_in_category = {
+		category = personality
+		limit = {
+			this != trait:lustful
+			this != trait:chaste
+			scope:hp_care_liege = { has_trait = prev }
+			NOT = {
+				any_opposite_trait = {
+					scope:hp_warden_pupil = { has_trait = prev }
+				}
+			}
+		}
+		save_scope_as = hp_warden_likeness
+	}
+	if = {
+		limit = { exists = scope:hp_warden_likeness }
+		scope:hp_care_liege = {
+			send_interface_message = {
+				type = event_generic_good
+				title = hp_warden_footsteps_title
+				left_icon = scope:hp_warden_pupil
+				right_icon = court_position:hp_warden_court_position
+				scope:hp_warden_pupil = { add_trait = scope:hp_warden_likeness }
+			}
+		}
 	}
 }
 
