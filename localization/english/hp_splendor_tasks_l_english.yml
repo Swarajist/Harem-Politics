@@ -172,7 +172,7 @@
 
  ### Assist Consorts (hp_court_tutor_tasks.txt) ###
  hp_tutor_assist_consorts: "Assist Consorts"
- hp_tutor_assist_consorts_desc: "The $court_tutor_court_position$ helps your [consorts|E] with their own studies, and with raising their children."
+ hp_tutor_assist_consorts_desc: "The $court_tutor_court_position$ helps your [consorts|E] with their studies and raising their children."
  hp_tutor_assist_consorts_tt: "Every year, one of your [consorts|E] may improve their [education_trait|E] or gain [skills|E] in it$HP_NEXT_BULLET$[consorts|E] gain [learning_i]#P +1#! to [learning_i]#P +3#! [learning|E] for each of their [children|E] they are raising (based on [aptitude|E])"
  hp_tutor_same_sex_tt: "Is of the same sex as an adult [consort|E] at your court"
  hp_tutor_assist_title: "Time Well Spent"
