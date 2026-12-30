@@ -70,6 +70,7 @@ hp_warden_footsteps = {
 	on_start = {
 		set_variable = hp_warden_in_footsteps
 		custom_tooltip = hp_warden_footsteps_tt
+		custom_tooltip = hp_warden_footsteps_2_tt
 	}
 
 	on_end = {
@@ -111,6 +112,7 @@ hp_warden_prepare_heirs = {
 	on_start = {
 		set_variable = hp_warden_preparing_heirs
 		custom_tooltip = hp_warden_prepare_heirs_tt
+		custom_tooltip = hp_warden_prepare_heirs_2_tt
 	}
 
 	on_end = {
@@ -152,6 +154,7 @@ hp_warden_steer_education = {
 
 	on_start = {
 		custom_tooltip = hp_warden_steer_education_tt
+		custom_tooltip = hp_warden_steer_education_2_tt
 	}
 
 	on_yearly = {
