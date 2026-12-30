@@ -46,24 +46,18 @@ hp_peace_friend_possible_trigger = {
 }
 
 # Root = a courtier of LIEGE's. A child without a guardian, about to start their lessons or in the middle of them. Those of the household whose mother
-# or father at court teaches them already have no need of one, unless the Warden chose their subject and that teacher is no good at it
+# or father at court teaches them already have no need of one
 hp_warden_ward_trigger = {
 	is_adult = no
 	age >= 5
 	is_imprisoned = no
 	NOT = { exists = var:ward_travelling_to_guardian }
-	trigger_if = {
-		limit = { has_variable = hp_warden_steered }
-		NOT = { hp_warden_well_taught_trigger = { LIEGE = $LIEGE$ } }
+	NOT = {
+		any_relation = { type = guardian }
 	}
-	trigger_else = {
-		NOT = {
-			any_relation = { type = guardian }
-		}
-		NAND = {
-			hp_study_household_trigger = yes
-			any_parent = { hp_warden_parent_teaches_trigger = { LIEGE = $LIEGE$ } }
-		}
+	NAND = {
+		hp_study_household_trigger = yes
+		any_parent = { hp_warden_parent_teaches_trigger = { LIEGE = $LIEGE$ } }
 	}
 }
 
@@ -124,12 +118,18 @@ hp_warden_fit_to_teach_trigger = {
 	}
 }
 
-# Root = a courtier of LIEGE's. A child of the household whose subject isn't one of the two that suit their childhood trait (Steer Education). An heir
-# whose subject is the ruler's own to choose is left alone
+# Root = a courtier of LIEGE's. A child of the household whom Steer Education can do something for
 hp_warden_steer_trigger = {
 	hp_study_pupil_trigger = yes
 	has_education_focus_trigger = yes
 	is_imprisoned = no
+	OR = {
+		hp_warden_wrong_subject_trigger = { LIEGE = $LIEGE$ }
+		hp_warden_poor_teacher_trigger = { LIEGE = $LIEGE$ }
+	}
+}
+# Root = as above. Their subject isn't one of the two that suit their childhood trait. An heir whose subject is the ruler's own to choose is left alone
+hp_warden_wrong_subject_trigger = {
 	OR = {
 		has_trait = charming
 		has_trait = curious
@@ -141,6 +141,15 @@ hp_warden_steer_trigger = {
 	NAND = {
 		has_game_rule = calyver_harem_education_heir
 		is_primary_heir_of = $LIEGE$
+	}
+}
+# Root = as above. Whoever teaches them is poor both in their subject and in Learning, and somebody at court is fit to do it instead
+hp_warden_poor_teacher_trigger = {
+	NOT = { hp_warden_well_taught_trigger = { LIEGE = $LIEGE$ } }
+	NOT = { exists = var:ward_travelling_to_guardian }
+	save_temporary_scope_as = hp_orphan
+	$LIEGE$ = {
+		any_courtier = { hp_orphan_guardian_trigger = yes }
 	}
 }
 

@@ -778,9 +778,8 @@ hp_warden_guardian_message_effect = {
 	}
 }
 
-# Scope: a player ruler. A year of Steer Education: one child of the household whose subject doesn't suit them may take up one that does, those it goes
-# against first. Of the two that suit them, the one their teacher knows better (the Warden, if nobody teaches them); and if that teacher is poor both in
-# it and in Learning, someone else is found
+# Scope: a player ruler. A year of Steer Education: one child of the household whose subject doesn't suit them, or whose teacher isn't up to it. Those
+# whose subject goes against their nature come first
 hp_warden_steer_effect = {
 	save_scope_as = hp_orphan_liege
 	random = {
@@ -791,14 +790,28 @@ hp_warden_steer_effect = {
 				base = 1
 				modifier = {
 					add = 9
+					hp_warden_wrong_subject_trigger = { LIEGE = scope:hp_orphan_liege }
 					hp_study_subject_clashes_trigger = yes
 				}
 			}
 			save_scope_as = hp_steered
 		}
-		if = {
-			limit = { exists = scope:hp_steered }
-			scope:hp_steered = { hp_warden_steer_child_effect = yes }
+		scope:hp_steered ?= { hp_warden_steer_child_effect = yes }
+	}
+}
+
+# Root = the child, scope:hp_orphan_liege. They take up a subject that suits them, if theirs doesn't; and if whoever teaches them is poor both in it and
+# in Learning, someone else is found
+hp_warden_steer_child_effect = {
+	clear_saved_scope = hp_orphan_guardian
+	if = {
+		limit = { hp_warden_wrong_subject_trigger = { LIEGE = scope:hp_orphan_liege } }
+		# Vanilla takes off part of what they have learned when the subject changes; under the Warden they lose none of it
+		hp_study_close_year_effect = yes
+		hp_warden_steer_subject_effect = yes
+		hp_study_carry_over_effect = yes
+		hp_warden_better_teacher_effect = yes
+		scope:hp_orphan_liege = {
 			if = {
 				limit = { exists = scope:hp_orphan_guardian }
 				send_interface_message = {
@@ -820,69 +833,45 @@ hp_warden_steer_effect = {
 			}
 		}
 	}
-}
-
-# Root = the child, scope:hp_orphan_liege
-hp_warden_steer_child_effect = {
-	clear_saved_scope = hp_orphan_guardian
-	# Who teaches them (hp_guardianship_interest_focus_effect chooses by scope:hp_guard_mother)
-	if = {
-		limit = {
-			any_relation = {
-				type = guardian
-				hp_study_can_teach_trigger = yes
-			}
-		}
-		random_relation = {
-			type = guardian
-			limit = { hp_study_can_teach_trigger = yes }
-			save_scope_as = hp_guard_mother
-		}
-	}
-	else_if = {
-		limit = {
-			any_parent = { hp_warden_parent_teaches_trigger = { LIEGE = scope:hp_orphan_liege } }
-		}
-		random_parent = {
-			limit = { hp_warden_parent_teaches_trigger = { LIEGE = scope:hp_orphan_liege } }
-			save_scope_as = hp_guard_mother
-		}
-	}
 	else = {
-		scope:hp_orphan_liege.court_position:hp_warden_court_position ?= { save_scope_as = hp_guard_mother }
-	}
-	# Vanilla takes off part of what they have learned when the subject changes; under the Warden they lose none of it
-	hp_study_close_year_effect = yes
-	hp_guardianship_interest_focus_effect = yes
-	hp_study_carry_over_effect = yes
-	set_variable = hp_warden_steered
-	if = {
-		limit = {
-			NOT = { hp_warden_well_taught_trigger = { LIEGE = scope:hp_orphan_liege } }
-		}
-		hp_warden_appoint_guardian_effect = yes
-	}
-}
-
-# Root = a child whose guardian, found by the Warden, died or left the court a day ago. The Warden finds another at once if there is one fit for it; else
-# their mother takes them back, and the Warden looks again every year (hp_warden_ward_trigger)
-hp_warden_guardian_lost_effect = {
-	remove_variable = hp_warden_guardian
-	court_owner = { save_scope_as = hp_orphan_liege }
-	if = {
-		limit = {
-			scope:hp_orphan_liege = {
-				is_ai = no
-				employs_court_position = hp_warden_court_position
-			}
-			hp_warden_ward_trigger = { LIEGE = scope:hp_orphan_liege }
-		}
-		hp_warden_appoint_guardian_effect = yes
+		hp_warden_better_teacher_effect = yes
 		hp_warden_guardian_message_effect = yes
 	}
+}
+hp_warden_better_teacher_effect = {
 	if = {
-		limit = { NOT = { has_variable = hp_warden_guardian } }
-		trigger_event = { on_action = hp_guardianship_child_check }
+		limit = { hp_warden_poor_teacher_trigger = { LIEGE = scope:hp_orphan_liege } }
+		hp_warden_appoint_guardian_effect = yes
+	}
+}
+
+# Root = a child with a childhood trait. One of the two subjects that suit it, at random
+hp_warden_steer_subject_effect = {
+	if = {
+		limit = { has_trait = charming }
+		hp_warden_steer_to_effect = { ONE = education_diplomacy OTHER = education_intrigue }
+	}
+	else_if = {
+		limit = { has_trait = curious }
+		hp_warden_steer_to_effect = { ONE = education_diplomacy OTHER = education_learning }
+	}
+	else_if = {
+		limit = { has_trait = rowdy }
+		hp_warden_steer_to_effect = { ONE = education_martial OTHER = education_intrigue }
+	}
+	else_if = {
+		limit = { has_trait = bossy }
+		hp_warden_steer_to_effect = { ONE = education_martial OTHER = education_stewardship }
+	}
+	else_if = {
+		limit = { has_trait = pensive }
+		hp_warden_steer_to_effect = { ONE = education_stewardship OTHER = education_learning }
+	}
+}
+hp_warden_steer_to_effect = {
+	random_list = {
+		50 = { hp_guardianship_set_focus_effect = { FOCUS = $ONE$ } }
+		50 = { hp_guardianship_set_focus_effect = { FOCUS = $OTHER$ } }
 	}
 }
 

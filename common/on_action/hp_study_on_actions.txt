@@ -82,6 +82,7 @@ hp_study_end_year = {
 }
 
 ### Guardians found by the Warden (var:hp_warden_guardian on the child) ###
+# When one leaves or dies, the child's mother, if there is one at court, takes them back a day later. Without her they are for the Warden's yearly look
 # Root = the character leaving, scope:old_employer = the court they left (vanilla; not fired on death)
 on_leave_court = {
 	on_actions = {
@@ -106,7 +107,7 @@ hp_warden_guardian_left = {
 			}
 			remove_relation_guardian = scope:hp_guardian_leaving
 			trigger_event = {
-				on_action = hp_warden_guardian_lost
+				on_action = hp_guardianship_child_check
 				days = 1
 			}
 		}
@@ -128,21 +129,10 @@ hp_warden_guardian_died = {
 	effect = {
 		scope:target = {
 			trigger_event = {
-				on_action = hp_warden_guardian_lost
+				on_action = hp_guardianship_child_check
 				days = 1
 			}
 		}
-	}
-}
-# Root = the child
-hp_warden_guardian_lost = {
-	trigger = {
-		is_alive = yes
-		is_adult = no
-		exists = court_owner
-	}
-	effect = {
-		hp_warden_guardian_lost_effect = yes
 	}
 }
 on_16th_birthday = {
@@ -151,14 +141,6 @@ on_16th_birthday = {
 	}
 }
 hp_warden_coming_of_age = {
-	trigger = {
-		OR = {
-			has_variable = hp_warden_guardian
-			has_variable = hp_warden_steered
-		}
-	}
-	effect = {
-		remove_variable = hp_warden_guardian
-		remove_variable = hp_warden_steered
-	}
+	trigger = { has_variable = hp_warden_guardian }
+	effect = { remove_variable = hp_warden_guardian }
 }

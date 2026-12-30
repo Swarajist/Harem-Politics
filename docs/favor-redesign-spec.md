@@ -1023,7 +1023,7 @@ After a design review. Principle: the game never forces the player to work the s
   - 0.15 gold a month at Low for each child from 6 until they come of age, of the ruler's or of the household, x2, x4 and x8 above; not by authority
     (2026-12-30).
   - It adds to the Warden's aptitude (below).
-  - **Tooltips** (2026-12-30): education in words, Improved, Superior, Outstanding, Unrivaled; a cost of 0 at None. The levels of Harem Upkeep (the
+  - **Tooltips** (2026-12-30): education in words, Improved, Superior, Outstanding, Unrivaled; vanilla's "No Cost" wherever there is nothing to pay (tasks without a cost too). The levels of Harem Upkeep (the
     Keeper's, shown as "Household Spending" until then) have the same layout and words, and each of the two buttons has a small tooltip with its level.
   - It lasts while the task does (var:hp_harem_education): no Head or no task, no education and no cost. A change holds for a year from the next
     month; the same level can be taken up again meanwhile.
@@ -1092,13 +1092,13 @@ After a design review. Principle: the game never forces the player to work the s
     at excellent that they appoint one from the court, the fittest for the child's focus with fewer than two wards (`hp_warden_guardians_effect`). The
     household's children with a mother or father at court to teach them are left out.
   - Teach the Children (task): gives each of the household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday.
-  - Steer Education (task, 2026-12-30, `hp_warden_steer_effect`): once a year, 30-90% by aptitude, one child of the household whose subject doesn't suit
-    their childhood trait takes up one that does, those it goes against first. Of the two that suit, the one their teacher knows better. They lose none of
-    their points. Only if that teacher is poor (below 8) both in the skill and in Learning does someone else at court become their guardian; the ruler is
-    never replaced, and an heir whose focus is the ruler's to choose (rule) is left alone.
-  - A guardian found by the Warden (`var:hp_warden_guardian` on the child) isn't undone by the mother. When they die or leave the court, the Warden finds
-    another the next day if anyone there is fit; otherwise the mother takes the child back, the subject stays, and for a child who was steered
-    (`var:hp_warden_steered`) with a teacher poor at it the Warden looks again every year, whatever their task.
+  - Steer Education (task, 2026-12-30, `hp_warden_steer_effect`): once a year, 30-90% by aptitude, one child of the household who needs it. Either their
+    subject doesn't suit their childhood trait (those it goes against first): they take up one of the two that do, at random, and lose none of their
+    points. Or whoever teaches them is poor (below 8) both in their subject and in Learning and someone fit is at court. After a new subject the second is
+    looked at too. The new teacher becomes their guardian; the ruler is never replaced, and an heir whose focus is the ruler's to choose (rule) keeps it.
+  - A guardian found by the Warden (`var:hp_warden_guardian` on the child) isn't undone by the mother. When they die or leave the court, she takes the child
+    back a day later, whatever the Warden's task; if she is poor at the subject, Steer Education finds that by itself in a later year. A child without her
+    is for the yearly look above.
   - Oversee Children is gone (2026-12-30), and with it its easing of care, its bonus to studies and the lessons in a mother's art.
 - **Harem Masterpiece** (hp_harem_masterpiece_decision): once per ruler. A tapestry for a royal court (grandeur +5), a
   brooch without one (attraction +10); both prestige gain +5% and stress loss +10%.

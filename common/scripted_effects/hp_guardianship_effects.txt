@@ -46,6 +46,7 @@ hp_guardianship_take_ward_effect = {
 		remove_relation_guardian = scope:hp_guard_old
 	}
 	set_relation_guardian = scope:hp_guard_mother
+	remove_variable = hp_warden_guardian
 }
 
 # Root = a child, scope:hp_guard_mother = their mother and guardian. In a player's harem she teaches what she knows best, whatever the child is like
