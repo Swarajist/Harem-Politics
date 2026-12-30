@@ -28,8 +28,8 @@ hp_mother_is_kingmaker_trigger = {
 	any_child = {
 		is_alive = yes
 		is_adult = no
-		is_female = no
 		is_child_of = scope:harem_liege
+		calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
 		NOT = { has_trait = disinherited }
 		character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
 	}

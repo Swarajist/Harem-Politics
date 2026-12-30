@@ -143,7 +143,7 @@ Her claim never drops below 1, except where noted.
 | Intellect | Only while the Head runs the palace workshops (section 22k): Shrewd or Quick +4, Intelligent +6, Genius +8. Otherwise not counted. |
 | Body traits | See the table below |
 | Matching the ruler | Traits he likes (Seducer, Poet, shared Lustful or Gregarious, …) +2 each, max +6; traits he dislikes −2 |
-| Motherhood | Pregnant +4 (+6 if he has no children yet); adult children's backing (section 6) |
+| Motherhood | Pregnant +4 (+6 if the ruler has no children yet), or the father of the child a female ruler carries; adult children's backing (section 6) |
 | Novelty | New arrival +3 for the first year |
 | Backing at court | Head of the Harem or officers friendly to her: +1/+2, max +4 |
 | Health | Ill or wounded −2, disfigured −3 |
@@ -240,7 +240,7 @@ a Beloved mother with 3 children at High wins about +7 a month extra.
 | **Balanced** (default) | 60% |
 | **Self-serving** (Ambitious, Greedy, Arrogant) | 35%; she keeps the rest, including what she claimed in their name |
 | **Neglectful** (Callous, Sadistic) | 15% |
-| **Kingmaker** (Ambitious with a son who can inherit) | Sons who can inherit as Nurturing (with pressure); daughters 20% |
+| **Kingmaker** (Ambitious with a son who can inherit) | Sons who can inherit as Nurturing (with pressure); daughters 20% (the other way round where the succession favors daughters; either where it favors neither, 2026-12-30) |
 
 What each child receives each month adds to their running care total (section 12).
 

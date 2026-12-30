@@ -289,7 +289,15 @@ hp_claim_pts_match = {
 hp_claim_pts_motherhood = {
 	value = 0
 	if = {
-		limit = { is_pregnant = yes }
+		limit = {
+			OR = {
+				is_pregnant = yes
+				scope:harem_liege = { # a ruler carrying this consort's child
+					is_pregnant = yes
+					pregnancy_assumed_father ?= prev
+				}
+			}
+		}
 		add = 4
 		if = {
 			limit = {
@@ -304,8 +312,8 @@ hp_claim_pts_motherhood = {
 	}
 	add = hp_claim_pts_adult_backing
 }
-# Her grown children with him: heir 6, landed duke and above 5, landed 3, a son who can inherit 2, a daughter married to
-# a ruler 2 (the best that applies, per child); nothing from the disinherited, the imprisoned or the hostile. At most 8.
+# Their grown children with the ruler: heir 6; of the sex the succession favors (either, where it favors neither) landed duke and above 5, landed 3,
+# able to inherit 2; anyone landed or married to a ruler 2 (the best that applies, per child); nothing from the disinherited, the imprisoned or the hostile. At most 8.
 hp_claim_pts_adult_backing = {
 	value = 0
 	save_temporary_scope_as = hp_backed_mother
@@ -328,28 +336,27 @@ hp_claim_pts_adult_backing = {
 			}
 			else_if = {
 				limit = {
-					is_female = no
+					calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
 					highest_held_title_tier >= tier_duchy
 				}
 				value = 5
 			}
 			else_if = {
 				limit = {
-					is_female = no
+					calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
 					is_landed = yes
 				}
 				value = 3
 			}
 			else_if = {
 				limit = {
-					is_female = no
+					calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
 					character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
 				}
 				value = 2
 			}
-			else_if = { # A daughter married to a ruler, or one herself
+			else_if = { # Of the other sex: married to a ruler, or one themselves
 				limit = {
-					is_female = yes
 					OR = {
 						is_landed = yes
 						any_spouse = { is_landed = yes }
@@ -623,7 +630,7 @@ hp_mother_type_value = {
 	}
 }
 # Root = a consort with var:hp_mother_type. Share of the children's winnings she passes to a child (scope:hp_fav_kid);
-# a Kingmaker gives everything to sons who can inherit and a fifth to the rest
+# a Kingmaker gives everything to those of the sex the succession favors who can inherit and a fifth to the rest
 hp_fav_kid_pass_share = {
 	value = 0.6
 	if = {
@@ -644,7 +651,7 @@ hp_fav_kid_pass_share = {
 		if = {
 			limit = {
 				scope:hp_fav_kid = {
-					is_female = no
+					calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
 					character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
 				}
 			}
@@ -1459,6 +1466,8 @@ hp_too_few_spouses_value = {
 		limit = {
 			is_ruler = yes
 			is_adult = yes
+			allowed_more_spouses = yes # as in calyver_harem_too_few_spouses_trigger
+			NOT = { has_government = landless_adventurer_government }
 			hp_expects_spouses_trigger = yes
 		}
 		if = {

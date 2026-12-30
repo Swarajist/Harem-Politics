@@ -292,7 +292,7 @@
  calyver_harem_authority.1013.c: "[hp_keeper.GetFirstName] has to go. I will find another Keeper."
 
  calyver_harem_authority.1014.t: "An Unlocked Door"
- calyver_harem_authority.1014.desc: "I am looking for [hp_head.GetFirstName], but nobody seems to know where [hp_head.GetSheHe] is. In the end one of the maids tells me that [hp_head.GetSheHe] is in [hp_head.GetHerHis] room and doesn't want to be disturbed, but I am sure that she didn't mean me, so I go in anyway.\n\nThat was a mistake. [hp_head.GetFirstName] is in bed with [hp_companion.GetFirstName]! They both stare at me, and [hp_companion.GetFirstName] turns bright red and hides [hp_companion.GetHerHis] face behind the blanket.\n\n\"You could have knocked!\" [hp_head.GetFirstName] shouts at me. As if this were my fault!"
+ calyver_harem_authority.1014.desc: "I am looking for [hp_head.GetFirstName], but nobody seems to know where [hp_head.GetSheHe] is. In the end one of the maids tells me that [hp_head.GetSheHe] is in [hp_head.GetHerHis] room and doesn't want to be disturbed, but I am sure that doesn't mean me, so I go in anyway.\n\nThat was a mistake. [hp_head.GetFirstName] is in bed with [hp_companion.GetFirstName]! They both stare at me, and [hp_companion.GetFirstName] turns bright red and hides [hp_companion.GetHerHis] face behind the blanket.\n\n\"You could have knocked!\" [hp_head.GetFirstName] shouts at me. As if this were my fault!"
  calyver_harem_authority.1014.a: "I didn't see anything. Nothing at all."
  calyver_harem_authority.1014.b: "Get out, [hp_companion.GetFirstName]! You will never see [hp_head.GetHerHim] again!"
  calyver_harem_authority.1014.c: "How could you do this to me?! You will pay for this!"

@@ -106,8 +106,8 @@ hp_visit_wish_land_child_trigger = {
 	is_child_of = scope:harem_liege
 	is_alive = yes
 	is_adult = yes
-	is_female = no
 	is_ruler = no
+	can_be_granted_titles_by = { RULER = scope:harem_liege } # a son or a daughter, by who may rule
 	is_imprisoned = no
 	is_courtier_of = scope:harem_liege
 	NOR = {

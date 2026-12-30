@@ -15,7 +15,7 @@
  HP_HAREM_COSTS_EDUCATION_VALUE: "#N -[GetPlayer.MakeScope.ScriptValue('hp_harem_cost_education')|1]#! [gold_i]"
  hp_harem_education_locked_tt: "The spending on education was changed less than a year ago: #V [GetPlayer.MakeScope.Var('hp_harem_education_lock_months').GetValue|0]#! more months"
  hp_harem_head_task_education_none: "$HP_HAREM_EDUCATION$: None"
- hp_harem_head_task_education_none_desc: "#S When started:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$No extra money is spent on the [education|E] of your [children|E]#!\n#S Cost (per month):#!#indent_newline:2 \n$COST_RESULT_NOTHING$#!\n\n#F The children learn what their mother and their guardian teach them, and no more.#!"
+ hp_harem_head_task_education_none_desc: "#S When started:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$No extra money is spent on the [education|E] of your [children|E]#!\n#S Cost (per month):#!#indent_newline:2 \n$COST_RESULT_NOTHING$#!\n\n#F The children learn what their parents and their guardian teach them, and no more.#!"
  hp_harem_head_task_education_low: "$HP_HAREM_EDUCATION$: Low"
  hp_harem_head_task_education_low_desc: "#S When started:#!#indent_newline:2 \n$EFFECT_LIST_BULLET$#P Improved#! [education|E] for your [children|E]\n$EFFECT_LIST_BULLET$[GetCourtPositionType('hp_warden_court_position').GetName()] [aptitude|E]: [aptitude_i]#P +5#!#!\n#S Cost (per month):#!#indent_newline:2 \n[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_harem_education_cost_low'), '(CFixedPoint)0' ), 'HP_COST_HAREM_EDUCATION_LOW', 'COST_RESULT_NOTHING' )]#!\n\n#F A tutor comes in for the children of the household.#!"
  hp_harem_head_task_education_medium: "$HP_HAREM_EDUCATION$: Medium"

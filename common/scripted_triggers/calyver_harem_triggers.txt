@@ -120,9 +120,10 @@ is_eligible_harem_member_trigger = {
 				# His own children, grown and unmarried (they leave on marrying)
 				is_child_of = $LIEGE$
 			}
-			# Check their gender based on religious doctrines
+			# Their sex: in a Four Consorts realm by the religious doctrines, elsewhere the one opposite LIEGE's, as in the household
 			trigger_if = {
 				limit = {
+					$LIEGE$ = { can_have_four_consorts_trigger = yes }
 					$LIEGE$.rite = {
 						NOT = { rite_has_doctrine = doctrine_gender_equal }
 					}

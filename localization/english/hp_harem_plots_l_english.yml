@@ -21,7 +21,7 @@
  hp_harem_plot.0101.deed_turn_maids: "[hp_plot_blamed.GetSheHe|U] bribed [hp_plot_victim.GetShortUINamePossessive] servants to abandon their charge."
  hp_harem_plot.0101.deed_steal_jewels: "[hp_plot_blamed.GetSheHe|U] had [hp_plot_victim.GetShortUINamePossessive] jewels stolen."
  hp_harem_plot.0101.deed_tainted_dish: "[hp_plot_blamed.GetSheHe|U] tainted [hp_plot_victim.GetShortUINamePossessive] food, and [hp_plot_victim.GetSheHe] fell ill of it."
- hp_harem_plot.0101.deed_barren_herbs: "[hp_plot_blamed.GetSheHe|U] has been slipping herbs into [hp_plot_victim.GetShortUINamePossessive] food to keep [hp_plot_victim.GetHerHim] from conceiving."
+ hp_harem_plot.0101.deed_barren_herbs: "[hp_plot_blamed.GetSheHe|U] has been slipping herbs into [hp_plot_victim.GetShortUINamePossessive] food to keep [hp_plot_victim.GetHerHim] from having children."
  hp_harem_plot.0101.deed_lure_away: "[hp_plot_blamed.GetSheHe|U] has worked to draw your attention away from [hp_plot_victim.GetShortUIName]."
  hp_harem_plot.0101.deed_accuse_infidelity: "The tale of [hp_plot_victim.GetShortUINamePossessive] infidelity that reached you was spread by [hp_plot_blamed.GetHerHim], to ruin [hp_plot_victim.GetHerHim]."
  hp_harem_plot.0101.deed_frame_theft: "[hp_plot_blamed.GetSheHe|U] hid stolen goods among [hp_plot_victim.GetShortUINamePossessive] things, so that [hp_plot_victim.GetSheHe] would take the blame."
@@ -99,7 +99,7 @@
 
  ## Modifiers ##
  hp_plot_barren_herbs_modifier: "Barren Spell"
- hp_plot_barren_herbs_modifier_desc: "Of late this character has not conceived, and no physician can say why"
+ hp_plot_barren_herbs_modifier_desc: "Of late this character has had no luck in having children, and no physician can say why"
 
  ## Opinions ##
  hp_plot_harmed_me_opinion: "Plotted against me"

@@ -1,11 +1,11 @@
 ﻿l_english:
  ### The favor sources ###
  hp_favor_intimacy_tt: "Favor from your nights together (counts once a month)"
- hp_favor_boost_claim_tt: "Her claim on the harem's favor counts half again, and is paid first when it runs short"
+ hp_favor_boost_claim_tt: "This consort's claim on the harem's favor counts half again, and is paid first when it runs short"
 
  ### Neglect ###
  hp_neglect_threadbare_modifier: "Threadbare"
- hp_neglect_threadbare_modifier_desc: "No new silks have come for this character in a long while; she makes do with what she has."
+ hp_neglect_threadbare_modifier_desc: "No new silks have come for this character in a long while; they make do with what they have."
  hp_neglect_quarters_modifier: "Neglected Quarters"
  hp_neglect_quarters_modifier_desc: "This character has been moved to the dampest, draughtiest rooms of the harem."
  hp_neglect_underfed_modifier: "Underfed"
@@ -13,21 +13,21 @@
  hp_neglect_unattended_modifier: "Unattended"
  hp_neglect_unattended_modifier_desc: "This character's maids have been sent to wait on others."
  hp_neglect_mocked_modifier: "Mocked"
- hp_neglect_mocked_modifier_desc: "Servants and rivals laugh behind this character's back. She has learned to listen."
+ hp_neglect_mocked_modifier_desc: "Servants and rivals laugh at this character, who has learned to listen."
  hp_neglect_malnourished_modifier: "Malnourished"
  hp_neglect_malnourished_modifier_desc: "Long forgotten by the harem, this character has grown thin and pale."
  hp_neglect_ailing_modifier: "Ailing"
- hp_neglect_ailing_modifier_desc: "No physician is sent for this character when she falls ill."
+ hp_neglect_ailing_modifier_desc: "No physician is sent for this character in times of illness."
  hp_neglect_forsaken_modifier: "Forsaken"
  hp_neglect_forsaken_modifier_desc: "Nobody visits this character any more."
  hp_neglect_pawned_jewels_modifier: "Pawned Jewels"
- hp_neglect_pawned_jewels_modifier_desc: "This character has sold her jewels to keep up appearances. It shames her, but it keeps her in sight."
+ hp_neglect_pawned_jewels_modifier_desc: "This character has sold jewels to keep up appearances. It is shameful, but it keeps them in sight."
  hp_neglect_bitter_modifier: "Bitter"
- hp_neglect_bitter_modifier_desc: "This character resents those raised above her, and watches them closely."
+ hp_neglect_bitter_modifier_desc: "This character resents those raised above them, and watches them closely."
 
  ### Shower with Gifts ###
  hp_shower_with_gifts_interaction: "Shower with Gifts"
- hp_shower_with_gifts_interaction_desc: "Spend gold on [recipient.GetShortUINameNoTooltip] alone. Gifts raise her [consort_favor|E] at once; the effect fades by 5 a month, and a second gift within six months counts for half."
+ hp_shower_with_gifts_interaction_desc: "Spend gold on [recipient.GetShortUINameNoTooltip] alone. Gifts raise [recipient.GetHerHis] [consort_favor|E] at once; the effect fades by 5 a month, and a second gift within six months counts for half."
  hp_gift_modest: "Modest gift (a month of income)"
  hp_gift_generous: "Generous gift (three months of income)"
  hp_gift_lavish: "Lavish gift (six months of income)"

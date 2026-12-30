@@ -41,7 +41,7 @@ and takes the option that has `reason = hp_visit_pick`.
 
 ## Promises
 
-Asked for after a talk: a post, a match for a grown child, land for a son, a relative at court, a relative out of your dungeon, peace
+Asked for after a talk: a post, a match for a grown child, land for a child who may rule, a relative at court, a relative out of your dungeon, peace
 with a rival, a better room, to come again. "You have my word" (3 at most, 3 years, 1 to come again): great favor if kept, and if not a
 loss of favor and a shut door. "I will see": noticeable favor if done, nothing if not. Or no.
 
