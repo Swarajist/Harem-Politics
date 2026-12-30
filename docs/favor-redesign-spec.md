@@ -1091,7 +1091,7 @@ After a design review. Principle: the game never forces the player to work the s
     skills and all three traits at Low, two at Medium, one at High or Lavish.
   - They no longer teach children themselves. Once a year (`hp_warden_yearly`), for each child at court from 5 on without a guardian, 50% whatever
     the aptitude (`hp_warden_orphan_chance`) that they appoint one from the court, the fittest for the child's focus with fewer than two wards (`hp_warden_guardians_effect`). The
-    household's children with a mother or father at court to teach them are left out.
+    household's children with a mother or father at court to teach them are left out. The Court Tutor is never picked.
   - Whatever their task, they may bring a child's care a step nearer to Ordinary on a birthday, 20% at terrible to 40% at excellent
     (`hp_warden_even_care_effect`, 2026-12-30): Over-pampered down, Hardship and Harsh up. It was Oversee Children's; no one's opinion changes with it now.
   - Raise in Your Image (task, 2026-12-30, `hp_warden_footsteps_effect`): on each birthday from 6 to 15 every child of the household has a chance of +1 in the
@@ -1111,14 +1111,15 @@ After a design review. Principle: the game never forces the player to work the s
     back a day later, whatever the Warden's task; if she is poor at the subject, Steer Education finds that by itself in a later year. A child without her
     is for the yearly look above.
   - Oversee Children is gone (2026-12-30), and with it its bonus to studies and the lessons in a mother's art.
-- **Assist Consorts** (Court Tutor's task hp_tutor_assist_consorts, 2026-12-30): for any player with a consort of the Tutor's sex, harem or not; never the AI.
+- **Assist Consorts** (Court Tutor's task hp_tutor_assist_consorts, 2026-12-30): for any player with an adult consort of the Tutor's sex at court, harem or not; never the AI.
   - Once a year at most one consort at court gains (`hp_tutor_assist_effect`): 40% at terrible to 80% at excellent, times 0.5 with one consort to teach, 0.65
     with two, 0.8 with three. Those of a low education and skill are likelier to be picked (`hp_tutor_need_value`).
   - They go up a level of education, 40/30/20% from level 1/2/3, +10 for Quick, Intelligent and Genius, who alone can go from 4 to 5 (10%). Else the skill
     of their education: +3 below 10, +2 below 16, +1 below 22, nothing from there on. The ruler gets a message.
   - Consorts who are guardian to children of their own have +1/+2/+3 Learning (terrible or poor/average or good/excellent) for each, up to five, while the
-    task lasts (`hp_tutor_raising_modifier`, renewed monthly).
-- **Task tooltips:** one custom_tooltip per task, with `$HP_NEXT_BULLET$` between effects. Two of them make the game show an empty name and a colon.
+    task lasts (`hp_tutor_raising_modifier`, renewed monthly). That Learning doesn't count when it is judged how much they still have to learn.
+- **Task tooltips:** the game goes through on_start and on_end (hidden_effect too) for the tooltip of a post nobody holds: guard with `exists = this`.
+  One custom_tooltip per task, with `$HP_NEXT_BULLET$` between effects. Two of them make the game show an empty name and a colon.
 - **Harem Masterpiece** (hp_harem_masterpiece_decision): once per ruler. A tapestry for a royal court (grandeur +5), a
   brooch without one (attraction +10); both prestige gain +5% and stress loss +10%.
 - **Window:** the banner's Splendor widget hides while the Overview is open, which shows Splendor itself. The widget

@@ -208,6 +208,21 @@ hp_warden_court_position = {
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		# From an earlier time in the post: the task sets its own again if it is going (hp_warden_tasks.txt)
+		scope:employee = {
+			if = {
+				limit = { has_variable = hp_warden_teaching }
+				remove_variable = hp_warden_teaching
+			}
+			if = {
+				limit = { has_variable = hp_warden_in_footsteps }
+				remove_variable = hp_warden_in_footsteps
+			}
+			if = {
+				limit = { has_variable = hp_warden_preparing_heirs }
+				remove_variable = hp_warden_preparing_heirs
+			}
+		}
 	}
 	on_court_position_revoked = {
 		basic_revoked_court_position_effect = yes

@@ -162,13 +162,24 @@ hp_gardener_perfumes = {
 	}
 	on_start = {
 		custom_tooltip = hp_gardener_perfumes_tt
-		hidden_effect = { hp_gardener_perfume_wear_effect = yes }
+		# The tooltip goes through this too, even when nobody holds the post
+		hidden_effect = {
+			if = {
+				limit = { exists = this }
+				hp_gardener_perfume_wear_effect = yes
+			}
+		}
 	}
 	on_monthly = {
 		hp_gardener_perfume_wear_effect = yes
 	}
 	on_end = {
-		hidden_effect = { hp_gardener_perfume_wear_end_effect = yes }
+		hidden_effect = {
+			if = {
+				limit = { exists = this }
+				hp_gardener_perfume_wear_end_effect = yes
+			}
+		}
 	}
 
 	ai_will_do = {

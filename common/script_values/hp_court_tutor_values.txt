@@ -99,7 +99,7 @@ hp_tutor_need_value = {
 		}
 		else_if = {
 			limit = { has_education_learning_trigger = yes }
-			subtract = learning
+			subtract = hp_tutor_learning_value
 		}
 		min = 0
 		multiply = 0.5
@@ -127,6 +127,14 @@ hp_tutor_raising_value = {
 			limit = { scope:hp_tutor.aptitude:court_tutor_court_position >= 4 }
 			add = 1
 		}
+	}
+}
+# Root = a consort. Their Learning without what they have from raising children (hp_tutor_raising_modifier)
+hp_tutor_learning_value = {
+	value = learning
+	if = {
+		limit = { has_character_modifier = hp_tutor_raising_modifier }
+		subtract = hp_tutor_raising_scale
 	}
 }
 # What hp_tutor_raising_modifier goes by

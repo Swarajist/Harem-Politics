@@ -23,36 +23,36 @@ hp_tutor_assist_effect = {
 			}
 			if = {
 				limit = { has_education_diplomacy_trigger = yes }
-				hp_tutor_teach_effect = { SKILL = diplomacy }
+				hp_tutor_teach_effect = { SKILL = diplomacy KNOWS = diplomacy }
 			}
 			else_if = {
 				limit = { has_education_martial_trigger = yes }
-				hp_tutor_teach_effect = { SKILL = martial }
+				hp_tutor_teach_effect = { SKILL = martial KNOWS = martial }
 			}
 			else_if = {
 				limit = { has_education_stewardship_trigger = yes }
-				hp_tutor_teach_effect = { SKILL = stewardship }
+				hp_tutor_teach_effect = { SKILL = stewardship KNOWS = stewardship }
 			}
 			else_if = {
 				limit = { has_education_intrigue_trigger = yes }
-				hp_tutor_teach_effect = { SKILL = intrigue }
+				hp_tutor_teach_effect = { SKILL = intrigue KNOWS = intrigue }
 			}
 			else_if = {
 				limit = { has_education_learning_trigger = yes }
-				hp_tutor_teach_effect = { SKILL = learning }
+				hp_tutor_teach_effect = { SKILL = learning KNOWS = hp_tutor_learning_value }
 			}
 		}
 	}
 }
 
 # Root = the consort, scope:hp_tutor_liege, scope:hp_tutor; scope:hp_tutor_ranks if their education goes up. Nothing if it doesn't and the skill has come as far
-# as this takes it
+# as this takes it. KNOWS is the skill, without what the children lend to Learning
 hp_tutor_teach_effect = {
 	if = {
 		limit = {
 			OR = {
 				exists = scope:hp_tutor_ranks
-				$SKILL$ < hp_tutor_skill_cap
+				$KNOWS$ < hp_tutor_skill_cap
 			}
 		}
 		scope:hp_tutor_liege = {
@@ -70,11 +70,11 @@ hp_tutor_teach_effect = {
 						}
 					}
 					else_if = {
-						limit = { $SKILL$ < 10 }
+						limit = { $KNOWS$ < 10 }
 						add_$SKILL$_skill = 3
 					}
 					else_if = {
-						limit = { $SKILL$ < 16 }
+						limit = { $KNOWS$ < 16 }
 						add_$SKILL$_skill = 2
 					}
 					else = { add_$SKILL$_skill = 1 }
@@ -87,6 +87,7 @@ hp_tutor_teach_effect = {
 # Scope: a player ruler; scope:hp_tutor. The consorts who raise children of their own learn along with them: renewed each month, and gone soon after if the
 # Tutor leaves without the task ending
 hp_tutor_raising_effect = {
+	save_scope_as = hp_tutor_liege
 	every_consort = {
 		limit = {
 			OR = {

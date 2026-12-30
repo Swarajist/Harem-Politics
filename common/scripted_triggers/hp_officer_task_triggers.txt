@@ -72,13 +72,15 @@ hp_warden_parent_teaches_trigger = {
 hp_warden_well_taught_trigger = {
 	save_temporary_scope_as = hp_warden_child
 	OR = {
+		# The ruler isn't sent away from a child they are guardian to, not even while they can't teach
+		any_relation = {
+			type = guardian
+			this = $LIEGE$
+		}
 		any_relation = {
 			type = guardian
 			hp_study_can_teach_trigger = yes
-			OR = { # The ruler isn't sent away from a child they teach themselves
-				this = $LIEGE$
-				hp_warden_fit_to_teach_trigger = yes
-			}
+			hp_warden_fit_to_teach_trigger = yes
 		}
 		AND = {
 			NOT = {
@@ -158,6 +160,7 @@ hp_orphan_guardian_trigger = {
 	is_physically_able_adult = yes
 	is_imprisoned = no
 	num_of_relation_ward < 2
+	NOT = { has_court_position = court_tutor_court_position } # They teach the adults
 	hp_orphan_guardian_value >= hp_orphan_guardian_least
 }
 
@@ -179,7 +182,7 @@ hp_warden_footsteps_trigger = {
 	court_position:hp_warden_court_position ?= { has_variable = hp_warden_in_footsteps }
 }
 # Root = a child of the household on a birthday. They can still take after LIKE (the ruler or the Warden): they share no personality trait, and one more leaves them with three at
-# most. Vanilla gives a child theirs at 9, 11 and 13, up to a year late, and none while they have three
+# most. Vanilla gives a child theirs at 9, 11 and 13, up to a year late, and none while they have three: at 10 and 12 a third may be on its way already
 hp_warden_likeness_trigger = {
 	NOT = {
 		number_of_personality_traits_in_common = {
@@ -192,6 +195,10 @@ hp_warden_likeness_trigger = {
 		AND = {
 			number_of_personality_traits = 2
 			age <= 13
+			NOR = {
+				age = 10
+				age = 12
+			}
 		}
 	}
 }

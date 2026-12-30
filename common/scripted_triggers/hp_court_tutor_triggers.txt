@@ -25,7 +25,7 @@ hp_tutor_pupil_trigger = {
 		}
 		AND = {
 			has_education_learning_trigger = yes
-			learning < hp_tutor_skill_cap
+			hp_tutor_learning_value < hp_tutor_skill_cap
 		}
 	}
 }
@@ -36,8 +36,9 @@ hp_tutor_bright_trigger = {
 		has_trait = intellect_good_3
 	}
 }
-# Root = a consort; scope:hp_tutor. They are the guardian of a child of theirs
+# Root = a consort of scope:hp_tutor_liege; scope:hp_tutor. They live at court and are the guardian of a child of theirs
 hp_tutor_raises_trigger = {
+	is_courtier_of = scope:hp_tutor_liege
 	sex_same_as = scope:hp_tutor
 	save_temporary_scope_as = hp_tutor_parent
 	any_relation = {
