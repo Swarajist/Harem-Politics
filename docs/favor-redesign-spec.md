@@ -117,7 +117,11 @@ For multi-month update rules, apply the step once per month covered (or the clos
 
 ## 4. Claims: what decides her share
 
-**Claim** (favor a month) = claim points × 1.5 × personality.
+**Claim** (favor a month) = claim points × 1.5 × spending × personality.
+
+The richer the household, the more everyone in it asks for (`hp_fav_claim_mult_value`, 2026-12-31): None ×1, Low ×1.25, Medium ×1.5,
+High ×2.25, Lavish ×3.5, for consorts and grown kin alike. The children's part of a claim is not multiplied, so a contested pot also keeps
+children from being spoiled at High. Before this the pot outgrew the claims from Medium on, and spending more did little for the weak.
 
 | Personality | Multiplier |
 |---|---|
@@ -137,13 +141,15 @@ Her claim never drops below 1, except where noted.
 |---|---|
 | Base | 5 |
 | Rank | Primary spouse +6, wife +3, elevated concubine +2, concubine 0 |
-| Age | ≤20 +4, 21–25 +2, 26–30 0, 31–40 −2, 41+ −4 |
+| Age | ≤20 +2, 21–25 +1, 26–30 0, 31–40 −1, 41–45 −2, 46+ −3 |
+| Age against the others | Years younger (+) or older (−) than the average of the harem's *other* consorts: under 5 0, 5–8 ±1, 9–11 ±2, 12–13 ±3, 14+ ±4 |
+| Outshining the others | Looks, body and match against the average of the other consorts: under 3 0, 3–4 ±1, 5 ±2, 6 ±3, 7+ ±4 |
 | Beauty | Comely/Handsome/Beautiful +2/+4/+6; Homely/Ugly/Hideous −2/−4/−6 |
 | Physique | Hale/Robust/Amazonian +1/+2/+3; Delicate/Frail/Feeble −1/−2/−3 |
 | Intellect | Only while the Head runs the palace workshops (section 22k): Shrewd or Quick +4, Intelligent +6, Genius +8. Otherwise not counted. |
 | Body traits | See the table below |
 | Matching the ruler | Traits he likes (Seducer, Poet, shared Lustful or Gregarious, …) +2 each, max +6; traits he dislikes −2 |
-| Motherhood | Pregnant +4 (+6 if the ruler has no children yet), or the father of the child a female ruler carries; adult children's backing (section 6) |
+| Motherhood | Pregnant +4 (+6 if the ruler has no children yet), or the father of the child a female ruler carries; +2 for each living child of the ruler, more for some of the grown, at most 12 (section 6) |
 | Novelty | New arrival +3 for the first year |
 | Backing at court | Head of the Harem or officers friendly to her: +1/+2, max +4 |
 | Health | Ill or wounded −2, disfigured −3 |
@@ -177,8 +183,11 @@ Her claim never drops below 1, except where noted.
 
 - **Ruler temperament:** shares ∝ claim^γ. Default γ = 1; Lustful sharpens it (about 1.4) and Chaste flattens it
   (about 0.7). *(tune)*
-- **Harem size:** γ rises with harem size, ×1 at 2–3 members up to about ×2 at 12+. This is what makes Forgotten a
-  big-harem phenomenon.
+- **Harem size** no longer sharpens the shares (2026-12-31): strong claims already win more than anyone can use, and what
+  they win past 964 is lost on purpose (hogging weakens the others). It earns nothing, Splendor included.
+- **Why the two comparisons are bent** (nothing near the average, more and more away from it): a straight line leaves the
+  gap between any two consorts the same whatever the average is. Own age stays beside it because a harem that ages
+  together never changes in comparison; only their own age can make it fade.
 
 ---
 
@@ -244,12 +253,22 @@ a Beloved mother with 3 children at High wins about +7 a month extra.
 
 What each child receives each month adds to their running care total (section 12).
 
-### Adult children back their mother
+### Children make their mother matter (`hp_claim_pts_children`)
 
-Passive claim points, with no cost or need:
+Claim points of her own, beside the stakes she claims in her children's name: the stakes are the children's, to pass on
+or keep; the points are what being their mother is worth to the ruler.
 
-| Adult child | Points |
+| The ruler's child | Points |
 |---|---|
+| Any living child, son or daughter | +2 |
+| Landed (of the sex the succession favors), grown | +3 (count) / +5 (duke and above) |
+| Heir, grown | +6 |
+
+- Capped at +12 in total.
+- Nothing if the child is dead or disinherited, or grown and imprisoned or hostile to her.
+- Idea: a child raised Pampered backs her more, and one raised Harsh by a Self-serving mother backs her less.
+
+---|---|
 | Son who can inherit | +2 |
 | Landed son | +3 (count) / +5 (duke and above) |
 | Heir | +6 |

@@ -383,6 +383,10 @@ hp_favor_player_update_effect = {
 		name = hp_fav_sharp
 		value = hp_fav_sharpness_value
 	}
+	set_variable = {
+		name = hp_fav_claim_mult
+		value = hp_fav_claim_mult_value
+	}
 	# Last update's harem-child marks go; this update sets them afresh
 	every_child = {
 		limit = { has_variable = hp_fav_hkid }
@@ -402,7 +406,9 @@ hp_favor_player_update_effect = {
 	hp_favor_zero_variable_effect = { NAME = hp_fav_unmet_total }
 	hp_favor_zero_variable_effect = { NAME = hp_fav_paid_total }
 
-	# 1. Every claimant states her claim (and the children she claims for are marked with hp_fav_hkid)
+	# 1. Every claimant states her claim (and the children she claims for are marked with hp_fav_hkid); the consorts' ages
+	# and looks are summed first, for each is compared with the others
+	hp_favor_measure_consorts_effect = yes
 	every_in_list = {
 		variable = hp_fav_claimants
 		if = {
@@ -414,6 +420,8 @@ hp_favor_player_update_effect = {
 			hp_kin_state_claim_effect = yes
 		}
 	}
+
+	hp_favor_measure_tidy_effect = yes
 
 	# Those the household keeps without anyone to claim for them (orphans): their kept bars
 	hp_kept_update_effect = yes
@@ -504,7 +512,7 @@ hp_favor_player_update_effect = {
 			min = 0
 		}
 	}
-	# The rest: in full if the pot allows; otherwise by weight (the strongest claims favored as the harem grows), with
+	# The rest: in full if the pot allows; otherwise by weight (a Lustful ruler favors the strongest claims, a Chaste one the weakest), with
 	# whatever capped claims leave over shared again among those still short
 	if = {
 		limit = { var:hp_fav_reg_total > var:hp_fav_reg_pot }
@@ -762,6 +770,47 @@ hp_favor_share_short_pot_effect = {
 	remove_variable = hp_fav_leftover
 }
 
+# Root = a ruler whose consorts are about to be scored, scope:harem_liege. What each consort is compared with: how many
+# there are, and the sums of their ages and of their looks, body and match (var:hp_fav_quality on each). The averages leave
+# out the one compared (hp_claim_pts_youth, hp_claim_pts_outshine)
+hp_favor_measure_consorts_effect = {
+	hp_favor_zero_variable_effect = { NAME = hp_fav_compared }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_age_sum }
+	hp_favor_zero_variable_effect = { NAME = hp_fav_quality_sum }
+	every_consort = {
+		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		set_variable = {
+			name = hp_fav_quality
+			value = hp_claim_quality_value
+		}
+		save_temporary_scope_as = hp_fav_measured
+		scope:harem_liege = {
+			change_variable = {
+				name = hp_fav_compared
+				add = 1
+			}
+			change_variable = {
+				name = hp_fav_age_sum
+				add = scope:hp_fav_measured.age
+			}
+			change_variable = {
+				name = hp_fav_quality_sum
+				add = scope:hp_fav_measured.var:hp_fav_quality
+			}
+		}
+	}
+}
+# Root = the same ruler, once every consort is scored
+hp_favor_measure_tidy_effect = {
+	remove_variable = hp_fav_compared
+	remove_variable = hp_fav_age_sum
+	remove_variable = hp_fav_quality_sum
+	every_consort = {
+		limit = { has_variable = hp_fav_quality }
+		remove_variable = hp_fav_quality
+	}
+}
+
 # Root = a consort of scope:harem_liege. Her claim points (stored by group), her own claim and her children's part; how
 # much of it is first priority (Boost Favor), second (the children's part of a Favored or Beloved mother) and regular.
 hp_favor_state_claim_effect = {
@@ -796,6 +845,14 @@ hp_favor_state_claim_effect = {
 	set_variable = {
 		name = hp_fav_pts_age
 		value = hp_claim_pts_age
+	}
+	set_variable = {
+		name = hp_fav_pts_youth
+		value = hp_claim_pts_youth
+	}
+	set_variable = {
+		name = hp_fav_pts_outshine
+		value = hp_claim_pts_outshine
 	}
 	set_variable = {
 		name = hp_fav_pts_looks
@@ -1838,6 +1895,7 @@ hp_favor_ai_score_harem_effect = {
 		name = hp_fav_members
 		value = hp_fav_member_count
 	}
+	hp_favor_measure_consorts_effect = yes
 	every_consort = {
 		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
 		hp_favor_consort_setup_effect = yes
@@ -1846,6 +1904,7 @@ hp_favor_ai_score_harem_effect = {
 			value = hp_fav_ai_score_value
 		}
 	}
+	hp_favor_measure_tidy_effect = yes
 	# Rank 1 is the highest score; the lead is how far she is ahead of the second (both taken in the same pass)
 	set_variable = {
 		name = hp_fav_rank
@@ -2080,6 +2139,10 @@ hp_favor_clear_player_state_effect = {
 		remove_variable = hp_fav_fall # from saves of 2026-12-24 to 28
 		remove_variable = hp_fav_kid_stake
 		remove_variable = hp_fav_sharp
+		if = {
+			limit = { has_variable = hp_fav_claim_mult }
+			remove_variable = hp_fav_claim_mult
+		}
 		remove_variable = hp_fav_members
 		remove_variable = hp_fav_months
 	}
@@ -2218,6 +2281,11 @@ hp_favor_clear_source_variables_effect = {
 		if = {
 			limit = { has_variable = hp_fav_pts_head }
 			remove_variable = hp_fav_pts_head
+		}
+		if = {
+			limit = { has_variable = hp_fav_pts_youth }
+			remove_variable = hp_fav_pts_youth
+			remove_variable = hp_fav_pts_outshine
 		}
 		remove_variable = hp_fav_claim
 		remove_variable = hp_fav_claim_kids

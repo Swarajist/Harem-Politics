@@ -60,15 +60,16 @@ hp_claim_pts_rank = {
 		value = 2
 	}
 }
+# Their own age. How it compares with the rest of the harem is hp_claim_pts_youth
 hp_claim_pts_age = {
-	value = -4
+	value = -3
 	if = {
 		limit = { age <= 20 }
-		value = 4
+		value = 2
 	}
 	else_if = {
 		limit = { age <= 25 }
-		value = 2
+		value = 1
 	}
 	else_if = {
 		limit = { age <= 30 }
@@ -76,7 +77,126 @@ hp_claim_pts_age = {
 	}
 	else_if = {
 		limit = { age <= 40 }
+		value = -1
+	}
+	else_if = {
+		limit = { age <= 45 }
 		value = -2
+	}
+}
+# Compared with the average age of the harem's other consorts (hp_favor_measure_consorts_effect): nothing within 5
+# years of it, then more and more the further away: 1 from 5 years, 2 from 9, 3 from 12, 4 from 14
+hp_claim_pts_youth = {
+	value = 0
+	if = {
+		limit = {
+			scope:harem_liege = {
+				has_variable = hp_fav_compared
+				var:hp_fav_compared > 1
+			}
+		}
+		add = scope:harem_liege.var:hp_fav_age_sum
+		subtract = age
+		divide = {
+			value = scope:harem_liege.var:hp_fav_compared
+			subtract = 1
+		}
+		subtract = age
+		save_temporary_value_as = hp_years_younger
+		if = {
+			limit = { scope:hp_years_younger >= 14 }
+			value = 4
+		}
+		else_if = {
+			limit = { scope:hp_years_younger >= 12 }
+			value = 3
+		}
+		else_if = {
+			limit = { scope:hp_years_younger >= 9 }
+			value = 2
+		}
+		else_if = {
+			limit = { scope:hp_years_younger >= 5 }
+			value = 1
+		}
+		else_if = {
+			limit = { scope:hp_years_younger > -5 }
+			value = 0
+		}
+		else_if = {
+			limit = { scope:hp_years_younger > -9 }
+			value = -1
+		}
+		else_if = {
+			limit = { scope:hp_years_younger > -12 }
+			value = -2
+		}
+		else_if = {
+			limit = { scope:hp_years_younger > -14 }
+			value = -3
+		}
+		else = { value = -4 }
+	}
+}
+# What they are in themselves: looks, body and what suits the ruler. Kept as var:hp_fav_quality while the harem is compared
+hp_claim_quality_value = {
+	value = hp_claim_pts_looks
+	add = hp_claim_pts_body
+	add = hp_claim_pts_match
+}
+# Compared with the average of the harem's other consorts in that: nothing within 3 points, then more and more the
+# further away: 1 from 3 points, 2 from 5, 3 from 6, 4 from 7
+hp_claim_pts_outshine = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = hp_fav_quality
+			scope:harem_liege = {
+				has_variable = hp_fav_compared
+				var:hp_fav_compared > 1
+			}
+		}
+		subtract = scope:harem_liege.var:hp_fav_quality_sum
+		add = var:hp_fav_quality
+		divide = {
+			value = scope:harem_liege.var:hp_fav_compared
+			subtract = 1
+		}
+		add = var:hp_fav_quality
+		save_temporary_value_as = hp_points_better
+		if = {
+			limit = { scope:hp_points_better >= 7 }
+			value = 4
+		}
+		else_if = {
+			limit = { scope:hp_points_better >= 6 }
+			value = 3
+		}
+		else_if = {
+			limit = { scope:hp_points_better >= 5 }
+			value = 2
+		}
+		else_if = {
+			limit = { scope:hp_points_better >= 3 }
+			value = 1
+		}
+		else_if = {
+			limit = { scope:hp_points_better > -3 }
+			value = 0
+		}
+		else_if = {
+			limit = { scope:hp_points_better > -5 }
+			value = -1
+		}
+		else_if = {
+			limit = { scope:hp_points_better > -6 }
+			value = -2
+		}
+		else_if = {
+			limit = { scope:hp_points_better > -7 }
+			value = -3
+		}
+		else = { value = -4 }
 	}
 }
 # Beauty and physique
@@ -285,7 +405,7 @@ hp_claim_pts_match = {
 	min = -6
 	max = 6
 }
-# Pregnancy, and the backing of her grown children (minors bring their stake to the pot instead)
+# Pregnancy, and the ruler's children they have (who also bring their stake to the pot while they are minors)
 hp_claim_pts_motherhood = {
 	value = 0
 	if = {
@@ -310,63 +430,53 @@ hp_claim_pts_motherhood = {
 			add = 2
 		}
 	}
-	add = hp_claim_pts_adult_backing
+	add = hp_claim_pts_children
 }
-# Their grown children with the ruler: heir 6; of the sex the succession favors (either, where it favors neither) landed duke and above 5, landed 3,
-# able to inherit 2; anyone landed or married to a ruler 2 (the best that applies, per child); nothing from the disinherited, the imprisoned or the hostile. At most 8.
-hp_claim_pts_adult_backing = {
+# The ruler's living children they have: 2 each, of either sex. Of the grown: the heir 6; of the sex the succession favors (either, where it favors neither)
+# landed duke and above 5, landed 3; nothing from the imprisoned or the hostile. Nothing from the disinherited. At most 12.
+hp_claim_pts_children = {
 	value = 0
 	save_temporary_scope_as = hp_backed_mother
 	every_child = {
 		limit = {
-			is_adult = yes
+			is_alive = yes
 			is_child_of = scope:harem_liege
-			is_imprisoned = no
 			NOT = { has_trait = disinherited }
-			NOR = {
-				has_relation_rival = scope:hp_backed_mother
-				has_relation_nemesis = scope:hp_backed_mother
+			trigger_if = {
+				limit = { is_adult = yes }
+				is_imprisoned = no
+				NOR = {
+					has_relation_rival = scope:hp_backed_mother
+					has_relation_nemesis = scope:hp_backed_mother
+				}
 			}
 		}
 		add = {
-			value = 0
+			value = 2
 			if = {
-				limit = { scope:harem_liege.player_heir ?= this }
-				value = 6
-			}
-			else_if = {
-				limit = {
-					calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
-					highest_held_title_tier >= tier_duchy
+				limit = { is_adult = yes }
+				if = {
+					limit = { scope:harem_liege.player_heir ?= this }
+					value = 6
 				}
-				value = 5
-			}
-			else_if = {
-				limit = {
-					calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
-					is_landed = yes
-				}
-				value = 3
-			}
-			else_if = {
-				limit = {
-					calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
-					character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
-				}
-				value = 2
-			}
-			else_if = { # Of the other sex: married to a ruler, or one themselves
-				limit = {
-					OR = {
-						is_landed = yes
-						any_spouse = { is_landed = yes }
+				else_if = {
+					limit = {
+						calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
+						highest_held_title_tier >= tier_duchy
 					}
+					value = 5
 				}
-				value = 2
+				else_if = {
+					limit = {
+						calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
+						is_landed = yes
+					}
+					value = 3
+				}
 			}
 		}
 	}
-	max = 8
+	max = 12
 }
 # First year in the harem
 hp_claim_pts_novelty = {
@@ -483,6 +593,8 @@ hp_fav_stored_points_value = {
 	add = var:hp_fav_pts_rank
 	add = var:hp_fav_pts_head
 	add = var:hp_fav_pts_age
+	add = var:hp_fav_pts_youth
+	add = var:hp_fav_pts_outshine
 	add = var:hp_fav_pts_looks
 	add = var:hp_fav_pts_body
 	add = var:hp_fav_pts_match
@@ -499,6 +611,8 @@ hp_claim_points = {
 	add = hp_claim_pts_rank
 	add = hp_claim_pts_head
 	add = hp_claim_pts_age
+	add = hp_claim_pts_youth
+	add = hp_claim_pts_outshine
 	add = hp_claim_pts_looks
 	add = hp_claim_pts_body
 	add = hp_claim_pts_match
@@ -546,6 +660,7 @@ hp_fav_claim_value = {
 		}
 		value = var:hp_fav_points
 		multiply = hp_fav_points_to_claim
+		multiply = scope:harem_liege.var:hp_fav_claim_mult
 		multiply = hp_fav_claim_personality
 		if = {
 			limit = { hp_favor_boosted_trigger = yes }
@@ -695,14 +810,29 @@ hp_fav_spending_pot_value = {
 	multiply = hp_fav_gold_to_favor
 	multiply = calyver_harem_spending_cuts_factor
 }
-# Root = a ruler with var:hp_fav_members. How sharply a short pot favors the strongest claims: grows with the harem (none up to 3 consorts, full at 12), more for
-# a Lustful ruler, less for a Chaste one
+# Root = a ruler. The richer the household, the more everyone in it asks for: what each claim is multiplied by at the chosen spending
+hp_fav_claim_mult_value = {
+	value = 1
+	if = {
+		limit = { calyver_harem_spending_level = 1 }
+		value = 1.25
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level = 2 }
+		value = 1.5
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level = 3 }
+		value = 2.25
+	}
+	else_if = {
+		limit = { calyver_harem_spending_level >= 4 }
+		value = 3.5
+	}
+}
+# Root = a ruler. How sharply a short pot favors the strongest claims: not at all, save for a Lustful ruler (more) or a Chaste one (less)
 hp_fav_sharpness_value = {
-	value = var:hp_fav_members
-	subtract = 3
-	multiply = 0.11
-	min = 0
-	max = 1
+	value = 0
 	if = {
 		limit = { has_trait = lustful }
 		add = 0.4
