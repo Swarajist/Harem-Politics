@@ -2568,3 +2568,29 @@ hp_splendor_rewards_held = {
 		localization_key = HP_SPLENDOR_HELD_0
 	}
 }
+
+# Root = a ruler. +1 in the skill of their education (hp_warden_footsteps_tt)
+hp_education_skill_gain = {
+	type = character
+
+	text = {
+		trigger = { has_education_diplomacy_trigger = yes }
+		localization_key = HP_SKILL_GAIN_DIPLOMACY
+	}
+	text = {
+		trigger = { has_education_martial_trigger = yes }
+		localization_key = HP_SKILL_GAIN_MARTIAL
+	}
+	text = {
+		trigger = { has_education_stewardship_trigger = yes }
+		localization_key = HP_SKILL_GAIN_STEWARDSHIP
+	}
+	text = {
+		trigger = { has_education_intrigue_trigger = yes }
+		localization_key = HP_SKILL_GAIN_INTRIGUE
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_SKILL_GAIN_LEARNING
+	}
+}

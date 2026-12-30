@@ -912,7 +912,7 @@ hp_care_bar_value = {
 	}
 	min = 0
 	max = 100
-	# The ruler brought it nearer to Ordinary on their birthday (var:hp_care_eased steps, calyver_child_care_year_effect)
+	# The Warden or the ruler brought it nearer to Ordinary on their birthday (var:hp_care_eased steps, calyver_child_care_year_effect)
 	if = {
 		limit = { has_variable = hp_care_eased }
 		save_temporary_value_as = hp_care_bar_raw

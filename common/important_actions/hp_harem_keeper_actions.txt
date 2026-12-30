@@ -1,8 +1,7 @@
 ﻿## Harem Politics: the Harem Keeper's office is empty ##
 # Root = the player, of a rank that may have one (hp_harem_keeper_court_position). Opens the choice of who is to have it
 action_hp_no_harem_keeper = {
-	priority = 300
-	combine_into_one = yes
+	type = alert # an icon of its own, as for an empty council position
 	check_create_action = {
 		if = {
 			limit = {

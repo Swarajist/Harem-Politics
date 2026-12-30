@@ -41,6 +41,54 @@ hp_warden_teach_children = {
 	}
 }
 
+# On each birthday the household's children may learn something of the ruler's own education, by its level (hp_warden_footsteps_effect)
+hp_warden_footsteps = {
+	court_position_types = { hp_warden_court_position }
+
+	cost = {
+		round = no
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = hp_warden_footsteps_educated_tt
+			scope:liege = { hp_warden_ruler_educated_trigger = yes }
+		}
+	}
+
+	employee_modifier = {
+		stress_gain_mult = 0.25
+	}
+
+	on_start = {
+		set_variable = hp_warden_in_footsteps
+		custom_tooltip = hp_warden_footsteps_tt
+	}
+
+	on_end = {
+		remove_variable = hp_warden_in_footsteps
+	}
+
+	# The game goes on with the task for the next Warden without starting it
+	on_monthly = {
+		if = {
+			limit = { NOT = { has_variable = hp_warden_in_footsteps } }
+			set_variable = hp_warden_in_footsteps
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}
+
 # Once a year the Warden may bring a child of the household to a subject that suits their childhood trait, and find them someone who can teach it
 # (hp_warden_steer_effect)
 hp_warden_steer_education = {

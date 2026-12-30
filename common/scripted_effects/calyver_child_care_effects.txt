@@ -71,6 +71,7 @@ calyver_child_care_year_effect = {
 		name = hp_care_level_raw
 		value = var:hp_care_level
 	}
+	hp_warden_even_care_effect = yes
 	hp_visit_even_care_effect = yes
 	# Whoever brought their care nearer to Ordinary keeps it there for the year: the bar stands as many steps nearer (hp_care_bar_value)
 	if = {
@@ -206,6 +207,7 @@ calyver_child_care_year_effect = {
 	}
 
 	hp_warden_lesson_effect = yes
+	hp_warden_footsteps_effect = yes
 
 	# Early childhood is when most of a player's children are lost (AI harems keep vanilla's odds)
 	if = {

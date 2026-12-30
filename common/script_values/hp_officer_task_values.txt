@@ -230,6 +230,42 @@ hp_warden_guardian_chance = {
 		}
 	}
 }
+# Scope: a ruler who has one. The chance in percent that a child's care is brought nearer to Ordinary on their birthday: 20 at terrible to 40 at excellent
+hp_warden_care_chance = {
+	value = 20
+	if = {
+		limit = { exists = court_position:hp_warden_court_position }
+		add = {
+			value = court_position:hp_warden_court_position.aptitude:hp_warden_court_position
+			multiply = 5
+		}
+	}
+}
+# Scope: a ruler. In Your Footsteps: the chance in percent that a child of the household gains 1 in the skill of the ruler's education on a birthday,
+# 10 for each level of it
+hp_warden_footsteps_chance = {
+	value = 0
+	if = {
+		limit = { has_education_rank_5_trigger = yes }
+		value = 50
+	}
+	else_if = {
+		limit = { has_education_rank_4_trigger = yes }
+		value = 40
+	}
+	else_if = {
+		limit = { has_education_rank_3_trigger = yes }
+		value = 30
+	}
+	else_if = {
+		limit = { has_education_rank_2_trigger = yes }
+		value = 20
+	}
+	else_if = {
+		limit = { has_education_rank_1_trigger = yes }
+		value = 10
+	}
+}
 # Scope: a ruler who has one. The chance in percent that a child of the
 # household learns something of them on a birthday; a good storyteller does as well as somebody a step better
 hp_warden_lesson_chance = {
@@ -628,6 +664,20 @@ hp_harem_keeper_aptitude_value = {
 # None of these read root: the Harem window works them out without it.
 # One child's lessons at Low, in gold a month
 hp_harem_education_pupil_cost = 0.15
+# And at each level, for the description when there is no child to pay for
+hp_harem_education_each_low = hp_harem_education_pupil_cost
+hp_harem_education_each_medium = {
+	value = hp_harem_education_pupil_cost
+	multiply = 2
+}
+hp_harem_education_each_high = {
+	value = hp_harem_education_pupil_cost
+	multiply = 4
+}
+hp_harem_education_each_lavish = {
+	value = hp_harem_education_pupil_cost
+	multiply = 8
+}
 
 # Scope: a ruler. The level they are taught at: 0 None, 1 Low, 2 Medium, 3 High, 4 Lavish. None while nobody holds the Head's office
 hp_harem_education_level = {
