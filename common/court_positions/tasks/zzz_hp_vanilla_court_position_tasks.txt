@@ -116,3 +116,90 @@ court_tutor_teach_kids = {
 		value = 0 # Never used by AI
 	}
 }
+
+# 00_wet_nurse_tasks.txt, 1.21.2. The changes: a child may lose a sin instead of gaining a virtue, and the ruler gains by the virtuous children at court
+wet_nurse_instill_virtue = {
+	court_position_types = { wet_nurse_court_position }
+
+	# Monthly cost for the task
+	cost = {
+		round = no
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		faith = scope:liege.faith
+	}
+
+	employee_modifier = {
+		child_opinion = 5
+	}
+
+	on_start = {
+		custom_tooltip = hp_wet_nurse_instill_virtue_tt # Harem Politics
+	}
+
+	on_monthly = {
+		save_scope_as = wetnurse_trait_giver
+		liege_or_court_owner = { save_scope_as = notification_character }
+		scope:notification_character = { hp_virtuous_children_effect = yes } # Harem Politics
+		scope:notification_character = {
+			random_courtier_or_guest = {
+				limit = {
+					is_adult = no
+					age >= 6
+					OR = { # Harem Politics: or a sin to lose
+						number_of_personality_traits < 3
+						num_sinful_traits >= 1
+					}
+					trigger_if = {
+						limit = {
+							any_relation = { type = guardian }
+						}
+						any_relation = {
+							type = guardian
+							NOT = { this = scope:notification_character }
+						}
+					}
+				}
+				random = {
+					chance = {
+						value = 1
+						add = {
+							value = "scope:wetnurse_trait_giver.aptitude(wet_nurse_court_position)"
+							multiply = 0.4
+						}
+					}
+					hp_wet_nurse_virtue_effect = yes # Harem Politics
+				}
+			}
+			if = {
+				limit = {
+					is_adult = no
+					OR = { # Harem Politics: or a sin to lose
+						number_of_personality_traits < 3
+						num_sinful_traits >= 1
+					}
+					age >= 6
+				}
+				random = {
+					chance = {
+						value = 1
+						add = "scope:wetnurse_trait_giver.aptitude(court_tutor_court_position)"
+					}
+					hp_wet_nurse_virtue_effect = yes # Harem Politics
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0 # Never used by AI
+	}
+}

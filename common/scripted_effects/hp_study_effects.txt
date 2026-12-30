@@ -116,16 +116,12 @@ hp_study_find_teacher_effect = {
 	else_if = {
 		limit = {
 			any_parent = {
-				NOT = { this = scope:hp_care_liege }
-				is_courtier_of = scope:hp_care_liege
-				hp_study_can_teach_trigger = yes
+				hp_study_parent_teaches_trigger = { LIEGE = scope:hp_care_liege CHILD = scope:hp_study_child }
 			}
 		}
 		random_parent = {
 			limit = {
-				NOT = { this = scope:hp_care_liege }
-				is_courtier_of = scope:hp_care_liege
-				hp_study_can_teach_trigger = yes
+				hp_study_parent_teaches_trigger = { LIEGE = scope:hp_care_liege CHILD = scope:hp_study_child }
 			}
 			save_scope_as = hp_study_teacher
 		}

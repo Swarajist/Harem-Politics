@@ -976,6 +976,147 @@ hp_warden_likeness_effect = {
 	}
 }
 
+# Root = a child judged on their birthday, scope:hp_care_liege. Instill Virtue: a virtue gained, while they have one personality trait at most
+# (hp_warden_likeness_trigger), or a sin lost
+hp_warden_virtue_effect = {
+	if = {
+		limit = {
+			age >= childhood_education_start_age
+			scope:hp_care_liege = {
+				is_ai = no
+				hp_warden_virtue_trigger = yes
+			}
+		}
+		random = {
+			chance = scope:hp_care_liege.hp_warden_virtue_chance
+			random_list = {
+				50 = {
+					trigger = { number_of_personality_traits < 2 }
+					hp_gain_virtue_effect = yes
+				}
+				50 = {
+					trigger = { num_sinful_traits >= 1 }
+					hp_lose_sin_effect = {
+						LIEGE = scope:hp_care_liege
+						TEACHER = scope:hp_care_liege.court_position:hp_warden_court_position
+					}
+				}
+			}
+		}
+	}
+}
+
+# Root = as above. A personality trait their rite holds for a virtue, and that isn't against one of their own. Not Lustful, which vanilla keeps for 13 and
+# later. Vanilla's instill_virtue_trait_effect, without the Wet Nurse
+hp_gain_virtue_effect = {
+	clear_saved_scope = hp_virtue_gained
+	save_scope_as = hp_virtuous_child
+	random_trait_in_category = {
+		category = personality
+		limit = {
+			save_temporary_scope_as = hp_virtue_maybe
+			scope:hp_virtuous_child = {
+				rite = { trait_is_virtue_rite = scope:hp_virtue_maybe }
+				NOT = { has_trait = scope:hp_virtue_maybe }
+			}
+			NOT = {
+				any_opposite_trait = {
+					scope:hp_virtuous_child = { has_trait = prev }
+				}
+			}
+			this != trait:lustful
+		}
+		save_scope_as = hp_virtue_gained
+	}
+	if = {
+		limit = { exists = scope:hp_virtue_gained }
+		scope:hp_care_liege = {
+			send_interface_message = {
+				type = event_generic_good
+				title = hp_virtue_gained_title
+				left_icon = scope:hp_virtuous_child
+				right_icon = court_position:hp_warden_court_position
+				scope:hp_virtuous_child = { add_trait = scope:hp_virtue_gained }
+			}
+		}
+	}
+}
+
+# Root = a child. A personality trait of theirs that their rite holds for a sin goes. LIEGE hears of it; TEACHER's doing
+hp_lose_sin_effect = {
+	clear_saved_scope = hp_sin_lost
+	save_scope_as = hp_virtuous_child
+	random_trait_in_category = {
+		category = personality
+		limit = {
+			save_temporary_scope_as = hp_sin_maybe
+			scope:hp_virtuous_child = {
+				has_trait = scope:hp_sin_maybe
+				rite = { trait_is_sin_rite = scope:hp_sin_maybe }
+			}
+		}
+		save_scope_as = hp_sin_lost
+	}
+	if = {
+		limit = { exists = scope:hp_sin_lost }
+		$TEACHER$ = { save_scope_as = hp_virtue_teacher }
+		$LIEGE$ = {
+			send_interface_message = {
+				type = event_generic_good
+				title = hp_sin_lost_title
+				left_icon = scope:hp_virtuous_child
+				right_icon = scope:hp_virtue_teacher
+				scope:hp_virtuous_child = { remove_trait = scope:hp_sin_lost }
+			}
+		}
+	}
+}
+
+# Root = a child at court; scope:wetnurse_trait_giver, scope:notification_character. Vanilla's Wet Nurse: its own virtue, or a sin lost
+hp_wet_nurse_virtue_effect = {
+	random_list = {
+		50 = {
+			trigger = { number_of_personality_traits < 3 }
+			clear_saved_scope = virtue_trait
+			instill_virtue_trait_effect = yes
+		}
+		50 = {
+			trigger = { num_sinful_traits >= 1 }
+			hp_lose_sin_effect = {
+				LIEGE = scope:notification_character
+				TEACHER = scope:wetnurse_trait_giver
+			}
+		}
+	}
+}
+
+# Scope: a ruler, once a month while Instill Virtue goes on. Their spiritual fulfillment grows faster with each virtuous child at court; gone within 45 days
+# of the end. Only with the DLC that has it (pam)
+hp_virtuous_children_effect = {
+	if = {
+		limit = {
+			is_ai = no
+			has_pam_dlc_trigger = yes
+		}
+		if = {
+			limit = { has_character_modifier = hp_virtuous_children_modifier }
+			remove_character_modifier = hp_virtuous_children_modifier
+		}
+		set_variable = {
+			name = hp_virtuous_children
+			value = hp_virtuous_children_value
+			days = 45
+		}
+		if = {
+			limit = { var:hp_virtuous_children > 0 }
+			add_character_modifier = {
+				modifier = hp_virtuous_children_modifier
+				days = 45
+			}
+		}
+	}
+}
+
 # Root = a child judged on their birthday, var:hp_care_level just set, scope:hp_care_liege (calyver_child_care_year_effect). Whatever their task, the Warden
 # may bring their care a step nearer to Ordinary: the Over-pampered down, those in Hardship or Harsh care up
 hp_warden_even_care_effect = {

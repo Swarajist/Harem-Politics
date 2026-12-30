@@ -1090,9 +1090,13 @@ After a design review. Principle: the game never forces the player to work the s
   - Aptitude: diplomacy and learning x2, up to 30 each; patient, calm and compassionate +5; impatient, wrathful, callous and sadistic -15. The spending on
     education adds 5 a level, Lavish no more than High (`hp_warden_education_aptitude`). Without it they come to 75 at most: excellent (80) takes 15 in both
     skills and all three traits at Low, two at Medium, one at High or Lavish.
-  - They no longer teach children themselves. Once a year (`hp_warden_yearly`), for each child at court from 5 on without a guardian, 50% whatever
-    the aptitude (`hp_warden_orphan_chance`) that they appoint one from the court, the fittest for the child's focus with fewer than two wards (`hp_warden_guardians_effect`). The
-    household's children with a mother or father at court to teach them are left out.
+  - They no longer teach children themselves. Once a year (`hp_warden_yearly`), for each orphan at court from 5 on without a guardian (neither parent but the
+    ruler at court and able to teach), 50% whatever the aptitude (`hp_warden_orphan_chance`) that they appoint one from the court, the fittest for the
+    child's focus with fewer than two wards (`hp_warden_guardians_effect`).
+  - Wards of a mother in a player's harem (2026-12-30, `hp_guardianship_wards_most`): 2 as in vanilla, +1/+2/+3 with an average/good/excellent Warden. She takes
+    the eldest first, and those past two no more than one a year. She never gives one up, so nothing happens when the Warden dies or goes; there are only
+    no new ones past two. A child she has no room for has no teacher (-20 to the chance of a good year, about 0.7 levels of education by 16), keeps the
+    subject vanilla gives at six, and says so in the care tooltip. AI harems: no limit, as before.
   - Whatever their task, they may bring a child's care a step nearer to Ordinary on a birthday, 20% at terrible to 40% at excellent
     (`hp_warden_even_care_effect`, 2026-12-30): Over-pampered down, Hardship and Harsh up. It was Oversee Children's; no one's opinion changes with it now.
   - Raise in Your Image (task, 2026-12-30, `hp_warden_footsteps_effect`): on each birthday from 6 to 15 every child of the household has a chance of +1 in the
@@ -1103,6 +1107,10 @@ After a design review. Principle: the game never forces the player to work the s
   - Prepare the Heirs (task, 2026-12-30, `hp_study_heirs_value`): the chance of a good year +5 for children who may inherit, -20 for the rest of the
     household. May inherit (`hp_warden_heir_trigger`): the ruler's child, of the sex their laws favor, of the ruler's own sex under equal laws, not
     disinherited or a bastard; and always the primary heir.
+  - Instill Virtue (task, 2026-12-30, `hp_warden_virtue_effect`): 10% at terrible to 30% at excellent on each birthday from 6: evenly a virtue gained (by the
+    child's rite, while they have one personality trait at most) or a sin lost. The Warden must share the ruler's faith. With the DLC (pam) the ruler has
+    spiritual fulfillment gain +5% for each child at court with a virtue (`hp_virtuous_children_modifier`, renewed monthly, no cap). Vanilla's Wet Nurse has
+    the same two additions, at vanilla's own chances (zzz_hp_vanilla_court_position_tasks.txt).
   - Teach the Children is gone (2026-12-30); something else is to take its place.
   - Steer Education (task, 2026-12-30, `hp_warden_steer_effect`): once a year, 30-90% by aptitude, one child of the household who needs it. Either their
     subject doesn't suit their childhood trait (those it goes against first): they take up one of the two that do, at random, and lose none of their

@@ -225,6 +225,10 @@ hp_warden_court_position = {
 				limit = { has_variable = hp_warden_preparing_heirs }
 				remove_variable = hp_warden_preparing_heirs
 			}
+			if = {
+				limit = { has_variable = hp_warden_instilling }
+				remove_variable = hp_warden_instilling
+			}
 		}
 	}
 	on_court_position_revoked = {

@@ -1,0 +1,15 @@
+﻿## Harem Politics: how many wards a mother in a player's harem takes (hp_guardianship_fill_slots_effect) ##
+hp_guardianship_wards_base = 2 # vanilla's own for any guardian
+
+# Scope: the ruler. With an average Warden 1 more, with a good one 2, with an excellent one 3
+hp_guardianship_wards_most = {
+	value = hp_guardianship_wards_base
+	if = {
+		limit = { exists = court_position:hp_warden_court_position }
+		add = {
+			value = court_position:hp_warden_court_position.aptitude:hp_warden_court_position
+			subtract = 1
+			min = 0
+		}
+	}
+}

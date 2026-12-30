@@ -1,5 +1,6 @@
 ﻿## Harem Politics: mothers are the guardians of their harem children ##
-# Each mother has all of her own harem children as wards until they come of age, die or leave. So vanilla's Educate Child, which is for children
+# Each mother has her own harem children as wards until they come of age, die or leave: all of them, or in a player's harem as many as she can
+# (hp_guardianship_wards_most). So vanilla's Educate Child, which is for children
 # without a guardian, passes them by. As guardian she sets the education focus of each ward from 6 on; the player can't change the focus of a harem
 # child (hp_harem_focus_locked_trigger).
 # Nothing here runs under the Vanilla Harem Education rule (hp_guardianship_on_actions.txt).
@@ -17,9 +18,40 @@ hp_guardianship_fill_slots_effect = {
 		}
 		remove_relation_guardian = scope:hp_guard_mother
 	}
-	every_child = {
-		limit = { hp_guardian_waiting_child_trigger = yes }
-		hp_guardianship_take_ward_effect = yes
+	# In a player's harem, two as with any guardian; the Warden lets her have more, but no more than one of those a year. She never gives one up, whatever
+	# becomes of the Warden
+	if = {
+		limit = {
+			scope:hp_guard_liege = { hp_favor_full_system_trigger = yes }
+		}
+		if = {
+			limit = { num_of_relation_ward < hp_guardianship_wards_base }
+			hp_guardianship_take_eldest_effect = yes
+		}
+		if = {
+			limit = { num_of_relation_ward < hp_guardianship_wards_base }
+			hp_guardianship_take_eldest_effect = yes
+		}
+		if = {
+			limit = {
+				num_of_relation_ward >= hp_guardianship_wards_base
+				num_of_relation_ward < scope:hp_guard_liege.hp_guardianship_wards_most
+				NOT = { has_variable = hp_guardianship_one_more }
+				any_child = { hp_guardian_waiting_child_trigger = yes }
+			}
+			hp_guardianship_take_eldest_effect = yes
+			set_variable = {
+				name = hp_guardianship_one_more
+				value = yes
+				days = 360
+			}
+		}
+	}
+	else = {
+		every_child = {
+			limit = { hp_guardian_waiting_child_trigger = yes }
+			hp_guardianship_take_ward_effect = yes
+		}
 	}
 	# She sets the focus of her wards of school age who don't have her choice yet
 	every_relation = {
@@ -27,9 +59,23 @@ hp_guardianship_fill_slots_effect = {
 		limit = {
 			age >= childhood_education_start_age
 			NOT = { has_variable = hp_focus_by_mother }
+			# One she takes later, in the middle of their studies, goes on with what they have
+			OR = {
+				age = childhood_education_start_age
+				NOT = { has_variable = hp_study }
+			}
 			hp_is_harem_child_trigger = { LIEGE = scope:hp_guard_liege }
 		}
 		hp_guardianship_choose_focus_effect = yes
+	}
+}
+
+# Root = as above. The eldest of those who wait for her
+hp_guardianship_take_eldest_effect = {
+	ordered_child = {
+		limit = { hp_guardian_waiting_child_trigger = yes }
+		order_by = age
+		hp_guardianship_take_ward_effect = yes
 	}
 }
 

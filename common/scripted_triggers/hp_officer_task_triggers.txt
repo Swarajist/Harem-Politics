@@ -45,8 +45,8 @@ hp_peace_friend_possible_trigger = {
 	}
 }
 
-# Root = a courtier of LIEGE's. A child without a guardian, about to start their lessons or in the middle of them. Those of the household whose mother
-# or father at court teaches them already have no need of one
+# Root = a courtier of LIEGE's. An orphan without a guardian, about to start their lessons or in the middle of them: neither mother nor father, but for the
+# ruler, is at court and able to teach
 hp_warden_ward_trigger = {
 	is_adult = no
 	age >= 5
@@ -55,13 +55,12 @@ hp_warden_ward_trigger = {
 	NOT = {
 		any_relation = { type = guardian }
 	}
-	NAND = {
-		hp_study_household_trigger = yes
+	NOT = {
 		any_parent = { hp_warden_parent_teaches_trigger = { LIEGE = $LIEGE$ } }
 	}
 }
 
-# Root = a child's mother or father. They teach them at LIEGE's court when there is no guardian (hp_study_find_teacher_effect)
+# Root = a child's mother or father. They are at LIEGE's court and could teach them, if they have the time (hp_study_parent_teaches_trigger)
 hp_warden_parent_teaches_trigger = {
 	NOT = { this = $LIEGE$ }
 	is_courtier_of = $LIEGE$
@@ -187,6 +186,10 @@ hp_warden_likeness_trigger = {
 			value >= 1
 		}
 	}
+}
+# Scope: a ruler. The Warden teaches the household's children virtue (hp_warden_instill_virtue)
+hp_warden_virtue_trigger = {
+	court_position:hp_warden_court_position ?= { has_variable = hp_warden_instilling }
 }
 # Scope: a ruler. The Warden prepares the heirs (hp_warden_prepare_heirs)
 hp_warden_heirs_trigger = {

@@ -12,3 +12,30 @@ hp_court_tutor_duty = {
 		localization_key = hp_court_tutor_duty_vanilla
 	}
 }
+
+# Instill Virtue (hp_warden_instill_virtue, wet_nurse_instill_virtue): what it does for the ruler, if they have the DLC with spiritual fulfillment
+hp_virtue_fulfillment = {
+	type = character
+
+	text = {
+		trigger = { has_pam_dlc_trigger = yes }
+		localization_key = HP_VIRTUE_FULFILLMENT
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_FAV_TT_EMPTY
+	}
+}
+# A child: nobody teaches them
+hp_untaught = {
+	type = character
+
+	text = {
+		trigger = { hp_study_untaught_trigger = yes }
+		localization_key = HP_CARE_TT_UNTAUGHT
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_FAV_TT_EMPTY
+	}
+}

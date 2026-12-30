@@ -729,3 +729,35 @@ hp_keeper_office_days = {
 		subtract = var:hp_keeper_office_day
 	}
 }
+
+# Scope: a ruler with a Warden. Instill Virtue: the chance in percent that a child of the household takes a virtue or loses a sin on a birthday, 10 at
+# terrible to 30 at excellent
+hp_warden_virtue_chance = {
+	value = 10
+	if = {
+		limit = { exists = court_position:hp_warden_court_position }
+		add = {
+			value = court_position:hp_warden_court_position.aptitude:hp_warden_court_position
+			multiply = 5
+		}
+	}
+}
+# Scope: a ruler. The children at their court with a virtue
+hp_virtuous_children_value = {
+	value = 0
+	every_courtier = {
+		limit = {
+			is_adult = no
+			num_virtuous_traits >= 1
+		}
+		add = 1
+	}
+}
+# What hp_virtuous_children_modifier goes by
+hp_virtuous_children_scale = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_virtuous_children }
+		add = var:hp_virtuous_children
+	}
+}

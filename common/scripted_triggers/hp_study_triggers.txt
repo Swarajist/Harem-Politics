@@ -82,3 +82,32 @@ hp_study_can_teach_trigger = {
 	is_imprisoned = no
 	NOT = { has_trait = incapable }
 }
+
+# Root = a parent of CHILD's at LIEGE's court. They teach a child who has no guardian. Not a consort one of the harem's children: she teaches those she is
+# guardian to, and has no time for the others (hp_guardianship_wards_most)
+hp_study_parent_teaches_trigger = {
+	NOT = { this = $LIEGE$ }
+	is_courtier_of = $LIEGE$
+	hp_study_can_teach_trigger = yes
+	NAND = {
+		is_consort_of = $LIEGE$
+		$CHILD$ = { hp_education_by_harem_trigger = yes }
+	}
+}
+# Root = a child. One of the household in the middle of their studies, with nobody to teach them
+hp_study_untaught_trigger = {
+	hp_study_pupil_trigger = yes
+	NOT = {
+		any_relation = {
+			type = guardian
+			hp_study_can_teach_trigger = yes
+		}
+	}
+	save_temporary_scope_as = hp_untaught
+	court_owner = { save_temporary_scope_as = hp_untaught_liege }
+	NOT = {
+		any_parent = {
+			hp_study_parent_teaches_trigger = { LIEGE = scope:hp_untaught_liege CHILD = scope:hp_untaught }
+		}
+	}
+}
