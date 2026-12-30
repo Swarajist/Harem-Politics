@@ -1084,6 +1084,7 @@ After a design review. Principle: the game never forces the player to work the s
   some ten years; once in five years for each ruler.
 - **Master of Entertainments** (hp_entertainments_court_position): duchy and up. Stress loss 2-10% and court grandeur
   1-4 by aptitude; fêtes cost a quarter less and bring half as much Splendor again. Stays if Splendor falls.
+- **Names** (2026-12-30, user's choice): "Harem Head" and "Harem Keeper" in all texts of the game; "Head of the Harem" stays only in comments and here.
 - **Warden** (hp_warden_court_position; "of the Children" dropped 2026-12-30): from the start since 2026-12-29 (section 22m). Children's opinion +2 to +10.
   - Aptitude: diplomacy and learning x2, up to 30 each; patient, calm and compassionate +5; impatient, wrathful, callous and sadistic -15. The spending on
     education adds 5 a level, Lavish no more than High (`hp_warden_education_aptitude`). Without it they come to 75 at most: excellent (80) takes 15 in both
@@ -1093,7 +1094,7 @@ After a design review. Principle: the game never forces the player to work the s
     household's children with a mother or father at court to teach them are left out.
   - Whatever their task, they may bring a child's care a step nearer to Ordinary on a birthday, 20% at terrible to 40% at excellent
     (`hp_warden_even_care_effect`, 2026-12-30): Over-pampered down, Hardship and Harsh up. It was Oversee Children's; no one's opinion changes with it now.
-  - Pass On Your Skills (task, 2026-12-30, `hp_warden_footsteps_effect`): on each birthday from 6 to 15 every child of the household has a chance of +1 in the
+  - Raise in Your Image (task, 2026-12-30, `hp_warden_footsteps_effect`): on each birthday from 6 to 15 every child of the household has a chance of +1 in the
     skill of the ruler's education, whatever their own focus: 10% for each level of it, 50% at level 5. Needs an education; the Warden's aptitude has no part.
   - Teach the Children (task): gives each of the household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday.
   - Steer Education (task, 2026-12-30, `hp_warden_steer_effect`): once a year, 30-90% by aptitude, one child of the household who needs it. Either their

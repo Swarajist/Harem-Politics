@@ -1,5 +1,5 @@
 ﻿l_english:
- hp_head_seat_message: "The Head of the Harem"
+ hp_head_seat_message: "The Harem Head"
  hp_head_seat_taken_desc: "[hp_head_new.GetShortUIName|U] now heads your harem in [hp_head_holder.GetShortUIName]'s place: [hp_head_new.GetSheHe] stands so far above [hp_head_holder.GetHerHim] that the harem answers to [hp_head_new.GetHerHim] now."
  hp_head_seat_retaken_desc: "[hp_head_new.GetShortUIName|U] has taken back [hp_head_new.GetHerHis] place at the head of your harem from [hp_head_holder.GetShortUIName]."
  hp_head_seat.0001.t: "A Matter of Precedence"
@@ -10,7 +10,7 @@
  hp_head_seat.0001.a.tt: "The seat is settled on [hp_kin_wife.GetFirstNameNoTooltip]: for five years no one in the harem can take it from [hp_kin_wife.GetHerHim]"
  hp_head_seat.0001.b: "[hp_cur_head.GetFirstNameNoTooltip] keeps [hp_cur_head.GetHerHis] seat."
  hp_head_seat.0001.b.tt: "Should [hp_kin_wife.GetFirstNameNoTooltip] come to head the harem later, [hp_overlord.GetFirstNameNoTooltip] lets the slight go"
- hp_grudge_displaced_head: "Set aside as Head of the Harem for the overlord's kin"
+ hp_grudge_displaced_head: "Set aside as Harem Head for the overlord's kin"
  hp_grudge_kin_slighted: "Let my kin be passed over in their harem"
- hp_head_displaced_opinion: "Set aside as Head of the Harem"
+ hp_head_displaced_opinion: "Set aside as Harem Head"
  hp_overlord_kin_slighted_opinion: "Passed over my kin"

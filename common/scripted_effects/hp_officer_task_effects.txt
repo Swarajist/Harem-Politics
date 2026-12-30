@@ -919,7 +919,7 @@ hp_warden_lesson_effect = {
 	}
 }
 
-# Root = as above. Pass On Your Skills: something of the ruler's own education, whatever their focus
+# Root = as above. Raise in Your Image: something of the ruler's own education, whatever their focus
 hp_warden_footsteps_effect = {
 	if = {
 		limit = {

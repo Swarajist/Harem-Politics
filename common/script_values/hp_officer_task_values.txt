@@ -241,7 +241,7 @@ hp_warden_care_chance = {
 		}
 	}
 }
-# Scope: a ruler. Pass On Your Skills: the chance in percent that a child of the household gains 1 in the skill of the ruler's education on a birthday,
+# Scope: a ruler. Raise in Your Image: the chance in percent that a child of the household gains 1 in the skill of the ruler's education on a birthday,
 # 10 for each level of it
 hp_warden_footsteps_chance = {
 	value = 0

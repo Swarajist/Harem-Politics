@@ -5,7 +5,7 @@
 
  # The courtyard
  hp_visit.0001.t: "The Harem"
- hp_visit.0001.head: "[hp_visit_greeter.GetFirstName] is waiting for you inside the gate. As Head of the Harem, [hp_visit_greeter.GetSheHe] is the one who gives you the news."
+ hp_visit.0001.head: "[hp_visit_greeter.GetFirstName] is waiting for you inside the gate. As Harem Head, [hp_visit_greeter.GetSheHe] is the one who gives you the news."
  hp_visit.0001.keeper: "[hp_visit_greeter.GetFirstName] is waiting for you inside the gate. As Harem Keeper, [hp_visit_greeter.GetSheHe] is the one who gives you the news."
  hp_visit.0001.consort: "[hp_visit_greeter.GetFirstName] comes down to the gate to meet you, and gives you the news."
  hp_visit.0001.alone: "There is nobody at the gate to meet you, so you go in by yourself."
