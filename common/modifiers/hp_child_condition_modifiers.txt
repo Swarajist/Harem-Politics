@@ -1,5 +1,5 @@
 ﻿## Harem Politics: childhood conditions (hp_child_condition_effects.txt) ##
-# Held until 16, at most 3 at a time. Each Hardship condition has a Harsh counterpart, each Pampered one an
+# Held until 16 (hp_child_condition_cap: 1 or 2 at a time). Each Hardship condition has a Harsh counterpart, each Pampered one an
 # Over-pampered counterpart. Effects rolled in script (education, mortality, relations, yearly chances) are in the
 # descriptions.
 

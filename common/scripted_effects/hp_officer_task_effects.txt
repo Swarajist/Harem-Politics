@@ -721,6 +721,29 @@ hp_graces_rivals_effect = {
 # may find one
 hp_warden_guardians_effect = {
 	save_scope_as = hp_orphan_liege
+	# A consort the Warden picked before consorts were left out: the child is given to somebody else
+	every_courtier = {
+		limit = {
+			is_adult = no
+			has_variable = hp_warden_guardian
+		}
+		save_scope_as = hp_orphan
+		clear_saved_scope = hp_orphan_old_guardian
+		random_relation = {
+			type = guardian
+			limit = {
+				is_consort_of = scope:hp_orphan_liege
+				NOT = { is_parent_of = scope:hp_orphan }
+			}
+			save_scope_as = hp_orphan_old_guardian
+		}
+		if = {
+			limit = { exists = scope:hp_orphan_old_guardian }
+			remove_variable = hp_warden_guardian
+			remove_relation_guardian = scope:hp_orphan_old_guardian
+			clear_saved_scope = hp_orphan_old_guardian
+		}
+	}
 	every_courtier = {
 		limit = { hp_warden_ward_trigger = { LIEGE = scope:hp_orphan_liege } }
 		random = {

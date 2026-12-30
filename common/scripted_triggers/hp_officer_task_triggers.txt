@@ -157,6 +157,7 @@ hp_warden_poor_teacher_trigger = {
 
 # Root = a courtier of a ruler's; scope:hp_orphan = a child. They can take the child as their ward, and are fit to
 hp_orphan_guardian_trigger = {
+	NOT = { is_consort_of = scope:hp_orphan_liege } # they have children of their own to raise
 	is_physically_able_adult = yes
 	is_imprisoned = no
 	num_of_relation_ward < 2

@@ -459,7 +459,8 @@ Strong.
 
 ### Moving between tiers
 
-1. **Holding and gaining.** A child holds at most 3 conditions. Each birthday rolls one new condition from their
+1. **Holding and gaining.** A child holds at most 1 condition at Hardship or Pampered, 2 at Harsh or Over-pampered (2026-12-30; 3 before). What is too many
+   goes at random on the birthday. A plot's condition takes the place of another. Each birthday rolls one new condition from their
    current tier: 40% at Hardship or Pampered, 60% at Harsh or Over-pampered.
 2. **One tier on the same side:** every held condition turns into its counterpart (Underfed ↔ Malnourished, …).
 3. **Ordinary:** conditions linger; each has a 50% chance to clear on each Ordinary birthday.
@@ -525,7 +526,7 @@ Strong.
 |---|---|
 | **Learning** | Counts for her teaching, whatever the subject (section 22m). Lower child mortality (her medical knowledge). Quick, Intelligent and Genius add to it: a hook for the future intellect system. |
 | **Diplomacy** | Recruits helpers: her friends at court (1 helper, +1 per 6 Diplomacy, max 3). +3% studies each when better than her in the focus. Helpers can never be guardians. |
-| **Stewardship** | Need ×(1 − 1.5% per point), never below 0.6. Her children reach the same care level on less, and she keeps the rest. |
+| **Stewardship** | Need ×(1 − 1.5% per point), never below 0.8. Her children reach the same care level on less, and she keeps the rest. |
 | **Intrigue** | Plots (section 16). Also her children's defence. |
 | **Martial** | Section 13: immunity from poor-condition lifelong traits, plus prowess growth. |
 
@@ -1097,7 +1098,8 @@ After a design review. Principle: the game never forces the player to work the s
     skills and all three traits at Low, two at Medium, one at High or Lavish.
   - They no longer teach children themselves. Once a year (`hp_warden_yearly`), for each orphan at court from 5 on without a guardian (neither parent but the
     ruler at court and able to teach), 50% whatever the aptitude (`hp_warden_orphan_chance`) that they appoint one from the court, the fittest for the
-    child's focus with fewer than two wards (`hp_warden_guardians_effect`).
+    child's focus with fewer than two wards (`hp_warden_guardians_effect`), never one of the ruler's consorts (2026-12-30).
+  - Children without a claimant, by the household's spending (2026-12-30): None Harsh, Low Hardship, Medium Ordinary, High and Lavish Pampered (`hp_kept_level_value`).
   - Wards of a mother in a player's harem (2026-12-30, `hp_guardianship_wards_most`): 2 as in vanilla, +1/+2/+3 with an average/good/excellent Warden. She takes
     the eldest first: at a birth, a 6th birthday, a new Warden, each year, and a day after one of her wards comes of age, dies or goes. She never gives one
     up, so nothing happens when the Warden dies or goes; there are only no new ones past two. A child she has no room for has no teacher (-20 to the chance of a good year, about 0.7 levels of education by 16), keeps the

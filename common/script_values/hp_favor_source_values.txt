@@ -599,14 +599,14 @@ hp_fav_kid_claim_value = {
 		multiply = hp_fav_kid_pressure
 	}
 }
-# Root = a consort. A child's need a month: a Stewardship mother makes do with less (1.5% less a point, not below 0.6)
+# Root = a consort. A child's need a month: a Stewardship mother makes do with less (1.5% less a point, not below 0.8)
 hp_fav_kid_need_value = {
 	value = 1
 	subtract = {
 		value = stewardship
 		multiply = 0.015
 	}
-	min = 0.6
+	min = 0.8
 	multiply = hp_fav_kid_need
 }
 # Root = a consort. 1 Nurturing, 2 Balanced, 3 Self-serving, 4 Neglectful, 5 Kingmaker (needs scope:harem_liege)

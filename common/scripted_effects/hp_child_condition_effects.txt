@@ -1,6 +1,6 @@
 ﻿## Harem Politics: childhood conditions ##
 # A harem child picks up conditions from the way they are kept: 8 for each care level away from Ordinary, in pairs
-# (Hardship <-> Harsh, Pampered <-> Over-pampered). At most 3 are held at once; they last until 16, when the ones held
+# (Hardship <-> Harsh, Pampered <-> Over-pampered). At most 1 is held at Hardship or Pampered, 2 at Harsh or Over-pampered; they last until 16, when the ones held
 # and the years spent under them leave their lifelong marks (hp_child_outcomes_effect).
 #
 #  Hardship / Harsh             Pampered / Over-pampered
@@ -17,7 +17,7 @@
 
 ### Adding ###
 
-# Root = a child. Adds the named condition unless they hold it or its counterpart, or already hold 3. For plots too.
+# Root = a child. Adds the named condition unless they hold it or its counterpart, or already hold as many as their care allows (hp_child_condition_cap).
 # hp_child_condition_add_effect = { CONDITION = underfed }
 hp_child_condition_add_effect = {
 	save_scope_as = hp_cond_child
@@ -364,6 +364,71 @@ hp_child_cond_turn_effect = {
 	}
 }
 
+# Root = a child. One of the conditions held, at random, ends
+hp_child_cond_drop_random_effect = {
+	random_list = {
+		1 = { trigger = { has_character_modifier = hp_child_cond_underfed_modifier } remove_character_modifier = hp_child_cond_underfed_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_malnourished_modifier } remove_character_modifier = hp_child_cond_malnourished_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_chills_modifier } remove_character_modifier = hp_child_cond_chills_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_teased_modifier } remove_character_modifier = hp_child_cond_teased_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_bullied_modifier } remove_character_modifier = hp_child_cond_bullied_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_eavesdropper_modifier } remove_character_modifier = hp_child_cond_eavesdropper_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_shadow_eyed_modifier } remove_character_modifier = hp_child_cond_shadow_eyed_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_toughened_modifier } remove_character_modifier = hp_child_cond_toughened_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_scrapper_modifier } remove_character_modifier = hp_child_cond_scrapper_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_withdrawn_modifier } remove_character_modifier = hp_child_cond_withdrawn_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_silent_modifier } remove_character_modifier = hp_child_cond_silent_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_envious_modifier } remove_character_modifier = hp_child_cond_envious_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_resentful_modifier } remove_character_modifier = hp_child_cond_resentful_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_chores_modifier } remove_character_modifier = hp_child_cond_chores_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_drudgery_modifier } remove_character_modifier = hp_child_cond_drudgery_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_well_fed_modifier } remove_character_modifier = hp_child_cond_well_fed_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_overfed_modifier } remove_character_modifier = hp_child_cond_overfed_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_tutored_modifier } remove_character_modifier = hp_child_cond_tutored_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_tutors_dismissed_modifier } remove_character_modifier = hp_child_cond_tutors_dismissed_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_attended_modifier } remove_character_modifier = hp_child_cond_attended_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_sheltered_modifier } remove_character_modifier = hp_child_cond_sheltered_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_doted_upon_modifier } remove_character_modifier = hp_child_cond_doted_upon_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_indulged_modifier } remove_character_modifier = hp_child_cond_indulged_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_courtly_manners_modifier } remove_character_modifier = hp_child_cond_courtly_manners_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_haughty_modifier } remove_character_modifier = hp_child_cond_haughty_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_arms_lessons_modifier } remove_character_modifier = hp_child_cond_arms_lessons_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_little_tyrant_modifier } remove_character_modifier = hp_child_cond_little_tyrant_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_books_scrolls_modifier } remove_character_modifier = hp_child_cond_books_scrolls_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_daydreamer_modifier } remove_character_modifier = hp_child_cond_daydreamer_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_playmates_modifier } remove_character_modifier = hp_child_cond_playmates_modifier }
+		1 = { trigger = { has_character_modifier = hp_child_cond_entitled_modifier } remove_character_modifier = hp_child_cond_entitled_modifier }
+		1 = {
+			trigger = {
+				OR = {
+					has_character_modifier = hp_child_cond_fevers_modifier
+					has_variable = hp_cond_sickly
+				}
+			}
+			hp_child_cond_drop_fevers_effect = yes
+		}
+	}
+}
+
+# Root = a child. No more conditions than their care allows (hp_child_condition_cap); three is the most anyone holds, from older saves
+hp_child_cond_trim_effect = {
+	while = {
+		count = 3
+		limit = { hp_child_condition_count_value > hp_child_condition_cap }
+		hp_child_cond_drop_random_effect = yes
+	}
+}
+
+# Root = a child. For plots: the condition comes even if they hold all they can, in place of another
+# hp_child_condition_plot_effect = { CONDITION = underfed }
+hp_child_condition_plot_effect = {
+	if = {
+		limit = { hp_child_condition_count_value >= hp_child_condition_cap }
+		hp_child_cond_drop_random_effect = yes
+	}
+	hp_child_condition_add_effect = { CONDITION = $CONDITION$ }
+}
+
 hp_child_cond_clear_hard_side_effect = {
 	hp_child_cond_drop_effect = { NAME = underfed }
 	hp_child_cond_drop_effect = { NAME = malnourished }
@@ -579,6 +644,12 @@ hp_child_conditions_year_effect = {
 	}
 
 	# A new condition from the year's tier
+	if = {
+		limit = {
+			NOT = { var:hp_care_level = hp_care_level_ordinary }
+		}
+		hp_child_cond_trim_effect = yes
+	}
 	if = {
 		limit = {
 			NOT = { var:hp_care_level = hp_care_level_ordinary }

@@ -179,7 +179,20 @@ hp_child_martial_prowess_chance_value = {
 }
 
 # Childhood conditions
-hp_child_condition_cap = 3
+# Root = a child with var:hp_care_level. How many they hold at most: 1 when Hardship or Pampered, 2 at the ends. 2 at Ordinary as well, where they
+# only fade
+hp_child_condition_cap = {
+	value = 2
+	if = {
+		limit = {
+			OR = {
+				var:hp_care_level ?= hp_care_level_hardship
+				var:hp_care_level ?= hp_care_level_pampered
+			}
+		}
+		value = 1
+	}
+}
 hp_child_condition_chance_mild = 40 # a new condition at Hardship or Pampered
 hp_child_condition_chance_strong = 60 # at Harsh or Over-pampered
 hp_child_condition_linger_clear = 50 # each condition's chance to clear on an Ordinary birthday

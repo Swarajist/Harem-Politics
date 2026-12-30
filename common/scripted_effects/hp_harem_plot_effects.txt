@@ -746,7 +746,7 @@ hp_plot_apply_effect = {
 		limit = { scope:hp_plot_kind = flag:bitter_milk }
 		scope:hp_plot_victim = {
 			random_list = {
-				60 = { hp_child_condition_add_effect = { CONDITION = fevers } }
+				60 = { hp_child_condition_plot_effect = { CONDITION = fevers } }
 				40 = {
 					contract_disease_effect = {
 						DISEASE = ill
@@ -771,8 +771,8 @@ hp_plot_apply_effect = {
 		limit = { scope:hp_plot_kind = flag:turn_nurses }
 		scope:hp_plot_victim = {
 			random_list = {
-				50 = { hp_child_condition_add_effect = { CONDITION = underfed } }
-				50 = { hp_child_condition_add_effect = { CONDITION = teased } }
+				50 = { hp_child_condition_plot_effect = { CONDITION = underfed } }
+				50 = { hp_child_condition_plot_effect = { CONDITION = teased } }
 			}
 		}
 	}
@@ -806,7 +806,7 @@ hp_plot_apply_effect = {
 			scope:hp_plot_victim = { set_relation_bully = scope:hp_plot_bully }
 		}
 		else = {
-			scope:hp_plot_victim = { hp_child_condition_add_effect = { CONDITION = teased } }
+			scope:hp_plot_victim = { hp_child_condition_plot_effect = { CONDITION = teased } }
 		}
 	}
 	else_if = {
