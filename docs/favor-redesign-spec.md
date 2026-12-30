@@ -1093,7 +1093,7 @@ After a design review. Principle: the game never forces the player to work the s
     household's children with a mother or father at court to teach them are left out.
   - Whatever their task, they may bring a child's care a step nearer to Ordinary on a birthday, 20% at terrible to 40% at excellent
     (`hp_warden_even_care_effect`, 2026-12-30): Over-pampered down, Hardship and Harsh up. It was Oversee Children's; no one's opinion changes with it now.
-  - In Your Footsteps (task, 2026-12-30, `hp_warden_footsteps_effect`): on each birthday from 6 to 15 every child of the household has a chance of +1 in the
+  - Pass On Your Skills (task, 2026-12-30, `hp_warden_footsteps_effect`): on each birthday from 6 to 15 every child of the household has a chance of +1 in the
     skill of the ruler's education, whatever their own focus: 10% for each level of it, 50% at level 5. Needs an education; the Warden's aptitude has no part.
   - Teach the Children (task): gives each of the household's children from 6 a 5-65% chance of +1 in their focus skill on a birthday.
   - Steer Education (task, 2026-12-30, `hp_warden_steer_effect`): once a year, 30-90% by aptitude, one child of the household who needs it. Either their
