@@ -1098,7 +1098,7 @@ After a design review. Principle: the game never forces the player to work the s
     skill of the ruler's education, whatever their own focus: 10% for each level of it, 50% at level 5. Needs an education; the Warden's aptitude has no part.
     Also, on the same birthdays, 10% to take one of the ruler's personality traits (`hp_warden_likeness_effect`), whatever the aptitude or education: only a
     child who shares none with them yet, never against a trait of their own, not Lustful or Chaste. It takes one of vanilla's three places (9, 11, 13).
-    The tooltip gives no numbers and doesn't mention the limits.
+    After that, 5% to take one of the Warden's, by the same rules. The tooltip gives no numbers and doesn't mention the limits.
   - Prepare the Heirs (task, 2026-12-30, `hp_study_heirs_value`): the chance of a good year +10 for children who may inherit, -20 for the rest of the
     household. May inherit (`hp_warden_heir_trigger`): the ruler's child, of the sex their laws favor, of the ruler's own sex under equal laws, not
     disinherited or a bastard; and always the primary heir.

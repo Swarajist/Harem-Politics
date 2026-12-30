@@ -266,8 +266,9 @@ hp_warden_footsteps_chance = {
 		value = 10
 	}
 }
-# Raise in Your Image: the chance in percent that a child takes one of the ruler's personality traits on a birthday
+# Raise in Your Image: the chance in percent that a child takes one of the ruler's personality traits on a birthday, and one of the Warden's
 hp_warden_likeness_chance = 10
+hp_warden_likeness_own_chance = 5
 # Scope: a ruler who has one. The chance in percent that a child of the
 # household learns something of them on a birthday; a good storyteller does as well as somebody a step better
 hp_warden_lesson_chance = {

@@ -71,6 +71,7 @@ hp_warden_footsteps = {
 		set_variable = hp_warden_in_footsteps
 		custom_tooltip = hp_warden_footsteps_tt
 		custom_tooltip = hp_warden_footsteps_2_tt
+		custom_tooltip = hp_warden_footsteps_3_tt
 	}
 
 	on_end = {

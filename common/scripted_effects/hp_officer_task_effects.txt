@@ -963,24 +963,37 @@ hp_warden_footsteps_effect = {
 		# And one of the ruler's personality traits, whatever it is. Only for a child who shares none with them yet; it is one of the three a child
 		# gains (hp_warden_likeness_trigger)
 		if = {
-			limit = { hp_warden_likeness_trigger = { LIEGE = scope:hp_care_liege } }
+			limit = { hp_warden_likeness_trigger = { LIKE = scope:hp_care_liege } }
 			random = {
 				chance = hp_warden_likeness_chance
-				hp_warden_likeness_effect = yes
+				hp_warden_likeness_effect = { LIKE = scope:hp_care_liege TITLE = hp_warden_footsteps_title }
+			}
+		}
+		# Or one of the Warden's, by the same rules
+		scope:hp_care_liege.court_position:hp_warden_court_position ?= { save_scope_as = hp_warden_model }
+		if = {
+			limit = {
+				exists = scope:hp_warden_model
+				hp_warden_likeness_trigger = { LIKE = scope:hp_warden_model }
+			}
+			random = {
+				chance = hp_warden_likeness_own_chance
+				hp_warden_likeness_effect = { LIKE = scope:hp_warden_model TITLE = hp_warden_likeness_own_title }
 			}
 		}
 	}
 }
-# Root = a child, scope:hp_care_liege. A personality trait of the ruler's that isn't against one of their own. Lustful and Chaste, which vanilla keeps for
+# Root = a child, scope:hp_care_liege. A personality trait of LIKE's (the ruler or the Warden) that isn't against one of their own. Lustful and Chaste, which vanilla keeps for
 # 13 and later, aren't passed on
 hp_warden_likeness_effect = {
+	clear_saved_scope = hp_warden_likeness
 	save_scope_as = hp_warden_pupil
 	random_trait_in_category = {
 		category = personality
 		limit = {
 			this != trait:lustful
 			this != trait:chaste
-			scope:hp_care_liege = { has_trait = prev }
+			$LIKE$ = { has_trait = prev }
 			NOT = {
 				any_opposite_trait = {
 					scope:hp_warden_pupil = { has_trait = prev }
@@ -994,7 +1007,7 @@ hp_warden_likeness_effect = {
 		scope:hp_care_liege = {
 			send_interface_message = {
 				type = event_generic_good
-				title = hp_warden_footsteps_title
+				title = $TITLE$
 				left_icon = scope:hp_warden_pupil
 				right_icon = court_position:hp_warden_court_position
 				scope:hp_warden_pupil = { add_trait = scope:hp_warden_likeness }

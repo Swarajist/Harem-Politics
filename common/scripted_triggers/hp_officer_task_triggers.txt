@@ -178,12 +178,12 @@ hp_warden_teaches_trigger = {
 hp_warden_footsteps_trigger = {
 	court_position:hp_warden_court_position ?= { has_variable = hp_warden_in_footsteps }
 }
-# Root = a child of the household on a birthday. They can still take after LIEGE: they share no personality trait, and one more leaves them with three at
+# Root = a child of the household on a birthday. They can still take after LIKE (the ruler or the Warden): they share no personality trait, and one more leaves them with three at
 # most. Vanilla gives a child theirs at 9, 11 and 13, up to a year late, and none while they have three
 hp_warden_likeness_trigger = {
 	NOT = {
 		number_of_personality_traits_in_common = {
-			target = $LIEGE$
+			target = $LIKE$
 			value >= 1
 		}
 	}
