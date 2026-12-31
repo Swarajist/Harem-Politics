@@ -10,7 +10,7 @@ yearly_playable_pulse = {
 hp_harem_plot_yearly_pulse = {
 	trigger = {
 		is_ai = no
-		hp_favor_full_system_trigger = yes
+		calyver_has_favor_harem_trigger = yes
 	}
 	effect = {
 		trigger_event = {

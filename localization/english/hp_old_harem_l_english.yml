@@ -80,5 +80,4 @@
  hp_old_harem_rival_stayed_opinion: "Kept My Rival at Court"
  hp_old_harem_stood_up_opinion: "Stood Up for Me"
  hp_old_harem_not_welcome_tt: "[recipient.GetShortUIName|U] won't return to your court for 10 years"
- hp_old_harem_cast_out_child_later_tt: "[hp_cast_out_child.GetShortUIName|U] becomes your [rival|E] once [hp_cast_out_child.GetSheHe] is old enough to understand"
  hp_concubine_dismissed_toast_tt: "[recipient.GetShortUIName|U] is no longer your [concubine|E]"

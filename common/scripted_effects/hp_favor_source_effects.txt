@@ -458,7 +458,14 @@ hp_favor_player_update_effect = {
 	}
 	clear_variable_list = hp_fav_claimants
 	every_consort = {
-		limit = { is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege } }
+		limit = {
+			is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege }
+			# One alone has no favor to compete for (hp_harem_sole_consort), but keeps what she had
+			OR = {
+				has_variable = favor
+				scope:harem_liege = { calyver_has_favor_harem_trigger = yes }
+			}
+		}
 		scope:harem_liege = {
 			add_to_variable_list = {
 				name = hp_fav_claimants
@@ -2351,6 +2358,10 @@ hp_favor_clear_player_state_effect = {
 		remove_variable = hp_fav_short
 	}
 	if = {
+		limit = { has_variable = hp_household_goes_on }
+		remove_variable = hp_household_goes_on
+	}
+	if = {
 		limit = { has_variable = hp_harem_head }
 		remove_variable = hp_harem_head
 	}
@@ -2382,6 +2393,17 @@ hp_favor_hand_down_effect = {
 			name = hp_spl_inherited
 			value = scope:hp_handing_down.var:hp_harem_splendor
 			days = 60
+		}
+		# The children's care and studies go on, however few consorts the heir has (hp_favor_full_system_trigger)
+		if = {
+			limit = {
+				scope:hp_handing_down = { hp_favor_full_system_trigger = yes }
+			}
+			set_variable = hp_household_goes_on
+			set_variable = {
+				name = hp_household_inherited
+				days = 60
+			}
 		}
 		if = {
 			limit = {

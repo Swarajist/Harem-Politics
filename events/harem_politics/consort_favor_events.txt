@@ -14,10 +14,7 @@ consort_favor_valuation.0001 = {
 		# Player harems run the full system each update; AI harems are scored on their yearly pulse
 		# (hp_favor_source_on_actions.txt)
 		every_ruler = {
-			limit = {
-				is_ai = no
-				calyver_has_favor_harem_trigger = yes
-			}
+			limit = { hp_favor_full_system_trigger = yes }
 			trigger_event = consort_favor_valuation.0002
 		}
 
@@ -81,13 +78,26 @@ consort_favor_valuation.0002 = {
 	hidden = yes
 
 	trigger = {
-		is_ai = no
 		highest_held_title_tier >= tier_county
-		calyver_has_favor_harem_trigger = yes
+		hp_favor_full_system_trigger = yes
 	}
 
 	immediate = {
 		save_scope_as = harem_liege
+		# With too few consorts for favor, the household goes on while there are children in it. An heir's has two months for the children to come over
+		if = {
+			limit = {
+				OR = {
+					calyver_has_favor_harem_trigger = yes
+					hp_household_has_children_trigger = yes
+				}
+			}
+			set_variable = hp_household_goes_on
+		}
+		else_if = {
+			limit = { NOT = { has_variable = hp_household_inherited } }
+			remove_variable = hp_household_goes_on
+		}
 		calyver_harem_upkeep_update_effect = yes
 		hp_favor_player_update_effect = yes
 		# Harem Politics: Choose Primary Spouse game rule off, once the new favor is in

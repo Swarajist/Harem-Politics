@@ -17,9 +17,27 @@ hp_is_harem_child_trigger = {
 
 # Root = a ruler. Their harem runs the full favor system (money, claims, buckets): a player's. AI harems are scored
 # once a year instead (hp_favor_ai_score_harem_effect).
+# A household that ran on it goes on when there are too few consorts for favor (a young heir's), for as long as it has children to raise
+# (hp_household_goes_on, consort_favor_valuation.0002): their care, their studies, the Warden, the standing of the ruler's kin.
 hp_favor_full_system_trigger = {
 	is_ai = no
-	calyver_has_favor_harem_trigger = yes
+	OR = {
+		calyver_has_favor_harem_trigger = yes
+		AND = {
+			has_variable = hp_household_goes_on
+			NOT = { has_game_rule = consort_favor_off }
+			hp_accepts_harems = yes
+			is_landed_or_landless_administrative = yes
+		}
+	}
+}
+# Root = a player's ruler. Children live in their household
+hp_household_has_children_trigger = {
+	save_temporary_scope_as = hp_children_liege
+	any_courtier = {
+		is_adult = no
+		hp_household_member_trigger = { LIEGE = scope:hp_children_liege }
+	}
 }
 
 # Root = a consort. How she treats what she wins for her children (hp_mother_type_value)

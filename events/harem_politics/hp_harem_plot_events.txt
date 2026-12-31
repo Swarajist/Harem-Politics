@@ -9,7 +9,8 @@ hp_harem_plot.0001 = {
 
 	trigger = {
 		is_alive = yes
-		hp_favor_full_system_trigger = yes
+		is_ai = no
+		calyver_has_favor_harem_trigger = yes
 	}
 
 	immediate = {

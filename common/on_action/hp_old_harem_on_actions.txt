@@ -90,21 +90,3 @@ hp_old_harem_on_divorce = {
 		}
 	}
 }
-
-# Root = a child scope:hp_cast_out_by sent away with their other parent, now eight years old (hp_old_harem_cast_out_child_effect)
-hp_old_harem_cast_out_child_on_action = {
-	trigger = {
-		has_trait = disinherited
-		scope:hp_cast_out_by ?= { is_alive = yes }
-		NOR = {
-			has_relation_rival = scope:hp_cast_out_by
-			has_relation_nemesis = scope:hp_cast_out_by
-		}
-	}
-	effect = {
-		set_relation_rival_effect = {
-			TARGET = scope:hp_cast_out_by
-			REASON = rival_disinherited
-		}
-	}
-}
