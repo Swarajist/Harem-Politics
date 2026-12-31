@@ -1,0 +1,13 @@
+﻿# Root = the late ruler. What their harem's married members were to them (hp_old_harem.0001)
+hp_old_harem_wives = {
+	type = character
+
+	text = {
+		trigger = { is_female = yes }
+		localization_key = hp_old_harem_husbands_word
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_old_harem_wives_word
+	}
+}

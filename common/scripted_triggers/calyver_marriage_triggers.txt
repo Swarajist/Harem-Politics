@@ -467,6 +467,7 @@ can_be_taken_as_muslim_concubine_trigger = {
 			}
 			OR = {
 				is_imprisoned_by = $CHARACTER$ # If they are imprisoned, they kinda are slaves already
+				has_variable = hp_untied_from # Harem Politics: a childless concubine whose keeper died was never freed
 				AND = {
 					is_concubine_of = $CHARACTER$ # To send concubines to fellow Muslims
 					$RECEIVER$ != $CHARACTER$

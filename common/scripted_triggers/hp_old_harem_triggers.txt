@@ -1,0 +1,98 @@
+﻿## Harem Politics: the Old Harem (docs/favor-redesign-spec.md section 22p) ##
+# The household's grown members (hp_household_member_trigger) are of two kinds. The Family, close kin, have a share of the ruler's favor and a vote. The
+# rest are the Old Harem: the consorts of the ruler's late parent, the ruler's own former consorts who stayed to raise a child, and more distant kin.
+# They compete for nothing, are kept by the household's spending, and bring the harem the Splendor of an ordinary consort.
+
+# Root = a character. Close kin of LIEGE, whether or not they live in the household
+hp_household_family_trigger = {
+	OR = {
+		is_parent_of = $LIEGE$
+		is_grandparent_of = $LIEGE$
+		is_child_of = $LIEGE$
+		is_sibling_of = $LIEGE$
+		is_uncle_or_aunt_of = $LIEGE$
+	}
+}
+
+# Root = a courtier of LIEGE
+hp_old_harem_member_trigger = {
+	is_adult = yes
+	NOT = { hp_household_family_trigger = { LIEGE = $LIEGE$ } }
+	hp_household_member_trigger = { LIEGE = $LIEGE$ }
+}
+
+# Root = one of scope:harem_liege's hp_harem_relative_list. The Harem window's sections (hp_harem_panel_relative_list_effect)
+hp_harem_lists_young_trigger = {
+	is_adult = no
+}
+hp_harem_lists_family_trigger = {
+	is_adult = yes
+	hp_household_family_trigger = { LIEGE = scope:harem_liege }
+}
+hp_harem_lists_old_trigger = {
+	is_adult = yes
+	NOT = { hp_household_family_trigger = { LIEGE = scope:harem_liege } }
+}
+
+# Root = a concubine, KEEPER = her keeper, dying. She never bore them a child, so nothing ties her to them once they are gone. The Four Consorts' courts
+# keep their late ruler's women (calyver_imperial_consort_management_on_action)
+hp_concubine_untied_by_death_trigger = {
+	is_pregnant = no
+	NOT = {
+		any_child = {
+			even_if_dead = yes
+			is_child_of = $KEEPER$
+		}
+	}
+	$KEEPER$ = {
+		can_have_four_consorts_trigger = no
+		can_have_retired_imperial_consorts = no
+	}
+}
+
+# Root = a ruler. A player with a harem of their own, whom the events ask what becomes of a late parent's consorts, or of a former consort with a young child
+hp_old_harem_asked_trigger = {
+	calyver_can_open_harem_window_trigger = yes
+	can_have_four_consorts_trigger = no
+}
+
+# Root = a player's ruler who has just inherited. One of the consorts a late parent left them: of the Old Harem, and not staying for an office of their own
+hp_old_harem_inherited_trigger = {
+	is_imprisoned = no
+	NOT = { is_councillor_of = $LIEGE$ }
+	calyver_is_parent_partner_for_trigger = { CHARACTER = $LIEGE$ }
+	hp_old_harem_member_trigger = { LIEGE = $LIEGE$ }
+}
+# Root = as above. Was married to the parent, and not only their concubine
+hp_old_harem_widow_trigger = {
+	OR = {
+		any_spouse = {
+			even_if_dead = yes
+			is_parent_of = $LIEGE$
+		}
+		any_former_spouse = {
+			even_if_dead = yes
+			is_parent_of = $LIEGE$
+		}
+	}
+}
+
+# Root = a child. Young, and living at RULER's court
+hp_old_harem_young_child_trigger = {
+	is_alive = yes
+	is_adult = no
+	is_landed = no
+	is_imprisoned = no
+	is_courtier_of = $RULER$
+}
+
+# Root = a consort, or a former one, of RULER, both of them at RULER's court with a young child of theirs
+hp_old_harem_raises_child_trigger = {
+	is_alive = yes
+	is_landed = no
+	is_courtier_of = $RULER$
+	any_child = {
+		is_child_of = $RULER$
+		hp_old_harem_young_child_trigger = { RULER = $RULER$ }
+	}
+}

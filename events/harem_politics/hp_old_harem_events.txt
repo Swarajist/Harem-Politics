@@ -1,0 +1,486 @@
+﻿namespace = hp_old_harem
+
+# Read from the lists each event makes
+scripted_trigger hp_old_harem_0001_several_trigger = {
+	any_in_list = {
+		list = hp_old_consorts
+		count >= 2
+	}
+}
+scripted_trigger hp_old_harem_0001_widows_trigger = {
+	any_in_list = {
+		list = hp_old_widows
+		always = yes
+	}
+}
+scripted_trigger hp_old_harem_0001_concubines_trigger = {
+	any_in_list = {
+		list = hp_old_concubines
+		always = yes
+	}
+}
+scripted_trigger hp_old_harem_0002_several_trigger = {
+	any_in_list = {
+		list = hp_ex_children
+		count >= 2
+	}
+}
+
+# Harem Politics: the Old Harem (hp_old_harem_triggers.txt)
+
+# Root = a player's ruler, a week after inheriting from a parent (scope:hp_late_ruler). What becomes of the consorts the parent left at court: the widows, and
+# the concubines who bore a child (the childless ones were no one's from the hour of the death: hp_concubine_untie_effect). The ruler's own mother is
+# Family and not asked about. Without a choice they would all stay.
+hp_old_harem.0001 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hp_late_ruler = { is_female = yes } }
+				desc = hp_old_harem.0001.t_mother
+			}
+			desc = hp_old_harem.0001.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hp_old_harem_0001_several_trigger = no }
+				desc = hp_old_harem.0001.desc_one
+			}
+			triggered_desc = {
+				trigger = {
+					hp_old_harem_0001_widows_trigger = yes
+					hp_old_harem_0001_concubines_trigger = yes
+				}
+				desc = hp_old_harem.0001.desc_both
+			}
+			triggered_desc = {
+				trigger = { hp_old_harem_0001_widows_trigger = yes }
+				desc = hp_old_harem.0001.desc_widows
+			}
+			desc = hp_old_harem.0001.desc_concubines
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					any_in_list = {
+						list = hp_old_siblings
+						count >= 2
+					}
+				}
+				desc = hp_old_harem.0001.desc_siblings
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_old_sibling }
+				desc = hp_old_harem.0001.desc_sibling
+			}
+		}
+		desc = hp_old_harem.0001.desc_end
+	}
+	theme = family
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = scope:hp_old_speaker
+		animation = worry
+	}
+	lower_right_portrait = {
+		character = scope:hp_old_sibling
+		trigger = { exists = scope:hp_old_sibling }
+	}
+
+	trigger = {
+		hp_old_harem_asked_trigger = yes
+		any_courtier = { hp_old_harem_inherited_trigger = { LIEGE = root } }
+	}
+
+	immediate = {
+		# Started from the console: whichever parent is dead
+		if = {
+			limit = { NOT = { exists = scope:hp_late_ruler } }
+			if = {
+				limit = {
+					is_female = no
+					exists = father
+				}
+				father = { save_scope_as = hp_late_ruler }
+			}
+			else_if = {
+				limit = { exists = mother }
+				mother = { save_scope_as = hp_late_ruler }
+			}
+		}
+		every_courtier = {
+			limit = { hp_old_harem_inherited_trigger = { LIEGE = root } }
+			add_to_list = hp_old_consorts
+			if = {
+				limit = { hp_old_harem_widow_trigger = { LIEGE = root } }
+				add_to_list = hp_old_widows
+				# Those of her family who rule, and whom it concerns
+				every_close_family_member = {
+					limit = {
+						is_ruler = yes
+						this != root
+						NOR = {
+							is_close_family_of = root
+							is_in_list = hp_old_widows_family
+						}
+					}
+					add_to_list = hp_old_widows_family
+				}
+			}
+			else = { add_to_list = hp_old_concubines }
+			save_temporary_scope_as = hp_old_parent
+			every_child = {
+				limit = {
+					is_alive = yes
+					this != root
+				}
+				add_to_list = hp_old_children
+				if = {
+					limit = {
+						scope:hp_old_parent = { NOT = { is_in_list = hp_old_widows } }
+					}
+					add_to_list = hp_old_concubines_children
+				}
+				if = {
+					limit = {
+						is_sibling_of = root
+						hp_old_harem_young_child_trigger = { RULER = root }
+					}
+					add_to_list = hp_old_siblings
+				}
+			}
+		}
+		# The eldest widow speaks for them, or else the eldest concubine
+		ordered_in_list = {
+			list = hp_old_consorts
+			order_by = {
+				value = age
+				if = {
+					limit = { is_in_list = hp_old_widows }
+					add = 200
+				}
+			}
+			save_scope_as = hp_old_speaker
+		}
+		if = {
+			limit = {
+				any_in_list = {
+					list = hp_old_siblings
+					always = yes
+				}
+			}
+			random_in_list = {
+				list = hp_old_siblings
+				save_scope_as = hp_old_sibling
+			}
+		}
+	}
+
+	# They all stay
+	option = {
+		name = {
+			trigger = { hp_old_harem_0001_several_trigger = yes }
+			text = hp_old_harem.0001.a
+		}
+		name = {
+			trigger = { hp_old_harem_0001_several_trigger = no }
+			text = hp_old_harem.0001.a_one
+		}
+		if = {
+			limit = { hp_old_harem_0001_several_trigger = yes }
+			custom_tooltip = hp_old_harem.0001.a.tt
+		}
+		else = { custom_tooltip = hp_old_harem.0001.a_one.tt }
+		every_in_list = {
+			list = hp_old_consorts
+			custom = hp_old_harem_custom_stays
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_let_stay_opinion
+			}
+		}
+		stress_impact = {
+			greedy = minor_stress_impact_gain
+			callous = minor_stress_impact_gain
+		}
+		ai_chance = { base = 100 }
+	}
+
+	# The widows stay; the concubines go, with their children
+	option = {
+		trigger = {
+			hp_old_harem_0001_widows_trigger = yes
+			hp_old_harem_0001_concubines_trigger = yes
+		}
+		name = hp_old_harem.0001.b
+		custom_tooltip = hp_old_harem.0001.b.tt
+		every_in_list = {
+			list = hp_old_widows
+			custom = hp_old_harem_custom_stays
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_let_stay_opinion
+			}
+		}
+		every_in_list = {
+			list = hp_old_concubines
+			custom = hp_old_harem_custom_leaves
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_sent_away_opinion
+			}
+		}
+		every_in_list = {
+			list = hp_old_concubines_children
+			custom = hp_old_harem_custom_children
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_parent_sent_away_opinion
+			}
+		}
+		hidden_effect = {
+			every_in_list = {
+				list = hp_old_concubines
+				hp_old_harem_send_away_effect = {
+					RULER = root
+					CHILDREN = yes
+				}
+			}
+		}
+		stress_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = { base = 0 }
+	}
+
+	# They all go
+	option = {
+		name = hp_old_harem.0001.c
+		if = {
+			limit = { hp_old_harem_0001_several_trigger = yes }
+			custom_tooltip = hp_old_harem.0001.c.tt
+		}
+		else = { custom_tooltip = hp_old_harem.0001.c_one.tt }
+		add_legitimacy_effect = { LEGITIMACY = medium_legitimacy_loss }
+		every_in_list = {
+			list = hp_old_consorts
+			custom = hp_old_harem_custom_leaves
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_sent_away_opinion
+			}
+		}
+		every_in_list = {
+			list = hp_old_children
+			custom = hp_old_harem_custom_children
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_parent_sent_away_opinion
+			}
+		}
+		every_in_list = {
+			list = hp_old_widows_family
+			custom = hp_old_harem_custom_family
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_kin_sent_away_opinion
+			}
+		}
+		hidden_effect = {
+			every_in_list = {
+				list = hp_old_consorts
+				hp_old_harem_send_away_effect = {
+					RULER = root
+					CHILDREN = yes
+				}
+			}
+		}
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+			generous = minor_stress_impact_gain
+			just = minor_stress_impact_gain
+		}
+		ai_chance = { base = 0 }
+	}
+
+	after = {
+		hidden_effect = {
+			calyver_harem_upkeep_update_effect = yes
+			calyver_refresh_open_harem_window_effect = yes
+		}
+	}
+}
+
+# Root = a player's ruler, a day after parting with scope:hp_old_ex, a consort who has a young child of theirs at court
+hp_old_harem.0002 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hp_old_harem_0002_several_trigger = yes }
+				desc = hp_old_harem.0002.t_several
+			}
+			desc = hp_old_harem.0002.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hp_old_harem_0002_several_trigger = yes }
+				desc = hp_old_harem.0002.desc_several
+			}
+			desc = hp_old_harem.0002.desc
+		}
+	}
+	theme = family
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = scope:hp_old_ex
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:hp_ex_child
+		animation = worry
+	}
+
+	trigger = {
+		hp_old_harem_asked_trigger = yes
+		scope:hp_old_ex ?= {
+			NOT = { is_consort_of = root }
+			is_married = no
+			is_concubine = no
+			hp_old_harem_raises_child_trigger = { RULER = root }
+		}
+	}
+
+	immediate = {
+		scope:hp_old_ex = {
+			every_child = {
+				limit = {
+					is_child_of = root
+					hp_old_harem_young_child_trigger = { RULER = root }
+				}
+				add_to_list = hp_ex_children
+			}
+		}
+		ordered_in_list = {
+			list = hp_ex_children
+			order_by = age
+			save_scope_as = hp_ex_child
+		}
+	}
+
+	# She stays, and raises them
+	option = {
+		name = {
+			trigger = { hp_old_harem_0002_several_trigger = no }
+			text = hp_old_harem.0002.a
+		}
+		name = {
+			trigger = { hp_old_harem_0002_several_trigger = yes }
+			text = hp_old_harem.0002.a_several
+		}
+		if = {
+			limit = { hp_old_harem_0002_several_trigger = no }
+			custom_tooltip = hp_old_harem.0002.a.tt
+		}
+		else = { custom_tooltip = hp_old_harem.0002.a_several.tt }
+		scope:hp_old_ex = {
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_let_stay_opinion
+			}
+			hidden_effect = {
+				set_variable = {
+					name = hp_old_harem_of
+					value = root
+				}
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+
+	# She goes without them
+	option = {
+		name = {
+			trigger = { hp_old_harem_0002_several_trigger = no }
+			text = hp_old_harem.0002.b
+		}
+		name = {
+			trigger = { hp_old_harem_0002_several_trigger = yes }
+			text = hp_old_harem.0002.b_several
+		}
+		if = {
+			limit = { hp_old_harem_0002_several_trigger = no }
+			custom_tooltip = hp_old_harem.0002.b.tt
+		}
+		else = { custom_tooltip = hp_old_harem.0002.b_several.tt }
+		scope:hp_old_ex = {
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_kept_child_opinion
+			}
+		}
+		every_in_list = {
+			list = hp_ex_children
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_parent_sent_away_opinion
+			}
+		}
+		hidden_effect = {
+			scope:hp_old_ex = {
+				hp_old_harem_send_away_effect = {
+					RULER = root
+					CHILDREN = no
+				}
+			}
+		}
+		stress_impact = {
+			compassionate = medium_stress_impact_gain
+			family_first = medium_stress_impact_gain
+		}
+		ai_chance = { base = 0 }
+	}
+
+	# They go together
+	option = {
+		name = {
+			trigger = { hp_old_harem_0002_several_trigger = no }
+			text = hp_old_harem.0002.c
+		}
+		name = {
+			trigger = { hp_old_harem_0002_several_trigger = yes }
+			text = hp_old_harem.0002.c_several
+		}
+		if = {
+			limit = { hp_old_harem_0002_several_trigger = no }
+			custom_tooltip = hp_old_harem.0002.c.tt
+		}
+		else = { custom_tooltip = hp_old_harem.0002.c_several.tt }
+		every_in_list = {
+			list = hp_ex_children
+			add_opinion = {
+				target = root
+				modifier = hp_old_harem_parent_sent_away_opinion
+			}
+		}
+		hidden_effect = {
+			scope:hp_old_ex = {
+				hp_old_harem_send_away_effect = {
+					RULER = root
+					CHILDREN = yes
+				}
+			}
+		}
+		stress_impact = { family_first = medium_stress_impact_gain }
+		ai_chance = { base = 0 }
+	}
+
+	after = {
+		hidden_effect = {
+			calyver_harem_upkeep_update_effect = yes
+			calyver_refresh_open_harem_window_effect = yes
+		}
+	}
+}

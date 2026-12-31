@@ -16,7 +16,7 @@ hp_auth_whole = 100
 # and never while the window draws). Whoever leads by more than 10 with them has it.
 # Scope: a member, scope:hp_auth_liege, scope:hp_auth_head_now and scope:hp_auth_keeper_now = the ruler, the Head and the Keeper
 
-# What their vote is worth: a consort's goes by favor (Beloved 6, Favorite 4, Neutral 2, Unfavored 1, Forgotten none), kin have 2
+# What their vote is worth: a consort's goes by favor (Beloved 6, Favorite 4, Neutral 2, Unfavored 1, Forgotten none), the family have 2, the Old Harem none
 hp_auth_member_points = {
 	value = 0
 	if = {
@@ -41,7 +41,10 @@ hp_auth_member_points = {
 			}
 		}
 	}
-	else = { add = 2 }
+	else_if = {
+		limit = { hp_household_family_trigger = { LIEGE = scope:hp_auth_liege } }
+		add = 2
+	}
 }
 
 # Family of the Head, or of the Keeper

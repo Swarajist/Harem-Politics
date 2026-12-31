@@ -1,0 +1,31 @@
+﻿## Harem Politics: the Old Harem (hp_old_harem_events.txt) ##
+
+# Let stay by the heir of the ruler they belonged to, or by the ruler who parted with them
+hp_old_harem_let_stay_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 10
+}
+hp_old_harem_sent_away_opinion = {
+	opinion = -30
+	decaying = yes
+	years = 20
+}
+# Their children, grown or not
+hp_old_harem_parent_sent_away_opinion = {
+	opinion = -20
+	decaying = yes
+	years = 20
+}
+# The rulers among a widow's family
+hp_old_harem_kin_sent_away_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 10
+}
+# Parted from her child
+hp_old_harem_kept_child_opinion = {
+	opinion = -40
+	decaying = yes
+	years = 20
+}

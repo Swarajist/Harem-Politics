@@ -5359,6 +5359,14 @@ calyver_dismiss_concubine_effect = {
 			}
 			# Then they should remain in court
 		}
+		# Harem Politics: a player decides what becomes of the parent of a young child of theirs (hp_old_harem.0002, below)
+		else_if = {
+			limit = {
+				scope:actor = { hp_old_harem_asked_trigger = yes }
+				hp_old_harem_raises_child_trigger = { RULER = scope:actor }
+			}
+			custom_tooltip = hp_old_harem_dismissed_with_child_tt
+		}
 		else_if = {
 			limit = {
 				is_courtier_of = scope:actor
@@ -5438,6 +5446,21 @@ calyver_dismiss_concubine_effect = {
 				title = msg_concubine_dismissed_title
 				right_icon = scope:recipient
 				remove_concubine = scope:recipient
+			}
+			# Harem Politics
+			if = {
+				limit = {
+					hp_old_harem_asked_trigger = yes
+					scope:recipient = {
+						NOT = { is_councillor_of = scope:actor }
+						hp_old_harem_raises_child_trigger = { RULER = scope:actor }
+					}
+				}
+				scope:recipient = { save_scope_as = hp_old_ex }
+				trigger_event = {
+					id = hp_old_harem.0002
+					days = 1
+				}
 			}
 		}
 	}

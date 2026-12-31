@@ -532,7 +532,10 @@ hp_favor_player_update_effect = {
 
 	hp_favor_measure_tidy_effect = yes
 
-	# Those the household keeps without anyone to claim for them (orphans): their kept bars
+	# The children of the Old Harem
+	hp_old_harem_children_effect = yes
+
+	# Those the household keeps without anyone to claim for them (the Old Harem, orphans): their kept bars
 	hp_kept_update_effect = yes
 
 	hp_favor_even_claims_effect = yes
@@ -1293,12 +1296,9 @@ hp_kin_setup_effect = {
 	}
 }
 
-# Root = a grown kin claimant of scope:harem_liege. As hp_favor_state_claim_effect for a consort: her children in the
-# household are marked, and her claim is stated from her own claim points (kinship, heading the harem, age, his regard,
-# her grown children, backing at court, health).
-hp_kin_state_claim_effect = {
-	save_scope_as = hp_fav_claimant
-	hp_kin_setup_effect = yes
+# Root = one of the household's grown members, scope:hp_fav_claimant. Her children in the household are marked as hers to raise this update, and
+# counted and listed on her
+hp_kin_mark_children_effect = {
 	set_variable = {
 		name = hp_fav_kids
 		value = 0
@@ -1332,6 +1332,71 @@ hp_kin_state_claim_effect = {
 			}
 		}
 	}
+}
+
+# Root = scope:harem_liege, a player's, on their favor update, before the pot is known. A mother in the Old Harem competes for nothing, and gets the
+# household's allowance for her children (hp_fav_kid_stake) in full and at once; what they see of it goes by her type, as with any mother
+hp_old_harem_children_effect = {
+	every_courtier = {
+		limit = { hp_old_harem_member_trigger = { LIEGE = scope:harem_liege } }
+		save_scope_as = hp_fav_claimant
+		hp_kin_mark_children_effect = yes
+		if = {
+			limit = { var:hp_fav_kids > 0 }
+			save_scope_as = hp_fav_mother
+			set_variable = {
+				name = hp_mother_type
+				value = hp_mother_type_value
+			}
+			set_variable = {
+				name = hp_fav_kids_won
+				value = {
+					value = var:hp_fav_kids
+					multiply = scope:harem_liege.var:hp_fav_kid_stake
+				}
+			}
+			# Nothing of her own to add
+			set_variable = {
+				name = hp_fav_floor
+				value = 0
+			}
+			set_variable = {
+				name = hp_fav_received
+				value = var:hp_fav_kids_won
+			}
+			set_variable = {
+				name = hp_fav_kids_passed
+				value = 0
+			}
+			hp_favor_pass_to_children_effect = yes
+			remove_variable = hp_fav_kids_won
+			remove_variable = hp_fav_floor
+			remove_variable = hp_fav_received
+			remove_variable = hp_fav_kids_passed
+		}
+		else = { hp_old_harem_no_children_effect = yes }
+	}
+}
+# Root = someone of the Old Harem, or leaving it, who raises no children
+hp_old_harem_no_children_effect = {
+	if = {
+		limit = { has_variable = hp_fav_kids }
+		clear_variable_list = hp_fav_kids_list
+		remove_variable = hp_fav_kids
+	}
+	if = {
+		limit = { has_variable = hp_mother_type }
+		remove_variable = hp_mother_type
+	}
+}
+
+# Root = a grown kin claimant of scope:harem_liege. As hp_favor_state_claim_effect for a consort: her children in the
+# household are marked, and her claim is stated from her own claim points (kinship, heading the harem, age, his regard,
+# her grown children, backing at court, health).
+hp_kin_state_claim_effect = {
+	save_scope_as = hp_fav_claimant
+	hp_kin_setup_effect = yes
+	hp_kin_mark_children_effect = yes
 	set_variable = {
 		name = hp_kin_pts_kin
 		value = hp_kin_claim_pts_kinship

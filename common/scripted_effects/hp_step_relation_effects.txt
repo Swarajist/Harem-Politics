@@ -54,6 +54,7 @@ hp_step_relations_link_parent_partner_effect = {
 					has_relation_hp_step_father = $PARTNER$
 				}
 				NOT = { has_relation_hp_parent_concubine = $PARTNER$ }
+				$PARTNER$ = { NOT = { var:hp_untied_from ?= $PARENT$ } }
 				OR = {
 					$PARENT$ = { any_concubine = { this = $PARTNER$ } }
 					$PARENT$ = { any_former_concubine = { this = $PARTNER$ } }
@@ -162,6 +163,7 @@ hp_step_relations_link_child_concubine_effect = {
 				NOR = {
 					this = scope:hp_sr_owner
 					is_child_of = scope:hp_sr_owner
+					var:hp_untied_from ?= $CHILD$
 				}
 			}
 			NOT = { has_relation_hp_concubine_in_law = $CONCUBINE$ }

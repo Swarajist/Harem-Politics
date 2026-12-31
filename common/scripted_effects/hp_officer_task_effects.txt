@@ -464,7 +464,10 @@ hp_keeper_duty_decorum_work_effect = {
 				is_imprisoned = no
 				NOT = { scope:hp_sway_liege.var:hp_task_head ?= this }
 				OR = {
-					hp_household_member_trigger = { LIEGE = scope:hp_sway_liege }
+					AND = {
+						hp_household_family_trigger = { LIEGE = scope:hp_sway_liege }
+						hp_household_member_trigger = { LIEGE = scope:hp_sway_liege }
+					}
 					AND = {
 						is_consort_of = scope:hp_sway_liege
 						any_child = {

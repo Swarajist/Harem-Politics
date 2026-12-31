@@ -161,6 +161,7 @@ calyver_is_parent_partner_for_trigger = {
 		any_former_concubinist = {
 			even_if_dead = yes
 			is_parent_of = $CHARACTER$
+			NOT = { prev.var:hp_untied_from ?= this } # hp_concubine_untie_effect
 		}
 	}
 }
@@ -508,6 +509,7 @@ hp_harem_sex_trigger = {
 hp_household_kin_trigger = {
 	OR = {
 		is_close_or_extended_family_of = $LIEGE$
+		var:hp_old_harem_of ?= $LIEGE$ # a former consort who stayed to raise their child (hp_old_harem.0002)
 		hp_household_step_kin_trigger = { LIEGE = $LIEGE$ }
 		mother ?= { hp_household_step_kin_trigger = { LIEGE = $LIEGE$ } }
 		father ?= { hp_household_step_kin_trigger = { LIEGE = $LIEGE$ } }
@@ -528,6 +530,7 @@ hp_household_step_parent_of_trigger = {
 	NOT = { this = $LIEGE$ }
 	OR = {
 		is_consort_of = $LIEGE$
+		var:hp_old_harem_of ?= $LIEGE$
 		calyver_is_parent_partner_for_trigger = { CHARACTER = $LIEGE$ }
 	}
 }

@@ -391,7 +391,36 @@ hp_harem_focus_locked = {
 hp_harem_care_has_kin_parent = {
 	scope = character
 	is_shown = {
-		var:hp_harem_rel_parent ?= { has_variable = hp_kept_earned }
+		var:hp_harem_rel_parent ?= {
+			OR = {
+				has_variable = hp_kept_earned
+				AND = { # In the Old Harem
+					has_variable = hp_mother_type
+					NOT = { has_variable = favor }
+				}
+			}
+		}
+	}
+}
+# Root = as above. That parent lives in the Old Harem
+hp_harem_care_has_old_parent = {
+	scope = character
+	is_shown = {
+		var:hp_harem_rel_parent ?= {
+			has_variable = hp_mother_type
+			NOR = {
+				has_variable = hp_kept_earned
+				has_variable = favor
+			}
+		}
+	}
+}
+# Root = one of the household's grown members; scope:liege = the keeper. Lives in the Old Harem
+hp_harem_in_old_harem = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		hp_old_harem_member_trigger = { LIEGE = scope:liege }
 	}
 }
 # Root = a grown child of scope:liege. Of the harem's sex: may live in the household while unmarried (Children tab)

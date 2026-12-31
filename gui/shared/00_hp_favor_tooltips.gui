@@ -117,8 +117,12 @@ types hp_favor_tooltip_types
 			margin_bottom = 18
 
 			hp_favor_text = {
-				visible = "[Not( Character.MakeScope.Var('hp_kept_earned').IsSet )]"
+				visible = "[Not( Or( Character.MakeScope.Var('hp_kept_earned').IsSet, GetScriptedGui( 'hp_harem_in_old_harem' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) )]"
 				text = "HP_KEPT_TT_SPENDING"
+			}
+			hp_favor_text = {
+				visible = "[And( Not( Character.MakeScope.Var('hp_kept_earned').IsSet ), GetScriptedGui( 'hp_harem_in_old_harem' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
+				text = "HP_OLD_TT"
 			}
 			hp_favor_text = {
 				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"

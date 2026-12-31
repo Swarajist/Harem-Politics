@@ -132,18 +132,18 @@ hp_fav_marked_kid_trigger = {
 }
 ### The household's grown kin: claimants like the consorts ###
 
-# Root = a character. A grown member of LIEGE's household (hp_household_member_trigger: unmarried kin of the harem's sex,
-# the keeper's own daughters among them) who claims a share of the pot as a consort does, for herself and for her
-# children in the household.
+# Root = a character. A grown member of LIEGE's household (hp_household_member_trigger) of their close family (hp_household_family_trigger), who
+# claims a share of the pot as a consort does, for herself and for her children in the household. The Old Harem claims nothing.
 hp_kin_claimant_trigger = {
 	is_adult = yes
 	is_courtier_of = $LIEGE$
 	is_valid_for_favor_system_trigger = { HAREM_LIEGE = $LIEGE$ }
+	hp_household_family_trigger = { LIEGE = $LIEGE$ }
 	hp_household_member_trigger = { LIEGE = $LIEGE$ }
 }
 
 # Root = a character. A minor of LIEGE's household whose mother (the parent of the harem's sex) is one of its grown kin
-# claimants: she claims their share, as a consort does for her children.
+# claimants, who claims their share as a consort does for her children, or lives in the Old Harem, where they get it without.
 hp_kin_child_trigger = {
 	is_alive = yes
 	is_adult = no
@@ -153,7 +153,10 @@ hp_kin_child_trigger = {
 	any_parent = {
 		NOT = { this = $LIEGE$ }
 		hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
-		hp_kin_claimant_trigger = { LIEGE = $LIEGE$ }
+		OR = {
+			hp_kin_claimant_trigger = { LIEGE = $LIEGE$ }
+			hp_old_harem_member_trigger = { LIEGE = $LIEGE$ }
+		}
 	}
 }
 

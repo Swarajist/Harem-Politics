@@ -800,21 +800,25 @@ calyver_update_harem_panel_effect = {
 	calyver_harem_head_pose_effect = yes
 	calyver_harem_assign_poses_effect = yes
 
-	# Household tab: the consorts in each sort, highest first and reversed; the Family (grown kin)
+	# Household tab: the consorts in each sort, highest first and reversed; the Family (grown close kin); the Old Harem
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_type_list KEY = hp_harem_type_key KEY_NEG = hp_harem_type_key_neg }
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_favor_list KEY = hp_harem_favor_value KEY_NEG = hp_harem_favor_value_neg }
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_age_list KEY = age KEY_NEG = hp_harem_age_neg }
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_quality_list KEY = hp_harem_quality_key KEY_NEG = hp_harem_quality_key_neg }
-	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_list ADULT = yes KEY = hp_harem_kin_condition_key KEY_NEG = hp_harem_kin_condition_key_neg }
-	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_rank_list ADULT = yes KEY = hp_harem_relative_key KEY_NEG = hp_harem_relative_key_neg }
-	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_age_list ADULT = yes KEY = age KEY_NEG = hp_harem_age_neg }
-	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_quality_list ADULT = yes KEY = hp_harem_kin_quality_key KEY_NEG = hp_harem_kin_quality_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_list KIND = hp_harem_lists_family_trigger KEY = hp_harem_kin_condition_key KEY_NEG = hp_harem_kin_condition_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_rank_list KIND = hp_harem_lists_family_trigger KEY = hp_harem_relative_key KEY_NEG = hp_harem_relative_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_age_list KIND = hp_harem_lists_family_trigger KEY = age KEY_NEG = hp_harem_age_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_quality_list KIND = hp_harem_lists_family_trigger KEY = hp_harem_kin_quality_key KEY_NEG = hp_harem_kin_quality_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_old_list KIND = hp_harem_lists_old_trigger KEY = hp_harem_kin_condition_key KEY_NEG = hp_harem_kin_condition_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_old_by_rank_list KIND = hp_harem_lists_old_trigger KEY = hp_harem_relative_key KEY_NEG = hp_harem_relative_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_old_by_age_list KIND = hp_harem_lists_old_trigger KEY = age KEY_NEG = hp_harem_age_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_old_by_quality_list KIND = hp_harem_lists_old_trigger KEY = hp_harem_kin_quality_key KEY_NEG = hp_harem_kin_quality_key_neg }
 
 	# Children tab: everyone under 16 in the household, and the keeper's grown children, wherever they live
-	hp_harem_panel_relative_list_effect = { LIST = hp_harem_young_by_age_list ADULT = no KEY = hp_harem_young_age_key KEY_NEG = hp_harem_young_age_key_neg }
-	hp_harem_panel_relative_list_effect = { LIST = hp_harem_young_by_condition_list ADULT = no KEY = hp_harem_young_condition_key KEY_NEG = hp_harem_young_condition_key_neg }
-	hp_harem_panel_relative_list_effect = { LIST = hp_harem_young_by_gender_list ADULT = no KEY = hp_harem_young_gender_key KEY_NEG = hp_harem_young_gender_key_neg }
-	hp_harem_panel_relative_list_effect = { LIST = hp_harem_young_by_opinion_list ADULT = no KEY = hp_harem_young_opinion_key KEY_NEG = hp_harem_young_opinion_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_young_by_age_list KIND = hp_harem_lists_young_trigger KEY = hp_harem_young_age_key KEY_NEG = hp_harem_young_age_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_young_by_condition_list KIND = hp_harem_lists_young_trigger KEY = hp_harem_young_condition_key KEY_NEG = hp_harem_young_condition_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_young_by_gender_list KIND = hp_harem_lists_young_trigger KEY = hp_harem_young_gender_key KEY_NEG = hp_harem_young_gender_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_young_by_opinion_list KIND = hp_harem_lists_young_trigger KEY = hp_harem_young_opinion_key KEY_NEG = hp_harem_young_opinion_key_neg }
 	clear_variable_list = hp_harem_children_list
 	calyver_harem_panel_child_list_effect = { LIST = hp_harem_kids_by_age_list KEY = hp_harem_child_age_key KEY_NEG = hp_harem_child_age_key_neg }
 	calyver_harem_panel_child_list_effect = { LIST = hp_harem_kids_by_condition_list KEY = hp_harem_child_condition_key KEY_NEG = hp_harem_child_condition_key_neg }
@@ -1464,14 +1468,14 @@ calyver_harem_panel_consort_list_effect = {
 	}
 }
 
-# Root = the harem's keeper (scope:harem_liege), after hp_harem_relative_list is built. Fills LIST with the household's relatives who are grown
-# (ADULT = yes: the Family) or under 16 (no: the Young Children) by KEY, highest first, and LIST_asc by KEY_NEG.
+# Root = the harem's keeper (scope:harem_liege), after hp_harem_relative_list is built. Fills LIST with the household's relatives of KIND
+# (hp_harem_lists_family_trigger, _old_ or _young_) by KEY, highest first, and LIST_asc by KEY_NEG.
 hp_harem_panel_relative_list_effect = {
 	clear_variable_list = $LIST$
 	clear_variable_list = $LIST$_asc
 	ordered_in_list = {
 		variable = hp_harem_relative_list
-		limit = { is_adult = $ADULT$ }
+		limit = { $KIND$ = yes }
 		order_by = $KEY$
 		max = 100
 		check_range_bounds = no
@@ -1484,7 +1488,7 @@ hp_harem_panel_relative_list_effect = {
 	}
 	ordered_in_list = {
 		variable = hp_harem_relative_list
-		limit = { is_adult = $ADULT$ }
+		limit = { $KIND$ = yes }
 		order_by = $KEY_NEG$
 		max = 100
 		check_range_bounds = no
@@ -1561,6 +1565,18 @@ hp_harem_set_relative_row_effect = {
 		}
 		set_variable = hp_kept
 		hp_kept_start_effect = yes
+		# A mother in the Old Harem, before the next favor update (hp_old_harem_children_effect)
+		if = {
+			limit = {
+				NOT = { has_variable = hp_mother_type }
+				hp_old_harem_member_trigger = { LIEGE = scope:harem_liege }
+				any_child = { hp_kin_child_trigger = { LIEGE = scope:harem_liege } }
+			}
+			set_variable = {
+				name = hp_mother_type
+				value = hp_mother_type_value
+			}
+		}
 	}
 	else_if = {
 		limit = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }

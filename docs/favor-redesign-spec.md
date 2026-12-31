@@ -823,6 +823,23 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   - Children: what they bring their mother, a pregnancy, "Parent Type: (type)", and each child with their care
     (`hp_fav_kids_list`). The standing of grown kin works the same way, without temporary reasons.
 
+## 22p. The Old Harem (2026-12-31, user's design)
+
+- **Two kinds of grown household members:** the Family (`hp_household_family_trigger`: parents, grandparents, children, siblings, aunts and uncles) as before; everyone
+  else is the **Old Harem** (`hp_old_harem_member_trigger`): the late parent's consorts, the ruler's own former consorts who stayed to raise a child
+  (`var:hp_old_harem_of`), step relations and more distant kin.
+- **The Old Harem** claims no favor, has no vote (`hp_auth_member_points`), costs a concubine's upkeep, is kept by the spending like orphans (`hp_kept_bar`),
+  and each brings the Splendor of an ordinary consort (`hp_spl_points_consort`, whatever their keep), so that an heir's Splendor holds.
+- **Their young children:** the household's allowance (`hp_fav_kid_stake`) comes to their mother in full, outside the pot, and her type decides as usual
+  (`hp_old_harem_children_effect`). To be looked at again with the care rework: consorts' children get their part of a contested pot.
+- **A childless concubine whose keeper dies** (any keeper, AI too, but not in a Four Consorts court) loses the trait, gets no former one, and is no kin by marriage:
+  `hp_concubine_untie_effect`, `var:hp_untied_from`. The game can't forget a former keeper, so whatever asks for one checks the variable. An heir may take her, a Muslim too.
+  Pregnant, or with a child even if dead, she keeps the tie.
+- **Events:** `hp_old_harem.0001` a week after a player inherits from a parent (all stay; only the widows; all go, with legitimacy lost), `.0002` a day after parting with a
+  consort who has a young child of the ruler's at court (stays and raises them; goes without them; both go). Whoever goes takes the children under 16 along.
+  Both only for a player who has the Harem window, outside the Four Consorts courts (`hp_old_harem_asked_trigger`).
+- Household tab: a third section, folded until opened (`hp_hh_open_old`).
+
 ## 22e. The Head's seat changes hands; Household sections fold (2026-12-19)
 
 - **Custom, then contest:** custom still names the Head (the old hierarchy, now `hp_head_by_custom_trigger`). At each

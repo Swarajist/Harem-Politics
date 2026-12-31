@@ -1,0 +1,66 @@
+﻿## Harem Politics: the Old Harem (hp_old_harem_events.txt) ##
+# Appended to vanilla on_actions through on_actions lists, so nothing vanilla or other mod files define is overwritten.
+
+# root = the new player character, scope:previous_player_character = the old one
+on_player_character_change = {
+	on_actions = {
+		hp_old_harem_on_inheriting
+	}
+}
+
+# root and scope:spouse, divorcing. Fires before the divorce completes
+on_divorce = {
+	on_actions = {
+		hp_old_harem_on_divorce
+	}
+}
+
+# A week for the late ruler's court to come over
+hp_old_harem_on_inheriting = {
+	trigger = {
+		scope:previous_player_character ?= {
+			is_alive = no
+			is_parent_of = root
+		}
+	}
+	effect = {
+		scope:previous_player_character = { save_scope_as = hp_late_ruler }
+		trigger_event = {
+			id = hp_old_harem.0001
+			days = 7
+		}
+	}
+}
+
+hp_old_harem_on_divorce = {
+	effect = {
+		save_scope_as = hp_divorcing
+		if = {
+			limit = {
+				hp_old_harem_asked_trigger = yes
+				scope:spouse ?= { hp_old_harem_raises_child_trigger = { RULER = scope:hp_divorcing } }
+			}
+			scope:spouse = { save_scope_as = hp_old_ex }
+			trigger_event = {
+				id = hp_old_harem.0002
+				days = 1
+			}
+		}
+		else_if = {
+			limit = {
+				scope:spouse ?= {
+					hp_old_harem_asked_trigger = yes
+					save_temporary_scope_as = hp_divorcing_ruler
+					scope:hp_divorcing = { hp_old_harem_raises_child_trigger = { RULER = scope:hp_divorcing_ruler } }
+				}
+			}
+			save_scope_as = hp_old_ex
+			scope:spouse = {
+				trigger_event = {
+					id = hp_old_harem.0002
+					days = 1
+				}
+			}
+		}
+	}
+}
