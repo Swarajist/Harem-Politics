@@ -143,6 +143,7 @@ harem_politics.0001 = {
 		desc = harem_politics.0001.end.desc
 	}
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = root
@@ -2221,6 +2222,7 @@ harem_politics.0002 = {
 	title = harem_politics.0002.t
 	desc = harem_politics.0002.desc
 	theme = unfriendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -2912,6 +2914,7 @@ harem_politics.0003 = {
 	title = harem_politics.0002.t
 	desc = harem_politics.0003.desc
 	theme = unfriendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = corridor_night
 	}
@@ -3845,6 +3848,7 @@ harem_politics.0004 = {
 		desc = harem_politics.0004.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = scope:loved_consort
@@ -4861,6 +4865,7 @@ harem_politics.0005 = {
 	title = harem_politics.0004.t
 	desc = harem_politics.0005.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = scope:sinful_spouse
@@ -6283,6 +6288,7 @@ harem_politics.0006 = {
 		desc = harem_politics.0006.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = corridor_night
 	}
@@ -6815,6 +6821,7 @@ harem_politics.0007 = {
 		desc = harem_politics.0007.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait  = {
 		character = scope:mommy_1
@@ -9203,6 +9210,7 @@ harem_politics.0008 = {
 	title = harem_politics.0008.t
 	desc = harem_politics.0008.desc
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait  = {
 		character = root
@@ -10220,6 +10228,7 @@ harem_politics.0009 = {
 	title = harem_politics.0009.t
 	desc = harem_politics.0009.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait  = {
 		character = root
@@ -10575,6 +10584,7 @@ harem_politics.0010 = {
 	title = harem_politics.0010.t
 	desc = harem_politics.0010.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -11284,6 +11294,7 @@ harem_politics.0011 = {
 		desc = harem_politics.0011.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -12434,6 +12445,7 @@ harem_politics.0012 = {
 		desc = harem_politics.0012.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -13665,6 +13677,7 @@ harem_politics.0013 = {
 	title = harem_politics.0013.t
 	desc = harem_politics.0013.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -14118,6 +14131,7 @@ harem_politics.0014 = {
 		desc = harem_politics.0014.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -16028,6 +16042,7 @@ harem_politics.0015 = {
 	title = harem_politics.0015.t
 	desc = harem_politics.0015.desc
 	theme = death
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait  = {
 		character = root
@@ -16387,6 +16402,7 @@ harem_politics.0016 = {
 		desc = harem_politics.0016.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -17443,6 +17459,7 @@ harem_politics.0017 = {
 		desc = harem_politics.0017.end.desc
 	}
 	theme = seduce_scheme
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -17766,6 +17783,7 @@ harem_politics.0018 = {
 	title = consort_events.0006.t
 	desc = harem_politics.0018.desc
 	theme = seduce_scheme
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -18331,6 +18349,7 @@ harem_politics.0019 = {
 		desc = harem_politics.0019.end.desc
 	}
 	theme = unfriendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -19319,6 +19338,7 @@ harem_politics.0020 = {
 	title = harem_politics.0016.t
 	desc = harem_politics.0020.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -20637,6 +20657,7 @@ harem_politics.0021 = {
 	title = consort_events.0017.t
 	desc = harem_politics.0021.desc
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = throne_room
 	}
@@ -21507,6 +21528,7 @@ harem_politics.0022 = {
 	title = harem_politics.0022.t
 	desc = harem_politics.0022.desc
 	theme = unfriendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -22122,6 +22144,7 @@ harem_politics.0023 = {
 	title = harem_politics.0022.t
 	desc = harem_politics.0023.desc
 	theme = unfriendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = throne_room
 	}
@@ -23270,6 +23293,7 @@ harem_politics.0024 = {
 	title = harem_politics.0024.t
 	desc = harem_politics.0024.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -24126,6 +24150,7 @@ harem_politics.0025 = {
 		desc = harem_politics.0025.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -24490,6 +24515,7 @@ harem_politics.0026 = {
 	title = harem_politics.0025.t
 	desc = harem_politics.0026.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -24560,6 +24586,7 @@ harem_politics.0027 = {
 	title = harem_politics.0019.t
 	desc = harem_politics.0027.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -25340,6 +25367,7 @@ harem_politics.0028 = {
 	title = harem_politics.0028.t
 	desc = harem_politics.0028.desc
 	theme = romance_scheme
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -27272,6 +27300,7 @@ harem_politics.0030 = {
 		desc = harem_politics.0030.end.desc
 	}
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = scope:vassal_child
@@ -28370,6 +28399,7 @@ harem_politics.0031 = {
 	title = harem_politics.0031.t
 	desc = harem_politics.0031.desc
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -29350,6 +29380,7 @@ harem_politics.0032 = {
 	title = harem_politics.0032.t
 	desc = harem_politics.0032.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -29927,6 +29958,7 @@ harem_politics.0033 = {
 		desc = harem_politics.0033.end.desc
 	}
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -32639,6 +32671,7 @@ harem_politics.0036 = {
 		desc = harem_politics.0036.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -33480,6 +33513,7 @@ harem_politics.0037 = {
 		desc = harem_politics.0037.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -33792,6 +33826,7 @@ harem_politics.0038 = {
 	title = harem_politics.0038.t
 	desc = harem_politics.0038.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -34578,6 +34613,7 @@ harem_politics.0039 = {
 	title = harem_politics.0039.t
 	desc = harem_politics.0039.desc
 	theme = lover_relation
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -34980,6 +35016,7 @@ harem_politics.0040 = {
 	title = harem_politics.0040.t
 	desc = harem_politics.0040.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = feast }
 	
 	left_portrait  = {
@@ -35462,6 +35499,7 @@ harem_politics.0041 = {
 	title = harem_politics.0041.t
 	desc = harem_politics.0041.desc
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = throne_room
 	}
@@ -36055,6 +36093,7 @@ harem_politics.0042 = {
 	title = harem_politics.0042.t
 	desc = harem_politics.0042.desc
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = throne_room
 	}
@@ -36333,6 +36372,7 @@ harem_politics.0043 = {
 	title = harem_politics.0043.t
 	desc = harem_politics.0043.desc
 	theme = lover_relation
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bath_house
 	}
@@ -36944,6 +36984,7 @@ harem_politics.0044 = {
 	title = harem_politics.0044.t
 	desc = harem_politics.0044.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = corridor_day }
 	
 	left_portrait  = {
@@ -37776,6 +37817,7 @@ harem_politics.0045 = {
 	title = harem_politics.0045.t
 	desc = harem_politics.0045.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = study }
 	
 	left_portrait  = {
@@ -38241,6 +38283,7 @@ harem_politics.0046 = {
 	title = harem_politics.0046.t
 	desc = harem_politics.0046.desc
 	theme = healthcare
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = bedchamber }
 	
 	left_portrait  = {
@@ -39124,6 +39167,7 @@ harem_politics.0047 = {
 	title = harem_politics.0047.t
 	desc = harem_politics.0047.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -40658,6 +40702,7 @@ harem_politics.0049 = {
 	title = harem_politics.0049.t
 	desc = harem_politics.0049.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -41163,6 +41208,7 @@ harem_politics.0050 = {
 	title = harem_politics.0050.t
 	desc = harem_politics.0050.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -41490,6 +41536,7 @@ harem_politics.0051 = {
 	title = harem_politics.0051.t
 	desc = harem_politics.0051.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -41596,7 +41643,6 @@ harem_politics.0051 = {
 			employs_court_position = food_taster_court_position
 			any_court_position_holder = {
 				type = food_taster_court_position
-				this != scope:yang_shufei
 				aptitude:food_taster_court_position >= 3
 			}
 			add = -0.25
@@ -41982,6 +42028,7 @@ harem_politics.0052 = {
 		desc = harem_politics.0052.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -42061,6 +42108,7 @@ harem_politics.0053 = {
 	title = harem_politics.0053.t
 	desc = harem_politics.0053.desc
 	theme = feast_activity
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait  = {
 		character = scope:yin_xianfei
@@ -42651,6 +42699,7 @@ harem_politics.0054 = {
 	title = harem_politics.0054.t
 	desc = harem_politics.0054.desc
 	theme = friendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = study }
 
 	right_portrait = {
@@ -42895,6 +42944,7 @@ harem_politics.1000 = {
 		animation = sadness
 	}
 	theme = prison
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	immediate = {
 	}

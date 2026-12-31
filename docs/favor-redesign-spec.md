@@ -852,6 +852,11 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   until she is taken in, and converts 5-20 days later (flag `hp_converts_when_taken`, `hp_captive_converts_on_action`). The flag `abducted_non_believer` is only the events' mark of a captive now.
 - **A child's Harem window** opens on the Children tab every time; the Hierarchy tab is faded until they are grown.
 - **Event `.0002`**, a day after parting with a consort who has a young child of the ruler's at court (stays and raises them; goes without them; both go).
+  Sending them away ends any friendship or love between them, or else leaves a grudge (`hp_old_harem_parting_effect`), and stresses them: if they were close, and if they lose
+  their child and aren't callous or sadistic. Children who go along are disinherited, and half of them become rivals, the youngest once they turn eight
+  (`hp_old_harem_cast_out_child_effect`). Dismissing one's own former consort later does the same.
+- **No inviting them back:** whoever is sent away, by an event, by Dismiss or as a dismissed concubine, gets vanilla's `cid_1010_no_invite_var` for ten years ("You banished
+  them: -200" on Invite to Court), so nothing vanilla had to be overridden.
 - **Event `.0003`**, 20-40 days after `.0001`: the surviving parent wants their rivals gone from the Old Harem; the vengeful, ambitious, sadistic and callous want
   them dead. The compassionate and forgiving don't ask. All three only for a player who has the Harem window, outside the Four Consorts courts (`hp_old_harem_asked_trigger`).
 - **Dismiss** (`kick_from_court_interaction`, overridden by key): 50 prestige for a former concubine, 100 for a former spouse of the parent's or the ruler's; their

@@ -257,6 +257,7 @@ calyver_harem_authority.1001 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_head
 		animation = rage
@@ -312,6 +313,7 @@ calyver_harem_authority.1002 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_head
 		animation = personality_bold
@@ -361,6 +363,7 @@ calyver_harem_authority.1003 = {
 	title = calyver_harem_authority.1003.t
 	desc = calyver_harem_authority.1003.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_head
 		animation = worry
@@ -428,6 +431,7 @@ calyver_harem_authority.1004 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_head
 		animation = disapproval
@@ -482,6 +486,7 @@ calyver_harem_authority.1005 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_keeper
 		animation = scheme
@@ -536,6 +541,7 @@ calyver_harem_authority.1006 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_head
 		animation = rage
@@ -587,6 +593,7 @@ calyver_harem_authority.1007 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_head
 		animation = rage
@@ -638,6 +645,7 @@ calyver_harem_authority.1008 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_head
 		animation = disapproval
@@ -692,6 +700,7 @@ calyver_harem_authority.1009 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_head
 		animation = personality_bold
@@ -754,6 +763,7 @@ calyver_harem_authority.1010 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_head
 		animation = beg
@@ -800,6 +810,7 @@ calyver_harem_authority.1011 = {
 	title = calyver_harem_authority.1011.t
 	desc = calyver_harem_authority.1011.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_complainer
 		animation = disapproval
@@ -878,6 +889,7 @@ calyver_harem_authority.1012 = {
 	title = calyver_harem_authority.1012.t
 	desc = calyver_harem_authority.1012.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_complainer
 		animation = worry
@@ -962,6 +974,7 @@ calyver_harem_authority.1013 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_keeper
 		animation = personality_content
@@ -1048,6 +1061,7 @@ calyver_harem_authority.1014 = {
 	title = calyver_harem_authority.1014.t
 	desc = calyver_harem_authority.1014.desc
 	theme = secret
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = bedchamber }
 	left_portrait = {
 		character = scope:hp_head

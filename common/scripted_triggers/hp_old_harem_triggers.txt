@@ -228,3 +228,21 @@ hp_old_harem_raises_child_trigger = {
 		hp_old_harem_young_child_trigger = { RULER = $RULER$ }
 	}
 }
+
+# Root = a former consort of RULER's: they still mean something to each other
+hp_old_harem_close_trigger = {
+	OR = {
+		has_relation_friend = $RULER$
+		has_relation_best_friend = $RULER$
+		has_relation_lover = $RULER$
+		has_relation_soulmate = $RULER$
+	}
+}
+# Root = a former consort of RULER's own, wife or concubine
+hp_old_harem_own_former_consort_trigger = {
+	NOT = { is_consort_of = $RULER$ }
+	OR = {
+		any_former_spouse = { this = $RULER$ }
+		any_former_concubinist = { this = $RULER$ }
+	}
+}

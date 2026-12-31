@@ -779,6 +779,7 @@ bride_show.0001 = {
 	}
 	desc = bride_show.0001.desc
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = root
@@ -976,6 +977,7 @@ bride_show.0002 = {
 	}
 	desc = bride_show.0002.desc
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = root
@@ -1096,6 +1098,7 @@ bride_show.0003 = {
 	}
 	desc = bride_show.0003.desc
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = root
@@ -1177,6 +1180,7 @@ bride_show.0004 = {
 	title = bride_show.0004.t
 	desc = bride_show.0004.desc
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = root
@@ -1761,6 +1765,7 @@ bride_show.0005 = {
 		desc = bride_show.0005.end.desc
 	}
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = {
 		character = scope:potential_candidate
@@ -3222,6 +3227,7 @@ bride_show.0006 = {
 	desc = bride_show.0006.desc
 
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = scope:right_portrait_character
@@ -3825,6 +3831,7 @@ bride_show.1000 = {
 	title = bride_show.1000.t
 	desc = bride_show.1000.desc
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = root

@@ -1342,7 +1342,6 @@ hp_visit_praise_effect = {
 			hp_visit_is_about_trigger = yes
 			this != scope:hp_visit_chosen
 			OR = {
-				has_trait = envious
 				has_trait = ambitious
 				has_trait = arrogant
 				has_trait = vengeful

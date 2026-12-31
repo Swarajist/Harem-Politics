@@ -2005,6 +2005,7 @@ consort_events.0001 = {
 	title = consort_events.0001.t
 	desc = consort_events.0001.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -3428,6 +3429,7 @@ consort_events.0002 = {
 	title = consort_events.0002.t
 	desc = consort_events.0002.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -3590,6 +3592,7 @@ consort_events.0003 = {
 		desc = consort_events.0003.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -4458,6 +4461,7 @@ consort_events.0004 = {
 	title = consort_events.0002.t
 	desc = consort_events.0004.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -5572,6 +5576,7 @@ consort_events.0005 = {
 	title = consort_events.0005.t
 	desc = consort_events.0005.des
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = throne_room
 	}
@@ -6750,6 +6755,7 @@ consort_events.0006 = {
 	title = consort_events.0006.t
 	desc = consort_events.0006.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -10830,6 +10836,7 @@ consort_events.0011 = {
 	title = consort_events.0011.t
 	desc = consort_events.0011.desc
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = root
@@ -11404,6 +11411,7 @@ consort_events.0012 = {
 	title = consort_events.0012.t
 	desc = consort_events.0012.desc
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = root
@@ -12490,6 +12498,7 @@ consort_events.0013 = {
 	title = consort_events.0013.t
 	desc = consort_events.0013.desc
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = root
@@ -12946,6 +12955,7 @@ consort_events.0014 = {
 	title = consort_events.0014.t
 	desc = consort_events.0014.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = corridor_day
 	}
@@ -13194,6 +13204,7 @@ consort_events.0015 = {
 	title = consort_events.0015.t
 	desc = consort_events.0015.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = corridor_night
 	}
@@ -13637,6 +13648,7 @@ consort_events.0017 = {
 	title = consort_events.0017.t
 	desc = consort_events.0017.desc
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -14385,6 +14397,7 @@ consort_events.0019 = {
 		desc = consort_events.0019.end.desc
 	}
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -15639,6 +15652,7 @@ consort_events.0020 = {
 	title = consort_events.0019.t
 	desc = consort_events.0020.desc
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = corridor_night
 	}
@@ -17149,6 +17163,7 @@ consort_events.0022 = {
 		desc = consort_events.0022.end.desc
 	}
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = corridor_night
 	}
@@ -17243,6 +17258,7 @@ consort_events.0026 = {
 		desc = consort_events.0026.end.desc
 	}
 	theme = corruption
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = corridor_night
 	}
@@ -20663,6 +20679,7 @@ consort_events.0037 = {
 		}
 	}
 	theme = seduce_scheme
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -20955,6 +20972,7 @@ consort_events.0038 = {
 		}
 	}
 	theme = seduce_scheme
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -21401,6 +21419,7 @@ consort_events.0039 = {
 	title = consort_events.0039.t
 	desc = consort_events.0039.desc
 	theme = unfriendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -21804,6 +21823,7 @@ consort_events.0040 = {
 	title = consort_events.0040.t
 	desc = consort_events.0040.desc
 	theme = unfriendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = corridor_night
 	}
@@ -23218,6 +23238,7 @@ consort_events.0043 = {
 	title = consort_events.0043.t
 	desc = consort_events.0043.desc
 	theme = seduce_scheme
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = relaxing_room }
 	
 	left_portrait = { 	
@@ -23576,6 +23597,7 @@ consort_events.0044 = {
 	title = birth.3001.t
 	desc = consort_events.0044.desc
 	theme = unfriendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -23628,6 +23650,7 @@ consort_events.0045 = {
 	title = consort_events.0045.t
 	desc = consort_events.0045.desc
 	theme = unfriendly
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = relaxing_room }
 	
 	left_portrait = { 	
@@ -24359,6 +24382,7 @@ consort_events.2000 = {
 		}
 	}
 	theme = diplomacy_majesty_focus
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -24559,6 +24583,7 @@ consort_events.2001 = {
 		desc = consort_events.2001.end.desc
 	}
 	theme = love
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}
@@ -24619,6 +24644,7 @@ consort_events.2002 = {
 		desc = consort_events.2002.end.desc
 	}
 	theme = love
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -24874,6 +24900,7 @@ consort_events.2003 = {
 		desc = consort_events.2003.end.desc
 	}
 	theme = love
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bath_house
 	}
@@ -24948,6 +24975,7 @@ consort_events.2004 = {
 		desc = consort_events.2004.end.desc
 	}
 	theme = love
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = bedchamber
 	}

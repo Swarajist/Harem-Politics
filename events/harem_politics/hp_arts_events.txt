@@ -197,6 +197,7 @@ hp_arts.0001 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = sitting_room }
 	left_portrait = {
 		character = scope:hp_artist
@@ -292,6 +293,7 @@ hp_arts.0002 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = corridor_night }
 	left_portrait = {
 		character = scope:hp_artist
@@ -497,6 +499,7 @@ hp_arts.0003 = {
 		desc = hp_arts.0003.end
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = courtyard }
 	left_portrait = {
 		character = scope:hp_artist
@@ -600,6 +603,7 @@ hp_arts.0004 = {
 	title = hp_arts.0004.t
 	desc = hp_arts.0004.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = sitting_room }
 	left_portrait = {
 		character = scope:hp_artist
@@ -801,6 +805,7 @@ hp_arts.0201 = {
 		}
 	}
 	theme = party
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		trigger = {
 			scope:hp_artist = {
@@ -1037,6 +1042,7 @@ hp_arts.0202 = {
 		desc = hp_arts.0202.end
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		trigger = {
 			scope:hp_artist = { var:hp_art ?= flag:gardens }
@@ -1187,6 +1193,7 @@ hp_arts.0210 = {
 	title = hp_arts.0210.t
 	desc = hp_arts.0210.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = feast }
 	left_portrait = {
 		character = scope:hp_artist
@@ -1250,6 +1257,7 @@ hp_arts.0211 = {
 	title = hp_arts.0211.t
 	desc = hp_arts.0211.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = feast }
 	left_portrait = {
 		character = scope:hp_artist
@@ -1413,6 +1421,7 @@ hp_arts.0212 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = sitting_room }
 	left_portrait = {
 		character = scope:hp_loser
@@ -1629,6 +1638,7 @@ hp_arts.0601 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = throne_room }
 	left_portrait = {
 		character = scope:hp_artist

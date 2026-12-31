@@ -3,7 +3,7 @@
  hp_head_seat_taken_desc: "[hp_head_new.GetShortUIName|U] now heads your harem in [hp_head_holder.GetShortUIName]'s place: [hp_head_new.GetSheHe] stands so far above [hp_head_holder.GetHerHim] that the harem answers to [hp_head_new.GetHerHim] now."
  hp_head_seat_retaken_desc: "[hp_head_new.GetShortUIName|U] has taken back [hp_head_new.GetHerHis] place at the head of your harem from [hp_head_holder.GetShortUIName]."
  hp_head_seat.0001.t: "A Matter of Precedence"
- hp_head_seat.0001.desc_daughter: "[hp_kin_wife.GetFirstName] is your [hp_kin_wife.GetWifeHusband] and [hp_overlord.GetTitledFirstNamePossessive] own [hp_kin_wife.GetDaughterSon], yet it is [hp_cur_head.GetFirstName] who heads your harem."
+ hp_head_seat.0001.desc_daughter: "[hp_kin_wife.GetFirstName] is your [hp_kin_wife.GetWifeHusband] and [hp_overlord.GetTitledFirstNamePossessive] own [hp_kin_wife.Custom('GetDaughterSon')], yet it is [hp_cur_head.GetFirstName] who heads your harem."
  hp_head_seat.0001.desc_sister: "[hp_kin_wife.GetFirstName] is your [hp_kin_wife.GetWifeHusband] and [hp_overlord.GetTitledFirstNamePossessive] own [hp_kin_wife.Custom('SisterBrother')], yet it is [hp_cur_head.GetFirstName] who heads your harem."
  hp_head_seat.0001.desc: "\n\nWord of it has reached [hp_overlord.GetFirstName]. [hp_overlord.GetSheHe|U] has said nothing yet, but [hp_kin_wife.GetFirstNameNoTooltip] writes to [hp_overlord.GetHerHim] often, and the whole harem waits to see whether you will set [hp_kin_wife.GetHerHim] above [hp_cur_head.GetFirstNameNoTooltip]."
  hp_head_seat.0001.a: "[hp_kin_wife.GetFirstNameNoTooltip] shall head the harem."

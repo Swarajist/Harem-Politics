@@ -654,6 +654,7 @@ bride_show.3000 = {
 	}
 	desc = bride_show.0002.desc
 	theme = diplomacy
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = root
@@ -774,6 +775,7 @@ bride_show.3001 = {
 	}
 	desc = bride_show.3001.desc
 	theme = diplomacy
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = { 	
 		character = root
@@ -1120,6 +1122,7 @@ bride_show.3003 = {
 		}
 	}
 	theme = vassal
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = root
@@ -1958,6 +1961,7 @@ bride_show.3004 = {
 	title = recruit_concubines_decision_title
 	desc = bride_show.3004.desc
 	theme = diplomacy
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = root
@@ -2389,6 +2393,7 @@ bride_show.3005 = {
 		}
 	}
 	theme = diplomacy
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	left_portrait = {
 		character = scope:potential_candidate
@@ -3103,6 +3108,7 @@ bride_show.3006 = {
 	desc = bride_show.3006.desc
 
 	theme = diplomacy
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = scope:right_portrait_character

@@ -9,6 +9,7 @@ namespace = pregnancy
 
 # by Linnéa Thimrén
 pregnancy.0001 = {
+	id_override_priority = 10
 	hidden = yes
 	immediate = {
 		#PREGNANCY COMPLICATION CALCULATIONS & FLAG-SETTING
@@ -294,6 +295,12 @@ pregnancy.0001 = {
 				}
 			}
 			5 = { #Child dies during delivery (this triggers when the birth "should" have gone down, since we don't want to create the baby)
+				modifier = {
+					factor = 0.5 # Religious doctrine focusing on providing a sanitary birthing chamber and supplies should have a substantial impact on birth complications.
+					rite = {
+						rite_has_parameter = healthier_children_active
+					}
+				}
 				# Harem Politics
 				modifier = {
 					has_game_rule = calyver_dangerous_pregnancy
@@ -373,6 +380,7 @@ pregnancy.0001 = {
 					add = 1
 				}
 
+				random_dummy_gender_effect = yes
 				trigger_event = {
 					id = birth.3001
 					days = { 180 200 }
@@ -473,6 +481,7 @@ pregnancy.0001 = {
 					add = 1
 				}
 
+				random_dummy_gender_effect = yes
 				trigger_event = {
 					id = birth.3021
 					days = { 180 200 }

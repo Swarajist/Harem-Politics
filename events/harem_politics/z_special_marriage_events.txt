@@ -4,6 +4,7 @@ namespace = marriage_interaction
 #A concubine can become playable
 
 marriage_interaction.0050 = {
+	id_override_priority = 10
 	type = letter_event
 	opening = {
 		desc = char_interaction.0020.opening

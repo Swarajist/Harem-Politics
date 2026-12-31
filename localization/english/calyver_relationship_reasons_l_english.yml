@@ -62,3 +62,5 @@
  hp_task_rival_reason_corresponding: "[CHARACTER.GetShortUIName] made trouble for [TARGET_CHARACTER.GetShortUIName] in the harem."
  hp_companions_friend_reason: "[CHARACTER.GetShortUIName] and [TARGET_CHARACTER.GetShortUIName] had supper together every evening in the harem."
  hp_companions_friend_reason_corresponding: "[TARGET_CHARACTER.GetShortUIName] and [CHARACTER.GetShortUIName] had supper together every evening in the harem."
+ hp_grudge_sent_away: "[TARGET_CHARACTER.GetShortUIName|U] sent [CHARACTER.GetShortUIName] away from court once [CHARACTER.GetSheHe] was no longer [TARGET_CHARACTER.GetHerHis] [consort|E]."
+ hp_grudge_sent_away_corresponding: "[CHARACTER.GetShortUIName|U] sent [TARGET_CHARACTER.GetShortUIName] away from court once [TARGET_CHARACTER.GetSheHe] was no longer [CHARACTER.GetHerHis] [consort|E]."

@@ -83,6 +83,7 @@ hp_old_harem_send_away_effect = {
 		limit = { always = $CHILDREN$ }
 		every_child = {
 			limit = { hp_old_harem_young_child_trigger = { RULER = $RULER$ } }
+			hp_old_harem_not_welcome_effect = { RULER = $RULER$ }
 			hp_old_harem_move_effect = yes
 		}
 	}
@@ -101,12 +102,130 @@ hp_old_harem_send_away_effect = {
 	}
 	hp_old_harem_no_children_effect = yes
 	hp_old_harem_forget_effect = yes
+	hp_old_harem_not_welcome_effect = { RULER = $RULER$ }
 	hp_old_harem_move_effect = yes
 	if = {
 		limit = { exists = scope:hp_sent_to }
 		clear_saved_scope = hp_sent_to
 	}
 }
+# Root = someone RULER sent from court. For ten years they hardly take an invitation back: vanilla's acceptance of Invite to Court looks at this variable
+# (made for its El Cid story), and says that RULER banished them
+hp_old_harem_not_welcome_effect = {
+	set_variable = {
+		name = cid_1010_no_invite_var
+		value = $RULER$
+		years = 10
+	}
+}
+# Root = a former consort of RULER's, sent away. Whatever was between them is over; had they been nothing to each other, there is a grudge now
+hp_old_harem_parting_effect = {
+	if = {
+		limit = { hp_old_harem_close_trigger = { RULER = $RULER$ } }
+		stress_impact = { base = medium_stress_impact_gain }
+		if = {
+			limit = { has_relation_best_friend = $RULER$ }
+			remove_relation_best_friend = $RULER$
+		}
+		else_if = {
+			limit = { has_relation_friend = $RULER$ }
+			remove_relation_friend = $RULER$
+		}
+		if = {
+			limit = { has_relation_soulmate = $RULER$ }
+			remove_relation_soulmate = $RULER$
+		}
+		else_if = {
+			limit = { has_relation_lover = $RULER$ }
+			remove_relation_lover = $RULER$
+		}
+	}
+	else_if = {
+		limit = {
+			NOR = {
+				has_relation_grudge = $RULER$
+				has_relation_rival = $RULER$
+				has_relation_nemesis = $RULER$
+			}
+		}
+		set_relation_grudge_effect = {
+			TARGET = $RULER$
+			REASON = hp_grudge_sent_away
+		}
+	}
+}
+# Root = a young child of RULER's, sent away with their other parent. They inherit nothing, and every other one of them is a rival: at once from the age of
+# eight on (as when vanilla's rulers disinherit a child), or else when they turn eight
+hp_old_harem_cast_out_child_effect = {
+	if = {
+		limit = { NOT = { has_trait = disinherited } }
+		add_trait = disinherited
+	}
+	if = {
+		limit = {
+			NOR = {
+				has_relation_rival = $RULER$
+				has_relation_nemesis = $RULER$
+			}
+		}
+		random = {
+			chance = 50
+			if = {
+				limit = { age >= 8 }
+				set_relation_rival_effect = {
+					TARGET = $RULER$
+					REASON = rival_disinherited
+				}
+			}
+			else = {
+				save_scope_as = hp_cast_out_child
+				custom_tooltip = hp_old_harem_cast_out_child_later_tt
+				hidden_effect = {
+					$RULER$ = { save_scope_as = hp_cast_out_by }
+					if = {
+						limit = { age = 0 }
+						hp_old_harem_cast_out_later_effect = { YEARS = 8 }
+					}
+					else_if = {
+						limit = { age = 1 }
+						hp_old_harem_cast_out_later_effect = { YEARS = 7 }
+					}
+					else_if = {
+						limit = { age = 2 }
+						hp_old_harem_cast_out_later_effect = { YEARS = 6 }
+					}
+					else_if = {
+						limit = { age = 3 }
+						hp_old_harem_cast_out_later_effect = { YEARS = 5 }
+					}
+					else_if = {
+						limit = { age = 4 }
+						hp_old_harem_cast_out_later_effect = { YEARS = 4 }
+					}
+					else_if = {
+						limit = { age = 5 }
+						hp_old_harem_cast_out_later_effect = { YEARS = 3 }
+					}
+					else_if = {
+						limit = { age = 6 }
+						hp_old_harem_cast_out_later_effect = { YEARS = 2 }
+					}
+					else_if = {
+						limit = { age = 7 }
+						hp_old_harem_cast_out_later_effect = { YEARS = 1 }
+					}
+				}
+			}
+		}
+	}
+}
+hp_old_harem_cast_out_later_effect = {
+	trigger_event = {
+		on_action = hp_old_harem_cast_out_child_on_action
+		years = $YEARS$
+	}
+}
+
 # Root = the player's ruler, with their surviving parent's rivals in the list hp_old_rivals. They leave, with their young children (hp_old_harem.0003)
 hp_old_harem_rivals_leave_effect = {
 	if = {

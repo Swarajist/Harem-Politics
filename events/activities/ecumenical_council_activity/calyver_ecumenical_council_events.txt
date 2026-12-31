@@ -6,7 +6,8 @@ namespace = ecumenical_council_events
 # The third-debate dispatch in common/activities/activity_types/ecumenical_council.txt sends the HP marriage
 # settings to 0050 and the concubinage settings to calyver_ecumenical_council.0001.
 
-scripted_effect save_major_scopes_effect = {
+# Under a name of its own: an effect written in an events file belongs to that file, so a copy with vanilla's name kept vanilla's council events from loading
+scripted_effect calyver_save_major_scopes_effect = {
 	save_scope_as = actor # needed for values
 	scope:activity = {
 		random_in_list = {
@@ -107,7 +108,7 @@ scripted_effect save_major_scopes_effect = {
 	}
 }
 
-scripted_effect ec_chaplain_consider_doctrine_effect = {
+scripted_effect calyver_ec_chaplain_consider_doctrine_effect = {
 	if = {
 		limit = {
 			NOT = { scope:ec_debate_topic_3 = doctrine:$DOCTRINE$ }
@@ -180,7 +181,7 @@ scripted_trigger calyver_ec_topic_is_concubine_family_trigger = {
 	}
 }
 
-# Harem Politics: ec_chaplain_consider_doctrine_effect for the saved scope:$FAMILY$ (run calyver_ec_save_concubine_family_effect first)
+# Harem Politics: calyver_ec_chaplain_consider_doctrine_effect for the saved scope:$FAMILY$ (run calyver_ec_save_concubine_family_effect first)
 scripted_effect calyver_ec_chaplain_consider_concubine_family_effect = {
 	if = {
 		limit = {
@@ -260,7 +261,7 @@ scripted_trigger calyver_ec_topic_is_polygamy_family_trigger = {
 	}
 }
 
-# Harem Politics: ec_chaplain_consider_doctrine_effect for the saved scope:$FAMILY$ (run calyver_ec_save_polygamy_family_effect first)
+# Harem Politics: calyver_ec_chaplain_consider_doctrine_effect for the saved scope:$FAMILY$ (run calyver_ec_save_polygamy_family_effect first)
 scripted_effect calyver_ec_chaplain_consider_polygamy_family_effect = {
 	if = {
 		limit = {
@@ -325,7 +326,7 @@ ecumenical_council_events.0050 = {
 	immediate = {
 		# For MP
 		ecumenical_council_busy_effect = yes
-		save_major_scopes_effect = yes
+		calyver_save_major_scopes_effect = yes
 		doctrine:doctrine_monogamy = {
 			save_scope_as = doctrine_monogamy
 		}
@@ -341,7 +342,7 @@ ecumenical_council_events.0050 = {
 		}
 		calyver_ec_save_polygamy_family_effect = { FAMILY = doctrine_polygamy_tolerated }
 		calyver_ec_save_polygamy_family_effect = { FAMILY = doctrine_polygamy_lawful }
-		ec_chaplain_consider_doctrine_effect = { DOCTRINE = doctrine_monogamy }
+		calyver_ec_chaplain_consider_doctrine_effect = { DOCTRINE = doctrine_monogamy }
 		calyver_ec_chaplain_consider_polygamy_family_effect = { FAMILY = doctrine_polygamy_tolerated }
 		calyver_ec_chaplain_consider_polygamy_family_effect = { FAMILY = doctrine_polygamy_lawful }
 	}
@@ -435,7 +436,7 @@ calyver_ecumenical_council.0001 = {
 	immediate = {
 		# For MP
 		ecumenical_council_busy_effect = yes
-		save_major_scopes_effect = yes
+		calyver_save_major_scopes_effect = yes
 		doctrine:doctrine_concubines_0 = {
 			save_scope_as = doctrine_concubines_0
 		}
@@ -451,7 +452,7 @@ calyver_ecumenical_council.0001 = {
 		}
 		calyver_ec_save_concubine_family_effect = { FAMILY = doctrine_concubines_tolerated }
 		calyver_ec_save_concubine_family_effect = { FAMILY = doctrine_concubines_unrestricted }
-		ec_chaplain_consider_doctrine_effect = { DOCTRINE = doctrine_concubines_0 }
+		calyver_ec_chaplain_consider_doctrine_effect = { DOCTRINE = doctrine_concubines_0 }
 		calyver_ec_chaplain_consider_concubine_family_effect = { FAMILY = doctrine_concubines_tolerated }
 		calyver_ec_chaplain_consider_concubine_family_effect = { FAMILY = doctrine_concubines_unrestricted }
 	}

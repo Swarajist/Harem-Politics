@@ -135,10 +135,15 @@ calyver_harem_window_refresh_keepers = {
 # release completes, so she is marked as leaving for a day and the window drops her at once, even while paused.
 calyver_harem_window_concubine_left = {
 	effect = {
-		scope:concubine ?= {
-			add_character_flag = {
-				flag = hp_harem_leaving
-				days = 1
+		if = {
+			limit = {
+				scope:concubine ?= { is_alive = yes }
+			}
+			scope:concubine = {
+				add_character_flag = {
+					flag = hp_harem_leaving
+					days = 1
+				}
 			}
 		}
 		calyver_refresh_open_harem_window_effect = yes

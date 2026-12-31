@@ -96,6 +96,7 @@ hp_visit.0001 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = { reference = courtyard }
 	left_portrait = {
 		trigger = { exists = scope:hp_visit_greeter }
@@ -258,9 +259,12 @@ hp_visit.0010 = {
 	}
 	theme = family
 	override_background = { reference = corridor_night }
-	widget = {
-		gui = "event_window_widget_hp_visit_gallery"
-		container = "foreground_shader_vfx_container"
+	widgets = {
+		widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
+		widget = {
+			gui = "event_window_widget_hp_visit_gallery"
+			container = "foreground_shader_vfx_container"
+		}
 	}
 
 	immediate = {
@@ -561,6 +565,7 @@ hp_visit.0011 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = {
 		trigger = {
 			scope:hp_visit_consort = { hp_visit_is_neglected_trigger = yes }
@@ -872,6 +877,7 @@ hp_visit.0013 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = { reference = bedchamber }
 	left_portrait = {
 		character = scope:hp_visit_consort
@@ -1042,6 +1048,7 @@ hp_visit.0014 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = { reference = corridor_night }
 	left_portrait = {
 		trigger = { exists = scope:hp_visit_doctor }
@@ -1459,6 +1466,7 @@ hp_visit.0020 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = { reference = relaxing_room }
 	left_portrait = {
 		trigger = { exists = scope:hp_visit_h2 }
@@ -1652,9 +1660,12 @@ hp_visit.0030 = {
 	}
 	theme = family
 	override_background = { reference = bp2_nursery }
-	widget = {
-		gui = "event_window_widget_hp_visit_gallery"
-		container = "foreground_shader_vfx_container"
+	widgets = {
+		widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
+		widget = {
+			gui = "event_window_widget_hp_visit_gallery"
+			container = "foreground_shader_vfx_container"
+		}
 	}
 
 	immediate = {
@@ -1742,6 +1753,7 @@ hp_visit.0031 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = { reference = bp2_nursery }
 	left_portrait = {
 		character = scope:hp_visit_child
@@ -1905,6 +1917,7 @@ hp_visit.0040 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = { reference = garden }
 	left_portrait = {
 		trigger = { exists = scope:hp_visit_met }
@@ -2079,6 +2092,7 @@ hp_visit.0050 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = { reference = study }
 	left_portrait = {
 		trigger = { exists = scope:hp_visit_head }
@@ -2228,6 +2242,7 @@ hp_visit.0060 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = { reference = study }
 	left_portrait = {
 		trigger = {
@@ -2403,9 +2418,12 @@ hp_visit.0061 = {
 		reference = relaxing_room
 	}
 	override_background = { reference = study }
-	widget = {
-		gui = "event_window_widget_hp_visit_gallery"
-		container = "foreground_shader_vfx_container"
+	widgets = {
+		widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
+		widget = {
+			gui = "event_window_widget_hp_visit_gallery"
+			container = "foreground_shader_vfx_container"
+		}
 	}
 
 	immediate = { hp_visit_fill_list_effect = yes }
@@ -2456,6 +2474,7 @@ hp_visit.0070 = {
 	title = hp_visit.0070.t
 	desc = hp_visit.0070.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
 	override_background = { reference = corridor_day }
 
 	option = {

@@ -337,6 +337,7 @@ harem_events.0001 = {
 		desc = harem_events.0001.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -1350,6 +1351,7 @@ harem_events.0002 = {
 	title = harem_events.0001.t
 	desc = harem_events.0002.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = root
@@ -1602,6 +1604,7 @@ harem_events.0003 = {
 	title = harem_events.0001.t
 	desc = harem_events.0003.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	
 	right_portrait = { 	
 		character = root
@@ -1770,6 +1773,7 @@ harem_events.0004 = {
 		desc = harem_events.0004.end.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -2784,6 +2788,7 @@ harem_events.0010 = {
 	desc = harem_events.0010.desc
 	
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -2976,6 +2981,7 @@ harem_events.0011 = {
 	desc = harem_events.0011.desc
 	
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -3282,6 +3288,7 @@ harem_events.0012 = {
 	desc = harem_events.0012.desc
 	
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -3732,6 +3739,7 @@ harem_events.0013 = {
 	desc = harem_events.0013.desc
 	
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -4237,6 +4245,7 @@ harem_events.0014 = {
 	}
 	
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -5191,6 +5200,7 @@ harem_events.0015 = {
 	}
 
 	theme = intrigue
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = garden }
 
 	left_portrait = {
@@ -5386,6 +5396,7 @@ harem_events.0016 = {
 	}
 
 	theme = intrigue
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = garden }
 
 	right_portrait = { character = scope:older_consort animation = throne_room_conversation_1 }
@@ -5752,6 +5763,7 @@ harem_events.1001 = {
 		}
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = temple
 	}
@@ -6229,6 +6241,7 @@ harem_events.1002 = {
 	title = harem_events.1002.t
 	desc = harem_events.1002.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = temple
 	}
@@ -6508,6 +6521,7 @@ harem_events.2000 = {
 		}
 	}
 	theme = realm
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = garden
 	}
@@ -7977,6 +7991,7 @@ harem_events.2101 = {
 	title = harem_events.2101.t
 	desc = harem_events.2101.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -8136,6 +8151,7 @@ harem_events.2102 = {
 	title = harem_events.2102.t
 	desc = harem_events.2102.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -8365,6 +8381,7 @@ harem_events.2103 = {
 	title = harem_events.2103.t
 	desc = harem_events.2103.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -8731,6 +8748,7 @@ harem_events.2104 = {
 	title = harem_events.2104.t
 	desc = harem_events.2104.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -9204,6 +9222,7 @@ harem_events.2105 = {
 	title = harem_events.2105.t
 	desc = harem_events.2105.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -9652,6 +9671,7 @@ harem_events.2106 = {
 	title = harem_events.2106.t
 	desc = harem_events.2106.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -10360,6 +10380,7 @@ harem_events.2107 = {
 	title = harem_events.2107.t
 	desc = harem_events.2107.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -10741,6 +10762,7 @@ harem_events.2108 = {
 	title = harem_events.2108.t
 	desc = harem_events.2108.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -10790,6 +10812,7 @@ harem_events.2109 = {
 	title = harem_events.2109.t
 	desc = harem_events.2109.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}
@@ -11125,6 +11148,7 @@ harem_events.2110 = {
 	title = harem_events.2110.t
 	desc = harem_events.2110.desc
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = {
 		reference = study
 	}

@@ -1,5 +1,6 @@
 ﻿## Harem Politics: vanilla's Dismiss (00_courtier_and_guest_interactions.txt, 1.21.2), with the Old Harem's changes marked "Harem Politics" ##
-# A former consort of a late parent's or of the ruler's own costs 50 prestige, a former spouse 100, and their young children go with them.
+# A former consort of a late parent's or of the ruler's own costs 50 prestige, a former spouse 100, and their young children go with them. What it does between
+# the ruler, their own former consort and their children is as in hp_old_harem.0002, or letting them stay there first would be the way around it.
 kick_from_court_interaction = {
 	category = interaction_category_vassal
 	icon = guest
@@ -222,9 +223,44 @@ kick_from_court_interaction = {
 		}
 
 		# Harem Politics
+		if = {
+			limit = {
+				scope:recipient = {
+					OR = {
+						hp_old_harem_own_former_consort_trigger = { RULER = scope:actor }
+						hp_old_harem_former_consort_trigger = { LIEGE = scope:actor }
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:recipient = { hp_old_harem_own_former_consort_trigger = { RULER = scope:actor } }
+				}
+				scope:recipient = {
+					hp_old_harem_parting_effect = { RULER = scope:actor }
+					every_child = {
+						limit = {
+							is_child_of = scope:actor
+							hp_old_harem_goes_along_trigger = {
+								PARENT = scope:recipient
+								LIEGE = scope:actor
+							}
+						}
+						hp_old_harem_cast_out_child_effect = { RULER = scope:actor }
+					}
+				}
+			}
+			custom_tooltip = hp_old_harem_not_welcome_tt
+			hidden_effect = {
+				every_in_list = {
+					list = kicked_family
+					hp_old_harem_not_welcome_effect = { RULER = scope:actor }
+				}
+			}
+		}
 		hidden_effect = {
 			scope:recipient = {
-				hp_old_harem_leave_by_marriage_effect = yes
+				hp_old_harem_forget_effect = yes
 				hp_old_harem_no_children_effect = yes
 			}
 		}

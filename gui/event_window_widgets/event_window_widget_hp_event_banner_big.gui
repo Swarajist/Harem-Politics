@@ -1,0 +1,13 @@
+﻿### Harem Politics: the banner in the top right corner of the mod's own events, like the one of Friends & Foes.
+### For big_event_window and visit_settlement_window. The place is that of vanilla's source_icon, seen from foreground_shader_vfx_container
+### Not done with content_source: that needs an entry among the official DLCs. Follows the same game setting (show_content_source)
+### The container is as wide as the window but starts 30 further right (its margins do nothing here), so x = -22 - 30
+icon = {
+	name = "event_window_widget_hp_event_banner_big"
+	visible = "[IsGameSettingEnabled('show_content_source')]"
+	parentanchor = top|right
+	position = { -52 17 }
+	size = { 263 64 }
+	texture = "gfx/interface/illustrations/hp_event_banner/hp_harem_politics.dds"
+	tooltip = "HP_EVENT_SOURCE_TT"
+}

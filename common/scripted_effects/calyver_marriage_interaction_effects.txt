@@ -5380,6 +5380,14 @@ calyver_dismiss_concubine_effect = {
 			limit = {
 				is_courtier_of = scope:actor
 			}
+			# Harem Politics: not to be had back by an invitation the next day
+			if = {
+				limit = {
+					scope:actor = { is_ai = no }
+				}
+				custom_tooltip = hp_old_harem_not_welcome_tt
+				hidden_effect = { hp_old_harem_not_welcome_effect = { RULER = scope:actor } }
+			}
 			if = { #Dismiss to relevant court, or to pool
 				limit = {
 					any_close_family_member = {
@@ -5454,7 +5462,9 @@ calyver_dismiss_concubine_effect = {
 				type = event_toast_effect_neutral
 				title = msg_concubine_dismissed_title
 				right_icon = scope:recipient
-				remove_concubine = scope:recipient
+				# Harem Politics: the game has no text for remove_concubine in the player's own past tense, and showed an error
+				custom_tooltip = hp_concubine_dismissed_toast_tt
+				hidden_effect = { remove_concubine = scope:recipient }
 			}
 			# Harem Politics
 			if = {

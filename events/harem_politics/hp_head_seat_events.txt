@@ -18,6 +18,7 @@ hp_head_seat.0001 = {
 		desc = hp_head_seat.0001.desc
 	}
 	theme = family
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = sitting_room }
 	left_portrait = {
 		character = scope:hp_kin_wife

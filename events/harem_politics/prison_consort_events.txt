@@ -39,6 +39,7 @@ prison_c.1001 = { #by Mathilda Bjarnehed
 		}
 	}
 	theme = prison
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = root
 		animation = worry
@@ -239,6 +240,7 @@ prison_c.1002 = { #by Mathilda Bjarnehed
 		}
 	}
 	theme = prison
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = root
 		animation = schadenfreude
@@ -337,6 +339,7 @@ prison_c.1003 = { #by Mathilda Bjarnehed
 		}
 	}
 	theme = prison
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = root
 		animation = schadenfreude
@@ -414,6 +417,7 @@ prison_c.1010 = { #by Mathilda Bjarnehed
 		}
 	}
 	theme = prison
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = root
 		animation = schadenfreude
@@ -491,6 +495,7 @@ prison_c.1011 = { #by Mathilda Bjarnehed
 		}
 	}
 	theme = prison
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = root
 		animation = fear

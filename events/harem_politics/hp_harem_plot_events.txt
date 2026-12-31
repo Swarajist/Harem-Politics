@@ -346,6 +346,7 @@ hp_harem_plot.0101 = {
 		desc = hp_harem_plot.0101.desc_end
 	}
 	theme = intrigue
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_plot_blamed
 		animation = shame
@@ -428,6 +429,7 @@ hp_harem_plot.0102 = {
 	title = hp_harem_plot.0102.t
 	desc = hp_harem_plot.0102.desc
 	theme = intrigue
+	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	left_portrait = {
 		character = scope:hp_plot_victim
 		animation = worry
