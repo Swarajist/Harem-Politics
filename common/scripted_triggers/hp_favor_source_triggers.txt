@@ -26,7 +26,7 @@ hp_favor_full_system_trigger = {
 		AND = {
 			has_variable = hp_household_goes_on
 			NOT = { has_game_rule = consort_favor_off }
-			hp_accepts_harems = yes
+			hp_may_have_harem_trigger = yes
 			is_landed_or_landless_administrative = yes
 		}
 	}
@@ -170,7 +170,6 @@ hp_kin_child_trigger = {
 	hp_household_member_trigger = { LIEGE = $LIEGE$ }
 	any_parent = {
 		NOT = { this = $LIEGE$ }
-		hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
 		OR = {
 			hp_kin_claimant_trigger = { LIEGE = $LIEGE$ }
 			hp_old_harem_member_trigger = { LIEGE = $LIEGE$ }

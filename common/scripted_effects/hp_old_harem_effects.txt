@@ -333,3 +333,25 @@ hp_consort_lost_to_faith_message_effect = {
 		left_icon = scope:hp_lost_consort
 	}
 }
+
+# Root = a player's ruler who has inherited, and may have no harem (hp_old_harem_ends_on_action). Nothing of the late ruler's is left for a later one
+hp_old_harem_ends_effect = {
+	if = {
+		limit = {
+			has_variable = hp_spl_inherited
+			has_variable = hp_spl_own
+		}
+		set_variable = {
+			name = hp_harem_splendor
+			value = var:hp_spl_own
+		}
+	}
+	remove_variable = hp_spl_inherited
+	remove_variable = hp_spl_own
+	remove_variable = hp_spl_endowment
+	remove_variable = hp_harem_spending
+	remove_variable = hp_harem_spending_task
+	remove_variable = hp_household_goes_on
+	remove_variable = hp_household_inherited
+	calyver_harem_upkeep_update_effect = yes
+}

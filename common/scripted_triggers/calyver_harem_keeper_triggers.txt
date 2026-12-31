@@ -20,7 +20,7 @@ calyver_harem_spending_unlocked_trigger = {
 
 # Scope: a ruler. Their harem can have officers: whatever the government, nomads and tribes too, but not adventurers and herders
 hp_harem_has_offices_trigger = {
-	hp_accepts_harems = yes
+	hp_may_have_harem_trigger = yes
 	NOR = {
 		government_has_flag = government_is_herder
 		government_has_flag = government_is_landless_adventurer

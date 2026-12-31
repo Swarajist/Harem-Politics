@@ -855,6 +855,13 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   Sending them away ends any friendship or love between them, or else leaves a grudge (`hp_old_harem_parting_effect`), and stresses them: if they were close, and if they lose
   their child and aren't callous or sadistic. Children who go along are disinherited, and half of those aged eight or more become rivals
   (`hp_old_harem_cast_out_child_effect`). Dismissing one's own former consort later does the same.
+- **Who may have a harem** (`hp_may_have_harem_trigger`): the faith or culture has them (`hp_accepts_harems`), and the gender law allows the ruler's sex several consorts.
+  Whoever has two all the same counts, and so do the Four Consorts' courts. Without one: no Harem window, offices, alerts or Splendor, and vanilla raises the children. An
+  heir who may have none ends the late ruler's (`hp_old_harem_ends_effect`, a day after): Splendor, endowment and spending are lost, no event comes, and its consorts
+  are ordinary courtiers. A ruler without a harem hands no Splendor down.
+- **An heir of the other sex** who may have one is asked about the late ruler's consorts like any heir. Those let stay (`var:hp_old_harem_of`) are of the Old Harem whatever
+  their sex, with their young children; the heir's consorts, kin's standing, votes and Head stay with the sex of their own harem. The parent of the ruler's own
+  sex has no place in it, but can still ask for a rival to go (`.0003`).
 - **Too few consorts for favor** (an heir with none or one): a household that ran on the system goes on while there are children in it (`hp_household_goes_on`, set by every
   update, handed to the heir on the ruler's death, dropped by the first update that finds no children). Care, studies, the Warden, kin's standing; no favor and no plots. A lone
   consort keeps the favor she had, and gets none if she had none. A ruler who never had such a harem is left to vanilla.

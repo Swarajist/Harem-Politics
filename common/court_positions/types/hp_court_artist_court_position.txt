@@ -137,7 +137,7 @@ hp_court_artist_court_position = {
 	is_shown = {
 		is_ai = no
 		is_adult = yes
-		hp_accepts_harems = yes
+		hp_may_have_harem_trigger = yes
 		NOT = { government_has_flag = government_is_landless_adventurer }
 		NOT = { has_game_rule = consort_favor_off }
 	}

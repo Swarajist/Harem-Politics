@@ -1496,11 +1496,43 @@ hp_accepts_harems = {
 		hp_accepts_concubinage = yes
 	}
 }
+# Root = a ruler. Their faith or culture has harems, and their gender law lets someone of their sex have one: a woman who inherits under Male Preference may not.
+# (hp_accepts_harems alone is about the custom, for whoever only has an opinion on it.) A ruler with several consorts all the same has a harem, and the Four
+# Consorts' courts go by their own rules. Without a gender law nothing stands in the way
+hp_may_have_harem_trigger = {
+	hp_accepts_harems = yes
+	OR = {
+		AND = {
+			is_female = yes
+			OR = {
+				has_realm_law_flag = women_can_have_consorts
+				has_realm_law_flag = women_can_have_multiple_spouses
+				NOR = {
+					has_realm_law_flag = men_can_have_consorts
+					has_realm_law_flag = men_can_have_multiple_spouses
+				}
+			}
+		}
+		AND = {
+			is_female = no
+			OR = {
+				has_realm_law_flag = men_can_have_consorts
+				has_realm_law_flag = men_can_have_multiple_spouses
+				NOR = {
+					has_realm_law_flag = women_can_have_consorts
+					has_realm_law_flag = women_can_have_multiple_spouses
+				}
+			}
+		}
+		any_consort = { count >= 2 }
+		can_have_four_consorts_trigger = yes
+	}
+}
 # Root = a ruler. Splendor is measured for them: their faith has harems, or they keep one whatever it says (two consorts
 # or more). Of anyone else no harem is expected, so none is missed
 hp_splendor_applies_trigger = {
 	OR = {
-		hp_accepts_harems = yes
+		hp_may_have_harem_trigger = yes
 		any_consort = { count >= 2 }
 	}
 }

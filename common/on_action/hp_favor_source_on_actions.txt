@@ -29,6 +29,7 @@ hp_favor_player_death = {
 	trigger = {
 		is_ai = no
 		has_variable = hp_splendor_stock
+		hp_splendor_applies_trigger = yes # a ruler without a harem has none to leave
 		player_heir ?= { is_ai = yes }
 	}
 	effect = {

@@ -48,6 +48,10 @@ hp_old_harem_on_inheriting = {
 	effect = {
 		scope:previous_player_character = { save_scope_as = hp_late_ruler }
 		trigger_event = {
+			on_action = hp_old_harem_ends_on_action
+			days = 1
+		}
+		trigger_event = {
 			id = hp_old_harem.0001
 			days = 1
 		}
@@ -56,6 +60,13 @@ hp_old_harem_on_inheriting = {
 			days = 7
 		}
 	}
+}
+
+# Root = the new ruler, a day on, when their laws are theirs. One who may have no harem lets the late ruler's end: what they took up of it is gone, and its
+# consorts are courtiers like any other
+hp_old_harem_ends_on_action = {
+	trigger = { hp_splendor_applies_trigger = no }
+	effect = { hp_old_harem_ends_effect = yes }
 }
 
 hp_old_harem_on_divorce = {

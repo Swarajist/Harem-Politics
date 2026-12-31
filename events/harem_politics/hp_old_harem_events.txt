@@ -107,6 +107,10 @@ hp_old_harem.0001 = {
 		# Started from the console: whichever parent is dead
 		if = {
 			limit = { NOT = { exists = scope:hp_late_ruler } }
+			save_scope_value_as = {
+				name = hp_old_console
+				value = yes
+			}
 			if = {
 				limit = {
 					is_female = no
@@ -220,7 +224,22 @@ hp_old_harem.0001 = {
 			}
 		}
 		# The Splendor each option adds (hp_favor_player_change_effect), and what those kept would cost at the household's spending
+		# A late ruler without a harem of their own left none
 		if = {
+			limit = {
+				NOT = { has_variable = hp_spl_inherited }
+				NOT = { exists = scope:hp_old_console }
+			}
+			set_variable = {
+				name = hp_spl_inherited
+				value = 0
+			}
+			set_variable = {
+				name = hp_spl_own
+				value = calyver_harem_splendor_value
+			}
+		}
+		else_if = {
 			limit = { NOT = { has_variable = hp_spl_inherited } }
 			set_variable = {
 				name = hp_spl_inherited

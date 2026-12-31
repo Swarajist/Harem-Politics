@@ -1,7 +1,8 @@
 ﻿## Harem Politics: the Old Harem (docs/favor-redesign-spec.md section 22p) ##
 # The household's grown members (hp_household_member_trigger) are of two kinds. The Family, the ruler's kin by blood, have a share of the ruler's favor and
 # a vote. The rest are the Old Harem: the consorts of the ruler before them, the ruler's own former consorts who stayed to raise a child, and step
-# relations. They compete for nothing, have no standing of their own, and bring the harem the Splendor of an ordinary consort.
+# relations. They compete for nothing, have no standing of their own, and bring the harem the Splendor of an ordinary consort. So those whom
+# hp_old_harem.0001 or .0002 let stay (var:hp_old_harem_of) may be of either sex: a daughter's are her father's wives, while her harem is of men.
 
 # Root = a character. Kin of LIEGE by blood, cousins too, whether or not they live in the household
 hp_household_family_trigger = {
@@ -76,19 +77,26 @@ hp_old_harem_married_to_trigger = {
 	}
 }
 # Root = a courtier of LIEGE, a player's ruler who has just inherited from LATE: a parent, a brother or anyone else. Not of LIEGE's own blood, free, and not
-# staying for a seat on the council: the event asks what becomes of them (hp_old_harem.0001), and gives them var:hp_old_harem_of
+# staying for a seat on the council: the event asks what becomes of them (hp_old_harem.0001), and gives them var:hp_old_harem_of. Those not of the sex of
+# LIEGE's own harem only if they were LATE's own, and LATE had a harem (hp_spl_inherited, hp_favor_hand_down_effect)
 hp_old_harem_left_behind_trigger = {
 	is_adult = yes
 	is_imprisoned = no
 	is_married = no
 	is_concubine = no
 	NOT = { is_councillor_of = $LIEGE$ }
-	hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
 	NOT = { hp_household_family_trigger = { LIEGE = $LIEGE$ } }
-	OR = {
+	trigger_if = {
+		limit = { hp_harem_sex_trigger = { LIEGE = $LIEGE$ } }
+		OR = {
+			hp_old_harem_consort_of_trigger = { LATE = $LATE$ }
+			calyver_is_parent_partner_for_trigger = { CHARACTER = $LIEGE$ }
+			var:hp_untied_from ?= { is_parent_of = $LIEGE$ }
+		}
+	}
+	trigger_else = {
+		$LIEGE$ = { has_variable = hp_spl_inherited }
 		hp_old_harem_consort_of_trigger = { LATE = $LATE$ }
-		calyver_is_parent_partner_for_trigger = { CHARACTER = $LIEGE$ }
-		var:hp_untied_from ?= { is_parent_of = $LIEGE$ }
 	}
 }
 # Root = someone the event asks about, when the player answers. Nothing has become of them since it opened
@@ -145,7 +153,6 @@ hp_old_harem_parent_asks_trigger = {
 	is_alive = yes
 	is_courtier_of = $RULER$
 	is_imprisoned = no
-	hp_harem_sex_trigger = { LIEGE = $RULER$ }
 	NOR = {
 		has_trait = compassionate
 		has_trait = forgiving

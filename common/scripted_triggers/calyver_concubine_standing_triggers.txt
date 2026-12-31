@@ -358,7 +358,7 @@ calyver_can_see_harem_window_trigger = {
 	is_ai = no
 	is_ruler = yes
 	is_landed_or_landless_administrative_or_theocratic = yes
-	hp_accepts_harems = yes
+	hp_may_have_harem_trigger = yes
 }
 calyver_can_open_harem_window_trigger = {
 	calyver_can_see_harem_window_trigger = yes
@@ -460,10 +460,13 @@ hp_household_member_trigger = {
 			trigger_if = {
 				limit = { is_adult = no }
 				OR = {
-					# Their mother lives in the harem
+					# Their mother lives in the harem, or either parent in the Old Harem
 					any_parent = {
 						is_alive = yes
-						hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+						OR = {
+							hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+							var:hp_old_harem_of ?= $LIEGE$
+						}
 						OR = {
 							is_consort_of = $LIEGE$
 							AND = {
@@ -484,8 +487,12 @@ hp_household_member_trigger = {
 					}
 				}
 			}
+			# The Old Harem is of either sex: a daughter may keep her father's wives, a son his mother's husbands
 			trigger_else = {
-				hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+				OR = {
+					hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+					var:hp_old_harem_of ?= $LIEGE$
+				}
 			}
 		}
 	}

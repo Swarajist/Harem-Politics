@@ -1538,13 +1538,19 @@ hp_harem_set_relative_row_effect = {
 			limit = {
 				any_parent = {
 					is_alive = yes
-					hp_harem_sex_trigger = { LIEGE = scope:harem_liege }
+					OR = {
+						hp_harem_sex_trigger = { LIEGE = scope:harem_liege }
+						var:hp_old_harem_of ?= scope:harem_liege
+					}
 				}
 			}
 			random_parent = {
 				limit = {
 					is_alive = yes
-					hp_harem_sex_trigger = { LIEGE = scope:harem_liege }
+					OR = {
+						hp_harem_sex_trigger = { LIEGE = scope:harem_liege }
+						var:hp_old_harem_of ?= scope:harem_liege
+					}
 				}
 				save_temporary_scope_as = hp_harem_row_other_parent
 			}
