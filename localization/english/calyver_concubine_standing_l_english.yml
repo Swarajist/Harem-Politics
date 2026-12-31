@@ -9,7 +9,7 @@
  doctrine_parameter_concubine_children_favored: "The eldest child of a [concubine|E] becomes [designated_heir|E], ahead of the children of a [spouse|E]"
  doctrine_parameter_concubine_children_equal: "Children of [concubines|E] inherit like the children of a [spouse|E]"
  doctrine_parameter_concubine_children_legitimization: "Children of [concubines|E] cannot inherit unless [legitimized|E], or their parents marry"
- doctrine_parameter_concubine_children_junior: "Children of [concubines|E] are passed over while a child of a [spouse|E] lives who can inherit in their place"
+ doctrine_parameter_concubine_children_junior: "Children of [concubines|E] cannot inherit unless their parents marry or no other [children|E] can inherit"
 
  ### Divorce: fourth option ###
  doctrine_divorce_side_chambers_name: "Always Allowed (Revocable)"
@@ -19,7 +19,7 @@
 
  ### Concubine Elevation ###
  doctrine_concubine_mothers_not_elevated_name: "No Elevation"
- doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s station."
+ doctrine_concubine_mothers_not_elevated_desc: "Bearing a child does not change a [concubine|E]'s status."
  doctrine_parameter_hp_elevated_no_penalty: "Another ruler's [hp_elevated_concubine|E] can be married or taken as one's own [concubine|E]"
  doctrine_parameter_concubine_mothers_not_elevated: ""
 

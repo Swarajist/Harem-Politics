@@ -1,0 +1,7 @@
+﻿l_english:
+ # Harem Politics: vanilla's descriptions of the two traits, word for word, and what the Affinity and Concubine Elevation doctrines let them do
+ # (calyver_affinity_not_waived_trigger, calyver_kin_partner_allowed_trigger). Here, so that the traits themselves needn't be overridden
+ trait_lustful_desc: "Carnal desires burn hot in this character's core.\n\nCan ignore [affinity|E] and [Concept('hp_elevated_concubine','Elevation')|E] laws in exchange for a high amount of [Concept('piety_level','Devotion')|E]"
+ trait_lustful_character_desc: "Carnal desires burn hot in [ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip] core.\n\nCan ignore [affinity|E] and [Concept('hp_elevated_concubine','Elevation')|E] laws in exchange for a high amount of [Concept('piety_level','Devotion')|E]"
+ trait_cynical_desc: "This character trusts the self-interest of others above all else.\n\nCan ignore [affinity|E] and [Concept('hp_elevated_concubine','Elevation')|E] laws in exchange for a high amount of [Concept('piety_level','Devotion')|E]"
+ trait_cynical_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] trusts the self-interest of others above all else.\n\nCan ignore [affinity|E] and [Concept('hp_elevated_concubine','Elevation')|E] laws in exchange for a high amount of [Concept('piety_level','Devotion')|E]"

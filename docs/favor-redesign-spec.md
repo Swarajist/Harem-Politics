@@ -894,7 +894,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Concubine Elevation** is the doctrine group's name now (was Concubine Mothers), with No, Favored and Any Elevation; the names no longer change with the gender that rules.
   Setting an Elevated Concubine aside costs 100 piety (was 400). When one becomes Elevated comes first in the list: the game lists a doctrine's points in the order it first
   meets their parameters anywhere, and the interaction to set one aside, read before the doctrines, named the piety one.
-- **The Cynical and Lustful** may still ignore the lineal and vertical Affinity bans and the Elevation ban for 500 devotion, but the doctrines don't say so.
+- **The Cynical and Lustful** may still ignore the lineal and vertical Affinity bans and the Elevation ban for 500 devotion, but the doctrines don't say so: the two traits'
+  descriptions do (`localization/replace/english/hp_trait_descriptions_l_english.yml`), so vanilla's traits aren't overridden.
 - **Affinity concepts:** kin by one naming, step- and -in-law, without brackets; the less plain ones are concepts of their own (`hp_step_aunts` etc.), not in the encyclopedia.
   Whoever has a concubine is a "ruler" in these texts, as "keeper" is the Harem Keeper.
 - **Authority bar:** the 75 marks are the grey of weak text, the undecided's plum lighter.
