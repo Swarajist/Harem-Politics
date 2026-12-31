@@ -231,7 +231,11 @@ hp_splendor.0001 = {
 		}
 		hidden_effect = {
 			calyver_create_candidate_effect = yes
-			hp_beauty_qualities_effect = yes
+			# Not there yet while the game only foretells the event
+			if = {
+				limit = { exists = scope:bride }
+				hp_beauty_qualities_effect = yes
+			}
 		}
 	}
 

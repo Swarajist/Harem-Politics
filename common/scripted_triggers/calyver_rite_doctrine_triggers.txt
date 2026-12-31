@@ -300,19 +300,20 @@ hp_allowed_more_spouses_trigger = {
 }
 hp_held_to_four_spouses_trigger = {
 	faith = { has_doctrine = special_doctrine_is_islamic_faith }
-	NOT = { culture ?= { has_cultural_parameter = hp_ignores_faith_spouse_limit } }
+	NOT = { culture ?= { has_cultural_tradition = tradition_polygamous } }
 }
-# Root = a culture. The Polygamous, Concubines and Managed Harem traditions: which of the two they give
+# Root = a culture. The Polygamous, Concubines and Managed Harem traditions: which of the two they give. Asked by the tradition and never by its
+# parameters: the game lists a tradition's points in the order it first met their names, and these files are read before the traditions
 hp_culture_gives_polygamy_trigger = {
 	OR = {
-		has_cultural_parameter = hp_tolerated_polygamy_free
-		has_cultural_parameter = hp_tolerated_harem_free
+		has_cultural_tradition = tradition_polygamous
+		has_cultural_tradition = tradition_harem
 	}
 }
 hp_culture_gives_concubinage_trigger = {
 	OR = {
-		has_cultural_parameter = hp_tolerated_concubines_free
-		has_cultural_parameter = hp_tolerated_harem_free
+		has_cultural_tradition = tradition_concubines
+		has_cultural_tradition = tradition_harem
 	}
 }
 # Root = a ruler. Several spouses, or concubines, cost them what the Tolerated doctrines say: where their rite tolerates it, unless their culture's
@@ -342,11 +343,11 @@ hp_harem_fascination_trigger = {
 	culture.culture_head = this
 	OR = {
 		AND = {
-			culture = { has_cultural_parameter = hp_lawful_polygamy_fascination }
+			culture = { has_cultural_tradition = tradition_polygamous }
 			rite ?= { rite_has_parameter = hp_polygamy_lawful }
 		}
 		AND = {
-			culture = { has_cultural_parameter = hp_unrestricted_concubines_fascination }
+			culture = { has_cultural_tradition = tradition_concubines }
 			rite ?= { rite_has_parameter = doctrine_concubines_unrestricted }
 		}
 	}

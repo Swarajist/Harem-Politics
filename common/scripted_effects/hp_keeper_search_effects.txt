@@ -27,7 +27,7 @@ hp_keeper_search_create_eunuch_effect = {
 		save_scope_as = $SCOPE$
 		after_creation = { add_character_flag = created }
 	}
-	scope:$SCOPE$ = { hp_keeper_search_monk_effect = yes }
+	scope:$SCOPE$ ?= { hp_keeper_search_monk_effect = yes }
 }
 # An excellent one, for a ruler known for what the office asks. Not one of those who dislike work or people, who would need far higher skills to make
 # up for it
@@ -54,7 +54,7 @@ hp_keeper_search_create_excellent_eunuch_effect = {
 		save_scope_as = $SCOPE$
 		after_creation = { add_character_flag = created }
 	}
-	scope:$SCOPE$ = {
+	scope:$SCOPE$ ?= {
 		hidden_effect = {
 			hp_keeper_search_other_trait_effect = { TRAIT = lazy }
 			hp_keeper_search_other_trait_effect = { TRAIT = shy }
@@ -81,7 +81,7 @@ hp_keeper_search_create_steward_effect = {
 		save_scope_as = $SCOPE$
 		after_creation = { add_character_flag = created }
 	}
-	scope:$SCOPE$ = { hp_keeper_search_monk_effect = yes }
+	scope:$SCOPE$ ?= { hp_keeper_search_monk_effect = yes }
 }
 # Scope: someone the search made. $TRAIT$ gives way to another trait of personality
 hp_keeper_search_other_trait_effect = {
@@ -143,45 +143,48 @@ hp_keeper_search_monk_effect = {
 		}
 	}
 }
-# Scope: someone the search made. Their traits come on top of the skills they were given: at most $STEWARDSHIP$ and $INTRIGUE$ of either are left,
-# and then they are brought within the levels of aptitude meant for them, $LEAST$ to $MOST$ (0 terrible to 4 excellent). Anyone but a eunuch keeps as
-# much stewardship as the office asks for (hp_harem_keeper_least_stewardship)
+# Scope: someone the search made. Their traits come on top of the skills they were given, so stewardship is brought within $STEWARDSHIP_LEAST$ to
+# $STEWARDSHIP_MOST$, and intrigue to $INTRIGUE_MOST$ at most. Then their aptitude is brought within $FLOOR$ to $CEILING$ points (the levels begin at 20, 35, 50 and
+# 60): up with both skills, three points for one of each; down with intrigue only. All of it at one go, and not in steps, so that nothing can run away
 hp_keeper_search_fit_effect = {
 	hidden_effect = {
-		while = {
-			count = 20
-			if = {
-				limit = { stewardship > $STEWARDSHIP$ }
-				add_stewardship_skill = -1
-			}
-			if = {
-				limit = { intrigue > $INTRIGUE$ }
-				add_intrigue_skill = -1
-			}
-			if = {
-				limit = {
-					is_eunuch_trigger = no
-					stewardship <= hp_harem_keeper_least_stewardship
-				}
-				add_stewardship_skill = 1
-			}
+		add_stewardship_skill = {
+			value = stewardship
+			min = $STEWARDSHIP_LEAST$
+			max = $STEWARDSHIP_MOST$
+			subtract = stewardship
 		}
-		while = {
-			count = 20
-			if = {
-				limit = { aptitude:hp_harem_keeper_court_position < $LEAST$ }
-				add_stewardship_skill = 1
-				add_intrigue_skill = 1
-			}
+		add_intrigue_skill = {
+			value = intrigue
+			min = 0
+			max = $INTRIGUE_MOST$
+			subtract = intrigue
 		}
-		while = {
-			count = 20
-			if = {
-				limit = {
-					aptitude:hp_harem_keeper_court_position > $MOST$
-					intrigue > 0
+		if = {
+			limit = { hp_harem_keeper_aptitude_points < $FLOOR$ }
+			save_temporary_scope_value_as = {
+				name = hp_keeper_short
+				value = {
+					value = $FLOOR$
+					subtract = hp_harem_keeper_aptitude_points
+					divide = 3
+					ceiling = yes
 				}
-				add_intrigue_skill = -1
+			}
+			add_stewardship_skill = scope:hp_keeper_short
+			add_intrigue_skill = scope:hp_keeper_short
+		}
+		else_if = {
+			limit = { hp_harem_keeper_aptitude_points > $CEILING$ }
+			add_intrigue_skill = {
+				value = $CEILING$
+				subtract = hp_harem_keeper_aptitude_points
+				floor = yes
+				min = {
+					value = intrigue
+					multiply = -1
+				}
+				max = 0
 			}
 		}
 	}

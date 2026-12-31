@@ -91,7 +91,7 @@
 
  doctrine_affinity_vertical_name: "Vertical Affinity Taboo"
  doctrine_affinity_vertical_descriptive_name: "$doctrine_affinity_vertical_name$"
- doctrine_affinity_vertical_desc: "Parents, grandparents, aunts, and uncles by marriage remain sacred as one's own elders, yet siblings-in-law and step-siblings may be wed to preserve household ties and care for widows."
+ doctrine_affinity_vertical_desc: "Parents, grandparents, aunts, and uncles by marriage remain sacred as one's own elders, yet siblings-in-law and step siblings may be wed to preserve household ties and care for widows."
  doctrine_parameter_affinity_vertical_marriage: "Marriage with [horizontal_affinity|E] is allowed"
 
  doctrine_affinity_direct_name: "Lineal Affinity Taboo"

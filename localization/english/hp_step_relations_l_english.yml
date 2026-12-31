@@ -1,45 +1,45 @@
 ﻿l_english:
  ### Kinship by marriage and concubinage (common/scripted_relations/hp_step_relations.txt) ###
  # The name of a relation has no character context, so there is one for each sex. The reasons are gendered.
- hp_step_mother: "Stepmother"
- hp_step_father: "Stepfather"
- hp_step_daughter: "Stepdaughter"
- hp_step_son: "Stepson"
+ hp_step_mother: "Step Mother"
+ hp_step_father: "Step Father"
+ hp_step_daughter: "Step Daughter"
+ hp_step_son: "Step Son"
  hp_father_concubine: "Father's Concubine"
  hp_mother_concubine: "Mother's Concubine"
  hp_keeper_child: "Ruler's Child"
  hp_son_concubine: "Son's Concubine"
  hp_daughter_concubine: "Daughter's Concubine"
  hp_keeper_parent: "Ruler's Parent"
- hp_step_sister: "Stepsister"
- hp_step_brother: "Stepbrother"
+ hp_step_sister: "Step Sister"
+ hp_step_brother: "Step Brother"
  hp_sister_in_law: "Sister-in-law"
  hp_brother_in_law: "Brother-in-law"
  hp_brother_concubine: "Brother's Concubine"
  hp_sister_concubine: "Sister's Concubine"
- hp_step_parent: "Step-parent" # Retired, for older saves
- hp_step_child: "Step-child" # Retired
+ hp_step_parent: "Step Parent" # Retired, for older saves
+ hp_step_child: "Step Child" # Retired
  hp_parent_concubine: "Parent's Concubine" # Retired
  hp_concubine_in_law: "Child's Concubine" # Retired
 
- hp_step_mother_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] stepmother, a wife or former wife of a parent"
- hp_step_father_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] stepfather, a husband or former husband of a parent"
- hp_step_daughter_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] stepdaughter, the daughter of a spouse or former spouse"
- hp_step_son_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] stepson, the son of a spouse or former spouse"
+ hp_step_mother_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Mother, a wife or former wife of a parent"
+ hp_step_father_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Father, a husband or former husband of a parent"
+ hp_step_daughter_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Daughter, the daughter of a spouse or former spouse"
+ hp_step_son_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Son, the son of a spouse or former spouse"
  hp_father_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] father"
  hp_mother_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] mother"
  hp_keeper_child_desc: "This is a child of the ruler [CHARACTER.GetShortUINameNoTooltip] is or was a concubine of"
  hp_son_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] son"
  hp_daughter_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] daughter"
  hp_keeper_parent_desc: "This is a parent of the ruler [CHARACTER.GetShortUINameNoTooltip] is or was a concubine of"
- hp_step_sister_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] stepsister, the daughter of a parent's consort"
- hp_step_brother_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] stepbrother, the son of a parent's consort"
+ hp_step_sister_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Sister, the daughter of a parent's consort"
+ hp_step_brother_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Brother, the son of a parent's consort"
  hp_sister_in_law_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] sister-in-law, through a consort or former consort"
  hp_brother_in_law_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] brother-in-law, through a consort or former consort"
  hp_brother_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] brother"
  hp_sister_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] sister"
- hp_step_parent_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] step-parent, a spouse or former spouse of a parent"
- hp_step_child_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] step-child, the child of a spouse or former spouse"
+ hp_step_parent_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Parent, a spouse or former spouse of a parent"
+ hp_step_child_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Child, the child of a spouse or former spouse"
  hp_parent_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] parent"
  hp_concubine_in_law_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] child"
 

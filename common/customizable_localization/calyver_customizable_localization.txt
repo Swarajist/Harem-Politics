@@ -2077,7 +2077,7 @@ hp_spouse_limit = {
 	text = {
 		trigger = {
 			religion = religion:islam_religion
-			NOT = { culture ?= { has_cultural_parameter = hp_ignores_faith_spouse_limit } }
+			NOT = { culture ?= { has_cultural_tradition = tradition_polygamous } }
 		}
 		localization_key = HP_HAREM_SPOUSE_LIMIT
 	}

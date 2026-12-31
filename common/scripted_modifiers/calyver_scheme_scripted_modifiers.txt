@@ -41,6 +41,8 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	### Shunned.
 	modifier = {
 		trigger = {
+			exists = scope:owner
+			exists = scope:target
 			NOR = {
 				has_trait = cynical
 				scope:owner = { is_spouse_of = scope:target }
@@ -77,6 +79,8 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	### Criminal.
 	modifier = {
 		trigger = {
+			exists = scope:owner
+			exists = scope:target
 			NOR = {
 				has_trait = cynical
 				scope:owner = { is_spouse_of = scope:target }
@@ -114,6 +118,8 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	### Shunned.
 	modifier = {
 		trigger = {
+			exists = scope:owner
+			exists = scope:target
 			NOR = {
 				has_trait = cynical
 				scope:owner = { is_spouse_of = scope:target }
@@ -150,6 +156,8 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	### Criminal.
 	modifier = {
 		trigger = {
+			exists = scope:owner
+			exists = scope:target
 			NOR = {
 				has_trait = cynical
 				scope:owner = { is_spouse_of = scope:target }

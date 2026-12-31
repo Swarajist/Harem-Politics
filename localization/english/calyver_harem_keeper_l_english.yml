@@ -1,7 +1,7 @@
 ﻿l_english:
  ### The Harem Keeper ###
  hp_harem_keeper_court_position: "Harem Keeper"
- hp_harem_keeper_court_position_desc: "The $hp_harem_keeper_court_position$ keeps the purse of the [harem|E]: its allowances, its stores and its servants' wages. As the qahramana of Baghdad and the stewardess of the Ottoman harem did, they decide how well the household lives, and how much of its means reaches the hands of its members.\n\nThe office is open to eunuchs, and to [Select_CString( GetPlayer.IsFemale, 'men', 'women' )] with more than #V [GetPlayer.MakeScope.ScriptValue('hp_harem_keeper_least_stewardship')|0]#! [stewardship|E], but not to the ruler's family or [consorts|E]."
+ hp_harem_keeper_court_position_desc: "The $hp_harem_keeper_court_position$ keeps the purse of the [harem|E], which includes its allowances, its stores and its servants' wages. They decide how well the household lives, and how much of its means reaches the hands of its members."
  hp_harem_keeper_employer_desc: "Runs your household and its spending based on their [Concept( 'hp_harem_authority', 'Authority' )|E]"
  HP_HAREM_KEEPER_VACANT_SEAT_TT: "Without a $hp_harem_keeper_court_position$, your harem upkeep is #high None#!.\n\n#weak Click to appoint one#!"
  HP_HAREM_KEEPER_VACANT_TT: "#T $hp_harem_keeper_court_position$#!\n$hp_harem_keeper_court_position_desc$\n\nThey set your harem upkeep with their tasks, which appear beside your household's cost. Without one, it is #high None#!.\n\n#weak Click to appoint a $hp_harem_keeper_court_position$#!"

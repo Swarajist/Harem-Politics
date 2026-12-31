@@ -582,8 +582,8 @@ hp_harem_head_aptitude_value = {
 	min = 0
 }
 
-# Anyone but a eunuch needs more stewardship than this to be Harem Keeper (hp_harem_keeper_candidate_trigger)
-hp_harem_keeper_least_stewardship = 12
+# Anyone but a eunuch needs at least this much stewardship to be Harem Keeper (hp_harem_keeper_candidate_trigger). No one the search brings has less
+hp_harem_keeper_least_stewardship = 10
 # What a eunuch costs a ruler whose culture knows none (hp_keeper_search.0001)
 hp_keeper_search_trial_cost = {
 	value = medium_gold_value
@@ -600,6 +600,10 @@ hp_keeper_search_female_chance = {
 # The Harem Keeper: first of all stewardship, two for each point up to 25; intrigue, one for each up to 20; a eunuch 20 (and not the
 # eunuch tradition's 30 as well); and their traits. The levels start at 20, 35, 50 and 60 (hp_harem_keeper_court_position): with skill alone,
 # someone who is no eunuch is good from 20 stewardship and 10 intrigue, and excellent from 24 and 12
+hp_harem_keeper_aptitude_points = {
+	value = 1
+	add = hp_harem_keeper_aptitude_value
+}
 hp_harem_keeper_aptitude_value = {
 	value = 0
 	add = {

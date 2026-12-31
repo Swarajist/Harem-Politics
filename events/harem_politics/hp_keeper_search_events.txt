@@ -9,6 +9,11 @@ hp_keeper_search.0001 = {
 	title = hp_keeper_search.0001.t
 	desc = {
 		desc = hp_keeper_search.0001.desc
+		# In the order of the options: the eunuch as an experiment first, where there is one
+		triggered_desc = {
+			trigger = { exists = scope:hp_keeper_trial }
+			desc = hp_keeper_search.0001.desc_trial
+		}
 		first_valid = {
 			triggered_desc = {
 				trigger = {
@@ -21,26 +26,26 @@ hp_keeper_search.0001 = {
 				trigger = { exists = scope:hp_keeper_eunuch }
 				desc = hp_keeper_search.0001.desc_eunuch
 			}
+			triggered_desc = {
+				trigger = { exists = scope:hp_keeper_trial }
+				desc = hp_keeper_search.0001.desc_able_second
+			}
 			desc = hp_keeper_search.0001.desc_able
 		}
 		desc = hp_keeper_search.0001.desc_modest
-		triggered_desc = {
-			trigger = { exists = scope:hp_keeper_trial }
-			desc = hp_keeper_search.0001.desc_trial
-		}
 	}
 	theme = family
 	widget = { gui = "event_window_widget_hp_event_banner" container = "foreground_shader_vfx_container" }
 	override_background = { reference = sitting_room }
 	left_portrait = {
-		character = scope:hp_keeper_first
+		character = scope:hp_keeper_left
 		animation = personality_honorable
 	}
 	right_portrait = {
-		character = scope:hp_keeper_modest
+		character = scope:hp_keeper_right
 		animation = happiness
 	}
-	lower_right_portrait = scope:hp_keeper_trial
+	lower_right_portrait = scope:hp_keeper_low
 
 	trigger = {
 		hp_harem_keeper_seat_trigger = yes
@@ -69,7 +74,7 @@ hp_keeper_search.0001 = {
 				if = {
 					limit = { NOT = { exists = scope:hp_keeper_eunuch } }
 					hp_keeper_search_create_excellent_eunuch_effect = { SCOPE = hp_keeper_eunuch }
-					scope:hp_keeper_eunuch = { hp_keeper_search_fit_effect = { STEWARDSHIP = 16 INTRIGUE = 12 LEAST = 4 MOST = 4 } }
+					scope:hp_keeper_eunuch ?= { hp_keeper_search_fit_effect = { STEWARDSHIP_LEAST = 13 STEWARDSHIP_MOST = 16 INTRIGUE_MOST = 12 FLOOR = 60 CEILING = 999 } }
 				}
 			}
 			else = {
@@ -86,10 +91,10 @@ hp_keeper_search.0001 = {
 				if = {
 					limit = { NOT = { exists = scope:hp_keeper_eunuch } }
 					hp_keeper_search_create_eunuch_effect = { SCOPE = hp_keeper_eunuch }
-					scope:hp_keeper_eunuch = { hp_keeper_search_fit_effect = { STEWARDSHIP = 13 INTRIGUE = 12 LEAST = 2 MOST = 3 } }
+					scope:hp_keeper_eunuch ?= { hp_keeper_search_fit_effect = { STEWARDSHIP_LEAST = 10 STEWARDSHIP_MOST = 13 INTRIGUE_MOST = 12 FLOOR = 35 CEILING = 59 } }
 				}
 			}
-			scope:hp_keeper_eunuch = { save_scope_as = hp_keeper_first }
+			scope:hp_keeper_eunuch ?= { save_scope_as = hp_keeper_first }
 		}
 		# Or an able steward
 		else = {
@@ -106,13 +111,13 @@ hp_keeper_search.0001 = {
 			if = {
 				limit = { NOT = { exists = scope:hp_keeper_first } }
 				hp_keeper_search_create_steward_effect = { SCOPE = hp_keeper_first EDUCATION = 3 LEAST = 10 MOST = 13 }
-				scope:hp_keeper_first = { hp_keeper_search_fit_effect = { STEWARDSHIP = 19 INTRIGUE = 9 LEAST = 2 MOST = 3 } }
+				scope:hp_keeper_first ?= { hp_keeper_search_fit_effect = { STEWARDSHIP_LEAST = 15 STEWARDSHIP_MOST = 19 INTRIGUE_MOST = 9 FLOOR = 35 CEILING = 59 } }
 			}
 			# And a eunuch, as an experiment
 			if = {
 				limit = { hp_keeper_search_trial_trigger = yes }
 				hp_keeper_search_create_eunuch_effect = { SCOPE = hp_keeper_trial }
-				scope:hp_keeper_trial = { hp_keeper_search_fit_effect = { STEWARDSHIP = 13 INTRIGUE = 12 LEAST = 2 MOST = 3 } }
+				scope:hp_keeper_trial ?= { hp_keeper_search_fit_effect = { STEWARDSHIP_LEAST = 10 STEWARDSHIP_MOST = 13 INTRIGUE_MOST = 12 FLOOR = 35 CEILING = 59 } }
 			}
 		}
 
@@ -129,8 +134,20 @@ hp_keeper_search.0001 = {
 		}
 		if = {
 			limit = { NOT = { exists = scope:hp_keeper_modest } }
-			hp_keeper_search_create_steward_effect = { SCOPE = hp_keeper_modest EDUCATION = 2 LEAST = 9 MOST = 10 }
-			scope:hp_keeper_modest = { hp_keeper_search_fit_effect = { STEWARDSHIP = 14 INTRIGUE = 5 LEAST = 1 MOST = 1 } }
+			hp_keeper_search_create_steward_effect = { SCOPE = hp_keeper_modest EDUCATION = 2 LEAST = 7 MOST = 9 }
+			scope:hp_keeper_modest ?= { hp_keeper_search_fit_effect = { STEWARDSHIP_LEAST = 11 STEWARDSHIP_MOST = 13 INTRIGUE_MOST = 5 FLOOR = 20 CEILING = 34 } }
+		}
+
+		# Where they stand: the left one is who the first option takes
+		if = {
+			limit = { exists = scope:hp_keeper_trial }
+			scope:hp_keeper_trial = { save_scope_as = hp_keeper_left }
+			scope:hp_keeper_first ?= { save_scope_as = hp_keeper_right }
+			scope:hp_keeper_modest ?= { save_scope_as = hp_keeper_low }
+		}
+		else = {
+			scope:hp_keeper_first ?= { save_scope_as = hp_keeper_left }
+			scope:hp_keeper_modest ?= { save_scope_as = hp_keeper_right }
 		}
 	}
 

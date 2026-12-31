@@ -162,6 +162,7 @@ tradition_polygamous = {
 
 	parameters = {
 		allows_polygamy = yes
+		# Only the texts of what it does, in the order they are to be read: no other file may name them (hp_culture_gives_polygamy_trigger)
 		hp_unrestricted_spouses = yes
 		hp_ignores_faith_spouse_limit = yes
 		hp_tolerated_polygamy_free = yes

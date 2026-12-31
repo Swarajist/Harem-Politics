@@ -3,3 +3,5 @@
  take_concubine_mourning_target: "Is not observing a mourning that forbids becoming a concubine"
  court_position_dull_trait: "[GetTrait('dull').GetName( ROOT.Char )]"
  ceremony_house_power: "$ceremony_house_aspiration$ [house_aspiration|E]"
+ # Vanilla's own: a court position type's requirements, told of no one in particular
+ is_available_quick_none: "They are available"

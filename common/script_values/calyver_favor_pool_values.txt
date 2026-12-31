@@ -167,7 +167,7 @@ hp_harem_upkeep_culture_percent = {
 	value = 0
 	if = {
 		limit = {
-			culture ?= { has_cultural_parameter = hp_harem_upkeep_reduced }
+			culture ?= { has_cultural_tradition = tradition_harem }
 		}
 		value = 25
 	}

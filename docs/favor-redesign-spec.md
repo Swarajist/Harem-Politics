@@ -909,7 +909,7 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Reasons on event options:** vanilla's icon at the left of the option, by `reason = <flag>` (the flags are in gui/shared/event_windows.gui: `culture`, `has_cultrad`,
   `faith`, `prestige_level`, ...), `skill =` or `trait =`, not a line in its tooltip.
 - **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
-  The post is open to eunuchs and to anyone of the harem's sex with more than 12 stewardship, never to the ruler's family or consorts
+  The post is open to eunuchs and to anyone of the harem's sex with at least 10 stewardship (was more than 12), never to the ruler's family or consorts
   (`hp_harem_keeper_candidate_trigger`); a relative who has it already keeps it, a Keeper who becomes a consort loses it. A eunuch has 20 aptitude for it (was 10), a relative
   none for their place in the family, and the levels begin at 15, 30, 50 and 70 (were 20, 40, 60, 80).
 - **The Search:** with eunuchs at hand (Ghilman, or a tradition that has the Chief Eunuch) the first candidate is a eunuch, Average or Good, Excellent for a ruler with a
@@ -1473,6 +1473,11 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
   player; `var:hp_courted_after` keeps the number they were asked under, should the game judge again when the answer comes). Vanilla's Arrange Marriage isn't
   counted: its `on_send` can only be reached by overriding it.
 - **New to the harem** lasts two years (was one).
+- **The search, second pass (2027-01-01):** no one it brings has less than 10 stewardship, eunuchs included; an excellent eunuch has 13-16, an ordinary one 10-13, an able
+  steward 15-19, a modest one 11-13. The skills are set at one go instead of step by step. The description and the figures follow the order of the options.
+- **Traditions:** the game lists a tradition's points in the order it first met the names of its parameters in any file, so the `hp_` parameters of Polygamous, Concubines
+  and Managed Harem are only texts now, named nowhere but in the traditions; everything else asks `has_cultural_tradition`.
+- **Words:** Step Mother, Step Sister and so on, in two words with capitals. A ruler's half brothers and sisters are called that in the Harem window.
 - **Harem window:** the empty Head's seat, the empty Keeper's seat and both names show the office's own tooltip (`hp_harem_office_tooltip`).
 
 ## 23. Implementation notes

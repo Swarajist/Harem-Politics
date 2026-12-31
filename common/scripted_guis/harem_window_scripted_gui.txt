@@ -464,6 +464,20 @@ hp_harem_has_step_relation = {
 		scope:player = { hp_has_affinity_relation_trigger = { OTHER = root } }
 	}
 }
+# Root = a member of the household, scope:player = the player. A brother or sister who shares only one parent with them, alive or dead: the game's own word
+# for the row is the same for both
+hp_harem_is_half_sibling = {
+	scope = character
+	saved_scopes = { player }
+	is_shown = {
+		exists = scope:player
+		is_sibling_of = scope:player
+		any_parent = {
+			even_if_dead = yes
+			NOT = { is_parent_of = scope:player }
+		}
+	}
+}
 # Root = whoever the character window is about, scope:player = the player. A courtier of theirs and nothing more, but for being kin by marriage or concubinage:
 # the window says that instead of "Courtier" (gui/00_hp_character_relation.gui)
 hp_affinity_over_courtier = {

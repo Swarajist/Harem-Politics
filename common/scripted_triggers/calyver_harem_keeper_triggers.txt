@@ -56,7 +56,7 @@ hp_harem_keeper_able_trigger = {
 			is_eunuch_trigger = yes
 		}
 		AND = {
-			stewardship > hp_harem_keeper_least_stewardship
+			stewardship >= hp_harem_keeper_least_stewardship
 			hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
 		}
 	}
@@ -76,7 +76,7 @@ hp_keeper_search_eunuch_access_trigger = {
 		OR = {
 			has_innovation = innovation_ghilman
 			has_cultural_parameter = can_appoint_chief_eunuch
-			has_cultural_parameter = hp_harem_keeper_eunuchs
+			has_cultural_tradition = tradition_harem
 		}
 	}
 }
@@ -102,6 +102,7 @@ hp_keeper_search_pool_trigger = {
 	is_married = no
 	is_concubine = no
 	NOT = { has_trait = blind }
+	stewardship >= hp_harem_keeper_least_stewardship
 	stewardship < extremely_high_skill_rating
 	intrigue < extremely_high_skill_rating
 	hp_harem_keeper_candidate_trigger = { LIEGE = scope:hp_keeper_search_ruler }

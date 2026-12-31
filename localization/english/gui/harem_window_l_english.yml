@@ -218,5 +218,6 @@
  HP_HAREM_CHILD_HH_OTHER: ""
  HP_HAREM_STEP_RELATION: "Your [GetPlayer.Custom2( 'hp_affinity_to_me', Character.Self )]"
  HP_HAREM_LATE_RELATION: "Your [GetPlayer.Custom2( 'hp_late_kin', Character.MakeScope.Var('hp_old_harem_from').GetCharacter.Self )|U]'s [Character.Custom('hp_late_consort_word')]"
+ HP_HAREM_HALF_RELATION: "Your [SelectLocalization( Character.IsFemale, 'HALF_SISTER', 'HALF_BROTHER' )]"
  HP_HAREM_VANILLA_RELATION: "Your [GetPlayer.Custom2( 'RelationToMeShort', Character.Self )|U]"
  hp_recruit_source_tt: "There are lands of another [religion|E] in your [realm|E], beside it, or within your [diplomatic_range|E]"
