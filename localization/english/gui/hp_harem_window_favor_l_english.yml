@@ -21,7 +21,7 @@
  HP_FAV_COMPETITION_3: "far less"
  HP_FAV_COMPETITION_SPENDING: "[GetPlayer.Custom('hp_tri_spending')] Household spending: [GetPlayer.Custom('hp_harem_spending_level_localization')]"
  HP_FAV_COMPETITION_SWAY: "[Character.Custom('hp_tri_sway')] [Character.Custom('hp_why_sway')]"
- HP_FAV_COMPETITION_RIVALS: "Who else wins the most:"
+ HP_FAV_COMPETITION_RIVALS: "Who wins the most:"
  HP_FAV_COMPETITION_RIVAL: "$EFFECT_LIST_BULLET$[Character.GetShortUINameNoTooltip] [Character.Custom('hp_consort_favor_icon')]"
  HP_FAV_CHILDREN_TITLE: "#T Children#!"
  HP_FAV_CHILDREN_ROLE: "$EFFECT_LIST_BULLET$[Character.Custom('hp_why_children')] [Character.Custom('hp_tri_children')]"
