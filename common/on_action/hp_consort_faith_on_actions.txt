@@ -1,0 +1,123 @@
+﻿## Harem Politics: consorts and faith ##
+# Appended to vanilla on_actions through on_actions lists, so nothing vanilla or other mod files define is overwritten.
+
+# root = the concubinist, scope:concubine = the concubine
+on_concubinage = {
+	on_actions = {
+		hp_captive_on_concubinage
+	}
+}
+# root = the concubinist, scope:concubine = the concubine, scope:reason = flag:death, flag:faith or flag:script
+on_concubinage_end = {
+	on_actions = {
+		hp_concubine_lost_to_faith
+	}
+}
+# root = the major partner, scope:spouse = the minor one
+on_marriage = {
+	on_actions = {
+		hp_captive_on_marriage
+	}
+}
+# root = whoever divorces, scope:spouse = the other, scope:reason = flag:script or flag:faith
+on_divorce = {
+	on_actions = {
+		hp_spouse_lost_to_faith
+	}
+}
+
+# A woman recruited for a Muslim's harem who would come over to their faith (recruit_concubines_events.txt) does so once she has been taken in
+hp_captive_on_concubinage = {
+	trigger = {
+		scope:concubine ?= { has_character_flag = hp_converts_when_taken }
+	}
+	effect = {
+		scope:concubine = {
+			trigger_event = {
+				on_action = hp_captive_converts_on_action
+				days = { 5 20 }
+			}
+		}
+	}
+}
+# A few events wed her instead when there is no room for a concubine
+hp_captive_on_marriage = {
+	trigger = {
+		scope:spouse ?= { has_character_flag = hp_converts_when_taken }
+	}
+	effect = {
+		scope:spouse = {
+			trigger_event = {
+				on_action = hp_captive_converts_on_action
+				days = { 5 20 }
+			}
+		}
+	}
+}
+# Root = the consort
+hp_captive_converts_on_action = {
+	trigger = {
+		has_character_flag = hp_converts_when_taken
+		any_consort = { count >= 1 }
+	}
+	effect = {
+		remove_character_flag = hp_converts_when_taken
+		if = {
+			limit = {
+				exists = concubinist
+			}
+			concubinist = { save_scope_as = hp_taken_by }
+		}
+		else = {
+			random_spouse = { save_scope_as = hp_taken_by }
+		}
+		if = {
+			limit = {
+				scope:hp_taken_by ?= { religion = religion:islam_religion }
+				religion != religion:islam_religion
+			}
+			set_character_faith = scope:hp_taken_by.faith
+		}
+	}
+}
+
+# A player's consort whom their faith or culture no longer lets them keep. The game's own message for it ("Consort Invalid", zz_hp_messages_override.txt)
+# also comes for each concubine of a ruler who has died, and is hidden: this one comes for a change of faith alone
+hp_concubine_lost_to_faith = {
+	trigger = {
+		is_ai = no
+		is_alive = yes
+		NOT = { has_character_flag = about_to_die_but_not_dead_yet_flag }
+		scope:reason ?= flag:faith
+		scope:concubine ?= { is_alive = yes }
+	}
+	effect = {
+		scope:concubine = { save_scope_as = hp_lost_consort }
+		hp_consort_lost_to_faith_message_effect = yes
+	}
+}
+hp_spouse_lost_to_faith = {
+	trigger = {
+		scope:reason ?= flag:faith
+		is_alive = yes
+		scope:spouse ?= { is_alive = yes }
+		NOR = {
+			has_character_flag = about_to_die_but_not_dead_yet_flag
+			scope:spouse = { has_character_flag = about_to_die_but_not_dead_yet_flag }
+		}
+	}
+	effect = {
+		if = {
+			limit = { is_ai = no }
+			scope:spouse = { save_scope_as = hp_lost_consort }
+			hp_consort_lost_to_faith_message_effect = yes
+		}
+		if = {
+			limit = {
+				scope:spouse = { is_ai = no }
+			}
+			save_scope_as = hp_lost_consort
+			scope:spouse = { hp_consort_lost_to_faith_message_effect = yes }
+		}
+	}
+}

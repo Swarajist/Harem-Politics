@@ -159,12 +159,15 @@ hp_old_harem_rivals_leave_effect = {
 	}
 }
 
-# Root = the player's ruler, on what they decided about the late ruler's harem: KEPT percent of the Splendor they inherited
+# Root = the player's ruler, on what they decided about the late ruler's harem: their own Splendor, and KEPT percent of the late ruler's
 hp_old_harem_inherit_splendor_effect = {
 	hidden_effect = {
 		set_variable = {
 			name = hp_harem_splendor
-			value = var:hp_old_spl_$KEPT$
+			value = {
+				value = var:hp_spl_own
+				add = var:hp_old_spl_$KEPT$
+			}
 		}
 		set_variable = hp_splendor_stock
 	}
@@ -247,5 +250,14 @@ hp_old_harem_cost_effect = {
 	change_variable = {
 		name = hp_old_cost_$NAME$
 		multiply = hp_auth_cost_factor
+	}
+}
+
+# Root = a player, scope:hp_lost_consort = the consort their faith or culture no longer lets them keep (hp_consort_faith_on_actions.txt)
+hp_consort_lost_to_faith_message_effect = {
+	send_interface_message = {
+		type = msg_hp_consort_lost_to_faith
+		desc = msg_hp_consort_lost_to_faith_desc
+		left_icon = scope:hp_lost_consort
 	}
 }

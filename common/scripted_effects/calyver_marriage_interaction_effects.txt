@@ -1118,10 +1118,6 @@ concubine_on_accept_effect = {
 				scope:secondary_actor.religion = religion:islam_religion
 			}
 			if = {
-				limit = { has_character_flag = abducted_non_believer }
-				custom_tooltip = hp_muslim_concubine_captive_tt
-			}
-			else_if = {
 				limit = { has_variable = hp_untied_from }
 				custom_tooltip = hp_muslim_concubine_never_freed_tt
 			}
@@ -1129,10 +1125,7 @@ concubine_on_accept_effect = {
 		if = {
 			limit = {
 				religion = religion:islam_religion
-				NOR = {
-					has_character_flag = abducted_non_believer
-					has_variable = hp_untied_from
-				}
+				NOT = { has_variable = hp_untied_from }
 				is_imprisoned = no
 				scope:secondary_actor.religion = religion:islam_religion
 			}
@@ -5831,10 +5824,7 @@ concubine_offer_on_accept_effect = {
 		if = {
 			limit = {
 				religion = religion:islam_religion
-				NOR = {
-					has_character_flag = abducted_non_believer
-					is_concubine = yes
-				}
+				is_concubine = no
 				is_imprisoned = no
 			}
 			scope:actor = {
@@ -6413,10 +6403,7 @@ demand_concubine_interaction_on_accept_effect = {
 		if = {
 			limit = {
 				religion = religion:islam_religion
-				NOR = {
-					has_character_flag = abducted_non_believer
-					is_concubine = yes
-				}
+				is_concubine = no
 				is_imprisoned = no
 			}
 			scope:actor = {
@@ -6811,10 +6798,7 @@ request_concubine_interaction_on_accept_effect = {
 			if = {
 				limit = {
 					religion = religion:islam_religion
-					NOR = {
-						has_character_flag = abducted_non_believer
-						is_concubine = yes
-					}
+					is_concubine = no
 					is_imprisoned = no
 				}
 				scope:actor = {

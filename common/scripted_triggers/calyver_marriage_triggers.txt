@@ -487,7 +487,6 @@ can_be_taken_as_muslim_concubine_trigger = {
 						religion != religion:islam_religion
 					}
 				}
-				has_character_flag = abducted_non_believer
 			}
 			trigger_if = { # Offering a concubine to a fellow Muslim
 				limit = {
@@ -497,7 +496,6 @@ can_be_taken_as_muslim_concubine_trigger = {
 					limit = {
 						is_imprisoned = no
 						is_concubine = no
-						NOT = { has_character_flag = abducted_non_believer }
 					}
 					$RECEIVER$ = {
 						trigger_if = {

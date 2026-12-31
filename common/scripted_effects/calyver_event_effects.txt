@@ -426,7 +426,18 @@ hp_after_special_consort_creation_effect = {
 			years = 5
 		}
 	}
+	# A free Muslim can't be taken as a concubine: one meant for a Muslim converts once taken in (hp_captive_converts_on_action)
 	if = {
+		limit = {
+			scope:liege.religion = religion:islam_religion
+			religion != religion:islam_religion
+		}
+		add_character_flag = {
+			flag = hp_converts_when_taken
+			years = 5
+		}
+	}
+	else_if = {
 		limit = {
 			rite != scope:liege.rite
 		}

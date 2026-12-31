@@ -836,16 +836,21 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   `hp_concubine_untie_effect`, `var:hp_untied_from`. The game can't forget a former keeper, so whatever asks for one checks the variable. An heir may take her, a Muslim too.
   Pregnant, or with a child even if dead, she keeps the tie.
 - **Event `hp_old_harem.0001`**, the day after a player inherits, from a parent, a brother or anyone else (`hp_old_harem_left_behind_trigger`; asked again after
-  a week, should the late ruler's court have taken longer to come over): everyone stays (75% of the late ruler's Splendor, `hp_spl_inherited`), only the
+  a week, should the late ruler's court have taken longer to come over): everyone stays (the heir gains 75% of the late ruler's Splendor, `hp_spl_inherited`), only the
   widows (50%), or no one (25%, and legitimacy lost). With only widows or only concubines, the middle one isn't shown. Whoever isn't kept leaves with their
   children under 16. As it opens, each of them gets `var:hp_old_harem_of` (whose Old Harem), `var:hp_old_harem_from` (whose consort they were) and,
   if they were married to them, `var:hp_old_harem_widow` (`hp_old_harem_stay_effect`); whoever leaves loses them (`hp_old_harem_forget_effect`). So an heir who dies
   before answering leaves the question to the next one. Whose consorts they were is a word by kinship (`hp_late_kin`: father, brother, ... predecessor).
-- **Every heir** starts from 75% of the late ruler's Splendor, event or not (`hp_favor_player_change_effect`). The dead keep no variables, so Splendor, the endowment and
+- **Every heir** adds 75% of the late ruler's Splendor to their own, event or not (`hp_favor_player_change_effect`). Their own (`hp_spl_own`) is their harem's Baseline,
+  measured before the late ruler's household joins it. The dead keep no variables, so Splendor, the endowment and
   the Keeper's spending are handed to `player_heir` on the ruler's `on_death` (`hp_favor_hand_down_effect`). Whoever takes over from a ruler still alive (New Destiny, a
   switch, an abdication) gets none of it.
 - **A child ruler** can have a Harem Keeper too, and an heir whose faith keeps no harems loses the late ruler's.
-- **"Consort Invalid"**, the game's own message, is hidden by a filter type of its own (`common/messages/zz_hp_messages_override.txt`).
+- **"Consort Invalid"**, the game's own message, is hidden by a filter type of its own (`common/messages/zz_hp_messages_override.txt`): the game sends it on a death too,
+  with nothing to tell the two apart. "Consort Lost" (`msg_hp_consort_lost_to_faith`) comes in its place, for a change of faith or culture alone (`hp_consort_faith_on_actions.txt`).
+- **A Muslim takes no free Muslim**, whatever faith she was born to: the exemption for abducted non-believers is gone. A woman recruited for a Muslim's harem keeps her faith
+  until she is taken in, and converts 5-20 days later (flag `hp_converts_when_taken`, `hp_captive_converts_on_action`). The flag `abducted_non_believer` is only the events' mark of a captive now.
+- **A child's Harem window** opens on the Children tab every time; the Hierarchy tab is faded until they are grown.
 - **Event `.0002`**, a day after parting with a consort who has a young child of the ruler's at court (stays and raises them; goes without them; both go).
 - **Event `.0003`**, 20-40 days after `.0001`: the surviving parent wants their rivals gone from the Old Harem; the vengeful, ambitious, sadistic and callous want
   them dead. The compassionate and forgiving don't ask. All three only for a player who has the Harem window, outside the Four Consorts courts (`hp_old_harem_asked_trigger`).

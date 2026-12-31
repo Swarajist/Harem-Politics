@@ -42,7 +42,7 @@ scripted_trigger hp_old_harem_0002_several_trigger = {
 
 # Root = a player's ruler, a day after inheriting from scope:hp_late_ruler, whoever they were to them. What becomes of the consorts left at court: the widows
 # and the concubines (hp_old_harem_left_behind_trigger). Whoever isn't kept leaves, with their young children. The fewer are kept, the less of the late
-# ruler's Splendor stays: 75, 50 or 25 percent. With only widows or only concubines, there is nothing between all and none. The ruler's kin by blood
+# ruler's Splendor is added to the heir's own: 75, 50 or 25 percent. With only widows or only concubines, there is nothing between all and none. The ruler's kin by blood
 # are Family and not asked about. Without a choice they stay.
 hp_old_harem.0001 = {
 	type = character_event
@@ -218,12 +218,19 @@ hp_old_harem.0001 = {
 				save_scope_as = hp_old_third
 			}
 		}
-		# The Splendor each option leaves (hp_favor_player_change_effect), and what those kept would cost at the household's spending
+		# The Splendor each option adds (hp_favor_player_change_effect), and what those kept would cost at the household's spending
 		if = {
 			limit = { NOT = { has_variable = hp_spl_inherited } }
 			set_variable = {
 				name = hp_spl_inherited
 				value = calyver_harem_splendor_value
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = hp_spl_own } }
+			set_variable = {
+				name = hp_spl_own
+				value = 0
 			}
 		}
 		set_variable = {
@@ -418,6 +425,7 @@ hp_old_harem.0001 = {
 	after = {
 		hidden_effect = {
 			remove_variable = hp_spl_inherited
+			remove_variable = hp_spl_own
 			remove_variable = hp_old_spl_75
 			remove_variable = hp_old_spl_50
 			remove_variable = hp_old_spl_25

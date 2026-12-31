@@ -414,6 +414,7 @@ bride_show.2000 = {
 								scope:liege = { has_trait = cynical }
 								add = -15
 							}
+							# One recruited for a Muslim's harem keeps her faith until she is taken in (hp_captive_converts_on_action): a free Muslim can't be taken
 							if = {
 								limit = {
 									scope:liege.religion = religion:islam_religion
@@ -423,8 +424,12 @@ bride_show.2000 = {
 									flag = abducted_non_believer
 									years = 5
 								}
+								add_character_flag = {
+									flag = hp_converts_when_taken
+									years = 5
+								}
 							}
-							set_character_faith = scope:liege.faith
+							else = { set_character_faith = scope:liege.faith }
 						}
 					}
 					# They should be lowborn
@@ -3061,6 +3066,7 @@ bride_show.3005 = {
 								}
 								add = 15
 							}
+							# One recruited for a Muslim's harem keeps her faith until she is taken in (hp_captive_converts_on_action): a free Muslim can't be taken
 							if = {
 								limit = {
 									scope:harem_liege.religion = religion:islam_religion
@@ -3070,8 +3076,12 @@ bride_show.3005 = {
 									flag = abducted_non_believer
 									years = 5
 								}
+								add_character_flag = {
+									flag = hp_converts_when_taken
+									years = 5
+								}
 							}
-							set_character_faith = scope:harem_liege.faith
+							else = { set_character_faith = scope:harem_liege.faith }
 						}
 					}
 				}

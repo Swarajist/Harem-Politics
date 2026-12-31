@@ -2366,11 +2366,18 @@ hp_favor_clear_player_state_effect = {
 	}
 }
 
-# Root = a player's ruler, about to die. Their heir gets the harem's Splendor (hp_spl_inherited, taken up in hp_favor_player_change_effect), its endowment, and
-# the household's spending, which a Keeper who comes over goes on with
+# Root = a player's ruler, about to die. Their heir gets a part of the harem's Splendor (hp_spl_inherited, taken up in hp_favor_player_change_effect) on top of
+# what their own harem has (hp_spl_own, measured before the late ruler's household joins it), the endowment, and the household's spending, which a Keeper who
+# comes over goes on with
 hp_favor_hand_down_effect = {
 	save_temporary_scope_as = hp_handing_down
 	player_heir = {
+		hp_spl_legacy_list_effect = yes
+		set_variable = {
+			name = hp_spl_own
+			value = calyver_harem_splendor_baseline
+			days = 60
+		}
 		set_variable = {
 			name = hp_spl_inherited
 			value = scope:hp_handing_down.var:hp_harem_splendor
@@ -2406,18 +2413,20 @@ hp_favor_hand_down_effect = {
 
 # Root = the new player character; scope:previous_player_character the old one (on_player_character_change).
 hp_favor_player_change_effect = {
-	# Splendor: an heir takes up three quarters of what the harem they inherit held, or less should they send away the late ruler's harem
-	# (hp_old_harem.0001), and it does not fall for six months. Whoever takes the place of a ruler still alive starts from their own Baseline
+	# Splendor: an heir adds to their own three quarters of what the harem they inherit held, or less should they send away the late ruler's
+	# harem (hp_old_harem.0001), and it does not fall for six months. Whoever takes the place of a ruler still alive starts from their own Baseline
 	if = {
 		limit = {
 			NOT = { has_variable = hp_splendor_stock }
 			has_variable = hp_spl_inherited
+			has_variable = hp_spl_own
 		}
 		set_variable = {
 			name = hp_harem_splendor
 			value = {
 				value = var:hp_spl_inherited
 				multiply = 0.75
+				add = var:hp_spl_own
 				round = yes
 			}
 		}

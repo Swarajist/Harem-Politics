@@ -80,3 +80,5 @@
  
  message_filter_hp_consort_invalidated: "@marriage_icon! Consort Invalid"
  message_filter_hp_consort_invalidated_desc: "One of your [consorts|E] is no longer your [consort|E], by the rules of your [faith|E] or [culture|E]"
+ msg_hp_consort_lost_to_faith: "Consort Lost"
+ msg_hp_consort_lost_to_faith_desc: "Your [faith|E] or [culture|E] no longer allows [hp_lost_consort.GetShortUIName] to be your [consort|E]"

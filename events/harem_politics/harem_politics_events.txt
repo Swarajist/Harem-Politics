@@ -34005,7 +34005,6 @@ harem_politics.0038 = {
 						}
 						change_current_weight = -60
 					}
-					# They wouldn't present unconverted concubines
 					if = {
 						limit = {
 							NOT = {
@@ -34017,7 +34016,23 @@ harem_politics.0038 = {
 							years = 10
 						}
 					}
+					# They wouldn't present unconverted concubines. A Muslim is shown ones who convert once taken in (hp_captive_converts_on_action):
+					# a free Muslim can't be taken
 					if = {
+						limit = {
+							root.religion = religion:islam_religion
+						}
+						if = {
+							limit = {
+								religion != religion:islam_religion
+							}
+							add_character_flag = {
+								flag = hp_converts_when_taken
+								years = 5
+							}
+						}
+					}
+					else_if = {
 						limit = {
 							faith != root.faith
 						}

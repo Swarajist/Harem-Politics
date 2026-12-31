@@ -1,8 +1,15 @@
 ﻿## Harem Politics: overrides vanilla's message in 01_marriage_messages.txt ##
-# "Consort Invalid". The game sends one for each consort as a union ends, so an heir got one for every concubine of the late ruler. It has a filter of
-# its own, hidden unless the player asks for it in the message settings
+# "Consort Invalid". The game sends one for each consort as a union ends, so an heir got one for every concubine of the late ruler, and gives no way to
+# tell why. It has a filter of its own, hidden unless the player asks for it in the message settings. The mod's own below comes in its place, for a
+# change of faith or culture alone (hp_consort_faith_on_actions.txt)
 msg_consort_invalidated = {
 	icon = "marriage"
 	style = bad
 	message_filter_type = hp_consort_invalidated
+}
+
+msg_hp_consort_lost_to_faith = {
+	icon = "marriage"
+	style = bad
+	message_filter_type = marriage_ended
 }
