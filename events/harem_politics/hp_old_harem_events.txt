@@ -108,10 +108,11 @@ hp_old_harem.0001 = {
 		trigger = { exists = scope:hp_old_second }
 		animation = sadness
 	}
+	# The ruler, or another consort while they are too small to stand beside grown people
 	right_portrait = {
 		character = scope:hp_old_third
 		trigger = { exists = scope:hp_old_third }
-		animation = worry
+		animation = thinking
 	}
 
 	trigger = {
@@ -197,7 +198,7 @@ hp_old_harem.0001 = {
 				}
 			}
 		}
-		# The eldest widow speaks for them, or else the eldest concubine. A second and a child of theirs, or a third, stand by
+		# The eldest widow speaks for them, or else the eldest concubine. A second stands by, and a third
 		ordered_in_list = {
 			list = hp_old_consorts
 			order_by = {
@@ -232,11 +233,15 @@ hp_old_harem.0001 = {
 			random_in_list = {
 				list = hp_old_siblings
 				save_scope_as = hp_old_sibling
-				save_scope_as = hp_old_third
 			}
+		}
+		if = {
+			limit = { age >= 12 }
+			save_scope_as = hp_old_third
 		}
 		else_if = {
 			limit = {
+				exists = scope:hp_old_second
 				any_in_list = {
 					list = hp_old_consorts
 					this != scope:hp_old_speaker
@@ -614,9 +619,10 @@ hp_old_harem.0002 = {
 		animation = sadness
 	}
 	right_portrait = {
-		character = scope:hp_ex_child
-		animation = worry
+		character = root
+		animation = disapproval
 	}
+	lower_right_portrait = scope:hp_ex_child
 
 	trigger = {
 		hp_old_harem_asked_trigger = yes
