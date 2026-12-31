@@ -89,3 +89,13 @@ texticon = { # The Warden, as vanilla's court_astrologer_icon
 		fontsize = 16
 	}
 }
+texticon = { # How much a reason weighs: one to three triangles down (3 to 1), level (4), up (5 to 7), as vanilla's aptitude
+	icon = hp_impact
+	iconsize = {
+		texture = "gfx/interface/icons/hp_impact_icons.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		framesize = { 52 52 }
+		fontsize = 16
+	}
+}

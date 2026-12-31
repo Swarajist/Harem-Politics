@@ -215,7 +215,18 @@ hp_gardener_perfume_give_effect = {
 			}
 			# It brings a consort favor (hp_gardener_perfume_favor_value)
 			hidden_effect = {
-				scope:hp_gardener_perfumed = { hp_favor_refresh_effect = yes }
+				scope:hp_gardener_perfumed = {
+					# Until when, for the favor tooltip
+					set_variable = {
+						name = hp_fav_perfume_until
+						value = {
+							value = current_date
+							add = 730
+						}
+						years = 2
+					}
+					hp_favor_refresh_effect = yes
+				}
 			}
 		}
 	}

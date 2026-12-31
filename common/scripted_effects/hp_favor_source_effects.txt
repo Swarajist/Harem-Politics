@@ -49,6 +49,15 @@ hp_favor_consort_setup_effect = {
 				flag = hp_fav_new_arrival
 				years = 1
 			}
+			# Until when, for the tooltip
+			set_variable = {
+				name = hp_fav_new_until
+				value = {
+					value = current_date
+					add = 365
+				}
+				years = 1
+			}
 		}
 		set_variable = {
 			name = hp_fav_earned
@@ -572,6 +581,22 @@ hp_favor_player_update_effect = {
 		}
 	}
 
+	# Who won the most, for the tooltip on competition
+	clear_variable_list = hp_fav_top
+	ordered_in_list = {
+		variable = hp_fav_claimants
+		limit = { is_consort_of = scope:harem_liege }
+		order_by = var:hp_fav_received
+		max = 4
+		check_range_bounds = no
+		scope:harem_liege = {
+			add_to_variable_list = {
+				name = hp_fav_top
+				target = prev
+			}
+		}
+	}
+
 	# What the pot couldn't place: it goes to show (hp_spl_surplus_term)
 	set_variable = {
 		name = hp_fav_surplus
@@ -824,6 +849,7 @@ hp_favor_state_claim_effect = {
 		name = hp_fav_kids
 		value = 0
 	}
+	clear_variable_list = hp_fav_kids_list # by name, for the tooltip
 	every_child = {
 		limit = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
 		set_variable = {
@@ -832,6 +858,10 @@ hp_favor_state_claim_effect = {
 		}
 		hp_care_start_effect = yes # a child new to the harem
 		scope:hp_fav_claimant = {
+			add_to_variable_list = {
+				name = hp_fav_kids_list
+				target = prev
+			}
 			change_variable = {
 				name = hp_fav_kids
 				add = 1
@@ -873,6 +903,10 @@ hp_favor_state_claim_effect = {
 	set_variable = {
 		name = hp_fav_pts_motherhood
 		value = hp_claim_pts_motherhood
+	}
+	set_variable = {
+		name = hp_fav_pts_children # part of it, for the tooltip
+		value = hp_claim_pts_children
 	}
 	set_variable = {
 		name = hp_fav_pts_novelty
@@ -1184,6 +1218,7 @@ hp_kin_state_claim_effect = {
 		name = hp_fav_kids
 		value = 0
 	}
+	clear_variable_list = hp_fav_kids_list # by name, for the tooltip
 	every_child = {
 		limit = {
 			is_alive = yes
@@ -1202,6 +1237,10 @@ hp_kin_state_claim_effect = {
 		}
 		hp_care_start_effect = yes # a child new to her claim
 		scope:hp_fav_claimant = {
+			add_to_variable_list = {
+				name = hp_fav_kids_list
+				target = prev
+			}
 			change_variable = {
 				name = hp_fav_kids
 				add = 1
@@ -1411,6 +1450,7 @@ hp_kin_clear_effect = {
 	}
 	if = {
 		limit = { has_variable = hp_kin_pts_kin }
+		clear_variable_list = hp_fav_kids_list
 		remove_variable = hp_kin_pts_kin
 		remove_variable = hp_kin_pts_head
 		remove_variable = hp_kin_pts_age
@@ -2133,6 +2173,7 @@ hp_favor_ai_set_tier_effect = {
 hp_favor_clear_player_state_effect = {
 	if = {
 		limit = { has_variable = hp_fav_pot }
+		clear_variable_list = hp_fav_top
 		remove_variable = hp_fav_pot
 		remove_variable = hp_fav_base
 		remove_variable = hp_fav_floor_each
@@ -2292,6 +2333,11 @@ hp_favor_clear_source_variables_effect = {
 			remove_variable = hp_fav_pts_youth
 			remove_variable = hp_fav_pts_outshine
 		}
+		if = {
+			limit = { has_variable = hp_fav_pts_children }
+			remove_variable = hp_fav_pts_children
+		}
+		clear_variable_list = hp_fav_kids_list
 		remove_variable = hp_fav_claim
 		remove_variable = hp_fav_claim_kids
 		remove_variable = hp_fav_kids

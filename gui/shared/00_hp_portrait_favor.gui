@@ -77,7 +77,9 @@ types hp_portrait_favor_types
 
 				texture = "gfx/interface/icons/favor_levels/hp_favor_beloved_icon.dds"
 
-				tooltip = "HP_HAREM_FAVOR_TT"
+				tooltipwidget = {
+					hp_harem_favor_tooltip = {}
+				}
 			}
 
 			icon = {
@@ -87,7 +89,9 @@ types hp_portrait_favor_types
 
 				texture = "gfx/interface/icons/favor_levels/hp_favor_favorite_icon.dds"
 
-				tooltip = "HP_HAREM_FAVOR_TT"
+				tooltipwidget = {
+					hp_harem_favor_tooltip = {}
+				}
 			}
 
 			icon = {
@@ -97,7 +101,9 @@ types hp_portrait_favor_types
 
 				texture = "gfx/interface/icons/house_relation_levels/default_house_relation_level_neutral_rendered_icon.dds"
 
-				tooltip = "HP_HAREM_FAVOR_TT"
+				tooltipwidget = {
+					hp_harem_favor_tooltip = {}
+				}
 			}
 
 			icon = {
@@ -107,7 +113,9 @@ types hp_portrait_favor_types
 
 				texture = "gfx/interface/icons/house_relation_levels/default_house_relation_level_quarrel_rendered_icon.dds"
 
-				tooltip = "HP_HAREM_FAVOR_TT"
+				tooltipwidget = {
+					hp_harem_favor_tooltip = {}
+				}
 			}
 
 			icon = {
@@ -117,7 +125,9 @@ types hp_portrait_favor_types
 
 				texture = "gfx/interface/icons/favor_levels/hp_favor_forgotten_icon.dds"
 
-				tooltip = "HP_HAREM_FAVOR_TT"
+				tooltipwidget = {
+					hp_harem_favor_tooltip = {}
+				}
 			}
 		}
 
@@ -147,7 +157,9 @@ types hp_portrait_favor_types
 				framesize = { 64 64 }
 				frame = "[Add_int32( FixedPointToInt( Character.MakeScope.ScriptValue( 'hp_kept_level_from_bar_value' ) ), '(int32)1' )]"
 
-				tooltip = "HP_KEPT_TT"
+				tooltipwidget = {
+					hp_harem_kept_tooltip = {}
+				}
 			}
 		}
 	}

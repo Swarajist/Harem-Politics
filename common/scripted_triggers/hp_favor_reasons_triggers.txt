@@ -1,16 +1,5 @@
 ﻿## Harem Politics: why a consort's favor goes where it goes (hp_favor_reasons_values.txt) ##
 
-# Root = a consort or grown kin. REASON weighs SIZE points or more, for them or against them
-hp_why_weighs_trigger = {
-	OR = {
-		hp_why_$REASON$ >= $SIZE$
-		hp_why_$REASON$ <= -$SIZE$
-	}
-}
-# It is among the few the tooltip names: for them, against them
-hp_why_for_trigger = { hp_why_$REASON$ >= hp_why_cut }
-hp_why_against_trigger = { hp_why_$REASON$ <= hp_why_cut_against }
-
 # Root = a consort, pregnant or the father of the child their ruler carries, for long enough to show
 hp_why_expecting_trigger = {
 	OR = {
@@ -26,33 +15,31 @@ hp_why_expecting_trigger = {
 	}
 }
 
-# Root = a child of a consort or of grown kin, raised in the household
-hp_why_minor_trigger = {
-	is_alive = yes
-	is_adult = no
-	has_variable = hp_care_bar
+# Root = a consort or grown kin. They raise children in the household (as last counted)
+hp_why_raises_trigger = {
+	has_variable = hp_fav_kids
+	var:hp_fav_kids > 0
 }
-# Root = a consort with var:hp_fav_liege. They have a living child by that ruler
-hp_why_child_of_ruler_trigger = {
-	var:hp_fav_liege ?= {
-		any_child = {
-			is_alive = yes
-			is_child_of = root
-			NOT = { has_trait = disinherited }
-		}
+
+# Root = a consort or grown kin. Nothing of the household's favor can reach them
+hp_why_absent_trigger = {
+	OR = {
+		is_imprisoned = yes
+		has_trait = leper
+		hp_why_away_trigger = yes
 	}
 }
-# Root = a consort or grown kin. There is something to say of their children
-hp_why_children_trigger = {
+hp_why_away_trigger = {
 	OR = {
-		any_child = { hp_why_minor_trigger = yes }
 		AND = {
 			has_variable = favor
-			hp_why_child_of_ruler_trigger = yes
+			has_variable = hp_fav_liege
+			NOT = { is_courtier_of = var:hp_fav_liege }
 		}
 		AND = {
-			has_variable = hp_kin_pts_grown
-			var:hp_kin_pts_grown > 0
+			NOT = { has_variable = favor }
+			has_variable = hp_kin_liege
+			NOT = { is_courtier_of = var:hp_kin_liege }
 		}
 	}
 }

@@ -747,6 +747,17 @@ boost_favor_consort_interaction = {
 				modifier = favor_boost_modifier
 				years = 3
 			}
+			# Until when, for the favor tooltip
+			hidden_effect = {
+				set_variable = {
+					name = hp_fav_boost_until
+					value = {
+						value = current_date
+						add = 1095
+					}
+					years = 3
+				}
+			}
 			if = {
 				limit = {
 					NOT = {

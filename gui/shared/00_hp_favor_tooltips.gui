@@ -1,0 +1,453 @@
+﻿# Harem Politics: the tooltip on a consort's favor, and on the standing of the household's grown kin, wherever the Harem window or a
+# portrait shows it. Datacontext from the parent: Character. The words are in hp_favor_reasons_l_english.yml and
+# hp_harem_window_favor_l_english.yml, the reasons in hp_favor_reasons_values.txt.
+
+types hp_favor_tooltip_types
+{
+	type hp_favor_line = text_multi {
+		layoutpolicy_horizontal = expanding
+		autoresize = yes
+		max_width = 360
+		align = left|nobaseline
+		fonttintcolor = "[TooltipInfo.GetTintColor]"
+	}
+
+	# The children they raise in the household, with how each is cared for (var list hp_fav_kids_list)
+	type hp_favor_children = vbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 2
+		datamodel = "[Character.MakeScope.GetList('hp_fav_kids_list')]"
+
+		item = {
+			widget = {
+				datacontext = "[Scope.GetCharacter]"
+				visible = "[And( Character.IsValid, Character.IsAlive )]"
+				size = { 270 24 }
+
+				text_single = {
+					parentanchor = left|vcenter
+					position = { 18 0 }
+					max_width = 130
+					align = nobaseline
+					fonttintcolor = "[TooltipInfo.GetTintColor]"
+					text = "HP_FAV_CHILD_NAME"
+				}
+				flowcontainer = {
+					parentanchor = left|vcenter
+					position = { 154 0 }
+					spacing = 4
+					tooltip = "HP_CARE_TT"
+					using = tooltip_below
+
+					icon = {
+						size = { 20 20 }
+						texture = "gfx/interface/icons/hp_care_levels.dds"
+						framesize = { 64 64 }
+						frame = "[Add_int32( FixedPointToInt( Character.MakeScope.ScriptValue( 'hp_care_level_shown_value' ) ), '(int32)1' )]"
+					}
+					text_single = {
+						align = nobaseline
+						fonttintcolor = "[TooltipInfo.GetTintColor]"
+						text = "HP_CARE_LEVEL_LABEL"
+					}
+				}
+			}
+		}
+	}
+
+	# A consort's favor
+	type hp_harem_favor_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 18 10 }
+			margin_bottom = 14
+			spacing = 4
+
+			hp_favor_line = {
+				text = "HP_FAV_TT_TITLE"
+			}
+			divider_light = {
+				layoutpolicy_horizontal = expanding
+			}
+			hp_favor_line = {
+				text = "HP_FAV_TT_CURRENT"
+			}
+			hp_favor_line = {
+				visible = "[Character.MakeScope.Var('hp_fav_target').IsSet]"
+				text = "HP_FAV_TT_EXPECTED"
+			}
+			widget = {
+				visible = "[Character.MakeScope.Var('hp_fav_target').IsSet]"
+				size = { 1 4 }
+			}
+			hp_favor_line = {
+				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) )]"
+				text = "HP_FAV_TT_ABSENT"
+			}
+			hp_favor_line = {
+				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
+				text = "HP_FAV_TT_LASTING"
+				using = tooltip_below
+				tooltipwidget = {
+					hp_favor_lasting_tooltip = {}
+				}
+			}
+			hp_favor_line = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_passing_shown'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_TT_PASSING"
+				using = tooltip_below
+				tooltipwidget = {
+					hp_favor_passing_tooltip = {}
+				}
+			}
+			hp_favor_line = {
+				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
+				text = "HP_FAV_TT_COMPETITION"
+				using = tooltip_below
+				tooltipwidget = {
+					hp_favor_competition_tooltip = {}
+				}
+			}
+			widget = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
+				size = { 1 4 }
+			}
+			hp_favor_line = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_CHILDREN_TITLE"
+			}
+			hp_favor_line = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_CHILDREN_ROLE"
+			}
+			hp_favor_line = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_expecting'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_CHILDREN_EXPECTING"
+			}
+			hp_favor_line = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_raises'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_CHILDREN_NATURE"
+				using = tooltip_below
+				tooltip = "HP_FAV_NATURE_TT"
+			}
+			hp_favor_children = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_raises'), '(CFixedPoint)0' )]"
+			}
+			widget = {
+				visible = "[InDebugMode]"
+				size = { 1 4 }
+			}
+			hp_favor_line = {
+				visible = "[And( InDebugMode, Character.MakeScope.Var('hp_fav_points').IsSet )]"
+				text = "HP_FAV_TT_DETAIL"
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+
+	# The standing of the household's grown kin, or how the household keeps one no one in the harem speaks for
+	type hp_harem_kept_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 18 10 }
+			margin_bottom = 14
+			spacing = 4
+
+			hp_favor_line = {
+				visible = "[Not( Character.MakeScope.Var('hp_kept_earned').IsSet )]"
+				text = "HP_KEPT_TT_SPENDING"
+			}
+			hp_favor_line = {
+				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
+				text = "HP_KIN_TT_TITLE"
+			}
+			divider_light = {
+				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
+				layoutpolicy_horizontal = expanding
+			}
+			hp_favor_line = {
+				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
+				text = "HP_KIN_TT_CURRENT"
+			}
+			hp_favor_line = {
+				visible = "[Character.MakeScope.Var('hp_fav_target').IsSet]"
+				text = "HP_KIN_TT_EXPECTED"
+			}
+			widget = {
+				visible = "[Character.MakeScope.Var('hp_fav_target').IsSet]"
+				size = { 1 4 }
+			}
+			hp_favor_line = {
+				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) )]"
+				text = "HP_FAV_TT_ABSENT"
+			}
+			hp_favor_line = {
+				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
+				text = "HP_FAV_TT_LASTING"
+				using = tooltip_below
+				tooltipwidget = {
+					hp_standing_lasting_tooltip = {}
+				}
+			}
+			hp_favor_line = {
+				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
+				text = "HP_FAV_TT_COMPETITION"
+				using = tooltip_below
+				tooltipwidget = {
+					hp_favor_competition_tooltip = {}
+				}
+			}
+			widget = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
+				size = { 1 4 }
+			}
+			hp_favor_line = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_CHILDREN_TITLE"
+			}
+			hp_favor_line = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_CHILDREN_ROLE"
+			}
+			hp_favor_line = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_expecting'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_CHILDREN_EXPECTING"
+			}
+			hp_favor_line = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_raises'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_CHILDREN_NATURE"
+				using = tooltip_below
+				tooltip = "HP_FAV_NATURE_TT"
+			}
+			hp_favor_children = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_raises'), '(CFixedPoint)0' )]"
+			}
+			widget = {
+				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
+				size = { 1 4 }
+			}
+			hp_favor_line = {
+				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
+				text = "HP_KIN_TT_EFFECTS"
+			}
+			widget = {
+				visible = "[InDebugMode]"
+				size = { 1 4 }
+			}
+			hp_favor_line = {
+				visible = "[And( InDebugMode, Character.MakeScope.Var('hp_fav_points').IsSet )]"
+				text = "HP_KIN_TT_DETAIL"
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+
+	# On Main Reasons
+	type hp_favor_lasting_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 18 10 }
+			margin_bottom = 14
+			spacing = 4
+
+			hp_favor_line = {
+				text = "HP_FAV_LASTING_TITLE"
+			}
+			divider_light = {
+				layoutpolicy_horizontal = expanding
+			}
+			hp_favor_line = {
+				text = "HP_FAV_LASTING_LIST"
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+
+	# The same for grown kin
+	type hp_standing_lasting_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 18 10 }
+			margin_bottom = 14
+			spacing = 4
+
+			hp_favor_line = {
+				text = "HP_KIN_LASTING_TITLE"
+			}
+			divider_light = {
+				layoutpolicy_horizontal = expanding
+			}
+			hp_favor_line = {
+				text = "HP_FAV_LASTING_LIST"
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+
+	# On Temporary Reasons
+	type hp_favor_passing_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 18 10 }
+			margin_bottom = 14
+			spacing = 4
+
+			hp_favor_line = {
+				text = "HP_FAV_PASSING_TITLE"
+			}
+			divider_light = {
+				layoutpolicy_horizontal = expanding
+			}
+			hp_favor_line = {
+				text = "HP_FAV_PASSING_LIST"
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+
+	# On Competition
+	type hp_favor_competition_tooltip = widget {
+		alwaystransparent = no
+		using = GeneralTooltipSetup
+
+		widget = {
+			name = "background"
+			alwaystransparent = no
+			size = { 100% 100% }
+			using = DefaultTooltipBackgroundNoLockedFrame
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			margin = { 18 10 }
+			margin_bottom = 14
+			spacing = 4
+
+			hp_favor_line = {
+				text = "HP_FAV_COMPETITION_TITLE"
+			}
+			divider_light = {
+				layoutpolicy_horizontal = expanding
+			}
+			hp_favor_line = {
+				text = "HP_FAV_COMPETITION_TEXT"
+			}
+			widget = {
+				size = { 1 4 }
+			}
+			hp_favor_line = {
+				text = "HP_FAV_COMPETITION_SPENDING"
+			}
+			hp_favor_line = {
+				visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_size_sway'), '(CFixedPoint)0' )]"
+				text = "HP_FAV_COMPETITION_SWAY"
+			}
+			widget = {
+				size = { 1 4 }
+			}
+			hp_favor_line = {
+				text = "HP_FAV_COMPETITION_RIVALS"
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 2
+				datamodel = "[GetPlayer.MakeScope.GetList('hp_fav_top')]"
+
+				item = {
+					hp_favor_line = {
+						datacontext = "[Scope.GetCharacter]"
+						visible = "[And( Character.IsValid, Character.IsAlive )]"
+						text = "HP_FAV_COMPETITION_RIVAL"
+					}
+				}
+			}
+		}
+
+		widget = {
+			name = "locked_frame"
+			size = { 100% 100% }
+			using = TooltipLockedFrame
+			alwaystransparent = yes
+		}
+	}
+}

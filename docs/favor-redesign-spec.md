@@ -801,11 +801,16 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   the tier icons; the miscarriage toast says "The pregnancy has ended" itself (vanilla's `end_pregnancy` has no
   past-tense text).
 
-- **The favor tooltip in words** (2026-12-31, user's design): current level, expected level (where favor settles: `hp_fav_target` with art and
-  perfume, without the buckets, which fade) with "rising" or "falling" from a gap of 40, then Main Reasons, then Children. No numbers unless the
-  game is in debug mode, and never "claim" or "pot" in the player's texts. Of a consort's own reasons it names the four or so that weigh the most
-  (`hp_why_cut`, `hp_favor_reasons_values.txt`); competition, spending, a bond, the Head's favoritism and Boost Favor always. Competition: less
-  than 93% of what they asked for is some, 75% strong, 50% fierce. The standing of grown kin works the same way. Read live, nothing stored.
+- **The favor tooltip** (2026-12-31, user's design; `gui/shared/00_hp_favor_tooltips.gui`): on every favor icon and bar in the Harem window and on
+  portraits. Current level, expected level (`hp_expected_favor`: the target with art and perfume, without the buckets, which fade), then three
+  links with their own tooltips, then the children. No numbers but in debug mode and for time left, and never "claim" or "pot" in the player's texts.
+  - Triangles (`@hp_impact`, `hp_impact_icons.dds`) weigh everything: one to three up or down, a diamond for level. For a reason: 0.5, 2.5 and 5
+    points, 40 favor counting as a point; for Main Reasons as a whole 1, 5 and 11; for the expected level a gap of 40, 150 and 300.
+  - Main Reasons: what lasts, the strongest first. Temporary Reasons: Boosted Favor, new arrivals, perfume, nights, gifts and events, with the time
+    left (`hp_fav_boost_until`, `hp_fav_new_until`, `hp_fav_perfume_until`; the buckets by their fade). Competition: less than 93%, 75% and 50% of what
+    they could expect; household spending, the Head's favoritism, and the four who won the most (`hp_fav_top`).
+  - Children: what they bring their mother, a pregnancy, how she shares with them (its own tooltip), and each child with their care
+    (`hp_fav_kids_list`). The standing of grown kin works the same way, without temporary reasons.
 
 ## 22e. The Head's seat changes hands; Household sections fold (2026-12-19)
 

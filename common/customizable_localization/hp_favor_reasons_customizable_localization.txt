@@ -1,450 +1,323 @@
-﻿## Harem Politics: the tooltip on a consort's favor, and on the standing of the household's grown kin ##
-# Its reasons in words (hp_favor_reasons_values.txt), one line each or nothing. Those for them come first in the tooltip, then those against
-# (localization/english/gui/hp_harem_window_favor_l_english.yml). The numbers are shown in debug mode only.
+﻿## Harem Politics: the words in the tooltip on a consort's favor, and on the standing of the household's grown kin ##
+# (gui/shared/00_hp_favor_tooltips.gui, hp_favor_reasons_values.txt)
 
-hp_why_rank_for = {
+hp_why_rank = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = rank }
-			var:hp_fav_pts_rank >= 6
+			hp_why_rank_only >= 6
+			hp_why_head > 0
 		}
 		localization_key = HP_WHY_RANK_1
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = rank }
-			var:hp_fav_pts_rank >= 3
+			hp_why_rank_only >= 6
 		}
 		localization_key = HP_WHY_RANK_2
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = rank }
+			hp_why_rank_only >= 3
+			hp_why_head > 0
 		}
 		localization_key = HP_WHY_RANK_3
 	}
 	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_head_for = {
-	type = character
-
-	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = head }
+			hp_why_rank_only >= 3
 		}
-		localization_key = HP_WHY_HEAD_1
+		localization_key = HP_WHY_RANK_4
+	}
+	text = {
+		trigger = {
+			hp_why_head > 0
+		}
+		localization_key = HP_WHY_RANK_5
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_RANK
 	}
 }
 
-hp_why_age_for = {
+hp_why_age = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = age }
+			hp_why_age > 0
+			has_variable = hp_fav_pts_youth
 			var:hp_fav_pts_youth >= 3
 		}
 		localization_key = HP_WHY_AGE_1
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = age }
+			hp_why_age > 0
+			has_variable = hp_fav_pts_youth
 			var:hp_fav_pts_youth >= 1
 		}
 		localization_key = HP_WHY_AGE_2
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = age }
+			hp_why_age > 0
 		}
 		localization_key = HP_WHY_AGE_3
 	}
 	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_age_against = {
-	type = character
-
-	text = {
 		trigger = {
-			hp_why_against_trigger = { REASON = age }
+			has_variable = hp_fav_pts_youth
 			var:hp_fav_pts_youth <= -3
 		}
 		localization_key = HP_WHY_AGE_4
 	}
 	text = {
 		trigger = {
-			hp_why_against_trigger = { REASON = age }
+			has_variable = hp_fav_pts_youth
 			var:hp_fav_pts_youth <= -1
 		}
 		localization_key = HP_WHY_AGE_5
 	}
 	text = {
-		trigger = {
-			hp_why_against_trigger = { REASON = age }
-		}
-		localization_key = HP_WHY_AGE_6
-	}
-	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_AGE
 	}
 }
 
-hp_why_beauty_for = {
+hp_why_looks = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = beauty }
+			hp_why_looks > 0
+			has_variable = hp_fav_pts_outshine
 			var:hp_fav_pts_outshine >= 2
 		}
-		localization_key = HP_WHY_BEAUTY_1
+		localization_key = HP_WHY_LOOKS_1
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = beauty }
-			var:hp_fav_pts_looks >= 4
+			hp_why_looks > 0
+			has_variable = hp_fav_pts_looks
+			var:hp_fav_pts_looks >= 2
 		}
-		localization_key = HP_WHY_BEAUTY_2
+		localization_key = HP_WHY_LOOKS_2
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = beauty }
+			hp_why_looks > 0
 		}
-		localization_key = HP_WHY_BEAUTY_3
+		localization_key = HP_WHY_LOOKS_3
 	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_beauty_against = {
-	type = character
-
 	text = {
 		trigger = {
-			hp_why_against_trigger = { REASON = beauty }
+			has_variable = hp_fav_pts_outshine
 			var:hp_fav_pts_outshine <= -2
 		}
-		localization_key = HP_WHY_BEAUTY_4
+		localization_key = HP_WHY_LOOKS_4
 	}
 	text = {
 		trigger = {
-			hp_why_against_trigger = { REASON = beauty }
+			has_variable = hp_fav_pts_looks
+			var:hp_fav_pts_looks <= -1
 		}
-		localization_key = HP_WHY_BEAUTY_5
+		localization_key = HP_WHY_LOOKS_5
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_LOOKS
 	}
 }
 
-hp_why_body_for = {
+hp_why_taste = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = body }
-			has_trait = fecund
+			hp_why_taste > 0
 		}
-		localization_key = HP_WHY_BODY_1
-	}
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = body }
-		}
-		localization_key = HP_WHY_BODY_2
+		localization_key = HP_WHY_TASTE_1
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_TASTE
 	}
 }
 
-hp_why_body_against = {
+hp_why_allies = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_against_trigger = { REASON = body }
+			has_variable = hp_fav_pts_backing
+			var:hp_fav_pts_backing > 0
 		}
-		localization_key = HP_WHY_BODY_3
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_match_for = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = match }
-			hp_why_match >= 4
-		}
-		localization_key = HP_WHY_MATCH_1
+		localization_key = HP_WHY_ALLIES_1
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = match }
-		}
-		localization_key = HP_WHY_MATCH_2
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_match_against = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_against_trigger = { REASON = match }
-		}
-		localization_key = HP_WHY_MATCH_3
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_expecting_for = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = expecting }
-			is_pregnant = yes
-		}
-		localization_key = HP_WHY_EXPECTING_1
-	}
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = expecting }
-		}
-		localization_key = HP_WHY_EXPECTING_2
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_novelty_for = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = novelty }
-		}
-		localization_key = HP_WHY_NOVELTY_1
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_backing_for = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = backing }
-		}
-		localization_key = HP_WHY_BACKING_1
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_health_against = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_against_trigger = { REASON = health }
-		}
-		localization_key = HP_WHY_HEALTH_1
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_wits_for = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = wits }
-		}
-		localization_key = HP_WHY_WITS_1
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_other_for = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = other }
 			has_variable = hp_patron
 		}
-		localization_key = HP_WHY_OTHER_1
-	}
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = other }
-		}
-		localization_key = HP_WHY_OTHER_2
+		localization_key = HP_WHY_ALLIES_2
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_ALLIES
 	}
 }
 
-hp_why_temper_for = {
+hp_why_temper = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = temper }
+			hp_why_temper > 0
 		}
 		localization_key = HP_WHY_TEMPER_1
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_TEMPER
 	}
 }
 
-hp_why_temper_against = {
+hp_why_bond = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_against_trigger = { REASON = temper }
+			hp_why_bond >= 5
 		}
-		localization_key = HP_WHY_TEMPER_2
+		localization_key = HP_WHY_BOND_1
+	}
+	text = {
+		trigger = {
+			hp_why_bond >= 3
+		}
+		localization_key = HP_WHY_BOND_2
+	}
+	text = {
+		trigger = {
+			hp_why_bond > 0
+		}
+		localization_key = HP_WHY_BOND_3
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_BOND
 	}
 }
 
-hp_why_kinship_for = {
+hp_why_kinship = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = kinship }
 			hp_why_kinship >= 6
 		}
 		localization_key = HP_WHY_KINSHIP_1
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = kinship }
 			hp_why_kinship >= 5
 		}
 		localization_key = HP_WHY_KINSHIP_2
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = kinship }
 			hp_why_kinship >= 4
 		}
 		localization_key = HP_WHY_KINSHIP_3
 	}
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = kinship }
+			hp_why_kinship >= 2
 		}
 		localization_key = HP_WHY_KINSHIP_4
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_KINSHIP
 	}
 }
 
-hp_why_seniority_for = {
+hp_why_regard = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_for_trigger = { REASON = seniority }
-		}
-		localization_key = HP_WHY_SENIORITY_1
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_regard_for = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_for_trigger = { REASON = regard }
+			hp_why_regard > 0
 		}
 		localization_key = HP_WHY_REGARD_1
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_REGARD
 	}
 }
 
-hp_why_regard_against = {
+hp_why_nights = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_why_against_trigger = { REASON = regard }
+			hp_why_nights > 0
 		}
-		localization_key = HP_WHY_REGARD_2
+		localization_key = HP_WHY_NIGHTS_1
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_NIGHTS
 	}
 }
 
-# What keeps a consort from any part of the household's favor (hp_fav_claim_value). It stands alone
+hp_why_events = {
+	type = character
+
+	text = {
+		trigger = {
+			hp_why_events > 0
+		}
+		localization_key = HP_WHY_EVENTS_1
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WHY_EVENTS
+	}
+}
+
+hp_why_sway = {
+	type = character
+
+	text = {
+		trigger = {
+			hp_why_sway > 0
+		}
+		localization_key = HP_WHY_SWAY_1
+	}
+	text = {
+		trigger = {
+			var:hp_fav_liege ?= { hp_auth_state > 0 }
+			has_variable = favor
+		}
+		localization_key = HP_WHY_SWAY_2
+	}
+	text = {
+		trigger = {
+			var:hp_kin_liege ?= { hp_auth_state > 0 }
+			NOT = { has_variable = favor }
+		}
+		localization_key = HP_WHY_SWAY_3
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WHY_SWAY
+	}
+}
+
 hp_why_absent = {
 	type = character
 
@@ -456,178 +329,17 @@ hp_why_absent = {
 	}
 	text = {
 		trigger = {
-			NOT = { is_courtier_of = var:hp_fav_liege }
+			has_trait = leper
 		}
 		localization_key = HP_WHY_ABSENT_2
 	}
 	text = {
-		trigger = {
-			has_trait = leper
-		}
-		localization_key = HP_WHY_ABSENT_3
-	}
-	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_ABSENT
 	}
 }
 
-# The same for grown kin
-hp_why_kin_absent = {
-	type = character
-
-	text = {
-		trigger = {
-			is_imprisoned = yes
-		}
-		localization_key = HP_WHY_KIN_ABSENT_1
-	}
-	text = {
-		trigger = {
-			NOT = { is_courtier_of = var:hp_kin_liege }
-		}
-		localization_key = HP_WHY_KIN_ABSENT_2
-	}
-	text = {
-		trigger = {
-			has_trait = leper
-		}
-		localization_key = HP_WHY_KIN_ABSENT_3
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-# Boost Favor
-hp_why_boost = {
-	type = character
-
-	text = {
-		trigger = {
-			has_character_modifier = favor_boost_modifier
-		}
-		localization_key = HP_WHY_BOOST
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_bond = {
-	type = character
-
-	text = {
-		trigger = {
-			has_variable = hp_fav_relation
-			var:hp_fav_relation >= 6
-		}
-		localization_key = HP_WHY_BOND_1
-	}
-	text = {
-		trigger = {
-			has_variable = hp_fav_relation
-			var:hp_fav_relation > 0
-		}
-		localization_key = HP_WHY_BOND_2
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_bond_against = {
-	type = character
-
-	text = {
-		trigger = {
-			has_variable = hp_fav_relation
-			var:hp_fav_relation < 0
-		}
-		localization_key = HP_WHY_BOND_AGAINST_1
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-# The others leave them less than they could expect
-hp_why_competition = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_why_met < 0.5
-		}
-		localization_key = HP_WHY_COMPETITION_1
-	}
-	text = {
-		trigger = {
-			hp_why_met < 0.75
-		}
-		localization_key = HP_WHY_COMPETITION_2
-	}
-	text = {
-		trigger = {
-			hp_why_met < 0.93
-		}
-		localization_key = HP_WHY_COMPETITION_3
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-# Root = the ruler
-hp_why_spending_for = {
-	type = character
-
-	text = {
-		trigger = {
-			calyver_harem_spending_level >= 4
-		}
-		localization_key = HP_WHY_SPENDING_FOR_1
-	}
-	text = {
-		trigger = {
-			calyver_harem_spending_level = 3
-		}
-		localization_key = HP_WHY_SPENDING_FOR_2
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_spending_against = {
-	type = character
-
-	text = {
-		trigger = {
-			calyver_harem_spending_level = 0
-		}
-		localization_key = HP_WHY_SPENDING_AGAINST_1
-	}
-	text = {
-		trigger = {
-			calyver_harem_spending_level = 1
-		}
-		localization_key = HP_WHY_SPENDING_AGAINST_2
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-# What their children do for them
-hp_why_ruler_children = {
+hp_why_children = {
 	type = character
 
 	text = {
@@ -636,159 +348,188 @@ hp_why_ruler_children = {
 			is_female = yes
 			var:hp_fav_liege.player_heir ?= { is_child_of = root }
 		}
-		localization_key = HP_WHY_RULER_CHILDREN_1
+		localization_key = HP_WHY_CHILDREN_1
 	}
 	text = {
 		trigger = {
 			has_variable = favor
 			var:hp_fav_liege.player_heir ?= { is_child_of = root }
 		}
-		localization_key = HP_WHY_RULER_CHILDREN_2
+		localization_key = HP_WHY_CHILDREN_2
 	}
 	text = {
 		trigger = {
-			has_variable = favor
+			NOT = { has_variable = favor }
+		}
+		localization_key = HP_WHY_CHILDREN_3
+	}
+	text = {
+		trigger = {
+			is_female = yes
 			var:hp_fav_liege ?= {
 				any_child = {
+					count >= 2
 					is_alive = yes
-					is_adult = yes
-					is_landed = yes
 					is_child_of = root
 				}
 			}
 		}
-		localization_key = HP_WHY_RULER_CHILDREN_3
+		localization_key = HP_WHY_CHILDREN_4
 	}
 	text = {
 		trigger = {
-			has_variable = favor
+			is_female = yes
+		}
+		localization_key = HP_WHY_CHILDREN_5
+	}
+	text = {
+		trigger = {
 			var:hp_fav_liege ?= {
 				any_child = {
-					count >= 3
+					count >= 2
 					is_alive = yes
 					is_child_of = root
-					NOT = { has_trait = disinherited }
 				}
 			}
 		}
-		localization_key = HP_WHY_RULER_CHILDREN_4
-	}
-	text = {
-		trigger = {
-			has_variable = favor
-			hp_why_child_of_ruler_trigger = yes
-		}
-		localization_key = HP_WHY_RULER_CHILDREN_5
-	}
-	text = {
-		trigger = {
-			has_variable = hp_kin_pts_grown
-			var:hp_kin_pts_grown > 0
-		}
-		localization_key = HP_WHY_RULER_CHILDREN_6
+		localization_key = HP_WHY_CHILDREN_6
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_CHILDREN
 	}
 }
 
-# How they share what they win with their children (hp_mother_type_value)
-hp_why_mothering = {
+hp_why_expecting = {
+	type = character
+
+	text = {
+		trigger = {
+			is_pregnant = yes
+		}
+		localization_key = HP_WHY_EXPECTING_1
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WHY_EXPECTING
+	}
+}
+
+hp_why_nature = {
 	type = character
 
 	text = {
 		trigger = {
 			has_variable = hp_mother_type
 			var:hp_mother_type = 1
-			any_child = { hp_why_minor_trigger = yes }
 		}
-		localization_key = HP_WHY_MOTHERING_1
+		localization_key = HP_WHY_NATURE_1
 	}
 	text = {
 		trigger = {
 			has_variable = hp_mother_type
 			var:hp_mother_type = 2
-			any_child = { hp_why_minor_trigger = yes }
 		}
-		localization_key = HP_WHY_MOTHERING_2
+		localization_key = HP_WHY_NATURE_2
 	}
 	text = {
 		trigger = {
 			has_variable = hp_mother_type
 			var:hp_mother_type = 3
-			any_child = { hp_why_minor_trigger = yes }
 		}
-		localization_key = HP_WHY_MOTHERING_3
+		localization_key = HP_WHY_NATURE_3
 	}
 	text = {
 		trigger = {
 			has_variable = hp_mother_type
 			var:hp_mother_type = 4
-			any_child = { hp_why_minor_trigger = yes }
 		}
-		localization_key = HP_WHY_MOTHERING_4
+		localization_key = HP_WHY_NATURE_4
 	}
 	text = {
 		trigger = {
 			has_variable = hp_mother_type
 			var:hp_mother_type = 5
-			any_child = { hp_why_minor_trigger = yes }
 		}
-		localization_key = HP_WHY_MOTHERING_5
+		localization_key = HP_WHY_NATURE_5
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
-	}
-}
-
-hp_why_children_kept = {
-	type = character
-
-	text = {
-		trigger = {
-			any_child = { hp_why_minor_trigger = yes }
-			hp_why_children_care >= 65
-		}
-		localization_key = HP_WHY_CHILDREN_KEPT_1
-	}
-	text = {
-		trigger = {
-			any_child = { hp_why_minor_trigger = yes }
-			hp_why_children_care < 40
-		}
-		localization_key = HP_WHY_CHILDREN_KEPT_2
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_WHY_NATURE
 	}
 }
 
 # The level their favor settles at if nothing changes
-hp_expected_favor_named = {
+hp_expected_favor_label = {
 	type = character
 
 	text = {
-		trigger = { hp_expected_favor >= beloved_consort_lower_limit }
-		localization_key = HP_FAVOR_NAMED_5
+		trigger = {
+			hp_expected_favor >= beloved_consort_lower_limit
+		}
+		localization_key = HP_FAVOR_LABEL_5
 	}
 	text = {
-		trigger = { hp_expected_favor >= favorite_consort_lower_limit }
-		localization_key = HP_FAVOR_NAMED_4
+		trigger = {
+			hp_expected_favor >= favorite_consort_lower_limit
+		}
+		localization_key = HP_FAVOR_LABEL_4
 	}
 	text = {
-		trigger = { hp_expected_favor >= neutral_consort_lower_limit }
-		localization_key = HP_FAVOR_NAMED_3
+		trigger = {
+			hp_expected_favor >= neutral_consort_lower_limit
+		}
+		localization_key = HP_FAVOR_LABEL_3
 	}
 	text = {
-		trigger = { hp_expected_favor >= unfavored_consort_lower_limit }
-		localization_key = HP_FAVOR_NAMED_2
+		trigger = {
+			hp_expected_favor >= unfavored_consort_lower_limit
+		}
+		localization_key = HP_FAVOR_LABEL_2
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAVOR_NAMED_1
+		localization_key = HP_FAVOR_LABEL_1
+	}
+}
+
+# The level it is at, icon and name
+hp_current_favor_label = {
+	type = character
+
+	text = {
+		trigger = {
+			NOT = { has_variable = favor }
+		}
+		localization_key = HP_FAV_TT_EMPTY
+	}
+	text = {
+		trigger = {
+			var:favor >= beloved_consort_lower_limit
+		}
+		localization_key = HP_FAVOR_LABEL_5
+	}
+	text = {
+		trigger = {
+			var:favor >= favorite_consort_lower_limit
+		}
+		localization_key = HP_FAVOR_LABEL_4
+	}
+	text = {
+		trigger = {
+			var:favor >= neutral_consort_lower_limit
+		}
+		localization_key = HP_FAVOR_LABEL_3
+	}
+	text = {
+		trigger = {
+			var:favor >= unfavored_consort_lower_limit
+		}
+		localization_key = HP_FAVOR_LABEL_2
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_FAVOR_LABEL_1
 	}
 }
 
@@ -797,19 +538,27 @@ hp_expected_standing_named = {
 	type = character
 
 	text = {
-		trigger = { hp_expected_favor >= beloved_consort_lower_limit }
+		trigger = {
+			hp_expected_favor >= beloved_consort_lower_limit
+		}
 		localization_key = HP_CARE_LEVEL_4
 	}
 	text = {
-		trigger = { hp_expected_favor >= favorite_consort_lower_limit }
+		trigger = {
+			hp_expected_favor >= favorite_consort_lower_limit
+		}
 		localization_key = HP_CARE_LEVEL_3
 	}
 	text = {
-		trigger = { hp_expected_favor >= neutral_consort_lower_limit }
+		trigger = {
+			hp_expected_favor >= neutral_consort_lower_limit
+		}
 		localization_key = HP_CARE_LEVEL_2
 	}
 	text = {
-		trigger = { hp_expected_favor >= unfavored_consort_lower_limit }
+		trigger = {
+			hp_expected_favor >= unfavored_consort_lower_limit
+		}
 		localization_key = HP_CARE_LEVEL_1
 	}
 	text = {
@@ -818,46 +567,364 @@ hp_expected_standing_named = {
 	}
 }
 
-# Which way it goes until then
-hp_expected_favor_trend = {
+# Triangles
+hp_tri_expected = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_expected_favor_gap >= 40
+			hp_size_expected = 3
 		}
-		localization_key = HP_FAV_TREND_UP
+		localization_key = HP_TRI_UP_3
 	}
 	text = {
 		trigger = {
-			hp_expected_favor_gap <= -40
+			hp_size_expected = 2
 		}
-		localization_key = HP_FAV_TREND_DOWN
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = {
+			hp_size_expected = 1
+		}
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = {
+			hp_size_expected = -1
+		}
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		trigger = {
+			hp_size_expected = -2
+		}
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = {
+			hp_size_expected = -3
+		}
+		localization_key = HP_TRI_DOWN_3
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_TRI_LEVEL
 	}
 }
 
-# Nights, gifts and events, for now
-hp_passing_favor_note = {
+hp_tri_lasting = {
 	type = character
 
 	text = {
 		trigger = {
-			hp_passing_favor >= 40
+			hp_size_lasting = 3
 		}
-		localization_key = HP_FAV_PASSING_UP
+		localization_key = HP_TRI_UP_3
 	}
 	text = {
 		trigger = {
-			hp_passing_favor <= -40
+			hp_size_lasting = 2
 		}
-		localization_key = HP_FAV_PASSING_DOWN
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = {
+			hp_size_lasting = 1
+		}
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = {
+			hp_size_lasting = -1
+		}
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		trigger = {
+			hp_size_lasting = -2
+		}
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = {
+			hp_size_lasting = -3
+		}
+		localization_key = HP_TRI_DOWN_3
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAV_TT_EMPTY
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_tri_passing = {
+	type = character
+
+	text = {
+		trigger = {
+			hp_size_passing = 3
+		}
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = {
+			hp_size_passing = 2
+		}
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = {
+			hp_size_passing = 1
+		}
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = {
+			hp_size_passing = -1
+		}
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		trigger = {
+			hp_size_passing = -2
+		}
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = {
+			hp_size_passing = -3
+		}
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_tri_competition = {
+	type = character
+
+	text = {
+		trigger = {
+			hp_size_competition = 3
+		}
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = {
+			hp_size_competition = 2
+		}
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = {
+			hp_size_competition = 1
+		}
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = {
+			hp_size_competition = -1
+		}
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		trigger = {
+			hp_size_competition = -2
+		}
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = {
+			hp_size_competition = -3
+		}
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_tri_children = {
+	type = character
+
+	text = {
+		trigger = {
+			hp_size_children = 3
+		}
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = {
+			hp_size_children = 2
+		}
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = {
+			hp_size_children = 1
+		}
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = {
+			hp_size_children = -1
+		}
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		trigger = {
+			hp_size_children = -2
+		}
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = {
+			hp_size_children = -3
+		}
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_tri_expecting = {
+	type = character
+
+	text = {
+		trigger = {
+			hp_size_expecting = 3
+		}
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = {
+			hp_size_expecting = 2
+		}
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = {
+			hp_size_expecting = 1
+		}
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = {
+			hp_size_expecting = -1
+		}
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		trigger = {
+			hp_size_expecting = -2
+		}
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = {
+			hp_size_expecting = -3
+		}
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_tri_sway = {
+	type = character
+
+	text = {
+		trigger = {
+			hp_size_sway = 3
+		}
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = {
+			hp_size_sway = 2
+		}
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = {
+			hp_size_sway = 1
+		}
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = {
+			hp_size_sway = -1
+		}
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		trigger = {
+			hp_size_sway = -2
+		}
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = {
+			hp_size_sway = -3
+		}
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+# Triangles (root = the ruler)
+hp_tri_spending = {
+	type = character
+
+	text = {
+		trigger = {
+			hp_size_spending = 3
+		}
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = {
+			hp_size_spending = 2
+		}
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = {
+			hp_size_spending = 1
+		}
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = {
+			hp_size_spending = -1
+		}
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		trigger = {
+			hp_size_spending = -2
+		}
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = {
+			hp_size_spending = -3
+		}
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
 	}
 }
