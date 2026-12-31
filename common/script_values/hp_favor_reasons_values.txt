@@ -1,0 +1,498 @@
+﻿## Harem Politics: why a consort's favor, or the standing of the household's grown kin, goes where it goes, for the tooltip on it ##
+# (hp_favor_reasons_customizable_localization.txt). Root = the consort or kin. Read only while the tooltip is open; nothing is stored.
+# Each reason weighs as many claim points as it brought at the last update. The tooltip names the four or so that weigh the most, by
+# leaving out all that weigh less than hp_why_cut.
+
+hp_why_rank = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_rank }
+		add = var:hp_fav_pts_rank
+	}
+}
+hp_why_head = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_head }
+		add = var:hp_fav_pts_head
+	}
+	if = {
+		limit = { has_variable = hp_kin_pts_head }
+		add = var:hp_kin_pts_head
+	}
+}
+hp_why_age = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_age }
+		add = var:hp_fav_pts_age
+	}
+	if = {
+		limit = { has_variable = hp_fav_pts_youth }
+		add = var:hp_fav_pts_youth
+	}
+}
+hp_why_beauty = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_looks }
+		add = var:hp_fav_pts_looks
+	}
+	if = {
+		limit = { has_variable = hp_fav_pts_outshine }
+		add = var:hp_fav_pts_outshine
+	}
+}
+hp_why_body = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_body }
+		add = var:hp_fav_pts_body
+	}
+}
+hp_why_match = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_match }
+		add = var:hp_fav_pts_match
+	}
+}
+hp_why_novelty = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_novelty }
+		add = var:hp_fav_pts_novelty
+	}
+}
+hp_why_backing = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_backing }
+		add = var:hp_fav_pts_backing
+	}
+}
+hp_why_health = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_health }
+		add = var:hp_fav_pts_health
+	}
+}
+hp_why_wits = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_intellect }
+		add = var:hp_fav_pts_intellect
+	}
+}
+hp_why_other = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_pts_other }
+		add = var:hp_fav_pts_other
+	}
+}
+hp_why_kinship = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_kin_pts_kin }
+		add = var:hp_kin_pts_kin
+	}
+}
+hp_why_seniority = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_kin_pts_age }
+		add = var:hp_kin_pts_age
+	}
+}
+hp_why_regard = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_kin_pts_regard }
+		add = var:hp_kin_pts_regard
+	}
+}
+# A child on the way, once it shows
+hp_why_expecting = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = hp_fav_pts_motherhood
+			hp_why_expecting_trigger = yes
+		}
+		value = 4
+	}
+}
+# How hard they press for more (hp_fav_claim_personality), as points
+hp_why_temper = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_points }
+		value = hp_fav_claim_personality
+		subtract = 1
+		multiply = var:hp_fav_points
+	}
+}
+
+# How many weigh 2 or more, either way
+hp_why_count_2 = {
+	value = 0
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = rank SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = head SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = age SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = beauty SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = body SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = match SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = novelty SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = backing SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = health SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = wits SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = other SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = kinship SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = seniority SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = regard SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = expecting SIZE = 2 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = temper SIZE = 2 } }
+		add = 1
+	}
+}
+# How many weigh 3 or more, either way
+hp_why_count_3 = {
+	value = 0
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = rank SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = head SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = age SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = beauty SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = body SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = match SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = novelty SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = backing SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = health SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = wits SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = other SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = kinship SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = seniority SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = regard SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = expecting SIZE = 3 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = temper SIZE = 3 } }
+		add = 1
+	}
+}
+# How many weigh 4 or more, either way
+hp_why_count_4 = {
+	value = 0
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = rank SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = head SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = age SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = beauty SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = body SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = match SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = novelty SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = backing SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = health SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = wits SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = other SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = kinship SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = seniority SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = regard SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = expecting SIZE = 4 } }
+		add = 1
+	}
+	if = {
+		limit = { hp_why_weighs_trigger = { REASON = temper SIZE = 4 } }
+		add = 1
+	}
+}
+hp_why_cut = {
+	value = 2
+	if = {
+		limit = { hp_why_count_2 > 4 }
+		value = 3
+		if = {
+			limit = { hp_why_count_3 > 4 }
+			value = 4
+			if = {
+				limit = { hp_why_count_4 > 4 }
+				value = 5
+			}
+		}
+	}
+}
+hp_why_cut_against = {
+	value = hp_why_cut
+	multiply = -1
+}
+
+# 1 if nothing of their own speaks for them
+hp_why_plain = {
+	value = 0
+	if = {
+		limit = {
+			hp_why_rank < 2
+			hp_why_head < 2
+			hp_why_age < 2
+			hp_why_beauty < 2
+			hp_why_body < 2
+			hp_why_match < 2
+			hp_why_novelty < 2
+			hp_why_backing < 2
+			hp_why_health < 2
+			hp_why_wits < 2
+			hp_why_other < 2
+			hp_why_kinship < 2
+			hp_why_seniority < 2
+			hp_why_regard < 2
+			hp_why_expecting < 2
+			hp_why_temper < 2
+			NOR = {
+				has_variable = hp_art_step
+				has_character_modifier = favor_boost_modifier
+				AND = {
+					has_variable = hp_fav_relation
+					var:hp_fav_relation > 0
+				}
+			}
+		}
+		value = 1
+	}
+}
+# How much they got of what they could expect: 1 all of it
+hp_why_met = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = hp_fav_received
+			has_variable = hp_fav_claim
+			hp_why_asked > 0
+		}
+		value = hp_fav_received_plain
+		divide = hp_why_asked
+	}
+}
+hp_why_asked = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_claim }
+		add = var:hp_fav_claim
+	}
+	if = {
+		limit = { has_variable = hp_fav_claim_kids }
+		add = var:hp_fav_claim_kids
+	}
+}
+
+### Where it is, and where it settles ###
+# On the scale of favor. A consort's: with their art and a perfume, which stay, but without nights, gifts and events, which fade
+hp_expected_favor = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_target }
+		add = var:hp_fav_target
+	}
+	if = {
+		limit = { has_variable = favor }
+		add = hp_art_favor_value
+		add = hp_gardener_perfume_favor_value
+		if = {
+			limit = {
+				var:hp_fav_liege ?= { primary_spouse ?= root }
+				is_imprisoned = no
+			}
+			min = unfavored_consort_lower_limit
+		}
+	}
+	min = 0
+	max = hp_fav_cap
+}
+hp_current_favor = {
+	value = 0
+	if = {
+		limit = { has_variable = favor }
+		add = var:favor
+	}
+	else_if = {
+		limit = { has_variable = hp_kept_earned }
+		add = var:hp_kept_earned
+	}
+}
+hp_expected_favor_gap = {
+	value = hp_expected_favor
+	subtract = hp_current_favor
+}
+# What nights, gifts and events add or take for now
+hp_passing_favor = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_b_intimacy }
+		add = var:hp_fav_b_intimacy
+	}
+	if = {
+		limit = { has_variable = hp_fav_b_gifts }
+		add = var:hp_fav_b_gifts
+	}
+	if = {
+		limit = { has_variable = hp_fav_b_events }
+		add = var:hp_fav_b_events
+	}
+}
+
+### Their children ###
+hp_why_children_shown = {
+	value = 0
+	if = {
+		limit = { hp_why_children_trigger = yes }
+		value = 1
+	}
+}
+# How their children in the household are kept, on average, 0 to 100 (the care bar)
+hp_why_children_care = {
+	value = 0
+	every_child = {
+		limit = { hp_why_minor_trigger = yes }
+		add = var:hp_care_bar
+	}
+	divide = {
+		value = 0
+		every_child = {
+			limit = { hp_why_minor_trigger = yes }
+			add = 1
+		}
+		min = 1
+	}
+}
