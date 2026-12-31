@@ -30,26 +30,27 @@ on_marriage = {
 
 hp_old_harem_on_concubinage = {
 	effect = {
-		scope:concubine ?= { hp_old_harem_leave_by_marriage_effect = yes }
+		scope:concubine ?= { hp_old_harem_forget_effect = yes }
 	}
 }
 hp_old_harem_on_marriage = {
 	effect = {
-		hp_old_harem_leave_by_marriage_effect = yes
-		scope:spouse ?= { hp_old_harem_leave_by_marriage_effect = yes }
+		hp_old_harem_forget_effect = yes
+		scope:spouse ?= { hp_old_harem_forget_effect = yes }
 	}
 }
 
-# A week for the late ruler's court to come over
+# Whoever the late ruler was to them. The day after, once their court has come over; a week later again, should it have taken longer
 hp_old_harem_on_inheriting = {
 	trigger = {
-		scope:previous_player_character ?= {
-			is_alive = no
-			is_parent_of = root
-		}
+		scope:previous_player_character ?= { is_alive = no }
 	}
 	effect = {
 		scope:previous_player_character = { save_scope_as = hp_late_ruler }
+		trigger_event = {
+			id = hp_old_harem.0001
+			days = 1
+		}
 		trigger_event = {
 			id = hp_old_harem.0001
 			days = 7

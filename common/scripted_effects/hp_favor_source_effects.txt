@@ -2368,7 +2368,7 @@ hp_favor_clear_player_state_effect = {
 
 # Root = the new player character; scope:previous_player_character the old one (on_player_character_change).
 hp_favor_player_change_effect = {
-	# Splendor: an heir takes up what the harem they inherit held, with its endowment, and it does not fall for six months
+	# Splendor: an heir takes up three quarters of what the harem they inherit held, with its endowment, and it does not fall for six months
 	if = {
 		limit = {
 			NOT = { has_variable = hp_splendor_stock }
@@ -2376,9 +2376,13 @@ hp_favor_player_change_effect = {
 		}
 		set_variable = {
 			name = hp_harem_splendor
-			value = scope:previous_player_character.var:hp_harem_splendor
+			value = {
+				value = scope:previous_player_character.var:hp_harem_splendor
+				multiply = 0.75
+				round = yes
+			}
 		}
-		# How much of it they keep is up to what becomes of the late ruler's harem (hp_old_harem.0001)
+		# Three quarters of it, or less should they send away the late ruler's harem (hp_old_harem.0001)
 		set_variable = {
 			name = hp_spl_inherited
 			value = scope:previous_player_character.var:hp_harem_splendor

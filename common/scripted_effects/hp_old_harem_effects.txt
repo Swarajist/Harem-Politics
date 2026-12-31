@@ -100,10 +100,7 @@ hp_old_harem_send_away_effect = {
 		}
 	}
 	hp_old_harem_no_children_effect = yes
-	if = {
-		limit = { has_variable = hp_old_harem_of }
-		remove_variable = hp_old_harem_of
-	}
+	hp_old_harem_forget_effect = yes
 	hp_old_harem_move_effect = yes
 	if = {
 		limit = { exists = scope:hp_sent_to }
@@ -169,11 +166,34 @@ hp_old_harem_inherit_splendor_effect = {
 	}
 }
 
-# Root = one of LIEGE's Old Harem who is taken into a harem or married: they are no one's former consort any more
-hp_old_harem_leave_by_marriage_effect = {
+# Root = one of the consorts LATE left behind, whom RULER lets stay: of RULER's Old Harem from now on, whoever LATE was to RULER
+hp_old_harem_stay_effect = {
+	set_variable = {
+		name = hp_old_harem_of
+		value = $RULER$
+	}
+	set_variable = {
+		name = hp_old_harem_from
+		value = $LATE$
+	}
+	if = {
+		limit = { is_in_list = hp_old_widows }
+		set_variable = hp_old_harem_widow
+	}
+}
+# Root = one of the Old Harem who leaves it: they are no one's former consort any more
+hp_old_harem_forget_effect = {
 	if = {
 		limit = { has_variable = hp_old_harem_of }
 		remove_variable = hp_old_harem_of
+	}
+	if = {
+		limit = { has_variable = hp_old_harem_from }
+		remove_variable = hp_old_harem_from
+	}
+	if = {
+		limit = { has_variable = hp_old_harem_widow }
+		remove_variable = hp_old_harem_widow
 	}
 }
 

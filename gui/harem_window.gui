@@ -2355,10 +2355,57 @@ types harem_types {
 				}
 			}
 
-			text_single = {
+			# No Head: an empty seat, as the Keeper's on the other side. Nobody is appointed to it, so it has no button
+			widget = {
 				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('harem_head_list') )]"
-				text = "HP_HAREM_NO_HEAD"
-				default_format = "#low"
+				size = { 256 280 }
+
+				widget = {
+					size = { 200 280 }
+					position = { 56 0 }
+
+					icon = {
+						parentanchor = top|hcenter
+						position = { -12 12 }
+						size = { 160 221 }
+						texture = "gfx/portraits/unknown_portraits/button_unknown_small.dds"
+						framesize = { 564 780 }
+						frame = 1
+						tooltip = "HP_HAREM_HEAD_VACANT_TT"
+						using = tooltip_se
+					}
+
+					# A soft shade behind the office only
+					icon = {
+						parentanchor = bottom|hcenter
+						position = { -12 4 }
+						size = { 230 70 }
+						texture = "gfx/interface/colors/black.dds"
+						alpha = 0.75
+						alwaystransparent = yes
+
+						modify_texture = {
+							texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+							blend_mode = alphamultiply
+						}
+					}
+
+					text_single = {
+						parentanchor = bottom|hcenter
+						position = { -12 -34 }
+						text = "HP_HAREM_HEAD_LABEL"
+						using = Font_Size_Medium
+						max_width = 200
+					}
+					text_single = {
+						parentanchor = bottom|hcenter
+						position = { -12 -10 }
+						text = "HP_HAREM_HEAD_VACANT"
+						default_format = "#low"
+						using = Font_Size_Medium
+						max_width = 200
+					}
+				}
 			}
 
 			expand = {}
@@ -4644,7 +4691,7 @@ types harem_types {
 					}
 					text_single = {
 						visible = "[And( And( Character.MakeScope.Var('hp_harem_relative').IsSet, Not( Character.IsLocalPlayer ) ), Not( GetScriptedGui( 'hp_harem_is_head' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ) )]"
-						text = "[SelectLocalization( GetScriptedGui( 'hp_harem_has_step_relation' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), 'HP_HAREM_STEP_RELATION', 'HP_HAREM_VANILLA_RELATION' )]"
+						text = "[SelectLocalization( GetScriptedGui( 'hp_harem_has_step_relation' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), 'HP_HAREM_STEP_RELATION', SelectLocalization( GetScriptedGui( 'hp_harem_left_by_last_ruler' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), 'HP_HAREM_LATE_RELATION', 'HP_HAREM_VANILLA_RELATION' ) )]"
 						default_format = "#low"
 						max_width = 150
 						elide = right

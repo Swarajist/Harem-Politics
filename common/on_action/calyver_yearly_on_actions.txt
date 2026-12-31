@@ -167,6 +167,9 @@ calyver_consort_events_on_actions = {
 
 calyver_ruler_events_on_actions = {
 	trigger = {			# On_actions can have triggers. If an on_action fires and its trigger returns false, nothing happens
+		# Harem Politics: every event below needs several consorts. Without this, seven checks a quarter were queued for every ruler of a faith that
+		# accepts harems, most of whom have one wife or none
+		any_consort = { count >= 2 }
 		hp_accepts_harems = yes
 		is_landed_or_landless_administrative_or_theocratic = yes
 	}

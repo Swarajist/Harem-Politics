@@ -1,0 +1,6 @@
+﻿## Harem Politics ##
+# "Consort Invalid" (zz_hp_messages_override.txt)
+hp_consort_invalidated = {
+	display = hidden
+	group = diplomacy
+}

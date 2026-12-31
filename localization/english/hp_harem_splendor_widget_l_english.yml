@@ -110,7 +110,7 @@
 
  ### The Baseline breakdown: the parts beside the harem's own ###
  HP_SPL_BD_CROWDING: "Crowding: consorts beyond [GetPlayer.MakeScope.ScriptValue('hp_spl_consort_cap')|0] count half"
- HP_SPL_BD_ADULTS: "Close Family"
+ HP_SPL_BD_ADULTS: "Family"
  HP_SPL_BD_OLD: "[hp_old_harem|E]"
  HP_SPL_BD_OLD_VALUE: "@hp_splendor_icon! #underline [GetPlayer.MakeScope.ScriptValue('hp_spl_old_term')|+=0]#!"
  HP_SPL_BD_OLD_TT: "#T $game_concept_hp_old_harem$#!\n$EFFECT_LIST_BULLET$Members ([GetPlayer.MakeScope.ScriptValue('hp_spl_old_count')|0]), each as much as an average [consort|E]: [GetPlayer.MakeScope.ScriptValue('hp_spl_harem_old')|+=0][AddLocalizationIf( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_old_spending_part'), '(CFixedPoint)0' ), 'HP_SPL_BD_OLD_TT_SPENDING' )]"
@@ -134,7 +134,7 @@
  HP_SPLENDOR_PANEL_EXPECTED: "Expected of your rank and realm: #high [GetPlayer.Custom('hp_splendor_expected_level_name')]#! #weak ([GetPlayer.MakeScope.ScriptValue('hp_splendor_expected_level')|0]/7, [GetPlayer.MakeScope.ScriptValue('calyver_harem_splendor_expected')|0] Splendor)#!"
  HP_SPLENDOR_PANEL_LEVELS: "Levels"
  HP_SPLENDOR_PANEL_MEMBERS: "What Each Brings"
- HP_SPLENDOR_PANEL_MEMBERS_TT: "Consorts bring more the better their beauty, birth, education and art, and the better they are kept; children and close family, by their care. Members of the [hp_old_harem|E] each bring as much as an average consort. No one takes any away.\n\nHarem upkeep, crowding and the rest are in the Baseline's breakdown"
+ HP_SPLENDOR_PANEL_MEMBERS_TT: "Consorts bring more the better their beauty, birth, education and art, and the better they are kept; children and family, by their care. Members of the [hp_old_harem|E] each bring as much as an average consort. No one takes any away.\n\nHarem upkeep, crowding and the rest are in the Baseline's breakdown"
  HP_SPLENDOR_PANEL_NO_MEMBERS: "No one lives in your harem"
  HP_SPLENDOR_PANEL_STORES: "Endowment: [GetPlayer.MakeScope.ScriptValue('hp_spl_endowment_term')|V0]/[GetPlayer.MakeScope.ScriptValue('hp_spl_endowment_max')|0]    Favor to spare: [GetPlayer.MakeScope.ScriptValue('hp_spl_surplus_term')|V0]/100"
  HP_SPLENDOR_PANEL_STORES_TT: "#T Endowment#!\nWhat the $hp_harem_keeper_court_position$ laid by for the quarters in earlier years. Nothing is added to it now. Your heir inherits it.\n\n#T Favor to Spare#!\nThe [consort_favor|E] your household had to give at the last update and no one could take. It shows in the harem's Splendor instead"

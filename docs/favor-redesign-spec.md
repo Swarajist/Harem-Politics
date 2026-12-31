@@ -825,9 +825,9 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 
 ## 22p. The Old Harem (2026-12-31, user's design)
 
-- **Two kinds of grown household members:** the Family (`hp_household_family_trigger`: parents, grandparents, children, siblings, aunts and uncles) as before; everyone
-  else is the **Old Harem** (`hp_old_harem_member_trigger`): the late parent's consorts, the ruler's own former consorts who stayed to raise a child
-  (`var:hp_old_harem_of`), step relations and more distant kin.
+- **Two kinds of grown household members:** the Family (`hp_household_family_trigger`: every kin by blood, cousins, nieces and granddaughters too); everyone
+  else is the **Old Harem** (`hp_old_harem_member_trigger`): the last ruler's consorts, the ruler's own former consorts who stayed to raise a child
+  (`var:hp_old_harem_of`), and step relations.
 - **The Old Harem** claims no favor, has no vote (`hp_auth_member_points`), has no bar or standing of its own, and costs a concubine's upkeep. Each brings the
   Splendor of an ordinary consort (`hp_spl_points_consort`), times what spending makes of it, on a line of its own in the Baseline (`hp_spl_old_term`).
 - **Their young children:** the household's allowance (`hp_fav_kid_stake`) comes to their mother in full, outside the pot, and three quarters of it reach them
@@ -835,9 +835,13 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **A childless concubine whose keeper dies** (any keeper, AI too, but not in a Four Consorts court) loses the trait, gets no former one, and is no kin by marriage:
   `hp_concubine_untie_effect`, `var:hp_untied_from`. The game can't forget a former keeper, so whatever asks for one checks the variable. An heir may take her, a Muslim too.
   Pregnant, or with a child even if dead, she keeps the tie.
-- **Event `hp_old_harem.0001`**, a week after a player inherits from a parent: everyone stays (75% of the late ruler's Splendor, `hp_spl_inherited`), the widows and
-  the concubines with children (50%), the widows (25%), or no one (none, and legitimacy lost). An option that keeps the same people as the one above isn't
-  shown. Whoever isn't kept leaves with their children under 16. Childless concubines who are kept get `var:hp_old_harem_of` and can still be taken.
+- **Event `hp_old_harem.0001`**, the day after a player inherits, from a parent, a brother or anyone else (`hp_old_harem_left_behind_trigger`; asked again after
+  a week, should the late ruler's court have taken longer to come over): everyone stays (75% of the late ruler's Splendor, `hp_spl_inherited`), only the
+  widows (50%), or no one (25%, and legitimacy lost). With only widows or only concubines, the middle one isn't shown. Whoever isn't kept leaves with their
+  children under 16. Who stays gets `var:hp_old_harem_of` (whose Old Harem), `var:hp_old_harem_from` (who left them) and, if they were married to them,
+  `var:hp_old_harem_widow` (`hp_old_harem_stay_effect`). Whose consorts they were is a word by kinship (`hp_late_kin`: father, brother, ... predecessor).
+- **Every heir** starts from 75% of the late ruler's Splendor, event or not (`hp_favor_player_change_effect`).
+- **"Consort Invalid"**, the game's own message, is hidden by a filter type of its own (`common/messages/zz_hp_messages_override.txt`).
 - **Event `.0002`**, a day after parting with a consort who has a young child of the ruler's at court (stays and raises them; goes without them; both go).
 - **Event `.0003`**, 20-40 days after `.0001`: the surviving parent wants their rivals gone from the Old Harem; the vengeful, ambitious, sadistic and callous want
   them dead. The compassionate and forgiving don't ask. All three only for a player who has the Harem window, outside the Four Consorts courts (`hp_old_harem_asked_trigger`).

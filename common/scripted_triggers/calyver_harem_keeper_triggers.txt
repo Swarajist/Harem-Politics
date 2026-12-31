@@ -18,11 +18,21 @@ calyver_harem_spending_unlocked_trigger = {
 	}
 }
 
+# Scope: a ruler. Their harem can have officers: whatever the government, nomads and tribes too, but not adventurers and herders
+hp_harem_has_offices_trigger = {
+	hp_accepts_harems = yes
+	NOR = {
+		government_has_flag = government_is_herder
+		government_has_flag = government_is_landless_adventurer
+		government_has_flag = cannot_be_vassal_or_liege
+	}
+}
+
 # Scope: a ruler. Their harem has room for a Harem Keeper, whatever their rank
 hp_harem_keeper_seat_trigger = {
 	is_ai = no
 	is_adult = yes
-	has_settled_harem_trigger = yes
+	hp_harem_has_offices_trigger = yes
 	NOT = { has_game_rule = consort_favor_off }
 }
 

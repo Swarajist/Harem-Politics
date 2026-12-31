@@ -1,10 +1,10 @@
 ﻿## Harem Politics: authority in the harem (common/script_values/calyver_harem_authority_values.txt) ##
 
-# Root = a ruler. Their harem has authority to fight over: a player's settled harem under the favor system, and not a
+# Root = a ruler. Their harem has authority to fight over: a player's harem under the favor system, and not a
 # Four Consorts court (which keeps its own hierarchy).
 calyver_harem_authority_active_trigger = {
 	is_ai = no
-	has_settled_harem_trigger = yes
+	hp_harem_has_offices_trigger = yes
 	NOT = { has_game_rule = consort_favor_off }
 	can_have_four_consorts_trigger = no
 }

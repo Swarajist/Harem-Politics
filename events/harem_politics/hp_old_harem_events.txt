@@ -19,12 +19,6 @@ scripted_trigger hp_old_harem_0001_concubines_trigger = {
 		always = yes
 	}
 }
-scripted_trigger hp_old_harem_0001_childless_trigger = {
-	any_in_list = {
-		list = hp_old_childless
-		always = yes
-	}
-}
 scripted_trigger hp_old_harem_0003_several_trigger = {
 	any_in_list = {
 		list = hp_old_rivals
@@ -46,67 +40,33 @@ scripted_trigger hp_old_harem_0002_several_trigger = {
 
 # Harem Politics: the Old Harem (hp_old_harem_triggers.txt)
 
-# Root = a player's ruler, a week after inheriting from a parent (scope:hp_late_ruler). What becomes of the consorts the parent left at court: the widows, the
-# concubines who bore a child, and those who bore none and have had no tie to anyone since the death (hp_concubine_untie_effect). Whoever isn't kept leaves,
-# with their young children. The fewer are kept, the less of the late ruler's Splendor stays: 75, 50, 25 percent or none. An option that would keep the
-# same people as the one above it isn't shown. The ruler's own mother is Family and not asked about. Without a choice nothing changes.
+# Root = a player's ruler, a day after inheriting from scope:hp_late_ruler, whoever they were to them. What becomes of the consorts left at court: the widows
+# and the concubines (hp_old_harem_left_behind_trigger). Whoever isn't kept leaves, with their young children. The fewer are kept, the less of the late
+# ruler's Splendor stays: 75, 50 or 25 percent. With only widows or only concubines, there is nothing between all and none. The ruler's kin by blood
+# are Family and not asked about. Without a choice nothing changes.
 hp_old_harem.0001 = {
 	type = character_event
-	title = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { scope:hp_late_ruler = { is_female = yes } }
-				desc = hp_old_harem.0001.t_mother
-			}
-			desc = hp_old_harem.0001.t
-		}
-	}
+	title = hp_old_harem.0001.t
 	desc = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { hp_old_harem_0001_several_trigger = no }
 				desc = hp_old_harem.0001.desc_one
 			}
-			triggered_desc = {
-				trigger = {
-					hp_old_harem_0001_widows_trigger = yes
-					OR = {
-						hp_old_harem_0001_concubines_trigger = yes
-						hp_old_harem_0001_childless_trigger = yes
-					}
-				}
-				desc = hp_old_harem.0001.desc_both
-			}
-			desc = hp_old_harem.0001.desc_alike
+			desc = hp_old_harem.0001.desc
 		}
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					any_in_list = {
-						list = hp_old_siblings
-						count >= 2
-					}
-				}
-				desc = hp_old_harem.0001.desc_siblings
-			}
-			triggered_desc = {
-				trigger = { exists = scope:hp_old_sibling }
-				desc = hp_old_harem.0001.desc_sibling
-			}
-		}
-		desc = hp_old_harem.0001.desc_end
 	}
 	window = big_event_window
 	theme = family
 	override_background = { reference = sitting_room }
 	left_portrait = {
 		character = scope:hp_old_speaker
-		animation = worry
+		animation = personality_content
 	}
 	center_portrait = {
 		character = scope:hp_old_second
 		trigger = { exists = scope:hp_old_second }
-		animation = sadness
+		animation = idle
 	}
 	# The ruler, or another consort while they are too small to stand beside grown people
 	right_portrait = {
@@ -117,15 +77,32 @@ hp_old_harem.0001 = {
 
 	trigger = {
 		hp_old_harem_asked_trigger = yes
-		any_courtier = {
-			OR = {
-				hp_old_harem_inherited_trigger = { LIEGE = root }
-				hp_old_harem_untied_trigger = { LIEGE = root }
+		NOT = { has_character_flag = hp_old_harem_asked }
+		trigger_if = {
+			limit = { exists = scope:hp_late_ruler }
+			any_courtier = {
+				hp_old_harem_left_behind_trigger = {
+					LIEGE = root
+					LATE = scope:hp_late_ruler
+				}
+			}
+		}
+		# Started from the console
+		trigger_else = {
+			any_courtier = {
+				OR = {
+					hp_old_harem_inherited_trigger = { LIEGE = root }
+					hp_old_harem_untied_trigger = { LIEGE = root }
+				}
 			}
 		}
 	}
 
 	immediate = {
+		add_character_flag = {
+			flag = hp_old_harem_asked
+			days = 10
+		}
 		# Started from the console: whichever parent is dead
 		if = {
 			limit = { NOT = { exists = scope:hp_late_ruler } }
@@ -143,18 +120,19 @@ hp_old_harem.0001 = {
 		}
 		every_courtier = {
 			limit = {
-				OR = {
-					hp_old_harem_inherited_trigger = { LIEGE = root }
-					hp_old_harem_untied_trigger = { LIEGE = root }
+				hp_old_harem_left_behind_trigger = {
+					LIEGE = root
+					LATE = scope:hp_late_ruler
 				}
 			}
 			add_to_list = hp_old_consorts
 			if = {
-				limit = { hp_old_harem_untied_trigger = { LIEGE = root } }
-				add_to_list = hp_old_childless
-			}
-			else_if = {
-				limit = { hp_old_harem_widow_trigger = { LIEGE = root } }
+				limit = {
+					hp_old_harem_widow_of_trigger = {
+						LIEGE = root
+						LATE = scope:hp_late_ruler
+					}
+				}
 				add_to_list = hp_old_widows
 				# Those of her family who rule, and whom it concerns
 				every_close_family_member = {
@@ -183,19 +161,6 @@ hp_old_harem.0001 = {
 					}
 					add_to_list = hp_old_concubines_children
 				}
-				if = {
-					limit = {
-						scope:hp_old_parent = { is_in_list = hp_old_childless }
-					}
-					add_to_list = hp_old_childless_children
-				}
-				if = {
-					limit = {
-						is_sibling_of = root
-						hp_old_harem_young_child_trigger = { RULER = root }
-					}
-					add_to_list = hp_old_siblings
-				}
 			}
 		}
 		# The eldest widow speaks for them, or else the eldest concubine. A second stands by, and a third
@@ -221,18 +186,6 @@ hp_old_harem.0001 = {
 				list = hp_old_consorts
 				limit = { this != scope:hp_old_speaker }
 				save_scope_as = hp_old_second
-			}
-		}
-		if = {
-			limit = {
-				any_in_list = {
-					list = hp_old_siblings
-					always = yes
-				}
-			}
-			random_in_list = {
-				list = hp_old_siblings
-				save_scope_as = hp_old_sibling
 			}
 		}
 		if = {
@@ -289,34 +242,13 @@ hp_old_harem.0001 = {
 				round = yes
 			}
 		}
-		set_variable = {
-			name = hp_old_spl_0
-			value = {
-				value = var:hp_spl_inherited
-				multiply = 0
-				round = yes
-			}
-		}
 		hp_old_harem_cost_effect = {
 			NAME = widows
 			LIST = hp_old_widows
 		}
 		hp_old_harem_cost_effect = {
-			NAME = mothers
-			LIST = hp_old_concubines
-		}
-		hp_old_harem_cost_effect = {
 			NAME = all
-			LIST = hp_old_childless
-		}
-		# Each with those the option above it keeps
-		change_variable = {
-			name = hp_old_cost_mothers
-			add = var:hp_old_cost_widows
-		}
-		change_variable = {
-			name = hp_old_cost_all
-			add = var:hp_old_cost_mothers
+			LIST = hp_old_consorts
 		}
 	}
 
@@ -347,12 +279,11 @@ hp_old_harem.0001 = {
 			}
 		}
 		hidden_effect = {
-			# Those without a tie to the late ruler belong to the household now
 			every_in_list = {
-				list = hp_old_childless
-				set_variable = {
-					name = hp_old_harem_of
-					value = root
+				list = hp_old_consorts
+				hp_old_harem_stay_effect = {
+					RULER = root
+					LATE = scope:hp_late_ruler
 				}
 			}
 		}
@@ -369,91 +300,15 @@ hp_old_harem.0001 = {
 		ai_chance = { base = 100 }
 	}
 
-	# The widows and those who bore the late ruler a child
-	option = {
-		trigger = {
-			hp_old_harem_0001_concubines_trigger = yes
-			hp_old_harem_0001_childless_trigger = yes
-		}
-		name = {
-			trigger = { hp_old_harem_0001_widows_trigger = yes }
-			text = hp_old_harem.0001.b
-		}
-		name = {
-			trigger = { hp_old_harem_0001_widows_trigger = no }
-			text = hp_old_harem.0001.b_no_widows
-		}
-		if = {
-			limit = { hp_old_harem_0001_widows_trigger = yes }
-			custom_tooltip = hp_old_harem.0001.b.tt
-		}
-		else = { custom_tooltip = hp_old_harem.0001.b_no_widows.tt }
-		custom_tooltip = hp_old_harem.0001.splendor_50.tt
-		custom_tooltip = hp_old_harem.0001.upkeep_mothers.tt
-		custom_tooltip = hp_old_harem.0001.dismiss_later.tt
-		every_in_list = {
-			list = hp_old_widows
-			custom = hp_old_harem_custom_stays
-			add_opinion = {
-				target = root
-				modifier = hp_old_harem_let_stay_opinion
-			}
-		}
-		every_in_list = {
-			list = hp_old_concubines
-			custom = hp_old_harem_custom_stays
-			add_opinion = {
-				target = root
-				modifier = hp_old_harem_let_stay_opinion
-			}
-		}
-		every_in_list = {
-			list = hp_old_childless
-			custom = hp_old_harem_custom_leaves
-			add_opinion = {
-				target = root
-				modifier = hp_old_harem_sent_away_opinion
-			}
-		}
-		every_in_list = {
-			list = hp_old_childless_children
-			custom = hp_old_harem_custom_children
-			add_opinion = {
-				target = root
-				modifier = hp_old_harem_parent_sent_away_opinion
-			}
-		}
-		hidden_effect = {
-			every_in_list = {
-				list = hp_old_childless
-				hp_old_harem_send_away_effect = {
-					RULER = root
-					CHILDREN = yes
-				}
-			}
-		}
-		hp_old_harem_inherit_splendor_effect = { KEPT = 50 }
-		# The surviving parent may have something to say about it
-		trigger_event = {
-			id = hp_old_harem.0003
-			days = { 20 40 }
-		}
-		stress_impact = { compassionate = minor_stress_impact_gain }
-		ai_chance = { base = 0 }
-	}
-
 	# Only the widows
 	option = {
 		trigger = {
 			hp_old_harem_0001_widows_trigger = yes
-			OR = {
-				hp_old_harem_0001_concubines_trigger = yes
-				hp_old_harem_0001_childless_trigger = yes
-			}
+			hp_old_harem_0001_concubines_trigger = yes
 		}
 		name = hp_old_harem.0001.c
 		custom_tooltip = hp_old_harem.0001.c.tt
-		custom_tooltip = hp_old_harem.0001.splendor_25.tt
+		custom_tooltip = hp_old_harem.0001.splendor_50.tt
 		custom_tooltip = hp_old_harem.0001.upkeep_widows.tt
 		custom_tooltip = hp_old_harem.0001.dismiss_later.tt
 		every_in_list = {
@@ -473,23 +328,7 @@ hp_old_harem.0001 = {
 			}
 		}
 		every_in_list = {
-			list = hp_old_childless
-			custom = hp_old_harem_custom_leaves
-			add_opinion = {
-				target = root
-				modifier = hp_old_harem_sent_away_opinion
-			}
-		}
-		every_in_list = {
 			list = hp_old_concubines_children
-			custom = hp_old_harem_custom_children
-			add_opinion = {
-				target = root
-				modifier = hp_old_harem_parent_sent_away_opinion
-			}
-		}
-		every_in_list = {
-			list = hp_old_childless_children
 			custom = hp_old_harem_custom_children
 			add_opinion = {
 				target = root
@@ -505,14 +344,14 @@ hp_old_harem.0001 = {
 				}
 			}
 			every_in_list = {
-				list = hp_old_childless
-				hp_old_harem_send_away_effect = {
+				list = hp_old_widows
+				hp_old_harem_stay_effect = {
 					RULER = root
-					CHILDREN = yes
+					LATE = scope:hp_late_ruler
 				}
 			}
 		}
-		hp_old_harem_inherit_splendor_effect = { KEPT = 25 }
+		hp_old_harem_inherit_splendor_effect = { KEPT = 50 }
 		# The surviving parent may have something to say about it
 		trigger_event = {
 			id = hp_old_harem.0003
@@ -530,7 +369,7 @@ hp_old_harem.0001 = {
 			custom_tooltip = hp_old_harem.0001.d.tt
 		}
 		else = { custom_tooltip = hp_old_harem.0001.d_one.tt }
-		custom_tooltip = hp_old_harem.0001.splendor_0.tt
+		custom_tooltip = hp_old_harem.0001.splendor_25.tt
 		custom_tooltip = hp_old_harem.0001.upkeep_none.tt
 		add_legitimacy_effect = { LEGITIMACY = medium_legitimacy_loss }
 		every_in_list = {
@@ -566,7 +405,7 @@ hp_old_harem.0001 = {
 				}
 			}
 		}
-		hp_old_harem_inherit_splendor_effect = { KEPT = 0 }
+		hp_old_harem_inherit_splendor_effect = { KEPT = 25 }
 		stress_impact = {
 			compassionate = medium_stress_impact_gain
 			generous = minor_stress_impact_gain
@@ -581,9 +420,7 @@ hp_old_harem.0001 = {
 			remove_variable = hp_old_spl_75
 			remove_variable = hp_old_spl_50
 			remove_variable = hp_old_spl_25
-			remove_variable = hp_old_spl_0
 			remove_variable = hp_old_cost_all
-			remove_variable = hp_old_cost_mothers
 			remove_variable = hp_old_cost_widows
 			calyver_harem_upkeep_update_effect = yes
 			calyver_refresh_open_harem_window_effect = yes

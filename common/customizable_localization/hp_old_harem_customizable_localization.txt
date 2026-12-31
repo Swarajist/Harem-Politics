@@ -11,3 +11,178 @@ hp_old_harem_wives = {
 		localization_key = hp_old_harem_wives_word
 	}
 }
+
+# Root = a ruler, scope:second = the one before them, dead. What they were to root: father, brother, ... or predecessor
+hp_late_kin = {
+	type = character
+
+	text = {
+		trigger = {
+			scope:second = {
+				is_parent_of = root
+				is_female = no
+			}
+		}
+		localization_key = relation_father
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_parent_of = root
+				is_female = yes
+			}
+		}
+		localization_key = relation_mother
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_sibling_of = root
+				is_female = no
+			}
+		}
+		localization_key = relation_brother
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_sibling_of = root
+				is_female = yes
+			}
+		}
+		localization_key = relation_sister
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_child_of = root
+				is_female = no
+			}
+		}
+		localization_key = relation_son
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_child_of = root
+				is_female = yes
+			}
+		}
+		localization_key = relation_daughter
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_grandparent_of = root
+				is_female = no
+			}
+		}
+		localization_key = relation_grandfather
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_grandparent_of = root
+				is_female = yes
+			}
+		}
+		localization_key = relation_grandmother
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_grandchild_of = root
+				is_female = no
+			}
+		}
+		localization_key = relation_grandson
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_grandchild_of = root
+				is_female = yes
+			}
+		}
+		localization_key = relation_granddaughter
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_uncle_or_aunt_of = root
+				is_female = no
+			}
+		}
+		localization_key = relation_uncle
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_uncle_or_aunt_of = root
+				is_female = yes
+			}
+		}
+		localization_key = relation_aunt
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_nibling_of = root
+				is_female = no
+			}
+		}
+		localization_key = relation_nephew
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_nibling_of = root
+				is_female = yes
+			}
+		}
+		localization_key = relation_niece
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_cousin_of = root
+				is_female = no
+			}
+		}
+		localization_key = relation_cousin
+	}
+	text = {
+		trigger = {
+			scope:second = {
+				is_cousin_of = root
+				is_female = yes
+			}
+		}
+		localization_key = relation_cousin_female
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_late_kin_predecessor
+	}
+}
+
+# Root = one of the Old Harem, left by the last ruler and let stay (hp_old_harem_stay_effect). What they were to them
+hp_late_consort_word = {
+	type = character
+
+	text = {
+		trigger = {
+			has_variable = hp_old_harem_widow
+			is_female = yes
+		}
+		localization_key = hp_late_consort_wife
+	}
+	text = {
+		trigger = { has_variable = hp_old_harem_widow }
+		localization_key = hp_late_consort_husband
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_late_consort_concubine
+	}
+}

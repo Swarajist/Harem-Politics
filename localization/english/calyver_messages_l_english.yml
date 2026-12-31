@@ -78,3 +78,5 @@
  # Custom tooltips #
  custom.every_faith_rite: "Every [actor.GetFaith.GetAdjectiveNoTooltip] [rite|E]"
  
+ message_filter_hp_consort_invalidated: "@marriage_icon! Consort Invalid"
+ message_filter_hp_consort_invalidated_desc: "One of your [consorts|E] is no longer your [consort|E], by the rules of your [faith|E] or [culture|E]"
