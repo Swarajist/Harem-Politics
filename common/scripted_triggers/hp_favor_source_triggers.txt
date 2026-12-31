@@ -42,7 +42,6 @@ hp_mother_is_neglectful_trigger = {
 }
 hp_mother_is_self_serving_trigger = {
 	OR = {
-		has_trait = ambitious
 		has_trait = greedy
 		has_trait = arrogant
 	}

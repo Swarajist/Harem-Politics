@@ -158,12 +158,6 @@ hp_why_allies = {
 		localization_key = HP_WHY_ALLIES_1
 	}
 	text = {
-		trigger = {
-			has_variable = hp_patron
-		}
-		localization_key = HP_WHY_ALLIES_2
-	}
-	text = {
 		fallback = yes
 		localization_key = HP_WHY_ALLIES
 	}

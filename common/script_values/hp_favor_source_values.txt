@@ -563,18 +563,9 @@ hp_claim_pts_intellect = {
 		}
 	}
 }
-# Other standing: a Forgotten concubine who pawned her jewels to keep up appearances; one whom the Head of the Harem
-# brought in, 2, or 4 if the Head is the ruler's kin
+# Other standing: one whom the Head of the Harem recommended and speaks for (hp_patron_effects.txt), 2, or 4 if the Head is the ruler's kin
 hp_claim_pts_other = {
 	value = 0
-	if = {
-		limit = {
-			has_character_modifier = hp_neglect_pawned_jewels_modifier
-			var:favor < unfavored_consort_lower_limit
-		}
-		add = 2
-	}
-	# Recommended by the Head of the Harem, who speaks for them (hp_patron_effects.txt)
 	if = {
 		limit = {
 			has_variable = hp_patron

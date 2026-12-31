@@ -21,7 +21,7 @@
  hp_neglect_forsaken_modifier: "Forsaken"
  hp_neglect_forsaken_modifier_desc: "Nobody visits this character any more."
  hp_neglect_pawned_jewels_modifier: "Pawned Jewels"
- hp_neglect_pawned_jewels_modifier_desc: "This character has sold jewels to keep up appearances. It is shameful, but it keeps them in sight."
+ hp_neglect_pawned_jewels_modifier_desc: "This character has sold their jewels to get by, and everyone knows it."
  hp_neglect_bitter_modifier: "Bitter"
  hp_neglect_bitter_modifier_desc: "This character resents those raised above them, and watches them closely."
 

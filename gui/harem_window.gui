@@ -4705,6 +4705,14 @@ types harem_types {
 					layoutpolicy_horizontal = expanding
 					expand = {}
 					text_single = {
+						visible = "[GetScriptedGui('hp_harem_sole_consort').IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End )]"
+						text = "HP_HAREM_SOLE_CONSORT"
+						default_format = "#low"
+						using = Font_Size_Small
+						max_width = 230
+						tooltip = "HP_HAREM_SOLE_CONSORT_TT"
+					}
+					text_single = {
 						visible = "[GetScriptedGui('hp_harem_dismissal_locked').IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End )]"
 						text = "HP_HAREM_DISMISSAL_LOCKED"
 						using = Font_Size_Small

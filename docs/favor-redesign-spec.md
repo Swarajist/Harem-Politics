@@ -157,7 +157,6 @@ Her claim never drops below 1, except where noted.
 | Backing at court | Head of the Harem or officers friendly to her: +1/+2, max +4 |
 | Health | Ill or wounded −2, disfigured −3 |
 | States | Imprisoned or banished: no claim |
-| Neglect | Pawned Jewels +2 (section 10) |
 
 **Body traits.** If the ruler has the same trait, a negative doesn't apply.
 
@@ -250,7 +249,7 @@ a Beloved mother with 3 children at High wins about +7 a month extra.
 |---|---|
 | **Nurturing** (Compassionate, Generous, Humble, Honest) | 100%, and she redirects up to **25%** of her own income, but only as much as brings each child to Pampered (2.0 × need) |
 | **Balanced** (default) | 60% |
-| **Self-serving** (Ambitious, Greedy, Arrogant) | 35%; she keeps the rest, including what she claimed in their name |
+| **Self-serving** (Greedy, Arrogant; Ambitious only makes a Kingmaker, 2026-12-31) | 35%; she keeps the rest, including what she claimed in their name |
 | **Neglectful** (Callous, Sadistic) | 15% |
 | **Kingmaker** (Ambitious with a son who can inherit) | Sons who can inherit as Nurturing (with pressure); daughters 20% (the other way round where the succession favors daughters; either where it favors neither, 2026-12-30) |
 
@@ -341,7 +340,7 @@ All are our own `hp_` modifiers, **with no fertility effects** (the tiers alread
 | Malnourished (replaces Underfed after 6 months at Forgotten) | Forgotten | −0.5 health, −10 attraction |
 | Ailing | Forgotten | Yearly chance of vanilla Ill |
 | Forsaken | Forgotten | +25% stress gain; after 3+ years, a chance of vanilla Depressed (a lifelong trait) |
-| Pawned Jewels | Forgotten | **−0.3 monthly prestige *(tune)*, +2 claim points**: she sells her jewels to keep up appearances |
+| Pawned Jewels | Forgotten | **−0.3 monthly prestige *(tune)*** (no claim points since 2026-12-31): she sells her jewels to get by |
 | Bitter | Forgotten | +2 intrigue, −20 opinion of Favored and Beloved consorts. Feeds the intrigue plots and later grievance. |
 
 - **Chance:** each update, 4% at Unfavored (at most 2 conditions) or 8% at Forgotten (at most 3). High spending

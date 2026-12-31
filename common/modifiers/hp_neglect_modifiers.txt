@@ -39,7 +39,6 @@ hp_neglect_forsaken_modifier = {
 	icon = social_negative
 	stress_gain_mult = 0.25
 }
-# Also +2 claim points while Forgotten (hp_claim_pts_other)
 hp_neglect_pawned_jewels_modifier = {
 	icon = prestige_negative
 	monthly_prestige = -0.3

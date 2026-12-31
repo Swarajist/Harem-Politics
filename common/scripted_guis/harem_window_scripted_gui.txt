@@ -145,6 +145,24 @@ hp_harem_boosted = {
 	saved_scopes = { liege }
 	is_shown = { has_character_modifier = favor_boost_modifier }
 }
+# Root = a consort; scope:liege = the keeper. No favor yet, only because no other grown consort competes for it (calyver_has_favor_harem_trigger)
+hp_harem_sole_consort = {
+	scope = character
+	saved_scopes = { liege }
+	is_shown = {
+		NOT = { has_variable = favor }
+		is_consort_of = scope:liege
+		is_adult = yes
+		is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:liege }
+		scope:liege = {
+			NOT = { has_game_rule = consort_favor_off }
+			hp_accepts_harems = yes
+			is_landed_or_landless_administrative = yes
+			is_attracted_to_gender_of = root
+			calyver_has_favor_harem_trigger = no
+		}
+	}
+}
 hp_harem_is_head = {
 	scope = character
 	saved_scopes = { liege }
