@@ -581,22 +581,6 @@ hp_favor_player_update_effect = {
 		}
 	}
 
-	# Who won the most, for the tooltip on competition
-	clear_variable_list = hp_fav_top
-	ordered_in_list = {
-		variable = hp_fav_claimants
-		limit = { is_consort_of = scope:harem_liege }
-		order_by = var:hp_fav_received
-		max = 4
-		check_range_bounds = no
-		scope:harem_liege = {
-			add_to_variable_list = {
-				name = hp_fav_top
-				target = prev
-			}
-		}
-	}
-
 	# What the pot couldn't place: it goes to show (hp_spl_surplus_term)
 	set_variable = {
 		name = hp_fav_surplus
@@ -2173,7 +2157,6 @@ hp_favor_ai_set_tier_effect = {
 hp_favor_clear_player_state_effect = {
 	if = {
 		limit = { has_variable = hp_fav_pot }
-		clear_variable_list = hp_fav_top
 		remove_variable = hp_fav_pot
 		remove_variable = hp_fav_base
 		remove_variable = hp_fav_floor_each

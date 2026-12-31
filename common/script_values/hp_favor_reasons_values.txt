@@ -399,30 +399,90 @@ hp_why_absent = {
 }
 
 ### All together ###
-hp_why_lasting = {
-	value = 0
-	add = hp_why_rank
-	add = hp_why_age
-	add = hp_why_looks
-	add = hp_why_taste
-	add = hp_why_art
-	add = hp_why_wits
-	add = hp_why_allies
-	add = hp_why_health
-	add = hp_why_temper
-	add = hp_why_bond
-	add = hp_why_kinship
-	add = hp_why_seniority
-	add = hp_why_regard
+# 1 if the slight reasons are worth a line as well: there are no more than five of any weight
+hp_why_slight_shown = {
+	value = 1
+	if = {
+		limit = { hp_why_count > 5 }
+		value = 0
+	}
 }
-hp_why_passing = {
+hp_why_count = {
 	value = 0
-	add = hp_why_boost
-	add = hp_why_novelty
-	add = hp_why_perfume
-	add = hp_why_nights
-	add = hp_why_gifts
-	add = hp_why_events
+	if = {
+		limit = { NOT = { hp_size_rank = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_age = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_looks = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_taste = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_art = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_wits = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_allies = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_health = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_temper = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_bond = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_kinship = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_seniority = 0 } }
+		add = 1
+	}
+	if = {
+		limit = { NOT = { hp_size_regard = 0 } }
+		add = 1
+	}
+}
+# 1 if nothing of their own speaks for them
+hp_why_plain = {
+	value = 0
+	if = {
+		limit = {
+			hp_size_rank <= 0
+			hp_size_age <= 0
+			hp_size_looks <= 0
+			hp_size_taste <= 0
+			hp_size_art <= 0
+			hp_size_wits <= 0
+			hp_size_allies <= 0
+			hp_size_health <= 0
+			hp_size_temper <= 0
+			hp_size_bond <= 0
+			hp_size_kinship <= 0
+			hp_size_seniority <= 0
+			hp_size_regard <= 0
+		}
+		value = 1
+	}
 }
 # 1 if anything is passing
 hp_why_passing_shown = {
@@ -1034,60 +1094,6 @@ hp_size_sway = {
 	}
 	else_if = {
 		limit = { hp_why_sway <= -0.5 }
-		value = -1
-	}
-}
-hp_size_lasting = {
-	value = 0
-	if = {
-		limit = { hp_why_lasting >= 11 }
-		value = 3
-	}
-	else_if = {
-		limit = { hp_why_lasting >= 5 }
-		value = 2
-	}
-	else_if = {
-		limit = { hp_why_lasting >= 1 }
-		value = 1
-	}
-	else_if = {
-		limit = { hp_why_lasting <= -11 }
-		value = -3
-	}
-	else_if = {
-		limit = { hp_why_lasting <= -5 }
-		value = -2
-	}
-	else_if = {
-		limit = { hp_why_lasting <= -1 }
-		value = -1
-	}
-}
-hp_size_passing = {
-	value = 0
-	if = {
-		limit = { hp_why_passing >= 5 }
-		value = 3
-	}
-	else_if = {
-		limit = { hp_why_passing >= 2.5 }
-		value = 2
-	}
-	else_if = {
-		limit = { hp_why_passing >= 0.5 }
-		value = 1
-	}
-	else_if = {
-		limit = { hp_why_passing <= -5 }
-		value = -3
-	}
-	else_if = {
-		limit = { hp_why_passing <= -2.5 }
-		value = -2
-	}
-	else_if = {
-		limit = { hp_why_passing <= -0.5 }
 		value = -1
 	}
 }

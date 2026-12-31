@@ -91,32 +91,20 @@ types hp_favor_tooltip_types
 				size = { 1 4 }
 			}
 			hp_favor_line = {
+				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
+				text = "HP_FAV_TT_MAIN"
+			}
+			hp_favor_line = {
 				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) )]"
 				text = "HP_FAV_TT_ABSENT"
 			}
-			hp_favor_line = {
-				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
-				text = "HP_FAV_TT_LASTING"
-				using = tooltip_below
-				tooltipwidget = {
-					hp_favor_lasting_tooltip = {}
-				}
+			widget = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_passing_shown'), '(CFixedPoint)0' )]"
+				size = { 1 4 }
 			}
 			hp_favor_line = {
 				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_passing_shown'), '(CFixedPoint)0' )]"
 				text = "HP_FAV_TT_PASSING"
-				using = tooltip_below
-				tooltipwidget = {
-					hp_favor_passing_tooltip = {}
-				}
-			}
-			hp_favor_line = {
-				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
-				text = "HP_FAV_TT_COMPETITION"
-				using = tooltip_below
-				tooltipwidget = {
-					hp_favor_competition_tooltip = {}
-				}
 			}
 			widget = {
 				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
@@ -204,24 +192,12 @@ types hp_favor_tooltip_types
 				size = { 1 4 }
 			}
 			hp_favor_line = {
+				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
+				text = "HP_KIN_TT_MAIN"
+			}
+			hp_favor_line = {
 				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) )]"
-				text = "HP_FAV_TT_ABSENT"
-			}
-			hp_favor_line = {
-				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
-				text = "HP_FAV_TT_LASTING"
-				using = tooltip_below
-				tooltipwidget = {
-					hp_standing_lasting_tooltip = {}
-				}
-			}
-			hp_favor_line = {
-				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
-				text = "HP_FAV_TT_COMPETITION"
-				using = tooltip_below
-				tooltipwidget = {
-					hp_favor_competition_tooltip = {}
-				}
+				text = "HP_KIN_TT_ABSENT"
 			}
 			widget = {
 				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
@@ -263,183 +239,6 @@ types hp_favor_tooltip_types
 			hp_favor_line = {
 				visible = "[And( InDebugMode, Character.MakeScope.Var('hp_fav_points').IsSet )]"
 				text = "HP_KIN_TT_DETAIL"
-			}
-		}
-
-		widget = {
-			name = "locked_frame"
-			size = { 100% 100% }
-			using = TooltipLockedFrame
-			alwaystransparent = yes
-		}
-	}
-
-	# On Main Reasons
-	type hp_favor_lasting_tooltip = widget {
-		alwaystransparent = no
-		using = GeneralTooltipSetup
-
-		widget = {
-			name = "background"
-			alwaystransparent = no
-			size = { 100% 100% }
-			using = DefaultTooltipBackgroundNoLockedFrame
-		}
-
-		vbox = {
-			set_parent_size_to_minimum = yes
-			margin = { 18 10 }
-			margin_bottom = 14
-			spacing = 4
-
-			hp_favor_line = {
-				text = "HP_FAV_LASTING_TITLE"
-			}
-			divider_light = {
-				layoutpolicy_horizontal = expanding
-			}
-			hp_favor_line = {
-				text = "HP_FAV_LASTING_LIST"
-			}
-		}
-
-		widget = {
-			name = "locked_frame"
-			size = { 100% 100% }
-			using = TooltipLockedFrame
-			alwaystransparent = yes
-		}
-	}
-
-	# The same for grown kin
-	type hp_standing_lasting_tooltip = widget {
-		alwaystransparent = no
-		using = GeneralTooltipSetup
-
-		widget = {
-			name = "background"
-			alwaystransparent = no
-			size = { 100% 100% }
-			using = DefaultTooltipBackgroundNoLockedFrame
-		}
-
-		vbox = {
-			set_parent_size_to_minimum = yes
-			margin = { 18 10 }
-			margin_bottom = 14
-			spacing = 4
-
-			hp_favor_line = {
-				text = "HP_KIN_LASTING_TITLE"
-			}
-			divider_light = {
-				layoutpolicy_horizontal = expanding
-			}
-			hp_favor_line = {
-				text = "HP_FAV_LASTING_LIST"
-			}
-		}
-
-		widget = {
-			name = "locked_frame"
-			size = { 100% 100% }
-			using = TooltipLockedFrame
-			alwaystransparent = yes
-		}
-	}
-
-	# On Temporary Reasons
-	type hp_favor_passing_tooltip = widget {
-		alwaystransparent = no
-		using = GeneralTooltipSetup
-
-		widget = {
-			name = "background"
-			alwaystransparent = no
-			size = { 100% 100% }
-			using = DefaultTooltipBackgroundNoLockedFrame
-		}
-
-		vbox = {
-			set_parent_size_to_minimum = yes
-			margin = { 18 10 }
-			margin_bottom = 14
-			spacing = 4
-
-			hp_favor_line = {
-				text = "HP_FAV_PASSING_TITLE"
-			}
-			divider_light = {
-				layoutpolicy_horizontal = expanding
-			}
-			hp_favor_line = {
-				text = "HP_FAV_PASSING_LIST"
-			}
-		}
-
-		widget = {
-			name = "locked_frame"
-			size = { 100% 100% }
-			using = TooltipLockedFrame
-			alwaystransparent = yes
-		}
-	}
-
-	# On Competition
-	type hp_favor_competition_tooltip = widget {
-		alwaystransparent = no
-		using = GeneralTooltipSetup
-
-		widget = {
-			name = "background"
-			alwaystransparent = no
-			size = { 100% 100% }
-			using = DefaultTooltipBackgroundNoLockedFrame
-		}
-
-		vbox = {
-			set_parent_size_to_minimum = yes
-			margin = { 18 10 }
-			margin_bottom = 14
-			spacing = 4
-
-			hp_favor_line = {
-				text = "HP_FAV_COMPETITION_TITLE"
-			}
-			divider_light = {
-				layoutpolicy_horizontal = expanding
-			}
-			hp_favor_line = {
-				text = "HP_FAV_COMPETITION_TEXT"
-			}
-			widget = {
-				size = { 1 4 }
-			}
-			hp_favor_line = {
-				text = "HP_FAV_COMPETITION_SPENDING"
-			}
-			hp_favor_line = {
-				visible = "[NotEqualTo_CFixedPoint( Character.MakeScope.ScriptValue('hp_size_sway'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_COMPETITION_SWAY"
-			}
-			widget = {
-				size = { 1 4 }
-			}
-			hp_favor_line = {
-				text = "HP_FAV_COMPETITION_RIVALS"
-			}
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				spacing = 2
-				datamodel = "[GetPlayer.MakeScope.GetList('hp_fav_top')]"
-
-				item = {
-					hp_favor_line = {
-						datacontext = "[Scope.GetCharacter]"
-						visible = "[And( Character.IsValid, Character.IsAlive )]"
-						text = "HP_FAV_COMPETITION_RIVAL"
-					}
-				}
 			}
 		}
 

@@ -613,96 +613,6 @@ hp_tri_expected = {
 	}
 }
 
-hp_tri_lasting = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_size_lasting = 3
-		}
-		localization_key = HP_TRI_UP_3
-	}
-	text = {
-		trigger = {
-			hp_size_lasting = 2
-		}
-		localization_key = HP_TRI_UP_2
-	}
-	text = {
-		trigger = {
-			hp_size_lasting = 1
-		}
-		localization_key = HP_TRI_UP_1
-	}
-	text = {
-		trigger = {
-			hp_size_lasting = -1
-		}
-		localization_key = HP_TRI_DOWN_1
-	}
-	text = {
-		trigger = {
-			hp_size_lasting = -2
-		}
-		localization_key = HP_TRI_DOWN_2
-	}
-	text = {
-		trigger = {
-			hp_size_lasting = -3
-		}
-		localization_key = HP_TRI_DOWN_3
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_TRI_LEVEL
-	}
-}
-
-hp_tri_passing = {
-	type = character
-
-	text = {
-		trigger = {
-			hp_size_passing = 3
-		}
-		localization_key = HP_TRI_UP_3
-	}
-	text = {
-		trigger = {
-			hp_size_passing = 2
-		}
-		localization_key = HP_TRI_UP_2
-	}
-	text = {
-		trigger = {
-			hp_size_passing = 1
-		}
-		localization_key = HP_TRI_UP_1
-	}
-	text = {
-		trigger = {
-			hp_size_passing = -1
-		}
-		localization_key = HP_TRI_DOWN_1
-	}
-	text = {
-		trigger = {
-			hp_size_passing = -2
-		}
-		localization_key = HP_TRI_DOWN_2
-	}
-	text = {
-		trigger = {
-			hp_size_passing = -3
-		}
-		localization_key = HP_TRI_DOWN_3
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_TRI_LEVEL
-	}
-}
-
 hp_tri_competition = {
 	type = character
 
@@ -926,5 +836,22 @@ hp_tri_spending = {
 	text = {
 		fallback = yes
 		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_why_competition = {
+	type = character
+
+	text = {
+		trigger = { hp_size_competition = -3 }
+		localization_key = HP_WHY_COMPETITION_1
+	}
+	text = {
+		trigger = { hp_size_competition = -2 }
+		localization_key = HP_WHY_COMPETITION_2
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WHY_COMPETITION
 	}
 }

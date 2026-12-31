@@ -802,13 +802,14 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   past-tense text).
 
 - **The favor tooltip** (2026-12-31, user's design; `gui/shared/00_hp_favor_tooltips.gui`): on every favor icon and bar in the Harem window and on
-  portraits. Current level, expected level (`hp_expected_favor`: the target with art and perfume, without the buckets, which fade), then three
-  links with their own tooltips, then the children. No numbers but in debug mode and for time left, and never "claim" or "pot" in the player's texts.
+  portraits. Current level, expected level (`hp_expected_favor`: the target with art and perfume, without the buckets, which fade), Main Reasons,
+  Temporary Reasons, Children. No numbers but in debug mode and for time left, and never "claim" or "pot" in the player's texts. The underlined words
+  (Main Reasons, Temporary Reasons, competition) open **general** explanations of how favor works, not more about this consort.
   - Triangles (`@hp_impact`, `hp_impact_icons.dds`) weigh everything: one to three up or down, a diamond for level. For a reason: 0.5, 2.5 and 5
-    points, 40 favor counting as a point; for Main Reasons as a whole 1, 5 and 11; for the expected level a gap of 40, 150 and 300.
-  - Main Reasons: what lasts, the strongest first. Temporary Reasons: Boosted Favor, new arrivals, perfume, nights, gifts and events, with the time
-    left (`hp_fav_boost_until`, `hp_fav_new_until`, `hp_fav_perfume_until`; the buckets by their fade). Competition: less than 93%, 75% and 50% of what
-    they could expect; household spending, the Head's favoritism, and the four who won the most (`hp_fav_top`).
+    points, 40 favor counting as a point; for the expected level a gap of 40, 150 and 300.
+  - Main Reasons: what lasts, the strongest first, slight ones left out if there are more than five; then favoritism, spending, and competition (some,
+    strong and fierce below 93%, 75% and 50% of what they could expect). Temporary Reasons: Boosted Favor, new arrivals, perfume, nights, gifts and events, with the time
+    left (`hp_fav_boost_until`, `hp_fav_new_until`, `hp_fav_perfume_until`; the buckets by their fade).
   - Children: what they bring their mother, a pregnancy, how she shares with them (its own tooltip), and each child with their care
     (`hp_fav_kids_list`). The standing of grown kin works the same way, without temporary reasons.
 
