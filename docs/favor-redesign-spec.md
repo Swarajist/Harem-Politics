@@ -196,7 +196,7 @@ Her claim never drops below 1, except where noted.
 Each update:
 
 1. **Floor:** everyone receives her even half of the base, whatever her claim.
-2. **Priority:** the Boost Favor consort's claim is met in full. Next, the children's part of Favored and Beloved
+2. **Priority:** three quarters of the Boost Favor consort's claim (the rest joins step 3; all of it until 2026-12-31). Next, the children's part of Favored and Beloved
    mothers' claims (section 6).
 3. **The rest:** the remaining pot (the other half of base, plus spending) goes to the remaining claims, pro rata
    with the γ curve.
@@ -262,7 +262,7 @@ or keep; the points are what being their mother is worth to the ruler.
 |---|---|
 | Any living child, son or daughter | +2 |
 | Landed (of the sex the succession favors), grown | +3 (count) / +5 (duke and above) |
-| Heir, grown | +6 |
+| Heir (the primary heir), at any age | +6 |
 
 - Capped at +12 in total.
 - Nothing if the child is dead or disinherited, or grown and imprisoned or hostile to her.
@@ -298,7 +298,7 @@ or keep; the points are what being their mother is worth to the ruler.
 
 ### Boost Favor (existing interaction, reworked)
 
-- Her claim points count ×1.5, and she's paid first in fulfilment.
+- Her claim points count ×1.5, and three quarters of her claim are paid first in fulfilment (`hp_fav_boost_first`).
 - The prestige cost, the 3-year duration, one consort at a time, and 4+ consorts are all kept.
 - The +24 lump and the catch-up gains are removed.
 

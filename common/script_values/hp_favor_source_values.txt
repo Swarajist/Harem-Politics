@@ -8,6 +8,7 @@ hp_fav_base_flat = 30
 hp_fav_base_per_member = 6
 hp_fav_target_months = 20 # earned favor settles at this many months of income
 hp_fav_points_to_claim = 1.5
+hp_fav_boost_first = 0.75 # part of a claim under Boost Favor that is paid before everyone else's
 hp_fav_kid_need = 1 # what a child needs a month
 hp_fav_nurturing_redirect = 0.25 # share of her own income a Nurturing mother may give her children
 hp_fav_pampered_ratio = 2 # a Nurturing mother tops her children up to this many times their need
@@ -432,7 +433,7 @@ hp_claim_pts_motherhood = {
 	}
 	add = hp_claim_pts_children
 }
-# The ruler's living children they have: 2 each, of either sex. Of the grown: the heir 6; of the sex the succession favors (either, where it favors neither)
+# The ruler's living children they have: 2 each, of either sex. The heir 6, at any age. Of the grown, of the sex the succession favors (either, where it favors neither)
 # landed duke and above 5, landed 3; nothing from the imprisoned or the hostile. Nothing from the disinherited. At most 12.
 hp_claim_pts_children = {
 	value = 0
@@ -454,12 +455,12 @@ hp_claim_pts_children = {
 		add = {
 			value = 2
 			if = {
+				limit = { scope:harem_liege.player_heir ?= this }
+				value = 6
+			}
+			else_if = {
 				limit = { is_adult = yes }
 				if = {
-					limit = { scope:harem_liege.player_heir ?= this }
-					value = 6
-				}
-				else_if = {
 					limit = {
 						calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
 						highest_held_title_tier >= tier_duchy

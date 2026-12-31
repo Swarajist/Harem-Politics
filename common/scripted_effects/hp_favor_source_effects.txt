@@ -467,7 +467,7 @@ hp_favor_player_update_effect = {
 			}
 		}
 	}
-	# Boost Favor is paid first, then the children's part of Favored and Beloved mothers, then everyone else
+	# Three quarters of a claim under Boost Favor are paid first (the rest is shared with everyone's), then the children's part of Favored and Beloved mothers, then everyone else
 	set_variable = {
 		name = hp_fav_pri1_share
 		value = 1
@@ -812,7 +812,7 @@ hp_favor_measure_tidy_effect = {
 }
 
 # Root = a consort of scope:harem_liege. Her claim points (stored by group), her own claim and her children's part; how
-# much of it is first priority (Boost Favor), second (the children's part of a Favored or Beloved mother) and regular.
+# much of it is first priority (three quarters, under Boost Favor), second (the children's part of a Favored or Beloved mother) and regular.
 hp_favor_state_claim_effect = {
 	save_scope_as = hp_fav_claimant
 	# Her harem children, marked for this update
@@ -921,6 +921,7 @@ hp_favor_state_claim_effect = {
 			value = {
 				value = var:hp_fav_claim
 				add = var:hp_fav_claim_kids
+				multiply = hp_fav_boost_first
 			}
 		}
 	}
