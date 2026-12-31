@@ -1768,7 +1768,7 @@ divorce_character_interaction = {
 					any_consort = {
 						fertility > 0.1
 					}
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 					allowed_more_concubines = yes
 				}
 			}
@@ -2662,7 +2662,7 @@ offer_concubine = {
 					any_consort = {
 						is_close_family_of = scope:puppet_or_actor
 					}
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 			}
 		}
@@ -2722,7 +2722,7 @@ offer_concubine = {
 					any_consort = {
 						is_close_family_of = scope:puppet_or_actor
 					}
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 			}
 		}
@@ -2808,7 +2808,7 @@ offer_concubine = {
 						is_close_family_of = scope:puppet_or_actor
 					}
 				}
-				allowed_more_spouses = no
+				hp_allowed_more_spouses_trigger = no
 			}
 			add = {
 				value = 10
@@ -3744,7 +3744,7 @@ request_concubine_interaction = {
 					}
 					trigger_else = {
 						any_consort = { count = 0 }
-						allowed_more_spouses = yes
+						hp_allowed_more_spouses_trigger = yes
 					}
 					can_be_taken_as_muslim_concubine_trigger = {  # Can a Muslim be taken as concubine?
 						CHARACTER = scope:puppet_or_actor 
@@ -3823,7 +3823,7 @@ request_concubine_interaction = {
 					}
 					trigger_else = {
 						any_consort = { count = 0 }
-						allowed_more_spouses = yes
+						hp_allowed_more_spouses_trigger = yes
 					}
 					can_be_taken_as_muslim_concubine_trigger = {  # Can a Muslim be taken as concubine?
 						CHARACTER = scope:puppet_or_actor 
@@ -3858,7 +3858,7 @@ request_concubine_interaction = {
 				}
 				trigger_else = {
 					any_consort = { count = 0 }
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 				can_be_taken_as_muslim_concubine_trigger = {  # Can a Muslim be taken as concubine?
 					CHARACTER = scope:puppet_or_actor 

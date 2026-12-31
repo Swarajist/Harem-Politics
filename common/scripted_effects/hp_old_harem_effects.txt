@@ -321,7 +321,7 @@ hp_old_harem_cost_effect = {
 	}
 	change_variable = {
 		name = hp_old_cost_$NAME$
-		multiply = hp_auth_cost_factor
+		multiply = hp_harem_upkeep_factor
 	}
 }
 

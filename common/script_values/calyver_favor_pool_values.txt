@@ -162,25 +162,42 @@ calyver_harem_upkeep_nominal = {
 	value = calyver_harem_upkeep_base
 	multiply = calyver_harem_spending_multiplier
 }
-# At each level, less what the Harem Keeper saves, or more if theirs is a weak hand (hp_auth_cost_factor)
+# Root = a ruler. How much less, in percent, the household costs a culture with the Managed Harem tradition
+hp_harem_upkeep_culture_percent = {
+	value = 0
+	if = {
+		limit = {
+			culture ?= { has_cultural_parameter = hp_harem_upkeep_reduced }
+		}
+		value = 25
+	}
+}
+# Root = a ruler. What to multiply the household's cost by: the Harem Keeper's authority and the tradition, added together
+hp_harem_upkeep_factor = {
+	value = hp_auth_cost_percent
+	add = hp_harem_upkeep_culture_percent
+	divide = -100
+	add = 1
+}
+# At each level, less what the Harem Keeper saves, or more if theirs is a weak hand, and less what the tradition does (hp_harem_upkeep_factor)
 calyver_harem_upkeep_low = {
 	value = calyver_harem_upkeep_base
-	multiply = hp_auth_cost_factor
+	multiply = hp_harem_upkeep_factor
 }
 calyver_harem_upkeep_medium = {
 	value = calyver_harem_upkeep_base
 	multiply = 2
-	multiply = hp_auth_cost_factor
+	multiply = hp_harem_upkeep_factor
 }
 calyver_harem_upkeep_high = {
 	value = calyver_harem_upkeep_base
 	multiply = 4
-	multiply = hp_auth_cost_factor
+	multiply = hp_harem_upkeep_factor
 }
 calyver_harem_upkeep_lavish = {
 	value = calyver_harem_upkeep_base
 	multiply = 8
-	multiply = hp_auth_cost_factor
+	multiply = hp_harem_upkeep_factor
 }
 
 ### The Harem Keeper ###

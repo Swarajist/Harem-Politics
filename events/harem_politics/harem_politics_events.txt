@@ -676,7 +676,7 @@ harem_politics.0001 = {
 		if = {
 			limit = {
 				is_married = yes
-				allowed_more_spouses = no
+				hp_allowed_more_spouses_trigger = no
 			}
 			every_spouse = {
 				limit = {
@@ -819,7 +819,7 @@ harem_politics.0001 = {
 							AND = {
 								is_concubine_of = root
 								root = {
-									allowed_more_spouses = yes
+									hp_allowed_more_spouses_trigger = yes
 								}
 							}
 						}
@@ -838,7 +838,7 @@ harem_politics.0001 = {
 									OR = {	
 										AND = {
 											hp_accepts_polygamy = yes
-											allowed_more_spouses = yes
+											hp_allowed_more_spouses_trigger = yes
 										}
 										hp_accepts_polygamy = no
 									}
@@ -866,7 +866,7 @@ harem_politics.0001 = {
 							}
 						}
 						root = {
-							allowed_more_spouses = yes
+							hp_allowed_more_spouses_trigger = yes
 						}
 					}
 				}
@@ -943,7 +943,7 @@ harem_politics.0001 = {
 				}
 				if = { # Root is NOT allowed to have more spouses. A spouse must be demoted
 					limit = {
-						allowed_more_spouses = no
+						hp_allowed_more_spouses_trigger = no
 						exists = scope:possible_recipient
 					}
 					spouse_demotion_effect = {
@@ -1007,7 +1007,7 @@ harem_politics.0001 = {
 						}
 						if = { # Root is NOT allowed to have more spouses. A spouse must be demoted
 							limit = {
-								allowed_more_spouses = no
+								hp_allowed_more_spouses_trigger = no
 								exists = scope:possible_recipient
 							}
 							spouse_demotion_effect = {
@@ -1085,7 +1085,7 @@ harem_politics.0001 = {
 				save_scope_as = secondary_actor
 				if = { # Root is NOT allowed to have more spouses. A spouse must be demoted
 					limit = {
-						allowed_more_spouses = no
+						hp_allowed_more_spouses_trigger = no
 						exists = scope:possible_recipient
 					}
 					spouse_demotion_effect = {
@@ -1375,9 +1375,9 @@ harem_politics.0001 = {
 												count > 0
 											}
 											OR = {
-												allowed_more_spouses = yes
+												hp_allowed_more_spouses_trigger = yes
 												AND = {
-													allowed_more_spouses = no
+													hp_allowed_more_spouses_trigger = no
 													# We are not required to seek approval of a spiritual HoF
 													NAND = {
 														rite = { rite_has_doctrine = doctrine_divorce_approval }
@@ -1435,9 +1435,9 @@ harem_politics.0001 = {
 									count > 0
 								}
 								OR = {	
-									allowed_more_spouses = yes
+									hp_allowed_more_spouses_trigger = yes
 									AND = {
-										allowed_more_spouses = no
+										hp_allowed_more_spouses_trigger = no
 										# We are not required to seek approval of a spiritual HoF
 										NAND = {
 											rite = { rite_has_doctrine = doctrine_divorce_approval }
@@ -1536,7 +1536,7 @@ harem_politics.0001 = {
 						}
 						if = { # Root is NOT allowed to have more spouses. A spouse must be demoted
 							limit = {
-								allowed_more_spouses = no
+								hp_allowed_more_spouses_trigger = no
 								exists = scope:possible_recipient
 							}
 							spouse_demotion_effect = {
@@ -1617,7 +1617,7 @@ harem_politics.0001 = {
 				}
 				if = { # Root is NOT allowed to have more spouses. A spouse must be demoted
 					limit = {
-						allowed_more_spouses = no
+						hp_allowed_more_spouses_trigger = no
 						exists = scope:possible_recipient
 					}
 					spouse_demotion_effect = {
@@ -3580,7 +3580,7 @@ scripted_trigger harem_politics_valid_promotion_consort_trigger = {
 		AND = {
 			is_concubine_of = root
 			root = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 		}
 		root = {
@@ -3876,7 +3876,7 @@ harem_politics.0004 = {
 				hp_raise_consort_trigger = { LIEGE = root }
 			}
 			AND = { #Promote a concubine to spouse
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 				any_concubine = {
 					harem_politics_valid_promotion_consort_trigger = yes
 				}
@@ -3920,7 +3920,7 @@ harem_politics.0004 = {
 		
 		if = {
 			limit = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 				any_concubine = {
 					harem_politics_valid_promotion_consort_trigger = yes
 					NOT = {
@@ -4157,7 +4157,7 @@ harem_politics.0004 = {
 	option = { # Promote them to spouse
 		name = harem_politics.0004.a
 		trigger = {
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			scope:loved_consort = {
 				is_concubine = yes
 			}
@@ -25759,7 +25759,7 @@ harem_politics.0029 = {
 				any_concubine = {
 					harem_politics_valid_promotion_consort_0029_trigger = yes
 				}
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 			AND = { #Spouse to primary spouse
 				can_have_four_consorts_trigger = no
@@ -25793,7 +25793,7 @@ harem_politics.0029 = {
 				any_concubine = {
 					harem_politics_valid_promotion_consort_0029_trigger = yes
 				}
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 			every_concubine = {
 				limit = {
@@ -26613,7 +26613,7 @@ harem_politics.0029 = {
 	option = { #Marry them
 		name = harem_politics.0029.b
 		trigger = {
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			scope:target_consort = {
 				is_concubine = yes
 			}
@@ -27328,7 +27328,7 @@ harem_politics.0030 = {
 					}
 				}
 			}
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 		}
 		trigger_else = { # The child is offered as a concubine
 			hp_accepts_concubinage = yes
@@ -27420,7 +27420,7 @@ harem_politics.0030 = {
 						is_betrothed = no
 					}
 				}
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 			# Check
 		}
@@ -27627,7 +27627,7 @@ harem_politics.0030 = {
 				}
 				AND = {
 					hp_accepts_concubinage = no
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 			}
 		}	
@@ -27645,7 +27645,7 @@ harem_politics.0030 = {
 		}
 		else_if = {
 			limit = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 			harem_politics_marriage_effect = { CONSORT = scope:vassal_child }
 
@@ -27814,7 +27814,7 @@ harem_politics.0030 = {
 				}
 				AND = {
 					hp_accepts_concubinage = no
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 			}
 		}	
@@ -27827,7 +27827,7 @@ harem_politics.0030 = {
 		}
 		else_if = {
 			limit = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 			harem_politics_marriage_effect = { CONSORT = scope:servant }
 		}

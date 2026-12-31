@@ -57,7 +57,7 @@
 	}
 	#Has a free slot for a wife or concubine
 	OR = {
-		allowed_more_spouses = yes
+		hp_allowed_more_spouses_trigger = yes
 		allowed_more_concubines = yes
 	}
 	#Can marry the widow

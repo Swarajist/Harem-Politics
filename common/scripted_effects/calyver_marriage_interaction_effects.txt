@@ -6795,7 +6795,7 @@ request_concubine_interaction_on_accept_effect = {
 				}
 				trigger_else = {
 					any_consort = { count = 0 }
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 				can_be_taken_as_muslim_concubine_trigger = {  # Can a Muslim be taken as concubine?
 					CHARACTER = scope:actor 

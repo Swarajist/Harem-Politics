@@ -285,3 +285,38 @@ hp_expects_spouses_trigger = {
 	faith = { has_doctrine = special_doctrine_is_islamic_faith }
 	rite ?= { rite_has_parameter = allows_polygamy }
 }
+# Root = a character. They can have another spouse: the game's own allowed_more_spouses, and no more than four for a Muslim. The game
+# holds them to the faith's four by itself, but not where a culture's tradition gives a number of its own (Polygamous, Managed Harem)
+hp_allowed_more_spouses_trigger = {
+	allowed_more_spouses = yes
+	custom_tooltip = {
+		text = hp_four_spouses_already_tt
+		NAND = {
+			faith = { has_doctrine = special_doctrine_is_islamic_faith }
+			any_spouse = { count >= 4 }
+		}
+	}
+}
+# Root = a ruler. The head of a culture with one of the harem's traditions, whose rite holds what it is about lawful: their culture's
+# fascination goes faster (hp_harem_fascination_law)
+hp_harem_fascination_trigger = {
+	exists = culture.culture_head
+	culture.culture_head = this
+	rite ?= {
+		OR = {
+			rite_has_parameter = hp_polygamy_lawful
+			rite_has_parameter = doctrine_concubines_unrestricted
+		}
+	}
+	OR = {
+		culture = { has_cultural_parameter = hp_harem_fascination }
+		AND = {
+			culture = { has_cultural_parameter = hp_lawful_polygamy_fascination }
+			rite ?= { rite_has_parameter = hp_polygamy_lawful }
+		}
+		AND = {
+			culture = { has_cultural_parameter = hp_unrestricted_concubines_fascination }
+			rite ?= { rite_has_parameter = doctrine_concubines_unrestricted }
+		}
+	}
+}

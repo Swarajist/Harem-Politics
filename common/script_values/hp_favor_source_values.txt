@@ -818,7 +818,7 @@ hp_fav_base_value = {
 	}
 }
 # Cuts: a reduction that lowers both the gold paid and the favor produced (none yet; austerity, debt and regency are
-# meant to use it). Efficiency (the Harem Keeper's authority, hp_auth_cost_factor) and waste change only the gold.
+# meant to use it). Efficiency (the Harem Keeper's authority and the culture's tradition, hp_harem_upkeep_factor) and waste change only the gold.
 calyver_harem_spending_cuts_factor = 1
 # The spending pot: every grown member's upkeep at the chosen level, as favor (the children's stakes join it through
 # those who claim for them, or unclaimed)
@@ -1510,13 +1510,15 @@ hp_kept_earned_from_bar_value = {
 	max = hp_fav_cap
 }
 ### Tolerated concubinage (hp_tolerated_concubines_refresh_effect) ###
-# Root = a character. A ruler's number of concubines, at most 100, when their rite tolerates concubinage; else 0 (a law costs it, which only rulers have)
+# Root = a character. A ruler's number of concubines, at most 100, when their rite tolerates concubinage; else 0 (a law costs it, which only rulers have).
+# A culture with the Concubines or Managed Harem tradition spares its rulers the cost
 hp_tolerated_concubines_tier_value = {
 	value = 0
 	if = {
 		limit = {
 			is_ruler = yes
 			rite ?= { rite_has_parameter = hp_concubines_tolerated }
+			NOT = { culture ?= { has_cultural_parameter = hp_tolerated_concubines_free } }
 		}
 		every_concubine = {
 			add = 1
@@ -1552,18 +1554,33 @@ hp_desired_concubines_value = {
 			value = hp_ai_concubines_tolerated_table
 		}
 	}
+	# Only their tradition gives them any: no more than vanilla lets them have, so that the AI's courts don't fill up
+	else_if = {
+		limit = {
+			culture ?= { has_cultural_parameter = hp_unrestricted_concubines }
+		}
+		if = {
+			limit = { highest_held_title_tier >= tier_hegemony }
+			max = 5
+		}
+		else = {
+			max = 3
+		}
+	}
 	multiply = hp_ai_concubines_rule_factor
 	round = yes
 	min = 0
 }
 ### Tolerated Polygamy (hp_tolerated_spouses_refresh_effect) ###
-# Root = a character. A ruler's number of spouses less one, at most 99, when their rite tolerates polygamy; else 0
+# Root = a character. A ruler's number of spouses less one, at most 99, when their rite tolerates polygamy; else 0. A culture
+# with the Polygamous or Managed Harem tradition spares its rulers the cost
 hp_tolerated_spouses_tier_value = {
 	value = 0
 	if = {
 		limit = {
 			is_ruler = yes
 			rite ?= { rite_has_parameter = hp_polygamy_tolerated }
+			NOT = { culture ?= { has_cultural_parameter = hp_tolerated_polygamy_free } }
 		}
 		every_spouse = {
 			add = 1
@@ -1575,7 +1592,7 @@ hp_tolerated_spouses_tier_value = {
 }
 # Root = a ruler. How many spouses they want (the AI's measure), by rank (hp_ai_spouses_*_table): the Lawful number where
 # the faith holds polygamy lawful, or where it only tolerates it and they are Lustful; the Tolerated number where it
-# tolerates it; else 1. Scaled by the AI Spouses game rule, never below 1. The faith's own cap still binds (Islam 4).
+# tolerates it; else 1. Scaled by the AI Spouses game rule, never below 1. Islam's four still bind (hp_allowed_more_spouses_trigger).
 hp_desired_spouses_value = {
 	value = 1
 	if = {
@@ -1597,6 +1614,16 @@ hp_desired_spouses_value = {
 	multiply = hp_ai_spouses_rule_factor
 	round = yes
 	min = 1
+	max = hp_faith_spouse_limit
+}
+# Root = a character. Four spouses for a Muslim, whatever their culture's tradition lets others have (its number goes before the
+# faith's own); no bound of the faith's for anyone else
+hp_faith_spouse_limit = {
+	value = 999
+	if = {
+		limit = { faith = { has_doctrine = special_doctrine_is_islamic_faith } }
+		value = 4
+	}
 }
 # Root = a character. How many more spouses they want (hp_desired_spouses_value less their spouses); 0 or less when content
 hp_spouses_wanted_value = {
@@ -1614,7 +1641,7 @@ hp_too_few_spouses_value = {
 		limit = {
 			is_ruler = yes
 			is_adult = yes
-			allowed_more_spouses = yes # as in calyver_harem_too_few_spouses_trigger
+			hp_allowed_more_spouses_trigger = yes # as in calyver_harem_too_few_spouses_trigger
 			NOT = { has_government = landless_adventurer_government }
 			hp_expects_spouses_trigger = yes
 		}

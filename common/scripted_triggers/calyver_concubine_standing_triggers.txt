@@ -573,7 +573,7 @@ calyver_harem_visit_blocked_trigger = {
 # Root = a ruler. Fewer spouses than their faith expects of their rank: the Too Few Spouses piety penalty
 calyver_harem_too_few_spouses_trigger = {
 	is_adult = yes
-	allowed_more_spouses = yes
+	hp_allowed_more_spouses_trigger = yes
 	NOT = { has_government = landless_adventurer_government }
 	hp_harem_expected_spouses > 0
 	hp_harem_live_spouses < hp_harem_expected_spouses

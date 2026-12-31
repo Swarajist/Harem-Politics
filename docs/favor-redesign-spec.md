@@ -888,6 +888,15 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Tolerated laws:** what they cost is no longer a modifier on the character but a law nobody sees, as the virtuous children's (`hp_tolerated_laws.txt`,
   `hp_tolerated_concubines_law_N`, `hp_tolerated_spouses_law_N`; the same numbers). Rulers only. Too Few Spouses is still a modifier.
 - **The Warden** can't be a consort: they aren't in the list, and one who has the post loses it.
+- **Harem traditions** (`z_calyver_ritual_traditions.txt`): Polygamous gives as many spouses as one likes, Concubines as many concubines, Managed Harem both; each unlocks the
+  Harem. Their rulers pay nothing under a rite that only tolerates it (`hp_tolerated_polygamy_free`, `hp_tolerated_concubines_free`; the +25% Baseline Splendor stays). Where the
+  rite holds it lawful, the culture head's fascination goes 10% faster, once even with both (`hp_harem_fascination_law`, a hidden law: a `faith_character_modifier` would need a
+  block for each cap variant of a doctrine, all in the tooltip). Managed Harem also has 25% less upkeep, added to the Keeper's (`hp_harem_upkeep_factor`), and eunuchs in the
+  search for a Harem Keeper.
+  - A culture's number goes before the faith's, so Muslims are held to four by `hp_allowed_more_spouses_trigger`, in place of `allowed_more_spouses` everywhere but in
+    the copies of vanilla's DLC events. The Harem window counts the same way (`hp_faith_spouse_limit`).
+  - The AI wants no more than before where only the tradition gives concubines (3, a hegemon 5), and still one spouse unless the rite allows more.
+  - Irish (Polygamous) under a rite that forbids polygamy: no cost and no bonus. Whether it should cost them as if tolerated is open.
 - **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
   The post is open to eunuchs and to anyone of the harem's sex with more than 12 stewardship, never to the ruler's family or consorts
   (`hp_harem_keeper_candidate_trigger`); a relative who has it already keeps it, a Keeper who becomes a consort loses it. A eunuch has 20 aptitude for it (was 10), a relative

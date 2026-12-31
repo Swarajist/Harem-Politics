@@ -7410,7 +7410,7 @@ scripted_trigger is_valid_matriarch_relative_for_consort_offer_trigger = {
 	is_virgin_trigger = yes
 	has_any_disease_trigger = no
 	has_easily_mocked_physical_attribute_trigger = no
-	allowed_more_spouses = yes
+	hp_allowed_more_spouses_trigger = yes
 }
 scripted_trigger is_valid_for_consort_offer_trigger = {
 	scope:matriarch = {
@@ -7431,7 +7431,7 @@ scripted_trigger is_valid_for_consort_offer_trigger = {
 		}
 	}
 	OR = {
-		allowed_more_spouses = yes
+		hp_allowed_more_spouses_trigger = yes
 		allowed_more_concubines = yes
 	}
 	NOR = { 
@@ -7480,7 +7480,7 @@ scripted_trigger is_valid_consort_for_promotion_request_trigger = {
 		AND = {
 			is_concubine_of = root
 			root = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 		}
 		root = {
@@ -10573,7 +10573,7 @@ harem_events.2107 = {
 	option = { # Make them your spouse
 		name = harem_politics.2107.b
 		trigger = {
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			allowed_more_concubines = no
 			scope:consort_relative = {
 				is_valid_matriarch_relative_for_consort_offer_trigger = yes
@@ -11276,7 +11276,7 @@ harem_events.2110 = {
 			OR = {
 				AND = {
 					scope:consort = { is_concubine_of = root }
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 				can_employ_char_to_high_consort_court_position_trigger = {
 					CONSORT = scope:consort
@@ -11299,7 +11299,7 @@ harem_events.2110 = {
 		else_if = {
 			limit = {
 				scope:consort = { is_concubine_of = root }
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 			# Make them your spouse
 			if = {

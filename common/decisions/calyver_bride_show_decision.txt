@@ -1112,7 +1112,7 @@ bride_show_decision = {
 		}
 		modifier = {
 			hp_accepts_polygamy = yes
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			hp_spouses_wanted_value > 0 # Harem Politics: how many spouses the faith and rank lead it to want
 			add = 30
 		}
@@ -1121,7 +1121,7 @@ bride_show_decision = {
 			allowed_more_concubines = yes
 		}
 		modifier = {
-			allowed_more_spouses = no
+			hp_allowed_more_spouses_trigger = no
 			allowed_more_concubines = no
 			factor = 0
 		}
@@ -1932,7 +1932,7 @@ basic_recruit_concubines_decision = {
 		modifier = {
 			add = 60
 			highest_held_title_tier = tier_county
-			allowed_more_spouses = no
+			hp_allowed_more_spouses_trigger = no
 			NOR = {
 				any_consort = {
 					is_visibly_fertile = yes

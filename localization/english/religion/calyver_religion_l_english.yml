@@ -8,12 +8,12 @@
  #doctrine_parameter_number_of_consorts_0: "Rulers, regardless of [gender_law|E], are not allowed to take any [concubines|E]" 
  # Harem Politics: no faith caps concubines by number any more (hp_concubine_cap only bounds it), so the number isn't told. The game always writes this
  # line, the last of the doctrine's, and an empty one leaves an empty bullet
- doctrine_parameter_number_of_consorts: "Unlocks the [harem|E], if allowed by [gender_law|E]"
+ doctrine_parameter_number_of_consorts: "Unlocks the [harem|E] for [concubines|E], if allowed by [gender_law|E]"
  doctrine_parameter_hp_allows_concubines_loc: "[rulers|E], if allowed by [gender_law|E], can have several [concubines|E]"
  doctrine_parameter_number_of_consorts_zero_loc: "Rulers, regardless of [gender_law|E], are not allowed to take any [concubines|E]"
 
  # Harem Politics: Tolerated and Lawful Polygamy (no number but hp_spouse_cap; Islam four, as its own doctrine says: hp_four_spouses_only)
- doctrine_spouse_parameter_multiple_spouses: "Unlocks the [harem|E], if allowed by [gender_law|E]"
+ doctrine_spouse_parameter_multiple_spouses: "Unlocks the [harem|E] for [spouses|E], if allowed by [gender_law|E]"
  doctrine_parameter_hp_allows_polygamy_loc: "[rulers|E], if allowed by [gender_law|E], can have several [spouses|E]"
  doctrine_polygamy_tolerated_name: "Tolerated Polygamy"
  doctrine_polygamy_tolerated_desc: "Taking more than one [spouse|E] is not forbidden, but it is not admired either."

@@ -255,3 +255,15 @@ hp_tolerated_concubines_unlaw_effect = {
 		remove_realm_law = hp_tolerated_concubines_law_$N$
 	}
 }
+
+### The harem's traditions ###
+# Root = a ruler. The culture head's faster fascination (hp_harem_fascination_law). It goes by itself (can_keep)
+hp_harem_fascination_effect = {
+	if = {
+		limit = {
+			hp_harem_fascination_trigger = yes
+			NOT = { has_realm_law_flag = hp_harem_fascination }
+		}
+		add_realm_law_skip_effects = hp_harem_fascination_law
+	}
+}

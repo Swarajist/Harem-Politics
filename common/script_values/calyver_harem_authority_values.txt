@@ -928,12 +928,6 @@ hp_auth_cost_shown = {
 	value = hp_auth_cost_percent
 	multiply = -1
 }
-# What to multiply the household's cost by
-hp_auth_cost_factor = {
-	value = hp_auth_cost_percent
-	divide = -100
-	add = 1
-}
 
 ### Too much authority: the Head's Favoritism, the Keeper's Tight Purse ###
 # Whoever leads has their strongest supporters: a third of those who back them, from one to six, the staunchest first (var list hp_auth_circle,

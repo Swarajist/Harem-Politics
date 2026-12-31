@@ -156,11 +156,15 @@ tradition_polygamous = {
 	}
 	
 	partners = {
-		number_of_spouses = 4
+		# Harem Politics: as many as one likes, as the faiths have it (vanilla: 4). Muslims keep to four all the same (hp_allowed_more_spouses_trigger)
+		number_of_spouses = 999
 	}
 
 	parameters = {
 		allows_polygamy = yes
+		hp_unrestricted_spouses = yes
+		hp_tolerated_polygamy_free = yes
+		hp_lawful_polygamy_fascination = yes
 	}
 	
 	cost = {
@@ -255,15 +259,15 @@ tradition_concubines = {
 	
 	partners = {
 		number_of_spouses = 1
-		number_of_consorts = 3
-
-		number_of_consorts_by_tier = {
-			hegemony = 5
-		}
+		# Harem Politics: as many as one likes, as the faiths have it (vanilla: 3, 5 for a hegemon)
+		number_of_consorts = 999
 	}
 
 	parameters = {
 		allows_concubinage = yes
+		hp_unrestricted_concubines = yes
+		hp_tolerated_concubines_free = yes
+		hp_unrestricted_concubines_fascination = yes
 	}
 	
 	cost = {
@@ -357,18 +361,21 @@ tradition_harem = {
 	}
 	
 	partners = {
-		number_of_spouses = 4
-		number_of_consorts = 3
-
-		number_of_consorts_by_tier = {
-			hegemony = 10
-			empire = 5
-		}
+		# As many of either as one likes. Muslims keep to four spouses all the same (hp_allowed_more_spouses_trigger)
+		number_of_spouses = 999
+		number_of_consorts = 999
 	}
 
 	parameters = {
 		allows_polygamy = yes
 		allows_concubinage = yes
+		hp_unrestricted_spouses = yes
+		hp_unrestricted_concubines = yes
+		hp_tolerated_polygamy_free = yes
+		hp_tolerated_concubines_free = yes
+		hp_harem_fascination = yes
+		hp_harem_upkeep_reduced = yes
+		hp_harem_keeper_eunuchs = yes
 	}
 	
 	cost = {

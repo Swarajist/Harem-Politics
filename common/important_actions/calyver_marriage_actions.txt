@@ -4,7 +4,7 @@
 		if = {
 			limit = {
 				hp_accepts_polygamy = yes
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 				is_adult = yes
 				trigger_if = {
 					limit = {

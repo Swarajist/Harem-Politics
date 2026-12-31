@@ -63,13 +63,14 @@ hp_harem_keeper_candidate_trigger = {
 }
 
 ### The Search for a Harem Keeper (hp_keeper_search.0001) ###
-# Scope: a ruler. Eunuchs can be had where their culture has Ghilman, or keeps them at court (Court Eunuchs, the Byzantine
-# and Chinese traditions)
+# Scope: a ruler. Eunuchs can be had where their culture has Ghilman, or keeps them at court (Court Eunuchs, Managed
+# Harem, the Byzantine and Chinese traditions)
 hp_keeper_search_eunuch_access_trigger = {
 	culture ?= {
 		OR = {
 			has_innovation = innovation_ghilman
 			has_cultural_parameter = can_appoint_chief_eunuch
+			has_cultural_parameter = hp_harem_keeper_eunuchs
 		}
 	}
 }

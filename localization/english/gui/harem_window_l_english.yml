@@ -61,7 +61,7 @@
  HP_HAREM_STAT_SPOUSES: "[spouses|E]"
  HP_HAREM_STAT_SPOUSES_VALUE: "[SelectLocalization( GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_SPOUSES_NUM_LOW', 'HP_HAREM_SPOUSES_NUM' )][GetPlayer.Custom('hp_spouse_limit')]"
  # Only a Muslim is told how many they may have (hp_spouse_limit)
- HP_HAREM_SPOUSE_LIMIT: " / [GetPlayer.GetMaxSpouses]"
+ HP_HAREM_SPOUSE_LIMIT: " / [Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) )]"
  HP_HAREM_SPOUSE_NO_LIMIT: ""
  HP_HAREM_SPOUSES_NUM: "[GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' )|0]"
  HP_HAREM_SPOUSES_NUM_LOW: "#N [GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' )|0]#!"

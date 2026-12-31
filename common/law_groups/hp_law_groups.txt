@@ -12,3 +12,8 @@ hp_tolerated_spouses_laws = {
 	cumulative = no
 	can_have_group = { has_variable = hp_tols_tier }
 }
+# What a harem tradition brings a culture head whose rite is of one mind with it (hp_harem_fascination_effect)
+hp_harem_fascination_laws = {
+	cumulative = no
+	can_have_group = { hp_harem_fascination_trigger = yes }
+}

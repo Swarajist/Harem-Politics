@@ -848,7 +848,7 @@ bride_show.0001 = {
 				add = -25
 			}
 			modifier = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 				is_valid_for_legitimacy_change = yes
 				NOT = { has_variable = lowborn_legitimacy_cooldown }
 				add = 10
@@ -1810,7 +1810,7 @@ bride_show.0005 = {
 	option = {
 		name = bride_show.0005.a
 		trigger = {
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			scope:potential_candidate = {
 				any_consort = {
 					count = 0
@@ -1823,7 +1823,7 @@ bride_show.0005 = {
 		}
 		show_as_unavailable = { 
 			NOT = { gold >= bride_compensation_payment_value }
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			scope:potential_candidate = {
 				is_adult = yes
 				could_marry_character_trigger = { CHARACTER = scope:liege }

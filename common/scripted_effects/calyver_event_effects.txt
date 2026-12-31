@@ -24,7 +24,7 @@ hp_set_consort_to_lowborn_effect = {
 			}
 			modifier = {
 				scope:liege = {
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 					has_settled_harem_trigger = yes
 				}
 				add = -20

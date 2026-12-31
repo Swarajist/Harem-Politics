@@ -9,6 +9,7 @@
  hp_too_few_spouses_3_desc: "$hp_too_few_spouses_1_desc$"
  hp_too_few_spouses_4: "Too Few Spouses"
  hp_too_few_spouses_4_desc: "$hp_too_few_spouses_1_desc$"
+ hp_four_spouses_already_tt: "A Muslim can have no more than #V 4#! [spouses|E]"
  HP_EXISTING_MARRIAGES_REASON: "Already has other [spouses|E]"
  # Laws nobody sees (hp_tolerated_laws.txt); the name stands in the breakdowns of piety and opinion
  hp_tolerated_spouses_laws: "Tolerated Polygamy"

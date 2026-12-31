@@ -567,7 +567,7 @@ window = {
 											size = { 30 30 }
 
 											hp_harem_add_button = {
-												visible = "[GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' )]"
+												visible = "[GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' )]"
 												blockoverride "add_click"
 												{
 													onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
@@ -580,7 +580,7 @@ window = {
 												}
 											}
 											hp_harem_add_button = {
-												visible = "[Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+												visible = "[Not( GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
 												blockoverride "add_click"
 												{
 													enabled = no
@@ -618,7 +618,7 @@ window = {
 									vbox = {
 										# No one in the row yet: one empty figure, which offers to fill the rank
 										widget = {
-											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
 											size = { 220 296 }
 
 											hp_harem_find_slot = {
@@ -647,7 +647,7 @@ window = {
 										}
 										# No one in the row, and every seat taken (as by a lone spouse who is the Head of the Harem): the empty figure, greyed out
 										widget = {
-											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
+											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list') ), Not( GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
 											size = { 220 296 }
 											alpha = 0.5
 
@@ -737,7 +737,7 @@ window = {
 											size = { 30 30 }
 
 											hp_harem_add_button = {
-												visible = "[GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' )]"
+												visible = "[GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' )]"
 												blockoverride "add_click"
 												{
 													onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
@@ -750,7 +750,7 @@ window = {
 												}
 											}
 											hp_harem_add_button = {
-												visible = "[Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+												visible = "[Not( GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
 												blockoverride "add_click"
 												{
 													enabled = no
@@ -788,7 +788,7 @@ window = {
 									vbox = {
 										# No one in the row yet: one empty figure, which offers to fill the rank
 										widget = {
-											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list_2') ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list_2') ), GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
 											size = { 220 296 }
 
 											hp_harem_find_slot = {
@@ -817,7 +817,7 @@ window = {
 										}
 										# No one in the row, and every seat taken (as by a lone spouse who is the Head of the Harem): the empty figure, greyed out
 										widget = {
-											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list_2') ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
+											visible = "[And( IsDataModelEmpty( GetPlayer.MakeScope.GetList('hp_harem_spouse_list_2') ), Not( GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
 											size = { 220 296 }
 											alpha = 0.5
 
@@ -1261,7 +1261,7 @@ window = {
 										size = { 30 30 }
 
 										hp_harem_add_button = {
-											visible = "[GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' )]"
+											visible = "[GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' )]"
 											blockoverride "add_click"
 											{
 												onclick = "[GetPlayer.OpenPlayerInteraction( 'marry_off_interaction' )]"
@@ -1274,7 +1274,7 @@ window = {
 											}
 										}
 										hp_harem_add_button = {
-											visible = "[Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+											visible = "[Not( GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
 											blockoverride "add_click"
 											{
 												enabled = no
@@ -4880,7 +4880,7 @@ types harem_types {
 					widget = { size = { 4 0 } }
 					# Promote (concubines): marry them yourself; greyed out at your spouse limit
 					hp_harem_action = {
-						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_concubine' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
+						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_concubine' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) )]"
 						blockoverride "action_click"
 						{
 							onclick = "[Character.OpenPlayerInteraction( 'arrange_marriage_interaction' )]"
@@ -4894,7 +4894,7 @@ types harem_types {
 						}
 					}
 					hp_harem_action = {
-						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_concubine' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), Not( GreaterThan_int32( Subtract_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
+						visible = "[And( And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_is_concubine' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) ), Not( GreaterThan_int32( Subtract_int32( Min_int32( GetPlayer.GetMaxSpouses, FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_faith_spouse_limit' ) ) ), FixedPointToInt( GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' ) ) ), '(int32)0' ) ) )]"
 						blockoverride "action_click"
 						{
 							enabled = no

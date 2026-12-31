@@ -779,7 +779,7 @@ hp_visit_can_0004_trigger = {
 			hp_raise_consort_trigger = { LIEGE = root }
 		}
 		AND = {
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			any_concubine = {
 				hp_visit_c_valid_promotion_consort_trigger = yes
 			}
@@ -2485,7 +2485,7 @@ hp_visit_c_valid_promotion_consort_trigger = {
 		AND = {
 			is_concubine_of = root
 			root = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 		}
 		root = {

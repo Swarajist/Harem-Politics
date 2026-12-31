@@ -16,6 +16,7 @@ on_concubinage_end = {
 yearly_playable_pulse = {
 	on_actions = {
 		hp_tolerated_concubines_yearly
+		hp_harem_fascination_yearly
 	}
 }
 
@@ -33,5 +34,11 @@ hp_tolerated_concubines_yearly = {
 	}
 	effect = {
 		hp_tolerated_concubines_refresh_effect = yes
+	}
+}
+# A culture head with one of the harem's traditions
+hp_harem_fascination_yearly = {
+	effect = {
+		hp_harem_fascination_effect = yes
 	}
 }
