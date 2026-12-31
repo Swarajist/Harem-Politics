@@ -2366,41 +2366,65 @@ hp_favor_clear_player_state_effect = {
 	}
 }
 
+# Root = a player's ruler, about to die. Their heir gets the harem's Splendor (hp_spl_inherited, taken up in hp_favor_player_change_effect), its endowment, and
+# the household's spending, which a Keeper who comes over goes on with
+hp_favor_hand_down_effect = {
+	save_temporary_scope_as = hp_handing_down
+	player_heir = {
+		set_variable = {
+			name = hp_spl_inherited
+			value = scope:hp_handing_down.var:hp_harem_splendor
+			days = 60
+		}
+		if = {
+			limit = {
+				scope:hp_handing_down = { has_variable = hp_spl_endowment }
+			}
+			set_variable = {
+				name = hp_spl_endowment
+				value = scope:hp_handing_down.var:hp_spl_endowment
+			}
+		}
+		if = {
+			limit = {
+				scope:hp_handing_down = {
+					has_variable = hp_harem_spending
+					has_variable = hp_harem_spending_task
+				}
+			}
+			set_variable = {
+				name = hp_harem_spending
+				value = scope:hp_handing_down.var:hp_harem_spending
+			}
+			set_variable = {
+				name = hp_harem_spending_task
+				value = scope:hp_handing_down.var:hp_harem_spending_task
+			}
+		}
+	}
+}
+
 # Root = the new player character; scope:previous_player_character the old one (on_player_character_change).
 hp_favor_player_change_effect = {
-	# Splendor: an heir takes up three quarters of what the harem they inherit held, with its endowment, and it does not fall for six months
+	# Splendor: an heir takes up three quarters of what the harem they inherit held, or less should they send away the late ruler's harem
+	# (hp_old_harem.0001), and it does not fall for six months. Whoever takes the place of a ruler still alive starts from their own Baseline
 	if = {
 		limit = {
 			NOT = { has_variable = hp_splendor_stock }
-			scope:previous_player_character ?= { has_variable = hp_splendor_stock }
+			has_variable = hp_spl_inherited
 		}
 		set_variable = {
 			name = hp_harem_splendor
 			value = {
-				value = scope:previous_player_character.var:hp_harem_splendor
+				value = var:hp_spl_inherited
 				multiply = 0.75
 				round = yes
 			}
-		}
-		# Three quarters of it, or less should they send away the late ruler's harem (hp_old_harem.0001)
-		set_variable = {
-			name = hp_spl_inherited
-			value = scope:previous_player_character.var:hp_harem_splendor
-			days = 60
 		}
 		set_variable = hp_splendor_stock
 		set_variable = {
 			name = hp_spl_grace
 			days = 180
-		}
-		if = {
-			limit = {
-				scope:previous_player_character = { has_variable = hp_spl_endowment }
-			}
-			set_variable = {
-				name = hp_spl_endowment
-				value = scope:previous_player_character.var:hp_spl_endowment
-			}
 		}
 	}
 	scope:previous_player_character ?= {

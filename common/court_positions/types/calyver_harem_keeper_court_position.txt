@@ -44,8 +44,10 @@ hp_harem_keeper_court_position = {
 		highest_held_title_tier >= tier_duchy
 	}
 
+	# An heir whose faith keeps no harems has no use for the late ruler's Keeper, and could neither see nor dismiss them
 	valid_position = {
 		highest_held_title_tier >= tier_duchy
+		hp_harem_has_offices_trigger = yes
 	}
 
 	is_shown_character = {

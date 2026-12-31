@@ -18,7 +18,25 @@ hp_favor_ai_yearly_score = {
 	}
 }
 
-# A player taking up a ruler (or leaving one): the full system's state moves with the player
+# Root = a player's ruler, about to die: what their heir takes over. It can't wait for on_player_character_change, as the dead keep no variables
+on_death = {
+	on_actions = {
+		hp_favor_player_death
+	}
+}
+
+hp_favor_player_death = {
+	trigger = {
+		is_ai = no
+		has_variable = hp_splendor_stock
+		player_heir ?= { is_ai = yes }
+	}
+	effect = {
+		hp_favor_hand_down_effect = yes
+	}
+}
+
+# A player taking up a ruler (or leaving one)
 on_player_character_change = {
 	on_actions = {
 		hp_favor_player_change

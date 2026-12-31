@@ -838,9 +838,13 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Event `hp_old_harem.0001`**, the day after a player inherits, from a parent, a brother or anyone else (`hp_old_harem_left_behind_trigger`; asked again after
   a week, should the late ruler's court have taken longer to come over): everyone stays (75% of the late ruler's Splendor, `hp_spl_inherited`), only the
   widows (50%), or no one (25%, and legitimacy lost). With only widows or only concubines, the middle one isn't shown. Whoever isn't kept leaves with their
-  children under 16. Who stays gets `var:hp_old_harem_of` (whose Old Harem), `var:hp_old_harem_from` (who left them) and, if they were married to them,
-  `var:hp_old_harem_widow` (`hp_old_harem_stay_effect`). Whose consorts they were is a word by kinship (`hp_late_kin`: father, brother, ... predecessor).
-- **Every heir** starts from 75% of the late ruler's Splendor, event or not (`hp_favor_player_change_effect`).
+  children under 16. As it opens, each of them gets `var:hp_old_harem_of` (whose Old Harem), `var:hp_old_harem_from` (whose consort they were) and,
+  if they were married to them, `var:hp_old_harem_widow` (`hp_old_harem_stay_effect`); whoever leaves loses them (`hp_old_harem_forget_effect`). So an heir who dies
+  before answering leaves the question to the next one. Whose consorts they were is a word by kinship (`hp_late_kin`: father, brother, ... predecessor).
+- **Every heir** starts from 75% of the late ruler's Splendor, event or not (`hp_favor_player_change_effect`). The dead keep no variables, so Splendor, the endowment and
+  the Keeper's spending are handed to `player_heir` on the ruler's `on_death` (`hp_favor_hand_down_effect`). Whoever takes over from a ruler still alive (New Destiny, a
+  switch, an abdication) gets none of it.
+- **A child ruler** can have a Harem Keeper too, and an heir whose faith keeps no harems loses the late ruler's.
 - **"Consort Invalid"**, the game's own message, is hidden by a filter type of its own (`common/messages/zz_hp_messages_override.txt`).
 - **Event `.0002`**, a day after parting with a consort who has a young child of the ruler's at court (stays and raises them; goes without them; both go).
 - **Event `.0003`**, 20-40 days after `.0001`: the surviving parent wants their rivals gone from the Old Harem; the vengeful, ambitious, sadistic and callous want

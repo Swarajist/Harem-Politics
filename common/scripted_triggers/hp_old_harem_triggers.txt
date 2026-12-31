@@ -76,7 +76,7 @@ hp_old_harem_married_to_trigger = {
 	}
 }
 # Root = a courtier of LIEGE, a player's ruler who has just inherited from LATE: a parent, a brother or anyone else. Not of LIEGE's own blood, free, and not
-# staying for a seat on the council: the event asks what becomes of them (hp_old_harem.0001). Who stays gets var:hp_old_harem_of
+# staying for a seat on the council: the event asks what becomes of them (hp_old_harem.0001), and gives them var:hp_old_harem_of
 hp_old_harem_left_behind_trigger = {
 	is_adult = yes
 	is_imprisoned = no
@@ -90,6 +90,12 @@ hp_old_harem_left_behind_trigger = {
 		calyver_is_parent_partner_for_trigger = { CHARACTER = $LIEGE$ }
 		var:hp_untied_from ?= { is_parent_of = $LIEGE$ }
 	}
+}
+# Root = someone the event asks about, when the player answers. Nothing has become of them since it opened
+hp_old_harem_still_here_trigger = {
+	is_alive = yes
+	is_courtier_of = $LIEGE$
+	NOT = { is_consort_of = $LIEGE$ }
 }
 # Root = as above. Was married to whoever left them, and not only their concubine
 hp_old_harem_widow_of_trigger = {

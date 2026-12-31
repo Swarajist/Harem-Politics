@@ -43,7 +43,7 @@ scripted_trigger hp_old_harem_0002_several_trigger = {
 # Root = a player's ruler, a day after inheriting from scope:hp_late_ruler, whoever they were to them. What becomes of the consorts left at court: the widows
 # and the concubines (hp_old_harem_left_behind_trigger). Whoever isn't kept leaves, with their young children. The fewer are kept, the less of the late
 # ruler's Splendor stays: 75, 50 or 25 percent. With only widows or only concubines, there is nothing between all and none. The ruler's kin by blood
-# are Family and not asked about. Without a choice nothing changes.
+# are Family and not asked about. Without a choice they stay.
 hp_old_harem.0001 = {
 	type = character_event
 	title = hp_old_harem.0001.t
@@ -163,6 +163,14 @@ hp_old_harem.0001 = {
 				}
 			}
 		}
+		# Of the Old Harem from now on, and out of it again if they are sent away. Should the ruler die before answering, the next one is asked
+		every_in_list = {
+			list = hp_old_consorts
+			hp_old_harem_stay_effect = {
+				RULER = root
+				LATE = scope:hp_late_ruler
+			}
+		}
 		# The eldest widow speaks for them, or else the eldest concubine. A second stands by, and a third
 		ordered_in_list = {
 			list = hp_old_consorts
@@ -272,19 +280,11 @@ hp_old_harem.0001 = {
 		custom_tooltip = hp_old_harem.0001.dismiss_later.tt
 		every_in_list = {
 			list = hp_old_consorts
+			limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 			custom = hp_old_harem_custom_stays
 			add_opinion = {
 				target = root
 				modifier = hp_old_harem_let_stay_opinion
-			}
-		}
-		hidden_effect = {
-			every_in_list = {
-				list = hp_old_consorts
-				hp_old_harem_stay_effect = {
-					RULER = root
-					LATE = scope:hp_late_ruler
-				}
 			}
 		}
 		hp_old_harem_inherit_splendor_effect = { KEPT = 75 }
@@ -313,6 +313,7 @@ hp_old_harem.0001 = {
 		custom_tooltip = hp_old_harem.0001.dismiss_later.tt
 		every_in_list = {
 			list = hp_old_widows
+			limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 			custom = hp_old_harem_custom_stays
 			add_opinion = {
 				target = root
@@ -321,6 +322,7 @@ hp_old_harem.0001 = {
 		}
 		every_in_list = {
 			list = hp_old_concubines
+			limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 			custom = hp_old_harem_custom_leaves
 			add_opinion = {
 				target = root
@@ -329,6 +331,7 @@ hp_old_harem.0001 = {
 		}
 		every_in_list = {
 			list = hp_old_concubines_children
+			limit = { is_alive = yes }
 			custom = hp_old_harem_custom_children
 			add_opinion = {
 				target = root
@@ -338,16 +341,10 @@ hp_old_harem.0001 = {
 		hidden_effect = {
 			every_in_list = {
 				list = hp_old_concubines
+				limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 				hp_old_harem_send_away_effect = {
 					RULER = root
 					CHILDREN = yes
-				}
-			}
-			every_in_list = {
-				list = hp_old_widows
-				hp_old_harem_stay_effect = {
-					RULER = root
-					LATE = scope:hp_late_ruler
 				}
 			}
 		}
@@ -374,6 +371,7 @@ hp_old_harem.0001 = {
 		add_legitimacy_effect = { LEGITIMACY = medium_legitimacy_loss }
 		every_in_list = {
 			list = hp_old_consorts
+			limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 			custom = hp_old_harem_custom_leaves
 			add_opinion = {
 				target = root
@@ -382,6 +380,7 @@ hp_old_harem.0001 = {
 		}
 		every_in_list = {
 			list = hp_old_children
+			limit = { is_alive = yes }
 			custom = hp_old_harem_custom_children
 			add_opinion = {
 				target = root
@@ -390,6 +389,7 @@ hp_old_harem.0001 = {
 		}
 		every_in_list = {
 			list = hp_old_widows_family
+			limit = { is_alive = yes }
 			custom = hp_old_harem_custom_family
 			add_opinion = {
 				target = root
@@ -399,6 +399,7 @@ hp_old_harem.0001 = {
 		hidden_effect = {
 			every_in_list = {
 				list = hp_old_consorts
+				limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 				hp_old_harem_send_away_effect = {
 					RULER = root
 					CHILDREN = yes
@@ -541,6 +542,7 @@ hp_old_harem.0002 = {
 		}
 		every_in_list = {
 			list = hp_ex_children
+			limit = { is_alive = yes }
 			add_opinion = {
 				target = root
 				modifier = hp_old_harem_parent_sent_away_opinion
@@ -578,6 +580,7 @@ hp_old_harem.0002 = {
 		else = { custom_tooltip = hp_old_harem.0002.c_several.tt }
 		every_in_list = {
 			list = hp_ex_children
+			limit = { is_alive = yes }
 			add_opinion = {
 				target = root
 				modifier = hp_old_harem_parent_sent_away_opinion
@@ -680,6 +683,7 @@ hp_old_harem.0003 = {
 		if = {
 			limit = { NOT = { exists = scope:hp_late_ruler } }
 			random_parent = {
+				even_if_dead = yes
 				limit = { is_alive = no }
 				save_scope_as = hp_late_ruler
 			}
@@ -750,6 +754,7 @@ hp_old_harem.0003 = {
 		}
 		every_in_list = {
 			list = hp_old_rivals
+			limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 			death = {
 				killer = root
 				death_reason = death_execution
@@ -760,6 +765,7 @@ hp_old_harem.0003 = {
 		add_legitimacy_effect = { LEGITIMACY = medium_legitimacy_loss }
 		every_in_list = {
 			list = hp_old_rivals_children
+			limit = { is_alive = yes }
 			custom = hp_old_harem_custom_children
 			add_opinion = {
 				target = root
@@ -768,6 +774,7 @@ hp_old_harem.0003 = {
 		}
 		every_in_list = {
 			list = hp_old_rivals_family
+			limit = { is_alive = yes }
 			custom = hp_old_harem_custom_family
 			add_opinion = {
 				target = root
@@ -855,6 +862,7 @@ hp_old_harem.0003 = {
 		}
 		every_in_list = {
 			list = hp_old_rivals
+			limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 			custom = hp_old_harem_custom_stays
 			add_opinion = {
 				target = root

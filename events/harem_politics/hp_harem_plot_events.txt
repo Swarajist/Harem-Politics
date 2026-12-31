@@ -457,9 +457,11 @@ hp_harem_plot.0102 = {
 		}
 		custom_tooltip = hp_harem_plot.0102.a.tt
 		hidden_effect = {
-			trigger_event = {
-				id = hp_harem_plot.0103
-				days = 90
+			scope:hp_plot_victim = {
+				trigger_event = {
+					id = hp_harem_plot.0103
+					days = 90
+				}
 			}
 		}
 		ai_chance = {
@@ -474,24 +476,18 @@ hp_harem_plot.0102 = {
 	}
 }
 
-# Her season ends (root = the ruler)
+# Her season ends (root = the consort, so that a new ruler lets her out too)
 hp_harem_plot.0103 = {
 	type = character_event
 	hidden = yes
 
+	trigger = { has_variable = hp_plot_short_prison }
+
 	immediate = {
-		scope:hp_plot_victim ?= {
-			if = {
-				limit = {
-					has_variable = hp_plot_short_prison
-					is_imprisoned_by = root
-				}
-				release_from_prison = yes
-			}
-			if = {
-				limit = { has_variable = hp_plot_short_prison }
-				remove_variable = hp_plot_short_prison
-			}
+		if = {
+			limit = { is_imprisoned = yes }
+			release_from_prison = yes
 		}
+		remove_variable = hp_plot_short_prison
 	}
 }

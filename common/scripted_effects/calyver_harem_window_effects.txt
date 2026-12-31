@@ -347,7 +347,7 @@ calyver_update_harem_list_effect = {
 								target = prev
 							}
 						}
-						this = scope:harem_head
+						scope:harem_head ?= this
 					}
 					count >= 1
 				}
@@ -368,7 +368,7 @@ calyver_update_harem_list_effect = {
 								target = prev
 							}
 						}
-						this = scope:harem_head
+						scope:harem_head ?= this
 					}
 				}
 				order_by = hp_harem_member_score_value
@@ -405,7 +405,7 @@ calyver_update_harem_list_effect = {
 								target = prev
 							}
 						}
-						this = scope:harem_head
+						scope:harem_head ?= this
 					}
 					count >= 1
 				}
@@ -432,7 +432,7 @@ calyver_update_harem_list_effect = {
 								target = prev
 							}
 						}
-						this = scope:harem_head
+						scope:harem_head ?= this
 					}
 				}
 				order_by = hp_harem_member_score_value
@@ -479,7 +479,7 @@ calyver_update_harem_list_effect = {
 							target = prev
 						}
 					}
-					this = scope:harem_head
+					scope:harem_head ?= this
 					# For China, the Four Consorts and Nine Concubines are displayed in their own grids
 					trigger_if = {
 						limit = {
@@ -529,7 +529,7 @@ calyver_update_harem_list_effect = {
 							target = prev
 						}
 					}
-					this = scope:harem_head
+					scope:harem_head ?= this
 					# For China, the Four Consorts and Nine Concubines are displayed in their own grids
 					trigger_if = {
 						limit = {

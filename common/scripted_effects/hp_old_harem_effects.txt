@@ -122,6 +122,7 @@ hp_old_harem_rivals_leave_effect = {
 	add_legitimacy_effect = { LEGITIMACY = minor_legitimacy_loss }
 	every_in_list = {
 		list = hp_old_rivals
+		limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 		custom = hp_old_harem_custom_leaves
 		add_opinion = {
 			target = root
@@ -130,6 +131,7 @@ hp_old_harem_rivals_leave_effect = {
 	}
 	every_in_list = {
 		list = hp_old_rivals_children
+		limit = { is_alive = yes }
 		custom = hp_old_harem_custom_children
 		add_opinion = {
 			target = root
@@ -138,6 +140,7 @@ hp_old_harem_rivals_leave_effect = {
 	}
 	every_in_list = {
 		list = hp_old_rivals_family
+		limit = { is_alive = yes }
 		custom = hp_old_harem_custom_family
 		add_opinion = {
 			target = root
@@ -147,6 +150,7 @@ hp_old_harem_rivals_leave_effect = {
 	hidden_effect = {
 		every_in_list = {
 			list = hp_old_rivals
+			limit = { hp_old_harem_still_here_trigger = { LIEGE = root } }
 			hp_old_harem_send_away_effect = {
 				RULER = root
 				CHILDREN = yes
@@ -166,15 +170,19 @@ hp_old_harem_inherit_splendor_effect = {
 	}
 }
 
-# Root = one of the consorts LATE left behind, whom RULER lets stay: of RULER's Old Harem from now on, whoever LATE was to RULER
+# Root = one of the consorts LATE left behind: of RULER's Old Harem from now on, whoever LATE was to RULER. If LATE had them from a ruler before, it is still that
+# one whose consort they were
 hp_old_harem_stay_effect = {
 	set_variable = {
 		name = hp_old_harem_of
 		value = $RULER$
 	}
-	set_variable = {
-		name = hp_old_harem_from
-		value = $LATE$
+	if = {
+		limit = { NOT = { exists = var:hp_old_harem_from } }
+		set_variable = {
+			name = hp_old_harem_from
+			value = $LATE$
+		}
 	}
 	if = {
 		limit = { is_in_list = hp_old_widows }
