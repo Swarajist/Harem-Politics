@@ -83,7 +83,7 @@ hp_head_contest_effect = {
 					scope:hp_head_new = scope:hp_head_custom
 				}
 				send_interface_message = {
-					type = event_generic_neutral
+					type = hp_news_important_neutral
 					title = hp_head_seat_message
 					left_icon = scope:hp_head_new
 					right_icon = scope:hp_head_holder
@@ -92,7 +92,7 @@ hp_head_contest_effect = {
 			}
 			else = {
 				send_interface_message = {
-					type = event_generic_neutral
+					type = hp_news_important_neutral
 					title = hp_head_seat_message
 					left_icon = scope:hp_head_new
 					right_icon = scope:hp_head_holder

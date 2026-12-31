@@ -1137,7 +1137,7 @@ hp_plot_message_effect = {
 		if = {
 			limit = { is_ai = no }
 			send_interface_message = {
-				type = event_generic_bad
+				type = hp_news_bad
 				title = hp_plot_msg_$KIND$
 				left_icon = scope:hp_plot_victim
 				custom_tooltip = hp_plot_msg_$KIND$_desc
@@ -1360,7 +1360,7 @@ hp_plot_exposed_effect = {
 			if = {
 				limit = { is_ai = no }
 				send_interface_message = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = hp_plot_msg_caught_failed
 					left_icon = scope:hp_plot_blamed
 					right_icon = scope:hp_plot_victim

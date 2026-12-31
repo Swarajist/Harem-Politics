@@ -263,7 +263,7 @@ hp_arts.0001 = {
 		}
 		hidden_effect = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = hp_news_good
 				title = hp_art_chosen_title
 				left_icon = scope:hp_artist
 				custom_tooltip = hp_art_chosen_desc
@@ -1302,7 +1302,7 @@ hp_arts.0211 = {
 				scope:hp_artist = { save_scope_as = hp_loser }
 			}
 			send_interface_toast = {
-				type = event_generic_neutral
+				type = hp_news_neutral
 				title = hp_art_contest_won_title
 				left_icon = scope:hp_winner
 				right_icon = scope:hp_loser

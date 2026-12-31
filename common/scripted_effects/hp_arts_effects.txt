@@ -169,7 +169,7 @@ hp_art_month_effect = {
 			save_scope_as = hp_artist
 			scope:hp_arts_liege = {
 				send_interface_message = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = hp_art_taken_up_title
 					desc = hp_art_taken_up_desc
 					left_icon = scope:hp_artist
@@ -289,7 +289,7 @@ hp_graces_find_teacher_effect = {
 # Scope: the ruler; scope:hp_graced, who has yet to learn Harem Graces, and scope:hp_graces_teacher
 hp_graces_natural_lesson_effect = {
 	send_interface_message = {
-		type = event_generic_good
+		type = hp_news_good
 		title = hp_duty_graces_title
 		left_icon = scope:hp_graced
 		right_icon = scope:hp_graces_teacher
@@ -474,7 +474,7 @@ hp_art_rust_effect = {
 hp_art_rust_message_effect = {
 	scope:hp_arts_liege = {
 		send_interface_message = {
-			type = event_generic_bad
+			type = hp_news_bad
 			title = hp_art_rust_title
 			desc = hp_art_rust_$DESC$_desc
 			left_icon = scope:hp_artist
@@ -669,7 +669,7 @@ hp_art_master_lesson_effect = {
 					value = hp_art_master_months
 				}
 				send_interface_message = {
-					type = event_generic_good
+					type = hp_news_good
 					title = hp_art_lesson_title
 					left_icon = scope:hp_graced
 					right_icon = court_position:hp_entertainments_court_position
@@ -770,7 +770,7 @@ hp_art_star_effect = {
 		var:hp_art_star_$ART$ ?= { hp_art_fall_effect = yes }
 		remove_variable = hp_art_star_$ART$
 		send_interface_message = {
-			type = event_generic_neutral
+			type = hp_news_neutral
 			title = hp_art_none_renowned_title
 			desc = hp_art_none_renowned_$ART$_desc
 		}
@@ -1208,7 +1208,7 @@ hp_test_arts_report_effect = {
 			value = hp_test_cook_exotic_without_value
 		}
 		send_interface_message = {
-			type = event_generic_neutral
+			type = hp_news_neutral
 			title = hp_test_cook_report_title
 			desc = hp_test_cook_report_desc
 			left_icon = court_position:hp_royal_cook_court_position
@@ -1222,7 +1222,7 @@ hp_test_arts_report_effect = {
 		}
 		scope:hp_arts_liege = {
 			send_interface_message = {
-				type = event_generic_neutral
+				type = hp_news_neutral
 				title = hp_test_arts_report_title
 				desc = hp_test_arts_report_desc
 				left_icon = scope:hp_artist
@@ -1375,7 +1375,7 @@ hp_test_arts_post_effect = {
 	}
 	else = {
 		send_interface_message = {
-			type = event_generic_neutral
+			type = hp_news_neutral
 			title = hp_test_arts_no_post_title
 		}
 	}

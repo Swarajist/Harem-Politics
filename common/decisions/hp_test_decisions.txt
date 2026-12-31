@@ -295,7 +295,7 @@ hp_test_dump_child_care_decision = {
 			hp_harem_child_mother_effect = { LIEGE = scope:actor }
 		}
 		send_interface_message = {
-			type = event_generic_neutral
+			type = hp_news_neutral
 			title = hp_test_child_care_title
 			desc = hp_test_child_care_desc
 			left_icon = scope:hp_test_child
@@ -391,7 +391,7 @@ hp_test_study_year_decision = {
 		if = {
 			limit = { exists = scope:hp_study_teacher }
 			send_interface_message = {
-				type = event_generic_neutral
+				type = hp_news_neutral
 				title = hp_test_study_title
 				desc = hp_test_study_desc
 				left_icon = scope:hp_test_child
@@ -400,7 +400,7 @@ hp_test_study_year_decision = {
 		}
 		else = {
 			send_interface_message = {
-				type = event_generic_neutral
+				type = hp_news_neutral
 				title = hp_test_study_title
 				desc = hp_test_study_desc
 				left_icon = scope:hp_test_child

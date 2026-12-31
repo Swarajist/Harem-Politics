@@ -1552,6 +1552,36 @@ window = {
 						blockoverride "section_text" { text = "HP_HAREM_SECTION_HOUSEHOLD_CONSORTS" }
 						blockoverride "section_end"
 						{
+							# Whose favor is boosted, one at a time, so that no one has to look for them down the list (hp_harem_note_boosted_effect)
+							hbox = {
+								visible = "[GetPlayer.MakeScope.Var('hp_boosted_consort').IsSet]"
+								datacontext = "[GetPlayer.MakeScope.Var('hp_boosted_consort').GetCharacter]"
+								spacing = 4
+								tooltip = "HP_BOOST_NOW_TT"
+
+								icon = {
+									size = { 24 24 }
+									texture = "gfx/interface/icons/character_interactions/designate_favorite.dds"
+								}
+								text_single = {
+									text = "HP_BOOST_NOW"
+									max_width = 330
+									align = nobaseline
+								}
+								button_cancel_small = {
+									size = { 22 22 }
+									onclick = "[Character.OpenPlayerInteraction( 'stop_favor_boost_consort_interaction' )]"
+									enabled = "[Character.IsPlayerInteractionValid( 'stop_favor_boost_consort_interaction' )]"
+									tooltip = "[Character.GetPlayerInteractionTooltip( 'stop_favor_boost_consort_interaction' )]"
+								}
+							}
+							text_single = {
+								visible = "[And( GetPlayer.MakeScope.Var('hp_boost_open').IsSet, Not( GetPlayer.MakeScope.Var('hp_boosted_consort').IsSet ) )]"
+								text = "HP_BOOST_NONE"
+								default_format = "#low"
+								align = nobaseline
+								tooltip = "HP_BOOST_NONE_TT"
+							}
 							button_expand = {
 								frame = "[BoolTo1And2( Not( GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ) )]"
 								onclick = "[GetVariableSystem.Toggle( 'hp_hh_fold_consorts' )]"
@@ -4822,7 +4852,7 @@ types harem_types {
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/seducer.dds" }
 					}
-					# Boost Favor: one consort at a time; the boosted one glows, and clicking stops the boost
+					# Boost Favor: one consort at a time, and boosting another moves it to them; the boosted one glows, and clicking stops the boost
 					hp_harem_action = {
 						visible = "[And( Not( Character.MakeScope.Var('hp_harem_relative').IsSet ), GetScriptedGui( 'hp_harem_boosted' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'liege', GetPlayer.MakeScope ).End ) )]"
 						blockoverride "action_halo" { visible = yes }

@@ -73,15 +73,6 @@ calyver_set_rite_marriage_doctrines_effect = {
 			}
 			add_rite_doctrine = doctrine_concubines_0
 		}
-		if = {
-			limit = {
-				NOR = {
-					rite_has_doctrine = doctrine_marriage_realm_celebration_disallowed
-					rite_has_doctrine = doctrine_marriage_realm_celebration_first
-				}
-			}
-			add_rite_doctrine = doctrine_marriage_realm_celebration_first
-		}
 	}
 	else_if = {
 		limit = {
@@ -121,15 +112,6 @@ calyver_set_rite_marriage_doctrines_effect = {
 				calyver_rite_concubines_by_religion_effect = { FORBID = no HOW = add_rite_doctrine }
 			}
 		}
-		if = {
-			limit = {
-				NOR = {
-					rite_has_doctrine = doctrine_marriage_realm_celebration_disallowed
-					rite_has_doctrine = doctrine_marriage_realm_celebration_first
-				}
-			}
-			add_rite_doctrine = doctrine_marriage_realm_celebration_disallowed
-		}			
 	}
 	else_if = {
 		limit = {
@@ -168,15 +150,6 @@ calyver_set_rite_marriage_doctrines_effect = {
 			else = {
 				add_rite_doctrine = doctrine_concubines_0
 			}
-		}
-		if = {
-			limit = {
-				NOR = {
-					rite_has_doctrine = doctrine_marriage_realm_celebration_disallowed
-					rite_has_doctrine = doctrine_marriage_realm_celebration_first
-				}
-			}
-			add_rite_doctrine = doctrine_marriage_realm_celebration_disallowed
 		}
 		# Rites with their own marriage customs, whatever the polygamy game rule
 		if = {

@@ -543,7 +543,7 @@ hp_head_duty_peace_work_effect = {
 			}
 			remove_variable = hp_head_task_progress
 			send_interface_message = {
-				type = event_generic_good
+				type = hp_news_good
 				title = hp_duty_peace_rivals_title
 				left_icon = scope:hp_peace_first
 				right_icon = scope:hp_peace_second
@@ -576,7 +576,7 @@ hp_head_duty_peace_work_effect = {
 				limit = { exists = scope:hp_peace_second }
 				remove_variable = hp_head_task_progress
 				send_interface_message = {
-					type = event_generic_good
+					type = hp_news_good
 					title = hp_duty_peace_friends_title
 					left_icon = scope:hp_peace_first
 					right_icon = scope:hp_peace_second
@@ -636,7 +636,7 @@ hp_head_duty_graces_work_effect = {
 					scope:hp_graced = { hp_has_graces_trigger = no }
 				}
 				send_interface_message = {
-					type = event_generic_good
+					type = hp_news_good
 					title = hp_duty_graces_title
 					left_icon = scope:hp_graced
 					right_icon = var:hp_task_head
@@ -652,7 +652,7 @@ hp_head_duty_graces_work_effect = {
 					scope:hp_graced = { NOT = { has_variable = hp_art_step } }
 				}
 				send_interface_message = {
-					type = event_generic_good
+					type = hp_news_good
 					title = hp_art_taken_up_title
 					left_icon = scope:hp_graced
 					right_icon = var:hp_task_head
@@ -664,7 +664,7 @@ hp_head_duty_graces_work_effect = {
 			}
 			else = {
 				send_interface_message = {
-					type = event_generic_good
+					type = hp_news_good
 					title = hp_art_lesson_title
 					left_icon = scope:hp_graced
 					right_icon = var:hp_task_head
@@ -692,7 +692,7 @@ hp_head_duty_graces_work_effect = {
 				limit = { exists = scope:hp_graced }
 				remove_variable = hp_head_task_progress
 				send_interface_message = {
-					type = event_generic_good
+					type = hp_news_good
 					title = hp_duty_graces_skill_title
 					left_icon = scope:hp_graced
 					right_icon = var:hp_task_head
@@ -799,7 +799,7 @@ hp_warden_guardian_message_effect = {
 		limit = { exists = scope:hp_orphan_guardian }
 		scope:hp_orphan_liege = {
 			send_interface_message = {
-				type = event_generic_good
+				type = hp_news_good
 				title = hp_warden_guardian_title
 				desc = hp_warden_guardian_desc
 				left_icon = scope:hp_orphan
@@ -862,7 +862,7 @@ hp_warden_steer_child_effect = {
 			if = {
 				limit = { exists = scope:hp_orphan_guardian }
 				send_interface_message = {
-					type = event_generic_good
+					type = hp_news_good
 					title = hp_warden_steer_title
 					desc = hp_warden_steer_guardian_desc
 					left_icon = scope:hp_steered
@@ -871,7 +871,7 @@ hp_warden_steer_child_effect = {
 			}
 			else = {
 				send_interface_message = {
-					type = event_generic_good
+					type = hp_news_good
 					title = hp_warden_steer_title
 					desc = hp_warden_steer_desc
 					left_icon = scope:hp_steered
@@ -937,7 +937,7 @@ hp_warden_footsteps_effect = {
 			save_scope_as = hp_warden_pupil
 			scope:hp_care_liege = {
 				send_interface_message = {
-					type = event_generic_good
+					type = hp_news_good
 					title = hp_warden_footsteps_title
 					left_icon = scope:hp_warden_pupil
 					right_icon = court_position:hp_warden_court_position
@@ -974,7 +974,7 @@ hp_warden_footsteps_effect = {
 					limit = { exists = scope:hp_warden_likeness }
 					scope:hp_care_liege = {
 						send_interface_message = {
-							type = event_generic_good
+							type = hp_news_good
 							title = hp_warden_footsteps_title
 							left_icon = scope:hp_warden_pupil
 							right_icon = court_position:hp_warden_court_position
@@ -1063,7 +1063,7 @@ hp_gain_virtue_effect = {
 		limit = { exists = scope:hp_virtue_gained }
 		scope:hp_care_liege = {
 			send_interface_message = {
-				type = event_generic_good
+				type = hp_news_good
 				title = hp_virtue_gained_title
 				left_icon = scope:hp_virtuous_child
 				right_icon = court_position:hp_warden_court_position
@@ -1132,7 +1132,7 @@ hp_replace_sin_effect = {
 		$TEACHER$ = { save_scope_as = hp_virtue_teacher }
 		$LIEGE$ = {
 			send_interface_message = {
-				type = event_generic_good
+				type = hp_news_good
 				title = hp_sin_lost_title
 				left_icon = scope:hp_virtuous_child
 				right_icon = scope:hp_virtue_teacher
@@ -1331,7 +1331,7 @@ hp_keeper_duty_network_work_effect = {
 			limit = { exists = scope:hp_network_secret }
 			remove_variable = hp_keeper_task_progress
 			send_interface_message = {
-				type = event_generic_good
+				type = hp_news_good
 				title = hp_duty_network_title
 				left_icon = scope:hp_network_target
 				right_icon = court_position:hp_harem_keeper_court_position

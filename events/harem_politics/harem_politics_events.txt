@@ -2847,7 +2847,7 @@ harem_politics.0002 = {
 			}
 		}
 		send_interface_toast = {
-			type = event_generic_bad
+			type = hp_news_bad
 			title = punished_consort_t
 			right_icon = scope:secondary_recipient
 			left_icon = scope:authority
@@ -3251,7 +3251,7 @@ harem_politics.0003 = {
 			}
 		}
 		send_interface_toast = {
-			type = event_generic_bad
+			type = hp_news_bad
 			title = punished_consort_t
 			right_icon = scope:secondary_recipient
 			left_icon = scope:authority
@@ -20680,7 +20680,7 @@ harem_politics.0021 = {
 		hidden_effect = {
 			scope:actor = {	
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = unsuccessful_miscarriage_t
 					right_icon = scope:recipient
 					custom_tooltip = unsuccessful_miscarriage_caught_desc
@@ -25082,11 +25082,6 @@ harem_politics.0027 = {
 	option = { #Stop favoring Rong
         name = harem_politics.0027.c
 
-		add_character_flag = {
-			flag = already_favored_consort_flag
-			years = 3
-		}
-		
 		scope:rong_fei = {
 			calyver_stop_favor_boost_effect = {
 				CONSORT = scope:rong_fei
@@ -28354,7 +28349,7 @@ scripted_effect harem_politics_create_or_grant_title_effect = {
 				}
 				hidden_effect = {
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = helpful_consort_title
 						right_icon = scope:harem_liege
 						left_icon = scope:meddling_relative
@@ -29007,7 +29002,7 @@ harem_politics.0031 = {
 					is_ai = no
 				}
 				send_interface_toast = {
-					type = event_generic_good
+					type = hp_news_good
 					title = helpful_consort_title
 					right_icon = scope:harem_liege
 					left_icon = scope:meddling_relative
@@ -33181,7 +33176,7 @@ harem_politics.0036 = {
 					min = -49
 				}
 				send_interface_toast = {
-					type = event_generic_good
+					type = hp_news_good
 					title = board_games.0001.tt.success
 					left_icon = scope:zhen_huan
 					right_icon = scope:langhua
@@ -33233,7 +33228,7 @@ harem_politics.0036 = {
 					min = -49
 				}
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = board_games.0001.tt.failure
 					left_icon = scope:zhen_huan
 					right_icon = scope:langhua
@@ -37383,7 +37378,7 @@ harem_politics.0044 = {
 					min = -49
 				}
 				send_interface_toast = {
-					type = event_generic_good
+					type = hp_news_good
 					title = board_games.0001.tt.success
 					left_icon = scope:wasteful_consort
 					right_icon = scope:modest_consort
@@ -37424,7 +37419,7 @@ harem_politics.0044 = {
 					min = -49
 				}
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = board_games.0001.tt.failure
 					left_icon = scope:wasteful_consort
 					right_icon = scope:modest_consort
@@ -41707,7 +41702,7 @@ harem_politics.0051 = {
 			random_list = {
 				44 = { # An innocent soup
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = harem_politics.0051.good_drink_modifier
 						right_icon = scope:yang_shufei
 						add_stress = minor_stress_impact_loss

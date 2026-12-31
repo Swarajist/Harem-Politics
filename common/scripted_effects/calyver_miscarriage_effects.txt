@@ -226,7 +226,7 @@
 			}
 			scope:actor = {
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = unsuccessful_miscarriage_t
 					right_icon = scope:recipient
 					custom_tooltip = unsuccessful_miscarriage_desc
@@ -446,7 +446,7 @@ harem_politics_riskfree_not_caught_pregnancy_effect = {
 			}
 			scope:actor = {
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = unsuccessful_miscarriage_t
 					right_icon = scope:recipient
 					custom_tooltip = unsuccessful_miscarriage_desc

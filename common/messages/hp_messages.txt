@@ -1,0 +1,67 @@
+﻿## Harem Politics ##
+### The harem's news ###
+# Vanilla's event_generic and event_toast_effect messages, under filters of their own (hp_message_filter_types.txt): as Event Outcomes they paused the game for
+# whoever has it pause for those. All of this mod's go by these but for its copies of vanilla's events; only the important ones pause
+hp_news_bad = {
+	icon = "generic_bad_effect"
+	title = event_message_title
+	desc = event_message_effect
+	style = bad
+	message_filter_type = hp_harem_news
+}
+hp_news_bad_text = {
+	icon = "generic_bad_effect"
+	title = event_message_title
+	desc = event_message_text
+	style = bad
+	message_filter_type = hp_harem_news
+}
+hp_news_good = {
+	icon = "generic_good_effect"
+	title = event_message_title
+	desc = event_message_effect
+	style = good
+	message_filter_type = hp_harem_news
+}
+hp_news_good_text = {
+	icon = "generic_good_effect"
+	title = event_message_title
+	desc = event_message_text
+	style = good
+	message_filter_type = hp_harem_news
+}
+hp_news_good_with_text = {
+	icon = "generic_good_effect"
+	title = event_message_title
+	desc = event_message_text_and_effect
+	style = good
+	message_filter_type = hp_harem_news
+}
+hp_news_neutral = {
+	icon = "generic_neutral_effect"
+	title = event_message_title
+	desc = event_message_effect
+	style = neutral
+	message_filter_type = hp_harem_news
+}
+hp_news_important_bad = {
+	icon = "generic_bad_effect"
+	title = event_message_title
+	desc = event_message_effect
+	style = bad
+	message_filter_type = hp_harem_news_important
+}
+hp_news_important_good = {
+	icon = "generic_good_effect"
+	title = event_message_title
+	desc = event_message_effect
+	style = good
+	message_filter_type = hp_harem_news_important
+}
+hp_news_important_neutral = {
+	icon = "generic_neutral_effect"
+	title = event_message_title
+	desc = event_message_effect
+	style = neutral
+	message_filter_type = hp_harem_news_important
+}

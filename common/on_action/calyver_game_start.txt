@@ -11,7 +11,6 @@ calyver_game_start_all_on_actions = {
 	on_actions = {
 		calyver_set_doctrines
 		calyver_consort_favor_valuation_on_action
-		calyver_mulsim_add_court_eunuchs_on_action
 		calyver_china_replace_court_machinations_on_action
 	}
 }
@@ -32,22 +31,6 @@ calyver_set_doctrines = {
 calyver_consort_favor_valuation_on_action = {
 	events = {
 		consort_favor_valuation.0001	#Favor system
-	}
-}
-
-calyver_mulsim_add_court_eunuchs_on_action = {
-	effect = {
-		every_culture_global = {
-			limit = {
-				culture_head ?= {
-					religion = religion:islam_religion
-				}
-				NOT = {
-					has_cultural_parameter = can_appoint_chief_eunuch
-				}
-			}
-			add_culture_tradition = tradition_magnificent_courts
-		}		
 	}
 }
 

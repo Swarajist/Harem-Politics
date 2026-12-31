@@ -67,7 +67,7 @@ marriage_interaction_on_accept_effect = {
 							}
 						}
 						send_interface_toast = {
-							type = event_toast_effect_good
+							type = hp_news_good
 							title = married_lowborn_toast
 							left_icon = scope:puppet_or_actor
 							if = { #Marrying a lowborn PS will always decrease legitimacy
@@ -102,7 +102,7 @@ marriage_interaction_on_accept_effect = {
 				}
 				else = { # To avoid destroying polygamy AIs
 					send_interface_toast = {
-						type = event_toast_effect_good
+						type = hp_news_good
 						title = married_lowborn_toast
 						left_icon = scope:puppet_or_actor
 						if = { #Marrying a lowborn PS will always decrease legitimacy
@@ -226,7 +226,7 @@ marriage_interaction_on_accept_effect = {
 							}
 						}
 						send_interface_toast = {
-							type = event_toast_effect_good
+							type = hp_news_good
 							title = married_lowborn_toast
 							left_icon = scope:recipient
 							if = { #Marrying a lowborn PS will always decrease legitimacy
@@ -261,7 +261,7 @@ marriage_interaction_on_accept_effect = {
 				}
 				else = { # To avoid destroying polygamy AIs
 					send_interface_toast = {
-						type = event_toast_effect_good
+						type = hp_news_good
 						title = married_lowborn_toast
 						left_icon = scope:recipient
 						if = { #Marrying a lowborn PS will always decrease legitimacy
@@ -475,7 +475,7 @@ marriage_interaction_on_accept_effect = {
 						}
 					}
 					send_interface_toast = {
-						type = event_toast_effect_good
+						type = hp_news_good
 						title = arrange_marriage_interaction_accept_betrothal_toast
 						left_icon = scope:secondary_actor
 						right_icon = scope:secondary_recipient
@@ -484,7 +484,7 @@ marriage_interaction_on_accept_effect = {
 				}
 				else = {
 					send_interface_toast = {
-						type = event_toast_effect_good
+						type = hp_news_good
 						title = arrange_marriage_interaction_accept_toast
 						left_icon = scope:secondary_actor
 						right_icon = scope:secondary_recipient
@@ -898,7 +898,7 @@ calyver_marriage_harem_politics_effect = {
 								}
 							}
 							send_interface_message = {
-								type = event_generic_good_text 
+								type = hp_news_good_text 
 								title = grand_consort_promotion_t 
 								right_icon = scope:secondary_actor
 								left_icon = scope:secondary_recipient
@@ -994,7 +994,7 @@ calyver_marriage_harem_politics_effect = {
 								}
 							}
 							send_interface_message = {
-								type = event_generic_good_text 
+								type = hp_news_good_text 
 								title = grand_consort_promotion_t 
 								right_icon = scope:secondary_recipient
 								left_icon = scope:secondary_actor
@@ -1351,7 +1351,7 @@ concubine_on_accept_effect = {
 	scope:secondary_actor = {
 		hidden_effect = {
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = msg_concubine_taken_title
 				right_icon = scope:recipient
 				if = {
@@ -1666,7 +1666,7 @@ spouse_management_effect = {
 						}
 					}
 					send_interface_message = {
-						type = event_generic_bad
+						type = hp_news_bad
 						title = demoted_grand_consort_t
 						right_icon = $CONSORT$
 						left_icon = $PARTNER$
@@ -1841,7 +1841,7 @@ spouse_management_effect = {
 						}
 					}
 					send_interface_message = {
-						type = event_generic_bad
+						type = hp_news_bad
 						title = demoted_grand_consort_t
 						right_icon = $CONSORT$
 						left_icon = $PARTNER$
@@ -1950,7 +1950,7 @@ spouse_management_effect = {
 						}
 					}
 					send_interface_message = {
-						type = event_generic_bad
+						type = hp_news_bad
 						title = demoted_grand_consort_t
 						right_icon = $CONSORT$
 						left_icon = $PARTNER$
@@ -2899,7 +2899,7 @@ spouse_demotion_effect = {
 			}
 			hidden_effect = {
 				send_interface_message = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = demoted_relative_marriage
 					right_icon = $RECIPIENT$
 					left_icon = $ACTOR$
@@ -2961,7 +2961,7 @@ spouse_demotion_effect = {
 			divorce = $RECIPIENT$
 			hidden_effect = {
 				send_interface_toast = {
-					type = event_generic_neutral 
+					type = hp_news_neutral 
 					title = msg_concubine_taken_title
 					right_icon = $RECIPIENT$
 					if = {
@@ -3884,7 +3884,7 @@ set_primary_spouse_effect = {
 				}
 				clear_positive_consort_modifiers_effect = yes
 				send_interface_toast = {
-					type = event_toast_effect_bad
+					type = hp_news_bad
 					title = set_primary_spouse_interaction_toast
 					left_icon = scope:actor
 					right_icon = scope:recipient
@@ -4029,7 +4029,7 @@ set_primary_spouse_effect = {
 				}
 			}
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = set_primary_spouse_interaction_toast
 				left_icon = scope:actor
 				right_icon = scope:new_primary_spouse
@@ -4189,7 +4189,7 @@ make_primary_spouse_effect = {
 							is_ai = no
 						}
 						send_interface_toast = {
-							type = event_generic_bad
+							type = hp_news_bad
 							title = new_primary_spouse_t
 							right_icon = scope:new_primary_spouse
 							left_icon = scope:demoter
@@ -4243,7 +4243,7 @@ make_primary_spouse_effect = {
 	scope:new_primary_spouse = {
 		hidden_effect = {
 			send_interface_toast = {
-				type = event_toast_effect_good
+				type = hp_news_good
 				title = set_primary_spouse_interaction_toast
 				left_icon = scope:demoter
 				right_icon = scope:new_primary_spouse
@@ -4300,7 +4300,7 @@ make_primary_spouse_effect = {
 					if = {
 						limit = { is_ai = no }
 						send_interface_message = {
-							type = event_generic_good_text 
+							type = hp_news_good_text 
 							title = grand_consort_promotion_t 
 							right_icon = scope:new_primary_spouse
 							left_icon = $PARTNER$
@@ -4686,7 +4686,7 @@ calyver_downgrade_active_consort_opinion_effect = {
 					is_ai = no
 				}
 				send_interface_toast = {
-					type = event_generic_good
+					type = hp_news_good
 					title = demoted_primary_spouse_t
 					right_icon = scope:previous_primary_spouse
 					stress_impact = {
@@ -5459,7 +5459,7 @@ calyver_dismiss_concubine_effect = {
 		}
 		hidden_effect = {
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = msg_concubine_dismissed_title
 				right_icon = scope:recipient
 				# Harem Politics: the game has no text for remove_concubine in the player's own past tense, and showed an error
@@ -6105,7 +6105,7 @@ concubine_offer_on_accept_effect = {
 		}
 		scope:actor = {
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = msg_concubine_offered_invalidated_title
 				right_icon = scope:recipient
 				left_icon = scope:secondary_recipient
@@ -6122,7 +6122,7 @@ concubine_offer_on_accept_effect = {
 		}
 		scope:recipient = {
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = msg_concubine_offered_invalidated_recipient_title
 				right_icon = scope:actor
 				left_icon = scope:secondary_recipient
@@ -6141,7 +6141,7 @@ concubine_offer_on_accept_effect = {
 	else = { #Proper notification
 		scope:actor = {
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = msg_concubine_offered_title
 				right_icon = scope:recipient
 				left_icon = scope:secondary_recipient
@@ -6666,7 +6666,7 @@ demand_concubine_interaction_on_accept_effect = {
 		}
 		scope:actor = {
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = msg_concubine_offered_invalidated_recipient_title
 				right_icon = scope:actor
 				left_icon = scope:secondary_actor
@@ -6683,7 +6683,7 @@ demand_concubine_interaction_on_accept_effect = {
 		}
 		scope:recipient = {
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = msg_concubine_offered_invalidated_title
 				right_icon = scope:actor
 				left_icon = scope:secondary_actor
@@ -6702,7 +6702,7 @@ demand_concubine_interaction_on_accept_effect = {
 	else = { #Proper notification
 		scope:actor = {
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = msg_concubine_offered_reversed_title
 				right_icon = scope:recipient
 				left_icon = scope:secondary_actor
@@ -6861,7 +6861,7 @@ request_concubine_interaction_on_accept_effect = {
 					}
 					hidden_effect = {
 						send_interface_toast = {
-							type = event_toast_effect_neutral
+							type = hp_news_neutral
 							title = msg_close_family_member_offered_as_concubine_title
 							right_icon = scope:actor
 							left_icon = scope:secondary_actor
@@ -6908,7 +6908,7 @@ request_concubine_interaction_on_accept_effect = {
 		}
 		scope:actor = {
 			send_interface_toast = {
-				type = event_toast_effect_neutral
+				type = hp_news_neutral
 				title = msg_concubine_offered_reversed_title
 				right_icon = scope:recipient
 				left_icon = scope:secondary_actor
@@ -6981,7 +6981,7 @@ request_concubine_interaction_on_accept_effect = {
 		scope:recipient = {
 			hidden_effect = {
 				send_interface_toast = {
-					type = event_toast_effect_neutral
+					type = hp_news_neutral
 					title = msg_concubine_requested_accepted_title
 					right_icon = scope:actor
 					left_icon = scope:secondary_actor
@@ -7108,7 +7108,7 @@ request_concubine_interaction_on_accept_effect = {
 		hidden_effect = {
 			scope:actor = {
 				send_interface_toast = {
-					type = event_toast_effect_neutral
+					type = hp_news_neutral
 					title = msg_concubine_offered_invalidated_recipient_title
 					right_icon = scope:actor
 					left_icon = scope:secondary_actor
@@ -7117,7 +7117,7 @@ request_concubine_interaction_on_accept_effect = {
 			}
 			scope:recipient = {
 				send_interface_toast = {
-					type = event_toast_effect_neutral
+					type = hp_news_neutral
 					title = msg_concubine_offered_invalidated_title
 					right_icon = scope:actor
 					left_icon = scope:secondary_actor

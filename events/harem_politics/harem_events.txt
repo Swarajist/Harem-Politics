@@ -3219,7 +3219,7 @@ harem_events.0011 = {
 				save_scope_as = authority
 			}
 			send_interface_toast = {
-				type = event_generic_bad
+				type = hp_news_bad
 				title = punished_consort_t
 				right_icon = scope:an_daying
 				left_icon = scope:hua_fei
@@ -4356,7 +4356,7 @@ harem_events.0014 = {
 
 				hidden_effect = {
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = harem_events.0014.a.success.tt
 						right_icon = scope:new_consort
 						add_prestige = minor_prestige_gain
@@ -4447,7 +4447,7 @@ harem_events.0014 = {
 				custom_tooltip = harem_events.0014.a.failure
 				hidden_effect = {
 					send_interface_toast = {
-						type = event_generic_bad
+						type = hp_news_bad
 						title = harem_events.0014.a.failure.tt
 						right_icon = scope:new_consort
 						add_prestige = minor_prestige_loss
@@ -4561,7 +4561,7 @@ harem_events.0014 = {
 					}
 
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = harem_events.0014.b.success.tt
 						right_icon = scope:older_consort
 						add_prestige = minor_prestige_gain
@@ -4611,7 +4611,7 @@ harem_events.0014 = {
 						add = 5
 					}
 					send_interface_toast = {
-						type = event_generic_bad
+						type = hp_news_bad
 						title = harem_events.0014.b.failure.tt
 						right_icon = scope:older_consort
 						add_prestige = minor_prestige_loss
@@ -5944,7 +5944,7 @@ scripted_effect worship_ancestors_result_effect = {
 				}
 				# Effect
 				send_interface_toast = {
-					type = event_generic_good
+					type = hp_news_good
 					title = harem_politics.1002.success
 					right_icon = scope:lineage_heir
 					if = { # Fertility for the primary spouse
@@ -6041,7 +6041,7 @@ scripted_effect worship_ancestors_result_effect = {
 							is_ai = no
 						}
 						send_interface_toast = {
-							type = event_generic_good
+							type = hp_news_good
 							title = harem_politics.1002.success
 							right_icon = scope:lineage_heir
 							show_as_tooltip = {
@@ -6069,7 +6069,7 @@ scripted_effect worship_ancestors_result_effect = {
 				}
 				# Effect
 				send_interface_toast = {
-					type = event_generic_good
+					type = hp_news_good
 					title = harem_politics.1002.medium_success
 					right_icon = scope:lineage_heir
 					if = { # Fertility for the primary spouse
@@ -6166,7 +6166,7 @@ scripted_effect worship_ancestors_result_effect = {
 							is_ai = no
 						}
 						send_interface_toast = {
-							type = event_generic_good
+							type = hp_news_good
 							title = harem_politics.1002.medium_success
 							right_icon = scope:lineage_heir
 							show_as_tooltip = {
@@ -6185,7 +6185,7 @@ scripted_effect worship_ancestors_result_effect = {
 				}
 				# Effect
 				send_interface_toast = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = harem_politics.1002.ignored
 					right_icon = scope:lineage_heir
 					add_piety = miniscule_piety_gain
@@ -6197,7 +6197,7 @@ scripted_effect worship_ancestors_result_effect = {
 							is_ai = no
 						}
 						send_interface_toast = {
-							type = event_generic_neutral
+							type = hp_news_neutral
 							title = harem_politics.1002.ignored
 							right_icon = scope:lineage_heir
 						}
@@ -6213,7 +6213,7 @@ scripted_effect worship_ancestors_result_effect = {
 				}
 				# Effect
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = harem_politics.1002.failure
 					right_icon = scope:lineage_heir
 					add_piety = minor_piety_loss
@@ -6225,7 +6225,7 @@ scripted_effect worship_ancestors_result_effect = {
 							is_ai = no
 						}
 						send_interface_toast = {
-							type = event_generic_bad
+							type = hp_news_bad
 							title = harem_politics.1002.failure
 							right_icon = scope:lineage_heir
 						}
@@ -7531,7 +7531,7 @@ scripted_trigger is_valid_for_consort_promotion_request_trigger = {
 # Fallback
 scripted_effect on_trigger_fail_visit_matriarch_fallback_effect = {
 	send_interface_toast = {
-		type = event_generic_neutral
+		type = hp_news_neutral
 		title = harem_events.2100.fallback.title
 		right_icon = root
 		custom_tooltip = harem_events.2100.fallback.desc

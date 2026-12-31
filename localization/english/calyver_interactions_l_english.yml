@@ -33,13 +33,13 @@
 
  # Boost favor interactions
  boost_favor_consort_interaction: "Boost Favor"
- boost_favor_consort_interaction_desc: "Cherish [recipient.GetShortUINameNoTooltip] above all others: for three years [recipient.GetSheHe] wins far more of the harem's [consort_favor|E], and most of it before anyone else gets theirs"
+ boost_favor_consort_interaction_desc: "For three years, [recipient.GetShortUINameNoTooltip] wins far more of the harem's [consort_favor|E], and most of it before anyone else gets theirs. Only one [consort|E] at a time can have this[AddLocalizationIf( GetPlayer.MakeScope.Var('hp_boosted_consort').IsSet, 'HP_BOOST_PASSES' )]"
+ HP_BOOST_PASSES: "\n\n@warning_icon!#X [GetPlayer.MakeScope.Var('hp_boosted_consort').GetCharacter.GetFirstNameNoTooltip] has it now, and will lose it#!"
  jealous_consorts_tooltip: "@warning_icon!#X Some of [actor.Custom('your_consorts_localization')] might resent [recipient.GetShortUINameNoTooltip]#!"
 
  boosted_consort_favor_t: "Boosted Favor"
 
  already_favored_recipient: "[recipient.GetShortUINameNoTooltip] is already favored"
- already_favored_consort: "You are already favoring someone"
  recently_unfavored_consort_desc: "You recently stopped favoring [recipient.GetShortUINameNoTooltip]"
  grand_consort_balancing_favor: "Your [GetCourtPositionType('grand_consort_court_position').GetName()] is currently balancing [favor|E]"
 

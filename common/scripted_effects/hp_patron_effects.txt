@@ -115,7 +115,7 @@ hp_patron_rival_effect = {
 		limit = { can_set_relation_rival_trigger = { CHARACTER = scope:hp_patron_passed } }
 		root = {
 			send_interface_message = {
-				type = event_generic_bad
+				type = hp_news_bad
 				title = hp_patron_rival_title
 				left_icon = scope:hp_patron_passed
 				right_icon = scope:hp_patron_risen
@@ -178,7 +178,7 @@ hp_seat_from_friend_effect = {
 			}
 		}
 		send_interface_message = {
-			type = event_generic_bad
+			type = hp_news_bad
 			title = hp_seat_from_friend_title
 			left_icon = scope:hp_patron_passed
 			right_icon = scope:hp_patron_risen

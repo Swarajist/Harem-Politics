@@ -7,13 +7,7 @@ calyver_rite_needs_marriage_doctrine_setup_trigger = {
 		rite_has_doctrine = doctrine_polygamy
 		AND = {
 			rite_has_doctrine = doctrine_monogamy
-			OR = {
-				calyver_rite_has_concubinage_setting_trigger = no
-				NOR = {
-					rite_has_doctrine = doctrine_marriage_realm_celebration_disallowed
-					rite_has_doctrine = doctrine_marriage_realm_celebration_first
-				}
-			}
+			calyver_rite_has_concubinage_setting_trigger = no
 		}
 		# A save from before Tolerated and Unrestricted, or a cap variant other than the game rule's
 		calyver_rite_has_old_concubine_tier_trigger = yes

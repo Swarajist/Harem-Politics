@@ -163,7 +163,7 @@ calyver_child_care_year_effect = {
 			add_trait = weak
 			scope:hp_care_liege = {
 				send_interface_message = {
-					type = event_generic_bad
+					type = hp_news_important_bad
 					title = hp_care_weak_message
 					right_icon = root
 				}
@@ -220,7 +220,7 @@ calyver_child_care_year_effect = {
 			chance = calyver_child_care_death_chance
 			scope:hp_care_liege = {
 				send_interface_message = {
-					type = event_generic_bad
+					type = hp_news_important_bad
 					title = hp_care_death_message
 					right_icon = root
 				}

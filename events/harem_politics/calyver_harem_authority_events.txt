@@ -1225,7 +1225,7 @@ calyver_harem_authority.2001 = {
 				if = {
 					limit = { is_ai = no }
 					send_interface_message = {
-						type = event_generic_neutral
+						type = hp_news_important_neutral
 						title = hp_auth_harem_regency_message
 						left_icon = scope:hp_auth_regent
 						custom_tooltip = hp_auth_harem_regency_message_desc

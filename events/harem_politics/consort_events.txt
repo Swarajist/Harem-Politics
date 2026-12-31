@@ -1386,7 +1386,7 @@ scripted_effect mild_close_relations_torture_opinion_effect = {
 				list = victim_family_list
 				limit = { NOT = { is_spouse_of = $VICTIM$ } }
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = punished_relative_t
 					right_icon = scope:secondary_recipient
 					left_icon = scope:authority
@@ -1451,7 +1451,7 @@ scripted_effect mild_close_relations_torture_opinion_effect = {
 			every_in_list = {
 				list = victim_close_relations_list
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = punished_acquaintance_t
 					right_icon = scope:secondary_recipient
 					left_icon = scope:authority
@@ -1500,7 +1500,7 @@ scripted_effect partner_consorts_opinion_effect = {
 	}
 	hidden_effect = {
 		send_interface_toast = {
-			type = event_generic_bad
+			type = hp_news_bad
 			title = punished_consort_t
 			right_icon = scope:secondary_recipient
 			left_icon = scope:authority
@@ -1542,7 +1542,7 @@ scripted_effect partner_consorts_opinion_effect = {
 				}
 			}
 			send_interface_toast = {
-				type = event_generic_bad
+				type = hp_news_bad
 				title = punished_consort_t
 				right_icon = scope:secondary_recipient
 				left_icon = scope:authority
@@ -1860,7 +1860,7 @@ scripted_effect high_punishment_effect = {
 	scope:partner = {
 		hidden_effect = {
 			send_interface_toast = {
-				type = event_generic_bad
+				type = hp_news_bad
 				title = punished_consort_t
 				right_icon = scope:secondary_recipient
 				left_icon = scope:authority
@@ -1874,7 +1874,7 @@ scripted_effect high_punishment_effect = {
 					}
 				}
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = punished_consort_t
 					right_icon = scope:secondary_recipient
 					left_icon = scope:authority
@@ -1920,7 +1920,7 @@ scripted_effect moderate_punishment = {
 	scope:partner = {
 		hidden_effect = {
 			send_interface_toast = {
-				type = event_generic_bad
+				type = hp_news_bad
 				title = punished_consort_t
 				right_icon = scope:secondary_recipient
 				left_icon = scope:authority
@@ -1934,7 +1934,7 @@ scripted_effect moderate_punishment = {
 					}
 				}
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = punished_consort_t
 					right_icon = scope:secondary_recipient
 					left_icon = scope:authority
@@ -9767,7 +9767,7 @@ consort_events.0008 = {
 							}
 							root = {
 								send_interface_toast = {
-									type = event_generic_neutral
+									type = hp_news_neutral
 									title = new_relation_t
 									right_icon = scope:consort_friend
 									left_icon = scope:valid_target_consort
@@ -9797,7 +9797,7 @@ consort_events.0008 = {
 							}
 							root = {
 								send_interface_toast = {
-									type = event_generic_neutral
+									type = hp_news_neutral
 									title = new_relation_t
 									right_icon = scope:consort_friend
 									left_icon = scope:valid_target_consort
@@ -9829,7 +9829,7 @@ consort_events.0008 = {
 							}
 							root = {
 								send_interface_toast = {
-									type = event_generic_neutral
+									type = hp_news_neutral
 									title = new_relation_t
 									right_icon = scope:consort_friend
 									left_icon = scope:valid_target_consort
@@ -9852,7 +9852,7 @@ consort_events.0008 = {
 							}
 							root = {
 								send_interface_toast = {
-									type = event_generic_neutral
+									type = hp_news_neutral
 									title = new_relation_t
 									right_icon = scope:consort_friend
 									left_icon = scope:valid_target_consort
@@ -9876,7 +9876,7 @@ consort_events.0008 = {
 							}
 							root = {
 								send_interface_toast = {
-									type = event_generic_neutral
+									type = hp_news_neutral
 									title = new_relation_t
 									right_icon = scope:consort_friend
 									left_icon = scope:valid_target_consort
@@ -10444,7 +10444,7 @@ consort_events.0009 = {
 						}
 						root = {
 							send_interface_toast = {
-								type = event_generic_neutral
+								type = hp_news_neutral
 								title = new_relation_t
 								right_icon = scope:consort_rival
 								left_icon = scope:valid_target_consort
@@ -17127,7 +17127,7 @@ consort_events.0021 = {
 		else = {
 			scope:actor = {
 				send_interface_toast = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = unvalid_miscarriage_t
 					right_icon = scope:recipient
 					custom_tooltip = unvalid_miscarriage_desc
@@ -17810,7 +17810,7 @@ consort_events.0027 = {
 					}
 					root = {
 						send_interface_toast = {
-							type = event_generic_neutral
+							type = hp_news_neutral
 							title = success_hidden_event_t
 							right_icon = scope:actor
 							left_icon = scope:recipient
@@ -18049,7 +18049,7 @@ consort_events.0028 = {
 				}
 				root = {
 					send_interface_toast = {
-						type = event_generic_neutral
+						type = hp_news_neutral
 						title = success_hidden_event_t
 						right_icon = scope:consort_1
 						custom_tooltip = successful_consort_poet_desc
@@ -18351,7 +18351,7 @@ consort_events.0029 = {
 				}
 				root = {
 					send_interface_toast = {
-						type = event_generic_neutral
+						type = hp_news_neutral
 						title = success_hidden_event_t
 						left_icon = scope:seducer_consort
 						show_as_tooltip = {
@@ -18590,7 +18590,7 @@ consort_events.0030 = {
 			}
 			root = {
 				send_interface_toast = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = success_hidden_event_t
 					right_icon = scope:consort
 					left_icon = scope:secret_holder
@@ -18849,7 +18849,7 @@ consort_events.0031 = {
 			}
 			root = {
 				send_interface_toast = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = success_hidden_event_t
 					right_icon = scope:consort
 					left_icon = scope:secret_holder
@@ -19086,7 +19086,7 @@ consort_events.0032 = {
 			}
 			root = {
 				send_interface_toast = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = success_hidden_event_t
 					right_icon = scope:consort
 					left_icon = scope:secret_holder
@@ -19705,7 +19705,7 @@ consort_events.0033 = {
 			}
 			root = {
 				send_interface_toast = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = success_hidden_event_t
 					right_icon = scope:consort
 					left_icon = scope:confidant
@@ -20086,7 +20086,7 @@ consort_events.0035 = {
 			}
 			root = {
 				send_interface_toast = {
-					type = event_generic_bad
+					type = hp_news_bad
 					title = influential_consort_t
 					right_icon = scope:influential_consort
 					custom_tooltip = influential_consort_desc
@@ -20163,7 +20163,7 @@ consort_events.0035 = {
 						is_ai = no
 					}
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = influential_consort_t
 						right_icon = scope:influential_consort
 						custom_tooltip = influential_consort_desc
@@ -20618,7 +20618,7 @@ consort_events.0036 = {
 						debug_only = yes
 					}
 					send_interface_toast = {
-						type = event_generic_neutral
+						type = hp_news_neutral
 						title = success_hidden_event_t
 						right_icon = scope:child
 						left_icon = scope:scheming_consort
@@ -21080,7 +21080,7 @@ consort_events.0038 = {
 				}
 				hidden_effect = {
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = harem_politics.0011.t
 						right_icon = scope:recipient
 						had_sex_with_consort_effect = yes
@@ -21113,7 +21113,7 @@ consort_events.0038 = {
 				}
 				hidden_effect = {
 					send_interface_toast = {
-						type = event_generic_bad
+						type = hp_news_bad
 						title = bad_consort_visit_t
 						right_icon = scope:recipient
 						scope:recipient = {
@@ -21225,7 +21225,7 @@ consort_events.0038 = {
 				}
 				hidden_effect = {
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = consort_events.0038.b.success.title
 						right_icon = scope:recipient
 						scope:recipient = {
@@ -21265,7 +21265,7 @@ consort_events.0038 = {
 				}
 				hidden_effect = {
 					send_interface_toast = {
-						type = event_generic_neutral
+						type = hp_news_neutral
 						title = consort_events.0038.b.defeat.title
 						right_icon = scope:recipient
 						scope:recipient = {
@@ -23083,7 +23083,7 @@ consort_events.0041 = {
 						}
 					}
 					send_interface_toast = {
-						type = event_generic_neutral
+						type = hp_news_neutral
 						title = success_hidden_event_t
 						right_icon = scope:scheming_consort
 						left_icon = scope:target_consort
@@ -23195,7 +23195,7 @@ consort_events.0042 = {
 					debug_only = yes
 				}
 				send_interface_toast = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = success_hidden_event_t
 					right_icon = scope:target_consort
 					scope:target_consort = {
@@ -23499,7 +23499,7 @@ consort_events.0043 = {
 		hidden_effect = {
 			# The miscarriage effect
 			send_interface_toast = {
-				type = event_generic_bad
+				type = hp_news_bad
 				title = birth.3001.t
 				right_icon = scope:consort
 				scope:consort = {
@@ -24193,7 +24193,7 @@ consort_events.0046 = {
 						debug_only = yes
 					}
 					send_interface_toast = {
-						type = event_generic_neutral
+						type = hp_news_neutral
 						title = success_hidden_event_t
 						right_icon = scope:murder_victim
 						left_icon = scope:murderer
@@ -24708,7 +24708,7 @@ consort_events.2002 = {
 				}
 				hidden_effect = {
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = ep2_wedding.3400.tt
 						right_icon = scope:employee
 						show_as_tooltip = {
@@ -24802,7 +24802,7 @@ consort_events.2002 = {
 				}
 				hidden_effect = {
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = harem_politics.0011.t
 						right_icon = scope:employee
 						show_as_tooltip = {

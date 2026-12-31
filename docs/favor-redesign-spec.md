@@ -292,6 +292,8 @@ or keep; the points are what being their mother is worth to the ruler.
 
 - Her claim points count ×1.5, and three quarters of her claim are paid first in fulfilment (`hp_fav_boost_first`).
 - The prestige cost, the 3-year duration, one consort at a time, and 4+ consorts are all kept.
+- **Moving it** (2027-01-01): boosting another moves it to them at once, and whoever had it takes it as with Stop Favoring. The heading of the Consorts in the Household
+  tab names who has it and for how long, with a button to stop, or says that no one does (`var:hp_boosted_consort`, `hp_harem_note_boosted_effect`).
 - The +24 lump and the catch-up gains are removed.
 
 ---
@@ -880,6 +882,9 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Doctrines:** every polygamy or concubinage but the forbidden kind ends with "Unlocks the Harem, if allowed by Gender Law". It is written in the game's own line for the number
   (`doctrine_spouse_parameter_multiple_spouses`, `doctrine_parameter_number_of_consorts`), which always comes last and leaves an empty bullet if it is empty.
 - **Non-Marital Children:** all four doctrines are named after it in full (Favored or Equal Standing for, Legitimization or No Legitimization of).
+- **Realm Celebration** is gone: monogamy has vanilla's first marriage bonus again (`marriage_event`). So is Magnificent Courts, the eunuch tradition Muslim cultures got at the start.
+- **Notifications:** the mod's have filters of their own in the message settings (`hp_harem_news`, `hp_harem_news_important`, `hp_messages.txt`); only the important ones
+  pause the game: a new Harem Head, a child sick or dead, a promise to keep, a regent from the harem, courtiers or family carried off. Copies of vanilla's events keep vanilla's.
 - **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
 
 ## 22e. The Head's seat changes hands; Household sections fold (2026-12-19)
@@ -1164,9 +1169,7 @@ After a design review. Principle: the game never forces the player to work the s
   hp_harem_keeper_picker) and returns to the Factions window afterwards (the watchers in gui/harem_window.gui). Dismissing
   or replacing the Keeper costs vanilla's usual 200 prestige, 25 for a landless adventurer, nothing for a merchant
   government or with vanilla's other exemptions (hp_harem_keeper_revoke_cost_value).
-- **The Chief Eunuch** is vanilla's position, untouched. Magnificent Courts, the mod's own tradition that Muslim cultures
-  get at the start, no longer lets them appoint one: there the Harem Keeper is that eunuch, defends against plots and
-  finds them out. The Byzantines, China and the cultures vanilla gives the tradition Court Eunuchs keep theirs.
+- **The Chief Eunuch** is vanilla's position, untouched, for the cultures vanilla gives it to.
 - **Search for a Harem Keeper** (hp_search_harem_keeper_decision, hp_keeper_search.0001; also a button at the empty seat):
   once a year. A modest eunuch (minor gold), a good one (medium gold), an excellent one (medium gold) for a ruler with a
   Stewardship or Intrigue lifestyle trait or 20 in either skill, and the most able kinswoman at court (free).

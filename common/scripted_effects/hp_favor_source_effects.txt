@@ -2602,7 +2602,7 @@ hp_test_favor_report_effect = {
 	if = {
 		limit = { has_variable = hp_fav_pot }
 		send_interface_message = {
-			type = event_generic_neutral
+			type = hp_news_neutral
 			title = hp_test_favor_pot_title
 			desc = hp_test_favor_pot_desc
 			left_icon = scope:hp_test_liege
@@ -2613,7 +2613,7 @@ hp_test_favor_report_effect = {
 		save_scope_as = hp_test_consort
 		scope:hp_test_liege = {
 			send_interface_message = {
-				type = event_generic_neutral
+				type = hp_news_neutral
 				title = hp_test_favor_report_title
 				desc = hp_test_favor_report_desc
 				left_icon = scope:hp_test_consort

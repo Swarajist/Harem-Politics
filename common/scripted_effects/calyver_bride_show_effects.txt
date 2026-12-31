@@ -119,7 +119,7 @@ bride_show_ending_effect = {
 					}
 					root = {
 						send_interface_toast = {
-							type = event_generic_neutral
+							type = hp_news_neutral
 							title = success_hidden_event_t
 							right_icon = scope:first_consort
 							left_icon = scope:second_consort

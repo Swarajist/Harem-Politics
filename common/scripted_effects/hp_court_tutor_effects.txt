@@ -57,7 +57,7 @@ hp_tutor_teach_effect = {
 		}
 		scope:hp_tutor_liege = {
 			send_interface_message = {
-				type = event_generic_good
+				type = hp_news_good
 				title = hp_tutor_assist_title
 				left_icon = scope:hp_tutored
 				right_icon = scope:hp_tutor

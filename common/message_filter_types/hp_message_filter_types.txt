@@ -4,3 +4,15 @@ hp_consort_invalidated = {
 	display = hidden
 	group = diplomacy
 }
+
+# What goes on in the harem (hp_messages.txt). On the screen, but the game goes on
+hp_harem_news = {
+	display = toast
+	group = family
+}
+# What a ruler had better see to: someone new at the head of the harem, a child sick or dead, a promise about to be broken, relatives carried off
+hp_harem_news_important = {
+	display = toast
+	auto_pause = yes
+	group = family
+}

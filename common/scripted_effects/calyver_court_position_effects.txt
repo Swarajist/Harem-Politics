@@ -293,7 +293,7 @@ high_consort_gained_court_position_effect = {
 						is_ai = no
 					}
 					send_interface_message = {
-						type = event_generic_good_text 
+						type = hp_news_good_text 
 						title = grand_consort_promotion_t 
 						right_icon = scope:employee
 						left_icon = scope:liege
@@ -724,7 +724,7 @@ high_consort_revoked_court_position_effect = {
 								is_ai = no
 							}
 							send_interface_message = {
-								type = event_generic_bad_text
+								type = hp_news_bad_text
 								title = demoted_grand_consort_t
 								right_icon = scope:employee
 								left_icon = scope:liege
@@ -1286,7 +1286,7 @@ imperial_concubine_gained_court_position_effect = {
 						is_ai = no
 					}
 					send_interface_message = {
-						type = event_generic_good_text 
+						type = hp_news_good_text 
 						title = grand_consort_promotion_t 
 						right_icon = scope:employee
 						left_icon = scope:liege
@@ -1589,7 +1589,7 @@ imperial_concubine_revoked_court_position_effect = {
 							is_ai = no
 						}
 						send_interface_message = {
-							type = event_generic_bad_text
+							type = hp_news_bad_text
 							title = demoted_grand_consort_t
 							right_icon = scope:employee
 							left_icon = scope:liege

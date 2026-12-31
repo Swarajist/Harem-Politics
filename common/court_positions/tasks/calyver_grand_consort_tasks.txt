@@ -742,7 +742,7 @@ grand_consort_task_instill_virtues = {
 												}
 												scope:notification_character = {
 													send_interface_toast = {
-														type = event_generic_good
+														type = hp_news_good
 														title = successful_consort_skills_t
 														left_icon = scope:consort_1
 														right_icon = scope:grand_consort_position_holder
@@ -833,7 +833,7 @@ grand_consort_task_instill_virtues = {
 												}
 												scope:notification_character = {
 													send_interface_toast = {
-														type = event_generic_good
+														type = hp_news_good
 														title = successful_consort_skills_t
 														left_icon = scope:consort_1
 														right_icon = scope:grand_consort_position_holder
@@ -933,7 +933,7 @@ grand_consort_task_instill_virtues = {
 												}
 												scope:notification_character = {
 													send_interface_toast = {
-														type = event_generic_good
+														type = hp_news_good
 														title = successful_consort_skills_t
 														left_icon = scope:consort_1
 														right_icon = scope:grand_consort_position_holder
@@ -1020,7 +1020,7 @@ grand_consort_task_instill_virtues = {
 										is_ai = no
 									}
 									send_interface_toast = {
-										type = event_generic_good
+										type = hp_news_good
 										title = successful_consort_skills_t
 										right_icon = scope:grand_consort_position_holder
 										custom_tooltip = successful_consort_skills_desc
@@ -1256,7 +1256,7 @@ grand_consort_task_instill_virtues = {
 								}
 								scope:notification_character = {
 									send_interface_toast = {
-										type = event_generic_bad
+										type = hp_news_bad
 										title = failure_consort_skills_t
 										left_icon = scope:consort_1
 										right_icon = scope:grand_consort_position_holder
@@ -1862,7 +1862,7 @@ grand_consort_task_instill_virtues = {
 				}
 				else = {
 					send_interface_toast = {
-						type = event_generic_good
+						type = hp_news_good
 						title = successful_consort_skills_t
 						left_icon = scope:ruler_scope
 						right_icon = scope:grand_consort_position_holder
@@ -2088,7 +2088,7 @@ grand_consort_task_promote_harmony = {
 									if = {
 										limit = { is_ai = no }
 										send_interface_toast = {
-											type = event_generic_good
+											type = hp_news_good
 											title = grand_consort_task_promote_harmony_toast_t
 											left_icon = scope:consort_1
 											right_icon = scope:consort_2
@@ -2313,7 +2313,7 @@ grand_consort_task_balance_favor = {
 				}
 				else = {
 					send_interface_toast = {
-						type = event_generic_neutral
+						type = hp_news_neutral
 						title = grand_consort_task_balance_favor.on_start.t
 						right_icon = scope:favored_consort
 						calyver_stop_favor_boost_effect = {

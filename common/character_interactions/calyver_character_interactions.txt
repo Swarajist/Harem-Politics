@@ -707,15 +707,6 @@ boost_favor_consort_interaction = {
 				}
 			}
 		}
-		#Has not favored someone already
-		custom_tooltip = {
-			text = already_favored_consort
-			scope:puppet_or_actor = {
-				NOT = {
-					has_character_flag = already_favored_consort_flag
-				}
-			}
-		}
 		#Has recently unfavored this consort
 		custom_tooltip = {
 			text = recently_unfavored_consort_desc
@@ -740,6 +731,23 @@ boost_favor_consort_interaction = {
 	}
 
 	on_accept = {
+		# One consort at a time: it passes to them from whoever has it, who takes it as they would Stop Favoring
+		scope:puppet_or_actor = {
+			random_consort = {
+				limit = {
+					has_character_modifier = favor_boost_modifier
+					NOT = { this = scope:recipient }
+				}
+				save_scope_as = hp_boost_before
+			}
+		}
+		if = {
+			limit = { exists = scope:hp_boost_before }
+			calyver_stop_favor_boost_effect = {
+				HAREM_LIEGE = scope:puppet_or_actor
+				CONSORT = scope:hp_boost_before
+			}
+		}
 		scope:recipient = {
 			# Her claim on the harem's pot counts half again, and three quarters of it are paid first (hp_favor_source_values.txt)
 			custom_tooltip = hp_favor_boost_claim_tt
@@ -807,13 +815,15 @@ boost_favor_consort_interaction = {
 			custom_tooltip = jealous_consorts_tooltip
 		}
 		scope:puppet_or_actor = {
-			add_character_flag = {
-				flag = already_favored_consort_flag
+			# Whom the Harem window names (hp_harem_note_boosted_effect)
+			set_variable = {
+				name = hp_boosted_consort
+				value = scope:recipient
 				years = 3
 			}
 			hidden_effect = {
 				send_interface_toast = {
-					type = event_generic_good
+					type = hp_news_good
 					title = boosted_consort_favor_t
 					left_icon = scope:recipient
 
@@ -2301,7 +2311,7 @@ switch_to_player_interaction = {
 # 				}
 # 				# scope:consort = {
 # 				# 	send_interface_toast = {
-# 				# 		type = event_generic_good
+# 				# 		type = hp_news_good
 # 				# 		title = good_consort_visit_t
 # 				# 		right_icon = scope:harem_liege
 # 				# 		left_icon = scope:consort_relative

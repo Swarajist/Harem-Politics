@@ -98,7 +98,7 @@ kick_from_court_interaction = {
 
 			hidden_effect = {
 				send_interface_message = {
-					type = event_generic_neutral
+					type = hp_news_neutral
 					title = msg_kicked_courtier_from_court_interaction_title
 
 					right_icon = scope:recipient
