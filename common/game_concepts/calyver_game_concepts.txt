@@ -108,3 +108,44 @@ hp_splendor_legacy = {
 	parent = harem_splendor
 	texture = "gfx/interface/icons/hp_splendor/hp_splendor.dds"
 }
+# What the favor tooltip links to (gui/shared/00_hp_favor_tooltips.gui)
+hp_favor_reasons = {
+	parent = consort_favor
+	texture = "gfx/interface/icons/favor_levels/hp_favor_favorite_icon.dds"
+}
+hp_passing_favor = {
+	parent = consort_favor
+	texture = "gfx/interface/icons/icon_time.dds"
+}
+hp_favor_competition = {
+	parent = consort_favor
+	texture = "gfx/interface/icons/character_interactions/scroll_scales.dds"
+}
+hp_standing_reasons = {
+	parent = harem
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+}
+hp_parent_type = {
+	parent = harem
+	texture = "gfx/interface/icons/character_interactions/child.dds"
+}
+hp_parent_balanced = {
+	parent = hp_parent_type
+	texture = "gfx/interface/icons/traits/just.dds"
+}
+hp_parent_nurturing = {
+	parent = hp_parent_type
+	texture = "gfx/interface/icons/traits/compassionate.dds"
+}
+hp_parent_self_serving = {
+	parent = hp_parent_type
+	texture = "gfx/interface/icons/traits/greedy.dds"
+}
+hp_parent_neglectful = {
+	parent = hp_parent_type
+	texture = "gfx/interface/icons/traits/callous.dds"
+}
+hp_parent_kingmaker = {
+	parent = hp_parent_type
+	texture = "gfx/interface/icons/traits/ambitious.dds"
+}

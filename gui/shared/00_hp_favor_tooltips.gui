@@ -4,18 +4,17 @@
 
 types hp_favor_tooltip_types
 {
-	type hp_favor_line = text_multi {
+	# Text as in the game's own tooltips (DefaultTooltipWidget)
+	type hp_favor_text = textbox {
 		layoutpolicy_horizontal = expanding
-		autoresize = yes
-		max_width = 360
-		align = left|nobaseline
+		using = DefaultTooltipText
 		fonttintcolor = "[TooltipInfo.GetTintColor]"
+		alwaystransparent = no
 	}
 
 	# The children they raise in the household, with how each is cared for (var list hp_fav_kids_list)
 	type hp_favor_children = vbox {
 		layoutpolicy_horizontal = expanding
-		spacing = 2
 		datamodel = "[Character.MakeScope.GetList('hp_fav_kids_list')]"
 
 		item = {
@@ -24,11 +23,13 @@ types hp_favor_tooltip_types
 				visible = "[And( Character.IsValid, Character.IsAlive )]"
 				size = { 270 24 }
 
-				text_single = {
+				textbox = {
+					using = DefaultTooltipText
+					multiline = no
 					parentanchor = left|vcenter
 					position = { 18 0 }
 					max_width = 130
-					align = nobaseline
+					elide = right
 					fonttintcolor = "[TooltipInfo.GetTintColor]"
 					text = "HP_FAV_CHILD_NAME"
 				}
@@ -45,8 +46,9 @@ types hp_favor_tooltip_types
 						framesize = { 64 64 }
 						frame = "[Add_int32( FixedPointToInt( Character.MakeScope.ScriptValue( 'hp_care_level_shown_value' ) ), '(int32)1' )]"
 					}
-					text_single = {
-						align = nobaseline
+					textbox = {
+						using = DefaultTooltipText
+						multiline = no
 						fonttintcolor = "[TooltipInfo.GetTintColor]"
 						text = "HP_CARE_LEVEL_LABEL"
 					}
@@ -69,74 +71,19 @@ types hp_favor_tooltip_types
 
 		vbox = {
 			set_parent_size_to_minimum = yes
-			margin = { 18 10 }
-			margin_bottom = 14
-			spacing = 4
+			margin = { 20 0 }
+			margin_top = 12
+			margin_bottom = 18
 
-			hp_favor_line = {
-				text = "HP_FAV_TT_TITLE"
-			}
-			divider_light = {
-				layoutpolicy_horizontal = expanding
-			}
-			hp_favor_line = {
-				text = "HP_FAV_TT_CURRENT"
-			}
-			hp_favor_line = {
-				visible = "[Character.MakeScope.Var('hp_fav_target').IsSet]"
-				text = "HP_FAV_TT_EXPECTED"
-			}
-			widget = {
-				visible = "[Character.MakeScope.Var('hp_fav_target').IsSet]"
-				size = { 1 4 }
-			}
-			hp_favor_line = {
-				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
-				text = "HP_FAV_TT_MAIN"
-			}
-			hp_favor_line = {
-				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) )]"
-				text = "HP_FAV_TT_ABSENT"
-			}
-			widget = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_passing_shown'), '(CFixedPoint)0' )]"
-				size = { 1 4 }
-			}
-			hp_favor_line = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_passing_shown'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_TT_PASSING"
-			}
-			widget = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
-				size = { 1 4 }
-			}
-			hp_favor_line = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_CHILDREN_TITLE"
-			}
-			hp_favor_line = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_CHILDREN_ROLE"
-			}
-			hp_favor_line = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_expecting'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_CHILDREN_EXPECTING"
-			}
-			hp_favor_line = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_raises'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_CHILDREN_NATURE"
-				using = tooltip_below
-				tooltip = "HP_FAV_NATURE_TT"
+			hp_favor_text = {
+				text = "HP_FAV_TT"
 			}
 			hp_favor_children = {
 				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_raises'), '(CFixedPoint)0' )]"
 			}
-			widget = {
-				visible = "[InDebugMode]"
-				size = { 1 4 }
-			}
-			hp_favor_line = {
+			hp_favor_text = {
 				visible = "[And( InDebugMode, Character.MakeScope.Var('hp_fav_points').IsSet )]"
+				margin_top = 14
 				text = "HP_FAV_TT_DETAIL"
 			}
 		}
@@ -163,81 +110,29 @@ types hp_favor_tooltip_types
 
 		vbox = {
 			set_parent_size_to_minimum = yes
-			margin = { 18 10 }
-			margin_bottom = 14
-			spacing = 4
+			margin = { 20 0 }
+			margin_top = 12
+			margin_bottom = 18
 
-			hp_favor_line = {
+			hp_favor_text = {
 				visible = "[Not( Character.MakeScope.Var('hp_kept_earned').IsSet )]"
 				text = "HP_KEPT_TT_SPENDING"
 			}
-			hp_favor_line = {
+			hp_favor_text = {
 				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
-				text = "HP_KIN_TT_TITLE"
-			}
-			divider_light = {
-				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
-				layoutpolicy_horizontal = expanding
-			}
-			hp_favor_line = {
-				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
-				text = "HP_KIN_TT_CURRENT"
-			}
-			hp_favor_line = {
-				visible = "[Character.MakeScope.Var('hp_fav_target').IsSet]"
-				text = "HP_KIN_TT_EXPECTED"
-			}
-			widget = {
-				visible = "[Character.MakeScope.Var('hp_fav_target').IsSet]"
-				size = { 1 4 }
-			}
-			hp_favor_line = {
-				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ) )]"
-				text = "HP_KIN_TT_MAIN"
-			}
-			hp_favor_line = {
-				visible = "[And( Character.MakeScope.Var('hp_fav_target').IsSet, GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) )]"
-				text = "HP_KIN_TT_ABSENT"
-			}
-			widget = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
-				size = { 1 4 }
-			}
-			hp_favor_line = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_CHILDREN_TITLE"
-			}
-			hp_favor_line = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_CHILDREN_ROLE"
-			}
-			hp_favor_line = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_expecting'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_CHILDREN_EXPECTING"
-			}
-			hp_favor_line = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_raises'), '(CFixedPoint)0' )]"
-				text = "HP_FAV_CHILDREN_NATURE"
-				using = tooltip_below
-				tooltip = "HP_FAV_NATURE_TT"
+				text = "HP_KIN_TT"
 			}
 			hp_favor_children = {
 				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_raises'), '(CFixedPoint)0' )]"
 			}
-			widget = {
+			hp_favor_text = {
 				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
-				size = { 1 4 }
-			}
-			hp_favor_line = {
-				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"
+				margin_top = 14
 				text = "HP_KIN_TT_EFFECTS"
 			}
-			widget = {
-				visible = "[InDebugMode]"
-				size = { 1 4 }
-			}
-			hp_favor_line = {
+			hp_favor_text = {
 				visible = "[And( InDebugMode, Character.MakeScope.Var('hp_fav_points').IsSet )]"
+				margin_top = 14
 				text = "HP_KIN_TT_DETAIL"
 			}
 		}

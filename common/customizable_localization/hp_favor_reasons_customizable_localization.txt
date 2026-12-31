@@ -455,7 +455,7 @@ hp_why_nature = {
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_WHY_NATURE
+		localization_key = HP_WHY_NATURE_2
 	}
 }
 
@@ -467,29 +467,29 @@ hp_expected_favor_label = {
 		trigger = {
 			hp_expected_favor >= beloved_consort_lower_limit
 		}
-		localization_key = HP_FAVOR_LABEL_5
+		localization_key = HP_FAVOR_NAMED_5
 	}
 	text = {
 		trigger = {
 			hp_expected_favor >= favorite_consort_lower_limit
 		}
-		localization_key = HP_FAVOR_LABEL_4
+		localization_key = HP_FAVOR_NAMED_4
 	}
 	text = {
 		trigger = {
 			hp_expected_favor >= neutral_consort_lower_limit
 		}
-		localization_key = HP_FAVOR_LABEL_3
+		localization_key = HP_FAVOR_NAMED_3
 	}
 	text = {
 		trigger = {
 			hp_expected_favor >= unfavored_consort_lower_limit
 		}
-		localization_key = HP_FAVOR_LABEL_2
+		localization_key = HP_FAVOR_NAMED_2
 	}
 	text = {
 		fallback = yes
-		localization_key = HP_FAVOR_LABEL_1
+		localization_key = HP_FAVOR_NAMED_1
 	}
 }
 
@@ -853,5 +853,27 @@ hp_why_competition = {
 	text = {
 		fallback = yes
 		localization_key = HP_WHY_COMPETITION
+	}
+}
+
+# Household spending, where it speaks for or against them (root = the ruler)
+hp_why_spending = {
+	type = character
+
+	text = {
+		trigger = { calyver_harem_spending_level >= 4 }
+		localization_key = HP_WHY_SPENDING_1
+	}
+	text = {
+		trigger = { calyver_harem_spending_level = 3 }
+		localization_key = HP_WHY_SPENDING_2
+	}
+	text = {
+		trigger = { calyver_harem_spending_level = 0 }
+		localization_key = HP_WHY_SPENDING_3
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WHY_SPENDING
 	}
 }
