@@ -889,6 +889,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   `hp_tolerated_concubines_law_N`, `hp_tolerated_spouses_law_N`; the same numbers). Rulers only. Too Few Spouses is still a modifier.
 - **The Warden** can't be a consort: they aren't in the list, and one who has the post loses it.
 - **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
+  Beside eunuchs and kinswomen, a woman with the Devoted (nun) or Devoted Widow trait can have it: neither can marry, so she is never a
+  consort in waiting, and few courtiers have them. No bonus to her aptitude for it. The Search doesn't look for her.
 
 ## 22e. The Head's seat changes hands; Household sections fold (2026-12-19)
 

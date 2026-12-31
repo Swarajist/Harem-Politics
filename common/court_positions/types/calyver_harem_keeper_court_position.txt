@@ -52,7 +52,8 @@ hp_harem_keeper_court_position = {
 
 	is_shown_character = {
 		scope:employee = {
-			# Harem Politics: a male eunuch, or a woman of the ruler's close or extended family
+			# Harem Politics: a male eunuch, a woman of the ruler's close or extended family, or any other woman who has vowed never
+			# to marry, so that the list isn't every woman at court
 			OR = {
 				AND = {
 					is_male = yes
@@ -60,7 +61,11 @@ hp_harem_keeper_court_position = {
 				}
 				AND = {
 					is_female = yes
-					is_close_or_extended_family_of = scope:liege
+					OR = {
+						is_close_or_extended_family_of = scope:liege
+						has_trait = devoted
+						has_trait = devoted_widow
+					}
 				}
 			}
 			NOT = {
