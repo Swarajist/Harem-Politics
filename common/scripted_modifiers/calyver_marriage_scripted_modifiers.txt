@@ -19,6 +19,13 @@
 		add = scope:secondary_actor.hp_existing_marriages_accept_value
 		desc = HP_EXISTING_MARRIAGES_REASON
 	}
+	# And with everyone else they are waiting on for an answer
+	modifier = {
+		scope:puppet_or_actor = scope:secondary_actor
+		scope:secondary_actor = { hp_courting_count > 0 }
+		add = scope:secondary_actor.hp_courting_accept_value
+		desc = HP_COURTING_OTHERS_REASON
+	}
 	modifier = {
 		scope:puppet_or_actor = { has_character_modifier = abandoned_marriage_modifier }
 		scope:puppet_or_actor = scope:secondary_actor

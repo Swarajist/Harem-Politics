@@ -95,12 +95,14 @@ hp_keeper_search_renowned_trigger = {
 		intrigue >= extremely_high_skill_rating
 	}
 }
-# Scope: a character in the pool, scope:hp_keeper_search_ruler set. Someone who could keep the harem
+# Scope: a character in the pool, scope:hp_keeper_search_ruler set. Someone who could keep the harem, and no great talent: those don't wait for a search
 hp_keeper_search_pool_trigger = {
 	is_available_healthy_ai_adult = yes
 	is_landed = no
 	is_married = no
 	is_concubine = no
 	NOT = { has_trait = blind }
+	stewardship < extremely_high_skill_rating
+	intrigue < extremely_high_skill_rating
 	hp_harem_keeper_candidate_trigger = { LIEGE = scope:hp_keeper_search_ruler }
 }

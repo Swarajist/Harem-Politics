@@ -2,8 +2,7 @@
 # The shares and what they are made of: common/script_values/calyver_harem_authority_values.txt.
 # On the ruler: var:hp_auth_head_has and var:hp_auth_keeper_has (what each holds of the 100; the rest is no one's),
 # var:hp_auth_behind_head, var:hp_auth_behind_keeper and var:hp_auth_behind_none (the votes), var:hp_auth_head_char and
-# var:hp_auth_keeper_char (who), var:hp_auth_keeper_months (the Keeper's months of service), var:hp_auth_keeper_seasoning
-# (what that service has built up, 0 to 40, faster with a better aptitude), var:hp_auth_head_away (the Head ill, wounded
+# var:hp_auth_keeper_char (who), var:hp_auth_keeper_months (the Keeper's months of service), var:hp_auth_head_away (the Head ill, wounded
 # or away), var:hp_auth_support (flag:head or flag:keeper, whom the ruler supports, while that task is under way), var:hp_auth_rulings (what their word
 # in the harem's quarrels has left behind).
 
@@ -79,10 +78,8 @@ calyver_harem_authority_sync_effect = {
 			name = hp_auth_keeper_months
 			value = 0
 		}
-		set_variable = {
-			name = hp_auth_keeper_seasoning
-			value = 0
-		}
+		# Older saves: years of service no longer count toward aptitude
+		remove_variable = hp_auth_keeper_seasoning
 		set_local_variable = {
 			name = hp_auth_new_keeper
 			value = 1
@@ -925,7 +922,7 @@ calyver_harem_authority_feeling_effect = {
 }
 
 # Root = a player ruler, on their monthly household tick (calyver_household_monthly_effect). The seats are checked, the
-# Keeper's service grows, and a quarrel may break out.
+# Keeper's months of service go up, and a quarrel may break out.
 calyver_harem_authority_monthly_effect = {
 	if = {
 		limit = { calyver_harem_authority_active_trigger = yes }
@@ -941,25 +938,6 @@ calyver_harem_authority_monthly_effect = {
 			change_variable = {
 				name = hp_auth_keeper_months
 				add = 1
-			}
-			# Saves from before seasoning: a third of the months served
-			if = {
-				limit = { NOT = { has_variable = hp_auth_keeper_seasoning } }
-				set_variable = {
-					name = hp_auth_keeper_seasoning
-					value = {
-						value = var:hp_auth_keeper_months
-						divide = 3
-					}
-				}
-			}
-			change_variable = {
-				name = hp_auth_keeper_seasoning
-				add = hp_auth_keeper_seasoning_rate
-			}
-			clamp_variable = {
-				name = hp_auth_keeper_seasoning
-				max = 40
 			}
 		}
 		calyver_harem_authority_rulings_fade_effect = yes

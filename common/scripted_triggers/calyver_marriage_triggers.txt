@@ -8,6 +8,14 @@ hp_mourning_restricts_trigger = {
 		this = scope:actor
 	}
 }
+# Root = one marrying for themselves. scope:secondary_recipient has their proposal, and hasn't answered yet (hp_courting_note_effect)
+hp_courting_recipient_trigger = {
+	is_target_in_variable_list = {
+		name = hp_courting
+		target = scope:secondary_recipient
+	}
+	scope:secondary_recipient ?= { has_variable = hp_courted_after }
+}
 #Can marry right now
 can_marry_trigger = {
 	can_marry_common_trigger = yes

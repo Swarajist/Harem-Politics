@@ -42,7 +42,7 @@ hp_favor_consort_setup_effect = {
 	}
 	if = {
 		limit = { NOT = { has_variable = hp_fav_earned } }
-		# A consort joined in the last two years (the marriage effects' flag): her first year counts as new
+		# A consort joined in the last two years (the marriage effects' flag) counts as new
 		if = {
 			limit = { has_character_flag = flag_new_consort }
 			hp_favor_mark_new_arrival_effect = yes
@@ -62,25 +62,25 @@ hp_favor_consort_setup_effect = {
 	}
 }
 
-# Root = a consort who has just joined: her first year counts as new
+# Root = a consort who has just joined: her first two years count as new
 hp_favor_mark_new_arrival_effect = {
 	add_character_flag = {
 		flag = hp_fav_new_arrival
-		years = 1
+		years = 2
 	}
 	# Until when, for the tooltip
 	set_variable = {
 		name = hp_fav_new_until
 		value = {
 			value = current_date
-			add = 365
+			add = 730
 		}
-		years = 1
+		years = 2
 	}
 }
 
 # Root = a consort of scope:harem_liege, a player, given favor just now (calyver_harem_window.0001; scope:hp_just_joined if it is because she
-# joined). What she can expect, reckoned from the pot of the last update, so that the window shows it, and her first year, at once. Nothing is
+# joined). What she can expect, reckoned from the pot of the last update, so that the window shows it, and that she is new, at once. Nothing is
 # paid, no one else's favor moves, and the next update reckons it anew. Without an update yet (a harem that has only now come to run on favor) the tooltip says
 # that it will take until the next one.
 hp_favor_welcome_effect = {

@@ -55,9 +55,9 @@
  HP_HAREM_TAB_CONSORTS: "[consorts|E]"
  HP_HAREM_TAB_HOUSEHOLD: "[hp_household|E]"
  HP_HAREM_TAB_CHILDREN: "Children"
- HP_HAREM_HEAD_LABEL: "[harem_head|E]"
+ HP_HAREM_HEAD_LABEL: "#E $hp_harem_head_court_position$#!"
  HP_HAREM_HEAD_VACANT: "Vacant"
- HP_HAREM_HEAD_VACANT_TT: "#T $game_concept_harem_head$#!\n$game_concept_harem_head_desc$\n\nNo one heads [GetPlayer.Custom('your_harem_lowercase_localization')] yet. The seat goes to whoever ranks highest among your [consorts|E] and family."
+ HP_HAREM_HEAD_VACANT_TT: "No one heads [GetPlayer.Custom('your_harem_lowercase_localization')] yet. The seat goes to whoever ranks highest among your [consorts|E] and family."
  HP_HAREM_STAT_SPOUSES: "[spouses|E]"
  HP_HAREM_STAT_SPOUSES_VALUE: "[SelectLocalization( GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'HP_HAREM_SPOUSES_NUM_LOW', 'HP_HAREM_SPOUSES_NUM' )][GetPlayer.Custom('hp_spouse_limit')]"
  # Only a Muslim is told how many they may have (hp_spouse_limit)

@@ -68,8 +68,8 @@ hp_keeper_search.0001 = {
 				}
 				if = {
 					limit = { NOT = { exists = scope:hp_keeper_eunuch } }
-					hp_keeper_search_create_eunuch_effect = { SCOPE = hp_keeper_eunuch }
-					scope:hp_keeper_eunuch = { hp_keeper_search_fit_effect = { LEAST = 4 MOST = 4 } }
+					hp_keeper_search_create_excellent_eunuch_effect = { SCOPE = hp_keeper_eunuch }
+					scope:hp_keeper_eunuch = { hp_keeper_search_fit_effect = { STEWARDSHIP = 16 INTRIGUE = 12 LEAST = 4 MOST = 4 } }
 				}
 			}
 			else = {
@@ -86,7 +86,7 @@ hp_keeper_search.0001 = {
 				if = {
 					limit = { NOT = { exists = scope:hp_keeper_eunuch } }
 					hp_keeper_search_create_eunuch_effect = { SCOPE = hp_keeper_eunuch }
-					scope:hp_keeper_eunuch = { hp_keeper_search_fit_effect = { LEAST = 2 MOST = 3 } }
+					scope:hp_keeper_eunuch = { hp_keeper_search_fit_effect = { STEWARDSHIP = 13 INTRIGUE = 12 LEAST = 2 MOST = 3 } }
 				}
 			}
 			scope:hp_keeper_eunuch = { save_scope_as = hp_keeper_first }
@@ -99,19 +99,20 @@ hp_keeper_search.0001 = {
 					hp_keeper_search_pool_trigger = yes
 					is_eunuch_trigger = no
 					aptitude:hp_harem_keeper_court_position >= 2
+					aptitude:hp_harem_keeper_court_position <= 3
 				}
 				save_scope_as = hp_keeper_first
 			}
 			if = {
 				limit = { NOT = { exists = scope:hp_keeper_first } }
-				hp_keeper_search_create_steward_effect = { SCOPE = hp_keeper_first EDUCATION = 3 LEAST = 15 MOST = 18 }
-				scope:hp_keeper_first = { hp_keeper_search_fit_effect = { LEAST = 2 MOST = 3 } }
+				hp_keeper_search_create_steward_effect = { SCOPE = hp_keeper_first EDUCATION = 3 LEAST = 10 MOST = 13 }
+				scope:hp_keeper_first = { hp_keeper_search_fit_effect = { STEWARDSHIP = 19 INTRIGUE = 9 LEAST = 2 MOST = 3 } }
 			}
 			# And a eunuch, as an experiment
 			if = {
 				limit = { hp_keeper_search_trial_trigger = yes }
 				hp_keeper_search_create_eunuch_effect = { SCOPE = hp_keeper_trial }
-				scope:hp_keeper_trial = { hp_keeper_search_fit_effect = { LEAST = 2 MOST = 3 } }
+				scope:hp_keeper_trial = { hp_keeper_search_fit_effect = { STEWARDSHIP = 13 INTRIGUE = 12 LEAST = 2 MOST = 3 } }
 			}
 		}
 
@@ -128,9 +129,21 @@ hp_keeper_search.0001 = {
 		}
 		if = {
 			limit = { NOT = { exists = scope:hp_keeper_modest } }
-			hp_keeper_search_create_steward_effect = { SCOPE = hp_keeper_modest EDUCATION = 2 LEAST = 13 MOST = 14 }
-			scope:hp_keeper_modest = { hp_keeper_search_fit_effect = { LEAST = 1 MOST = 1 } }
+			hp_keeper_search_create_steward_effect = { SCOPE = hp_keeper_modest EDUCATION = 2 LEAST = 9 MOST = 10 }
+			scope:hp_keeper_modest = { hp_keeper_search_fit_effect = { STEWARDSHIP = 14 INTRIGUE = 5 LEAST = 1 MOST = 1 } }
 		}
+	}
+
+	# What only some rulers can do comes first, as in vanilla's events: the eunuch as an experiment, for the learned
+	option = {
+		name = hp_keeper_search.0001.d
+		trigger = {
+			exists = scope:hp_keeper_trial
+			learning >= extremely_high_skill_rating
+		}
+		skill = learning
+		custom_tooltip = hp_keeper_search.0001.d.aptitude
+		hp_keeper_search_appoint_effect = { WHO = scope:hp_keeper_trial COST = hp_keeper_search_trial_cost }
 	}
 
 	# The first candidate. A eunuch's option has the icon of what lets the ruler have one, as vanilla's options do (reason, gui/shared/event_windows.gui)
@@ -185,17 +198,6 @@ hp_keeper_search.0001 = {
 		name = hp_keeper_search.0001.c
 		custom_tooltip = hp_keeper_search.0001.c.aptitude
 		hp_keeper_search_appoint_effect = { WHO = scope:hp_keeper_modest COST = minor_gold_value }
-	}
-
-	option = {
-		name = hp_keeper_search.0001.d
-		trigger = {
-			exists = scope:hp_keeper_trial
-			learning >= extremely_high_skill_rating
-		}
-		skill = learning
-		custom_tooltip = hp_keeper_search.0001.d.aptitude
-		hp_keeper_search_appoint_effect = { WHO = scope:hp_keeper_trial COST = hp_keeper_search_trial_cost }
 	}
 
 	option = {

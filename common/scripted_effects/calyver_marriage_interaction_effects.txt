@@ -7836,3 +7836,60 @@ calyver_improve_relationship_effect = {
 		}
 	}
 }
+
+### Harem Politics: proposals a player has sent for themselves with Find Spouse (marry_off_interaction) ###
+# scope:secondary_actor = the player, scope:secondary_recipient = who they propose to. Kept until the answer comes, or until the game drops the proposal
+# (60 days). var:hp_courted_after: how many spouses and awaited answers the player had when they asked (hp_courting_count)
+hp_courting_note_effect = {
+	if = {
+		limit = {
+			scope:puppet_or_actor ?= scope:secondary_actor
+			scope:secondary_actor = {
+				is_ai = no
+				NOT = { is_spouse_of = scope:secondary_recipient }
+			}
+			exists = scope:secondary_recipient
+		}
+		hidden_effect = {
+			hp_courting_forget_effect = yes
+			scope:secondary_recipient = {
+				set_variable = {
+					name = hp_courted_after
+					value = {
+						value = scope:secondary_actor.hp_existing_marriages_spouse_count
+						add = scope:secondary_actor.hp_courting_count
+					}
+					days = 60
+				}
+			}
+			scope:secondary_actor = {
+				add_to_variable_list = {
+					name = hp_courting
+					target = scope:secondary_recipient
+					days = 60
+				}
+			}
+		}
+	}
+}
+hp_courting_forget_effect = {
+	hidden_effect = {
+		if = {
+			limit = {
+				scope:secondary_actor = {
+					is_target_in_variable_list = {
+						name = hp_courting
+						target = scope:secondary_recipient
+					}
+				}
+			}
+			scope:secondary_actor = {
+				remove_list_variable = {
+					name = hp_courting
+					target = scope:secondary_recipient
+				}
+			}
+			scope:secondary_recipient = { remove_variable = hp_courted_after }
+		}
+	}
+}

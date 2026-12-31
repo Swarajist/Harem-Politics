@@ -480,7 +480,7 @@ hp_claim_pts_children = {
 	}
 	max = 12
 }
-# First year in the harem
+# First two years in the harem
 hp_claim_pts_novelty = {
 	value = 0
 	if = {
@@ -1812,7 +1812,38 @@ hp_ai_spouses_rule_factor = {
 # another match worth less to the other side: -30 a spouse (one -30, two -60, four -120)
 hp_existing_marriages_accept_value = {
 	value = hp_existing_marriages_spouse_count
+	# Someone whose answer is still awaited goes by what they were told when they were asked
+	if = {
+		limit = { hp_courting_recipient_trigger = yes }
+		max = scope:secondary_recipient.var:hp_courted_after
+	}
 	multiply = -30
+}
+# The same for everyone else they have proposed to with Find Spouse and who has yet to answer (hp_courting_note_effect), so that asking them all on one
+# day doesn't get around it
+hp_courting_accept_value = {
+	value = hp_courting_count
+	multiply = -30
+}
+hp_courting_count = {
+	value = 0
+	if = {
+		limit = { hp_courting_recipient_trigger = yes }
+		value = scope:secondary_recipient.var:hp_courted_after
+		subtract = hp_existing_marriages_spouse_count
+		min = 0
+	}
+	else_if = {
+		limit = { has_variable_list = hp_courting }
+		every_in_list = {
+			variable = hp_courting
+			limit = {
+				is_alive = yes
+				NOT = { is_spouse_of = prev }
+			}
+			add = 1
+		}
+	}
 }
 # Root = a character. How many spouses they have
 hp_existing_marriages_spouse_count = {

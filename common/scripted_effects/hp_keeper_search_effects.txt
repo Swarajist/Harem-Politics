@@ -1,5 +1,6 @@
 ﻿## Harem Politics: the Search for a Harem Keeper (hp_keeper_search.0001). Root = the ruler ##
-# A eunuch at the capital, saved as $SCOPE$
+# The skills are what they have before their traits; hp_keeper_search_fit_effect sees to where they end up
+# A eunuch at the capital, saved as $SCOPE$: good at what the office asks for, but no wonder
 hp_keeper_search_create_eunuch_effect = {
 	create_character = {
 		location = root.capital_province
@@ -21,10 +22,44 @@ hp_keeper_search_create_eunuch_effect = {
 			beardless_eunuch = {}
 		}
 		random_traits = yes
-		stewardship = { 8 14 }
-		intrigue = { 6 12 }
+		stewardship = { 5 8 }
+		intrigue = { 4 7 }
 		save_scope_as = $SCOPE$
 		after_creation = { add_character_flag = created }
+	}
+	scope:$SCOPE$ = { hp_keeper_search_monk_effect = yes }
+}
+# An excellent one, for a ruler known for what the office asks. Not one of those who dislike work or people, who would need far higher skills to make
+# up for it
+hp_keeper_search_create_excellent_eunuch_effect = {
+	create_character = {
+		location = root.capital_province
+		gender_female_chance = 0
+		age = { 30 55 }
+		culture = root.culture
+		faith = root.faith
+		rite = root.rite
+		random_traits_list = {
+			count = 1
+			education_stewardship_3 = {}
+		}
+		random_traits_list = {
+			count = 1
+			eunuch_1 = {}
+			beardless_eunuch = {}
+		}
+		random_traits = yes
+		stewardship = { 8 10 }
+		intrigue = { 7 10 }
+		save_scope_as = $SCOPE$
+		after_creation = { add_character_flag = created }
+	}
+	scope:$SCOPE$ = {
+		hidden_effect = {
+			hp_keeper_search_other_trait_effect = { TRAIT = lazy }
+			hp_keeper_search_other_trait_effect = { TRAIT = shy }
+		}
+		hp_keeper_search_monk_effect = yes
 	}
 }
 # Someone else, of the harem's sex and a good steward
@@ -42,29 +77,97 @@ hp_keeper_search_create_steward_effect = {
 		}
 		random_traits = yes
 		stewardship = { $LEAST$ $MOST$ }
-		intrigue = { 5 10 }
+		intrigue = { 3 7 }
 		save_scope_as = $SCOPE$
 		after_creation = { add_character_flag = created }
 	}
-	# Traits can take from it
-	scope:$SCOPE$ = {
-		hidden_effect = {
-			while = {
-				count = 15
-				if = {
-					limit = { stewardship <= hp_harem_keeper_least_stewardship }
-					add_stewardship_skill = 1
+	scope:$SCOPE$ = { hp_keeper_search_monk_effect = yes }
+}
+# Scope: someone the search made. $TRAIT$ gives way to another trait of personality
+hp_keeper_search_other_trait_effect = {
+	if = {
+		limit = { has_trait = $TRAIT$ }
+		remove_trait = $TRAIT$
+		random_list = {
+			1 = {
+				trigger = {
+					NOR = {
+						has_trait = temperate
+						has_trait = gluttonous
+					}
 				}
+				add_trait = temperate
+			}
+			1 = {
+				trigger = {
+					NOR = {
+						has_trait = calm
+						has_trait = wrathful
+					}
+				}
+				add_trait = calm
+			}
+			1 = {
+				trigger = {
+					NOR = {
+						has_trait = patient
+						has_trait = impatient
+					}
+				}
+				add_trait = patient
+			}
+			1 = {
+				trigger = {
+					NOR = {
+						has_trait = just
+						has_trait = arbitrary
+					}
+				}
+				add_trait = just
 			}
 		}
 	}
 }
-# Scope: someone the search made. The traits they were given can put them out of the aptitude levels meant for them, $LEAST$ to $MOST$
-# (0 terrible to 4 excellent). Down goes only intrigue, as the office asks for stewardship
+# Scope: someone the search made. One in four has taken vows, where the faith has monks and nuns: they never marry
+hp_keeper_search_monk_effect = {
+	hidden_effect = {
+		random = {
+			chance = 25
+			if = {
+				limit = {
+					faith = { faith_has_monasticism_trigger = yes }
+					NOT = { rite ?= { rite_has_parameter = devoted_trait_criminal } }
+				}
+				add_trait = devoted
+			}
+		}
+	}
+}
+# Scope: someone the search made. Their traits come on top of the skills they were given: at most $STEWARDSHIP$ and $INTRIGUE$ of either are left,
+# and then they are brought within the levels of aptitude meant for them, $LEAST$ to $MOST$ (0 terrible to 4 excellent). Anyone but a eunuch keeps as
+# much stewardship as the office asks for (hp_harem_keeper_least_stewardship)
 hp_keeper_search_fit_effect = {
 	hidden_effect = {
 		while = {
-			count = 25
+			count = 20
+			if = {
+				limit = { stewardship > $STEWARDSHIP$ }
+				add_stewardship_skill = -1
+			}
+			if = {
+				limit = { intrigue > $INTRIGUE$ }
+				add_intrigue_skill = -1
+			}
+			if = {
+				limit = {
+					is_eunuch_trigger = no
+					stewardship <= hp_harem_keeper_least_stewardship
+				}
+				add_stewardship_skill = 1
+			}
+		}
+		while = {
+			count = 20
 			if = {
 				limit = { aptitude:hp_harem_keeper_court_position < $LEAST$ }
 				add_stewardship_skill = 1
@@ -72,7 +175,7 @@ hp_keeper_search_fit_effect = {
 			}
 		}
 		while = {
-			count = 25
+			count = 20
 			if = {
 				limit = {
 					aptitude:hp_harem_keeper_court_position > $MOST$

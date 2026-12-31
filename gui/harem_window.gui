@@ -2381,15 +2381,21 @@ types harem_types {
 					size = { 200 280 }
 					position = { 56 0 }
 
+					# The office's own tooltip, and who gets the seat
 					icon = {
+						datacontext = "[GetCourtPositionType( 'hp_harem_head_court_position' )]"
 						parentanchor = top|hcenter
 						position = { -12 12 }
 						size = { 160 221 }
 						texture = "gfx/portraits/unknown_portraits/button_unknown_small.dds"
 						framesize = { 564 780 }
 						frame = 1
-						tooltip = "HP_HAREM_HEAD_VACANT_TT"
 						using = tooltip_se
+						tooltipwidget = {
+							hp_harem_office_tooltip = {
+								blockoverride "tooltip_text_shortcut" { text = "HP_HAREM_HEAD_VACANT_TT" multiline = yes max_width = 400 }
+							}
+						}
 					}
 
 					# A soft shade behind the office only
@@ -2408,9 +2414,14 @@ types harem_types {
 					}
 
 					text_single = {
+						datacontext = "[GetCourtPositionType( 'hp_harem_head_court_position' )]"
 						parentanchor = bottom|hcenter
 						position = { -12 -34 }
 						text = "HP_HAREM_HEAD_LABEL"
+						using = tooltip_ne
+						tooltipwidget = {
+							hp_harem_office_tooltip = {}
+						}
 						using = Font_Size_Medium
 						max_width = 200
 					}
@@ -2587,7 +2598,12 @@ types harem_types {
 							enabled = "[CourtPositionType.CanHirePosition( GetPlayer )]"
 							onclick = "[GetVariableSystem.Set( 'hp_harem_keeper_picker', 'true' )]"
 							onclick = "[ShowCourtPositionAppointOrReplace( GetPlayer.GetID, 'hp_harem_keeper_court_position' )]"
-							tooltip = "HP_HAREM_KEEPER_VACANT_TT"
+							using = tooltip_sw
+							tooltipwidget = {
+								hp_harem_office_tooltip = {
+									blockoverride "tooltip_text_shortcut" { text = "HP_HAREM_KEEPER_VACANT_SEAT_TT" multiline = yes max_width = 400 }
+								}
+							}
 
 							button_icon = {
 								parentanchor = center
@@ -2632,9 +2648,14 @@ types harem_types {
 						}
 
 						text_single = {
+							datacontext = "[GetCourtPositionType( 'hp_harem_keeper_court_position' )]"
 							parentanchor = bottom|hcenter
 							position = { 12 -34 }
 							text = "HP_HAREM_KEEPER_LABEL"
+							using = tooltip_ne
+							tooltipwidget = {
+								hp_harem_office_tooltip = {}
+							}
 							using = Font_Size_Medium
 							max_width = 200
 						}

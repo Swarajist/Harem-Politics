@@ -403,6 +403,7 @@ marry_off_interaction = {
 	}
 
 	on_send = {
+		hp_courting_note_effect = yes
 		if = {
 			limit = {
 				scope:grand_wedding_promise = yes
@@ -441,6 +442,7 @@ marry_off_interaction = {
 
 	on_accept = {
 		marriage_interaction_on_accept_effect = yes
+		hp_courting_forget_effect = yes
 		scope:puppet_or_actor = {
 			if = {
 				limit = {
@@ -497,6 +499,7 @@ marry_off_interaction = {
 	}
 
 	on_decline = {
+		hp_courting_forget_effect = yes
 		scope:puppet_or_actor = {
 			if = {
 				limit = { this != scope:recipient }

@@ -565,16 +565,6 @@ hp_auth_seat_contest_floor = {
 	subtract = hp_auth_seat_contest_margin
 }
 
-### The Harem Keeper's service ###
-# var:hp_auth_keeper_seasoning builds up to 40 (calyver_harem_authority_monthly_effect), the faster the better their aptitude, to which
-# it adds in turn: ten years at average, seven and a half at excellent, fifteen at terrible
-# What a month of service adds to the seasoning: a third at average aptitude, 2/9 at terrible, 4/9 at excellent
-hp_auth_keeper_seasoning_rate = {
-	value = var:hp_auth_keeper_char.aptitude:hp_harem_keeper_court_position
-	add = 4
-	divide = 18
-}
-
 ### The ruler's part ###
 # Whom they support (var:hp_auth_support, flag:head or flag:keeper, until they change it): the balance leans 5 that way, and those
 # with a vote follow the ruler as far as they like them (hp_auth_member_pull)

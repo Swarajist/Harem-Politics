@@ -1307,7 +1307,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Aptitude** (2026-12-24, in place of Standing): both offices have a real one, 0 to 100 in the game's five levels, and each level one officer has
   over the other is worth 5 (20 at most). Head (`hp_harem_head_aptitude_value`): diplomacy and intrigue up to 50, place in the family,
   favor (kin: the ruler's opinion) up to 25, 5 for the heir's parent, traits. Keeper (`hp_harem_keeper_aptitude_value`): stewardship and
-  intrigue, 20 for a eunuch, years of service up to 15, traits; no longer measured against the Head's.
+  intrigue, 20 for a eunuch, traits (numbers: 22r); no longer measured against the Head's.
   Place in the family (`hp_officer_place_value`, shown by name, as Mother or Primary Spouse): mother or grandmother 25; primary spouse, a spouse of the overlord's family, sister, aunt or
   daughter 20; any other 10. The tasks still go by authority.
 - **Household spending** gives the Keeper 2 a level: Low 2, Medium 4, High 6, Lavish 8.
@@ -1460,6 +1460,20 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
 - **Performance:** two looks a year at each child, none in between.
 - **Debug:** Test: Judge a Year of Studies.
 - **Still open:** two more policies on what they learn (the user has plans), raising one child oneself, the Warden's rework.
+
+## 22r. Harem Keeper's aptitude and the search, proposals on one day (2027-01-01, the user's)
+
+- **Aptitude:** 1 + stewardship x2 (50 at most, at 25) + intrigue x1 (20 at most) + 20 for a eunuch + traits as before. Levels at 20 / 35 / 50 / 60 (were 15 / 30 /
+  50 / 70). Without traits: 13/5 Poor, 16/8 Average, 20/10 Good, 24/12 Excellent; a eunuch with 14/11 Excellent. Years of service no longer count
+  (`hp_auth_keeper_seasoning` is gone; `hp_auth_keeper_months` stays, for the year without favoritism).
+- **The search** (`hp_keeper_search_effects.txt`): skills were rolled as if traits didn't add to them, so stewards came with up to 24. Now an excellent eunuch has
+  about 14-17 stewardship and 5-12 intrigue, a good or average one 5-13 and up to 12, an able steward 15-20, a modest one 13-14. No one with 20 in either skill is
+  taken from the pool. One in four is a monk or nun where the faith has them (`devoted`). What only some rulers can do is the first option.
+- **Find Spouse:** the -30 for each spouse one has already also counts everyone proposed to with it and yet to answer (`hp_courting_note_effect`, a variable list on the
+  player; `var:hp_courted_after` keeps the number they were asked under, should the game judge again when the answer comes). Vanilla's Arrange Marriage isn't
+  counted: its `on_send` can only be reached by overriding it.
+- **New to the harem** lasts two years (was one).
+- **Harem window:** the empty Head's seat, the empty Keeper's seat and both names show the office's own tooltip (`hp_harem_office_tooltip`).
 
 ## 23. Implementation notes
 

@@ -329,7 +329,6 @@
  hp_officer_aptitude_favor: "[consort_favor|E]"
  hp_officer_aptitude_opinion: "Their liege's [opinion|E]"
  hp_officer_aptitude_heir: "[Select_CString( ROOT.Char.IsFemale, 'Mother of the heir', 'Father of the heir' )]"
- hp_officer_aptitude_service: "Years of service"
  hp_kin_kept_poorly_opinion: "Kept poorly in the household"
  hp_kin_kept_well_opinion: "Kept in comfort in the household"
  hp_neglect_bitter_opinion: "Raised above me while I was neglected"
