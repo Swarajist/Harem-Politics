@@ -1,7 +1,7 @@
 ﻿## Harem Politics: the Old Harem (docs/favor-redesign-spec.md section 22p) ##
 # The household's grown members (hp_household_member_trigger) are of two kinds. The Family, close kin, have a share of the ruler's favor and a vote. The
 # rest are the Old Harem: the consorts of the ruler's late parent, the ruler's own former consorts who stayed to raise a child, and more distant kin.
-# They compete for nothing, are kept by the household's spending, and bring the harem the Splendor of an ordinary consort.
+# They compete for nothing, have no standing of their own, and bring the harem the Splendor of an ordinary consort.
 
 # Root = a character. Close kin of LIEGE, whether or not they live in the household
 hp_household_family_trigger = {
@@ -75,6 +75,83 @@ hp_old_harem_widow_trigger = {
 			is_parent_of = $LIEGE$
 		}
 	}
+}
+
+# Root = a courtier of LIEGE. A concubine of a late parent of LIEGE's who bore them no child, and has had no tie to them since (hp_concubine_untie_effect)
+hp_old_harem_untied_trigger = {
+	is_adult = yes
+	is_imprisoned = no
+	is_married = no
+	is_concubine = no
+	NOT = { is_councillor_of = $LIEGE$ }
+	var:hp_untied_from ?= { is_parent_of = $LIEGE$ }
+	hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+	NOT = { hp_household_family_trigger = { LIEGE = $LIEGE$ } }
+}
+
+# Root = a parent of RULER, outliving the other. There is a rival of theirs in RULER's Old Harem, and they aren't too kind to do something about it
+# (hp_old_harem.0003)
+hp_old_harem_parent_asks_trigger = {
+	is_alive = yes
+	is_courtier_of = $RULER$
+	is_imprisoned = no
+	hp_harem_sex_trigger = { LIEGE = $RULER$ }
+	NOR = {
+		has_trait = compassionate
+		has_trait = forgiving
+		has_trait = incapable
+	}
+	OR = {
+		any_relation = {
+			type = rival
+			hp_old_harem_rival_trigger = { RULER = $RULER$ }
+		}
+		any_relation = {
+			type = nemesis
+			hp_old_harem_rival_trigger = { RULER = $RULER$ }
+		}
+	}
+}
+# Root = a rival of RULER's surviving parent. One of the late parent's consorts, let stay
+hp_old_harem_rival_trigger = {
+	is_alive = yes
+	is_courtier_of = $RULER$
+	OR = {
+		hp_old_harem_inherited_trigger = { LIEGE = $RULER$ }
+		hp_old_harem_untied_trigger = { LIEGE = $RULER$ }
+	}
+}
+# Root = RULER's surviving parent. Sending their rival away isn't enough for them
+hp_old_harem_wants_blood_trigger = {
+	OR = {
+		has_trait = vengeful
+		has_trait = ambitious
+		has_trait = sadistic
+		has_trait = callous
+	}
+}
+
+# Root = a courtier of LIEGE. Someone's former consort in the Old Harem: sending them from court costs less (kick_from_court_interaction)
+hp_old_harem_former_consort_trigger = {
+	hp_old_harem_member_trigger = { LIEGE = $LIEGE$ }
+	OR = {
+		calyver_is_parent_partner_for_trigger = { CHARACTER = $LIEGE$ }
+		var:hp_old_harem_of ?= $LIEGE$
+	}
+}
+# Root = as above. Was married to LIEGE's parent, or to LIEGE
+hp_old_harem_former_spouse_trigger = {
+	OR = {
+		hp_old_harem_widow_trigger = { LIEGE = $LIEGE$ }
+		any_former_spouse = { this = $LIEGE$ }
+	}
+}
+# Root = someone who would travel with PARENT, of LIEGE's Old Harem, on being sent from court. A young child of theirs, who goes along whoever the other
+# parent is
+hp_old_harem_goes_along_trigger = {
+	is_child_of = $PARENT$
+	hp_old_harem_young_child_trigger = { RULER = $LIEGE$ }
+	$PARENT$ = { hp_old_harem_former_consort_trigger = { LIEGE = $LIEGE$ } }
 }
 
 # Root = a child. Young, and living at RULER's court

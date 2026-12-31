@@ -15,6 +15,31 @@ on_divorce = {
 	}
 }
 
+# root = the concubinist, scope:concubine = the concubine
+on_concubinage = {
+	on_actions = {
+		hp_old_harem_on_concubinage
+	}
+}
+# root and scope:spouse, marrying
+on_marriage = {
+	on_actions = {
+		hp_old_harem_on_marriage
+	}
+}
+
+hp_old_harem_on_concubinage = {
+	effect = {
+		scope:concubine ?= { hp_old_harem_leave_by_marriage_effect = yes }
+	}
+}
+hp_old_harem_on_marriage = {
+	effect = {
+		hp_old_harem_leave_by_marriage_effect = yes
+		scope:spouse ?= { hp_old_harem_leave_by_marriage_effect = yes }
+	}
+}
+
 # A week for the late ruler's court to come over
 hp_old_harem_on_inheriting = {
 	trigger = {

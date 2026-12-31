@@ -128,6 +128,18 @@ types hp_harem_splendor_types {
 				blockoverride "row_value" { text = "HP_SPL_BD_ENDOWMENT_VALUE" }
 			}
 
+			# The Old Harem, apart from the harem's own members
+			hp_splendor_breakdown_row = {
+				visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_old_term'), '(CFixedPoint)0' )]"
+				blockoverride "row_name" { text = "HP_SPL_BD_OLD" }
+				blockoverride "row_value"
+				{
+					text = "HP_SPL_BD_OLD_VALUE"
+					using = tooltip_below
+					tooltip = "HP_SPL_BD_OLD_TT"
+				}
+			}
+
 			# The legacy: hover for the kin, top earners first
 			hp_splendor_breakdown_row = {
 				blockoverride "row_name" { text = "HP_SPL_BD_LEGACY" }

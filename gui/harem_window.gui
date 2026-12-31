@@ -4679,7 +4679,7 @@ types harem_types {
 					spacing = 3
 					widget = { size = { 83 0 } }
 					text_single = {
-						visible = "[And( Not( Character.MakeScope.Var('hp_kept').IsSet ), Not( And( Not( Character.IsAdult ), Or( Character.MakeScope.Var('hp_care_bar').IsSet, Character.MakeScope.Var('hp_care_level').IsSet ) ) ) )]"
+						visible = "[And( Not( Or( Character.MakeScope.Var('hp_kept').IsSet, Character.MakeScope.Var('hp_harem_row_old').IsSet ) ), Not( And( Not( Character.IsAdult ), Or( Character.MakeScope.Var('hp_care_bar').IsSet, Character.MakeScope.Var('hp_care_level').IsSet ) ) ) )]"
 						text = "[Character.Custom('hp_current_favor_label')]"
 						tooltipwidget = {
 							hp_harem_favor_tooltip = {}
@@ -4948,6 +4948,17 @@ types harem_types {
 							tooltip = "HP_HAREM_HAS_GUARDIAN_TT"
 						}
 						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/child.dds" }
+					}
+					# The Old Harem: send them from court
+					hp_harem_action = {
+						visible = "[And( Character.MakeScope.Var('hp_harem_row_old').IsSet, Character.IsPlayerInteractionShown( 'kick_from_court_interaction' ) )]"
+						blockoverride "action_click"
+						{
+							onclick = "[Character.OpenPlayerInteraction( 'kick_from_court_interaction' )]"
+							enabled = "[Character.IsPlayerInteractionValid( 'kick_from_court_interaction' )]"
+							tooltip = "[Character.GetPlayerInteractionTooltip( 'kick_from_court_interaction' )]"
+						}
+						blockoverride "action_icon" { texture = "gfx/interface/icons/character_interactions/guest.dds" }
 					}
 					# Find a spouse for them (children and unmarried women; not the Head of the Harem)
 					hp_harem_action = {

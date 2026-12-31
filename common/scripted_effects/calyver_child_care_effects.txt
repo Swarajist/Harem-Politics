@@ -548,6 +548,7 @@ hp_kept_update_effect = {
 			}
 			hp_household_member_trigger = { LIEGE = scope:harem_liege }
 			NOT = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
+			NOT = { hp_old_harem_member_trigger = { LIEGE = scope:harem_liege } }
 		}
 		hp_kept_start_effect = yes
 		change_variable = {

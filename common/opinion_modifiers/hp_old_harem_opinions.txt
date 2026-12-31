@@ -23,6 +23,28 @@ hp_old_harem_kin_sent_away_opinion = {
 	decaying = yes
 	years = 10
 }
+# The ruler's surviving parent, on what became of their rival (hp_old_harem.0003)
+hp_old_harem_rid_of_rival_opinion = {
+	opinion = 30
+	decaying = yes
+	years = 20
+}
+hp_old_harem_rival_dead_opinion = {
+	opinion = 50
+	decaying = yes
+	years = 30
+}
+hp_old_harem_rival_stayed_opinion = {
+	opinion = -30
+	decaying = yes
+	years = 15
+}
+# The rival who was let stay after all
+hp_old_harem_stood_up_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 15
+}
 # Parted from her child
 hp_old_harem_kept_child_opinion = {
 	opinion = -40

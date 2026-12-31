@@ -1335,7 +1335,7 @@ hp_kin_mark_children_effect = {
 }
 
 # Root = scope:harem_liege, a player's, on their favor update, before the pot is known. A mother in the Old Harem competes for nothing, and gets the
-# household's allowance for her children (hp_fav_kid_stake) in full and at once; what they see of it goes by her type, as with any mother
+# household's allowance for her children (hp_fav_kid_stake) in full and at once. Three quarters of it reach them, whoever she is (type 6)
 hp_old_harem_children_effect = {
 	every_courtier = {
 		limit = { hp_old_harem_member_trigger = { LIEGE = scope:harem_liege } }
@@ -1346,7 +1346,7 @@ hp_old_harem_children_effect = {
 			save_scope_as = hp_fav_mother
 			set_variable = {
 				name = hp_mother_type
-				value = hp_mother_type_value
+				value = 6
 			}
 			set_variable = {
 				name = hp_fav_kids_won
@@ -2377,6 +2377,12 @@ hp_favor_player_change_effect = {
 		set_variable = {
 			name = hp_harem_splendor
 			value = scope:previous_player_character.var:hp_harem_splendor
+		}
+		# How much of it they keep is up to what becomes of the late ruler's harem (hp_old_harem.0001)
+		set_variable = {
+			name = hp_spl_inherited
+			value = scope:previous_player_character.var:hp_harem_splendor
+			days = 60
 		}
 		set_variable = hp_splendor_stock
 		set_variable = {

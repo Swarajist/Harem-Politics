@@ -1563,19 +1563,29 @@ hp_harem_set_relative_row_effect = {
 			NOT = { hp_is_harem_child_trigger = { LIEGE = scope:harem_liege } }
 			NOT = { hp_kin_child_trigger = { LIEGE = scope:harem_liege } }
 		}
-		set_variable = hp_kept
-		hp_kept_start_effect = yes
-		# A mother in the Old Harem, before the next favor update (hp_old_harem_children_effect)
 		if = {
-			limit = {
-				NOT = { has_variable = hp_mother_type }
-				hp_old_harem_member_trigger = { LIEGE = scope:harem_liege }
-				any_child = { hp_kin_child_trigger = { LIEGE = scope:harem_liege } }
+			limit = { hp_old_harem_member_trigger = { LIEGE = scope:harem_liege } }
+			# The Old Harem: nothing to show of how they stand
+			set_variable = hp_harem_row_old
+			if = {
+				limit = { has_variable = hp_kept_bar }
+				remove_variable = hp_kept_bar
 			}
-			set_variable = {
-				name = hp_mother_type
-				value = hp_mother_type_value
+			# Before the next favor update (hp_old_harem_children_effect)
+			if = {
+				limit = {
+					NOT = { var:hp_mother_type ?= 6 }
+					any_child = { hp_kin_child_trigger = { LIEGE = scope:harem_liege } }
+				}
+				set_variable = {
+					name = hp_mother_type
+					value = 6
+				}
 			}
+		}
+		else = {
+			set_variable = hp_kept
+			hp_kept_start_effect = yes
 		}
 	}
 	else_if = {
@@ -1613,6 +1623,10 @@ hp_harem_clear_relative_row_effect = {
 	if = {
 		limit = { has_variable = hp_kept }
 		remove_variable = hp_kept
+	}
+	if = {
+		limit = { has_variable = hp_harem_row_old }
+		remove_variable = hp_harem_row_old
 	}
 }
 

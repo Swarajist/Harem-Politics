@@ -111,7 +111,10 @@
  ### The Baseline breakdown: the parts beside the harem's own ###
  HP_SPL_BD_CROWDING: "Crowding: consorts beyond [GetPlayer.MakeScope.ScriptValue('hp_spl_consort_cap')|0] count half"
  HP_SPL_BD_ADULTS: "Close Family"
- HP_SPL_BD_OLD: "$game_concept_hp_old_harem$"
+ HP_SPL_BD_OLD: "[hp_old_harem|E]"
+ HP_SPL_BD_OLD_VALUE: "@hp_splendor_icon! #underline [GetPlayer.MakeScope.ScriptValue('hp_spl_old_term')|+=0]#!"
+ HP_SPL_BD_OLD_TT: "#T $game_concept_hp_old_harem$#!\n$EFFECT_LIST_BULLET$Members ([GetPlayer.MakeScope.ScriptValue('hp_spl_old_count')|0]), each as much as an average [consort|E]: [GetPlayer.MakeScope.ScriptValue('hp_spl_harem_old')|+=0][AddLocalizationIf( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_spl_old_spending_part'), '(CFixedPoint)0' ), 'HP_SPL_BD_OLD_TT_SPENDING' )]"
+ HP_SPL_BD_OLD_TT_SPENDING: "\n$EFFECT_LIST_BULLET$$HP_SPL_BD_SPENDING$: [GetPlayer.MakeScope.ScriptValue('hp_spl_old_spending_part')|+=0]"
  HP_SPL_BD_SPENDING: "Harem Upkeep"
  HP_SPL_BD_SPENDING_VALUE: "@hp_splendor_icon! [GetPlayer.MakeScope.ScriptValue('hp_spl_spending_part')|+=0]"
  HP_SPL_BD_SURPLUS: "Favor to Spare"

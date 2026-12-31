@@ -776,6 +776,10 @@ hp_fav_kid_pass_share = {
 		limit = { var:hp_mother_type = 4 }
 		value = 0.15
 	}
+	else_if = { # In the Old Harem (hp_old_harem_children_effect), whatever their personality
+		limit = { var:hp_mother_type = 6 }
+		value = 0.75
+	}
 	else_if = {
 		limit = { var:hp_mother_type = 5 }
 		value = 0.2

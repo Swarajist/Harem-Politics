@@ -1,0 +1,264 @@
+﻿## Harem Politics: vanilla's Dismiss (00_courtier_and_guest_interactions.txt, 1.21.2), with the Old Harem's changes marked "Harem Politics" ##
+# A former consort of a late parent's or of the ruler's own costs 50 prestige, a former spouse 100, and their young children go with them.
+kick_from_court_interaction = {
+	category = interaction_category_vassal
+	icon = guest
+
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:recipient = { is_foreign_court_or_pool_guest = yes } }
+				desc = kick_from_court_interaction_desc_guest
+			}
+			desc = kick_from_court_interaction_desc
+		}
+	}
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = {
+			OR = {
+				is_courtier_of = scope:actor
+				is_pool_guest_of = scope:actor
+			}
+			bp2_valid_for_standard_interactions_trigger = yes
+		}
+	}
+
+	cost = {
+		prestige = {
+			# Harem Politics: the Old Harem
+			if = {
+				limit = {
+					scope:recipient = { hp_old_harem_former_consort_trigger = { LIEGE = scope:actor } }
+				}
+				value = 50
+				if = {
+					limit = {
+						scope:recipient = { hp_old_harem_former_spouse_trigger = { LIEGE = scope:actor } }
+					}
+					value = 100
+				}
+			}
+			else_if = {
+				limit = {
+					scope:actor = { has_government = landless_adventurer_government }
+				}
+				value = minor_prestige_value
+			}
+			else_if = {
+				limit = {
+					scope:recipient = {
+						any_traveling_family_member = {
+							count = all
+							is_lowborn = yes
+						}
+					}
+				}
+				value = minor_prestige_value
+			}
+			else = {
+				value = medium_prestige_value
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			kick_from_court_validity_trigger = yes
+			NOT = { is_imprisoned_by = scope:actor }
+
+			custom_description = {
+				text = "kick_from_court_interaction_travelling_family_invalid"
+				subject = scope:recipient
+				NOT = {
+					any_traveling_family_member = {
+						this != scope:recipient
+						kick_from_court_validity_trigger = no
+						# Harem Politics: the ruler's own siblings and children go with their mother of the Old Harem
+						NOT = {
+							hp_old_harem_goes_along_trigger = {
+								PARENT = scope:recipient
+								LIEGE = scope:actor
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			stress_and_fulfillment_impact = {
+				gregarious = minor_stress_impact_gain
+			}
+
+			hidden_effect = {
+				send_interface_message = {
+					type = event_generic_neutral
+					title = msg_kicked_courtier_from_court_interaction_title
+
+					right_icon = scope:recipient
+
+					show_as_tooltip = {
+						scope:actor = {
+							remove_courtier_or_guest = scope:recipient
+						}
+					}
+
+			   		#Remove them as guardian/ward for any courtier
+			   		if = {
+						limit = {
+							any_courtier = {
+								has_relation_guardian = scope:recipient
+							}
+						}
+						every_courtier = {
+							limit = {
+								has_relation_guardian = scope:recipient
+							}
+							save_scope_as = ward
+							remove_guardian_effect = {
+								GUARDIAN = scope:recipient
+								WARD = scope:ward
+								RETURN_WARD = yes
+								HIDE_OPINION = no
+							}
+						}
+						scope:recipient = { trigger_event = char_interaction.0090 }
+					}
+					if = {
+						limit = {
+							any_courtier = {
+								has_relation_ward = scope:recipient
+							}
+						}
+						random_courtier = {
+							limit = {
+								has_relation_ward = scope:recipient
+							}
+							save_scope_as = guardian
+
+							send_interface_message = {
+								type = event_childhood_neutral
+								title = remove_guardian_interaction_notification
+								left_icon = scope:recipient
+								right_icon = scope:guardian
+								remove_guardian_effect = {
+									GUARDIAN = scope:guardian
+									WARD = scope:recipient
+									RETURN_WARD = yes
+									HIDE_OPINION = no
+								}
+							}
+						}
+					}
+				}
+			}
+
+			#To be able to send a cohesive interface message AND show a good tooltip
+			show_as_tooltip = {
+				#Remove them as guardian for any child
+		   		if = {
+					limit = {
+						any_courtier = {
+							has_relation_guardian = scope:recipient
+						}
+					}
+					every_courtier = {
+						limit = {
+							has_relation_guardian = scope:recipient
+						}
+						save_scope_as = ward
+						remove_guardian_effect = {
+							GUARDIAN = scope:recipient
+							WARD = scope:ward
+							RETURN_WARD = yes
+							HIDE_OPINION = no
+						}
+					}
+				}
+
+				#Remove them as ward of any courtier
+				if = {
+					limit = {
+						any_courtier = {
+							has_relation_ward = scope:recipient
+						}
+					}
+					random_courtier = {
+						limit = {
+							has_relation_ward = scope:recipient
+						}
+						save_scope_as = guardian
+						remove_guardian_effect = {
+							GUARDIAN = scope:guardian
+							WARD = scope:recipient
+							RETURN_WARD = yes
+							HIDE_OPINION = no
+						}
+					}
+				}
+			}
+		}
+
+		scope:recipient = {
+			every_traveling_family_member = {
+				add_to_temporary_list = kicked_family
+			}
+			# Harem Politics: every young child of one of the Old Harem goes along
+			every_child = {
+				limit = {
+					NOT = { is_in_list = kicked_family }
+					hp_old_harem_goes_along_trigger = {
+						PARENT = scope:recipient
+						LIEGE = scope:actor
+					}
+				}
+				add_to_temporary_list = kicked_family
+			}
+		}
+
+		# Harem Politics
+		hidden_effect = {
+			scope:recipient = {
+				hp_old_harem_leave_by_marriage_effect = yes
+				hp_old_harem_no_children_effect = yes
+			}
+		}
+
+		every_in_list = {
+			list = kicked_family
+			#Kicks, adds opinions, adds people to kicked_relatives_list
+			kick_from_court_interaction_effect = yes
+		}
+
+		if = {
+			limit = {
+				any_in_list = {
+					list = kicked_relatives_list
+					is_alive = yes
+				}
+			}
+			every_in_list = {
+				list = kicked_relatives_list
+				custom = all_close_family_members_of_kicked_characters
+				add_opinion = {
+					modifier = kicked_relative_from_court
+					target = scope:actor
+				}
+			}
+		}
+
+		employed_booner_invalidation_effect = { EMPLOYEE = scope:recipient LIEGE = scope:actor }
+
+		# Harem Politics
+		hidden_effect = {
+			scope:actor = { calyver_refresh_open_harem_window_effect = yes }
+		}
+	}
+
+	auto_accept = yes
+}

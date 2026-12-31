@@ -152,6 +152,11 @@ calyver_harem_spending_multiplier = {
 		value = 8
 	}
 }
+# Root = a ruler. The same for the Old Harem's expected upkeep (hp_old_harem.0001): never less than Low
+hp_old_harem_cost_multiplier = {
+	value = calyver_harem_spending_multiplier
+	min = 1
+}
 # Root = a ruler. What the household costs at the spending they chose, before the Keeper's savings
 calyver_harem_upkeep_nominal = {
 	value = calyver_harem_upkeep_base
@@ -880,13 +885,19 @@ hp_spl_harem_term = {
 			desc = HP_SPL_BD_ADULTS
 		}
 	}
-	if = {
-		limit = { hp_spl_harem_old > 0 }
-		add = {
-			value = hp_spl_harem_old
-			desc = HP_SPL_BD_OLD
-		}
-	}
+}
+# Root = a ruler. The Old Harem's own line of the breakdown: each as an ordinary consort, with what spending makes of it
+hp_spl_old_term = {
+	value = hp_spl_harem_old
+	multiply = hp_spl_spending_multiplier
+}
+hp_spl_old_spending_part = {
+	value = hp_spl_old_term
+	subtract = hp_spl_harem_old
+}
+hp_spl_old_count = {
+	value = hp_spl_harem_old
+	divide = hp_spl_points_consort
 }
 # Root = a ruler. What household spending makes of the harem's points: None 0.8, Low 1, Medium 1.15, High 1.3, Lavish 1.5
 hp_spl_spending_multiplier = {
@@ -1219,6 +1230,7 @@ calyver_harem_splendor_baseline = {
 hp_spl_before_head = {
 	value = hp_spl_kept_term
 	multiply = hp_spl_tolerated_multiplier
+	add = hp_spl_old_term
 	add = hp_spl_surplus_term
 	add = hp_spl_legacy_term
 	add = hp_spl_endowment_term
