@@ -25,24 +25,27 @@ Numbers marked *(tune)* are starting values to check in simulation and play.
 ## 1. Favor structure
 
 ```
-shown favor = Earned + Bonus            (capped 0–964; drives the tier)
+shown favor = Earned + Bonus            (capped 0–999; drives the tier)
 ```
 
 - **Earned:** comes from base, pot, children's stakes won and ongoing relations. It fades (section 3).
 - **Bonus:** one-off amounts from interactions and events, kept in separate buckets with their own fixed fade. The
   earned fade never touches them (section 8).
-- **Kept from the old system:** the 964 cap, the five tier thresholds, and the primary spouse's floor of 97 (unless
+- **Kept from the old system:** the cap (964, 999 since 2026-12-31), the five tier thresholds, and the primary spouse's floor of 100 (unless
   imprisoned).
 
 ### Tiers
 
 | # | Tier | Range |
 |---|---|---|
-| 1 | Forgotten | 0–96 |
-| 2 | Unfavored | 97–289 |
-| 3 | Neutral | 290–674 |
-| 4 | Favored | 675–867 |
-| 5 | Beloved | 868–964 |
+| 1 | Forgotten | 0–99 |
+| 2 | Unfavored | 100–299 |
+| 3 | Neutral | 300–699 |
+| 4 | Favored | 700–899 |
+| 5 | Beloved | 900–999 |
+
+(Until 2026-12-31: 97, 290, 675, 868 and at most 964. The user wanted round numbers; nothing else was scaled with them, incomes included, and old saves keep
+their numbers.)
 
 Two Beloved at once is allowed.
 
@@ -108,8 +111,8 @@ What steady income means:
 |---|---|
 | 5 | about 100 (Forgotten/Unfavored line) |
 | 15 | about 300 (Neutral) |
-| 34 | about 675 (Favored) |
-| 44 | about 870 (Beloved) |
+| 35 | about 700 (Favored) |
+| 45 | about 900 (Beloved) |
 
 For multi-month update rules, apply the step once per month covered (or the closed form).
 
@@ -184,7 +187,7 @@ Her claim never drops below 1, except where noted.
 - **Ruler temperament:** shares ∝ claim^γ. Default γ = 1; Lustful sharpens it (about 1.4) and Chaste flattens it
   (about 0.7). *(tune)*
 - **Harem size** no longer sharpens the shares (2026-12-31): strong claims already win more than anyone can use, and what
-  they win past 964 is lost on purpose (hogging weakens the others). It earns nothing, Splendor included.
+  they win past 999 is lost on purpose (hogging weakens the others). It earns nothing, Splendor included.
 - **Why the two comparisons are bent** (nothing near the average, more and more away from it): a straight line leaves the
   gap between any two consorts the same whatever the average is. Own age stays beside it because a harem that ages
   together never changes in comparison; only their own age can make it fade.
@@ -283,8 +286,8 @@ or keep; the points are what being their mother is worth to the ruler.
 - Spend gold in Modest, Generous or Lavish amounts: one, three or six months of income (at least 10, 25, 50 gold).
 - She values them +25, +60 or +120 favor in her Gifts bucket. (Built this way instead of "2× the pot rate", which made
   gifts nearly free: a gold in the pot is worth about 14 favor of earned movement.)
-- Greedy ×1.5; Content or Humble ×0.75.
-- Within 6 months of the last gift: half.
+- Opinion +10, +20 or +30. Once a year for each consort (2026-12-31; before, her personality counted, ×1.5 or ×0.75, and a second gift
+  within six months was worth half).
 
 ### Boost Favor (existing interaction, reworked)
 
@@ -783,8 +786,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   and health as a consort's. No Boost Favor. Her children in the household (`hp_fav_hkid`) bring their stakes and
   are claimed for, pressed x1.2 at Pampered and x1.4 at Over-pampered, paid second at Pampered or better.
 - **Pay:** the same short-pot weighting and the same income (floor + received - passed on + relation); her mother
-  type passes her children their part. Her standing (`hp_kept_earned`, 0-964) moves toward twenty months of income as
-  earned favor does, and shows on her kept bar (favor tier lines 97/290/675/868 = care bands 20/40/65/85). It starts
+  type passes her children their part. Her standing (`hp_kept_earned`, 0-999) moves toward twenty months of income as
+  earned favor does, and shows on her kept bar (favor tier lines 100/300/700/900 = care bands 20/40/65/85). It starts
   from her kept bar, or her care bar if just grown (mid-Ordinary new, mid-Pampered for the Head).
 - **Effect:** an opinion of the ruler by her level: Harsh -20, Hardship -10, Pampered +10, Over-pampered +15
   (`hp_kin_kept_poorly_opinion` / `_well_`), changed only when the level does; dropped when she stops claiming.
@@ -797,10 +800,12 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   each grown member (by kinship) followed by her children, then the children no one mothers. Rows show the
   temperament icon beside the name, "Mother: <first name>", the care level icons (`hp_care_levels.dds`, five 64 px
   frames) before the level word, and fit the window (right column 236, details 150).
-- **Also:** the favor label no longer calls a boosted consort Favorite; the favor bar runs 0-964 with bands coloured as
+- **Also:** the favor label no longer calls a boosted consort Favorite; the favor bar runs 0-999 with bands coloured as
   the tier icons; the miscarriage toast says "The pregnancy has ended" itself (vanilla's `end_pregnancy` has no
   past-tense text).
 
+- **Newcomers** (2026-12-31): valued the moment they join, by the last update's pot (`hp_favor_welcome_effect`), so that the tooltip has what they can expect, the
+  reasons and "New to the harem" at once. Whoever joins, by any way, counts as new for a year; a concubine raised to a spouse does not.
 - **The favor tooltip** (2026-12-31, user's design; `gui/shared/00_hp_favor_tooltips.gui`): on every favor icon and bar in the Harem window and on
   portraits. Current level, expected level (`hp_expected_favor`: the target with art and perfume, without the buckets, which fade), Main Reasons,
   Temporary Reasons, Children. No numbers but in debug mode and for time left, and never "claim" or "pot" in the player's texts. The words in blue
@@ -821,7 +826,7 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   favor update the member who stands highest takes the seat from whoever holds it when she stands far enough above
   her (`hp_head_contest_effect`); who holds it against custom is kept in `var:hp_head_seat`, and
   `is_head_of_the_harem_trigger` answers by it. The one custom names takes it back once she stands level.
-- **Standing on:** a consort's favor, a kinswoman's standing (`hp_kept_earned`), both 0-964; kin with none count as
+- **Standing on:** a consort's favor, a kinswoman's standing (`hp_kept_earned`), both 0-999; kin with none count as
   482.
 - **Margins** (`hp_head_seat_margin_value`): 50 (the primary spouse rule's margin; so a concubine needs what a wife
   needs to become primary spouse), but 200 for a consort to push out a kinswoman (kin hold the seat hard). The holder's command of the harem adds half her

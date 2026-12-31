@@ -37,6 +37,13 @@ calyver_harem_window.0001 = {
 		}
 		clear_favor_modifiers_effect = yes
 		add_favor_modifiers_effect = yes
+		# A player's window shows what they can expect without waiting for the next update
+		if = {
+			limit = {
+				scope:harem_liege = { hp_favor_full_system_trigger = yes }
+			}
+			hp_favor_welcome_effect = yes
+		}
 		# The harem may only now run on favor (a fourth consort): the others are valued too
 		scope:harem_liege = {
 			every_consort = {

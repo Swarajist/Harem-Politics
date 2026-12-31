@@ -72,7 +72,7 @@ types hp_portrait_favor_types
 
 			icon = {
 				name = "hp_favor_beloved"
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)868' )]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)900' )]"
 				size = { 20 20 }
 
 				texture = "gfx/interface/icons/favor_levels/hp_favor_beloved_icon.dds"
@@ -84,7 +84,7 @@ types hp_portrait_favor_types
 
 			icon = {
 				name = "hp_favor_favorite"
-				visible = "[And( GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)675' ), LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)868' ) )]"
+				visible = "[And( GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)700' ), LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)900' ) )]"
 				size = { 20 20 }
 
 				texture = "gfx/interface/icons/favor_levels/hp_favor_favorite_icon.dds"
@@ -96,7 +96,7 @@ types hp_portrait_favor_types
 
 			icon = {
 				name = "hp_favor_neutral"
-				visible = "[And( GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)290' ), LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)675' ) )]"
+				visible = "[And( GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)300' ), LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)700' ) )]"
 				size = { 20 20 }
 
 				texture = "gfx/interface/icons/house_relation_levels/default_house_relation_level_neutral_rendered_icon.dds"
@@ -108,7 +108,7 @@ types hp_portrait_favor_types
 
 			icon = {
 				name = "hp_favor_unfavored"
-				visible = "[And( GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)97' ), LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)290' ) )]"
+				visible = "[And( GreaterThanOrEqualTo_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)100' ), LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)300' ) )]"
 				size = { 20 20 }
 
 				texture = "gfx/interface/icons/house_relation_levels/default_house_relation_level_quarrel_rendered_icon.dds"
@@ -120,7 +120,7 @@ types hp_portrait_favor_types
 
 			icon = {
 				name = "hp_favor_forgotten"
-				visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)97' )]"
+				visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)100' )]"
 				size = { 20 20 }
 
 				texture = "gfx/interface/icons/favor_levels/hp_favor_forgotten_icon.dds"

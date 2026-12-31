@@ -1,4 +1,4 @@
-# Build contracts for the favor redesign
+﻿# Build contracts for the favor redesign
 
 Read `docs/favor-redesign-spec.md` first: it is the plan. This file fixes the names and interfaces that the
 parallel builders share, so their pieces fit together. If a contract is missing something you need, define it in
@@ -47,8 +47,8 @@ another part.
 - `hp_mother_type_value` (root = a consort): 1 Nurturing, 2 Balanced, 3 Self-serving, 4 Neglectful, 5 Kingmaker.
 - `calyver_harem_spending_level` (root = ruler, existing): 0 None, 1 Low, 2 Medium, 3 High, 4 Lavish (from
   Splendor level 5). Handle 4 in every spending table (spec section 20).
-- Favor tier limits (existing): `forgotten_consort_lower_limit` 0, `unfavored_consort_lower_limit` 97,
-  `neutral_consort_lower_limit` 290, `favorite_consort_lower_limit` 675, `beloved_consort_lower_limit` 868.
+- Favor tier limits (existing): `forgotten_consort_lower_limit` 0, `unfavored_consort_lower_limit` 100,
+  `neutral_consort_lower_limit` 300, `favorite_consort_lower_limit` 700, `beloved_consort_lower_limit` 900.
   Tier modifiers (existing): `forgotten_consort_modifier`, `unfavored_consort_modifier`, `favored_consort_modifier`,
   `beloved_consort_modifier` (Neutral has its own sync effect).
 
@@ -58,7 +58,7 @@ On each **consort**:
 
 | Variable | Meaning |
 |---|---|
-| `favor` | Shown favor (0–964), drives the tier (existing name) |
+| `favor` | Shown favor (0–999), drives the tier (existing name) |
 | `hp_fav_earned` | Earned favor |
 | `hp_fav_b_intimacy`, `hp_fav_b_gifts`, `hp_fav_b_events` | Bonus buckets |
 | `hp_fav_points` | Claim points |

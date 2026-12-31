@@ -694,6 +694,10 @@ window = {
 														parentanchor = top|hcenter
 														blockoverride "sprite_size" { size = { 196 270 } }
 													}
+													hp_harem_sprite_label = {
+														datacontext = "[Scope.GetCharacter]"
+														position = { 0 -2 }
+													}
 												}
 											}
 										}
@@ -859,6 +863,10 @@ window = {
 														datacontext = "[Scope.GetCharacter]"
 														parentanchor = top|hcenter
 														blockoverride "sprite_size" { size = { 196 270 } }
+													}
+													hp_harem_sprite_label = {
+														datacontext = "[Scope.GetCharacter]"
+														position = { 0 -2 }
 													}
 												}
 											}
@@ -1026,6 +1034,10 @@ window = {
 														parentanchor = top|hcenter
 														blockoverride "sprite_size" { size = { 196 270 } }
 													}
+													hp_harem_sprite_label = {
+														datacontext = "[Scope.GetCharacter]"
+														position = { 0 -2 }
+													}
 												}
 											}
 										}
@@ -1191,6 +1203,10 @@ window = {
 														datacontext = "[Scope.GetCharacter]"
 														parentanchor = top|hcenter
 														blockoverride "sprite_size" { size = { 196 270 } }
+													}
+													hp_harem_sprite_label = {
+														datacontext = "[Scope.GetCharacter]"
+														position = { 0 -2 }
 													}
 												}
 											}
@@ -1392,6 +1408,10 @@ window = {
 														parentanchor = top|hcenter
 														blockoverride "sprite_size" { size = { 194 268 } }
 													}
+													hp_harem_sprite_label = {
+														datacontext = "[Scope.GetCharacter]"
+														position = { 0 -4 }
+													}
 												}
 											}
 										}
@@ -1431,6 +1451,10 @@ window = {
 														datacontext = "[Scope.GetCharacter]"
 														parentanchor = top|hcenter
 														blockoverride "sprite_size" { size = { 194 268 } }
+													}
+													hp_harem_sprite_label = {
+														datacontext = "[Scope.GetCharacter]"
+														position = { 0 -4 }
 													}
 												}
 											}
@@ -1502,24 +1526,24 @@ window = {
 
 						button_tab = {
 							size = { -1 32 }
-							onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'age' )]"
-							down = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'age' )]"
+							onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'quality' )]"
+							down = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'quality' )]"
 
 							blockoverride "tab_label"
 							{
-								text = "HP_HAREM_SORT_AGE"
+								text = "HP_HAREM_SORT_QUALITY"
 								max_width = 90
 							}
 						}
 
 						button_tab = {
 							size = { -1 32 }
-							onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'children' )]"
-							down = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'children' )]"
+							onclick = "[GetVariableSystem.Set( 'hp_harem_sort', 'age' )]"
+							down = "[GetVariableSystem.HasValue( 'hp_harem_sort', 'age' )]"
 
 							blockoverride "tab_label"
 							{
-								text = "HP_HAREM_SORT_CHILDREN"
+								text = "HP_HAREM_SORT_AGE"
 								max_width = 90
 							}
 						}
@@ -1590,17 +1614,17 @@ window = {
 								item = { hp_harem_row = {} }
 							}
 							vbox = {
-								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'children' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'quality' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_children_list')]"
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_quality_list')]"
 								item = { hp_harem_row = {} }
 							}
 							vbox = {
-								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'children' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
+								visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'quality' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
 								layoutpolicy_horizontal = expanding
 								spacing = 3
-								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_children_list_asc')]"
+								datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_by_quality_list_asc')]"
 								item = { hp_harem_row = {} }
 							}
 						}
@@ -2038,7 +2062,6 @@ types harem_types {
 									{
 										portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_right', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
 									}
-									blockoverride "sprite_label" {}
 								}
 							}
 
@@ -2399,7 +2422,6 @@ types harem_types {
 									{
 										portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_left', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
 									}
-									blockoverride "sprite_label" {}
 								}
 							}
 
@@ -4414,7 +4436,7 @@ types harem_types {
 		progressbar = {
 			size = { 100% 100% }
 			min = 0
-			max = 964
+			max = 999
 			value = "[Character.MakeScope.Var('favor').GetValue]"
 			progresstexture = "gfx/interface/progressbars/blank.dds"
 			noprogresstexture = "gfx/interface/progressbars/hp_favor_dim.dds"
@@ -4511,27 +4533,27 @@ types harem_types {
 		using = hp_harem_card_frame
 		# Colored by favor level
 		background = { # Beloved
-			visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)867' )]"
+			visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)899' )]"
 			texture = "gfx/interface/colors/white.dds"
 			color = { 0.95 0.55 0.75 0.20 }
 		}
 		background = { # Favorite
-			visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)674' ), Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)867' ) ) )]"
+			visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)699' ), Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)899' ) ) )]"
 			texture = "gfx/interface/colors/white.dds"
 			color = { 0.80 0.36 0.56 0.16 }
 		}
 		background = { # Neutral
-			visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)289' ), Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)674' ) ) )]"
+			visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)299' ), Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)699' ) ) )]"
 			texture = "gfx/interface/colors/white.dds"
 			color = { 0.66 0.55 0.32 0.13 }
 		}
 		background = { # Unfavored
-			visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)96' ), Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)289' ) ) )]"
+			visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)99' ), Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)299' ) ) )]"
 			texture = "gfx/interface/colors/white.dds"
 			color = { 0.62 0.24 0.20 0.15 }
 		}
 		background = { # Forgotten
-			visible = "[And( Character.MakeScope.Var('favor').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)96' ) ) )]"
+			visible = "[And( Character.MakeScope.Var('favor').IsSet, Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('favor').GetValue, '(CFixedPoint)99' ) ) )]"
 			texture = "gfx/interface/colors/white.dds"
 			color = { 0.40 0.40 0.42 0.16 }
 		}
@@ -5028,17 +5050,17 @@ types harem_types {
 			item = { hp_harem_row = {} }
 		}
 		vbox = {
-			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'children' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
+			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'quality' ), Not( GetVariableSystem.Exists( 'hp_harem_sort_asc' ) ) )]"
 			layoutpolicy_horizontal = expanding
 			spacing = 3
-			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kin_by_children_list')]"
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kin_by_quality_list')]"
 			item = { hp_harem_row = {} }
 		}
 		vbox = {
-			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'children' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
+			visible = "[And( GetVariableSystem.HasValue( 'hp_harem_sort', 'quality' ), GetVariableSystem.Exists( 'hp_harem_sort_asc' ) )]"
 			layoutpolicy_horizontal = expanding
 			spacing = 3
-			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kin_by_children_list_asc')]"
+			datamodel = "[GetPlayer.MakeScope.GetList('hp_harem_kin_by_quality_list_asc')]"
 			item = { hp_harem_row = {} }
 		}
 	}
@@ -5221,7 +5243,7 @@ types harem_types {
 	}
 
 	### A live, full-body figure, each in a pose of their own (chosen by their traits and education, and changed
-	### every two or three years: calyver_harem_assign_poses_effect). Below it, the first name and the favor icon.
+	### every two or three years: calyver_harem_assign_poses_effect).
 	type hp_harem_sprite = widget {
 		block "sprite_size" {
 			size = { 218 300 }
@@ -5251,19 +5273,19 @@ types harem_types {
 				portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'camera_body', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)1' ), 'page_flipping', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)2' ), 'writing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)3' ), 'fanning_coyly', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)4' ), 'flirtation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)5' ), 'eavesdrop', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)6' ), 'scheme', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)7' ), 'lute_active', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)8' ), 'singing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)9' ), 'drink_goblet', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)10' ), 'eating', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)11' ), 'prayer_standing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)12' ), 'holding_scrolls', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)13' ), 'dancing', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)14' ), 'toast_goblet', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)15' ), 'chess_cocky', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)16' ), 'contemplating', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)17' ), 'laugh', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)18' ), 'pondering', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)19' ), 'inspect_weapon', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_pose').GetValue, '(CFixedPoint)20' ), 'royal_wave', 'idle' ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
 			}
 		}
+	}
 
-		block "sprite_label" {
-			text_single = {
-				parentanchor = bottom|hcenter
-				position = { 0 24 }
-				text = "HP_HAREM_FIGURE_LABEL"
-				tooltip_visible = "[Character.MakeScope.Var('favor').IsSet]"
-				tooltipwidget = {
-					hp_harem_favor_tooltip = {}
-				}
-				using = Font_Size_Medium
-				}
+	### The first name and the favor icon under a figure, with the favor tooltip. Beside the figure in its slot, not inside it: it hangs below the
+	### figure's box, and what lies outside its parent gets no mouse
+	type hp_harem_sprite_label = text_single {
+		parentanchor = bottom|hcenter
+		text = "HP_HAREM_FIGURE_LABEL"
+		tooltip_visible = "[Character.MakeScope.Var('favor').IsSet]"
+		tooltipwidget = {
+			hp_harem_favor_tooltip = {}
 		}
+		using = Font_Size_Medium
+		max_width = 130
 	}
 
 	### A square + at the end of a rank, offering to add to it (its icon greys with it: blockoverride "add_icon")
@@ -5401,6 +5423,10 @@ types harem_types {
 		hp_harem_sprite = {
 			visible = "[Character.IsValid]"
 			blockoverride "sprite_size" { size = { 128 176 } }
+		}
+		hp_harem_sprite_label = {
+			visible = "[Character.IsValid]"
+			position = { 0 -26 }
 		}
 
 		vbox = {

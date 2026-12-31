@@ -45,19 +45,7 @@ hp_favor_consort_setup_effect = {
 		# A consort joined in the last two years (the marriage effects' flag): her first year counts as new
 		if = {
 			limit = { has_character_flag = flag_new_consort }
-			add_character_flag = {
-				flag = hp_fav_new_arrival
-				years = 1
-			}
-			# Until when, for the tooltip
-			set_variable = {
-				name = hp_fav_new_until
-				value = {
-					value = current_date
-					add = 365
-				}
-				years = 1
-			}
+			hp_favor_mark_new_arrival_effect = yes
 		}
 		set_variable = {
 			name = hp_fav_earned
@@ -72,6 +60,111 @@ hp_favor_consort_setup_effect = {
 		name = hp_fav_liege
 		value = scope:harem_liege
 	}
+}
+
+# Root = a consort who has just joined: her first year counts as new
+hp_favor_mark_new_arrival_effect = {
+	add_character_flag = {
+		flag = hp_fav_new_arrival
+		years = 1
+	}
+	# Until when, for the tooltip
+	set_variable = {
+		name = hp_fav_new_until
+		value = {
+			value = current_date
+			add = 365
+		}
+		years = 1
+	}
+}
+
+# Root = a consort of scope:harem_liege, a player, given favor just now (calyver_harem_window.0001; scope:hp_just_joined if it is because she
+# joined). What she can expect, reckoned from the pot of the last update, so that the window shows it, and her first year, at once. Nothing is
+# paid, no one else's favor moves, and the next update reckons it anew. Without an update yet (a harem that has only now come to run on favor) the tooltip says
+# that it will take until the next one.
+hp_favor_welcome_effect = {
+	save_scope_as = hp_fav_newcomer
+	save_temporary_scope_value_as = {
+		name = hp_fav_is_new
+		value = 0
+	}
+	if = {
+		limit = {
+			scope:hp_just_joined ?= this
+			# Not a concubine of this harem who is raised to a spouse
+			OR = {
+				NOT = { has_variable = hp_fav_liege }
+				NOT = { var:hp_fav_liege = scope:harem_liege }
+			}
+		}
+		save_temporary_scope_value_as = {
+			name = hp_fav_is_new
+			value = 1
+		}
+	}
+	hp_favor_consort_setup_effect = yes
+	if = {
+		limit = { scope:hp_fav_is_new = 1 }
+		hp_favor_mark_new_arrival_effect = yes
+	}
+	scope:harem_liege = {
+		if = {
+			limit = {
+				has_variable = hp_fav_pot
+				has_variable = hp_fav_reg_pot
+				has_variable = hp_fav_claim_mult
+			}
+			calyver_harem_find_head_effect = yes
+			hp_favor_find_officials_effect = yes
+			hp_favor_measure_consorts_effect = yes
+			scope:hp_fav_newcomer = {
+				hp_favor_state_claim_effect = yes
+				hp_favor_reckon_effect = yes
+			}
+			hp_favor_measure_tidy_effect = yes
+		}
+	}
+}
+# Root = scope:hp_fav_newcomer, her claim stated. What the last pot would have paid her with her own claim added to the rest
+hp_favor_reckon_effect = {
+	set_variable = {
+		name = hp_fav_received
+		value = hp_fav_reckoned_value
+	}
+	set_variable = {
+		name = hp_fav_kids_won
+		value = 0
+	}
+	set_variable = {
+		name = hp_fav_kids_passed
+		value = 0
+	}
+	if = {
+		limit = { var:hp_fav_claim_kids > 0 }
+		set_variable = {
+			name = hp_fav_kids_passed
+			value = {
+				value = var:hp_fav_received
+				multiply = var:hp_fav_claim_kids
+				divide = {
+					value = var:hp_fav_claim
+					add = var:hp_fav_claim_kids
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = hp_fav_floor
+		value = scope:harem_liege.var:hp_fav_floor_each
+	}
+	set_variable = {
+		name = hp_fav_relation
+		value = hp_fav_relation_value
+	}
+	hp_favor_set_target_effect = yes
+	remove_variable = hp_fav_pri1
+	remove_variable = hp_fav_pri2
 }
 
 # Root = a consort. Sets her shown favor to VALUE by moving what she has earned (the buckets stay as they are).
@@ -192,7 +285,7 @@ hp_favor_remove_buckets_effect = {
 	}
 }
 
-# Root = a consort. Shown favor = earned + buckets (0 to 964), with the primary spouse's floor; the tier modifier follows
+# Root = a consort. Shown favor = earned + buckets (0 to 999), with the primary spouse's floor; the tier modifier follows
 # it, and neglect ends once she is back at Neutral. No opinions are given here (the update does that), so it works from
 # any event or interaction.
 hp_favor_refresh_effect = {
@@ -307,6 +400,22 @@ hp_favor_set_tier_modifiers_effect = {
 
 ### The update of a player's harem ###
 
+# Root = a ruler, scope:harem_liege. The officials whose backing counts (hp_claim_pts_backing), found once for every consort
+hp_favor_find_officials_effect = {
+	random_court_position_holder = {
+		type = chief_eunuch_court_position
+		save_scope_as = hp_fav_eunuch
+	}
+	random_court_position_holder = {
+		type = lady_in_waiting_court_position
+		save_scope_as = hp_fav_lady
+	}
+	random_court_position_holder = {
+		type = hp_harem_keeper_court_position
+		save_scope_as = hp_fav_keeper
+	}
+}
+
 # Root = a ruler whose harem runs the full system, saved as scope:harem_liege.
 hp_favor_player_update_effect = {
 	# Who heads the harem, and the officials, found once for every consort's backing (and kept for the plots)
@@ -322,18 +431,7 @@ hp_favor_player_update_effect = {
 		limit = { has_variable = hp_harem_head }
 		remove_variable = hp_harem_head
 	}
-	random_court_position_holder = {
-		type = chief_eunuch_court_position
-		save_scope_as = hp_fav_eunuch
-	}
-	random_court_position_holder = {
-		type = lady_in_waiting_court_position
-		save_scope_as = hp_fav_lady
-	}
-	random_court_position_holder = {
-		type = hp_harem_keeper_court_position
-		save_scope_as = hp_fav_keeper
-	}
+	hp_favor_find_officials_effect = yes
 	set_variable = {
 		name = hp_fav_months
 		value = hp_fav_update_months
@@ -425,6 +523,7 @@ hp_favor_player_update_effect = {
 			limit = { is_consort_of = scope:harem_liege }
 			hp_favor_consort_setup_effect = yes
 			hp_favor_state_claim_effect = yes
+			hp_favor_claim_totals_effect = yes
 		}
 		else = {
 			hp_kin_state_claim_effect = yes
@@ -592,18 +691,16 @@ hp_favor_player_update_effect = {
 		}
 	}
 
-	# Tidy up the working values
+	# Tidy up the working values (hp_fav_reg_total and hp_fav_reg_pot stay, for whoever joins before the next update: hp_favor_welcome_effect)
 	remove_variable = hp_fav_trimmed
 	remove_variable = hp_fav_kid_pot
 	remove_variable = hp_fav_pri1_total
 	remove_variable = hp_fav_pri2_total
-	remove_variable = hp_fav_reg_total
 	remove_variable = hp_fav_reg_count
 	remove_variable = hp_fav_w_total
 	remove_variable = hp_fav_got_total
 	remove_variable = hp_fav_unmet_total
 	remove_variable = hp_fav_paid_total
-	remove_variable = hp_fav_reg_pot
 	remove_variable = hp_fav_left
 	if = {
 		limit = { has_variable = hp_fav_reg_avg }
@@ -963,7 +1060,6 @@ hp_favor_state_claim_effect = {
 			subtract = var:hp_fav_pri2
 		}
 	}
-	hp_favor_claim_totals_effect = yes
 }
 
 # Root = a claimant (scope:hp_fav_claimant) with her claim stated. Her parts join the update's totals, and her
@@ -1004,7 +1100,7 @@ hp_favor_claim_totals_effect = {
 # reaches her children, her income, and where her favor now stands.
 hp_favor_pay_consort_effect = {
 	hp_favor_pay_share_effect = yes
-	# Earned favor closes part of the gap to the target (not capped first, so a target past 964 is reached at the same
+	# Earned favor closes part of the gap to the target (not capped first, so a target past 999 is reached at the same
 	# pace); the buckets fade on their own
 	change_variable = {
 		name = hp_fav_earned
@@ -1127,7 +1223,12 @@ hp_favor_pay_share_effect = {
 		limit = { var:hp_fav_kids > 0 }
 		hp_favor_pass_to_children_effect = yes
 	}
-	# Her income: her floor, what she won (less what reached her children), and the ruler's regard
+	hp_favor_set_target_effect = yes
+}
+
+# Root = a claimant of scope:harem_liege, with her floor, what she received, what of it reached her children, and the ruler's regard
+hp_favor_set_target_effect = {
+	# Her income, and the favor twenty months of it come to
 	set_variable = {
 		name = hp_fav_income
 		value = {
@@ -2174,6 +2275,11 @@ hp_favor_clear_player_state_effect = {
 		}
 		remove_variable = hp_fav_members
 		remove_variable = hp_fav_months
+		if = {
+			limit = { has_variable = hp_fav_reg_pot }
+			remove_variable = hp_fav_reg_pot
+			remove_variable = hp_fav_reg_total
+		}
 	}
 	if = {
 		limit = { has_variable = hp_fav_short }
@@ -2340,6 +2446,10 @@ hp_favor_clear_source_variables_effect = {
 	if = {
 		limit = { has_character_flag = hp_fav_new_arrival }
 		remove_character_flag = hp_fav_new_arrival
+	}
+	if = {
+		limit = { has_variable = hp_fav_new_until }
+		remove_variable = hp_fav_new_until
 	}
 	if = {
 		limit = { has_character_flag = hp_fav_intimacy_counted }

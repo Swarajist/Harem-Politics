@@ -27,11 +27,13 @@
 
  ### Shower with Gifts ###
  hp_shower_with_gifts_interaction: "Shower with Gifts"
- hp_shower_with_gifts_interaction_desc: "Spend gold on [recipient.GetShortUINameNoTooltip] alone. Gifts raise [recipient.GetHerHis] [consort_favor|E] at once; the effect fades by 5 a month, and a second gift within six months counts for half."
+ hp_shower_with_gifts_interaction_desc: "Win over [recipient.GetShortUINameNoTooltip] with gifts. The finer they are, the more [recipient.GetSheHe] thinks of you and the longer [recipient.GetHerHis] [consort_favor|E] stays up."
  hp_gift_modest: "Modest gift (a month of income)"
  hp_gift_generous: "Generous gift (three months of income)"
  hp_gift_lavish: "Lavish gift (six months of income)"
- hp_gift_favor_tt: "[recipient.GetShortUINameNoTooltip] gains [consort_favor|E] by the gift: #P modest#! for a modest one, #P noticeable#! for a generous one, #P great#! for a lavish one (more if [GetTrait('greedy').GetName( GetNullCharacter )], less if [GetTrait('content').GetName( GetNullCharacter )] or [GetTrait('humble').GetName( GetNullCharacter )]; half within six months of another gift)"
+ hp_gift_favor_modest_tt: "[recipient.GetShortUINameNoTooltip] gains #P a little#! [consort_favor|E] #weak (fades over 5 months)#!"
+ hp_gift_favor_generous_tt: "[recipient.GetShortUINameNoTooltip] gains #P some#! [consort_favor|E] #weak (fades over a year)#!"
+ hp_gift_favor_lavish_tt: "[recipient.GetShortUINameNoTooltip] gains #P a lot of#! [consort_favor|E] #weak (fades over two years)#!"
 
  ### Spending ###
  HP_HAREM_SPENDING_LAVISH: "Lavish"

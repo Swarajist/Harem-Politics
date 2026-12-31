@@ -612,6 +612,7 @@ calyver_update_harem_panel_effect = {
 	# harem's sex, unmarried and at court
 	every_in_list = {
 		variable = hp_harem_relative_list
+		limit = { is_alive = yes } # the dead have no variables left
 		add_to_temporary_list = hp_harem_old_relatives
 		hp_harem_clear_relative_row_effect = yes
 	}
@@ -803,11 +804,11 @@ calyver_update_harem_panel_effect = {
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_type_list KEY = hp_harem_type_key KEY_NEG = hp_harem_type_key_neg }
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_favor_list KEY = hp_harem_favor_value KEY_NEG = hp_harem_favor_value_neg }
 	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_age_list KEY = age KEY_NEG = hp_harem_age_neg }
-	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_children_list KEY = hp_harem_children_key KEY_NEG = hp_harem_children_key_neg }
+	calyver_harem_panel_consort_list_effect = { LIST = hp_harem_by_quality_list KEY = hp_harem_quality_key KEY_NEG = hp_harem_quality_key_neg }
 	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_list ADULT = yes KEY = hp_harem_kin_condition_key KEY_NEG = hp_harem_kin_condition_key_neg }
 	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_rank_list ADULT = yes KEY = hp_harem_relative_key KEY_NEG = hp_harem_relative_key_neg }
 	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_age_list ADULT = yes KEY = age KEY_NEG = hp_harem_age_neg }
-	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_children_list ADULT = yes KEY = hp_harem_kin_children_key KEY_NEG = hp_harem_kin_children_key_neg }
+	hp_harem_panel_relative_list_effect = { LIST = hp_harem_kin_by_quality_list ADULT = yes KEY = hp_harem_kin_quality_key KEY_NEG = hp_harem_kin_quality_key_neg }
 
 	# Children tab: everyone under 16 in the household, and the keeper's grown children, wherever they live
 	hp_harem_panel_relative_list_effect = { LIST = hp_harem_young_by_age_list ADULT = no KEY = hp_harem_young_age_key KEY_NEG = hp_harem_young_age_key_neg }

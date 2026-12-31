@@ -61,18 +61,14 @@ hp_harem_age_neg = {
 	value = age
 	multiply = -1
 }
-# Children together, then favor
-hp_harem_children_key = {
-	value = 0
-	if = {
-		limit = { has_variable = hp_harem_children }
-		value = var:hp_harem_children
-	}
+# What they are in themselves (looks, body and what suits the ruler, as their favor counts it), then favor
+hp_harem_quality_key = {
+	value = hp_claim_quality_value
 	multiply = 2000
 	add = hp_harem_favor_value
 }
-hp_harem_children_key_neg = {
-	value = hp_harem_children_key
+hp_harem_quality_key_neg = {
+	value = hp_harem_quality_key
 	multiply = -1
 }
 
@@ -247,18 +243,15 @@ hp_harem_kin_condition_key_neg = {
 	value = hp_harem_kin_condition_key
 	multiply = -1
 }
-# Living children, then age
-hp_harem_kin_children_key = {
-	value = 0
-	every_child = {
-		limit = { is_alive = yes }
-		add = 1
-	}
+# Looks and body, then age
+hp_harem_kin_quality_key = {
+	value = hp_claim_pts_looks
+	add = hp_claim_pts_body
 	multiply = 1000
 	add = age
 }
-hp_harem_kin_children_key_neg = {
-	value = hp_harem_kin_children_key
+hp_harem_kin_quality_key_neg = {
+	value = hp_harem_kin_quality_key
 	multiply = -1
 }
 

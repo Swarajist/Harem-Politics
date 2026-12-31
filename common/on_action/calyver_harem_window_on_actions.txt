@@ -46,10 +46,16 @@ calyver_harem_window_refresh_both_spouses = {
 		scope:spouse ?= {
 			save_scope_as = hp_new_spouse_b
 			save_scope_as = harem_liege
-			scope:hp_new_spouse_a = { trigger_event = calyver_harem_window.0001 }
+			scope:hp_new_spouse_a = {
+				save_scope_as = hp_just_joined
+				trigger_event = calyver_harem_window.0001
+			}
 		}
 		scope:hp_new_spouse_a = { save_scope_as = harem_liege }
-		scope:hp_new_spouse_b ?= { trigger_event = calyver_harem_window.0001 }
+		scope:hp_new_spouse_b ?= {
+			save_scope_as = hp_just_joined
+			trigger_event = calyver_harem_window.0001
+		}
 
 		calyver_refresh_open_harem_window_effect = yes
 		scope:spouse ?= { calyver_refresh_open_harem_window_effect = yes }
@@ -143,7 +149,10 @@ calyver_harem_window_concubine_left = {
 calyver_harem_window_value_new_concubine = {
 	effect = {
 		save_scope_as = harem_liege
-		scope:concubine ?= { trigger_event = calyver_harem_window.0001 }
+		scope:concubine ?= {
+			save_scope_as = hp_just_joined
+			trigger_event = calyver_harem_window.0001
+		}
 	}
 }
 

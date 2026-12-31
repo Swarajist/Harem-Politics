@@ -19,32 +19,32 @@ polygamy = {
 }
 
 consort_favor = {
-	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+	texture = "gfx/interface/icons/favor_levels/hp_favor_favorite_icon.dds"
 }
 
 forgotten = {
 	parent = consort_favor
-	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+	texture = "gfx/interface/icons/favor_levels/hp_favor_forgotten_icon.dds"
 }
 
 unfavored = {
 	parent = consort_favor
-	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+	texture = "gfx/interface/icons/house_relation_levels/default_house_relation_level_quarrel_rendered_icon.dds"
 }
 
 consort_favor_neutral = {
 	parent = consort_favor
-	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+	texture = "gfx/interface/icons/house_relation_levels/default_house_relation_level_neutral_rendered_icon.dds"
 }
 
 favorite = {
 	parent = consort_favor
-	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+	texture = "gfx/interface/icons/favor_levels/hp_favor_favorite_icon.dds"
 }
 
 beloved = {
 	parent = consort_favor
-	texture = "gfx/interface/icons/character_interactions/icon_marriage.dds"
+	texture = "gfx/interface/icons/favor_levels/hp_favor_beloved_icon.dds"
 }
 
 harem_head = {

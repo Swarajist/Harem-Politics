@@ -1,7 +1,7 @@
 ﻿## Harem Politics: taking the Head of the Harem's seat (hp_head_contest_effect) ##
 # Custom gives the seat to someone (hp_head_by_custom_trigger). Anyone else in the harem takes it from whoever holds it
 # by out-standing her by a margin: favor for a consort, standing for the household's grown kin, both on the same
-# 0-964 scale. The one custom gives it to takes it back as soon as she stands level again.
+# 0-999 scale. The one custom gives it to takes it back as soon as she stands level again.
 
 # Root = a member of the harem, scope:harem_liege = its keeper. What she stands on: a consort's favor, a kinswoman's
 # standing; mid-Neutral for kin who claim nothing.

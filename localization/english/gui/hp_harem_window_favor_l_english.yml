@@ -3,8 +3,9 @@
  # Harem window: a consort's favor (gui/shared/00_hp_favor_tooltips.gui): where it is, where it settles, and why. No numbers but in debug mode.
  # The blue words are concepts (calyver_game_concepts), general explanations and not more about this consort
  HP_FAV_TT_EMPTY: ""
- HP_FAV_TT: "#T [Character.GetFirstNamePossessiveNoTooltip] [Concept('consort_favor','Favor')|E]#!\nCurrent: [Character.Custom('hp_consort_favor_named')][AddLocalizationIf( Character.MakeScope.Var('hp_fav_target').IsSet, 'HP_FAV_TT_WHY' )][AddLocalizationIf( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_passing_shown'), '(CFixedPoint)0' ), 'HP_FAV_TT_PASSING' )][AddLocalizationIf( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' ), 'HP_FAV_TT_CHILDREN' )]"
+ HP_FAV_TT: "#T [Character.GetFirstNamePossessiveNoTooltip] [Concept('consort_favor','Favor')|E]#!\nCurrent: [Character.Custom('hp_consort_favor_named')][AddLocalizationIf( Character.MakeScope.Var('hp_fav_target').IsSet, 'HP_FAV_TT_WHY' )][AddLocalizationIf( Not( Character.MakeScope.Var('hp_fav_target').IsSet ), 'HP_FAV_TT_NOT_YET' )][AddLocalizationIf( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_passing_shown'), '(CFixedPoint)0' ), 'HP_FAV_TT_PASSING' )][AddLocalizationIf( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children_shown'), '(CFixedPoint)0' ), 'HP_FAV_TT_CHILDREN' )]"
  HP_FAV_TT_WHY: "\nExpected: [Character.Custom('hp_expected_favor_label')] [Character.Custom('hp_tri_expected')]\n\n#T [Concept('hp_favor_reasons','Main Reasons')|E]#![AddLocalizationIf( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ), 'HP_FAV_TT_ABSENT' )][AddLocalizationIf( Not( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_absent'), '(CFixedPoint)0' ) ), 'HP_FAV_LASTING_LIST' )]"
+ HP_FAV_TT_NOT_YET: "\nExpected: #weak not known yet#!"
  HP_FAV_TT_ABSENT: "\n$EFFECT_LIST_BULLET$#N [Character.Custom('hp_why_absent')]: no part in the life of the harem#!"
  HP_FAV_TT_PASSING: "\n\n#T [Concept('hp_passing_favor','Temporary Reasons')|E]#!$HP_FAV_PASSING_LIST$"
  HP_FAV_TT_CHILDREN: "\n\n#T Children#![AddLocalizationIf( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_children'), '(CFixedPoint)0' ), 'HP_FAV_CHILDREN_ROLE' )][AddLocalizationIf( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_expecting'), '(CFixedPoint)0' ), 'HP_FAV_CHILDREN_EXPECTING' )][AddLocalizationIf( And( GreaterThan_CFixedPoint( Character.MakeScope.ScriptValue('hp_why_raises'), '(CFixedPoint)0' ), Character.MakeScope.Var('hp_mother_type').IsSet ), 'HP_FAV_CHILDREN_NATURE' )]"
@@ -17,7 +18,7 @@
  HP_KIN_TT_EFFECTS: "#T Effects#!\n$EFFECT_LIST_BULLET$Neglected or Overlooked, [Character.GetSheHe] resents you\n$EFFECT_LIST_BULLET$Cherished or Spoiled, [Character.GetSheHe] is grateful"
 
  # The numbers, in debug mode
- HP_FAV_TT_DETAIL: "#T Debug#!\nFavor #V [Character.MakeScope.Var('favor').GetValue|0]#! of 964. Earned favor #V [Character.MakeScope.Var('hp_fav_earned').GetValue|0]#!, plus [Character.GetHerHis] bonus favor$HP_FAV_TT_ART$$HP_FAV_TT_PERFUME$\n$HP_FAV_TT_CLAIM$\n$HP_FAV_TT_INCOME$"
+ HP_FAV_TT_DETAIL: "#T Debug#!\nFavor #V [Character.MakeScope.Var('favor').GetValue|0]#! of 999. Earned favor #V [Character.MakeScope.Var('hp_fav_earned').GetValue|0]#!, plus [Character.GetHerHis] bonus favor$HP_FAV_TT_ART$$HP_FAV_TT_PERFUME$\n$HP_FAV_TT_CLAIM$\n$HP_FAV_TT_INCOME$"
  HP_FAV_TT_ART: "[SelectLocalization( Character.MakeScope.Var('hp_art_step').IsSet, 'HP_FAV_TT_ART_LINE', 'HP_FAV_TT_EMPTY' )]"
  HP_FAV_TT_ART_LINE: "\n[Character.Custom('hp_art_step_name')] [Character.Custom('hp_art_in')]: a #P [Character.Custom('hp_art_boost')]#![SelectLocalization( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_art_step').GetValue, '(CFixedPoint)3' ), 'HP_FAV_TT_EMPTY', 'HP_FAV_TT_ART_PRACTICE' )]"
  HP_FAV_TT_ART_PRACTICE: " #weak ([Character.MakeScope.Var('hp_art_progress').GetValue|0]% of the way to the next step)#!"
@@ -134,7 +135,7 @@
 
  # Harem window: a Grown Children row whose mother (father, for a female keeper) is in the harem
  # Harem window: the household's grown kin, who claim like consorts (their kept bar shows their standing)
- HP_KIN_TT_DETAIL: "#T Debug#!\nStanding #V [Character.MakeScope.Var('hp_kept_earned').GetValue|0]#! of 964\n$HP_KIN_TT_CLAIM$\n$HP_KIN_TT_INCOME$"
+ HP_KIN_TT_DETAIL: "#T Debug#!\nStanding #V [Character.MakeScope.Var('hp_kept_earned').GetValue|0]#! of 999\n$HP_KIN_TT_CLAIM$\n$HP_KIN_TT_INCOME$"
  HP_KIN_TT_CLAIM: "\n#T [Character.GetHerHis|U] claim#!\nWhat [Character.GetSheHe] asks of the household's favor each month: #V [Character.MakeScope.Var('hp_fav_points').GetValue|1]#! claim points, weighed by [Character.GetHerHis] personality and by what the household spends.$HP_KIN_PTS_KIN$$HP_KIN_PTS_HEAD$$HP_KIN_PTS_AGE$$HP_KIN_PTS_REGARD$$HP_KIN_PTS_GROWN$$HP_FAV_PTS_BACKING$$HP_FAV_PTS_HEALTH$\nClaim #V [Character.MakeScope.Var('hp_fav_claim').GetValue|1]#![SelectLocalization( GreaterThan_CFixedPoint( Character.MakeScope.Var('hp_fav_claim_kids').GetValue, '(CFixedPoint)0' ), 'HP_KIN_TT_CLAIM_KIDS', 'HP_FAV_TT_EMPTY' )], received #V [Character.MakeScope.Var('hp_fav_received').GetValue|1]#![SelectLocalization( GetPlayer.MakeScope.Var('hp_fav_short').IsSet, 'HP_FAV_TT_SHORT', 'HP_FAV_TT_EMPTY' )]"
  HP_KIN_TT_CLAIM_KIDS: " ([Character.GetHerHis] children's part [Character.MakeScope.Var('hp_fav_claim_kids').GetValue|1])"
  HP_KIN_PTS_KIN: "[SelectLocalization( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_kin_pts_kin').GetValue, '(CFixedPoint)0' ), 'HP_FAV_TT_EMPTY', 'HP_KIN_PTS_KIN_LINE' )]"

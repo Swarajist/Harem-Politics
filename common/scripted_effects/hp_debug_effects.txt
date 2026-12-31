@@ -1,7 +1,7 @@
 ﻿## Harem Politics: debug mode only ##
 
 # Scope: a consort, one of the household's grown kin, or a child (hp_debug_household_interaction). scope:hp_debug_change: 1 or -1 for
-# the next level or the one before, else points on the scale of favor (0 to 964). scope:harem_liege and scope:hp_care_liege saved
+# the next level or the one before, else points on the scale of favor (0 to 999). scope:harem_liege and scope:hp_care_liege saved
 hp_debug_household_effect = {
 	if = {
 		limit = { has_variable = favor }

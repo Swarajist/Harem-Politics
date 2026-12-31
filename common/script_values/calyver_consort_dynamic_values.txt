@@ -1237,19 +1237,19 @@ favor_ss_bonus = { #SSs will have 1 additional month
 # sources: claims on a pot of base and spending (hp_favor_source_values.txt, docs/favor-redesign-spec.md).
 
 # Levels of favor #
-beloved_consort_upper_limit = 964
-beloved_consort_lower_limit = 868
-favorite_consort_upper_limit = 867
-favorite_consort_lower_limit = 675
-neutral_consort_upper_limit = 674
-neutral_consort_lower_limit = 290
-unfavored_consort_upper_limit = 289
-unfavored_consort_lower_limit = 97
-forgotten_consort_upper_limit = 96
+beloved_consort_upper_limit = 999
+beloved_consort_lower_limit = 900
+favorite_consort_upper_limit = 899
+favorite_consort_lower_limit = 700
+neutral_consort_upper_limit = 699
+neutral_consort_lower_limit = 300
+unfavored_consort_upper_limit = 299
+unfavored_consort_lower_limit = 100
+forgotten_consort_upper_limit = 99
 forgotten_consort_lower_limit = 0
 
 initial_favor_valuation = {
-	value = 482
+	value = 500
 
 	####They already have a favor modifier####
 	if = { #They're beloved
@@ -1262,7 +1262,7 @@ initial_favor_valuation = {
 				}
 			}
 		}
-		add = 434
+		add = 450
 	}
 	else_if = { #They're favored
 		limit = {
@@ -1275,7 +1275,7 @@ initial_favor_valuation = {
 				}
 			}
 		}
-		add = 289
+		add = 300
 	}
 	else_if = { #They're unfavored
 		limit = {
@@ -1286,7 +1286,7 @@ initial_favor_valuation = {
 				}
 			}
 		}
-		subtract = 289
+		subtract = 300
 	}
 	else_if = { #They're forgotten
 		limit = {
@@ -1297,7 +1297,7 @@ initial_favor_valuation = {
 				}
 			}
 		}
-		subtract = 434
+		subtract = 450
 	}
 	
 	####Demoted consorts####
@@ -1313,10 +1313,10 @@ initial_favor_valuation = {
 					has_character_modifier = demoted_primary_spouse_modifier
 				}
 			}
-			subtract = 289
+			subtract = 300
 		}
 		else = {
-			subtract = 241
+			subtract = 250
 		}
 	}
 

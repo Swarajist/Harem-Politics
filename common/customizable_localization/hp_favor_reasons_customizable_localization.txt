@@ -877,3 +877,41 @@ hp_why_spending = {
 		localization_key = HP_WHY_SPENDING
 	}
 }
+
+# The trait that weighs most in it
+hp_why_temper_trait = {
+	type = character
+
+	text = {
+		trigger = {
+			hp_why_temper > 0
+			has_trait = ambitious
+		}
+		localization_key = HP_WHY_TEMPER_TRAIT_1
+	}
+	text = {
+		trigger = {
+			hp_why_temper > 0
+			has_trait = arrogant
+		}
+		localization_key = HP_WHY_TEMPER_TRAIT_2
+	}
+	text = {
+		trigger = {
+			hp_why_temper > 0
+			has_trait = greedy
+		}
+		localization_key = HP_WHY_TEMPER_TRAIT_3
+	}
+	text = {
+		trigger = {
+			hp_why_temper < 0
+			has_trait = content
+		}
+		localization_key = HP_WHY_TEMPER_TRAIT_4
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_WHY_TEMPER_TRAIT
+	}
+}

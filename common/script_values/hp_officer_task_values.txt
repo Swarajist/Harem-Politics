@@ -529,7 +529,7 @@ hp_officer_traits_value = {
 }
 
 # The Head of the Harem: diplomacy and intrigue, 50 at 40 of them together; their place in the family; a consort's favor (25 at its cap,
-# 964) or the ruler's opinion of kin (25 at 100, none at -100); 5 for a parent of the heir; and their traits
+# 999) or the ruler's opinion of kin (25 at 100, none at -100); 5 for a parent of the heir; and their traits
 hp_harem_head_aptitude_value = {
 	value = 0
 	add = {
@@ -549,7 +549,7 @@ hp_harem_head_aptitude_value = {
 		}
 		add = {
 			value = var:favor
-			divide = 38.5
+			divide = 40
 			min = 0
 			max = 25
 			desc = hp_officer_aptitude_favor
