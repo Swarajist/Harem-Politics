@@ -19,6 +19,34 @@ yearly_playable_pulse = {
 	}
 }
 
+# root = who has another faith, rite or culture: what it tolerates may have changed, for spouses and concubines alike
+on_rite_change = {
+	on_actions = {
+		hp_tolerated_costs_conversion
+	}
+}
+on_character_culture_change = {
+	on_actions = {
+		hp_tolerated_costs_conversion
+	}
+}
+
+hp_tolerated_costs_conversion = {
+	trigger = {
+		is_ruler = yes
+		OR = {
+			is_married = yes
+			any_concubine = { }
+			has_variable = hp_tols_tier
+			has_variable = hp_tol_tier
+		}
+	}
+	effect = {
+		hp_tolerated_spouses_refresh_effect = yes
+		hp_too_few_spouses_refresh_effect = yes
+		hp_tolerated_concubines_refresh_effect = yes
+	}
+}
 hp_tolerated_spouses_marriage = {
 	effect = {
 		hp_tolerated_spouses_refresh_effect = yes

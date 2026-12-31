@@ -94,6 +94,9 @@ hp_step_relations_on_marriage = {
 				hp_step_relations_new_partner_effect = { PARTNER = root }
 			}
 		}
+		# A player's parent has married: the step-parent and their children
+		hp_step_relations_parent_partnered_effect = yes
+		scope:spouse = { hp_step_relations_parent_partnered_effect = yes }
 	}
 }
 
@@ -125,6 +128,15 @@ hp_step_relations_on_concubinage = {
 		every_parent = {
 			limit = { is_ai = no }
 			hp_step_relations_link_child_concubine_effect = { CHILD = root CONCUBINE = scope:concubine }
+		}
+		# A player's parent took a concubine or became one, or their sibling became one
+		hp_step_relations_parent_partnered_effect = yes
+		scope:concubine = {
+			hp_step_relations_parent_partnered_effect = yes
+			every_sibling = {
+				limit = { is_ai = no }
+				hp_step_relations_update_sides_effect = yes
+			}
 		}
 	}
 }

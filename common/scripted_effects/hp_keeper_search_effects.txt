@@ -145,8 +145,8 @@ hp_keeper_search_monk_effect = {
 }
 # Scope: someone the search made. Their traits come on top of the skills they were given, so stewardship is brought within $STEWARDSHIP_LEAST$ to
 # $STEWARDSHIP_MOST$, and intrigue to $INTRIGUE_MOST$ at most. Then their aptitude is brought within $FLOOR$ to $CEILING$ points (the levels begin at 20, 35, 50 and
-# 60): up with both skills, three points for one of each; down with intrigue, and then with stewardship as far as $STEWARDSHIP_LEAST$. All of it at one go, and
-# not in steps, so that nothing can run away
+# 60): up with intrigue as far as $INTRIGUE_MOST$, and then with stewardship, two points for one of it; down with intrigue, and then with stewardship as far as
+# $STEWARDSHIP_LEAST$. All of it at one go, and not in steps, so that nothing can run away
 hp_keeper_search_fit_effect = {
 	hidden_effect = {
 		add_stewardship_skill = {
@@ -163,17 +163,23 @@ hp_keeper_search_fit_effect = {
 		}
 		if = {
 			limit = { hp_harem_keeper_aptitude_points < $FLOOR$ }
-			save_temporary_scope_value_as = {
-				name = hp_keeper_short
-				value = {
-					value = $FLOOR$
-					subtract = hp_harem_keeper_aptitude_points
-					divide = 3
-					ceiling = yes
+			add_intrigue_skill = {
+				value = $FLOOR$
+				subtract = hp_harem_keeper_aptitude_points
+				ceiling = yes
+				max = {
+					value = $INTRIGUE_MOST$
+					subtract = intrigue
 				}
+				min = 0
 			}
-			add_stewardship_skill = scope:hp_keeper_short
-			add_intrigue_skill = scope:hp_keeper_short
+			add_stewardship_skill = {
+				value = $FLOOR$
+				subtract = hp_harem_keeper_aptitude_points
+				divide = 2
+				ceiling = yes
+				min = 0
+			}
 		}
 		else_if = {
 			limit = { hp_harem_keeper_aptitude_points > $CEILING$ }
@@ -208,8 +214,23 @@ hp_keeper_search_appoint_effect = {
 		value = $COST$
 	}
 	hidden_effect = { add_courtier = $WHO$ }
-	appoint_court_position = {
-		recipient = $WHO$
-		court_position = hp_harem_keeper_court_position
+	# Someone got the seat while the event was open
+	if = {
+		limit = { employs_court_position = hp_harem_keeper_court_position }
+		random_court_position_holder = {
+			type = hp_harem_keeper_court_position
+			save_temporary_scope_as = hp_keeper_search_old
+		}
+		replace_court_position = {
+			recipient = $WHO$
+			holder = scope:hp_keeper_search_old
+			court_position = hp_harem_keeper_court_position
+		}
+	}
+	else = {
+		appoint_court_position = {
+			recipient = $WHO$
+			court_position = hp_harem_keeper_court_position
+		}
 	}
 }

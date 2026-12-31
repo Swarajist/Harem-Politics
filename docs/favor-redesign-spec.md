@@ -1487,7 +1487,14 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
     sibling as one a Brother- or Sister-in-law. A player's consorts' children by others are the player's Step Daughters and Step Sons.
   - The character window leaves a regent's title to the game and adds "and Ward" or "and Guardian".
   - Two players who propose to the same person keep a count each (`var:hp_courted_by`). A proposal to someone an AI answers for is counted for 15 days at most.
-  - The mourning checks on whoever is taken or offered are gone: only players are bound, and only by what they start.
+  - The mourning checks on whoever is taken or offered are gone: only players are bound, and only by what they start. Random harem events still wait while the ruler mourns.
+  - The copied vanilla events that marry a nomad's widow or offer a match (`mpo_nomad_events.1091`, `grand_ambitions.0170`) hold Muslims to four wives too.
+  - What Tolerated costs is looked at when a ruler's faith, rite or culture changes (`hp_tolerated_costs_conversion`), not only at the next pulse.
+  - The search replaces a Keeper appointed while its event was open. Its fit raises intrigue to its bound first, then stewardship, so the skills stay in their ranges.
+  - Step siblings are named on the day a player's parent marries or takes a concubine.
+  - Lustful and Cynical say which Affinity they ignore: lineal and vertical, never horizontal.
+  - Open: whether a task under way survives the hidden office being given anew (after a succession, once in older saves); +25% Splendor of the Tolerated doctrines where a
+    tradition waives their costs (the user's decision); 16 relation icons per portrait on screen next to vanilla's 10.
 
 ## 23. Implementation notes
 

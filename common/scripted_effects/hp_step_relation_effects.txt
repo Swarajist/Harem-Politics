@@ -361,6 +361,15 @@ hp_step_relations_new_partner_effect = {
 	}
 }
 
+# Scope: one of two who just became consorts. A player among their children has a step-parent (or a parent's concubine) and step-siblings now
+hp_step_relations_parent_partnered_effect = {
+	every_child = {
+		limit = { is_ai = no }
+		hp_step_relations_update_child_effect = yes
+		hp_step_relations_update_sides_effect = yes
+	}
+}
+
 # Scope: a newborn. Relates them to the other partners of each player parent.
 hp_step_relations_newborn_effect = {
 	save_temporary_scope_as = hp_sr_newborn

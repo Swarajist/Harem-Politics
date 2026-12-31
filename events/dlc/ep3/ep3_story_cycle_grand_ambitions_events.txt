@@ -2656,7 +2656,7 @@ grand_ambitions.0170 = {
 	option = { # Betrothal
 		name = grand_ambitions.0170.c
 		trigger = {
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			is_betrothed = no
 			exists = scope:marriage_proposal
 		}

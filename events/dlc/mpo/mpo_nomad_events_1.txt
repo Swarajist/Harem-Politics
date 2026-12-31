@@ -6736,7 +6736,7 @@ mpo_nomad_events.1091 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 				desc = mpo_nomad_events.1091.desc.marry
 			}
@@ -6797,7 +6797,7 @@ mpo_nomad_events.1091 = {
 		}
 		#Has a free slot for a wife or concubine
 		OR = {
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			allowed_more_concubines = yes
 		}
 		#Can marry the widow
@@ -6921,7 +6921,7 @@ mpo_nomad_events.1091 = {
 		}
 		if = {
 			limit = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 			marry = scope:widow
 			custom_tooltip = family_widow_cant_divorce_tt
@@ -7065,7 +7065,7 @@ mpo_nomad_events.1091 = {
 	option = {
 		trigger = {
 			exists = scope:widow_relative
-			allowed_more_spouses = yes
+			hp_allowed_more_spouses_trigger = yes
 			scope:widow_relative = {
 				is_vassal_of = root
 			}
@@ -7221,7 +7221,7 @@ mpo_nomad_events.1091 = {
 			}
 			modifier = {
 				add = 50
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 			modifier = {
 				factor = 0
@@ -7237,7 +7237,7 @@ mpo_nomad_events.1091 = {
 		name = mpo_nomad_events.1091.d
 		if = {
 			limit = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 			}
 			marry = scope:widow
 			custom_tooltip = family_widow_cant_divorce_tt
@@ -7291,7 +7291,7 @@ mpo_nomad_events.1091 = {
 					house ?= {
 						house_head = root
 					}
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 				dynasty = {
 					add_dynasty_prestige = minor_dynasty_prestige_gain
@@ -7308,7 +7308,7 @@ mpo_nomad_events.1091 = {
 					house ?= {
 						house_head = root
 					}
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 				dynasty = {
 					add_dynasty_prestige = minor_dynasty_prestige_gain
@@ -7322,7 +7322,7 @@ mpo_nomad_events.1091 = {
 					house ?= {
 						house_head = root
 					}
-					allowed_more_spouses = yes
+					hp_allowed_more_spouses_trigger = yes
 				}
 				dynasty = {
 					add_dynasty_prestige = miniscule_dynasty_prestige_gain
@@ -7382,7 +7382,7 @@ mpo_nomad_events.1091 = {
 	
 		if = {
 			limit = {
-				allowed_more_spouses = yes
+				hp_allowed_more_spouses_trigger = yes
 				exists = scope:widow_relative
 			}
 			reverse_add_opinion = {
