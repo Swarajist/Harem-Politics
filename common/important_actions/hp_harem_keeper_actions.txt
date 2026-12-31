@@ -6,7 +6,7 @@ action_hp_no_harem_keeper = {
 		if = {
 			limit = {
 				hp_harem_keeper_seat_trigger = yes
-				highest_held_title_tier >= tier_duchy
+				highest_held_title_tier >= tier_county
 				NOT = { employs_court_position = hp_harem_keeper_court_position }
 			}
 			try_create_important_action = {

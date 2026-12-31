@@ -873,6 +873,15 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   children under 16 go with them, the ruler's own siblings and children too.
 - Household tab: a third section, folded until opened (`hp_hh_open_old`).
 
+## 22q. Small fixes (2027-01-01, the user's)
+
+- **No numbers of consorts one may have:** the Harem window and the doctrines don't tell them, as no one is meant to notice there is a bound. Only a Muslim sees theirs, beside
+  the spouses (`hp_spouse_limit`), and in the Teachings of the Prophet.
+- **Doctrines:** every polygamy or concubinage but the forbidden kind ends with "Unlocks the Harem, if allowed by Gender Law". It is written in the game's own line for the number
+  (`doctrine_spouse_parameter_multiple_spouses`, `doctrine_parameter_number_of_consorts`), which always comes last and leaves an empty bullet if it is empty.
+- **Non-Marital Children:** all four doctrines are named after it in full (Favored or Equal Standing for, Legitimization or No Legitimization of).
+- **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
+
 ## 22e. The Head's seat changes hands; Household sections fold (2026-12-19)
 
 - **Custom, then contest:** custom still names the Head (the old hierarchy, now `hp_head_by_custom_trigger`). At each
@@ -1311,7 +1320,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
   | Tight Purse: the Keeper skims all of it, and makes a little gold of it; the ruler saves none | 0.25 a month | 0.5 a month |
   | Everyone in the harem, strongest supporters too, thinks less of the officer | 1 a month, to -20 | 2 a month, to -40 |
 
-  Short red marks on the bar show 75 and 90 on either side. The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
+  Short marks on the bar show 75 (white) and 90 (red) on either side; nothing marks its middle. The strongest supporters (`hp_auth_circle`) are a third of those who back them, 1 to 6. What the Head doesn't get is gone. Opinion comes back by 0.5 a month. Boost
   Favor and a favored mother's claim for her children are left alone.
 - **Attitude** between the two is not coming (the user, 2026-12-28): only how likely quarrels are goes by it, unseen. Corruption is still to come.
 - **Debug** (`hp_debug_authority_interaction`, on yourself): moves 10 or 30 between the two until reset (`hp_auth_debug`), or starts a quarrel, a complaint, Supper for Two or An Unlocked Door.

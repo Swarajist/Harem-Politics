@@ -80,7 +80,7 @@ hp_harem_head_duties_court_position = {
 hp_harem_keeper_duties_court_position = {
 	sort_order = -1000
 	max_available_positions = 1
-	minimum_rank = duchy
+	minimum_rank = county
 	skill = stewardship
 
 	court_position_asset = {
@@ -111,12 +111,12 @@ hp_harem_keeper_duties_court_position = {
 
 	is_shown = {
 		hp_harem_keeper_seat_trigger = yes
-		highest_held_title_tier >= tier_duchy
+		highest_held_title_tier >= tier_county
 	}
 
 	valid_position = {
 		hp_harem_keeper_seat_trigger = yes
-		highest_held_title_tier >= tier_duchy
+		highest_held_title_tier >= tier_county
 	}
 
 	is_shown_character = {
@@ -155,7 +155,7 @@ hp_harem_keeper_duties_court_position = {
 hp_harem_support_court_position = {
 	sort_order = -1000
 	max_available_positions = 1
-	minimum_rank = duchy
+	minimum_rank = county
 	skill = stewardship
 
 	court_position_asset = {
@@ -173,12 +173,12 @@ hp_harem_support_court_position = {
 
 	is_shown = {
 		hp_harem_keeper_seat_trigger = yes
-		highest_held_title_tier >= tier_duchy
+		highest_held_title_tier >= tier_county
 	}
 
 	valid_position = {
 		hp_harem_keeper_seat_trigger = yes
-		highest_held_title_tier >= tier_duchy
+		highest_held_title_tier >= tier_county
 	}
 
 	is_shown_character = {

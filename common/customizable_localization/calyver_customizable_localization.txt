@@ -2070,6 +2070,19 @@ hp_harem_spouses_heading = {
 		localization_key = HP_HAREM_SPOUSES_PLAIN
 	}
 }
+# How many spouses one may have, beside how many one has. Only Muslims are told: everyone else's number is a bound no one is meant to notice
+hp_spouse_limit = {
+	type = character
+
+	text = {
+		trigger = { religion = religion:islam_religion }
+		localization_key = HP_HAREM_SPOUSE_LIMIT
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_HAREM_SPOUSE_NO_LIMIT
+	}
+}
 hp_harem_concubines_heading = {
 	type = character
 

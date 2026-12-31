@@ -14,7 +14,7 @@ hp_search_harem_keeper_decision = {
 
 	is_shown = {
 		hp_harem_keeper_seat_trigger = yes
-		highest_held_title_tier >= tier_duchy
+		highest_held_title_tier >= tier_county
 	}
 
 	is_valid = {

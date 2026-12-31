@@ -3,3 +3,5 @@
  doctrine_bastardry_name: "Non-Marital Children"
  doctrine_bastardry_none_name: "Equal Standing"
  doctrine_bastardry_none_descriptive_name: "Equal Standing for Non-Marital Children"
+ doctrine_bastardry_legitimization_descriptive_name: "Legitimization of Non-Marital Children"
+ doctrine_bastardry_all_descriptive_name: "No Legitimization of Non-Marital Children"

@@ -33,7 +33,7 @@ hp_keeper_search.0001 = {
 
 	trigger = {
 		hp_harem_keeper_seat_trigger = yes
-		highest_held_title_tier >= tier_duchy
+		highest_held_title_tier >= tier_county
 		exists = capital_province
 		NOT = { employs_court_position = hp_harem_keeper_court_position }
 	}
