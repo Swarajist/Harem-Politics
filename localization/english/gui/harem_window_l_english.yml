@@ -157,7 +157,7 @@
  HP_HAREM_HIERARCHY_UNDERAGE_TT: "There is no hierarchy to keep while you are a child."
  HP_HAREM_YOU: "You"
  HP_HAREM_SOLE_CONSORT: "No one competes for your [consort_favor|E]"
- HP_HAREM_SOLE_CONSORT_TT: "Favor only begins to matter once you have a second grown consort."
+ HP_HAREM_SOLE_CONSORT_TT: "Favor only begins to matter once you have a second consort."
  HP_HAREM_TOO_FEW_SPOUSES_TT: "#X Too Few Spouses#!\nYour [faith|E] expects a ruler of your rank to have #V [GetPlayer.MakeScope.ScriptValue( 'hp_harem_expected_spouses' )|0]#! [spouses|E]. You have #V [GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' )|0]#!, and lose [piety|E] until you marry again."
  HP_HAREM_BUTTON_WARNING_TT: "$HP_HAREM_BUTTON_TT$\n\n@warning_icon! #N You have [GetPlayer.MakeScope.ScriptValue( 'hp_harem_live_spouses' )|0]#! of the #V [GetPlayer.MakeScope.ScriptValue( 'hp_harem_expected_spouses' )|0]#! [spouses|E] your [faith|E] expects of your rank, and lose [piety|E] until you marry again."
  HP_HAREM_PROMOTE_TT: "#T Promote to Spouse#!\nMarry [Character.GetFirstNameNoTooltip] yourself.\n\n[Character.GetPlayerInteractionTooltip( 'arrange_marriage_interaction' )]"
