@@ -141,8 +141,10 @@ hp_warden_court_position = {
 		hp_favor_full_system_trigger = yes
 	}
 
+	# Not a consort: they look after their own children, and the Warden is there for all of them
 	is_shown_character = {
 		scope:employee = {
+			NOT = { is_consort_of = scope:liege }
 			court_position_employee_shown_trigger = yes
 		}
 	}
@@ -150,6 +152,10 @@ hp_warden_court_position = {
 	valid_character = {
 		scope:employee = {
 			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			custom_tooltip = {
+				text = hp_warden_not_a_consort_tt
+				NOT = { is_consort_of = scope:liege }
+			}
 			custom_tooltip = {
 				text = none_does_not_have_a_full_time_job
 				trigger_if = {

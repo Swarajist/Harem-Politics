@@ -335,7 +335,7 @@ Doubles add up instead of multiplying: a suitable post +1, Order the Chambers or
 | Art | Court positions | Open to wives? |
 |---|---|---|
 | Music | Court Musician | Yes, for players (see below) |
-| Storytelling | Court Chronicler (Legends of the Dead), Warden (ours) | Yes |
+| Storytelling | Court Chronicler (Legends of the Dead); the Warden no more, who can't be a consort since 2027-01-01 | Yes |
 | Martial Pursuits | Riding: Master of Horse. Archery: Master of Hunt, or Master of Entertainments where women don't hunt. Swordplay: Personal Champion, Bodyguard | Yes, but not the Bodyguard. Swordplay's only where women may fight |
 | Board Games | Court Tutor | Concubines only |
 | Needlework | Antiquarian | Concubines only |
