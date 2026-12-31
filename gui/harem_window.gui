@@ -2047,10 +2047,10 @@ types harem_types {
 								position_x = 34
 							}
 
-							# Giants stand taller than the frame allows: their figure sits lower, so the head stays in view
+							# Giants stand taller than the frame allows, and those bent over a stick are shorter than the rest: their figure sits lower
 							margin_widget = {
 								size = { 100% 100% }
-								margin_top = "[Select_int32( GetScriptedGui('hp_harem_is_giant').IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), '(int32)46', '(int32)0' )]"
+								margin_top = "[Select_int32( GetScriptedGui('hp_harem_figure_sits_low').IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), '(int32)46', '(int32)0' )]"
 
 								hp_harem_sprite = {
 									# The body camera leaves about a fifth of the frame above the head: that part is lifted
@@ -2060,7 +2060,7 @@ types harem_types {
 									blockoverride "sprite_size" { size = { 262 360 } }
 									blockoverride "sprite_texture"
 									{
-										portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_right', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+										portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_right', Select_CString( GetScriptedGui( 'hp_harem_is_stooped' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), 'holding_crutch', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)1' ), 'personality_honorable', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)2' ), 'personality_rational', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)3' ), 'personality_content', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)4' ), 'deliberation', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)5' ), 'personality_bold', Select_CString( EqualTo_CFixedPoint( Character.MakeScope.Var('hp_harem_head_pose').GetValue, '(CFixedPoint)6' ), 'thinking', 'idle' ) ) ) ) ) ) ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
 									}
 								}
 							}
@@ -2409,10 +2409,10 @@ types harem_types {
 							visible = "[Character.IsValid]"
 							size = { 100% 100% }
 
-							# Giants stand taller than the frame allows: their figure sits lower, so the head stays in view
+							# Giants stand taller than the frame allows, and those bent over a stick are shorter than the rest: their figure sits lower
 							margin_widget = {
 								size = { 100% 100% }
-								margin_top = "[Select_int32( GetScriptedGui('hp_harem_is_giant').IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), '(int32)46', '(int32)0' )]"
+								margin_top = "[Select_int32( GetScriptedGui('hp_harem_figure_sits_low').IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), '(int32)46', '(int32)0' )]"
 
 								hp_harem_sprite = {
 									parentanchor = top|left
@@ -2420,7 +2420,7 @@ types harem_types {
 									blockoverride "sprite_size" { size = { 264 362 } }
 									blockoverride "sprite_texture"
 									{
-										portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_left', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+										portrait_texture = "[Character.GetAnimatedPortrait( 'environment_body', 'hp_camera_body_face_left', Select_CString( GetScriptedGui( 'hp_harem_is_stooped' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End ), 'holding_crutch', 'idle' ), PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
 									}
 								}
 							}
@@ -4661,7 +4661,7 @@ types harem_types {
 					}
 					text_single = {
 						visible = "[And( Not( Character.MakeScope.Var('hp_kept').IsSet ), And( Not( Character.IsAdult ), Or( Character.MakeScope.Var('hp_care_bar').IsSet, Character.MakeScope.Var('hp_care_level').IsSet ) ) )]"
-						text = "HP_CARE_LEVEL_LABEL"
+						text = "HP_CARE_LEVEL_LINK"
 						tooltip = "HP_CARE_TT"
 					}
 					# How the household keeps the rest: a grown member's standing (she claims like a consort), or an
@@ -4678,7 +4678,7 @@ types harem_types {
 					}
 					text_single = {
 						visible = "[Character.MakeScope.Var('hp_kept').IsSet]"
-						text = "HP_KEPT_LEVEL_LABEL"
+						text = "HP_KEPT_LEVEL_LINK"
 						tooltipwidget = {
 							hp_harem_kept_tooltip = {}
 						}

@@ -41,6 +41,7 @@ types hp_favor_tooltip_types
 					using = tooltip_below
 
 					icon = {
+						parentanchor = vcenter
 						size = { 20 20 }
 						texture = "gfx/interface/icons/hp_care_levels.dds"
 						framesize = { 64 64 }
@@ -48,9 +49,10 @@ types hp_favor_tooltip_types
 					}
 					textbox = {
 						using = DefaultTooltipText
+						parentanchor = vcenter
 						multiline = no
 						fonttintcolor = "[TooltipInfo.GetTintColor]"
-						text = "HP_CARE_LEVEL_LABEL"
+						text = "HP_CARE_LEVEL_LINK"
 					}
 				}
 			}

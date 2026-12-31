@@ -19,6 +19,7 @@ polygamy = {
 }
 
 consort_favor = {
+	parent = harem
 	texture = "gfx/interface/icons/favor_levels/hp_favor_favorite_icon.dds"
 }
 

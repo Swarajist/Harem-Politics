@@ -11,22 +11,8 @@ calyver_harem_window.0001 = {
 		NOT = { has_variable = favor }
 		is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege }
 		scope:harem_liege = {
-			NOT = { has_game_rule = consort_favor_off }
-			hp_accepts_harems = yes
-			is_landed_or_landless_administrative = yes
 			highest_held_title_tier >= tier_county
-			OR = {
-				is_ai = no
-				highest_held_title_tier >= tier_kingdom
-				any_consort = {
-					is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege }
-					count >= 7
-				}
-			}
-			any_consort = {
-				is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:harem_liege }
-				count >= 4
-			}
+			calyver_has_favor_harem_trigger = yes
 		}
 	}
 
@@ -44,7 +30,7 @@ calyver_harem_window.0001 = {
 			}
 			hp_favor_welcome_effect = yes
 		}
-		# The harem may only now run on favor (a fourth consort): the others are valued too
+		# The harem may only now run on favor (a second consort, or an AI ruler's fourth): the others are valued too
 		scope:harem_liege = {
 			every_consort = {
 				limit = {

@@ -1838,3 +1838,18 @@ recipient_has_actor_relative_consort_trigger = {
 	}
 }
 
+# Root = a character. Bent over a walking stick by age or illness: the game's own condition for that idle pose (infirm_elder in
+# gfx/portraits/portrait_animations/animations.txt)
+hp_harem_stooped_trigger = {
+	OR = {
+		has_trait = infirm
+		has_trait_xp = {
+			trait = fragile_bones
+			value >= 25
+		}
+		has_trait_xp = {
+			trait = faltering_heart
+			value >= 25
+		}
+	}
+}

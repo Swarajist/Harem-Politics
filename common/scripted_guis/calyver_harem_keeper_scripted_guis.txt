@@ -29,10 +29,22 @@ hp_harem_spending_is_lavish = {
 	is_shown = { calyver_harem_spending_level >= 4 }
 }
 
-# A giant: the banner lowers their figure so their head stays in view
-hp_harem_is_giant = {
+# The banner lowers their figure: a giant's, so the head stays in view, and that of someone bent over a stick, who would seem to float at
+# the height of the others (the camera follows the torso)
+hp_harem_figure_sits_low = {
 	scope = character
-	is_shown = { has_trait = giant }
+	is_shown = {
+		OR = {
+			has_trait = giant
+			hp_harem_stooped_trigger = yes
+		}
+	}
+}
+
+# Bent over a stick: the banner shows them so whatever their pose would be
+hp_harem_is_stooped = {
+	scope = character
+	is_shown = { hp_harem_stooped_trigger = yes }
 }
 
 # The harem has authority to fight over: the bar in the Harem window

@@ -806,6 +806,10 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 
 - **Newcomers** (2026-12-31): valued the moment they join, by the last update's pot (`hp_favor_welcome_effect`), so that the tooltip has what they can expect, the
   reasons and "New to the harem" at once. Whoever joins, by any way, counts as new for a year; a concubine raised to a spouse does not.
+  An heir's consorts are valued when the player takes over, if there are two or more. The tooltip's "Harem Head" follows the seat at once, though its points come with the
+  next update.
+- **The banner's stooped figures** (2026-12-31): whoever the game itself would show leaning on a crutch (Infirm, or Fragile Bones or Faltering Heart from 25) is always shown
+  so, and sits as low as a giant (`hp_harem_stooped_trigger`).
 - **The favor tooltip** (2026-12-31, user's design; `gui/shared/00_hp_favor_tooltips.gui`): on every favor icon and bar in the Harem window and on
   portraits. Current level, expected level (`hp_expected_favor`: the target with art and perfume, without the buckets, which fade), Main Reasons,
   Temporary Reasons, Children. No numbers but in debug mode and for time left, and never "claim" or "pot" in the player's texts. The words in blue

@@ -2353,6 +2353,12 @@ hp_favor_player_change_effect = {
 		}
 		hp_favor_remove_buckets_effect = yes
 	}
+	# Those without favor yet are valued now, if the harem runs on favor in a player's hands
+	save_scope_as = harem_liege
+	every_consort = {
+		limit = { NOT = { has_variable = favor } }
+		trigger_event = calyver_harem_window.0001
+	}
 }
 
 ### Interactions and leaving the harem ###

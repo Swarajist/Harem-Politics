@@ -43,3 +43,35 @@ hp_why_away_trigger = {
 		}
 	}
 }
+
+# Root = a consort or grown kin. They head their ruler's harem, as the Harem window has it (as last counted, if it was never opened)
+hp_why_head_trigger = {
+	OR = {
+		hp_why_head_of_trigger = {
+			LIEGE = hp_fav_liege
+			POINTS = hp_fav_pts_head
+		}
+		hp_why_head_of_trigger = {
+			LIEGE = hp_kin_liege
+			POINTS = hp_kin_pts_head
+		}
+	}
+}
+hp_why_head_of_trigger = {
+	save_temporary_scope_as = hp_why_member
+	var:$LIEGE$ ?= {
+		trigger_if = {
+			limit = { has_variable_list = harem_head_list }
+			is_target_in_variable_list = {
+				name = harem_head_list
+				target = scope:hp_why_member
+			}
+		}
+		trigger_else = {
+			scope:hp_why_member = {
+				has_variable = $POINTS$
+				var:$POINTS$ > 0
+			}
+		}
+	}
+}

@@ -11,15 +11,12 @@ hp_why_rank_only = {
 		add = var:hp_fav_pts_rank
 	}
 }
+# Whoever holds the seat now: it changes hands at the end of an update, and their points only at the next
 hp_why_head = {
 	value = 0
 	if = {
-		limit = { has_variable = hp_fav_pts_head }
-		add = var:hp_fav_pts_head
-	}
-	if = {
-		limit = { has_variable = hp_kin_pts_head }
-		add = var:hp_kin_pts_head
+		limit = { hp_why_head_trigger = yes }
+		value = 3
 	}
 }
 hp_why_age = {
