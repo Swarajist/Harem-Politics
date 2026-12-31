@@ -40,7 +40,7 @@
  lingrong_ointment_modifier_desc: "This "special" ointment make this consort stand out"
 
  favor_boost_modifier: "Boosted Favor"
- favor_boost_modifier_desc: "This consort is actively favored by their liege, much to the annoyance of others"
+ favor_boost_modifier_desc: "#low This consort is actively favored by their liege, much to the annoyance of others.#!\n\nFaces next to no competition for [consort_favor|E]"
 
  poor_tutelage_modifier: "Poor Tutelage"
  poor_tutelage_modifier_desc: "Flawed teachings has hindered this consort's learning"

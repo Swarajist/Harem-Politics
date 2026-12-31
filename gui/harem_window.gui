@@ -1557,7 +1557,6 @@ window = {
 								visible = "[GetPlayer.MakeScope.Var('hp_boosted_consort').IsSet]"
 								datacontext = "[GetPlayer.MakeScope.Var('hp_boosted_consort').GetCharacter]"
 								spacing = 4
-								tooltip = "HP_BOOST_NOW_TT"
 
 								icon = {
 									size = { 24 24 }
@@ -1574,13 +1573,6 @@ window = {
 									enabled = "[Character.IsPlayerInteractionValid( 'stop_favor_boost_consort_interaction' )]"
 									tooltip = "[Character.GetPlayerInteractionTooltip( 'stop_favor_boost_consort_interaction' )]"
 								}
-							}
-							text_single = {
-								visible = "[And( GetPlayer.MakeScope.Var('hp_boost_open').IsSet, Not( GetPlayer.MakeScope.Var('hp_boosted_consort').IsSet ) )]"
-								text = "HP_BOOST_NONE"
-								default_format = "#low"
-								align = nobaseline
-								tooltip = "HP_BOOST_NONE_TT"
 							}
 							button_expand = {
 								frame = "[BoolTo1And2( Not( GetVariableSystem.Exists( 'hp_hh_fold_consorts' ) ) )]"

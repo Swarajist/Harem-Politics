@@ -33,7 +33,7 @@
 
  # Boost favor interactions
  boost_favor_consort_interaction: "Boost Favor"
- boost_favor_consort_interaction_desc: "For three years, [recipient.GetShortUINameNoTooltip] wins far more of the harem's [consort_favor|E], and most of it before anyone else gets theirs. Only one [consort|E] at a time can have this[AddLocalizationIf( GetPlayer.MakeScope.Var('hp_boosted_consort').IsSet, 'HP_BOOST_PASSES' )]"
+ boost_favor_consort_interaction_desc: "Put [recipient.GetShortUINameNoTooltip] before the rest of the harem for three years. Only one [consort|E] at a time can have this[AddLocalizationIf( GetPlayer.MakeScope.Var('hp_boosted_consort').IsSet, 'HP_BOOST_PASSES' )]"
  HP_BOOST_PASSES: "\n\n@warning_icon!#X [GetPlayer.MakeScope.Var('hp_boosted_consort').GetCharacter.GetFirstNameNoTooltip] has it now, and will lose it#!"
  jealous_consorts_tooltip: "@warning_icon!#X Some of [actor.Custom('your_consorts_localization')] might resent [recipient.GetShortUINameNoTooltip]#!"
 

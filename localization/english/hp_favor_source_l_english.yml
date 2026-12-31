@@ -1,7 +1,7 @@
 ﻿l_english:
  ### The favor sources ###
  hp_favor_intimacy_tt: "Favor from your nights together (counts once a month)"
- hp_favor_boost_claim_tt: "This consort wins far more of the harem's favor, and most of it before anyone else gets theirs"
+ hp_favor_boost_claim_tt: "This consort faces next to no competition for [consort_favor|E] while boosted"
 
  ### Neglect ###
  hp_neglect_threadbare_modifier: "Threadbare"

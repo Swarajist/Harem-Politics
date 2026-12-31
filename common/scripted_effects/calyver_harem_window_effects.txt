@@ -210,17 +210,13 @@ calyver_harem_pick_head_effect = {
 	}
 }
 
-# Root or this = scope:harem_liege. Whose favor is boosted (var:hp_boosted_consort), and whether anyone's can be (var:hp_boost_open, as Boost Favor asks),
+# Root or this = scope:harem_liege. Whose favor is boosted (var:hp_boosted_consort),
 # for the heading of the Consorts in the Harem window. Boosting and stopping keep the first up to date themselves; this is for those who died or left
 hp_harem_note_boosted_effect = {
 	scope:harem_liege = {
 		if = {
 			limit = { has_variable = hp_boosted_consort }
 			remove_variable = hp_boosted_consort
-		}
-		if = {
-			limit = { has_variable = hp_boost_open }
-			remove_variable = hp_boost_open
 		}
 		random_consort = {
 			limit = { has_character_modifier = favor_boost_modifier }
@@ -233,16 +229,6 @@ hp_harem_note_boosted_effect = {
 				value = scope:hp_boosted_now
 			}
 			clear_saved_scope = hp_boosted_now
-		}
-		if = {
-			limit = {
-				any_consort = {
-					is_active_harem_member_trigger = { LIEGE = scope:harem_liege }
-					has_variable = favor
-					count >= 4
-				}
-			}
-			set_variable = hp_boost_open
 		}
 	}
 }

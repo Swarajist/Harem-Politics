@@ -898,6 +898,7 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Affinity concepts:** kin by one naming, step- and -in-law, without brackets; the less plain ones are concepts of their own (`hp_step_aunts` etc.), not in the encyclopedia.
   Whoever has a concubine is a "ruler" in these texts, as "keeper" is the Harem Keeper.
 - **Authority bar:** the 75 marks are the grey of weak text, the undecided's plum lighter.
+- **Boosted Favor** reads "faces next to no competition" everywhere, also on the modifier. The Consorts heading names who has it, without a tooltip, and nothing when no one does.
 
 ## 22e. The Head's seat changes hands; Household sections fold (2026-12-19)
 
