@@ -660,7 +660,7 @@ calyver_harem_authority_circle_fill_effect = {
 # Scope: a ruler, scope:harem_liege, in the favor update, once var:hp_fav_got_reg of every claimant is set. While the Head or the Keeper has too much
 # authority (hp_auth_abuse), everyone but their strongest supporters gets less of it (hp_auth_abuse_part). A Head gets more of it for that
 # (hp_auth_abuse_gain); what a Keeper skims is gone, and so is what the Head doesn't get (var:hp_fav_trimmed). The Keeper makes a little gold of it by the month (hp_auth_skim_gold), and the ruler saves none. What
-# each lost or gained is kept for the tooltips (var:hp_fav_swayed). Boost Favor and a favored mother's claim for her children are paid before, and left alone
+# each lost or gained is kept for the tooltips (var:hp_fav_swayed). What Boost Favor and a favored mother's claim for her children are paid first is left alone
 calyver_harem_authority_abuse_favor_effect = {
 	save_temporary_scope_as = hp_abuse_liege
 	set_variable = {

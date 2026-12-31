@@ -13,7 +13,7 @@ Numbers marked *(tune)* are starting values to check in simulation and play.
 3. **Competition comes from sharing.** Consorts claim shares of the same pot, so a rival's gain is automatically
    everyone else's loss. The old crowding, pregnant-rival and newcomer penalties are deleted.
 4. **Small harems stay level, big harems polarise.** A base split mostly evenly keeps 2–3 consorts out of Forgotten;
-   in big harems the base is spread thin and claims sharpen.
+   in big harems the base is spread thin and the claims decide.
 5. **The harem raises its children.** Mothers educate their own children; their standing, money and skills shape
    them until 16.
 6. **AI harems are abstract.** Only the visible result (tier modifiers and looks) is simulated, but everything works
@@ -266,16 +266,6 @@ or keep; the points are what being their mother is worth to the ruler.
 
 - Capped at +12 in total.
 - Nothing if the child is dead or disinherited, or grown and imprisoned or hostile to her.
-- Idea: a child raised Pampered backs her more, and one raised Harsh by a Self-serving mother backs her less.
-
----|---|
-| Son who can inherit | +2 |
-| Landed son | +3 (count) / +5 (duke and above) |
-| Heir | +6 |
-| Daughter married to a ruler | +2 |
-
-- Capped at +8 in total.
-- Nothing if the child is dead, disinherited, imprisoned or hostile to her.
 - Idea: a child raised Pampered backs her more, and one raised Harsh by a Self-serving mother backs her less.
 
 ---
@@ -698,14 +688,15 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   subtractions, about 4,600 lines) is deleted; the old starting valuation `initial_favor_valuation` is kept for the
   events that still use it, and new consorts entering through the engine start from `hp_fav_initial_value`.
 - **Shares in a short pot** use a linear sharpening, weight = demand × max(0.2, 1 + k × (demand ÷ average − 1)), since
-  CK3 script has no power function.
+  CK3 script has no power function. For a Chaste ruler (k below 0) it is demand + |k| × (average − demand), so that a greater claim always
+  gets more.
 - **The yearly "Increasing a consort's favor" event** (consort_favor_valuation.0006, a favor bump from nothing) is removed.
 - **Neglect conditions** added by the harem (var `hp_neglect_by_harem`) clear at Neutral; timed ones added by plots
   run out on their own.
 - **Debug decisions:** `common/decisions/hp_test_decisions.txt`.
 
 - **Review-fix round** (GPT-6.2 Sol and Claude Opus 5.5 reviews):
-  - The pot pays **Boost Favor first, then the children's part of Favored/Beloved mothers**, then the rest; in a short pot,
+  - The pot pays **three quarters of a boosted claim first, then the children's part of Favored/Beloved mothers**, then the rest; in a short pot,
     what capped claims leave over is shared once more among those still short (exact in one round), so nothing goes to
     splendor while a claim is unmet. At None spending the children's stakes come out of the base; above None, stakes of
     children no harem mother claims for join the pot unclaimed (and so splendor).

@@ -419,11 +419,15 @@ hp_child_cond_trim_effect = {
 	}
 }
 
-# Root = a child. For plots: the condition comes even if they hold all they can, in place of another
+# Root = a child. For plots: the condition comes even if they hold all they can, in place of another, unless they can't have it
+# (hp_child_cond_X_possible_trigger, for each CONDITION a plot brings)
 # hp_child_condition_plot_effect = { CONDITION = underfed }
 hp_child_condition_plot_effect = {
 	if = {
-		limit = { hp_child_condition_count_value >= hp_child_condition_cap }
+		limit = {
+			hp_child_condition_count_value >= hp_child_condition_cap
+			hp_child_cond_$CONDITION$_possible_trigger = yes
+		}
 		hp_child_cond_drop_random_effect = yes
 	}
 	hp_child_condition_add_effect = { CONDITION = $CONDITION$ }

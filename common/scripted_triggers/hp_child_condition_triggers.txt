@@ -60,3 +60,28 @@ hp_care_kept_child_trigger = {
 	is_courtier_of = scope:hp_care_liege
 	hp_household_member_trigger = { LIEGE = scope:hp_care_liege }
 }
+
+# Root = a child. A condition a plot brings can be added: they hold neither it nor what stands in its way (hp_child_cond_add_chosen_effect)
+hp_child_cond_underfed_possible_trigger = {
+	NOR = {
+		has_character_modifier = hp_child_cond_underfed_modifier
+		has_character_modifier = hp_child_cond_malnourished_modifier
+	}
+}
+hp_child_cond_teased_possible_trigger = {
+	NOR = {
+		has_character_modifier = hp_child_cond_teased_modifier
+		has_character_modifier = hp_child_cond_bullied_modifier
+	}
+}
+hp_child_cond_fevers_possible_trigger = {
+	NOR = {
+		has_character_modifier = hp_child_cond_chills_modifier
+		has_character_modifier = hp_child_cond_fevers_modifier
+		has_variable = hp_cond_sickly
+		AND = {
+			age < 6
+			has_trait = sickly
+		}
+	}
+}

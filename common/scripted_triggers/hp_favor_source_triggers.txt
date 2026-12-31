@@ -56,7 +56,7 @@ hp_mother_is_nurturing_trigger = {
 	}
 }
 
-# Root = a consort of scope:harem_liege. Her claim is paid first when the pot runs short: Boost Favor
+# Root = a consort of scope:harem_liege. Boost Favor: her claim is greater, and most of it (hp_fav_boost_first) is paid first when the pot runs short
 hp_favor_boosted_trigger = {
 	has_character_modifier = favor_boost_modifier
 }
