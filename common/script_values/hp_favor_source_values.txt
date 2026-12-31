@@ -1527,8 +1527,8 @@ hp_tolerated_concubines_tier_value = {
 }
 # Root = a ruler. How many concubines they want (the AI's measure), by rank (hp_ai_concubines_*_table): the Unrestricted
 # number where the faith allows them freely, or where it only tolerates them and they are Lustful; the Tolerated number
-# where it tolerates them; vanilla's desire (DESIRED_CONCUBINES_PER_TIER) where only their culture allows them. Scaled by
-# the AI Concubines game rule.
+# where it tolerates them, or where only their culture allows them, but then no more than vanilla lets them have (3, or 5 in a hegemony) whatever the
+# AI Concubines game rule says, which scales it.
 hp_desired_concubines_value = {
 	value = number_of_desired_concubines
 	if = {
@@ -1553,22 +1553,40 @@ hp_desired_concubines_value = {
 			value = hp_ai_concubines_tolerated_table
 		}
 	}
-	# Only their tradition gives them any: no more than vanilla lets them have, so that the AI's courts don't fill up
+	# Only their tradition gives them any
 	else_if = {
 		limit = {
 			culture ?= { hp_culture_gives_concubinage_trigger = yes }
 		}
-		if = {
-			limit = { highest_held_title_tier >= tier_hegemony }
-			max = 5
-		}
-		else = {
-			max = 3
-		}
+		value = hp_ai_concubines_tolerated_table
 	}
 	multiply = hp_ai_concubines_rule_factor
 	round = yes
 	min = 0
+	max = hp_ai_concubines_by_culture_most
+}
+# Root = a ruler. The most concubines the AI wants where only their culture allows them, as many as vanilla's traditions give, so that its courts don't
+# fill up; no bound where the faith allows or tolerates them
+hp_ai_concubines_by_culture_most = {
+	value = 999
+	if = {
+		limit = {
+			culture ?= { hp_culture_gives_concubinage_trigger = yes }
+			NOT = {
+				rite ?= {
+					OR = {
+						rite_has_parameter = doctrine_concubines_unrestricted
+						rite_has_parameter = hp_concubines_tolerated
+					}
+				}
+			}
+		}
+		value = 3
+		if = {
+			limit = { highest_held_title_tier >= tier_hegemony }
+			value = 5
+		}
+	}
 }
 ### Tolerated Polygamy (hp_tolerated_spouses_refresh_effect) ###
 # Root = a character. A ruler's number of spouses less one, at most 99, where polygamy costs them (hp_polygamy_costs_trigger); else 0
@@ -1827,6 +1845,7 @@ hp_courting_accept_value = {
 }
 hp_courting_count = {
 	value = 0
+	# As it was when they asked. If someone else has asked the same person since, by the list as it is now, but for that person
 	if = {
 		limit = { hp_courting_recipient_trigger = yes }
 		value = scope:secondary_recipient.var:hp_courted_after
@@ -1840,6 +1859,7 @@ hp_courting_count = {
 			limit = {
 				is_alive = yes
 				NOT = { is_spouse_of = prev }
+				NOT = { scope:secondary_recipient ?= this }
 			}
 			add = 1
 		}

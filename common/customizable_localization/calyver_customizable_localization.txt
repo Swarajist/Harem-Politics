@@ -2468,6 +2468,14 @@ hp_and_relation_to_me = {
 	type = character
 
 	text = {
+		trigger = { has_relation_guardian = scope:second }
+		localization_key = HP_AND_GUARDIAN
+	}
+	text = {
+		trigger = { has_relation_ward = scope:second }
+		localization_key = HP_AND_WARD
+	}
+	text = {
 		trigger = { has_relation_best_friend = scope:second }
 		localization_key = HP_AND_BEST_FRIEND
 	}

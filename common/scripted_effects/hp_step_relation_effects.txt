@@ -1,5 +1,5 @@
 ﻿## Harem Politics: step-family scripted relations (hp_step_relations.txt) ##
-# hp_step_mother/_father, and hp_step_daughter/_son back:	the target is or was married to the owner's parent
+# hp_step_mother/_father, and hp_step_daughter/_son back:	the target is or was married to the owner's parent, or kept them as a concubine
 # hp_father_concubine/hp_mother_concubine, and hp_keeper_child back:	the target is or was a concubine of the owner's parent
 # hp_son_concubine/hp_daughter_concubine, and hp_keeper_parent back:	the target is or was a concubine of the owner's child
 # hp_step_sister/_brother, hp_sister_in_law/_brother_in_law, hp_brother_concubine/hp_sister_concubine:	horizontal affinity, for the player only
@@ -8,8 +8,8 @@
 # Parameters are always saved scopes (never this/prev), since they get passed into other scopes.
 
 # Scope: a child. Relates them to one partner of one of their parents.
-# PARENT = the parent (may be dead), PARTNER = a current or former spouse or concubine of that parent.
-# A spouse becomes a step-parent; a concubine becomes a parent's concubine unless also a spouse at some point.
+# PARENT = the parent (may be dead), PARTNER = a current or former spouse or concubine of that parent, or who keeps or kept the parent as one.
+# A spouse becomes a step-parent, and so does whoever has the parent as a concubine; a concubine becomes a parent's concubine unless also a spouse at some point.
 hp_step_relations_link_parent_partner_effect = {
 	save_temporary_scope_as = hp_sr_owner
 	if = {
@@ -42,7 +42,17 @@ hp_step_relations_link_parent_partner_effect = {
 				}
 			}
 			# Step-parent wins over parent's concubine (opposites)
-			hp_step_relations_set_step_effect = { PARENT = $PARENT$ PARTNER = $PARTNER$ }
+			hp_step_relations_set_step_effect = { PARENT = $PARENT$ PARTNER = $PARTNER$ REASON = hp_step_parent_reason BACK = hp_step_child_reason }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					$PARTNER$ = { any_concubine = { this = $PARENT$ } }
+					$PARTNER$ = { any_former_concubine = { even_if_dead = yes this = $PARENT$ } }
+					$PARENT$ = { any_former_concubinist = { this = $PARTNER$ } }
+				}
+			}
+			hp_step_relations_set_step_effect = { PARENT = $PARENT$ PARTNER = $PARTNER$ REASON = hp_step_parent_keeper_reason BACK = hp_step_child_keeper_reason }
 		}
 		else_if = {
 			limit = {
@@ -89,8 +99,8 @@ hp_step_relations_link_parent_partner_effect = {
 	}
 }
 
-# Scope: a child, saved as scope:hp_sr_owner. PARENT = their parent, PARTNER = a current or former spouse of that parent.
-# Both sides, each by the sex of the one it names. An older save's hp_step_parent and hp_step_child go with it (opposites).
+# Scope: a child, saved as scope:hp_sr_owner. PARENT = their parent, PARTNER = a current or former spouse of that parent, or who had them as a concubine.
+# Both sides, each by the sex of the one it names, with REASON and BACK. An older save's hp_step_parent and hp_step_child go with it (opposites).
 hp_step_relations_set_step_effect = {
 	if = {
 		limit = {
@@ -99,7 +109,7 @@ hp_step_relations_set_step_effect = {
 		}
 		set_relation_hp_step_mother = {
 			target = $PARTNER$
-			reason = hp_step_parent_reason
+			reason = $REASON$
 			involved_character = $PARENT$
 		}
 	}
@@ -110,7 +120,7 @@ hp_step_relations_set_step_effect = {
 		}
 		set_relation_hp_step_father = {
 			target = $PARTNER$
-			reason = hp_step_parent_reason
+			reason = $REASON$
 			involved_character = $PARENT$
 		}
 	}
@@ -122,7 +132,7 @@ hp_step_relations_set_step_effect = {
 			}
 			set_relation_hp_step_daughter = {
 				target = scope:hp_sr_owner
-				reason = hp_step_child_reason
+				reason = $BACK$
 				involved_character = $PARENT$
 			}
 		}
@@ -133,7 +143,7 @@ hp_step_relations_set_step_effect = {
 			}
 			set_relation_hp_step_son = {
 				target = scope:hp_sr_owner
-				reason = hp_step_child_reason
+				reason = $BACK$
 				involved_character = $PARENT$
 			}
 		}
@@ -141,7 +151,7 @@ hp_step_relations_set_step_effect = {
 }
 
 # Scope: a child. PARENT = one of their parents (may be dead).
-# Relates the child to every living current or former spouse and concubine of that parent.
+# Relates the child to every living current or former spouse and concubine of that parent, and to whoever has or had the parent as a concubine.
 hp_step_relations_link_parent_partners_effect = {
 	save_temporary_scope_as = hp_sr_child
 	$PARENT$ = {
@@ -169,6 +179,28 @@ hp_step_relations_link_parent_partners_effect = {
 				hp_step_relations_link_parent_partner_effect = { PARENT = $PARENT$ PARTNER = scope:hp_sr_partner }
 			}
 		}
+		concubinist ?= {
+			save_temporary_scope_as = hp_sr_partner
+			scope:hp_sr_child = {
+				hp_step_relations_link_parent_partner_effect = { PARENT = $PARENT$ PARTNER = scope:hp_sr_partner }
+			}
+		}
+		every_former_concubinist = {
+			save_temporary_scope_as = hp_sr_partner
+			scope:hp_sr_child = {
+				hp_step_relations_link_parent_partner_effect = { PARENT = $PARENT$ PARTNER = scope:hp_sr_partner }
+			}
+		}
+	}
+}
+
+# Scope: a consort, now or before, of a player (PLAYER, a saved scope). Their children by someone else are the player's step-children, or for a player who is or was
+# their concubine, the ruler's children
+hp_step_relations_link_consort_children_effect = {
+	save_temporary_scope_as = hp_sr_consort
+	every_child = {
+		limit = { NOT = { is_child_of = $PLAYER$ } }
+		hp_step_relations_link_parent_partner_effect = { PARENT = scope:hp_sr_consort PARTNER = $PLAYER$ }
 	}
 }
 
@@ -260,7 +292,8 @@ hp_step_relations_update_keeper_effect = {
 }
 
 # Scope: a player character (game start, or the player switched to them).
-# Them to their parents' partners, their children's concubines and their horizontal affinity; their living children to their own partners.
+# Them to their parents' partners, their children's concubines, their consorts' other children and their horizontal affinity; their living children to their own
+# partners.
 hp_step_relations_update_player_family_effect = {
 	save_temporary_scope_as = hp_sr_player
 	hp_step_relations_untied_back_effect = yes
@@ -269,6 +302,21 @@ hp_step_relations_update_player_family_effect = {
 	hp_step_relations_update_sides_effect = yes
 	every_child = {
 		hp_step_relations_link_parent_partners_effect = { PARENT = scope:hp_sr_player }
+	}
+	every_consort = {
+		hp_step_relations_link_consort_children_effect = { PLAYER = scope:hp_sr_player }
+	}
+	every_former_spouse = {
+		even_if_dead = yes
+		hp_step_relations_link_consort_children_effect = { PLAYER = scope:hp_sr_player }
+	}
+	every_former_concubine = {
+		even_if_dead = yes
+		hp_step_relations_link_consort_children_effect = { PLAYER = scope:hp_sr_player }
+	}
+	every_former_concubinist = {
+		even_if_dead = yes
+		hp_step_relations_link_consort_children_effect = { PLAYER = scope:hp_sr_player }
 	}
 	# What an older save still calls Step-parent or Parent's Concubine, for the children's other parents and the siblings
 	every_child = {
@@ -302,11 +350,14 @@ hp_step_relations_untied_back_effect = {
 }
 
 # Scope: a player who just married or took a concubine. PARTNER = the new spouse or concubine (a saved scope).
-# Relates the player's living children to the newcomer.
+# Relates the player's living children to the newcomer, and the newcomer's to the player.
 hp_step_relations_new_partner_effect = {
 	save_temporary_scope_as = hp_sr_new_partner_parent
 	every_child = {
 		hp_step_relations_link_parent_partner_effect = { PARENT = scope:hp_sr_new_partner_parent PARTNER = $PARTNER$ }
+	}
+	$PARTNER$ = {
+		hp_step_relations_link_consort_children_effect = { PLAYER = scope:hp_sr_new_partner_parent }
 	}
 }
 
@@ -404,10 +455,11 @@ hp_step_relations_drop_one_effect = {
 }
 
 ### Horizontal affinity ###
-# As calyver_has_horizontal_affinity_trigger has it, but for a marriage that lasts, which the game names by itself
+# As calyver_has_horizontal_affinity_trigger has it, but for a marriage that lasts, which the game names by itself, and for the siblings of whoever had the
+# player as a concubine, which is too rare
 
-# Scope: a player. Their siblings' concubines and former spouses, the siblings of their own concubines and former spouses, and their step-siblings,
-# through the dead as well
+# Scope: a player. Their siblings' concubines and former spouses, whoever has or had a sibling as a concubine, the siblings of their own concubines and former
+# spouses, and their step-siblings, through the dead as well
 hp_step_relations_update_sides_effect = {
 	save_temporary_scope_as = hp_sr_side_player
 	every_sibling = {
@@ -428,6 +480,11 @@ hp_step_relations_update_sides_effect = {
 			scope:hp_sr_side_player = {
 				hp_step_relations_in_law_effect = { REASON = hp_sibling_spouse_reason BACK = hp_sibling_spouse_back_reason }
 			}
+		}
+		concubinist ?= { hp_step_relations_sibling_keeper_effect = yes }
+		every_former_concubinist = {
+			limit = { NOT = { is_spouse_of = scope:hp_sr_side_link } }
+			hp_step_relations_sibling_keeper_effect = yes
 		}
 	}
 	every_concubine = { hp_step_relations_consort_siblings_effect = yes }
@@ -457,6 +514,19 @@ hp_step_relations_update_sides_effect = {
 			even_if_dead = yes
 			hp_step_relations_step_siblings_effect = yes
 		}
+		concubinist ?= { hp_step_relations_step_siblings_effect = yes }
+		every_former_concubinist = {
+			even_if_dead = yes
+			hp_step_relations_step_siblings_effect = yes
+		}
+	}
+}
+
+# Scope: whoever has or had scope:hp_sr_side_link, a sibling of scope:hp_sr_side_player, as a concubine
+hp_step_relations_sibling_keeper_effect = {
+	save_temporary_scope_as = hp_sr_side_other
+	scope:hp_sr_side_player = {
+		hp_step_relations_in_law_effect = { REASON = hp_consort_sibling_back_reason BACK = hp_consort_sibling_reason }
 	}
 }
 

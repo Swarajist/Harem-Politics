@@ -197,10 +197,6 @@ demand_concubine_interaction = {
 						RECEIVER = scope:actor
 					}
 					NOT = { has_character_flag = has_been_offered_as_concubine }
-					concubine_demand_respects_mourning_trigger = {
-						ACTOR = scope:actor
-						RECIPIENT = scope:recipient
-					}
 				}
 				add_to_list = characters
 			}
@@ -268,10 +264,6 @@ demand_concubine_interaction = {
 						RECEIVER = scope:actor
 					}
 					NOT = { has_character_flag = has_been_offered_as_concubine }
-					concubine_demand_respects_mourning_trigger = {
-						ACTOR = scope:actor
-						RECIPIENT = scope:recipient
-					}
 				}
 			}
 		}

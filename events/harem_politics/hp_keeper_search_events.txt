@@ -135,6 +135,16 @@ hp_keeper_search.0001 = {
 		if = {
 			limit = { NOT = { exists = scope:hp_keeper_modest } }
 			hp_keeper_search_create_steward_effect = { SCOPE = hp_keeper_modest EDUCATION = 2 LEAST = 7 MOST = 9 }
+			# None of the traits that make up for skill
+			scope:hp_keeper_modest ?= {
+				hidden_effect = {
+					hp_keeper_search_other_trait_effect = { TRAIT = diligent }
+					if = {
+						limit = { has_trait = shrewd }
+						remove_trait = shrewd
+					}
+				}
+			}
 			scope:hp_keeper_modest ?= { hp_keeper_search_fit_effect = { STEWARDSHIP_LEAST = 11 STEWARDSHIP_MOST = 13 INTRIGUE_MOST = 5 FLOOR = 20 CEILING = 34 } }
 		}
 

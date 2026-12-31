@@ -6,28 +6,28 @@
 
 ### Lineal ###
 # A step-parent link replaces a parent's-concubine link, and any of these a horizontal one
-# Owner -> target: the target, a woman, is or was married to the owner's parent
+# Owner -> target: the target, a woman, is or was married to the owner's parent, or had them as a concubine
 hp_step_mother = {
 	opposites = { hp_father_concubine hp_mother_concubine hp_keeper_child hp_step_sister hp_step_brother hp_sister_in_law hp_brother_in_law hp_brother_concubine hp_sister_concubine hp_step_parent hp_step_child hp_parent_concubine hp_concubine_in_law }
 	opinion = 0
 	special_guest = yes
 }
 
-# Owner -> target: the target, a man, is or was married to the owner's parent
+# Owner -> target: the target, a man, is or was married to the owner's parent, or had them as a concubine
 hp_step_father = {
 	opposites = { hp_father_concubine hp_mother_concubine hp_keeper_child hp_step_sister hp_step_brother hp_sister_in_law hp_brother_in_law hp_brother_concubine hp_sister_concubine hp_step_parent hp_step_child hp_parent_concubine hp_concubine_in_law }
 	opinion = 0
 	special_guest = yes
 }
 
-# Owner -> target: the owner is or was married to the parent of the target, a woman
+# Owner -> target: the owner is or was married to the parent of the target, a woman, or had them as a concubine
 hp_step_daughter = {
 	opposites = { hp_father_concubine hp_mother_concubine hp_keeper_child hp_step_sister hp_step_brother hp_sister_in_law hp_brother_in_law hp_brother_concubine hp_sister_concubine hp_step_parent hp_step_child hp_parent_concubine hp_concubine_in_law }
 	opinion = 0
 	special_guest = yes
 }
 
-# Owner -> target: the owner is or was married to the parent of the target, a man
+# Owner -> target: the owner is or was married to the parent of the target, a man, or had them as a concubine
 hp_step_son = {
 	opposites = { hp_father_concubine hp_mother_concubine hp_keeper_child hp_step_sister hp_step_brother hp_sister_in_law hp_brother_in_law hp_brother_concubine hp_sister_concubine hp_step_parent hp_step_child hp_parent_concubine hp_concubine_in_law }
 	opinion = 0

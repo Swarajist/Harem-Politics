@@ -145,7 +145,8 @@ hp_keeper_search_monk_effect = {
 }
 # Scope: someone the search made. Their traits come on top of the skills they were given, so stewardship is brought within $STEWARDSHIP_LEAST$ to
 # $STEWARDSHIP_MOST$, and intrigue to $INTRIGUE_MOST$ at most. Then their aptitude is brought within $FLOOR$ to $CEILING$ points (the levels begin at 20, 35, 50 and
-# 60): up with both skills, three points for one of each; down with intrigue only. All of it at one go, and not in steps, so that nothing can run away
+# 60): up with both skills, three points for one of each; down with intrigue, and then with stewardship as far as $STEWARDSHIP_LEAST$. All of it at one go, and
+# not in steps, so that nothing can run away
 hp_keeper_search_fit_effect = {
 	hidden_effect = {
 		add_stewardship_skill = {
@@ -183,6 +184,17 @@ hp_keeper_search_fit_effect = {
 				min = {
 					value = intrigue
 					multiply = -1
+				}
+				max = 0
+			}
+			add_stewardship_skill = {
+				value = $CEILING$
+				subtract = hp_harem_keeper_aptitude_points
+				divide = 2
+				floor = yes
+				min = {
+					value = $STEWARDSHIP_LEAST$
+					subtract = stewardship
 				}
 				max = 0
 			}

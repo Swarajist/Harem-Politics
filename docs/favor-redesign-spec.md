@@ -911,7 +911,7 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
   The post is open to eunuchs and to anyone of the harem's sex with at least 10 stewardship (was more than 12), never to the ruler's family or consorts
   (`hp_harem_keeper_candidate_trigger`); a relative who has it already keeps it, a Keeper who becomes a consort loses it. A eunuch has 20 aptitude for it (was 10), a relative
-  none for their place in the family, and the levels begin at 15, 30, 50 and 70 (were 20, 40, 60, 80).
+  none for their place in the family, and the levels begin at 15, 30, 50 and 70 (were 20, 40, 60, 80; changed again in 22r).
 - **The Search:** with eunuchs at hand (Ghilman, or a tradition that has the Chief Eunuch) the first candidate is a eunuch, Average or Good, Excellent for a ruler with a
   Stewardship or Intrigue lifestyle trait or 20 in either (medium gold); without, an able steward of the harem's sex. The second is always a less able steward (minor gold).
   Without, a ruler with 20 learning can also try a eunuch, Average or Good, for half as much again (`hp_keeper_search_trial_cost`). Relatives no longer come.
@@ -1479,6 +1479,15 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
   and Managed Harem are only texts now, named nowhere but in the traditions; everything else asks `has_cultural_tradition`.
 - **Words:** Step Mother, Step Sister and so on, in two words with capitals. A ruler's half brothers and sisters are called that in the Harem window.
 - **Harem window:** the empty Head's seat, the empty Keeper's seat and both names show the office's own tooltip (`hp_harem_office_tooltip`).
+- **After two reviews (Opus and Sol, 2027-01-01):**
+  - AI rulers whose rite forbids concubines and whose culture gives them want the Tolerated number, and no more than 3 (5 in a hegemony) after the AI Concubines rule; they
+    wanted more than under a Tolerated rite before.
+  - The search's modest steward is neither Diligent nor Shrewd, and the fit also takes stewardship down, so that they stay Poor.
+  - Relations also from the concubine's side: whoever has or had a parent as a concubine is a Step Father or Step Mother, their children step siblings, whoever has or had a
+    sibling as one a Brother- or Sister-in-law. A player's consorts' children by others are the player's Step Daughters and Step Sons.
+  - The character window leaves a regent's title to the game and adds "and Ward" or "and Guardian".
+  - Two players who propose to the same person keep a count each (`var:hp_courted_by`). A proposal to someone an AI answers for is counted for 15 days at most.
+  - The mourning checks on whoever is taken or offered are gone: only players are bound, and only by what they start.
 
 ## 23. Implementation notes
 

@@ -2029,13 +2029,6 @@ offer_concubine = {
 				allowed_more_concubines = yes
 			}
 		}
-		# Mourning: recipient cannot receive concubines while mourning
-		scope:recipient = {
-			custom_tooltip = {
-				text = take_concubine_mourning_recipient
-				hp_mourning_restricts_trigger = no
-			}
-		}
 
 		#limit range for landless adventurers/merchants
 		exceptional_diplo_range_trigger = {
@@ -3754,10 +3747,6 @@ request_concubine_interaction = {
 						RECEIVER = scope:puppet_or_actor
 					}
 					NOT = { has_character_flag = has_been_offered_as_concubine }
-					concubine_demand_respects_mourning_trigger = {
-						ACTOR = scope:puppet_or_actor
-						RECIPIENT = scope:recipient
-					}
 				}
 				add_to_list = characters
 			}
@@ -3833,10 +3822,6 @@ request_concubine_interaction = {
 						RECEIVER = scope:puppet_or_actor
 					}
 					NOT = { has_character_flag = has_been_offered_as_concubine }
-					concubine_demand_respects_mourning_trigger = {
-						ACTOR = scope:puppet_or_actor
-						RECIPIENT = scope:recipient
-					}
 				}
 			}
 		}
@@ -3868,10 +3853,6 @@ request_concubine_interaction = {
 					RECEIVER = scope:puppet_or_actor
 				}
 				NOT = { has_character_flag = has_been_offered_as_concubine }
-				concubine_demand_respects_mourning_trigger = {
-					ACTOR = scope:puppet_or_actor
-					RECIPIENT = scope:recipient
-				}
 			}
 		}
 	}

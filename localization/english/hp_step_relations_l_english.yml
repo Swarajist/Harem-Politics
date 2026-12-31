@@ -22,10 +22,10 @@
  hp_parent_concubine: "Parent's Concubine" # Retired
  hp_concubine_in_law: "Child's Concubine" # Retired
 
- hp_step_mother_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Mother, a wife or former wife of a parent"
- hp_step_father_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Father, a husband or former husband of a parent"
- hp_step_daughter_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Daughter, the daughter of a spouse or former spouse"
- hp_step_son_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Son, the son of a spouse or former spouse"
+ hp_step_mother_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Mother, who married a parent or took them as a concubine"
+ hp_step_father_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Father, who married a parent or took them as a concubine"
+ hp_step_daughter_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Daughter, the daughter of a consort or former consort"
+ hp_step_son_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Step Son, the son of a consort or former consort"
  hp_father_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] father"
  hp_mother_concubine_desc: "This is a concubine or former concubine of [CHARACTER.GetShortUINamePossessiveNoTooltip] mother"
  hp_keeper_child_desc: "This is a child of the ruler [CHARACTER.GetShortUINameNoTooltip] is or was a concubine of"
@@ -48,6 +48,8 @@
  hp_step_parent_reason: "[TARGET_CHARACTER.GetShortUIName|U] married [CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
  hp_step_parent_reason_corresponding: "[CHARACTER.GetShortUIName|U] married [TARGET_CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
  hp_step_child_reason: "[CHARACTER.GetShortUIName|U] married [TARGET_CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
+ hp_step_parent_keeper_reason: "[TARGET_CHARACTER.GetShortUIName|U] took [CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName], as a concubine."
+ hp_step_child_keeper_reason: "[CHARACTER.GetShortUIName|U] took [TARGET_CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName], as a concubine."
  hp_parent_concubine_reason: "[TARGET_CHARACTER.GetShortUIName|U] became a concubine of [CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
  hp_parent_concubine_reason_corresponding: "[CHARACTER.GetShortUIName|U] became a concubine of [TARGET_CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
  hp_keeper_child_reason: "[CHARACTER.GetShortUIName|U] became a concubine of [TARGET_CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
@@ -66,6 +68,8 @@
 
  # In the character window, instead of "Your Courtier and ..." (gui/00_hp_character_relation.gui)
  HP_CHARACTER_AFFINITY: "Your [GetPlayer.Custom2( 'hp_affinity_to_me', Character.Self )][GetPlayer.Custom2( 'hp_and_relation_to_me', Character.Self )]"
+ HP_AND_GUARDIAN: " and [guardian|E]"
+ HP_AND_WARD: " and [ward|E]"
  HP_AND_BEST_FRIEND: " and Best Friend"
  HP_AND_FRIEND: " and Friend"
  HP_AND_SOULMATE: " and Soulmate"

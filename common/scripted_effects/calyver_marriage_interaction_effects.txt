@@ -7838,8 +7838,10 @@ calyver_improve_relationship_effect = {
 }
 
 ### Harem Politics: proposals a player has sent for themselves with Find Spouse (marry_off_interaction) ###
-# scope:secondary_actor = the player, scope:secondary_recipient = who they propose to. Kept until the answer comes, or until the game drops the proposal
-# (60 days). var:hp_courted_after: how many spouses and awaited answers the player had when they asked (hp_courting_count)
+# scope:secondary_actor = the player, scope:secondary_recipient = who they propose to, scope:recipient = who answers. Kept until the answer comes, or until the
+# game must have dropped the proposal: an AI answers within 10 days (CHARACTER_INTERACTION_DEFAULT_MAX_REPLY_DAYS), another player within 60. On the one asked:
+#	var:hp_courted_after: how many spouses and awaited answers the player had when they asked (hp_courting_count)
+#	var:hp_courted_by: that player, the last of them if there are two
 hp_courting_note_effect = {
 	if = {
 		limit = {
@@ -7852,23 +7854,39 @@ hp_courting_note_effect = {
 		}
 		hidden_effect = {
 			hp_courting_forget_effect = yes
-			scope:secondary_recipient = {
-				set_variable = {
-					name = hp_courted_after
-					value = {
-						value = scope:secondary_actor.hp_existing_marriages_spouse_count
-						add = scope:secondary_actor.hp_courting_count
-					}
-					days = 60
+			if = {
+				limit = {
+					scope:recipient ?= { is_ai = yes }
 				}
+				hp_courting_note_for_effect = { DAYS = 15 }
 			}
-			scope:secondary_actor = {
-				add_to_variable_list = {
-					name = hp_courting
-					target = scope:secondary_recipient
-					days = 60
-				}
+			else = {
+				hp_courting_note_for_effect = { DAYS = 60 }
 			}
+		}
+	}
+}
+hp_courting_note_for_effect = {
+	scope:secondary_recipient = {
+		set_variable = {
+			name = hp_courted_after
+			value = {
+				value = scope:secondary_actor.hp_existing_marriages_spouse_count
+				add = scope:secondary_actor.hp_courting_count
+			}
+			days = $DAYS$
+		}
+		set_variable = {
+			name = hp_courted_by
+			value = scope:secondary_actor
+			days = $DAYS$
+		}
+	}
+	scope:secondary_actor = {
+		add_to_variable_list = {
+			name = hp_courting
+			target = scope:secondary_recipient
+			days = $DAYS$
 		}
 	}
 }
@@ -7889,7 +7907,13 @@ hp_courting_forget_effect = {
 					target = scope:secondary_recipient
 				}
 			}
-			scope:secondary_recipient = { remove_variable = hp_courted_after }
+			scope:secondary_recipient = {
+				if = {
+					limit = { var:hp_courted_by ?= scope:secondary_actor }
+					remove_variable = hp_courted_after
+					remove_variable = hp_courted_by
+				}
+			}
 		}
 	}
 }

@@ -478,7 +478,8 @@ hp_harem_is_half_sibling = {
 		}
 	}
 }
-# Root = whoever the character window is about, scope:player = the player. A courtier of theirs and nothing more, but for being kin by marriage or concubinage:
+# Root = whoever the character window is about, scope:player = the player. A courtier of theirs and nothing more (not their regent either), but for being kin by marriage
+# or concubinage:
 # the window says that instead of "Courtier" (gui/00_hp_character_relation.gui)
 hp_affinity_over_courtier = {
 	scope = character
@@ -491,6 +492,7 @@ hp_affinity_over_courtier = {
 		is_knight = no
 		has_any_court_position = no
 		NOT = { is_councillor_of = scope:player }
+		NOT = { is_diarch_of_target = scope:player }
 		NOT = { is_close_or_extended_family_of = scope:player }
 		scope:player = { hp_has_affinity_relation_trigger = { OTHER = root } }
 	}

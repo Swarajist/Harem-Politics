@@ -14,7 +14,11 @@ hp_courting_recipient_trigger = {
 		name = hp_courting
 		target = scope:secondary_recipient
 	}
-	scope:secondary_recipient ?= { has_variable = hp_courted_after }
+	save_temporary_scope_as = hp_courting_asker
+	scope:secondary_recipient ?= {
+		has_variable = hp_courted_after
+		var:hp_courted_by ?= scope:hp_courting_asker
+	}
 }
 #Can marry right now
 can_marry_trigger = {
@@ -25,105 +29,6 @@ can_marry_trigger = {
 		hp_mourning_restricts_trigger = no
 	}
 	#To account for a person marrying their concubines please use can_marry_character_trigger
-}
-
-###############################
-# MOURNING CONCUBINE HELPERS  #
-###############################
-
-# Is the TAKER (scope:puppet_or_actor) blocked from taking concubines by mourning?
-# ROOT = irrelevant; this checks the taker in $CHARACTER$ param
-# Returns yes = blocked, no = allowed
-mourning_blocks_taker_from_concubinage_trigger = {
-	$CHARACTER$ = {
-		hp_mourning_restricts_trigger = yes
-	}
-}
-
-# Is ROOT (the potential concubine) blocked from being taken as a concubine by $TAKER$ due to mourning?
-# ROOT = potential concubine
-# $TAKER$ = the character who would take/receive the concubine
-# Returns yes = blocked, no = allowed
-#
-# RULES:
-# - A mourning character who is imprisoned by a FOREIGN ruler can still be taken (captor doesn't care)
-# - A mourning character who is your OWN courtier cannot be taken during mourning
-# - A mourning character who was formerly a consort of the taker's parent cannot be taken during mourning
-# - A non-mourning character is never blocked by this trigger
-mourning_blocks_target_from_concubinage_trigger = {
-	trigger_if = {
-		limit = {
-			hp_mourning_restricts_trigger = yes
-		}
-		OR = {
-			# Block: they are your own courtier (you respect your court's mourning)
-			is_courtier_of = $TAKER$
-			# Block: they are a former consort of the taker's parent (parent's widow protection)
-			OR = {
-				any_former_spouse = {
-					even_if_dead = yes
-					any_child = {
-						this = $TAKER$
-					}
-				}
-				any_former_concubinist = {
-					even_if_dead = yes
-					any_child = {
-						this = $TAKER$
-					}
-				}
-			}
-		}
-	}
-	# If they're mourning BUT imprisoned by a foreign ruler → NOT blocked (trigger passes)
-	# If they're not mourning → NOT blocked (trigger_if doesn't fire, passes)
-}
-
-# Checks if a potential concubine can be demanded/requested from RECIPIENT by ACTOR
-# ROOT = potential concubine
-# $ACTOR$ = demanding ruler (taker)
-# $RECIPIENT$ = court owner ruler (giver)
-concubine_demand_respects_mourning_trigger = {
-	trigger_if = {
-		limit = {
-			hp_mourning_restricts_trigger = yes
-		}
-		NOR = {
-			# Block if courtier of the recipient (regardless of imprisonment status)
-			is_courtier_of = $RECIPIENT$
-
-			# Block if courtier of the actor
-			is_courtier_of = $ACTOR$
-
-			# Block if actor's parent's former consort
-			any_former_spouse = {
-				even_if_dead = yes
-				any_child = {
-					this = $ACTOR$
-				}
-			}
-			any_former_concubinist = {
-				even_if_dead = yes
-				any_child = {
-					this = $ACTOR$
-				}
-			}
-
-			# Block if recipient's parent's former consort
-			any_former_spouse = {
-				even_if_dead = yes
-				any_child = {
-					this = $RECIPIENT$
-				}
-			}
-			any_former_concubinist = {
-				even_if_dead = yes
-				any_child = {
-					this = $RECIPIENT$
-				}
-			}
-		}
-	}
 }
 
 ####################################
@@ -156,13 +61,6 @@ make_concubine_is_valid_trigger = {
 			is_married = no
 		}
 		is_hostage = no
-		# Mourning check on the target (concubine)
-		custom_tooltip = {
-			text = take_concubine_mourning_target
-			NOT = {
-				mourning_blocks_target_from_concubinage_trigger = { TAKER = scope:puppet_or_actor }
-			}
-		}
 		can_be_taken_as_muslim_concubine_trigger = { 
 			CHARACTER = scope:puppet_or_actor 
 			RECEIVER = scope:puppet_or_actor
@@ -203,27 +101,6 @@ can_become_concubine_of_character_trigger = {
 		}
 		NOT = { is_spouse_of = $CHARACTER$ }
 	}
-	# Mourning: block if the target is a parent's widow of the taker
-	trigger_if = {
-		limit = {
-			hp_mourning_restricts_trigger = yes
-		}
-		NOR = {
-			any_former_spouse = {
-				even_if_dead = yes
-				any_child = {
-					this = $CHARACTER$
-				}
-			}
-			any_former_concubinist = {
-				even_if_dead = yes
-				any_child = {
-					this = $CHARACTER$
-				}
-			}
-			is_courtier_of = $CHARACTER$
-		}
-	}
 	NOR = {
 		is_concubine_of = $CHARACTER$
 		has_character_flag = has_been_offered_as_concubine
@@ -263,40 +140,6 @@ can_be_offered_as_concubine_to_character_trigger = {
 		NOR = {
 			is_spouse_of = $CHARACTER$
 			is_spouse_of = $GIVER$
-		}
-	}
-	# Mourning: block if the concubine is a mourner belonging to the GIVER or the CHARACTER
-	trigger_if = {
-		limit = {
-			hp_mourning_restricts_trigger = yes
-		}
-		NOR = {
-			is_courtier_of = $GIVER$
-			any_former_spouse = {
-				even_if_dead = yes
-				any_child = {
-					this = $GIVER$
-				}
-			}
-			any_former_concubinist = {
-				even_if_dead = yes
-				any_child = {
-					this = $GIVER$
-				}
-			}
-			is_courtier_of = $CHARACTER$
-			any_former_spouse = {
-				even_if_dead = yes
-				any_child = {
-					this = $CHARACTER$
-				}
-			}
-			any_former_concubinist = {
-				even_if_dead = yes
-				any_child = {
-					this = $CHARACTER$
-				}
-			}
 		}
 	}
 	NOR = {

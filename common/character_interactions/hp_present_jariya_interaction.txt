@@ -51,12 +51,6 @@ hp_present_jariya_interaction = {
 				hp_splendor_level >= 4
 			}
 		}
-		scope:recipient = {
-			custom_tooltip = {
-				text = take_concubine_mourning_recipient
-				hp_mourning_restricts_trigger = no
-			}
-		}
 		custom_description = {
 			text = hp_present_jariya_none_available
 			object = scope:recipient

@@ -2,7 +2,6 @@
 
  # Vanilla
  take_concubine_mourning_actor: "Cannot take [actor.Custom('concubines_localization')] while mourning"
- take_concubine_mourning_recipient: "[recipient.GetSheHe|U] cannot take [recipient.Custom('concubines_localization')] while mourning"
  # Consort demotion
  demote_spouse_interaction: "Send to Side Chambers"
  demote_spouse_interaction_desc: "Relegate [recipient.GetShortUINameNoTooltip] to serve as [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
@@ -137,7 +136,6 @@
  new_primary_spouse_desc: "[new_primary_spouse.GetTitledFirstName] is now [demoter.GetTitledFirstNamePossessive] Primary Spouse."
  
  #Dowagers#
- take_concubine_mourning: "You cannot take a mourner as a [recipient.Custom('concubine_localization')]." 
  
  #Chosen candidates#
  chosen_consort_t: "Chosen [potential_candidate.Custom('consort_localization')|U]"
