@@ -885,6 +885,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Realm Celebration** is gone: monogamy has vanilla's first marriage bonus again (`marriage_event`). So is Magnificent Courts, the eunuch tradition Muslim cultures got at the start.
 - **Notifications:** the mod's have filters of their own in the message settings (`hp_harem_news`, `hp_harem_news_important`, `hp_messages.txt`); only the important ones
   pause the game: a new Harem Head, a child sick or dead, a promise to keep, a regent from the harem, courtiers or family carried off. Copies of vanilla's events keep vanilla's.
+- **Tolerated laws:** what they cost is no longer a modifier on the character but a law nobody sees, as the virtuous children's (`hp_tolerated_laws.txt`,
+  `hp_tolerated_concubines_law_N`, `hp_tolerated_spouses_law_N`; the same numbers). Rulers only. Too Few Spouses is still a modifier.
 - **The Warden** can't be a consort: they aren't in the list, and one who has the post loses it.
 - **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
 

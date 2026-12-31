@@ -1,0 +1,4184 @@
+﻿## Harem Politics: what Tolerated concubinage and Tolerated Polygamy cost ##
+# Laws nobody sees, as in hp_laws.txt: they work like modifiers, but don't stand among those on the character. One for each number of concubines (up to 100),
+# or of spouses past the first (up to 99). Every one costs piety, more for each (0.1 x n^1.5 a month for a concubine, 0.2 for a spouse), the regard of the
+# clergy, of zealots and of one's spouses (-3 or -5), without a cap, and 5% of Spiritual Fulfillment gain (at most all of it).
+# An heir doesn't keep the late ruler's (can_keep): theirs come with their own number (hp_tolerated_concubines_refresh_effect, hp_tolerated_spouses_refresh_effect)
+hp_tolerated_concubines_law_1 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 1
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 1
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -0.10
+		character_spiritual_fulfillment_gain_mult = -0.05
+		clergy_opinion = -3
+		zealot_opinion = -3
+		spouse_opinion = -3
+	}
+}
+hp_tolerated_concubines_law_2 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 2
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 2
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -0.28
+		character_spiritual_fulfillment_gain_mult = -0.10
+		clergy_opinion = -6
+		zealot_opinion = -6
+		spouse_opinion = -6
+	}
+}
+hp_tolerated_concubines_law_3 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 3
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 3
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -0.52
+		character_spiritual_fulfillment_gain_mult = -0.15
+		clergy_opinion = -9
+		zealot_opinion = -9
+		spouse_opinion = -9
+	}
+}
+hp_tolerated_concubines_law_4 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 4
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 4
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -0.80
+		character_spiritual_fulfillment_gain_mult = -0.20
+		clergy_opinion = -12
+		zealot_opinion = -12
+		spouse_opinion = -12
+	}
+}
+hp_tolerated_concubines_law_5 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 5
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 5
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -1.12
+		character_spiritual_fulfillment_gain_mult = -0.25
+		clergy_opinion = -15
+		zealot_opinion = -15
+		spouse_opinion = -15
+	}
+}
+hp_tolerated_concubines_law_6 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 6
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 6
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -1.47
+		character_spiritual_fulfillment_gain_mult = -0.30
+		clergy_opinion = -18
+		zealot_opinion = -18
+		spouse_opinion = -18
+	}
+}
+hp_tolerated_concubines_law_7 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 7
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 7
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -1.85
+		character_spiritual_fulfillment_gain_mult = -0.35
+		clergy_opinion = -21
+		zealot_opinion = -21
+		spouse_opinion = -21
+	}
+}
+hp_tolerated_concubines_law_8 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 8
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 8
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -2.26
+		character_spiritual_fulfillment_gain_mult = -0.40
+		clergy_opinion = -24
+		zealot_opinion = -24
+		spouse_opinion = -24
+	}
+}
+hp_tolerated_concubines_law_9 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 9
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 9
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -2.70
+		character_spiritual_fulfillment_gain_mult = -0.45
+		clergy_opinion = -27
+		zealot_opinion = -27
+		spouse_opinion = -27
+	}
+}
+hp_tolerated_concubines_law_10 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 10
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 10
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -3.16
+		character_spiritual_fulfillment_gain_mult = -0.50
+		clergy_opinion = -30
+		zealot_opinion = -30
+		spouse_opinion = -30
+	}
+}
+hp_tolerated_concubines_law_11 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 11
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 11
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -3.65
+		character_spiritual_fulfillment_gain_mult = -0.55
+		clergy_opinion = -33
+		zealot_opinion = -33
+		spouse_opinion = -33
+	}
+}
+hp_tolerated_concubines_law_12 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 12
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 12
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -4.16
+		character_spiritual_fulfillment_gain_mult = -0.60
+		clergy_opinion = -36
+		zealot_opinion = -36
+		spouse_opinion = -36
+	}
+}
+hp_tolerated_concubines_law_13 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 13
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 13
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -4.69
+		character_spiritual_fulfillment_gain_mult = -0.65
+		clergy_opinion = -39
+		zealot_opinion = -39
+		spouse_opinion = -39
+	}
+}
+hp_tolerated_concubines_law_14 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 14
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 14
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -5.24
+		character_spiritual_fulfillment_gain_mult = -0.70
+		clergy_opinion = -42
+		zealot_opinion = -42
+		spouse_opinion = -42
+	}
+}
+hp_tolerated_concubines_law_15 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 15
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 15
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -5.81
+		character_spiritual_fulfillment_gain_mult = -0.75
+		clergy_opinion = -45
+		zealot_opinion = -45
+		spouse_opinion = -45
+	}
+}
+hp_tolerated_concubines_law_16 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 16
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 16
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -6.40
+		character_spiritual_fulfillment_gain_mult = -0.80
+		clergy_opinion = -48
+		zealot_opinion = -48
+		spouse_opinion = -48
+	}
+}
+hp_tolerated_concubines_law_17 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 17
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 17
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -7.01
+		character_spiritual_fulfillment_gain_mult = -0.85
+		clergy_opinion = -51
+		zealot_opinion = -51
+		spouse_opinion = -51
+	}
+}
+hp_tolerated_concubines_law_18 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 18
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 18
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -7.64
+		character_spiritual_fulfillment_gain_mult = -0.90
+		clergy_opinion = -54
+		zealot_opinion = -54
+		spouse_opinion = -54
+	}
+}
+hp_tolerated_concubines_law_19 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 19
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 19
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -8.28
+		character_spiritual_fulfillment_gain_mult = -0.95
+		clergy_opinion = -57
+		zealot_opinion = -57
+		spouse_opinion = -57
+	}
+}
+hp_tolerated_concubines_law_20 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 20
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 20
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -8.94
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -60
+		zealot_opinion = -60
+		spouse_opinion = -60
+	}
+}
+hp_tolerated_concubines_law_21 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 21
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 21
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -9.62
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -63
+		zealot_opinion = -63
+		spouse_opinion = -63
+	}
+}
+hp_tolerated_concubines_law_22 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 22
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 22
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -10.32
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -66
+		zealot_opinion = -66
+		spouse_opinion = -66
+	}
+}
+hp_tolerated_concubines_law_23 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 23
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 23
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -11.03
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -69
+		zealot_opinion = -69
+		spouse_opinion = -69
+	}
+}
+hp_tolerated_concubines_law_24 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 24
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 24
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -11.76
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -72
+		zealot_opinion = -72
+		spouse_opinion = -72
+	}
+}
+hp_tolerated_concubines_law_25 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 25
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 25
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -12.50
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -75
+		zealot_opinion = -75
+		spouse_opinion = -75
+	}
+}
+hp_tolerated_concubines_law_26 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 26
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 26
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -13.26
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -78
+		zealot_opinion = -78
+		spouse_opinion = -78
+	}
+}
+hp_tolerated_concubines_law_27 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 27
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 27
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -14.03
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -81
+		zealot_opinion = -81
+		spouse_opinion = -81
+	}
+}
+hp_tolerated_concubines_law_28 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 28
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 28
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -14.82
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -84
+		zealot_opinion = -84
+		spouse_opinion = -84
+	}
+}
+hp_tolerated_concubines_law_29 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 29
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 29
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -15.62
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -87
+		zealot_opinion = -87
+		spouse_opinion = -87
+	}
+}
+hp_tolerated_concubines_law_30 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 30
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 30
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -16.43
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -90
+		zealot_opinion = -90
+		spouse_opinion = -90
+	}
+}
+hp_tolerated_concubines_law_31 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 31
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 31
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -17.26
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -93
+		zealot_opinion = -93
+		spouse_opinion = -93
+	}
+}
+hp_tolerated_concubines_law_32 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 32
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 32
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -18.10
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -96
+		zealot_opinion = -96
+		spouse_opinion = -96
+	}
+}
+hp_tolerated_concubines_law_33 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 33
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 33
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -18.96
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -99
+		zealot_opinion = -99
+		spouse_opinion = -99
+	}
+}
+hp_tolerated_concubines_law_34 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 34
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 34
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -19.83
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -102
+		zealot_opinion = -102
+		spouse_opinion = -102
+	}
+}
+hp_tolerated_concubines_law_35 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 35
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 35
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -20.71
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -105
+		zealot_opinion = -105
+		spouse_opinion = -105
+	}
+}
+hp_tolerated_concubines_law_36 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 36
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 36
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -21.60
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -108
+		zealot_opinion = -108
+		spouse_opinion = -108
+	}
+}
+hp_tolerated_concubines_law_37 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 37
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 37
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -22.51
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -111
+		zealot_opinion = -111
+		spouse_opinion = -111
+	}
+}
+hp_tolerated_concubines_law_38 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 38
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 38
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -23.42
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -114
+		zealot_opinion = -114
+		spouse_opinion = -114
+	}
+}
+hp_tolerated_concubines_law_39 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 39
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 39
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -24.36
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -117
+		zealot_opinion = -117
+		spouse_opinion = -117
+	}
+}
+hp_tolerated_concubines_law_40 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 40
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 40
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -25.30
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -120
+		zealot_opinion = -120
+		spouse_opinion = -120
+	}
+}
+hp_tolerated_concubines_law_41 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 41
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 41
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -26.25
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -123
+		zealot_opinion = -123
+		spouse_opinion = -123
+	}
+}
+hp_tolerated_concubines_law_42 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 42
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 42
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -27.22
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -126
+		zealot_opinion = -126
+		spouse_opinion = -126
+	}
+}
+hp_tolerated_concubines_law_43 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 43
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 43
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -28.20
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -129
+		zealot_opinion = -129
+		spouse_opinion = -129
+	}
+}
+hp_tolerated_concubines_law_44 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 44
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 44
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -29.19
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -132
+		zealot_opinion = -132
+		spouse_opinion = -132
+	}
+}
+hp_tolerated_concubines_law_45 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 45
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 45
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -30.19
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -135
+		zealot_opinion = -135
+		spouse_opinion = -135
+	}
+}
+hp_tolerated_concubines_law_46 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 46
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 46
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -31.20
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -138
+		zealot_opinion = -138
+		spouse_opinion = -138
+	}
+}
+hp_tolerated_concubines_law_47 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 47
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 47
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -32.22
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -141
+		zealot_opinion = -141
+		spouse_opinion = -141
+	}
+}
+hp_tolerated_concubines_law_48 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 48
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 48
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -33.26
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -144
+		zealot_opinion = -144
+		spouse_opinion = -144
+	}
+}
+hp_tolerated_concubines_law_49 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 49
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 49
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -34.30
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -147
+		zealot_opinion = -147
+		spouse_opinion = -147
+	}
+}
+hp_tolerated_concubines_law_50 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 50
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 50
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -35.36
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -150
+		zealot_opinion = -150
+		spouse_opinion = -150
+	}
+}
+hp_tolerated_concubines_law_51 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 51
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 51
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -36.42
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -153
+		zealot_opinion = -153
+		spouse_opinion = -153
+	}
+}
+hp_tolerated_concubines_law_52 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 52
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 52
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -37.50
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -156
+		zealot_opinion = -156
+		spouse_opinion = -156
+	}
+}
+hp_tolerated_concubines_law_53 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 53
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 53
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -38.58
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -159
+		zealot_opinion = -159
+		spouse_opinion = -159
+	}
+}
+hp_tolerated_concubines_law_54 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 54
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 54
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -39.68
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -162
+		zealot_opinion = -162
+		spouse_opinion = -162
+	}
+}
+hp_tolerated_concubines_law_55 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 55
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 55
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -40.79
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -165
+		zealot_opinion = -165
+		spouse_opinion = -165
+	}
+}
+hp_tolerated_concubines_law_56 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 56
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 56
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -41.91
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -168
+		zealot_opinion = -168
+		spouse_opinion = -168
+	}
+}
+hp_tolerated_concubines_law_57 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 57
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 57
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -43.03
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -171
+		zealot_opinion = -171
+		spouse_opinion = -171
+	}
+}
+hp_tolerated_concubines_law_58 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 58
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 58
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -44.17
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -174
+		zealot_opinion = -174
+		spouse_opinion = -174
+	}
+}
+hp_tolerated_concubines_law_59 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 59
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 59
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -45.32
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -177
+		zealot_opinion = -177
+		spouse_opinion = -177
+	}
+}
+hp_tolerated_concubines_law_60 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 60
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 60
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -46.48
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -180
+		zealot_opinion = -180
+		spouse_opinion = -180
+	}
+}
+hp_tolerated_concubines_law_61 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 61
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 61
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -47.64
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -183
+		zealot_opinion = -183
+		spouse_opinion = -183
+	}
+}
+hp_tolerated_concubines_law_62 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 62
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 62
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -48.82
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -186
+		zealot_opinion = -186
+		spouse_opinion = -186
+	}
+}
+hp_tolerated_concubines_law_63 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 63
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 63
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -50.00
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -189
+		zealot_opinion = -189
+		spouse_opinion = -189
+	}
+}
+hp_tolerated_concubines_law_64 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 64
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 64
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -51.20
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -192
+		zealot_opinion = -192
+		spouse_opinion = -192
+	}
+}
+hp_tolerated_concubines_law_65 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 65
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 65
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -52.40
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -195
+		zealot_opinion = -195
+		spouse_opinion = -195
+	}
+}
+hp_tolerated_concubines_law_66 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 66
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 66
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -53.62
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -198
+		zealot_opinion = -198
+		spouse_opinion = -198
+	}
+}
+hp_tolerated_concubines_law_67 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 67
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 67
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -54.84
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -201
+		zealot_opinion = -201
+		spouse_opinion = -201
+	}
+}
+hp_tolerated_concubines_law_68 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 68
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 68
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -56.07
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -204
+		zealot_opinion = -204
+		spouse_opinion = -204
+	}
+}
+hp_tolerated_concubines_law_69 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 69
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 69
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -57.32
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -207
+		zealot_opinion = -207
+		spouse_opinion = -207
+	}
+}
+hp_tolerated_concubines_law_70 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 70
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 70
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -58.57
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -210
+		zealot_opinion = -210
+		spouse_opinion = -210
+	}
+}
+hp_tolerated_concubines_law_71 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 71
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 71
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -59.83
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -213
+		zealot_opinion = -213
+		spouse_opinion = -213
+	}
+}
+hp_tolerated_concubines_law_72 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 72
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 72
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -61.09
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -216
+		zealot_opinion = -216
+		spouse_opinion = -216
+	}
+}
+hp_tolerated_concubines_law_73 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 73
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 73
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -62.37
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -219
+		zealot_opinion = -219
+		spouse_opinion = -219
+	}
+}
+hp_tolerated_concubines_law_74 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 74
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 74
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -63.66
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -222
+		zealot_opinion = -222
+		spouse_opinion = -222
+	}
+}
+hp_tolerated_concubines_law_75 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 75
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 75
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -64.95
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -225
+		zealot_opinion = -225
+		spouse_opinion = -225
+	}
+}
+hp_tolerated_concubines_law_76 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 76
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 76
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -66.26
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -228
+		zealot_opinion = -228
+		spouse_opinion = -228
+	}
+}
+hp_tolerated_concubines_law_77 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 77
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 77
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -67.57
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -231
+		zealot_opinion = -231
+		spouse_opinion = -231
+	}
+}
+hp_tolerated_concubines_law_78 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 78
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 78
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -68.89
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -234
+		zealot_opinion = -234
+		spouse_opinion = -234
+	}
+}
+hp_tolerated_concubines_law_79 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 79
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 79
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -70.22
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -237
+		zealot_opinion = -237
+		spouse_opinion = -237
+	}
+}
+hp_tolerated_concubines_law_80 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 80
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 80
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -71.55
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -240
+		zealot_opinion = -240
+		spouse_opinion = -240
+	}
+}
+hp_tolerated_concubines_law_81 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 81
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 81
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -72.90
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -243
+		zealot_opinion = -243
+		spouse_opinion = -243
+	}
+}
+hp_tolerated_concubines_law_82 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 82
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 82
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -74.25
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -246
+		zealot_opinion = -246
+		spouse_opinion = -246
+	}
+}
+hp_tolerated_concubines_law_83 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 83
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 83
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -75.62
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -249
+		zealot_opinion = -249
+		spouse_opinion = -249
+	}
+}
+hp_tolerated_concubines_law_84 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 84
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 84
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -76.99
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -252
+		zealot_opinion = -252
+		spouse_opinion = -252
+	}
+}
+hp_tolerated_concubines_law_85 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 85
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 85
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -78.37
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -255
+		zealot_opinion = -255
+		spouse_opinion = -255
+	}
+}
+hp_tolerated_concubines_law_86 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 86
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 86
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -79.75
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -258
+		zealot_opinion = -258
+		spouse_opinion = -258
+	}
+}
+hp_tolerated_concubines_law_87 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 87
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 87
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -81.15
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -261
+		zealot_opinion = -261
+		spouse_opinion = -261
+	}
+}
+hp_tolerated_concubines_law_88 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 88
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 88
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -82.55
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -264
+		zealot_opinion = -264
+		spouse_opinion = -264
+	}
+}
+hp_tolerated_concubines_law_89 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 89
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 89
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -83.96
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -267
+		zealot_opinion = -267
+		spouse_opinion = -267
+	}
+}
+hp_tolerated_concubines_law_90 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 90
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 90
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -85.38
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -270
+		zealot_opinion = -270
+		spouse_opinion = -270
+	}
+}
+hp_tolerated_concubines_law_91 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 91
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 91
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -86.81
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -273
+		zealot_opinion = -273
+		spouse_opinion = -273
+	}
+}
+hp_tolerated_concubines_law_92 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 92
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 92
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -88.24
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -276
+		zealot_opinion = -276
+		spouse_opinion = -276
+	}
+}
+hp_tolerated_concubines_law_93 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 93
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 93
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -89.69
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -279
+		zealot_opinion = -279
+		spouse_opinion = -279
+	}
+}
+hp_tolerated_concubines_law_94 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 94
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 94
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -91.14
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -282
+		zealot_opinion = -282
+		spouse_opinion = -282
+	}
+}
+hp_tolerated_concubines_law_95 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 95
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 95
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -92.59
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -285
+		zealot_opinion = -285
+		spouse_opinion = -285
+	}
+}
+hp_tolerated_concubines_law_96 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 96
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 96
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -94.06
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -288
+		zealot_opinion = -288
+		spouse_opinion = -288
+	}
+}
+hp_tolerated_concubines_law_97 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 97
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 97
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -95.53
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -291
+		zealot_opinion = -291
+		spouse_opinion = -291
+	}
+}
+hp_tolerated_concubines_law_98 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 98
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 98
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -97.02
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -294
+		zealot_opinion = -294
+		spouse_opinion = -294
+	}
+}
+hp_tolerated_concubines_law_99 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 99
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 99
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -98.50
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -297
+		zealot_opinion = -297
+		spouse_opinion = -297
+	}
+}
+hp_tolerated_concubines_law_100 = {
+	law_group_type = hp_tolerated_concubines_laws
+	index = 100
+
+	can_keep = {
+		has_variable = hp_tol_tier
+		var:hp_tol_tier = 100
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_concubines_cost
+
+	modifier = {
+		monthly_piety = -100.00
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -300
+		zealot_opinion = -300
+		spouse_opinion = -300
+	}
+}
+hp_tolerated_spouses_law_1 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 1
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 1
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -0.20
+		character_spiritual_fulfillment_gain_mult = -0.05
+		clergy_opinion = -5
+		zealot_opinion = -5
+		spouse_opinion = -5
+	}
+}
+hp_tolerated_spouses_law_2 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 2
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 2
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -0.57
+		character_spiritual_fulfillment_gain_mult = -0.10
+		clergy_opinion = -10
+		zealot_opinion = -10
+		spouse_opinion = -10
+	}
+}
+hp_tolerated_spouses_law_3 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 3
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 3
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -1.04
+		character_spiritual_fulfillment_gain_mult = -0.15
+		clergy_opinion = -15
+		zealot_opinion = -15
+		spouse_opinion = -15
+	}
+}
+hp_tolerated_spouses_law_4 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 4
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 4
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -1.60
+		character_spiritual_fulfillment_gain_mult = -0.20
+		clergy_opinion = -20
+		zealot_opinion = -20
+		spouse_opinion = -20
+	}
+}
+hp_tolerated_spouses_law_5 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 5
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 5
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -2.24
+		character_spiritual_fulfillment_gain_mult = -0.25
+		clergy_opinion = -25
+		zealot_opinion = -25
+		spouse_opinion = -25
+	}
+}
+hp_tolerated_spouses_law_6 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 6
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 6
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -2.94
+		character_spiritual_fulfillment_gain_mult = -0.30
+		clergy_opinion = -30
+		zealot_opinion = -30
+		spouse_opinion = -30
+	}
+}
+hp_tolerated_spouses_law_7 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 7
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 7
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -3.70
+		character_spiritual_fulfillment_gain_mult = -0.35
+		clergy_opinion = -35
+		zealot_opinion = -35
+		spouse_opinion = -35
+	}
+}
+hp_tolerated_spouses_law_8 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 8
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 8
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -4.53
+		character_spiritual_fulfillment_gain_mult = -0.40
+		clergy_opinion = -40
+		zealot_opinion = -40
+		spouse_opinion = -40
+	}
+}
+hp_tolerated_spouses_law_9 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 9
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 9
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -5.40
+		character_spiritual_fulfillment_gain_mult = -0.45
+		clergy_opinion = -45
+		zealot_opinion = -45
+		spouse_opinion = -45
+	}
+}
+hp_tolerated_spouses_law_10 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 10
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 10
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -6.32
+		character_spiritual_fulfillment_gain_mult = -0.50
+		clergy_opinion = -50
+		zealot_opinion = -50
+		spouse_opinion = -50
+	}
+}
+hp_tolerated_spouses_law_11 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 11
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 11
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -7.30
+		character_spiritual_fulfillment_gain_mult = -0.55
+		clergy_opinion = -55
+		zealot_opinion = -55
+		spouse_opinion = -55
+	}
+}
+hp_tolerated_spouses_law_12 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 12
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 12
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -8.31
+		character_spiritual_fulfillment_gain_mult = -0.60
+		clergy_opinion = -60
+		zealot_opinion = -60
+		spouse_opinion = -60
+	}
+}
+hp_tolerated_spouses_law_13 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 13
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 13
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -9.37
+		character_spiritual_fulfillment_gain_mult = -0.65
+		clergy_opinion = -65
+		zealot_opinion = -65
+		spouse_opinion = -65
+	}
+}
+hp_tolerated_spouses_law_14 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 14
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 14
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -10.48
+		character_spiritual_fulfillment_gain_mult = -0.70
+		clergy_opinion = -70
+		zealot_opinion = -70
+		spouse_opinion = -70
+	}
+}
+hp_tolerated_spouses_law_15 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 15
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 15
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -11.62
+		character_spiritual_fulfillment_gain_mult = -0.75
+		clergy_opinion = -75
+		zealot_opinion = -75
+		spouse_opinion = -75
+	}
+}
+hp_tolerated_spouses_law_16 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 16
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 16
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -12.80
+		character_spiritual_fulfillment_gain_mult = -0.80
+		clergy_opinion = -80
+		zealot_opinion = -80
+		spouse_opinion = -80
+	}
+}
+hp_tolerated_spouses_law_17 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 17
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 17
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -14.02
+		character_spiritual_fulfillment_gain_mult = -0.85
+		clergy_opinion = -85
+		zealot_opinion = -85
+		spouse_opinion = -85
+	}
+}
+hp_tolerated_spouses_law_18 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 18
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 18
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -15.27
+		character_spiritual_fulfillment_gain_mult = -0.90
+		clergy_opinion = -90
+		zealot_opinion = -90
+		spouse_opinion = -90
+	}
+}
+hp_tolerated_spouses_law_19 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 19
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 19
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -16.56
+		character_spiritual_fulfillment_gain_mult = -0.95
+		clergy_opinion = -95
+		zealot_opinion = -95
+		spouse_opinion = -95
+	}
+}
+hp_tolerated_spouses_law_20 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 20
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 20
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -17.89
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -100
+		zealot_opinion = -100
+		spouse_opinion = -100
+	}
+}
+hp_tolerated_spouses_law_21 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 21
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 21
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -19.25
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -105
+		zealot_opinion = -105
+		spouse_opinion = -105
+	}
+}
+hp_tolerated_spouses_law_22 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 22
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 22
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -20.64
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -110
+		zealot_opinion = -110
+		spouse_opinion = -110
+	}
+}
+hp_tolerated_spouses_law_23 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 23
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 23
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -22.06
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -115
+		zealot_opinion = -115
+		spouse_opinion = -115
+	}
+}
+hp_tolerated_spouses_law_24 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 24
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 24
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -23.52
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -120
+		zealot_opinion = -120
+		spouse_opinion = -120
+	}
+}
+hp_tolerated_spouses_law_25 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 25
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 25
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -25.00
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -125
+		zealot_opinion = -125
+		spouse_opinion = -125
+	}
+}
+hp_tolerated_spouses_law_26 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 26
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 26
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -26.51
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -130
+		zealot_opinion = -130
+		spouse_opinion = -130
+	}
+}
+hp_tolerated_spouses_law_27 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 27
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 27
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -28.06
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -135
+		zealot_opinion = -135
+		spouse_opinion = -135
+	}
+}
+hp_tolerated_spouses_law_28 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 28
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 28
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -29.63
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -140
+		zealot_opinion = -140
+		spouse_opinion = -140
+	}
+}
+hp_tolerated_spouses_law_29 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 29
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 29
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -31.23
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -145
+		zealot_opinion = -145
+		spouse_opinion = -145
+	}
+}
+hp_tolerated_spouses_law_30 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 30
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 30
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -32.86
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -150
+		zealot_opinion = -150
+		spouse_opinion = -150
+	}
+}
+hp_tolerated_spouses_law_31 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 31
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 31
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -34.52
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -155
+		zealot_opinion = -155
+		spouse_opinion = -155
+	}
+}
+hp_tolerated_spouses_law_32 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 32
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 32
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -36.20
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -160
+		zealot_opinion = -160
+		spouse_opinion = -160
+	}
+}
+hp_tolerated_spouses_law_33 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 33
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 33
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -37.91
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -165
+		zealot_opinion = -165
+		spouse_opinion = -165
+	}
+}
+hp_tolerated_spouses_law_34 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 34
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 34
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -39.65
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -170
+		zealot_opinion = -170
+		spouse_opinion = -170
+	}
+}
+hp_tolerated_spouses_law_35 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 35
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 35
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -41.41
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -175
+		zealot_opinion = -175
+		spouse_opinion = -175
+	}
+}
+hp_tolerated_spouses_law_36 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 36
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 36
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -43.20
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -180
+		zealot_opinion = -180
+		spouse_opinion = -180
+	}
+}
+hp_tolerated_spouses_law_37 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 37
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 37
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -45.01
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -185
+		zealot_opinion = -185
+		spouse_opinion = -185
+	}
+}
+hp_tolerated_spouses_law_38 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 38
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 38
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -46.85
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -190
+		zealot_opinion = -190
+		spouse_opinion = -190
+	}
+}
+hp_tolerated_spouses_law_39 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 39
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 39
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -48.71
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -195
+		zealot_opinion = -195
+		spouse_opinion = -195
+	}
+}
+hp_tolerated_spouses_law_40 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 40
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 40
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -50.60
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -200
+		zealot_opinion = -200
+		spouse_opinion = -200
+	}
+}
+hp_tolerated_spouses_law_41 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 41
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 41
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -52.51
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -205
+		zealot_opinion = -205
+		spouse_opinion = -205
+	}
+}
+hp_tolerated_spouses_law_42 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 42
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 42
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -54.44
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -210
+		zealot_opinion = -210
+		spouse_opinion = -210
+	}
+}
+hp_tolerated_spouses_law_43 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 43
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 43
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -56.39
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -215
+		zealot_opinion = -215
+		spouse_opinion = -215
+	}
+}
+hp_tolerated_spouses_law_44 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 44
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 44
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -58.37
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -220
+		zealot_opinion = -220
+		spouse_opinion = -220
+	}
+}
+hp_tolerated_spouses_law_45 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 45
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 45
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -60.37
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -225
+		zealot_opinion = -225
+		spouse_opinion = -225
+	}
+}
+hp_tolerated_spouses_law_46 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 46
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 46
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -62.40
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -230
+		zealot_opinion = -230
+		spouse_opinion = -230
+	}
+}
+hp_tolerated_spouses_law_47 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 47
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 47
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -64.44
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -235
+		zealot_opinion = -235
+		spouse_opinion = -235
+	}
+}
+hp_tolerated_spouses_law_48 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 48
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 48
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -66.51
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -240
+		zealot_opinion = -240
+		spouse_opinion = -240
+	}
+}
+hp_tolerated_spouses_law_49 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 49
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 49
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -68.60
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -245
+		zealot_opinion = -245
+		spouse_opinion = -245
+	}
+}
+hp_tolerated_spouses_law_50 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 50
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 50
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -70.71
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -250
+		zealot_opinion = -250
+		spouse_opinion = -250
+	}
+}
+hp_tolerated_spouses_law_51 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 51
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 51
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -72.84
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -255
+		zealot_opinion = -255
+		spouse_opinion = -255
+	}
+}
+hp_tolerated_spouses_law_52 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 52
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 52
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -75.00
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -260
+		zealot_opinion = -260
+		spouse_opinion = -260
+	}
+}
+hp_tolerated_spouses_law_53 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 53
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 53
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -77.17
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -265
+		zealot_opinion = -265
+		spouse_opinion = -265
+	}
+}
+hp_tolerated_spouses_law_54 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 54
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 54
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -79.36
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -270
+		zealot_opinion = -270
+		spouse_opinion = -270
+	}
+}
+hp_tolerated_spouses_law_55 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 55
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 55
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -81.58
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -275
+		zealot_opinion = -275
+		spouse_opinion = -275
+	}
+}
+hp_tolerated_spouses_law_56 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 56
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 56
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -83.81
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -280
+		zealot_opinion = -280
+		spouse_opinion = -280
+	}
+}
+hp_tolerated_spouses_law_57 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 57
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 57
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -86.07
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -285
+		zealot_opinion = -285
+		spouse_opinion = -285
+	}
+}
+hp_tolerated_spouses_law_58 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 58
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 58
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -88.34
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -290
+		zealot_opinion = -290
+		spouse_opinion = -290
+	}
+}
+hp_tolerated_spouses_law_59 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 59
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 59
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -90.64
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -295
+		zealot_opinion = -295
+		spouse_opinion = -295
+	}
+}
+hp_tolerated_spouses_law_60 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 60
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 60
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -92.95
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -300
+		zealot_opinion = -300
+		spouse_opinion = -300
+	}
+}
+hp_tolerated_spouses_law_61 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 61
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 61
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -95.29
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -305
+		zealot_opinion = -305
+		spouse_opinion = -305
+	}
+}
+hp_tolerated_spouses_law_62 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 62
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 62
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -97.64
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -310
+		zealot_opinion = -310
+		spouse_opinion = -310
+	}
+}
+hp_tolerated_spouses_law_63 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 63
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 63
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -100.01
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -315
+		zealot_opinion = -315
+		spouse_opinion = -315
+	}
+}
+hp_tolerated_spouses_law_64 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 64
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 64
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -102.40
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -320
+		zealot_opinion = -320
+		spouse_opinion = -320
+	}
+}
+hp_tolerated_spouses_law_65 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 65
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 65
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -104.81
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -325
+		zealot_opinion = -325
+		spouse_opinion = -325
+	}
+}
+hp_tolerated_spouses_law_66 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 66
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 66
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -107.24
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -330
+		zealot_opinion = -330
+		spouse_opinion = -330
+	}
+}
+hp_tolerated_spouses_law_67 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 67
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 67
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -109.68
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -335
+		zealot_opinion = -335
+		spouse_opinion = -335
+	}
+}
+hp_tolerated_spouses_law_68 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 68
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 68
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -112.15
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -340
+		zealot_opinion = -340
+		spouse_opinion = -340
+	}
+}
+hp_tolerated_spouses_law_69 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 69
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 69
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -114.63
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -345
+		zealot_opinion = -345
+		spouse_opinion = -345
+	}
+}
+hp_tolerated_spouses_law_70 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 70
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 70
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -117.13
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -350
+		zealot_opinion = -350
+		spouse_opinion = -350
+	}
+}
+hp_tolerated_spouses_law_71 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 71
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 71
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -119.65
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -355
+		zealot_opinion = -355
+		spouse_opinion = -355
+	}
+}
+hp_tolerated_spouses_law_72 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 72
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 72
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -122.19
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -360
+		zealot_opinion = -360
+		spouse_opinion = -360
+	}
+}
+hp_tolerated_spouses_law_73 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 73
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 73
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -124.74
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -365
+		zealot_opinion = -365
+		spouse_opinion = -365
+	}
+}
+hp_tolerated_spouses_law_74 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 74
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 74
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -127.31
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -370
+		zealot_opinion = -370
+		spouse_opinion = -370
+	}
+}
+hp_tolerated_spouses_law_75 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 75
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 75
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -129.90
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -375
+		zealot_opinion = -375
+		spouse_opinion = -375
+	}
+}
+hp_tolerated_spouses_law_76 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 76
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 76
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -132.51
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -380
+		zealot_opinion = -380
+		spouse_opinion = -380
+	}
+}
+hp_tolerated_spouses_law_77 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 77
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 77
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -135.13
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -385
+		zealot_opinion = -385
+		spouse_opinion = -385
+	}
+}
+hp_tolerated_spouses_law_78 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 78
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 78
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -137.78
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -390
+		zealot_opinion = -390
+		spouse_opinion = -390
+	}
+}
+hp_tolerated_spouses_law_79 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 79
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 79
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -140.43
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -395
+		zealot_opinion = -395
+		spouse_opinion = -395
+	}
+}
+hp_tolerated_spouses_law_80 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 80
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 80
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -143.11
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -400
+		zealot_opinion = -400
+		spouse_opinion = -400
+	}
+}
+hp_tolerated_spouses_law_81 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 81
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 81
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -145.80
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -405
+		zealot_opinion = -405
+		spouse_opinion = -405
+	}
+}
+hp_tolerated_spouses_law_82 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 82
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 82
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -148.51
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -410
+		zealot_opinion = -410
+		spouse_opinion = -410
+	}
+}
+hp_tolerated_spouses_law_83 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 83
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 83
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -151.23
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -415
+		zealot_opinion = -415
+		spouse_opinion = -415
+	}
+}
+hp_tolerated_spouses_law_84 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 84
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 84
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -153.97
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -420
+		zealot_opinion = -420
+		spouse_opinion = -420
+	}
+}
+hp_tolerated_spouses_law_85 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 85
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 85
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -156.73
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -425
+		zealot_opinion = -425
+		spouse_opinion = -425
+	}
+}
+hp_tolerated_spouses_law_86 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 86
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 86
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -159.51
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -430
+		zealot_opinion = -430
+		spouse_opinion = -430
+	}
+}
+hp_tolerated_spouses_law_87 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 87
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 87
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -162.30
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -435
+		zealot_opinion = -435
+		spouse_opinion = -435
+	}
+}
+hp_tolerated_spouses_law_88 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 88
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 88
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -165.10
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -440
+		zealot_opinion = -440
+		spouse_opinion = -440
+	}
+}
+hp_tolerated_spouses_law_89 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 89
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 89
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -167.92
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -445
+		zealot_opinion = -445
+		spouse_opinion = -445
+	}
+}
+hp_tolerated_spouses_law_90 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 90
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 90
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -170.76
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -450
+		zealot_opinion = -450
+		spouse_opinion = -450
+	}
+}
+hp_tolerated_spouses_law_91 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 91
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 91
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -173.62
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -455
+		zealot_opinion = -455
+		spouse_opinion = -455
+	}
+}
+hp_tolerated_spouses_law_92 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 92
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 92
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -176.49
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -460
+		zealot_opinion = -460
+		spouse_opinion = -460
+	}
+}
+hp_tolerated_spouses_law_93 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 93
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 93
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -179.37
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -465
+		zealot_opinion = -465
+		spouse_opinion = -465
+	}
+}
+hp_tolerated_spouses_law_94 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 94
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 94
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -182.27
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -470
+		zealot_opinion = -470
+		spouse_opinion = -470
+	}
+}
+hp_tolerated_spouses_law_95 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 95
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 95
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -185.19
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -475
+		zealot_opinion = -475
+		spouse_opinion = -475
+	}
+}
+hp_tolerated_spouses_law_96 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 96
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 96
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -188.12
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -480
+		zealot_opinion = -480
+		spouse_opinion = -480
+	}
+}
+hp_tolerated_spouses_law_97 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 97
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 97
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -191.07
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -485
+		zealot_opinion = -485
+		spouse_opinion = -485
+	}
+}
+hp_tolerated_spouses_law_98 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 98
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 98
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -194.03
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -490
+		zealot_opinion = -490
+		spouse_opinion = -490
+	}
+}
+hp_tolerated_spouses_law_99 = {
+	law_group_type = hp_tolerated_spouses_laws
+	index = 99
+
+	can_keep = {
+		has_variable = hp_tols_tier
+		var:hp_tols_tier = 99
+	}
+	potential = { always = no }
+	requires_approve = { always = no }
+	shown_in_encyclopedia = no
+	flag = hp_tolerated_spouses_cost
+
+	modifier = {
+		monthly_piety = -197.01
+		character_spiritual_fulfillment_gain_mult = -1.00
+		clergy_opinion = -495
+		zealot_opinion = -495
+		spouse_opinion = -495
+	}
+}

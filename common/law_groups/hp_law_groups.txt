@@ -3,3 +3,12 @@
 hp_virtuous_children_laws = {
 	cumulative = no
 }
+# What Tolerated concubinage and Tolerated Polygamy cost (hp_tolerated_laws.txt). Nobody without a number of theirs need be asked about the laws one by one
+hp_tolerated_concubines_laws = {
+	cumulative = no
+	can_have_group = { has_variable = hp_tol_tier }
+}
+hp_tolerated_spouses_laws = {
+	cumulative = no
+	can_have_group = { has_variable = hp_tols_tier }
+}
