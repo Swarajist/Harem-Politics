@@ -767,7 +767,7 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Childbirth:** a concubine who dies within a week of bearing her keeper's child, the child living and healthy (not
   sickly or ill), is elevated in death when his rite has either elevating Concubine Mothers doctrine (the child's gender
   and recognition don't matter). Dying while pregnant does not count.
-- **Harem Keeper:** a eunuch gets the Keeper's own +10 only; the eunuch tradition's +30 (inside vanilla's
+- **Harem Keeper:** a eunuch gets the Keeper's own bonus only (20 now); the eunuch tradition's +30 (inside vanilla's
   `general_aptitude_bonus`) no longer stacks (`hp_keeper_general_aptitude_bonus`, a copy without it).
 - **Focus:** Seducer joins the traits that let the ruler change a harem child's focus (Administrator was already there).
 - **Favor tooltip:** the bonus favor lines and the tier thresholds are gone.
@@ -889,8 +889,12 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   `hp_tolerated_concubines_law_N`, `hp_tolerated_spouses_law_N`; the same numbers). Rulers only. Too Few Spouses is still a modifier.
 - **The Warden** can't be a consort: they aren't in the list, and one who has the post loses it.
 - **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
-  Beside eunuchs and kinswomen, a woman with the Devoted (nun) or Devoted Widow trait can have it: neither can marry, so she is never a
-  consort in waiting, and few courtiers have them. No bonus to her aptitude for it. The Search doesn't look for her.
+  The post is open to eunuchs and to anyone of the harem's sex with more than 12 stewardship, never to the ruler's family or consorts
+  (`hp_harem_keeper_candidate_trigger`); a relative who has it already keeps it, a Keeper who becomes a consort loses it. A eunuch has 20 aptitude for it (was 10), a relative
+  none for their place in the family, and the levels begin at 15, 30, 50 and 70 (were 20, 40, 60, 80).
+- **The Search:** with eunuchs at hand (Ghilman, or a tradition that has the Chief Eunuch) the first candidate is a eunuch, Average or Good, Excellent for a ruler with a
+  Stewardship or Intrigue lifestyle trait or 20 in either (medium gold); without, an able steward of the harem's sex. The second is always a less able steward (minor gold).
+  Without, a ruler with 20 learning can also try a eunuch, Average or Good, for half as much again (`hp_keeper_search_trial_cost`). Relatives no longer come.
 - **Concubine Elevation** is the doctrine group's name now (was Concubine Mothers), with No, Favored and Any Elevation; the names no longer change with the gender that rules.
   Setting an Elevated Concubine aside costs 100 piety (was 400). When one becomes Elevated comes first in the list: the game lists a doctrine's points in the order it first
   meets their parameters anywhere, and the interaction to set one aside, read before the doctrines, named the piety one.
@@ -1183,8 +1187,7 @@ After a design review. Principle: the game never forces the player to work the s
   government or with vanilla's other exemptions (hp_harem_keeper_revoke_cost_value).
 - **The Chief Eunuch** is vanilla's position, untouched, for the cultures vanilla gives it to.
 - **Search for a Harem Keeper** (hp_search_harem_keeper_decision, hp_keeper_search.0001; also a button at the empty seat):
-  once a year. A modest eunuch (minor gold), a good one (medium gold), an excellent one (medium gold) for a ruler with a
-  Stewardship or Intrigue lifestyle trait or 20 in either skill, and the most able kinswoman at court (free).
+  once a year. Who comes: 22q.
 - **Harem Fête** (hp_harem_fete_decision, hp_splendor.0002): every five years. For the family (+30 Splendor, consorts'
   favor, kin's opinion, stress), for the dignitaries (+40, powerful vassals' and allies' opinion, prestige) or for the
   spectacle (+100, court grandeur, a little stress). The Splendor goes to the stock, so it fades towards the Baseline.
@@ -1284,7 +1287,7 @@ Replaces the drift of two separate holds, and with it all authority that no one 
 - **Aptitude** (2026-12-24, in place of Standing): both offices have a real one, 0 to 100 in the game's five levels, and each level one officer has
   over the other is worth 5 (20 at most). Head (`hp_harem_head_aptitude_value`): diplomacy and intrigue up to 50, place in the family,
   favor (kin: the ruler's opinion) up to 25, 5 for the heir's parent, traits. Keeper (`hp_harem_keeper_aptitude_value`): stewardship and
-  intrigue, 10 for a eunuch or a kinswoman's place in the family, years of service up to 15, traits; no longer measured against the Head's.
+  intrigue, 20 for a eunuch, years of service up to 15, traits; no longer measured against the Head's.
   Place in the family (`hp_officer_place_value`, shown by name, as Mother or Primary Spouse): mother or grandmother 25; primary spouse, a spouse of the overlord's family, sister, aunt or
   daughter 20; any other 10. The tasks still go by authority.
 - **Household spending** gives the Keeper 2 a level: Low 2, Medium 4, High 6, Lavish 8.

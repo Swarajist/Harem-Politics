@@ -582,8 +582,23 @@ hp_harem_head_aptitude_value = {
 	min = 0
 }
 
-# The Harem Keeper: stewardship and intrigue, each at its fullest only at 40; a eunuch 10 (and not the eunuch tradition's 30 as well),
-# or a kinswoman's place in the family; years of service, 15 at most (var:hp_auth_keeper_seasoning, 0 to 40); and their traits
+# Anyone but a eunuch needs more stewardship than this to be Harem Keeper (hp_harem_keeper_candidate_trigger)
+hp_harem_keeper_least_stewardship = 12
+# What a eunuch costs a ruler whose culture knows none (hp_keeper_search.0001)
+hp_keeper_search_trial_cost = {
+	value = medium_gold_value
+	multiply = 1.5
+}
+# Root = a ruler. The chance that whoever the search brings is a woman: they are of the harem's sex (hp_harem_sex_trigger)
+hp_keeper_search_female_chance = {
+	value = 100
+	if = {
+		limit = { root = { is_female = yes } }
+		value = 0
+	}
+}
+# The Harem Keeper: stewardship and intrigue, each at its fullest only at 40; a eunuch 20 (and not the eunuch tradition's 30 as well);
+# years of service, 15 at most (var:hp_auth_keeper_seasoning, 0 to 40); and their traits
 hp_harem_keeper_aptitude_value = {
 	value = 0
 	add = {
@@ -599,16 +614,9 @@ hp_harem_keeper_aptitude_value = {
 		desc = court_position_skill_intrigue
 	}
 	if = {
-		limit = {
-			liege ?= { save_temporary_scope_as = hp_officer_liege }
-			is_close_or_extended_family_of = scope:hp_officer_liege
-		}
-		add = hp_officer_place_value
-	}
-	else_if = {
 		limit = { is_eunuch_trigger = yes }
 		add = {
-			value = 10
+			value = 20
 			desc = court_position_eunuch_trait
 		}
 	}

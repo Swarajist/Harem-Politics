@@ -30,12 +30,23 @@ hp_search_harem_keeper_decision = {
 	}
 
 	effect = {
-		custom_tooltip = hp_search_harem_keeper_decision_effect_tt
 		if = {
-			limit = { hp_keeper_search_renowned_trigger = yes }
-			custom_tooltip = hp_search_harem_keeper_renowned_tt
+			limit = { hp_keeper_search_eunuch_access_trigger = yes }
+			custom_tooltip = hp_search_harem_keeper_eunuch_tt
+			if = {
+				limit = { hp_keeper_search_renowned_trigger = yes }
+				custom_tooltip = hp_search_harem_keeper_renowned_tt
+			}
+			else = { custom_tooltip = hp_search_harem_keeper_not_renowned_tt }
 		}
-		else = { custom_tooltip = hp_search_harem_keeper_not_renowned_tt }
+		else = {
+			custom_tooltip = hp_search_harem_keeper_decision_effect_tt
+			if = {
+				limit = { hp_keeper_search_trial_trigger = yes }
+				custom_tooltip = hp_search_harem_keeper_trial_tt
+			}
+			else = { custom_tooltip = hp_search_harem_keeper_no_trial_tt }
+		}
 		hidden_effect = {
 			trigger_event = {
 				id = hp_keeper_search.0001

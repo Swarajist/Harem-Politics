@@ -43,9 +43,43 @@ hp_employs_harem_eunuch_trigger = {
 	}
 }
 
+# Scope: a character. They could be $LIEGE$'s Harem Keeper: a eunuch, or a good steward of the harem's sex; the ruler's family and
+# consorts never, as their place is the Head's
+hp_harem_keeper_candidate_trigger = {
+	OR = {
+		AND = {
+			is_male = yes
+			is_eunuch_trigger = yes
+		}
+		AND = {
+			stewardship > hp_harem_keeper_least_stewardship
+			hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+		}
+	}
+	NOR = {
+		is_consort_of = $LIEGE$
+		is_close_or_extended_family_of = $LIEGE$
+	}
+}
+
 ### The Search for a Harem Keeper (hp_keeper_search.0001) ###
-# Scope: a ruler. An excellent Keeper comes to one known for what the office asks: a trait of the Stewardship or Intrigue
-# lifestyle, or 20 in either skill (as an excellent physician comes to the learned, health.3001)
+# Scope: a ruler. Eunuchs can be had where their culture has Ghilman, or keeps them at court (Court Eunuchs, the Byzantine
+# and Chinese traditions)
+hp_keeper_search_eunuch_access_trigger = {
+	culture ?= {
+		OR = {
+			has_innovation = innovation_ghilman
+			has_cultural_parameter = can_appoint_chief_eunuch
+		}
+	}
+}
+# Scope: a ruler. Where they can't, one who has read enough can try the foreign custom
+hp_keeper_search_trial_trigger = {
+	hp_keeper_search_eunuch_access_trigger = no
+	learning >= extremely_high_skill_rating
+}
+# Scope: a ruler who can have a eunuch. An excellent one comes to a ruler known for what the office asks: a trait of the Stewardship or
+# Intrigue lifestyle, or 20 in either skill (as an excellent physician comes to the learned, health.3001)
 hp_keeper_search_renowned_trigger = {
 	OR = {
 		has_stewardship_lifestyle_trait_trigger = yes
@@ -54,21 +88,12 @@ hp_keeper_search_renowned_trigger = {
 		intrigue >= extremely_high_skill_rating
 	}
 }
-# Scope: a character in the pool. A eunuch who could keep the harem
-hp_keeper_search_eunuch_trigger = {
-	is_male = yes
-	is_eunuch_trigger = yes
+# Scope: a character in the pool, scope:hp_keeper_search_ruler set. Someone who could keep the harem
+hp_keeper_search_pool_trigger = {
 	is_available_healthy_ai_adult = yes
 	is_landed = no
+	is_married = no
+	is_concubine = no
 	NOT = { has_trait = blind }
-}
-# Scope: a courtier, scope:hp_keeper_search_ruler set. A kinswoman who could, and would be good at it
-hp_keeper_search_kinswoman_trigger = {
-	is_female = yes
-	is_available_healthy_ai_adult = yes
-	is_close_or_extended_family_of = scope:hp_keeper_search_ruler
-	NOT = { is_consort_of = scope:hp_keeper_search_ruler }
-	NOT = { scope:hp_keeper_search_ruler.var:hp_auth_head_char ?= this }
-	court_position_does_not_already_have_a_job_trigger = yes
-	aptitude:hp_harem_keeper_court_position >= 2
+	hp_harem_keeper_candidate_trigger = { LIEGE = scope:hp_keeper_search_ruler }
 }

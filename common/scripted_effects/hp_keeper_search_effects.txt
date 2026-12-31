@@ -1,0 +1,97 @@
+﻿## Harem Politics: the Search for a Harem Keeper (hp_keeper_search.0001). Root = the ruler ##
+# A eunuch at the capital, saved as $SCOPE$
+hp_keeper_search_create_eunuch_effect = {
+	create_character = {
+		location = root.capital_province
+		gender_female_chance = 0
+		age = { 25 55 }
+		culture = root.culture
+		faith = root.faith
+		rite = root.rite
+		random_traits_list = {
+			count = 1
+			education_stewardship_2 = {}
+			education_stewardship_3 = {}
+			education_intrigue_2 = {}
+			education_intrigue_3 = {}
+		}
+		random_traits_list = {
+			count = 1
+			eunuch_1 = {}
+			beardless_eunuch = {}
+		}
+		random_traits = yes
+		stewardship = { 8 14 }
+		intrigue = { 6 12 }
+		save_scope_as = $SCOPE$
+		after_creation = { add_character_flag = created }
+	}
+}
+# Someone else, of the harem's sex and a good steward
+hp_keeper_search_create_steward_effect = {
+	create_character = {
+		location = root.capital_province
+		gender_female_chance = hp_keeper_search_female_chance
+		age = { 30 55 }
+		culture = root.capital_province.culture
+		faith = root.capital_province.faith
+		rite = root.capital_province.rite
+		random_traits_list = {
+			count = 1
+			education_stewardship_$EDUCATION$ = {}
+		}
+		random_traits = yes
+		stewardship = { $LEAST$ $MOST$ }
+		intrigue = { 5 10 }
+		save_scope_as = $SCOPE$
+		after_creation = { add_character_flag = created }
+	}
+	# Traits can take from it
+	scope:$SCOPE$ = {
+		hidden_effect = {
+			while = {
+				count = 15
+				if = {
+					limit = { stewardship <= hp_harem_keeper_least_stewardship }
+					add_stewardship_skill = 1
+				}
+			}
+		}
+	}
+}
+# Scope: someone the search made. The traits they were given can put them out of the aptitude levels meant for them, $LEAST$ to $MOST$
+# (0 terrible to 4 excellent). Down goes only intrigue, as the office asks for stewardship
+hp_keeper_search_fit_effect = {
+	hidden_effect = {
+		while = {
+			count = 25
+			if = {
+				limit = { aptitude:hp_harem_keeper_court_position < $LEAST$ }
+				add_stewardship_skill = 1
+				add_intrigue_skill = 1
+			}
+		}
+		while = {
+			count = 25
+			if = {
+				limit = {
+					aptitude:hp_harem_keeper_court_position > $MOST$
+					intrigue > 0
+				}
+				add_intrigue_skill = -1
+			}
+		}
+	}
+}
+# Whoever is chosen joins the court and has the office
+hp_keeper_search_appoint_effect = {
+	pay_treasury_or_gold = {
+		target = $WHO$
+		value = $COST$
+	}
+	hidden_effect = { add_courtier = $WHO$ }
+	appoint_court_position = {
+		recipient = $WHO$
+		court_position = hp_harem_keeper_court_position
+	}
+}
