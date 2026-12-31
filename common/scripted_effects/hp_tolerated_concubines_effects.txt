@@ -1,6 +1,6 @@
 ﻿## Harem Politics: Tolerated concubinage ##
 
-# Root = a character. What Tolerated concubinage costs a ruler (hp_tolerated_concubines_law_N, hp_tolerated_laws.txt), N = their number of concubines when their rite tolerates concubinage,
+# Root = a character. What Tolerated concubinage costs a ruler (hp_tolerated_concubines_law_N, hp_tolerated_laws.txt), N = their number of concubines where concubinage costs them (hp_concubinage_costs_trigger),
 # at most 100. Changed only when the number does (var:hp_tol_tier), or when the law has gone: a late ruler's put in its place, or no lands for a while
 hp_tolerated_concubines_refresh_effect = {
 	save_temporary_scope_value_as = {

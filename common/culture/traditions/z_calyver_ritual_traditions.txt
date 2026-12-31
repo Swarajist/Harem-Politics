@@ -156,14 +156,16 @@ tradition_polygamous = {
 	}
 	
 	partners = {
-		# Harem Politics: as many as one likes, as the faiths have it (vanilla: 4). Muslims keep to four all the same (hp_allowed_more_spouses_trigger)
+		# Harem Politics: as many as one likes, as the faiths have it (vanilla: 4), Muslims too (hp_ignores_faith_spouse_limit)
 		number_of_spouses = 999
 	}
 
 	parameters = {
 		allows_polygamy = yes
 		hp_unrestricted_spouses = yes
+		hp_ignores_faith_spouse_limit = yes
 		hp_tolerated_polygamy_free = yes
+		hp_forbidden_polygamy_costs = yes
 		hp_lawful_polygamy_fascination = yes
 	}
 	
@@ -267,6 +269,7 @@ tradition_concubines = {
 		allows_concubinage = yes
 		hp_unrestricted_concubines = yes
 		hp_tolerated_concubines_free = yes
+		hp_forbidden_concubinage_costs = yes
 		hp_unrestricted_concubines_fascination = yes
 	}
 	
@@ -369,11 +372,9 @@ tradition_harem = {
 	parameters = {
 		allows_polygamy = yes
 		allows_concubinage = yes
-		hp_unrestricted_spouses = yes
-		hp_unrestricted_concubines = yes
-		hp_tolerated_polygamy_free = yes
-		hp_tolerated_concubines_free = yes
-		hp_harem_fascination = yes
+		hp_unrestricted_consorts = yes
+		hp_tolerated_harem_free = yes
+		hp_forbidden_harem_costs = yes
 		hp_harem_upkeep_reduced = yes
 		hp_harem_keeper_eunuchs = yes
 	}

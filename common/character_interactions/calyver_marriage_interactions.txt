@@ -1237,7 +1237,7 @@ find_concubine = {
 		scope:puppet_or_actor = {
 			custom_tooltip = {
 				text = take_concubine_mourning_actor
-				NOT = { has_character_modifier = mourner_modifier }
+				hp_mourning_restricts_trigger = no
 			}
 		}
 		custom_description = {
@@ -2030,7 +2030,7 @@ offer_concubine = {
 		scope:recipient = {
 			custom_tooltip = {
 				text = take_concubine_mourning_recipient
-				NOT = { has_character_modifier = mourner_modifier }
+				hp_mourning_restricts_trigger = no
 			}
 		}
 
@@ -3802,7 +3802,7 @@ request_concubine_interaction = {
 			# Mourning: actor cannot request concubines while mourning
 			custom_tooltip = {
 				text = take_concubine_mourning_actor
-				NOT = { has_character_modifier = mourner_modifier }
+				hp_mourning_restricts_trigger = no
 			}
 		}
 		custom_tooltip = {

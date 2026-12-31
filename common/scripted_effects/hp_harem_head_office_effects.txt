@@ -42,6 +42,11 @@ hp_harem_head_office_sync_effect = {
 			recipient = scope:hp_office_new_head
 			court_position = hp_harem_head_court_position
 		}
+		# Their other tasks' office comes the day after (hp_duties_sync_effect)
+		trigger_event = {
+			id = calyver_household.0003
+			days = 1
+		}
 	}
 	# A new Head goes on with the last one's task (hp_duty_hold_effect); without a Head there is none
 	if = {

@@ -1199,15 +1199,19 @@ calyver_harem_authority_settle_effect = {
 # once in what the ruler earns, and lets only one of the two go on at a time.
 
 # Scope: a ruler, once the seats are known (calyver_harem_authority_sync_effect). The Keeper has the office while both seats are
-# filled, and nobody else does. Supporting a side ends with it
+# filled, from the day after they became Keeper (hp_office_day_effect), and nobody else does. Supporting a side ends with it
+#	hp_support_first: it was given on a later day than the Keeper's own. An heir takes over the late ruler's officers all on one day, and in saves from
+#	before 2027-01-01 it may be the same day: there it is given anew
 calyver_harem_authority_support_office_effect = {
 	save_temporary_scope_as = hp_auth_backer
+	hp_office_day_unknown_effect = { OFFICE = keeper }
 	random_court_position_holder = {
 		type = hp_harem_support_court_position
 		limit = {
 			OR = {
 				NOT = { has_court_position = hp_harem_keeper_court_position }
 				scope:hp_auth_backer = { calyver_harem_authority_flashpoint_trigger = no }
+				scope:hp_auth_backer = { NOT = { has_variable = hp_support_first } }
 			}
 		}
 		save_temporary_scope_as = hp_auth_support_old
@@ -1223,26 +1227,26 @@ calyver_harem_authority_support_office_effect = {
 			calyver_harem_authority_flashpoint_trigger = yes
 			exists = court_position:hp_harem_keeper_court_position
 			NOT = { employs_court_position = hp_harem_support_court_position }
+			hp_keeper_office_days >= 1
 		}
 		court_position:hp_harem_keeper_court_position = { save_temporary_scope_as = hp_auth_support_new }
-		# Listed after the Keeper's own office if it is given on the same day (hp_office_day_effect)
-		if = {
-			limit = {
-				has_variable = hp_keeper_office_day
-				hp_keeper_office_days < 1
-			}
-			set_variable = hp_support_last
-		}
-		else = { remove_variable = hp_support_last }
+		set_variable = hp_support_first
 		appoint_court_position = {
 			recipient = scope:hp_auth_support_new
 			court_position = hp_harem_support_court_position
 		}
 	}
+	remove_variable = hp_support_last
+	# A new Keeper goes on with it: it waits for the day their office does
 	if = {
 		limit = {
 			has_variable = hp_auth_support
 			NOT = { employs_court_position = hp_harem_support_court_position }
+			OR = {
+				calyver_harem_authority_flashpoint_trigger = no
+				NOT = { exists = court_position:hp_harem_keeper_court_position }
+				hp_keeper_office_days >= 1
+			}
 		}
 		calyver_harem_authority_support_stop_effect = yes
 	}

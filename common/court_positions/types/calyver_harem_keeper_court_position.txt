@@ -61,6 +61,24 @@ hp_harem_keeper_court_position = {
 	valid_character = {
 		scope:employee = {
 			base_court_position_validity_trigger = { EMPLOYER = scope:liege }
+			# Who can be one (hp_harem_keeper_candidate_trigger, above), told here because the list only leaves the others out. One in office stays
+			custom_tooltip = {
+				text = hp_harem_keeper_able_tt
+				trigger_if = {
+					limit = { NOT = { has_court_position = hp_harem_keeper_court_position } }
+					hp_harem_keeper_able_trigger = { LIEGE = scope:liege }
+				}
+			}
+			custom_tooltip = {
+				text = hp_harem_keeper_no_kin_tt
+				trigger_if = {
+					limit = { NOT = { has_court_position = hp_harem_keeper_court_position } }
+					hp_harem_keeper_no_kin_trigger = { LIEGE = scope:liege }
+				}
+				trigger_else = {
+					NOT = { is_consort_of = scope:liege }
+				}
+			}
 			# Harem Politics: the Head of the Harem cannot keep it against herself
 			custom_tooltip = {
 				text = hp_harem_keeper_not_the_head_tt
@@ -69,11 +87,6 @@ hp_harem_keeper_court_position = {
 						var:hp_auth_head_char ?= scope:employee
 					}
 				}
-			}
-			# Nor a consort, whom they serve
-			custom_tooltip = {
-				text = hp_warden_not_a_consort_tt
-				NOT = { is_consort_of = scope:liege }
 			}
 			custom_tooltip = {
 				text = none_does_not_have_a_full_time_job

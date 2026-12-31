@@ -23,6 +23,7 @@
  bride_show_decision_confirm: "Issue the Call"
 
  mourning_bride_show: "You are currently mourning"
+ hp_mourning_cannot_marry_tt: "Cannot initiate [marriage|E] while mourning"
  crown_authority_bride_show: "You need higher [crown_authority|E]"
  imperial_bureaucracy_bride_show: "You need higher [imperial_bureaucracy|E]"
  contagious_disease_bride_show: "You have a contagious disease"

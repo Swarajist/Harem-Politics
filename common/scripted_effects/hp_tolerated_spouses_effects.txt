@@ -1,6 +1,6 @@
 ﻿## Harem Politics: Tolerated Polygamy ##
 
-# Root = a character. What Tolerated Polygamy costs a ruler (hp_tolerated_spouses_law_N, hp_tolerated_laws.txt), N = their number of spouses less one when their rite tolerates polygamy,
+# Root = a character. What Tolerated Polygamy costs a ruler (hp_tolerated_spouses_law_N, hp_tolerated_laws.txt), N = their number of spouses less one where polygamy costs them (hp_polygamy_costs_trigger),
 # at most 99. Changed only when the number does (var:hp_tols_tier), or when the law has gone: a late ruler's put in its place, or no lands for a while
 hp_tolerated_spouses_refresh_effect = {
 	save_temporary_scope_value_as = {

@@ -1,7 +1,8 @@
 ﻿## Harem Politics: step-family scripted relations (hp_step_relations.txt) ##
 # hp_step_mother/_father, and hp_step_daughter/_son back:	the target is or was married to the owner's parent
-# hp_parent_concubine <-> hp_keeper_child:	the target is or was a concubine of the owner's parent
-# hp_concubine_in_law <-> hp_keeper_parent:	the target is or was a concubine of the owner's child
+# hp_father_concubine/hp_mother_concubine, and hp_keeper_child back:	the target is or was a concubine of the owner's parent
+# hp_son_concubine/hp_daughter_concubine, and hp_keeper_parent back:	the target is or was a concubine of the owner's child
+# hp_step_sister/_brother, hp_sister_in_law/_brother_in_law, hp_brother_concubine/hp_sister_concubine:	horizontal affinity, for the player only
 # Hooks are in hp_step_relations_on_actions.txt and only run for player families, to keep saves small.
 # Every effect checks has_relation first, so running one twice is harmless.
 # Parameters are always saved scopes (never this/prev), since they get passed into other scopes.
@@ -40,11 +41,7 @@ hp_step_relations_link_parent_partner_effect = {
 					$PARTNER$ = { any_former_spouse = { even_if_dead = yes this = $PARENT$ } }
 				}
 			}
-			# Step-parent wins over parent's concubine
-			if = {
-				limit = { has_relation_hp_parent_concubine = $PARTNER$ }
-				remove_relation_hp_parent_concubine = $PARTNER$
-			}
+			# Step-parent wins over parent's concubine (opposites)
 			hp_step_relations_set_step_effect = { PARENT = $PARENT$ PARTNER = $PARTNER$ }
 		}
 		else_if = {
@@ -53,18 +50,40 @@ hp_step_relations_link_parent_partner_effect = {
 					has_relation_hp_step_mother = $PARTNER$
 					has_relation_hp_step_father = $PARTNER$
 				}
-				NOT = { has_relation_hp_parent_concubine = $PARTNER$ }
-				$PARTNER$ = { NOT = { var:hp_untied_from ?= $PARENT$ } }
+				NOR = {
+					has_relation_hp_father_concubine = $PARTNER$
+					has_relation_hp_mother_concubine = $PARTNER$
+				}
 				OR = {
 					$PARENT$ = { any_concubine = { this = $PARTNER$ } }
 					$PARENT$ = { any_former_concubine = { this = $PARTNER$ } }
 					$PARTNER$ = { any_former_concubinist = { even_if_dead = yes this = $PARENT$ } }
 				}
 			}
-			set_relation_hp_parent_concubine = {
-				target = $PARTNER$
-				reason = hp_parent_concubine_reason
-				involved_character = $PARENT$
+			if = {
+				limit = { $PARENT$ = { is_female = yes } }
+				set_relation_hp_mother_concubine = {
+					target = $PARTNER$
+					reason = hp_parent_concubine_reason
+					involved_character = $PARENT$
+				}
+			}
+			else = {
+				set_relation_hp_father_concubine = {
+					target = $PARTNER$
+					reason = hp_parent_concubine_reason
+					involved_character = $PARENT$
+				}
+			}
+			$PARTNER$ = {
+				if = {
+					limit = { NOT = { has_relation_hp_keeper_child = scope:hp_sr_owner } }
+					set_relation_hp_keeper_child = {
+						target = scope:hp_sr_owner
+						reason = hp_keeper_child_reason
+						involved_character = $PARENT$
+					}
+				}
 			}
 		}
 	}
@@ -163,10 +182,12 @@ hp_step_relations_link_child_concubine_effect = {
 				NOR = {
 					this = scope:hp_sr_owner
 					is_child_of = scope:hp_sr_owner
-					var:hp_untied_from ?= $CHILD$
 				}
 			}
-			NOT = { has_relation_hp_concubine_in_law = $CONCUBINE$ }
+			NOR = {
+				has_relation_hp_son_concubine = $CONCUBINE$
+				has_relation_hp_daughter_concubine = $CONCUBINE$
+			}
 			# Once the two are or were consorts themselves the in-law link is superseded
 			NOR = {
 				is_spouse_of = $CONCUBINE$
@@ -177,10 +198,30 @@ hp_step_relations_link_child_concubine_effect = {
 				any_former_concubinist = { even_if_dead = yes this = $CONCUBINE$ }
 			}
 		}
-		set_relation_hp_concubine_in_law = {
-			target = $CONCUBINE$
-			reason = hp_concubine_in_law_reason
-			involved_character = $CHILD$
+		if = {
+			limit = { $CHILD$ = { is_female = yes } }
+			set_relation_hp_daughter_concubine = {
+				target = $CONCUBINE$
+				reason = hp_child_concubine_reason
+				involved_character = $CHILD$
+			}
+		}
+		else = {
+			set_relation_hp_son_concubine = {
+				target = $CONCUBINE$
+				reason = hp_child_concubine_reason
+				involved_character = $CHILD$
+			}
+		}
+		$CONCUBINE$ = {
+			if = {
+				limit = { NOT = { has_relation_hp_keeper_parent = scope:hp_sr_owner } }
+				set_relation_hp_keeper_parent = {
+					target = scope:hp_sr_owner
+					reason = hp_keeper_parent_reason
+					involved_character = $CHILD$
+				}
+			}
 		}
 	}
 }
@@ -219,22 +260,44 @@ hp_step_relations_update_keeper_effect = {
 }
 
 # Scope: a player character (game start, or the player switched to them).
-# Them to their parents' partners and their children's concubines; their living children to their own partners.
+# Them to their parents' partners, their children's concubines and their horizontal affinity; their living children to their own partners.
 hp_step_relations_update_player_family_effect = {
 	save_temporary_scope_as = hp_sr_player
+	hp_step_relations_untied_back_effect = yes
 	hp_step_relations_update_child_effect = yes
 	hp_step_relations_update_keeper_effect = yes
+	hp_step_relations_update_sides_effect = yes
 	every_child = {
 		hp_step_relations_link_parent_partners_effect = { PARENT = scope:hp_sr_player }
 	}
-	# What an older save still calls Step-parent, for the children's other parents and the siblings
+	# What an older save still calls Step-parent or Parent's Concubine, for the children's other parents and the siblings
 	every_child = {
-		limit = { any_relation = { type = hp_step_parent } }
+		limit = { hp_has_retired_step_relation_trigger = yes }
 		hp_step_relations_update_child_effect = yes
 	}
 	every_sibling = {
-		limit = { any_relation = { type = hp_step_parent } }
+		limit = { hp_has_retired_step_relation_trigger = yes }
 		hp_step_relations_update_child_effect = yes
+	}
+}
+
+# Scope: a player. Saves from 2026-12-31: a childless concubine lost the trait and all kinship to her ruler's family when he died (var:hp_untied_from). Those at
+# the player's court have both back
+hp_step_relations_untied_back_effect = {
+	every_courtier = {
+		limit = { has_variable = hp_untied_from }
+		remove_variable = hp_untied_from
+		if = {
+			limit = {
+				NOR = {
+					has_trait = hp_concubine
+					has_trait = hp_concubine_elevated
+					has_trait = hp_former_concubine
+					has_trait = hp_former_concubine_elevated
+				}
+			}
+			add_trait = hp_former_concubine
+		}
 	}
 }
 
@@ -260,55 +323,273 @@ hp_step_relations_newborn_effect = {
 }
 
 # Scope: one of two characters who just became consorts of each other. OTHER = the other one.
-# Drops any step-family link between them, from both sides.
+# Drops any kinship by marriage between them, from both sides.
 hp_step_relations_supersede_effect = {
 	save_temporary_scope_as = hp_sr_superseding
-	hp_step_relations_drop_step_effect = { OTHER = $OTHER$ }
-	$OTHER$ = {
-		hp_step_relations_drop_step_effect = { OTHER = scope:hp_sr_superseding }
-	}
 	if = {
-		limit = { has_relation_hp_step_parent = $OTHER$ }
-		remove_relation_hp_step_parent = $OTHER$
-	}
-	if = {
-		limit = { has_relation_hp_step_child = $OTHER$ }
-		remove_relation_hp_step_child = $OTHER$
-	}
-	if = {
-		limit = { has_relation_hp_parent_concubine = $OTHER$ }
-		remove_relation_hp_parent_concubine = $OTHER$
-	}
-	if = {
-		limit = { has_relation_hp_keeper_child = $OTHER$ }
-		remove_relation_hp_keeper_child = $OTHER$
-	}
-	if = {
-		limit = { has_relation_hp_concubine_in_law = $OTHER$ }
-		remove_relation_hp_concubine_in_law = $OTHER$
-	}
-	if = {
-		limit = { has_relation_hp_keeper_parent = $OTHER$ }
-		remove_relation_hp_keeper_parent = $OTHER$
+		limit = {
+			OR = {
+				hp_has_affinity_relation_trigger = { OTHER = $OTHER$ }
+				$OTHER$ = {
+					hp_has_affinity_relation_trigger = { OTHER = scope:hp_sr_superseding }
+				}
+			}
+		}
+		hp_step_relations_drop_all_effect = { OTHER = $OTHER$ }
+		$OTHER$ = {
+			hp_step_relations_drop_all_effect = { OTHER = scope:hp_sr_superseding }
+		}
 	}
 }
 
-# Scope: one of two characters. OTHER = the other one. Drops this one's step relation toward them.
-hp_step_relations_drop_step_effect = {
+# Scope: one of two who just married, OTHER = the other one. The game itself names the in-laws of a marriage for as long as it lasts, so a player among them, or
+# among their siblings, has no relation of ours for it beside that: OTHER may have been a concubine until now
+hp_step_relations_marriage_sides_effect = {
+	save_temporary_scope_as = hp_sr_side_married
 	if = {
-		limit = { has_relation_hp_step_mother = $OTHER$ }
-		remove_relation_hp_step_mother = $OTHER$
+		limit = { is_ai = no }
+		$OTHER$ = {
+			every_sibling = {
+				hp_step_relations_drop_in_law_effect = { OTHER = scope:hp_sr_side_married }
+			}
+		}
 	}
-	if = {
-		limit = { has_relation_hp_step_father = $OTHER$ }
-		remove_relation_hp_step_father = $OTHER$
+	every_sibling = {
+		limit = { is_ai = no }
+		hp_step_relations_drop_in_law_effect = { OTHER = $OTHER$ }
 	}
-	if = {
-		limit = { has_relation_hp_step_daughter = $OTHER$ }
-		remove_relation_hp_step_daughter = $OTHER$
+}
+hp_step_relations_drop_in_law_effect = {
+	save_temporary_scope_as = hp_sr_side_dropping
+	hp_step_relations_drop_one_effect = { REL = hp_sister_in_law OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_brother_in_law OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_brother_concubine OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_sister_concubine OTHER = $OTHER$ }
+	$OTHER$ = {
+		hp_step_relations_drop_one_effect = { REL = hp_sister_in_law OTHER = scope:hp_sr_side_dropping }
+		hp_step_relations_drop_one_effect = { REL = hp_brother_in_law OTHER = scope:hp_sr_side_dropping }
+		hp_step_relations_drop_one_effect = { REL = hp_brother_concubine OTHER = scope:hp_sr_side_dropping }
+		hp_step_relations_drop_one_effect = { REL = hp_sister_concubine OTHER = scope:hp_sr_side_dropping }
 	}
+}
+
+# Scope: one of two characters. OTHER = the other one. Drops this one's relations toward them.
+hp_step_relations_drop_all_effect = {
+	hp_step_relations_drop_one_effect = { REL = hp_step_mother OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_step_father OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_step_daughter OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_step_son OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_father_concubine OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_mother_concubine OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_keeper_child OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_son_concubine OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_daughter_concubine OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_keeper_parent OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_step_sister OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_step_brother OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_sister_in_law OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_brother_in_law OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_brother_concubine OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_sister_concubine OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_step_parent OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_step_child OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_parent_concubine OTHER = $OTHER$ }
+	hp_step_relations_drop_one_effect = { REL = hp_concubine_in_law OTHER = $OTHER$ }
+}
+hp_step_relations_drop_one_effect = {
 	if = {
-		limit = { has_relation_hp_step_son = $OTHER$ }
-		remove_relation_hp_step_son = $OTHER$
+		limit = { has_relation_$REL$ = $OTHER$ }
+		remove_relation_$REL$ = $OTHER$
+	}
+}
+
+### Horizontal affinity ###
+# As calyver_has_horizontal_affinity_trigger has it, but for a marriage that lasts, which the game names by itself
+
+# Scope: a player. Their siblings' concubines and former spouses, the siblings of their own concubines and former spouses, and their step-siblings,
+# through the dead as well
+hp_step_relations_update_sides_effect = {
+	save_temporary_scope_as = hp_sr_side_player
+	every_sibling = {
+		even_if_dead = yes
+		save_temporary_scope_as = hp_sr_side_link
+		every_concubine = {
+			save_temporary_scope_as = hp_sr_side_other
+			scope:hp_sr_side_player = { hp_step_relations_sibling_concubine_effect = yes }
+		}
+		every_former_concubine = {
+			limit = { NOT = { is_spouse_of = scope:hp_sr_side_link } }
+			save_temporary_scope_as = hp_sr_side_other
+			scope:hp_sr_side_player = { hp_step_relations_sibling_concubine_effect = yes }
+		}
+		every_former_spouse = {
+			limit = { NOT = { is_spouse_of = scope:hp_sr_side_link } }
+			save_temporary_scope_as = hp_sr_side_other
+			scope:hp_sr_side_player = {
+				hp_step_relations_in_law_effect = { REASON = hp_sibling_spouse_reason BACK = hp_sibling_spouse_back_reason }
+			}
+		}
+	}
+	every_concubine = { hp_step_relations_consort_siblings_effect = yes }
+	every_former_concubine = {
+		even_if_dead = yes
+		limit = { NOT = { is_spouse_of = scope:hp_sr_side_player } }
+		hp_step_relations_consort_siblings_effect = yes
+	}
+	every_former_spouse = {
+		even_if_dead = yes
+		limit = { NOT = { is_spouse_of = scope:hp_sr_side_player } }
+		hp_step_relations_consort_siblings_effect = yes
+	}
+	every_parent = {
+		even_if_dead = yes
+		save_temporary_scope_as = hp_sr_side_link
+		every_spouse = {
+			even_if_dead = yes
+			hp_step_relations_step_siblings_effect = yes
+		}
+		every_former_spouse = {
+			even_if_dead = yes
+			hp_step_relations_step_siblings_effect = yes
+		}
+		every_concubine = { hp_step_relations_step_siblings_effect = yes }
+		every_former_concubine = {
+			even_if_dead = yes
+			hp_step_relations_step_siblings_effect = yes
+		}
+	}
+}
+
+# Scope: a consort, now or before, of scope:hp_sr_side_player
+hp_step_relations_consort_siblings_effect = {
+	save_temporary_scope_as = hp_sr_side_link
+	every_sibling = {
+		save_temporary_scope_as = hp_sr_side_other
+		scope:hp_sr_side_player = {
+			hp_step_relations_in_law_effect = { REASON = hp_consort_sibling_reason BACK = hp_consort_sibling_back_reason }
+		}
+	}
+}
+
+# Scope: a consort, now or before, of scope:hp_sr_side_link, a parent of scope:hp_sr_side_player
+hp_step_relations_step_siblings_effect = {
+	every_child = {
+		limit = { NOT = { is_child_of = scope:hp_sr_side_link } }
+		save_temporary_scope_as = hp_sr_side_other
+		scope:hp_sr_side_player = { hp_step_relations_step_sibling_effect = yes }
+	}
+}
+
+# Scope: scope:hp_sr_side_player. scope:hp_sr_side_other is or was a concubine of their sibling, scope:hp_sr_side_link
+hp_step_relations_sibling_concubine_effect = {
+	if = {
+		limit = { hp_step_relation_side_possible_trigger = { OTHER = scope:hp_sr_side_other } }
+		if = {
+			limit = { scope:hp_sr_side_link = { is_female = yes } }
+			set_relation_hp_sister_concubine = {
+				target = scope:hp_sr_side_other
+				reason = hp_sibling_concubine_reason
+				involved_character = scope:hp_sr_side_link
+			}
+		}
+		else = {
+			set_relation_hp_brother_concubine = {
+				target = scope:hp_sr_side_other
+				reason = hp_sibling_concubine_reason
+				involved_character = scope:hp_sr_side_link
+			}
+		}
+		scope:hp_sr_side_other = {
+			hp_step_relations_name_sibling_effect = { KIND = in_law TARGET = scope:hp_sr_side_player REASON = hp_sibling_concubine_back_reason }
+		}
+	}
+}
+
+# Scope: scope:hp_sr_side_player. scope:hp_sr_side_link is or was the consort of one of the two, and a sibling of the other
+hp_step_relations_in_law_effect = {
+	if = {
+		limit = { hp_step_relation_side_possible_trigger = { OTHER = scope:hp_sr_side_other } }
+		hp_step_relations_name_sibling_effect = { KIND = in_law TARGET = scope:hp_sr_side_other REASON = $REASON$ }
+		scope:hp_sr_side_other = {
+			hp_step_relations_name_sibling_effect = { KIND = in_law TARGET = scope:hp_sr_side_player REASON = $BACK$ }
+		}
+	}
+}
+
+# Scope: scope:hp_sr_side_player. scope:hp_sr_side_link is their parent, and someone else's child is scope:hp_sr_side_other
+hp_step_relations_step_sibling_effect = {
+	if = {
+		limit = { hp_step_relation_side_possible_trigger = { OTHER = scope:hp_sr_side_other } }
+		hp_step_relations_name_sibling_effect = { KIND = step TARGET = scope:hp_sr_side_other REASON = hp_step_sibling_reason }
+		scope:hp_sr_side_other = {
+			hp_step_relations_name_sibling_effect = { KIND = step TARGET = scope:hp_sr_side_player REASON = hp_step_sibling_back_reason }
+		}
+	}
+}
+
+# Scope: one of the two. TARGET is a sibling to them by marriage (KIND = in_law, or step), by TARGET's own sex
+hp_step_relations_name_sibling_effect = {
+	if = {
+		limit = { $TARGET$ = { is_female = yes } }
+		hp_step_relations_name_$KIND$_sister_effect = { TARGET = $TARGET$ REASON = $REASON$ }
+	}
+	else = {
+		hp_step_relations_name_$KIND$_brother_effect = { TARGET = $TARGET$ REASON = $REASON$ }
+	}
+}
+hp_step_relations_name_in_law_sister_effect = {
+	set_relation_hp_sister_in_law = {
+		target = $TARGET$
+		reason = $REASON$
+		involved_character = scope:hp_sr_side_link
+	}
+}
+hp_step_relations_name_in_law_brother_effect = {
+	set_relation_hp_brother_in_law = {
+		target = $TARGET$
+		reason = $REASON$
+		involved_character = scope:hp_sr_side_link
+	}
+}
+hp_step_relations_name_step_sister_effect = {
+	set_relation_hp_step_sister = {
+		target = $TARGET$
+		reason = $REASON$
+		involved_character = scope:hp_sr_side_link
+	}
+}
+hp_step_relations_name_step_brother_effect = {
+	set_relation_hp_step_brother = {
+		target = $TARGET$
+		reason = $REASON$
+		involved_character = scope:hp_sr_side_link
+	}
+}
+
+# Scope: one of a couple that ends. The players it concerns, the two and their siblings, have their horizontal affinity looked at tomorrow
+hp_step_relations_sides_later_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			is_ai = no
+		}
+		trigger_event = {
+			on_action = hp_step_relations_sides
+			days = 1
+		}
+	}
+	every_spouse = {
+		limit = { is_ai = no }
+		trigger_event = {
+			on_action = hp_step_relations_sides
+			days = 1
+		}
+	}
+	every_sibling = {
+		limit = { is_ai = no }
+		trigger_event = {
+			on_action = hp_step_relations_sides
+			days = 1
+		}
 	}
 }

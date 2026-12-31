@@ -1110,22 +1110,10 @@ concubine_on_accept_effect = {
 		}
 	}
 	scope:recipient = {
-		# Harem Politics: why a Muslim may take a Muslim (can_be_taken_as_muslim_concubine_trigger)
+		# Harem Politics
 		if = {
 			limit = {
 				religion = religion:islam_religion
-				is_imprisoned = no
-				scope:secondary_actor.religion = religion:islam_religion
-			}
-			if = {
-				limit = { has_variable = hp_untied_from }
-				custom_tooltip = hp_muslim_concubine_never_freed_tt
-			}
-		}
-		if = {
-			limit = {
-				religion = religion:islam_religion
-				NOT = { has_variable = hp_untied_from }
 				is_imprisoned = no
 				scope:secondary_actor.religion = religion:islam_religion
 			}

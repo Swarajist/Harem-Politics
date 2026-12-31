@@ -67,12 +67,12 @@
 		}
 	}
 	else = {
-		# A save from before 2026-12-30: Step-parent becomes Stepmother or Stepfather now, not at the yearly check
+		# An older save: Step-parent becomes Stepmother or Stepfather, Parent's Concubine becomes Father's or Mother's, now and not at the yearly check
 		if = {
 			limit = {
 				OR = {
-					any_relation = { type = hp_step_parent }
-					any_relation = { type = hp_step_child }
+					hp_has_retired_step_relation_trigger = yes
+					any_courtier = { has_variable = hp_untied_from }
 				}
 			}
 			hp_step_relations_update_player_family_effect = yes

@@ -30,6 +30,20 @@ on_concubinage = {
 	}
 }
 
+# root = who divorces, scope:spouse = the former spouse
+on_divorce = {
+	on_actions = {
+		hp_step_relations_on_divorce
+	}
+}
+
+# root = the dying character
+on_death = {
+	on_actions = {
+		hp_step_relations_on_death
+	}
+}
+
 # Once a year for every playable ruler: a player's family is checked again (a save from before the relations,
 # or a link no hook caught)
 yearly_playable_pulse = {
@@ -64,6 +78,11 @@ hp_step_relations_on_marriage = {
 	effect = {
 		# Marrying a step-relative replaces the step link
 		hp_step_relations_supersede_effect = { OTHER = scope:spouse }
+		save_temporary_scope_as = hp_sr_new_spouse
+		hp_step_relations_marriage_sides_effect = { OTHER = scope:spouse }
+		scope:spouse = {
+			hp_step_relations_marriage_sides_effect = { OTHER = scope:hp_sr_new_spouse }
+		}
 		# A player's children gain a step-parent
 		if = {
 			limit = { is_ai = no }
@@ -80,12 +99,27 @@ hp_step_relations_on_marriage = {
 
 hp_step_relations_on_concubinage = {
 	effect = {
+		save_temporary_scope_as = hp_sr_new_keeper
 		# Taking a step-relative as a concubine replaces the step link
 		hp_step_relations_supersede_effect = { OTHER = scope:concubine }
 		# A player's children gain a parent's concubine
 		if = {
 			limit = { is_ai = no }
 			hp_step_relations_new_partner_effect = { PARTNER = scope:concubine }
+		}
+		# And the player the concubine's siblings
+		if = {
+			limit = { is_ai = no }
+			save_temporary_scope_as = hp_sr_side_player
+			scope:concubine = { hp_step_relations_consort_siblings_effect = yes }
+		}
+		# A player's sibling took a concubine
+		scope:concubine = { save_temporary_scope_as = hp_sr_side_other }
+		every_sibling = {
+			limit = { is_ai = no }
+			save_temporary_scope_as = hp_sr_side_player
+			scope:hp_sr_new_keeper = { save_temporary_scope_as = hp_sr_side_link }
+			hp_step_relations_sibling_concubine_effect = yes
 		}
 		# A player's child took a concubine: the concubine becomes the player's concubine-in-law
 		every_parent = {
@@ -109,5 +143,32 @@ hp_step_relations_yearly = {
 	}
 	effect = {
 		hp_step_relations_update_player_family_effect = yes
+	}
+}
+# A marriage that ends no longer makes in-laws in the game's own words, so the players it concerns are looked at a day later, once it has
+hp_step_relations_on_divorce = {
+	effect = {
+		hp_step_relations_sides_later_effect = yes
+		scope:spouse ?= { hp_step_relations_sides_later_effect = yes }
+	}
+}
+hp_step_relations_on_death = {
+	trigger = {
+		OR = {
+			any_spouse = { is_ai = no }
+			any_sibling = { is_ai = no }
+		}
+	}
+	effect = {
+		hp_step_relations_sides_later_effect = yes
+	}
+}
+hp_step_relations_sides = {
+	trigger = {
+		is_alive = yes
+		is_ai = no
+	}
+	effect = {
+		hp_step_relations_update_sides_effect = yes
 	}
 }

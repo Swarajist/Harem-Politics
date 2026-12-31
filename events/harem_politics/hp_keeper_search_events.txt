@@ -133,35 +133,50 @@ hp_keeper_search.0001 = {
 		}
 	}
 
+	# The first candidate. A eunuch's option has the icon of what lets the ruler have one, as vanilla's options do (reason, gui/shared/event_windows.gui)
+	# A eunuch, where the culture has Ghilman
 	option = {
 		name = {
-			trigger = {
-				exists = scope:hp_keeper_eunuch
-				hp_keeper_search_renowned_trigger = yes
-			}
+			trigger = { hp_keeper_search_renowned_trigger = yes }
 			text = hp_keeper_search.0001.a
 		}
 		name = {
-			trigger = {
-				NAND = {
-					exists = scope:hp_keeper_eunuch
-					hp_keeper_search_renowned_trigger = yes
-				}
-			}
+			trigger = { hp_keeper_search_renowned_trigger = no }
 			text = hp_keeper_search.0001.b
 		}
-		# Why there is a eunuch
-		if = {
-			limit = {
-				exists = scope:hp_keeper_eunuch
-				culture ?= { has_innovation = innovation_ghilman }
-			}
-			custom_tooltip = hp_keeper_search.0001.ghilman_tt
+		trigger = {
+			exists = scope:hp_keeper_eunuch
+			culture ?= { has_innovation = innovation_ghilman }
 		}
-		else_if = {
-			limit = { exists = scope:hp_keeper_eunuch }
-			custom_tooltip = hp_keeper_search.0001.tradition_tt
+		reason = culture
+		custom_tooltip = hp_keeper_search.0001.b.aptitude
+		hp_keeper_search_appoint_effect = { WHO = scope:hp_keeper_first COST = medium_gold_value }
+	}
+
+	# Or a tradition that keeps eunuchs
+	option = {
+		name = {
+			trigger = { hp_keeper_search_renowned_trigger = yes }
+			text = hp_keeper_search.0001.a
 		}
+		name = {
+			trigger = { hp_keeper_search_renowned_trigger = no }
+			text = hp_keeper_search.0001.b
+		}
+		trigger = {
+			exists = scope:hp_keeper_eunuch
+			NOT = { culture ?= { has_innovation = innovation_ghilman } }
+		}
+		reason = has_cultrad
+		custom_tooltip = hp_keeper_search.0001.b.aptitude
+		hp_keeper_search_appoint_effect = { WHO = scope:hp_keeper_first COST = medium_gold_value }
+	}
+
+	# No eunuch
+	option = {
+		name = hp_keeper_search.0001.b
+		trigger = { NOT = { exists = scope:hp_keeper_eunuch } }
+		show_unlock_reason = no
 		custom_tooltip = hp_keeper_search.0001.b.aptitude
 		hp_keeper_search_appoint_effect = { WHO = scope:hp_keeper_first COST = medium_gold_value }
 	}
@@ -179,7 +194,6 @@ hp_keeper_search.0001 = {
 			learning >= extremely_high_skill_rating
 		}
 		skill = learning
-		custom_tooltip = hp_keeper_search.0001.learning_tt
 		custom_tooltip = hp_keeper_search.0001.d.aptitude
 		hp_keeper_search_appoint_effect = { WHO = scope:hp_keeper_trial COST = hp_keeper_search_trial_cost }
 	}

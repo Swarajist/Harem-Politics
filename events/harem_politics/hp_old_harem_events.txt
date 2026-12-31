@@ -91,10 +91,7 @@ hp_old_harem.0001 = {
 		# Started from the console
 		trigger_else = {
 			any_courtier = {
-				OR = {
-					hp_old_harem_inherited_trigger = { LIEGE = root }
-					hp_old_harem_untied_trigger = { LIEGE = root }
-				}
+				hp_old_harem_inherited_trigger = { LIEGE = root }
 			}
 		}
 	}

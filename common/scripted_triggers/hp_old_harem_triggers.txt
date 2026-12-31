@@ -29,22 +29,6 @@ hp_harem_lists_old_trigger = {
 	NOT = { hp_household_family_trigger = { LIEGE = scope:harem_liege } }
 }
 
-# Root = a concubine, KEEPER = her keeper, dying. She never bore them a child, so nothing ties her to them once they are gone. The Four Consorts' courts
-# keep their late ruler's women (calyver_imperial_consort_management_on_action)
-hp_concubine_untied_by_death_trigger = {
-	is_pregnant = no
-	NOT = {
-		any_child = {
-			even_if_dead = yes
-			is_child_of = $KEEPER$
-		}
-	}
-	$KEEPER$ = {
-		can_have_four_consorts_trigger = no
-		can_have_retired_imperial_consorts = no
-	}
-}
-
 # Root = a ruler. A player with a harem of their own, whom the events ask what becomes of the last ruler's consorts, or of a former consort with a young child
 hp_old_harem_asked_trigger = {
 	calyver_can_open_harem_window_trigger = yes
@@ -60,7 +44,6 @@ hp_old_harem_consort_of_trigger = {
 			even_if_dead = yes
 			this = $LATE$
 		}
-		var:hp_untied_from ?= $LATE$
 		var:hp_old_harem_of ?= $LATE$
 	}
 }
@@ -91,7 +74,6 @@ hp_old_harem_left_behind_trigger = {
 		OR = {
 			hp_old_harem_consort_of_trigger = { LATE = $LATE$ }
 			calyver_is_parent_partner_for_trigger = { CHARACTER = $LIEGE$ }
-			var:hp_untied_from ?= { is_parent_of = $LIEGE$ }
 		}
 	}
 	trigger_else = {
@@ -135,18 +117,6 @@ hp_old_harem_widow_trigger = {
 	}
 }
 
-# Root = a courtier of LIEGE. A concubine of a late parent of LIEGE's who bore them no child, and has had no tie to them since (hp_concubine_untie_effect)
-hp_old_harem_untied_trigger = {
-	is_adult = yes
-	is_imprisoned = no
-	is_married = no
-	is_concubine = no
-	NOT = { is_councillor_of = $LIEGE$ }
-	var:hp_untied_from ?= { is_parent_of = $LIEGE$ }
-	hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
-	NOT = { hp_household_family_trigger = { LIEGE = $LIEGE$ } }
-}
-
 # Root = a parent of RULER, outliving the other. There is a rival of theirs in RULER's Old Harem, and they aren't too kind to do something about it
 # (hp_old_harem.0003)
 hp_old_harem_parent_asks_trigger = {
@@ -179,7 +149,6 @@ hp_old_harem_rival_trigger = {
 			var:hp_old_harem_of ?= $RULER$
 		}
 		hp_old_harem_inherited_trigger = { LIEGE = $RULER$ }
-		hp_old_harem_untied_trigger = { LIEGE = $RULER$ }
 	}
 }
 # Root = RULER's surviving parent. Sending their rival away isn't enough for them

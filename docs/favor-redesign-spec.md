@@ -834,9 +834,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   Splendor of an ordinary consort (`hp_spl_points_consort`), times what spending makes of it, on a line of its own in the Baseline (`hp_spl_old_term`).
 - **Their young children:** the household's allowance (`hp_fav_kid_stake`) comes to their mother in full, outside the pot, and three quarters of it reach them
   whatever her personality (`hp_mother_type` 6, `hp_old_harem_children_effect`).
-- **A childless concubine whose keeper dies** (any keeper, AI too, but not in a Four Consorts court) loses the trait, gets no former one, and is no kin by marriage:
-  `hp_concubine_untie_effect`, `var:hp_untied_from`. The game can't forget a former keeper, so whatever asks for one checks the variable. An heir may take her, a Muslim too.
-  Pregnant, or with a child even if dead, she keeps the tie.
+- **A childless concubine whose ruler dies** is a former concubine like any other, and kin by marriage to his family (2027-01-01, the user's; for a day she had lost
+  both, `var:hp_untied_from`, which `hp_step_relations_untied_back_effect` undoes at a player's court).
 - **Event `hp_old_harem.0001`**, the day after a player inherits, from a parent, a brother or anyone else (`hp_old_harem_left_behind_trigger`; asked again after
   a week, should the late ruler's court have taken longer to come over): everyone stays (the heir gains 75% of the late ruler's Splendor, `hp_spl_inherited`), only the
   widows (50%), or no one (25%, and legitimacy lost). With only widows or only concubines, the middle one isn't shown. Whoever isn't kept leaves with their
@@ -889,14 +888,26 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   `hp_tolerated_concubines_law_N`, `hp_tolerated_spouses_law_N`; the same numbers). Rulers only. Too Few Spouses is still a modifier.
 - **The Warden** can't be a consort: they aren't in the list, and one who has the post loses it.
 - **Harem traditions** (`z_calyver_ritual_traditions.txt`): Polygamous gives as many spouses as one likes, Concubines as many concubines, Managed Harem both; each unlocks the
-  Harem. Their rulers pay nothing under a rite that only tolerates it (`hp_tolerated_polygamy_free`, `hp_tolerated_concubines_free`; the +25% Baseline Splendor stays). Where the
-  rite holds it lawful, the culture head's fascination goes 10% faster, once even with both (`hp_harem_fascination_law`, a hidden law: a `faith_character_modifier` would need a
-  block for each cap variant of a doctrine, all in the tooltip). Managed Harem also has 25% less upkeep, added to the Keeper's (`hp_harem_upkeep_factor`), and eunuchs in the
-  search for a Harem Keeper.
-  - A culture's number goes before the faith's, so Muslims are held to four by `hp_allowed_more_spouses_trigger`, in place of `allowed_more_spouses` everywhere but in
-    the copies of vanilla's DLC events. The Harem window counts the same way (`hp_faith_spouse_limit`).
+  Harem.
+  - What it costs their rulers goes by the rite (`hp_polygamy_costs_trigger`, `hp_concubinage_costs_trigger`): forbidden costs what Tolerated costs anyone else, Tolerated
+    nothing (the +25% Baseline Splendor stays), Lawful or Unrestricted nothing.
+  - Polygamous and Concubines: where the rite holds it lawful, the culture head's fascination goes 10% faster (`hp_harem_fascination_law`, a hidden law: a
+    `faith_character_modifier` would need a block for each cap variant of a doctrine, all in the tooltip). Not Managed Harem.
+  - Polygamous ignores the faith's limit of spouses (`hp_ignores_faith_spouse_limit`), so its Muslims aren't held to four. Those of Managed Harem are, by
+    `hp_allowed_more_spouses_trigger`, in place of `allowed_more_spouses` everywhere but in the copies of vanilla's DLC events, as a culture's number goes before the
+    faith's. The Harem window counts the same way (`hp_faith_spouse_limit`).
+  - Managed Harem has 25% less upkeep, added to the Keeper's (`hp_harem_upkeep_factor`), and eunuchs in the search for a Harem Keeper.
   - The AI wants no more than before where only the tradition gives concubines (3, a hegemon 5), and still one spouse unless the rite allows more.
-  - Irish (Polygamous) under a rite that forbids polygamy: no cost and no bonus. Whether it should cost them as if tolerated is open.
+- **Mourning** (`hp_mourning_restricts_trigger`): only a player's, and only what they start: an offer made to them, and the AI's mourners, are free.
+- **Horizontal affinity** (`hp_step_relations_update_sides_effect`): the player has relations with step-siblings (Stepsister, Stepbrother), siblings' concubines (Brother's or
+  Sister's Concubine), and the siblings of concubines and former spouses and the former spouses of siblings (Sister-in-law, Brother-in-law). For a marriage that lasts the
+  game writes Sister-in-law itself, so there is none of ours, nor its icon. Parent's Concubine is Father's or Mother's, Child's Concubine Son's or Daughter's.
+- **The character window** says "Your Father's Concubine" for "Your Courtier and Father's Concubine" (`gui/00_hp_character_relation.gui`, one small type of vanilla's
+  window_character.gui; `hp_affinity_over_courtier`). The game's tooltips and lists still put the text together themselves.
+- **Hidden offices** (`RELATION_COURT_POSITION`): never given on the same day as the real one, as the game lists those of one day in no fixed order. An heir takes the
+  officers over all on one day, so the hidden ones are given anew the day after (`hp_office_day_unknown_effect`).
+- **Reasons on event options:** vanilla's icon at the left of the option, by `reason = <flag>` (the flags are in gui/shared/event_windows.gui: `culture`, `has_cultrad`,
+  `faith`, `prestige_level`, ...), `skill =` or `trait =`, not a line in its tooltip.
 - **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
   The post is open to eunuchs and to anyone of the harem's sex with more than 12 stewardship, never to the ruler's family or consorts
   (`hp_harem_keeper_candidate_trigger`); a relative who has it already keeps it, a Keeper who becomes a consort loses it. A eunuch has 20 aptitude for it (was 10), a relative

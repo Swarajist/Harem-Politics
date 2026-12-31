@@ -1,44 +1,5 @@
 ﻿## Harem Politics: the Old Harem (hp_old_harem_triggers.txt) ##
 
-# Root = a concubine whose KEEPER is dying without a child by her. She is a courtier like any other from here on: no trait, no kinship by marriage to their
-# family, no Old Harem. The game still remembers KEEPER as her former keeper, so whoever asks for that looks at hp_untied_from as well
-hp_concubine_untie_effect = {
-	save_temporary_scope_as = hp_untied
-	if = {
-		limit = { has_trait = hp_concubine_elevated }
-		remove_trait = hp_concubine_elevated
-	}
-	if = {
-		limit = { has_trait = hp_concubine }
-		remove_trait = hp_concubine
-	}
-	if = {
-		limit = { has_variable = hp_elevated_by }
-		remove_variable = hp_elevated_by
-	}
-	set_variable = {
-		name = hp_untied_from
-		value = $KEEPER$
-	}
-	# The step relations a player's family has with her
-	$KEEPER$ = {
-		every_child = {
-			limit = {
-				OR = {
-					has_relation_hp_parent_concubine = scope:hp_untied
-					has_relation_hp_step_mother = scope:hp_untied
-					has_relation_hp_step_father = scope:hp_untied
-				}
-			}
-			hp_step_relations_supersede_effect = { OTHER = scope:hp_untied }
-		}
-		every_parent = {
-			limit = { has_relation_hp_concubine_in_law = scope:hp_untied }
-			hp_step_relations_supersede_effect = { OTHER = scope:hp_untied }
-		}
-	}
-}
-
 # Root = one of the late ruler's consorts, or a former consort of RULER's, sent from RULER's court: to a grown child with land, else to family with land, else
 # away. CHILDREN = yes: their young children at court go with them.
 hp_old_harem_send_away_effect = {

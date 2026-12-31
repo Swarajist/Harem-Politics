@@ -27,12 +27,10 @@ calyver_any_consort_is_direct_lineal_blood_of_trigger = {
 		}
 		any_former_concubine = {
 			even_if_dead = yes
-			NOT = { var:hp_untied_from ?= prev }
 			calyver_is_direct_lineal_blood_of_trigger = { CHARACTER = $TARGET$ }
 		}
 		any_former_concubinist = {
 			even_if_dead = yes
-			NOT = { prev.var:hp_untied_from ?= this }
 			calyver_is_direct_lineal_blood_of_trigger = { CHARACTER = $TARGET$ }
 		}
 	}
@@ -65,14 +63,12 @@ calyver_any_consort_is_avunculate_blood_of_trigger = {
 		}
 		any_former_concubine = {
 			even_if_dead = yes
-			NOT = { var:hp_untied_from ?= prev }
 			calyver_is_avunculate_blood_of_trigger = {
 				CHARACTER = $TARGET$
 			}
 		}
 		any_former_concubinist = {
 			even_if_dead = yes
-			NOT = { prev.var:hp_untied_from ?= this }
 			calyver_is_avunculate_blood_of_trigger = {
 				CHARACTER = $TARGET$
 			}
@@ -110,7 +106,6 @@ calyver_any_consort_is_step_parent_sibling_of_trigger = {
 		}
 		any_former_concubine = {
 			even_if_dead = yes
-			NOT = { var:hp_untied_from ?= prev }
 			calyver_is_step_parent_sibling_of_trigger = {
 				CHILD = $CHILD$
 				TARGET = $TARGET$
@@ -118,7 +113,6 @@ calyver_any_consort_is_step_parent_sibling_of_trigger = {
 		}
 		any_former_concubinist = {
 			even_if_dead = yes
-			NOT = { prev.var:hp_untied_from ?= this }
 			calyver_is_step_parent_sibling_of_trigger = {
 				CHILD = $CHILD$
 				TARGET = $TARGET$
@@ -142,12 +136,10 @@ calyver_any_consort_is_grandparent_of_trigger = {
 		}
 		any_former_concubine = {
 			even_if_dead = yes
-			NOT = { var:hp_untied_from ?= prev }
 			is_grandparent_of = $TARGET$
 		}
 		any_former_concubinist = {
 			even_if_dead = yes
-			NOT = { prev.var:hp_untied_from ?= this }
 			is_grandparent_of = $TARGET$
 		}
 	}
@@ -168,12 +160,10 @@ calyver_any_consort_is_sibling_of_trigger = {
 		}
 		any_former_concubine = {
 			even_if_dead = yes
-			NOT = { var:hp_untied_from ?= prev }
 			is_sibling_of = $TARGET$
 		}
 		any_former_concubinist = {
 			even_if_dead = yes
-			NOT = { prev.var:hp_untied_from ?= this }
 			is_sibling_of = $TARGET$
 		}
 	}
@@ -206,7 +196,6 @@ calyver_any_consort_is_step_sibling_parent_trigger = {
 		}
 		any_former_concubine = {
 			even_if_dead = yes
-			NOT = { var:hp_untied_from ?= prev }
 			calyver_is_step_sibling_parent_trigger = {
 				CHILD = $CHILD$
 				TARGET = $TARGET$
@@ -214,7 +203,6 @@ calyver_any_consort_is_step_sibling_parent_trigger = {
 		}
 		any_former_concubinist = {
 			even_if_dead = yes
-			NOT = { prev.var:hp_untied_from ?= this }
 			calyver_is_step_sibling_parent_trigger = {
 				CHILD = $CHILD$
 				TARGET = $TARGET$

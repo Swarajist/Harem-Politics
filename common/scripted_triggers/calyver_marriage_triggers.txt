@@ -1,10 +1,20 @@
 ﻿##Vanilla##
+# Harem Politics: a player in mourning starts no marriage and looks for no concubine. An offer someone else makes them is another matter, and the AI's mourners are free
+hp_mourning_restricts_trigger = {
+	is_ai = no
+	has_character_modifier = mourner_modifier
+	trigger_if = {
+		limit = { exists = scope:actor }
+		this = scope:actor
+	}
+}
 #Can marry right now
 can_marry_trigger = {
 	can_marry_common_trigger = yes
 	hp_allowed_more_spouses_trigger = yes
-	NOT = { 
-		has_character_modifier = mourner_modifier 
+	custom_tooltip = {
+		text = hp_mourning_cannot_marry_tt
+		hp_mourning_restricts_trigger = no
 	}
 	#To account for a person marrying their concubines please use can_marry_character_trigger
 }
@@ -18,7 +28,7 @@ can_marry_trigger = {
 # Returns yes = blocked, no = allowed
 mourning_blocks_taker_from_concubinage_trigger = {
 	$CHARACTER$ = {
-		has_character_modifier = mourner_modifier
+		hp_mourning_restricts_trigger = yes
 	}
 }
 
@@ -35,7 +45,7 @@ mourning_blocks_taker_from_concubinage_trigger = {
 mourning_blocks_target_from_concubinage_trigger = {
 	trigger_if = {
 		limit = {
-			has_character_modifier = mourner_modifier
+			hp_mourning_restricts_trigger = yes
 		}
 		OR = {
 			# Block: they are your own courtier (you respect your court's mourning)
@@ -68,7 +78,7 @@ mourning_blocks_target_from_concubinage_trigger = {
 concubine_demand_respects_mourning_trigger = {
 	trigger_if = {
 		limit = {
-			has_character_modifier = mourner_modifier
+			hp_mourning_restricts_trigger = yes
 		}
 		NOR = {
 			# Block if courtier of the recipient (regardless of imprisonment status)
@@ -125,7 +135,7 @@ make_concubine_is_valid_trigger = {
 	scope:puppet_or_actor = {
 		custom_tooltip = {
 			text = take_concubine_mourning_actor
-			NOT = { has_character_modifier = mourner_modifier }
+			hp_mourning_restricts_trigger = no
 		}
 	}
 	scope:recipient = {
@@ -188,7 +198,7 @@ can_become_concubine_of_character_trigger = {
 	# Mourning: block if the target is a parent's widow of the taker
 	trigger_if = {
 		limit = {
-			has_character_modifier = mourner_modifier
+			hp_mourning_restricts_trigger = yes
 		}
 		NOR = {
 			any_former_spouse = {
@@ -250,7 +260,7 @@ can_be_offered_as_concubine_to_character_trigger = {
 	# Mourning: block if the concubine is a mourner belonging to the GIVER or the CHARACTER
 	trigger_if = {
 		limit = {
-			has_character_modifier = mourner_modifier
+			hp_mourning_restricts_trigger = yes
 		}
 		NOR = {
 			is_courtier_of = $GIVER$
@@ -467,7 +477,6 @@ can_be_taken_as_muslim_concubine_trigger = {
 			}
 			OR = {
 				is_imprisoned_by = $CHARACTER$ # If they are imprisoned, they kinda are slaves already
-				has_variable = hp_untied_from # Harem Politics: a childless concubine whose keeper died was never freed
 				AND = {
 					is_concubine_of = $CHARACTER$ # To send concubines to fellow Muslims
 					$RECEIVER$ != $CHARACTER$

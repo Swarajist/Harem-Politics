@@ -281,7 +281,7 @@ hp_virtuous_children_law_20 = {
 	}
 }
 
-## Harem Politics: the Polygamous, Concubines and Managed Harem traditions (hp_harem_fascination_effect) ##
+## Harem Politics: the Polygamous and Concubines traditions (hp_harem_fascination_effect) ##
 # Not the tradition's own faith_character_modifier: that wants one block for each doctrine, and each of ours has a variant for each spouse or
 # concubine cap game rule, so its tooltip would say the same thing over and over. The tradition tells it in a parameter instead
 hp_harem_fascination_law = {

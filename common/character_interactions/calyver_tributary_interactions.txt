@@ -253,7 +253,7 @@ demand_concubine_interaction = {
 			# Mourning: actor cannot demand concubines while mourning
 			custom_tooltip = {
 				text = take_concubine_mourning_actor
-				NOT = { has_character_modifier = mourner_modifier }
+				hp_mourning_restricts_trigger = no
 			}
 		}
 		custom_tooltip = {

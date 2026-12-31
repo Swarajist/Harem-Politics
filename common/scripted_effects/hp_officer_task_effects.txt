@@ -196,12 +196,11 @@ hp_workshops_capital_effect = {
 	}
 }
 
-# "Your Harem Keeper, Court Physician, ..." lists someone's offices by the day they were given, the newest first, and those of one day as they
-# were given. The hidden ones have to be known to stand before the real one or after it (RELATION_COURT_POSITION): they are given on the same day
-# as a rule, and stand after it, but for the Keeper's third, which comes a day later as a rule.
-#	hp_head_office_day, hp_keeper_office_day: the day the office itself was given; unknown for those given before 2026-12-29
-#	hp_head_duties_first, hp_keeper_duties_first: the second office came on a later day, and stands before it
-#	hp_support_last: the Keeper's third came on the same day, and stands after it
+# "Your Harem Keeper, Court Physician, ..." lists someone's offices by the day they were given, the newest first, and those of one day in no
+# order that can be known. The hidden ones have to stand right before the real one to be left out (RELATION_COURT_POSITION), so they are never
+# given on the same day as it, but from the day after.
+#	hp_head_office_day, hp_keeper_office_day: the day the office itself was given (hp_office_day_unknown_effect)
+#	hp_head_duties_first, hp_keeper_duties_first: the second office was given on a later day
 # Scope: a ruler, as OFFICE = head or keeper is given
 hp_office_day_effect = {
 	set_variable = {
@@ -211,13 +210,40 @@ hp_office_day_effect = {
 	remove_variable = hp_$OFFICE$_duties_first
 }
 
+# Scope: a ruler. Nobody noted the day: an heir takes over the late ruler's officers without giving them anything, and the game may count them as new. So
+# they count as new here too, and their hidden offices are seen to tomorrow
+hp_office_day_unknown_effect = {
+	if = {
+		limit = {
+			employs_court_position = hp_harem_$OFFICE$_court_position
+			NOT = { has_variable = hp_$OFFICE$_office_day }
+		}
+		hp_office_day_effect = { OFFICE = $OFFICE$ }
+		trigger_event = {
+			id = calyver_household.0002
+			days = 1
+		}
+		trigger_event = {
+			id = calyver_household.0003
+			days = 1
+		}
+	}
+}
+
 # Scope: a ruler (not root). Whoever is Head of the Harem or Harem Keeper (OFFICE = head or keeper) has the second office
-# that holds their other tasks, and nobody else does
+# that holds their other tasks, from the day after they were given the first (calyver_household.0002 and .0003), and nobody else does.
+# One given on the same day, as they were until 2026-12-31, or before the first is given anew
 hp_duties_sync_effect = {
 	save_temporary_scope_as = hp_duties_ruler
+	hp_office_day_unknown_effect = { OFFICE = $OFFICE$ }
 	random_court_position_holder = {
 		type = hp_harem_$OFFICE$_duties_court_position
-		limit = { NOT = { has_court_position = hp_harem_$OFFICE$_court_position } }
+		limit = {
+			OR = {
+				NOT = { has_court_position = hp_harem_$OFFICE$_court_position }
+				scope:hp_duties_ruler = { NOT = { has_variable = hp_$OFFICE$_duties_first } }
+			}
+		}
 		save_temporary_scope_as = hp_duties_old
 		scope:hp_duties_ruler = {
 			revoke_court_position = {
@@ -230,13 +256,10 @@ hp_duties_sync_effect = {
 		limit = {
 			exists = court_position:hp_harem_$OFFICE$_court_position
 			NOT = { employs_court_position = hp_harem_$OFFICE$_duties_court_position }
+			hp_$OFFICE$_office_days >= 1
 		}
 		court_position:hp_harem_$OFFICE$_court_position = { save_temporary_scope_as = hp_duties_new }
-		if = {
-			limit = { hp_$OFFICE$_office_days >= 1 }
-			set_variable = hp_$OFFICE$_duties_first
-		}
-		else = { remove_variable = hp_$OFFICE$_duties_first }
+		set_variable = hp_$OFFICE$_duties_first
 		appoint_court_position = {
 			recipient = scope:hp_duties_new
 			court_position = hp_harem_$OFFICE$_duties_court_position

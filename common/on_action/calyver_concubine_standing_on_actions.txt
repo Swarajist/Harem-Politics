@@ -167,22 +167,16 @@ calyver_concubine_standing_mid_game_setup = {
 	}
 }
 
-# Root = the dying character, still the keeper of their concubines. Their concubinage ends with their life; one who bore them no child is
-# left with no tie to them at all.
+# Root = the dying character, still the keeper of their concubines. Their concubinage ends with their life
 calyver_concubine_standing_on_keeper_death = {
 	trigger = {
 		has_global_variable = calyver_concubine_standing_setup_done
 		any_concubine = { is_alive = yes }
 	}
 	effect = {
-		save_scope_as = hp_dying_keeper
 		every_concubine = {
 			limit = { is_alive = yes }
-			if = {
-				limit = { hp_concubine_untied_by_death_trigger = { KEEPER = scope:hp_dying_keeper } }
-				hp_concubine_untie_effect = { KEEPER = scope:hp_dying_keeper }
-			}
-			else = { calyver_end_concubinage_traits_effect = yes }
+			calyver_end_concubinage_traits_effect = yes
 		}
 	}
 }

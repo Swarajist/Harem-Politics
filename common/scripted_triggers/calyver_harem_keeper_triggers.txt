@@ -46,6 +46,10 @@ hp_employs_harem_eunuch_trigger = {
 # Scope: a character. They could be $LIEGE$'s Harem Keeper: a eunuch, or a good steward of the harem's sex; the ruler's family and
 # consorts never, as their place is the Head's
 hp_harem_keeper_candidate_trigger = {
+	hp_harem_keeper_able_trigger = { LIEGE = $LIEGE$ }
+	hp_harem_keeper_no_kin_trigger = { LIEGE = $LIEGE$ }
+}
+hp_harem_keeper_able_trigger = {
 	OR = {
 		AND = {
 			is_male = yes
@@ -56,6 +60,8 @@ hp_harem_keeper_candidate_trigger = {
 			hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
 		}
 	}
+}
+hp_harem_keeper_no_kin_trigger = {
 	NOR = {
 		is_consort_of = $LIEGE$
 		is_close_or_extended_family_of = $LIEGE$

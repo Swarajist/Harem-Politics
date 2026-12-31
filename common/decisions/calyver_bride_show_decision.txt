@@ -768,7 +768,7 @@ bride_show_decision = {
 		}
 		custom_tooltip = {
 			text = mourning_bride_show
-			NOT = { has_character_modifier = mourner_modifier }
+			hp_mourning_restricts_trigger = no
 		}
 
 		custom_tooltip = {
@@ -1223,7 +1223,7 @@ basic_recruit_concubines_decision = {
 		}
 		custom_tooltip = {
 			text = mourning_bride_show
-			NOT = { has_character_modifier = mourner_modifier }
+			hp_mourning_restricts_trigger = no
 		}
 
 		custom_tooltip = {
@@ -2043,7 +2043,7 @@ recruit_royal_concubines_decision = {
 		}
 		custom_tooltip = {
 			text = mourning_bride_show
-			NOT = { has_character_modifier = mourner_modifier }
+			hp_mourning_restricts_trigger = no
 		}
 	}
 

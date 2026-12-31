@@ -54,7 +54,7 @@ hp_present_jariya_interaction = {
 		scope:recipient = {
 			custom_tooltip = {
 				text = take_concubine_mourning_recipient
-				NOT = { has_character_modifier = mourner_modifier }
+				hp_mourning_restricts_trigger = no
 			}
 		}
 		custom_description = {

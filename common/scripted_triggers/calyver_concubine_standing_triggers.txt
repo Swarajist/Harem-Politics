@@ -161,7 +161,6 @@ calyver_is_parent_partner_for_trigger = {
 		any_former_concubinist = {
 			even_if_dead = yes
 			is_parent_of = $CHARACTER$
-			NOT = { prev.var:hp_untied_from ?= this } # hp_concubine_untie_effect
 		}
 	}
 }
@@ -219,7 +218,7 @@ calyver_event_can_take_concubine_trigger = {
 	$TAKER$ = {
 		custom_tooltip = {
 			text = hp_event_concubine_taker_mourning
-			NOT = { has_character_modifier = mourner_modifier }
+			hp_mourning_restricts_trigger = no
 		}
 	}
 	is_married = no

@@ -2075,7 +2075,10 @@ hp_spouse_limit = {
 	type = character
 
 	text = {
-		trigger = { religion = religion:islam_religion }
+		trigger = {
+			religion = religion:islam_religion
+			NOT = { culture ?= { has_cultural_parameter = hp_ignores_faith_spouse_limit } }
+		}
 		localization_key = HP_HAREM_SPOUSE_LIMIT
 	}
 	text = {
@@ -2358,54 +2361,139 @@ hp_matron_authority_word = {
 		localization_key = HP_WORD_PATRON
 	}
 }
-# Root = a member of the player's household with a step-family relation toward the player (hp_harem_has_step_relation)
-hp_step_relation_to_player = {
+# Root = a ruler. Who their harem is of (hp_harem_sex_trigger), one of them
+hp_harem_sex_person = {
 	type = character
 
 	text = {
-		trigger = {
-			is_female = yes
-			hp_is_step_parent_of_player_trigger = yes
-		}
-		localization_key = HP_REL_STEP_MOTHER
+		trigger = { is_female = yes }
+		localization_key = HP_HAREM_SEX_MAN
 	}
 	text = {
-		trigger = {
-			hp_is_step_parent_of_player_trigger = yes
-		}
-		localization_key = HP_REL_STEP_FATHER
-	}
-	text = {
-		trigger = {
-			is_female = yes
-			any_relation = {
-				type = hp_keeper_child
-				is_ai = no
-			}
-		}
-		localization_key = HP_REL_FATHERS_CONCUBINE
-	}
-	text = {
-		trigger = {
-			any_relation = {
-				type = hp_keeper_child
-				is_ai = no
-			}
-		}
-		localization_key = HP_REL_MOTHERS_CONCUBINE
-	}
-	text = {
-		trigger = {
-			any_relation = {
-				type = hp_keeper_parent
-				is_ai = no
-			}
-		}
-		localization_key = HP_REL_CONCUBINE_IN_LAW
-	}
-	text = {
-		localization_key = HP_REL_NONE
 		fallback = yes
+		localization_key = HP_HAREM_SEX_WOMAN
+	}
+}
+# Root = a player, scope:second = someone who is their kin by marriage or concubinage (hp_has_affinity_relation_trigger): "Father's Concubine"
+hp_affinity_to_me = {
+	type = character
+
+	text = {
+		trigger = { has_relation_hp_step_mother = scope:second }
+		localization_key = hp_step_mother
+	}
+	text = {
+		trigger = { has_relation_hp_step_father = scope:second }
+		localization_key = hp_step_father
+	}
+	text = {
+		trigger = { has_relation_hp_step_daughter = scope:second }
+		localization_key = hp_step_daughter
+	}
+	text = {
+		trigger = { has_relation_hp_step_son = scope:second }
+		localization_key = hp_step_son
+	}
+	text = {
+		trigger = { has_relation_hp_father_concubine = scope:second }
+		localization_key = hp_father_concubine
+	}
+	text = {
+		trigger = { has_relation_hp_mother_concubine = scope:second }
+		localization_key = hp_mother_concubine
+	}
+	text = {
+		trigger = { has_relation_hp_keeper_child = scope:second }
+		localization_key = hp_keeper_child
+	}
+	text = {
+		trigger = { has_relation_hp_son_concubine = scope:second }
+		localization_key = hp_son_concubine
+	}
+	text = {
+		trigger = { has_relation_hp_daughter_concubine = scope:second }
+		localization_key = hp_daughter_concubine
+	}
+	text = {
+		trigger = { has_relation_hp_keeper_parent = scope:second }
+		localization_key = hp_keeper_parent
+	}
+	text = {
+		trigger = { has_relation_hp_step_sister = scope:second }
+		localization_key = hp_step_sister
+	}
+	text = {
+		trigger = { has_relation_hp_step_brother = scope:second }
+		localization_key = hp_step_brother
+	}
+	text = {
+		trigger = { has_relation_hp_sister_in_law = scope:second }
+		localization_key = hp_sister_in_law
+	}
+	text = {
+		trigger = { has_relation_hp_brother_in_law = scope:second }
+		localization_key = hp_brother_in_law
+	}
+	text = {
+		trigger = { has_relation_hp_brother_concubine = scope:second }
+		localization_key = hp_brother_concubine
+	}
+	text = {
+		trigger = { has_relation_hp_sister_concubine = scope:second }
+		localization_key = hp_sister_concubine
+	}
+	text = {
+		trigger = { has_relation_hp_step_parent = scope:second }
+		localization_key = hp_step_parent
+	}
+	text = {
+		trigger = { has_relation_hp_step_child = scope:second }
+		localization_key = hp_step_child
+	}
+	text = {
+		trigger = { has_relation_hp_parent_concubine = scope:second }
+		localization_key = hp_parent_concubine
+	}
+	text = {
+		trigger = { has_relation_hp_concubine_in_law = scope:second }
+		localization_key = hp_concubine_in_law
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_AND_NOTHING
+	}
+}
+# As above. What else they are to the player: " and Rival"
+hp_and_relation_to_me = {
+	type = character
+
+	text = {
+		trigger = { has_relation_best_friend = scope:second }
+		localization_key = HP_AND_BEST_FRIEND
+	}
+	text = {
+		trigger = { has_relation_friend = scope:second }
+		localization_key = HP_AND_FRIEND
+	}
+	text = {
+		trigger = { has_relation_soulmate = scope:second }
+		localization_key = HP_AND_SOULMATE
+	}
+	text = {
+		trigger = { has_relation_lover = scope:second }
+		localization_key = HP_AND_LOVER
+	}
+	text = {
+		trigger = { has_relation_nemesis = scope:second }
+		localization_key = HP_AND_NEMESIS
+	}
+	text = {
+		trigger = { has_relation_rival = scope:second }
+		localization_key = HP_AND_RIVAL
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_AND_NOTHING
 	}
 }
 # Root = the player. The concubine's pronoun by the player's rite: "he" where women rule (Female Dominated), "he or she"

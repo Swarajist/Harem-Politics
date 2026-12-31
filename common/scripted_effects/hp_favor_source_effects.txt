@@ -2468,6 +2468,15 @@ hp_favor_player_change_effect = {
 	# next quarterly pulse
 	calyver_harem_upkeep_update_effect = yes
 	calyver_household_ensure_tick_effect = yes
+	# The late ruler's Harem Keeper is taken over with their hidden offices, in an order that can't be known (hp_office_day_unknown_effect)
+	trigger_event = {
+		id = calyver_household.0002
+		days = 1
+	}
+	trigger_event = {
+		id = calyver_household.0003
+		days = 1
+	}
 	# Entering the full system: each consort starts from the favor she shows, with no buckets (what her art and
 	# a perfume bring is on top of what she has earned)
 	every_consort = {

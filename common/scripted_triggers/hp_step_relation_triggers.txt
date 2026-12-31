@@ -1,19 +1,49 @@
-﻿## Harem Politics: step-family relations (hp_step_relations.txt) ##
+﻿## Harem Politics: kinship by marriage and concubinage (hp_step_relations.txt) ##
 
-# Root = a character. They are or were married to a parent of a player (hp_step_child: a save from before 2026-12-30)
-hp_is_step_parent_of_player_trigger = {
+# Root = a character. OTHER is their kin by marriage or concubinage
+hp_has_affinity_relation_trigger = {
 	OR = {
-		any_relation = {
-			type = hp_step_daughter
-			is_ai = no
-		}
-		any_relation = {
-			type = hp_step_son
-			is_ai = no
-		}
-		any_relation = {
-			type = hp_step_child
-			is_ai = no
-		}
+		has_relation_hp_step_mother = $OTHER$
+		has_relation_hp_step_father = $OTHER$
+		has_relation_hp_step_daughter = $OTHER$
+		has_relation_hp_step_son = $OTHER$
+		has_relation_hp_father_concubine = $OTHER$
+		has_relation_hp_mother_concubine = $OTHER$
+		has_relation_hp_keeper_child = $OTHER$
+		has_relation_hp_son_concubine = $OTHER$
+		has_relation_hp_daughter_concubine = $OTHER$
+		has_relation_hp_keeper_parent = $OTHER$
+		has_relation_hp_step_sister = $OTHER$
+		has_relation_hp_step_brother = $OTHER$
+		has_relation_hp_sister_in_law = $OTHER$
+		has_relation_hp_brother_in_law = $OTHER$
+		has_relation_hp_brother_concubine = $OTHER$
+		has_relation_hp_sister_concubine = $OTHER$
+		has_relation_hp_step_parent = $OTHER$
+		has_relation_hp_step_child = $OTHER$
+		has_relation_hp_parent_concubine = $OTHER$
+		has_relation_hp_concubine_in_law = $OTHER$
+	}
+}
+# Root = a player. OTHER can be named as horizontal affinity of theirs: alive, not close kin by blood, never a consort of theirs, and not named already
+hp_step_relation_side_possible_trigger = {
+	$OTHER$ = { is_alive = yes }
+	this != $OTHER$
+	NOR = {
+		is_close_family_of = $OTHER$
+		is_consort_of = $OTHER$
+		any_former_spouse = { this = $OTHER$ }
+		any_former_concubine = { this = $OTHER$ }
+		any_former_concubinist = { this = $OTHER$ }
+		hp_has_affinity_relation_trigger = { OTHER = $OTHER$ }
+	}
+}
+# Root = a character. Holds a relation from a save before 2027-01-01 (hp_step_relations.txt)
+hp_has_retired_step_relation_trigger = {
+	OR = {
+		any_relation = { type = hp_step_parent }
+		any_relation = { type = hp_step_child }
+		any_relation = { type = hp_parent_concubine }
+		any_relation = { type = hp_concubine_in_law }
 	}
 }

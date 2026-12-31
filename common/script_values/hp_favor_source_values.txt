@@ -1510,15 +1510,14 @@ hp_kept_earned_from_bar_value = {
 	max = hp_fav_cap
 }
 ### Tolerated concubinage (hp_tolerated_concubines_refresh_effect) ###
-# Root = a character. A ruler's number of concubines, at most 100, when their rite tolerates concubinage; else 0 (a law costs it, which only rulers have).
-# A culture with the Concubines or Managed Harem tradition spares its rulers the cost
+# Root = a character. A ruler's number of concubines, at most 100, where concubinage costs them (hp_concubinage_costs_trigger); else 0 (a law costs it, which
+# only rulers have)
 hp_tolerated_concubines_tier_value = {
 	value = 0
 	if = {
 		limit = {
 			is_ruler = yes
-			rite ?= { rite_has_parameter = hp_concubines_tolerated }
-			NOT = { culture ?= { has_cultural_parameter = hp_tolerated_concubines_free } }
+			hp_concubinage_costs_trigger = yes
 		}
 		every_concubine = {
 			add = 1
@@ -1557,7 +1556,7 @@ hp_desired_concubines_value = {
 	# Only their tradition gives them any: no more than vanilla lets them have, so that the AI's courts don't fill up
 	else_if = {
 		limit = {
-			culture ?= { has_cultural_parameter = hp_unrestricted_concubines }
+			culture ?= { hp_culture_gives_concubinage_trigger = yes }
 		}
 		if = {
 			limit = { highest_held_title_tier >= tier_hegemony }
@@ -1572,15 +1571,13 @@ hp_desired_concubines_value = {
 	min = 0
 }
 ### Tolerated Polygamy (hp_tolerated_spouses_refresh_effect) ###
-# Root = a character. A ruler's number of spouses less one, at most 99, when their rite tolerates polygamy; else 0. A culture
-# with the Polygamous or Managed Harem tradition spares its rulers the cost
+# Root = a character. A ruler's number of spouses less one, at most 99, where polygamy costs them (hp_polygamy_costs_trigger); else 0
 hp_tolerated_spouses_tier_value = {
 	value = 0
 	if = {
 		limit = {
 			is_ruler = yes
-			rite ?= { rite_has_parameter = hp_polygamy_tolerated }
-			NOT = { culture ?= { has_cultural_parameter = hp_tolerated_polygamy_free } }
+			hp_polygamy_costs_trigger = yes
 		}
 		every_spouse = {
 			add = 1
@@ -1616,12 +1613,11 @@ hp_desired_spouses_value = {
 	min = 1
 	max = hp_faith_spouse_limit
 }
-# Root = a character. Four spouses for a Muslim, whatever their culture's tradition lets others have (its number goes before the
-# faith's own); no bound of the faith's for anyone else
+# Root = a character. Four spouses for a Muslim (hp_held_to_four_spouses_trigger), no bound of the faith's for anyone else
 hp_faith_spouse_limit = {
 	value = 999
 	if = {
-		limit = { faith = { has_doctrine = special_doctrine_is_islamic_faith } }
+		limit = { hp_held_to_four_spouses_trigger = yes }
 		value = 4
 	}
 }

@@ -454,21 +454,30 @@ hp_harem_left_by_last_ruler = {
 		exists = var:hp_old_harem_from
 	}
 }
-# Root = a member of the household. Holds one of the step-family relations (hp_step_relations.txt) toward a player, who
-# then sees it in the row instead of vanilla's family relation
+# Root = a member of the household, scope:player = the player. Kin of theirs by marriage or concubinage (hp_step_relations.txt), which the row then says
+# instead of vanilla's family relation
 hp_harem_has_step_relation = {
 	scope = character
+	saved_scopes = { player }
 	is_shown = {
-		OR = {
-			hp_is_step_parent_of_player_trigger = yes
-			any_relation = {
-				type = hp_keeper_child
-				is_ai = no
-			}
-			any_relation = {
-				type = hp_keeper_parent
-				is_ai = no
-			}
-		}
+		exists = scope:player
+		scope:player = { hp_has_affinity_relation_trigger = { OTHER = root } }
+	}
+}
+# Root = whoever the character window is about, scope:player = the player. A courtier of theirs and nothing more, but for being kin by marriage or concubinage:
+# the window says that instead of "Courtier" (gui/00_hp_character_relation.gui)
+hp_affinity_over_courtier = {
+	scope = character
+	saved_scopes = { player }
+	is_shown = {
+		exists = scope:player
+		is_courtier_of = scope:player
+		is_imprisoned = no
+		is_hostage = no
+		is_knight = no
+		has_any_court_position = no
+		NOT = { is_councillor_of = scope:player }
+		NOT = { is_close_or_extended_family_of = scope:player }
+		scope:player = { hp_has_affinity_relation_trigger = { OTHER = root } }
 	}
 }
