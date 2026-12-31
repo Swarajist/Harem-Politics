@@ -106,8 +106,6 @@
  doctrine_parameter_hp_affinity_all_forbidden: "Marriage with any [affinity|E] relation is forbidden and considered [incestuous|E]"
  doctrine_parameter_hp_affinity_lineal_vertical_forbidden: "Marriage with [lineal_affinity|E] or [vertical_affinity|E] is forbidden and considered [incestuous|E]"
  doctrine_parameter_hp_affinity_lineal_forbidden: "Marriage with [lineal_affinity|E] is forbidden and considered [incestuous|E]"
- doctrine_parameter_hp_affinity_cynical_lustful_lineal_vertical: "Only the [GetTrait('cynical').GetName( GetPlayer )] or [GetTrait('lustful').GetName( GetPlayer )] may marry or take as a [concubine|E] one of their [lineal_affinity|E] or [vertical_affinity|E], and it costs them a high amount of [Concept('piety_level','Devotion')|E]"
- doctrine_parameter_hp_affinity_cynical_lustful_lineal: "Only the [GetTrait('cynical').GetName( GetPlayer )] or [GetTrait('lustful').GetName( GetPlayer )] may marry or take as a [concubine|E] one of their [lineal_affinity|E], and it costs them a high amount of [Concept('piety_level','Devotion')|E]"
  doctrine_parameter_affinity_direct_lineal_forbidden: ""
  doctrine_parameter_affinity_avunculate_forbidden: ""
  doctrine_parameter_affinity_horizontal_forbidden: ""

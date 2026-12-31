@@ -260,7 +260,7 @@ window = {
 							}
 						}
 
-						# Marks where too much authority begins (75, white) and gets worse (90, red): the Head's from the left, the Keeper's from the right
+						# Marks where too much authority begins (75, the grey of weak text) and gets worse (90, red): the Head's from the left, the Keeper's from the right
 						widget = {
 							size = { 100% 100% }
 
@@ -274,7 +274,7 @@ window = {
 									parentanchor = left|vcenter
 									size = { 2 60% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 1 1 1 0.8 }
+									color = { 0.4 0.39 0.37 1 }
 									alwaystransparent = yes
 								}
 							}
@@ -302,7 +302,7 @@ window = {
 									parentanchor = left|vcenter
 									size = { 2 60% }
 									texture = "gfx/interface/colors/white.dds"
-									color = { 1 1 1 0.8 }
+									color = { 0.4 0.39 0.37 1 }
 									alwaystransparent = yes
 								}
 							}

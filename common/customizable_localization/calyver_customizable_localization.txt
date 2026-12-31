@@ -2409,7 +2409,7 @@ hp_step_relation_to_player = {
 	}
 }
 # Root = the player. The concubine's pronoun by the player's rite: "he" where women rule (Female Dominated), "he or she"
-# where the genders are equal, else "she" (Concubine Mothers doctrine texts)
+# where the genders are equal, else "she" (Concubine Elevation doctrine texts)
 hp_concubine_subject = {
 	type = character
 
@@ -2424,24 +2424,6 @@ hp_concubine_subject = {
 	text = {
 		fallback = yes
 		localization_key = HP_CONCUBINE_SUBJECT_SHE
-	}
-}
-# Root = the player. Who the Concubine Mothers doctrines raise, by the player's rite: Fathers where women rule, Parents
-# where the genders are equal, else Mothers
-hp_elevated_parents_word = {
-	type = character
-
-	text = {
-		trigger = { rite ?= { rite_has_doctrine = doctrine_gender_female_dominated } }
-		localization_key = HP_ELEVATED_FATHERS
-	}
-	text = {
-		trigger = { rite ?= { rite_has_doctrine = doctrine_gender_equal } }
-		localization_key = HP_ELEVATED_PARENTS
-	}
-	text = {
-		fallback = yes
-		localization_key = HP_ELEVATED_MOTHERS
 	}
 }
 # Root = a ruler. The name of their harem's splendor level (hp_splendor_level), and of the level expected of them

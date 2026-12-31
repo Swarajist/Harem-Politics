@@ -1877,10 +1877,10 @@ doctrine_concubines_3 = {
 }
 
 #################################
-## Concubine Mothers doctrines ##
+## Concubine Elevation doctrines ##
 #################################
 # Defined after the concubinage tiers: the faith window lists doctrine groups in the order their
-# doctrines are defined, so Concubine Mothers shows after Marriage Type and Concubinage Type.
+# doctrines are defined, so Concubine Elevation shows after Marriage Type and Concubinage Type.
 doctrine_concubine_mothers_not_elevated = {
 	doctrine_group_type = doctrine_concubine_mothers_type
 	index = 0
@@ -1901,7 +1901,8 @@ doctrine_concubine_mothers_not_elevated = {
 }
 
 # Never held: read before the two Elevated doctrines so the game meets their parameters in this order, and lists
-# each doctrine's points the same way (the Elevated rule first)
+# each doctrine's points the same way (the Elevated rule first). An interaction is read before the doctrines, so none may
+# name a parameter from further down this list (dismiss_concubine_interaction names the first two)
 doctrine_concubine_mothers_point_order = {
 	is_shown = {
 		always = no
@@ -1915,7 +1916,7 @@ doctrine_concubine_mothers_point_order = {
 		concubine_mothers_elevated
 		hp_elevated_not_given_away
 		hp_set_aside_elevated_piety_cost
-		hp_elevated_cynical_lustful
+		hp_elevated_others_forbidden
 	}
 }
 
@@ -1948,7 +1949,7 @@ doctrine_concubine_mothers_elevated_gender = {
 		concubine_mothers_elevated_gender
 		hp_elevated_not_given_away
 		hp_set_aside_elevated_piety_cost
-		hp_elevated_cynical_lustful
+		hp_elevated_others_forbidden
 	}
 }
 
@@ -1985,6 +1986,6 @@ doctrine_concubine_mothers_elevated = {
 		concubine_mothers_elevated
 		hp_elevated_not_given_away
 		hp_set_aside_elevated_piety_cost
-		hp_elevated_cynical_lustful
+		hp_elevated_others_forbidden
 	}
 }

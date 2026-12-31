@@ -138,7 +138,7 @@ calyver_is_recognized_child_of_trigger = {
 	}
 }
 
-# Root = rite. Lacks a doctrine from the Concubine Mothers group
+# Root = rite. Lacks a doctrine from the Concubine Elevation group
 calyver_rite_needs_concubine_standing_setup_trigger = {
 	NOR = {
 		rite_has_doctrine = doctrine_concubine_mothers_not_elevated
@@ -185,7 +185,7 @@ calyver_is_others_elevated_concubine_for_trigger = {
 
 # Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them. $MODE$ = marriage or concubinage.
 # $CHARACTER$'s rite decides, each rule with its own doctrine parameter per MODE:
-#	Another keeper's Elevated concubine: Concubine Mothers. Either Elevated Mothers allows it only to the Cynical or
+#	Another keeper's Elevated concubine: Concubine Elevation. Either Concubine Elevation allows it only to the Cynical or
 #		Lustful; No Elevation allows it.
 # The Cynical or Lustful lose piety experience for it on marriage or concubinage (calyver_kin_partner_devotion_charge_effect).
 # A parent's or child's partner is the Affinity doctrines' rule (calyver_affinity_doctrines.txt); a former spouse as a
@@ -194,7 +194,7 @@ calyver_kin_partner_allowed_trigger = {
 	trigger_if = {
 		limit = {
 			calyver_is_others_elevated_concubine_for_trigger = { CHARACTER = $CHARACTER$ }
-			$CHARACTER$.rite ?= { rite_has_parameter = hp_elevated_cynical_lustful }
+			$CHARACTER$.rite ?= { rite_has_parameter = hp_elevated_others_forbidden }
 		}
 		custom_tooltip = {
 			text = hp_elevated_$MODE$_cynical_lustful_tt

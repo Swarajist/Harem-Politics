@@ -891,6 +891,13 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Harem Keeper** from a county up (was a duchy), with everything that comes with one: tasks, support, the Search, the alert.
   Beside eunuchs and kinswomen, a woman with the Devoted (nun) or Devoted Widow trait can have it: neither can marry, so she is never a
   consort in waiting, and few courtiers have them. No bonus to her aptitude for it. The Search doesn't look for her.
+- **Concubine Elevation** is the doctrine group's name now (was Concubine Mothers), with No, Favored and Any Elevation; the names no longer change with the gender that rules.
+  Setting an Elevated Concubine aside costs 100 piety (was 400). When one becomes Elevated comes first in the list: the game lists a doctrine's points in the order it first
+  meets their parameters anywhere, and the interaction to set one aside, read before the doctrines, named the piety one.
+- **The Cynical and Lustful** may still ignore the lineal and vertical Affinity bans and the Elevation ban for 500 devotion, but the doctrines don't say so.
+- **Affinity concepts:** kin by one naming, step- and -in-law, without brackets; the less plain ones are concepts of their own (`hp_step_aunts` etc.), not in the encyclopedia.
+  Whoever has a concubine is a "ruler" in these texts, as "keeper" is the Harem Keeper.
+- **Authority bar:** the 75 marks are the grey of weak text, the undecided's plum lighter.
 
 ## 22e. The Head's seat changes hands; Household sections fold (2026-12-19)
 
@@ -966,8 +973,6 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   so the cap doesn't let the AI hoard; under Tolerated a non-Lustful AI wants one fewer
   (`hp_ai_tolerated_concubines_enough_trigger`).
 - **Ecumenical Council:** debates and proposes the three settings (the rule's variant).
-- **Concubine Mothers** doctrine names read Fathers when every rite of the faith is female-dominated, Parents when its
-  rites differ.
 - **Elevated concubines** remember who raised them (`var:hp_elevated_by`), named in the Elevated and Former Elevated
   descriptions; a new keeper clears it.
 - **Step relations** (scripted relations, `hp_step_relations.txt`): Stepmother or Stepfather/Stepdaughter or Stepson (four relations

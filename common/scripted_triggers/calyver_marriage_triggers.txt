@@ -345,7 +345,7 @@ could_marry_character_trigger = {
 	NOT = {
 		scope:can_marry_check = { is_spouse_of = $CHARACTER$ }
 	}
-	# Harem Politics: Consanguinity and Concubine Mothers decide who may marry a parent's partner or another keeper's
+	# Harem Politics: Consanguinity and Concubine Elevation decide who may marry a parent's partner or another keeper's
 	# Elevated concubine, either way round
 	calyver_kin_partner_allowed_trigger = { CHARACTER = $CHARACTER$ MODE = marriage }
 	$CHARACTER$ = { calyver_kin_partner_allowed_trigger = { CHARACTER = scope:can_marry_check MODE = marriage } }

@@ -1317,7 +1317,13 @@ dismiss_concubine_interaction = {
 					exists = scope:puppet_or_actor
 					exists = scope:recipient
 					scope:recipient = { has_trait = hp_concubine_elevated }
-					scope:puppet_or_actor.rite ?= { rite_has_parameter = hp_set_aside_elevated_piety_cost }
+					# Not by hp_set_aside_elevated_piety_cost, which the doctrine would then list first
+					scope:puppet_or_actor.rite ?= {
+						OR = {
+							rite_has_parameter = concubine_mothers_elevated_gender
+							rite_has_parameter = concubine_mothers_elevated
+						}
+					}
 				}
 				add = calyver_set_aside_elevated_piety_cost
 			}

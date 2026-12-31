@@ -1,6 +1,6 @@
 ﻿## Harem Politics: standing of concubines and their children ##
 # Which rite applies: the rite of the parent who kept the concubine (see calyver_update_concubine_standing_effect).
-# The Concubine Mothers doctrines are in calyver_harem_doctrines.txt, after the concubinage tiers.
+# The Concubine Elevation doctrines are in calyver_harem_doctrines.txt, after the concubinage tiers.
 
 # Concubines' children: merged into vanilla's Bastardry group (zzz_calyver_bastardry_doctrines.txt).
 

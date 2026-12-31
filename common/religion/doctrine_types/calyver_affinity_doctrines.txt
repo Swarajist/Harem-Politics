@@ -2,7 +2,8 @@
 ## Affinity doctrines ##
 ########################
 # Never held: read first so the game meets the display parameters in this order, and lists each doctrine's points the
-# same way (what is forbidden, the Cynical/Lustful exception, what is allowed)
+# same way (what is forbidden, what is allowed). That the Cynical or Lustful
+# may ignore the lineal and vertical bans (calyver_affinity_not_waived_trigger) isn't told here
 doctrine_affinity_point_order = {
 	is_shown = {
 		always = no
@@ -15,8 +16,6 @@ doctrine_affinity_point_order = {
 		hp_affinity_all_forbidden
 		hp_affinity_lineal_vertical_forbidden
 		hp_affinity_lineal_forbidden
-		hp_affinity_cynical_lustful_lineal_vertical
-		hp_affinity_cynical_lustful_lineal
 		affinity_vertical_marriage
 		affinity_direct_marriage
 		affinity_unrestricted
@@ -50,7 +49,6 @@ doctrine_affinity_strict = {
 
 	parameters = {
 		hp_affinity_all_forbidden
-		hp_affinity_cynical_lustful_lineal_vertical
 		affinity_direct_lineal_forbidden
 		affinity_avunculate_forbidden
 		affinity_horizontal_forbidden
@@ -84,7 +82,6 @@ doctrine_affinity_vertical = {
 
 	parameters = {
 		hp_affinity_lineal_vertical_forbidden
-		hp_affinity_cynical_lustful_lineal_vertical
 		affinity_vertical_marriage
 		affinity_direct_lineal_forbidden
 		affinity_avunculate_forbidden
@@ -118,7 +115,6 @@ doctrine_affinity_direct = {
 
 	parameters = {
 		hp_affinity_lineal_forbidden
-		hp_affinity_cynical_lustful_lineal
 		affinity_direct_marriage
 		affinity_direct_lineal_forbidden
 	}

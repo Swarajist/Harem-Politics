@@ -98,6 +98,57 @@ horizontal_affinity = {
 	parent = affinity
 	texture = "gfx/interface/icons/event_types/type_family.dds"
 }
+# The kin whose names don't say who they are, for the tooltips of the three above
+hp_step_grandparents = {
+	parent = lineal_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
+hp_step_grandchildren = {
+	parent = lineal_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
+hp_grandparents_in_law = {
+	parent = lineal_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
+hp_grandchildren_in_law = {
+	parent = lineal_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
+hp_step_aunts = {
+	parent = vertical_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
+hp_step_nieces = {
+	parent = vertical_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
+hp_aunts_in_law = {
+	parent = vertical_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
+hp_nieces_in_law = {
+	parent = vertical_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
+hp_step_siblings = {
+	parent = horizontal_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
+hp_siblings_in_law = {
+	parent = horizontal_affinity
+	texture = "gfx/interface/icons/event_types/type_family.dds"
+	shown_in_encyclopedia = no
+}
 # Harem Splendor (calyver_harem_splendor_value, gui/hp_harem_splendor.gui)
 harem_splendor = {
 	alias = { splendor }

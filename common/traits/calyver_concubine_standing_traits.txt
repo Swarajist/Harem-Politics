@@ -74,7 +74,7 @@ hp_concubine = {
 	ai_energy = 0
 }
 
-# A concubine who has borne her keeper a recognized child, under the Elevated Mothers doctrine.
+# A concubine who has borne her keeper a recognized child, under the Concubine Elevation doctrine.
 # She cannot be given away. When the concubinage ends she becomes hp_former_concubine_elevated (an umm walad was freed at her master's death).
 hp_concubine_elevated = {
 	category = fame
@@ -169,7 +169,7 @@ hp_former_concubine = {
 }
 
 # An elevated concubine whose concubinage has ended. Anyone else who marries her or takes her as a concubine
-# needs their Concubine Mothers doctrine to allow it (calyver_kin_partner_allowed_trigger).
+# needs their Concubine Elevation doctrine to allow it (calyver_kin_partner_allowed_trigger).
 hp_former_concubine_elevated = {
 	category = fame
 	opposites = {
