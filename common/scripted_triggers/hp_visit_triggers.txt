@@ -9,6 +9,7 @@ hp_visit_doors_on_trigger = {
 
 # Scope: a consort. Lives in the harem and can be called on
 hp_visit_member_trigger = {
+	NOT = { has_character_modifier = hp_confined_modifier }
 	hp_duty_consort_trigger = { LIEGE = scope:harem_liege }
 }
 # Scope: a consort. Not here at the moment

@@ -21896,10 +21896,7 @@ consort_events.0040 = {
 				opinion = -20
 			}
 		}
-		imprison = {
-			target = scope:jealous_consort
-			type = house_arrest
-		}
+		scope:jealous_consort = { hp_confine_effect = yes }
 		hidden_effect = {
 			add_opinion = {
 				target = scope:jealous_consort

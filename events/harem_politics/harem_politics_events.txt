@@ -3438,10 +3438,7 @@ harem_politics.0003 = {
 			}
 			save_scope_as = recipient
 		}
-		imprison = {
-			target = scope:hui
-			type = house_arrest
-		}
+		scope:hui = { hp_confine_effect = yes }
 		hidden_effect = {
 			add_opinion = {
 				target = scope:hui
@@ -5567,10 +5564,7 @@ harem_politics.0005 = {
 			}
 			save_scope_as = recipient
 		}
-		imprison = {
-			target = scope:sinful_spouse
-			type = house_arrest
-		}
+		scope:sinful_spouse = { hp_confine_effect = yes }
 		ai_chance = {
 			base = 10
 			ai_value_modifier = {
@@ -15006,10 +15000,7 @@ harem_politics.0014 = {
 				}
 			}
 		}
-		imprison = {
-			target = scope:recipient
-			type = house_arrest
-		}
+		scope:recipient = { hp_confine_effect = yes }
 		if = {
 			limit = {
 				AND = {
@@ -18859,10 +18850,7 @@ harem_politics.0019 = {
 	option = {
 		name = harem_politics.0019.c
 		
-		imprison = {
-			target = scope:yu_daying
-			type = house_arrest
-		}
+		scope:yu_daying = { hp_confine_effect = yes }
 		
 		scope:yu_daying = {
 			#Favor effect
@@ -24908,10 +24896,7 @@ harem_politics.0027 = {
 			}
 			save_scope_as = recipient
 		}
-		imprison = {
-			target = scope:ying_pin
-			type = house_arrest
-		}
+		scope:ying_pin = { hp_confine_effect = yes }
 		hidden_effect = {
 			add_opinion = {
 				target = scope:ying_pin

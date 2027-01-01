@@ -64,3 +64,30 @@ hp_forgave_me_opinion = {
 	decaying = yes
 	years = 10
 }
+
+# and what they think of each term they agreed to
+hp_forgive_apologize_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 10
+}
+hp_forgive_head_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 10
+}
+hp_forgive_watch_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 10
+}
+hp_forgive_demote_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 10
+}
+hp_forgive_hook_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 10
+}

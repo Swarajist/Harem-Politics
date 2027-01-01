@@ -190,3 +190,13 @@
  hp_tight_watch_modifier: "On Tight Watch"
  hp_tight_watch_modifier_desc: "This character is out of prison, but the $hp_harem_keeper_court_position$ follows them everywhere. At least the ruler hears about everything they do right, so they gain more [consort_favor|E]."
  hp_tight_watch_favor_tt: "Gains more [consort_favor|E] while on watch"
+ hp_forgive_apologize_opinion: "Made Me Apologize"
+ hp_forgive_head_opinion: "Made Me Answer to the Harem Head"
+ hp_forgive_watch_opinion: "Had Me Watched"
+ hp_forgive_demote_opinion: "Demoted Me for My Freedom"
+ hp_forgive_hook_opinion: "Made Me Owe Them"
+ ### A year in their chambers (hp_confine_effect) ###
+ hp_confined_modifier: "Confined to Chambers"
+ hp_confined_modifier_desc: "This character may not leave their chambers, and the guard at the door doesn't even let their friends in. They gain no new [consort_favor|E]."
+ hp_confined_tt: "Gains no new [consort_favor|E], and can't be visited or given gifts for a year"
+ hp_is_confined_tt: "[recipient.GetSheHe|U] is confined to [recipient.GetHerHis] chambers"

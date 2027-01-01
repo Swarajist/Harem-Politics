@@ -61,3 +61,13 @@ hp_forgive_head_effect = {
 		scope:actor = { calyver_harem_authority_backing_effect = yes }
 	}
 }
+
+# Root = someone of the harem. A year in their chambers, which ends by itself: no claim on the ruler's favor (hp_fav_claim_value; their children keep theirs), no visits
+# and no gifts. For the lighter events; prison is for attempts on a life, poison and treason
+hp_confine_effect = {
+	add_character_modifier = {
+		modifier = hp_confined_modifier
+		years = 1
+	}
+	custom_tooltip = hp_confined_tt
+}

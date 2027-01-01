@@ -845,7 +845,7 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Mark on the Harem's side button** (`gui/hud.gui`, 2027-01-01): no Harem Keeper (from count), or no Warden with children in the household (`hp_hud_no_keeper`,
   `hp_hud_no_warden`; asked every frame, so the children are a variable kept by `calyver_harem_upkeep_update_effect`).
 - **Taking them as one's own** (2027-01-01, the user's; vanilla's The Widow's Lot widened to everyone): the heir may take whoever the law of their rite lets them
-  (`hp_old_harem_lawful_trigger`: Affinity, Consanguinity, Elevation; a Lustful heir ignores the first and the last for 500 Devotion each, `var:hp_old_costly`; those in the heir's own prison count). No culture or government is asked for. So a
+  (`hp_old_harem_lawful_trigger`: Affinity, Consanguinity, Elevation; a Lustful heir ignores the first and the last for 250 Devotion each, `var:hp_old_costly`; those in the heir's own prison count). No culture or government is asked for. So a
   father's consorts only under Unrestricted Affinity, a brother's under any but Strict. "All" brings 100% of the Splendor, the only way to it along with choosing everyone.
   Choosing (`.0004`, a gallery) brings 75% and up to 25% more by the part taken of those who could be (`hp_old_harem_pick_percent`, `var:hp_old_pick_max`). Who is married and
   who becomes a concubine is settled by `hp_old_harem_assign_effect`: those who can't be a concubine first, then widows, while there is room for a spouse, each by
@@ -1540,3 +1540,6 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
   no way around the event.
 - **Forgive Consort** (`hp_forgive_consort_interaction`), a player's own, for a consort in their prison: favor and opinion, or terms instead of the opinion: Apologize, Answer
   to the Harem Head, Keep Under Watch (needs a Harem Keeper), Demote, Gain a Hook. Negotiate Release isn't hidden: that would take overriding vanilla's whole interaction.
+  Each term costs 15 opinion, and Demote has an even chance of a grudge.
+- **Confined to Their Chambers** (`hp_confine_effect`, a year) instead of house arrest in six events: harem_politics.0003, .0005, .0014, .0019, .0027 and consort_events.0040.
+  Prison stays for poison and a lost child (.0021, .0023), spying (.0033) and the harem plots.

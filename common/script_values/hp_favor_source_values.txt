@@ -648,6 +648,7 @@ hp_fav_claim_value = {
 	if = {
 		limit = {
 			is_imprisoned = no
+			NOT = { has_character_modifier = hp_confined_modifier }
 			is_courtier_of = scope:harem_liege
 			NOT = { has_trait = leper }
 		}

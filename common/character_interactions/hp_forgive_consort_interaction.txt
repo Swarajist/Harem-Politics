@@ -233,10 +233,22 @@ hp_forgive_consort_interaction = {
 		if = {
 			limit = { scope:hp_forgive_apologize = yes }
 			hp_forgive_apologize_effect = yes
+			scope:recipient = {
+				add_opinion = {
+					target = scope:actor
+					modifier = hp_forgive_apologize_opinion
+				}
+			}
 		}
 		if = {
 			limit = { scope:hp_forgive_head = yes }
 			hp_forgive_head_effect = yes
+			scope:recipient = {
+				add_opinion = {
+					target = scope:actor
+					modifier = hp_forgive_head_opinion
+				}
+			}
 		}
 		if = {
 			limit = { scope:hp_forgive_watch = yes }
@@ -246,6 +258,10 @@ hp_forgive_consort_interaction = {
 					years = 5
 				}
 				custom_tooltip = hp_tight_watch_favor_tt
+				add_opinion = {
+					target = scope:actor
+					modifier = hp_forgive_watch_opinion
+				}
 			}
 		}
 		if = {
@@ -254,6 +270,12 @@ hp_forgive_consort_interaction = {
 				add_hook = {
 					type = favor_hook
 					target = scope:recipient
+				}
+			}
+			scope:recipient = {
+				add_opinion = {
+					target = scope:actor
+					modifier = hp_forgive_hook_opinion
 				}
 			}
 		}
@@ -267,6 +289,28 @@ hp_forgive_consort_interaction = {
 			spouse_demotion_effect = {
 				ACTOR = scope:actor
 				RECIPIENT = scope:recipient
+			}
+			scope:recipient = {
+				add_opinion = {
+					target = scope:actor
+					modifier = hp_forgive_demote_opinion
+				}
+				if = {
+					limit = {
+						NOR = {
+							has_relation_grudge = scope:actor
+							has_relation_rival = scope:actor
+							has_relation_nemesis = scope:actor
+						}
+					}
+					random = {
+						chance = 50
+						set_relation_grudge_effect = {
+							TARGET = scope:actor
+							REASON = hp_grudge_demoted
+						}
+					}
+				}
 			}
 		}
 	}
