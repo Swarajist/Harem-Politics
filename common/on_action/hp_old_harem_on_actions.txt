@@ -101,3 +101,22 @@ hp_old_harem_on_divorce = {
 		}
 	}
 }
+
+# Root = who has another rite. An heir who is asked about the late ruler's consorts, or is choosing from them, may have another law now
+on_rite_change = {
+	on_actions = {
+		hp_old_harem_on_rite_change
+	}
+}
+hp_old_harem_on_rite_change = {
+	trigger = {
+		is_ai = no
+		any_in_list = {
+			variable = hp_old_pick_list
+			always = yes
+		}
+	}
+	effect = {
+		hp_old_harem_recheck_effect = yes
+	}
+}

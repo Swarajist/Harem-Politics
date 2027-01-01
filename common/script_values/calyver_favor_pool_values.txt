@@ -1538,6 +1538,13 @@ hp_old_harem_spouse_slots = {
 	}
 	min = 0
 }
+# Root = someone there is to choose from, scope:harem_liege = the heir. Who comes first: what they are in themselves, as the heir's favor would count it, and their
+# age, where a level of beauty is worth five years
+hp_old_harem_pick_order = {
+	value = hp_claim_quality_value
+	multiply = 2.5
+	subtract = age
+}
 # Root = the heir. How many they have chosen, and how many of those they would have to marry
 hp_old_harem_pick_count = {
 	value = 0

@@ -1296,6 +1296,13 @@ dismiss_concubine_interaction = {
 
 	is_valid_showing_failures_only = {
 		scope:recipient = { NOT = { has_strong_hook = scope:puppet_or_actor } }
+		# Harem Politics: taken over from a late ruler not ten years ago (hp_old_harem_take_effect)
+		scope:recipient = {
+			custom_tooltip = {
+				text = hp_old_harem_bound_tt
+				NOT = { var:hp_old_harem_bound ?= scope:puppet_or_actor }
+			}
+		}
 		scope:puppet_or_actor = {
 			custom_tooltip = {
 				NOT = {
@@ -1692,6 +1699,13 @@ divorce_character_interaction = {
 			}
 		}
 		scope:recipient = { NOT = { has_strong_hook = scope:puppet_or_actor } }
+		# Harem Politics: taken over from a late ruler not ten years ago (hp_old_harem_take_effect)
+		scope:recipient = {
+			custom_tooltip = {
+				text = hp_old_harem_bound_tt
+				NOT = { var:hp_old_harem_bound ?= scope:puppet_or_actor }
+			}
+		}
 		scope:puppet_or_actor = {
 			trigger_if = {
 				limit = { scope:actor = scope:puppet_or_actor }
@@ -3326,6 +3340,13 @@ demote_spouse_interaction = {
 			}
 		}
 		scope:recipient = { NOT = { has_strong_hook = scope:puppet_or_actor } }
+		# Harem Politics: taken over from a late ruler not ten years ago (hp_old_harem_take_effect)
+		scope:recipient = {
+			custom_tooltip = {
+				text = hp_old_harem_bound_tt
+				NOT = { var:hp_old_harem_bound ?= scope:puppet_or_actor }
+			}
+		}
 		scope:puppet_or_actor = {
 			trigger_if = {
 				limit = { scope:actor = scope:puppet_or_actor }

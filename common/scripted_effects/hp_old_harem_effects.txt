@@ -333,7 +333,8 @@ hp_old_harem_ends_effect = {
 }
 
 ### An heir takes the late ruler's consorts as their own (hp_old_harem.0001 and .0004) ###
-# Root = the heir, as hp_old_harem.0001 opens, with the list hp_old_consorts. Who of them they may take goes into their variable list hp_old_pick_list; those who
+# Root = the heir, as hp_old_harem.0001 opens, with the list hp_old_consorts. Who of them they may take goes into their variable list hp_old_pick_list, in the order of
+# hp_old_harem_pick_order; those who
 # could only be a spouse, never a concubine, have var:hp_old_must_marry. Then hp_old_harem_assign_effect, as if they took them all
 hp_old_harem_mark_effect = {
 	save_temporary_scope_as = hp_old_taker
@@ -348,7 +349,8 @@ hp_old_harem_mark_effect = {
 	}
 	if = {
 		limit = { hp_old_harem_taker_trigger = yes }
-		every_in_list = {
+		save_temporary_scope_as = harem_liege
+		ordered_in_list = {
 			list = hp_old_consorts
 			limit = {
 				hp_old_harem_lawful_trigger = { RULER = scope:hp_old_taker }
@@ -357,6 +359,9 @@ hp_old_harem_mark_effect = {
 					hp_old_harem_can_keep_trigger = { RULER = scope:hp_old_taker }
 				}
 			}
+			order_by = hp_old_harem_pick_order
+			max = 200
+			check_range_bounds = no
 			save_temporary_scope_as = hp_old_marked
 			if = {
 				limit = { NOT = { hp_old_harem_can_keep_trigger = { RULER = scope:hp_old_taker } } }
@@ -370,8 +375,12 @@ hp_old_harem_mark_effect = {
 			}
 		}
 	}
+	hp_old_harem_count_effect = yes
+}
+# Root = the heir. What each of hp_old_pick_list would become if they took them all, and how many that is at most, for the part of the Splendor
+# (hp_old_harem_pick_percent)
+hp_old_harem_count_effect = {
 	hp_old_harem_assign_effect = { PICKED = no }
-	# How many they could take at most, for the part of the Splendor (hp_old_harem_pick_percent)
 	set_variable = {
 		name = hp_old_pick_max
 		value = 0
@@ -387,10 +396,61 @@ hp_old_harem_mark_effect = {
 		}
 	}
 }
+# Root = the heir, whose rite may have changed since hp_old_harem.0001 opened (vanilla's Hasan-i Sabbah converts a player's al-Nizar the day after his father's death).
+# Whoever they may no longer take goes from the gallery, chosen or not, and stays in the Old Harem
+hp_old_harem_recheck_effect = {
+	save_temporary_scope_as = hp_old_taker
+	set_variable = {
+		name = hp_old_slots
+		value = hp_old_harem_spouse_slots
+	}
+	every_in_list = {
+		variable = hp_old_pick_list
+		if = {
+			limit = {
+				OR = {
+					scope:hp_old_taker = { hp_old_harem_taker_trigger = no }
+					NOT = { hp_old_harem_lawful_trigger = { RULER = scope:hp_old_taker } }
+					NOR = {
+						hp_old_harem_can_marry_trigger = { RULER = scope:hp_old_taker }
+						hp_old_harem_can_keep_trigger = { RULER = scope:hp_old_taker }
+					}
+				}
+			}
+			hp_old_harem_unmark_effect = yes
+			add_to_list = hp_old_unlawful
+		}
+		else_if = {
+			limit = { hp_old_harem_can_keep_trigger = { RULER = scope:hp_old_taker } }
+			remove_variable = hp_old_must_marry
+		}
+		else = { set_variable = hp_old_must_marry }
+	}
+	every_in_list = {
+		list = hp_old_unlawful
+		save_temporary_scope_as = hp_old_marked
+		scope:hp_old_taker = {
+			if = {
+				limit = {
+					is_target_in_variable_list = {
+						name = hp_old_pick_list
+						target = scope:hp_old_marked
+					}
+				}
+				remove_list_variable = {
+					name = hp_old_pick_list
+					target = scope:hp_old_marked
+				}
+			}
+		}
+	}
+	hp_old_harem_count_effect = yes
+}
 # Root = the heir. What each of hp_old_pick_list, or with PICKED = yes each one chosen, becomes: var:hp_old_take = flag:spouse or flag:concubine. They marry as many
-# as there is room for: first those who couldn't be a concubine, then the late ruler's widows, the youngest first. The rest become concubines
+# as there is room for: first those who couldn't be a concubine, then the late ruler's widows, in the order of hp_old_harem_pick_order. The rest become concubines
 hp_old_harem_assign_effect = {
 	save_temporary_scope_as = hp_old_taker
+	save_temporary_scope_as = harem_liege
 	set_variable = {
 		name = hp_old_slots
 		value = hp_old_harem_spouse_slots
@@ -409,8 +469,7 @@ hp_old_harem_assign_effect = {
 			}
 		}
 		order_by = {
-			value = 0
-			subtract = age
+			value = hp_old_harem_pick_order
 			if = {
 				limit = { has_variable = hp_old_harem_widow }
 				add = 200
@@ -539,6 +598,12 @@ hp_old_harem_take_effect = {
 				has_variable = hp_old_take
 			}
 			save_temporary_scope_as = hp_old_taken
+			# Divorce, Side Chambers and setting aside ask for this (calyver_marriage_interactions.txt)
+			set_variable = {
+				name = hp_old_harem_bound
+				value = root
+				years = 10
+			}
 			if = {
 				limit = { var:hp_old_take = flag:spouse }
 				root = { marry = scope:hp_old_taken }

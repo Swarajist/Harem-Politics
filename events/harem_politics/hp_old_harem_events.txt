@@ -332,6 +332,7 @@ hp_old_harem.0001 = {
 		name = hp_old_harem.0001.take
 		trigger = { hp_old_harem_0001_take_trigger = yes }
 		reason = faith
+		hidden_effect = { hp_old_harem_recheck_effect = yes }
 		if = {
 			limit = {
 				hp_old_harem_0001_take_everyone_trigger = yes
@@ -345,6 +346,7 @@ hp_old_harem.0001 = {
 		}
 		else = { custom_tooltip = hp_old_harem.0001.take_some.tt }
 		custom_tooltip = hp_old_harem.0001.splendor_100.tt
+		custom_tooltip = hp_old_harem.0001.bound.tt
 		custom_tooltip = hp_old_harem.0001.upkeep_take.tt
 		hp_old_harem_take_effect = yes
 		if = {
@@ -352,7 +354,12 @@ hp_old_harem.0001 = {
 			custom_tooltip = hp_old_harem.0001.ally.tt
 		}
 		add_prestige = medium_prestige_gain
-		hp_old_harem_inherit_splendor_effect = { KEPT = 100 }
+		# All of it, unless another rite since left them no one to take
+		if = {
+			limit = { hp_old_harem_0001_take_trigger = yes }
+			hp_old_harem_inherit_splendor_effect = { KEPT = 100 }
+		}
+		else = { hp_old_harem_inherit_splendor_effect = { KEPT = 75 } }
 		# The surviving parent may have something to say about those who stay as they were
 		trigger_event = {
 			id = hp_old_harem.0003
@@ -1051,11 +1058,13 @@ hp_old_harem.0004 = {
 		name = hp_old_harem.0004.a
 		custom_tooltip = hp_old_harem.0004.a.tt
 		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
+		custom_tooltip = hp_old_harem.0001.bound.tt
 		if = {
 			limit = { exists = scope:hp_old_ally }
 			custom_tooltip = hp_old_harem.0004.ally.tt
 		}
 		hidden_effect = {
+			hp_old_harem_recheck_effect = yes
 			set_variable = {
 				name = hp_old_spl_pick
 				value = hp_old_harem_pick_splendor

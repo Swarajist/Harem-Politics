@@ -1,5 +1,6 @@
 ﻿### Harem Politics: the late ruler's consorts to choose from (hp_old_harem.0004), the heir's variable list hp_old_pick_list, over the upper part of the event
-### window, as in the gallery of Visit the Harem (event_window_widget_hp_visit_gallery). A click chooses one, or lets them be (hp_old_pick_gui)
+### window, as in the gallery of Visit the Harem (event_window_widget_hp_visit_gallery). A click beside a portrait chooses
+### one, or lets them be (hp_old_pick_gui)
 widget = {
 	name = "event_window_widget_hp_old_harem_pick"
 	parentanchor = top|hcenter
@@ -36,58 +37,6 @@ widget = {
 							}
 						}
 
-						portrait_button = {
-							parentanchor = top|hcenter
-							position = { 0 2 }
-							size = { 84 105 }
-							using = portrait_base
-							mask = "gfx/portraits/portrait_mask_head_small.dds"
-							portrait_texture = "[Character.GetPortrait( 'environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
-
-							blockoverride "portrait_button_template_onclick" {
-								onclick = "[GetScriptedGui('hp_old_pick_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', Character.MakeScope ).End )]"
-							}
-						}
-
-						button_checkbox = {
-							parentanchor = top|right
-							position = { -4 4 }
-							size = { 26 26 }
-							checked = "[Character.MakeScope.Var('hp_old_picked').IsSet]"
-							onclick = "[GetScriptedGui('hp_old_pick_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', Character.MakeScope ).End )]"
-						}
-
-						vbox = {
-							parentanchor = bottom|hcenter
-							margin_bottom = 8
-							spacing = -2
-							alwaystransparent = yes
-
-							text_single = {
-								text = "[Character.GetFirstNameNoTooltip]"
-								default_format = "#high"
-								max_width = 114
-								align = center
-								fontsize_min = 12
-								alwaystransparent = yes
-							}
-							text_single = {
-								text = "[Character.Custom('hp_late_consort_word')]"
-								using = Font_Size_Small
-								max_width = 114
-								align = center
-								fontsize_min = 11
-								alwaystransparent = yes
-							}
-							text_single = {
-								text = "HP_VISIT_CARD_AGE"
-								using = Font_Size_Small
-								max_width = 114
-								align = center
-								alwaystransparent = yes
-							}
-						}
-
 						# No room for another spouse beside those chosen
 						button_normal = {
 							visible = "[Not( GetScriptedGui('hp_old_pick_gui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', Character.MakeScope ).End ) )]"
@@ -99,9 +48,79 @@ widget = {
 								alpha = 0.6
 							}
 						}
+
+						# The portrait opens the character, as anywhere; the rest of the card chooses
+						portrait_button = {
+							parentanchor = top|hcenter
+							position = { 0 2 }
+							size = { 84 105 }
+							using = portrait_base
+							mask = "gfx/portraits/portrait_mask_head_small.dds"
+							portrait_texture = "[Character.GetPortrait( 'environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize( PdxGuiWidget.Self ) )]"
+						}
+
+						button_checkbox = {
+							visible = "[GetScriptedGui('hp_old_pick_gui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', Character.MakeScope ).End )]"
+							parentanchor = top|right
+							position = { -4 4 }
+							size = { 26 26 }
+							checked = "[Character.MakeScope.Var('hp_old_picked').IsSet]"
+							onclick = "[GetScriptedGui('hp_old_pick_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', Character.MakeScope ).End )]"
+						}
+
+						# Below the portrait, not over it
+						flowcontainer = {
+							parentanchor = top|hcenter
+							position = { 0 109 }
+							direction = vertical
+							spacing = -1
+							alwaystransparent = yes
+
+							text_single = {
+								parentanchor = hcenter
+								text = "[Character.GetFirstNameNoTooltip]"
+								default_format = "#high"
+								max_width = 114
+								align = center
+								fontsize_min = 11
+								alwaystransparent = yes
+							}
+							text_single = {
+								parentanchor = hcenter
+								text = "[Character.Custom('hp_late_consort_word')]"
+								using = Font_Size_Small
+								max_width = 114
+								align = center
+								fontsize_min = 11
+								alwaystransparent = yes
+							}
+							text_single = {
+								parentanchor = hcenter
+								text = "HP_VISIT_CARD_AGE"
+								using = Font_Size_Small
+								max_width = 114
+								align = center
+								fontsize_min = 11
+								alwaystransparent = yes
+							}
+						}
 					}
 				}
 			}
+		}
+	}
+
+	# Their rite has changed, and allows no one any more
+	text_single = {
+		visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.Var('hp_old_pick_max').GetValue, '(CFixedPoint)0' )]"
+		parentanchor = center
+		text = "HP_OLD_PICK_NO_ONE"
+		align = center
+
+		background = {
+			using = Background_Area_Dark
+			alpha = 0.85
+			margin = { 14 5 }
 		}
 	}
 
