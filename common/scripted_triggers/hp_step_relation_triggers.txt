@@ -26,8 +26,8 @@ hp_has_affinity_relation_trigger = {
 	}
 }
 # Root = a ruler, OTHER = someone with a court position of theirs. The game lists kin by marriage or concubinage last, after the position; RELATION_COURT_POSITION
-# (localization/replace) names them before it, and hides what follows. So only where nothing else would be hidden with it: one position, no other part in the realm,
-# and no relation but those hp_and_relation_to_me can name
+# (localization/replace) names them before it, and hides what follows. So only where nothing else would be hidden with it: one position, no other part in the realm
+# but a vassal's (hp_and_vassal_to_me), and no relation but those hp_and_relation_to_me can name
 hp_affinity_before_office_trigger = {
 	hp_has_affinity_relation_trigger = { OTHER = $OTHER$ }
 	$OTHER$ = {
@@ -39,8 +39,13 @@ hp_affinity_before_office_trigger = {
 			is_diarch_of_target = prev
 		}
 	}
-	NOR = {
-		player_heir ?= $OTHER$
+	NOT = { player_heir ?= $OTHER$ }
+	NOT = { hp_has_unnamed_relation_trigger = { OTHER = $OTHER$ } }
+	$OTHER$ = { hp_several_offices_trigger = no }
+}
+# Root = a character. What they and OTHER are to each other besides can't all be named by hp_and_relation_to_me
+hp_has_unnamed_relation_trigger = {
+	OR = {
 		has_relation_grudge = $OTHER$
 		has_relation_mentor = $OTHER$
 		has_relation_student = $OTHER$
@@ -65,7 +70,19 @@ hp_affinity_before_office_trigger = {
 			has_relation_rival = $OTHER$
 		}
 	}
-	$OTHER$ = { hp_several_offices_trigger = no }
+}
+# Root = a character. hp_and_relation_to_me has something to say of OTHER
+hp_has_named_relation_trigger = {
+	OR = {
+		has_relation_guardian = $OTHER$
+		has_relation_ward = $OTHER$
+		has_relation_best_friend = $OTHER$
+		has_relation_friend = $OTHER$
+		has_relation_soulmate = $OTHER$
+		has_relation_lover = $OTHER$
+		has_relation_nemesis = $OTHER$
+		has_relation_rival = $OTHER$
+	}
 }
 # Root = a character. Has two court positions or more, the hidden ones of the Head and the Keeper left out
 hp_several_offices_trigger = {

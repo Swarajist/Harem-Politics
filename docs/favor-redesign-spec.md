@@ -1575,3 +1575,4 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
 - Without Royal Court the soup of `harem_politics` is never poisoned (there is no Master Cook to hold responsible). No second posts
   for swordplay, board games and poetry: a missing feature, not a broken one.
 - `marriage_interaction_on_accept_effect` saves `scope:puppet_or_actor` itself when an event calls it (Bride Show and others didn't).
+- The same order where they are a vassal ("Your Step Daughter and Vassal"): in the character window by HP_CHARACTER_AFFINITY, which now also takes vassals, councillors and kin by blood; the game's VASSAL text is given no character, so other lists keep the game's order unless the vassal has a court position.

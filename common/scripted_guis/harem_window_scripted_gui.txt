@@ -498,23 +498,47 @@ hp_harem_is_half_sibling = {
 		}
 	}
 }
-# Root = whoever the character window is about, scope:player = the player. A courtier of theirs and nothing more (not their regent either), but for being kin by marriage
-# or concubinage:
-# the window says that instead of "Courtier" (gui/00_hp_character_relation.gui)
+# Root = whoever the character window is about, scope:player = the player. A courtier or vassal of theirs who is their kin by marriage or concubinage: the window
+# names that before the council seat and "Vassal", and instead of "Courtier" (gui/00_hp_character_relation.gui). Not where there is more to say than
+# HP_CHARACTER_AFFINITY can; a court position is for RELATION_COURT_POSITION (localization/replace)
 hp_affinity_over_courtier = {
 	scope = character
 	saved_scopes = { player }
 	is_shown = {
 		exists = scope:player
-		is_courtier_of = scope:player
+		OR = {
+			is_courtier_of = scope:player
+			is_vassal_of = scope:player
+		}
+		scope:player = { hp_has_affinity_relation_trigger = { OTHER = root } }
 		is_imprisoned = no
 		is_hostage = no
 		is_knight = no
 		has_any_court_position = no
-		NOT = { is_councillor_of = scope:player }
 		NOT = { is_diarch_of_target = scope:player }
-		NOT = { is_close_or_extended_family_of = scope:player }
-		scope:player = { hp_has_affinity_relation_trigger = { OTHER = root } }
+		NOT = { is_consort_of = scope:player }
+		scope:player = {
+			NOT = { player_heir ?= root }
+			NOT = { hp_has_unnamed_relation_trigger = { OTHER = root } }
+		}
+	}
+}
+# As above, their kin by blood too
+hp_affinity_and_blood = {
+	scope = character
+	saved_scopes = { player }
+	is_shown = {
+		exists = scope:player
+		is_close_or_extended_family_of = scope:player
+	}
+}
+# As above, with a seat on the player's council
+hp_affinity_and_council = {
+	scope = character
+	saved_scopes = { player }
+	is_shown = {
+		exists = scope:player
+		is_councillor_of = scope:player
 	}
 }
 

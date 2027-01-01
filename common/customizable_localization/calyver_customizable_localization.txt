@@ -2504,21 +2504,15 @@ hp_and_relation_to_me = {
 		localization_key = HP_AND_NOTHING
 	}
 }
-# As above, between what they are by marriage and their court position: "Step Daughter and Physician", "Step Daughter, Physician and Friend"
+# As above, between what they are by marriage and their office: "Step Daughter and Physician", "Step Daughter, Physician and Vassal"
 hp_affinity_to_office = {
 	type = character
 
 	text = {
 		trigger = {
 			OR = {
-				has_relation_guardian = scope:second
-				has_relation_ward = scope:second
-				has_relation_best_friend = scope:second
-				has_relation_friend = scope:second
-				has_relation_soulmate = scope:second
-				has_relation_lover = scope:second
-				has_relation_nemesis = scope:second
-				has_relation_rival = scope:second
+				scope:second = { is_vassal_of = prev }
+				hp_has_named_relation_trigger = { OTHER = scope:second }
 			}
 		}
 		localization_key = HP_AFFINITY_COMMA
@@ -2526,6 +2520,28 @@ hp_affinity_to_office = {
 	text = {
 		fallback = yes
 		localization_key = HP_AFFINITY_AND
+	}
+}
+# As above, that they are a vassal, after what they are by marriage and their office and before hp_and_relation_to_me
+hp_and_vassal_to_me = {
+	type = character
+
+	text = {
+		trigger = {
+			scope:second = { is_vassal_of = prev }
+			hp_has_named_relation_trigger = { OTHER = scope:second }
+		}
+		localization_key = HP_COMMA_VASSAL
+	}
+	text = {
+		trigger = {
+			scope:second = { is_vassal_of = prev }
+		}
+		localization_key = HP_AND_VASSAL
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_AND_NOTHING
 	}
 }
 # Root = the player. The concubine's pronoun by the player's rite: "he" where women rule (Female Dominated), "he or she"

@@ -66,8 +66,14 @@
  hp_step_sibling_reason: "A parent of [TARGET_CHARACTER.GetShortUIName] became a consort of [CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
  hp_step_sibling_back_reason: "A parent of [CHARACTER.GetShortUIName] became a consort of [TARGET_CHARACTER.GetShortUINamePossessive] [Select_CString( TARGET_CHARACTER_2.IsFemale, 'mother', 'father' )], [TARGET_CHARACTER_2.GetShortUIName]."
 
- # In the character window, instead of "Your Courtier and ..." (gui/00_hp_character_relation.gui)
- HP_CHARACTER_AFFINITY: "Your [GetPlayer.Custom2( 'hp_affinity_to_me', Character.Self )][GetPlayer.Custom2( 'hp_and_relation_to_me', Character.Self )]"
+ # In the character window, instead of "Your Courtier and ..." or "Your Vassal and ..." (gui/00_hp_character_relation.gui): "Your Half Sister, Step Daughter, Steward and Vassal"
+ HP_CHARACTER_AFFINITY: "Your [SelectLocalization( GetScriptedGui( 'hp_affinity_and_blood' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'player', GetPlayer.MakeScope ).End ), 'HP_AFFINITY_BLOOD', 'HP_AND_NOTHING' )][GetPlayer.Custom2( 'hp_affinity_to_me', Character.Self )][SelectLocalization( GetScriptedGui( 'hp_affinity_and_council' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'player', GetPlayer.MakeScope ).End ), 'HP_AFFINITY_COUNCIL', 'HP_AND_NOTHING' )][GetPlayer.Custom2( 'hp_and_vassal_to_me', Character.Self )][GetPlayer.Custom2( 'hp_and_relation_to_me', Character.Self )]"
+ HP_AFFINITY_BLOOD: "[SelectLocalization( GetScriptedGui( 'hp_harem_is_half_sibling' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'player', GetPlayer.MakeScope ).End ), 'HP_AFFINITY_HALF', 'HP_AFFINITY_KIN' )], "
+ HP_AFFINITY_HALF: "[SelectLocalization( Character.IsFemale, 'HALF_SISTER', 'HALF_BROTHER' )]"
+ HP_AFFINITY_KIN: "[GetPlayer.Custom2( 'RelationToMeShort', Character.Self )|U]"
+ HP_AFFINITY_COUNCIL: "[GetPlayer.Custom2( 'hp_affinity_to_office', Character.Self )][Character.GetCouncilTitle]"
+ HP_COMMA_VASSAL: ", [vassal|E]"
+ HP_AND_VASSAL: " and [vassal|E]"
  HP_AND_GUARDIAN: " and [guardian|E]"
  HP_AND_WARD: " and [ward|E]"
  HP_AND_BEST_FRIEND: " and Best Friend"

@@ -50,7 +50,7 @@
  hp_old_harem.0001.upkeep_low: " #weak (with Low harem upkeep)#!"
  hp_old_harem.0001.upkeep_none.tt: "Expected upkeep: none"
  hp_old_harem.0001.dismiss_later.tt: "#weak You can dismiss them from court later for [prestige|E]#!"
- hp_old_harem.0004.desc: "One of my advisors brings me a list of everyone who still lives in my [ROOT.Char.Custom2('hp_late_kin', hp_late_ruler)]'s harem, with their ages and their families, and wants to know what I have decided. As if it was that easy! My [ROOT.Char.Custom2('hp_late_kin', hp_late_ruler)] has only been dead for a few days, and I have a hundred other things to do.\n\nI already told everyone that they can stay if they want to, and that nobody has to marry me. But my advisor keeps asking, so I finally sit down with the list and try to think about it."
+ hp_old_harem.0004.desc: "One of my advisors brings me a list of everyone who still lives in my [ROOT.Char.Custom2('hp_late_kin', hp_late_ruler)]'s harem, with their ages and their families, and wants to know what I have decided."
  hp_old_harem.0004.a: "I have made up my mind."
  hp_old_harem.0004.a.tt: "Everyone you chose becomes your [consort|E]\nThe others join your [hp_old_harem|E]"
  hp_old_harem.0004.b: "On second thought, they can all stay as they are."
