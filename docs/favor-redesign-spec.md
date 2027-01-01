@@ -1596,3 +1596,6 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
   Byzantine clothes show the royal and imperial levels; the beggar dress steps aside for nightgowns, armor and the physician's, musician's and jester's clothes;
   1.21.2's Japanese branch in `portrait_low_nobles_trigger`. Hats from the keeper's culture, and vanilla clothes at another ruler's court, are meant.
 - Players are expected to use EPE and CFP. Chinese clothes are left as vanilla has them.
+- Indian royalty and emperors, rulers and consorts alike, have fabrics of their own on vanilla's dresses. The `clothes` gene can't be added to without replacing its whole
+  file, as EPE and CFP do. So a gene of our own (`hp_rank_fabric`) sets a tag, and the four vanilla dresses, overridden by key in `accessories/zzz_hp_indian_clothes.txt`,
+  change their fabric by it. For another culture: a variation, entities on vanilla's meshes, the accessories by key, and a group like `hp_indian_fabrics`.

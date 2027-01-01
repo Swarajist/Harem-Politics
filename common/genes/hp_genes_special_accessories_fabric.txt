@@ -1,0 +1,44 @@
+﻿special_genes = {
+	accessory_genes = {
+
+		# Harem Politics: the fabric of the clothes by rank. It shows nothing itself: its accessories set a tag, by which the dresses that know it change their
+		# fabric (accessories/zzz_hp_indian_clothes.txt). Nothing (index 0) for everyone else
+		hp_rank_fabric = {
+			no_rank_fabric = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			hp_fabric_royal = {
+				index = 1
+				male = {
+					1 = hp_fabric_royal
+				}
+				female = {
+					1 = hp_fabric_royal
+				}
+				boy = male
+				girl = female
+			}
+
+			hp_fabric_imperial = {
+				index = 2
+				male = {
+					1 = hp_fabric_imperial
+				}
+				female = {
+					1 = hp_fabric_imperial
+				}
+				boy = male
+				girl = female
+			}
+		}
+	}
+}

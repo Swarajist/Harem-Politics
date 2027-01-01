@@ -1,0 +1,42 @@
+﻿# Harem Politics: vanilla's four Indian high nobility dresses, overridden by key. The last line of each is vanilla's; before it, a royal or an imperial wearer
+# (the tags of hp_fabric_royal and hp_fabric_imperial, portrait modifiers hp_indian_fabrics) gets the same dress in a richer fabric. Armor, robes and other
+# clothes know nothing of the tags, so nothing has to step aside.
+
+# Nothing to see: they only set the tag, as vanilla's "bald" does
+hp_fabric_royal = {
+	set_tags = "hp_fabric_royal"
+	entity = { required_tags = ""		shared_pose_entity = torso }
+}
+
+hp_fabric_imperial = {
+	set_tags = "hp_fabric_imperial"
+	entity = { required_tags = ""		shared_pose_entity = torso }
+}
+
+female_clothes_secular_indian_nobility_01_high = {
+	set_tags = ""
+	entity = { required_tags = "hp_fabric_royal"		shared_pose_entity = torso		entity = hp_female_clothes_secular_indian_nobility_01_royal_entity }
+	entity = { required_tags = "hp_fabric_imperial"		shared_pose_entity = torso		entity = hp_female_clothes_secular_indian_nobility_01_imperial_entity }
+	entity = { required_tags = ""		shared_pose_entity = torso		entity = female_clothes_secular_indian_nobility_01_high_entity }
+}
+
+female_clothes_secular_indian_nobility_02_high = {
+	set_tags = "shrink_chest"
+	entity = { required_tags = "hp_fabric_royal"		shared_pose_entity = torso		entity = hp_female_clothes_secular_indian_nobility_02_royal_entity }
+	entity = { required_tags = "hp_fabric_imperial"		shared_pose_entity = torso		entity = hp_female_clothes_secular_indian_nobility_02_imperial_entity }
+	entity = { required_tags = ""		shared_pose_entity = torso		entity = female_clothes_secular_indian_nobility_02_high_entity }
+}
+
+male_clothes_secular_indian_nobility_01_high = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = "hp_fabric_royal"		shared_pose_entity = torso		entity = hp_male_clothes_secular_indian_nobility_01_royal_entity }
+	entity = { required_tags = "hp_fabric_imperial"		shared_pose_entity = torso		entity = hp_male_clothes_secular_indian_nobility_01_imperial_entity }
+	entity = { required_tags = ""		shared_pose_entity = torso		entity = male_clothes_secular_indian_nobility_01_high_entity }
+}
+
+male_clothes_secular_indian_nobility_02_high = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = "hp_fabric_royal"		shared_pose_entity = torso		entity = hp_male_clothes_secular_indian_nobility_02_royal_entity }
+	entity = { required_tags = "hp_fabric_imperial"		shared_pose_entity = torso		entity = hp_male_clothes_secular_indian_nobility_02_imperial_entity }
+	entity = { required_tags = ""		shared_pose_entity = torso		entity = male_clothes_secular_indian_nobility_02_high_entity }
+}
