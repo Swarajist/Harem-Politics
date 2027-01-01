@@ -1534,6 +1534,7 @@ hp_tolerated_concubines_tier_value = {
 # number where the faith allows them freely, or where it only tolerates them and they are Lustful; the Tolerated number
 # where it tolerates them, or where only their culture allows them, but then no more than vanilla lets them have (3, or 5 in a hegemony) whatever the
 # AI Concubines game rule says, which scales it.
+# None for the abstemious (hp_ai_abstemious_trigger) where concubines cost them.
 hp_desired_concubines_value = {
 	value = number_of_desired_concubines
 	if = {
@@ -1564,6 +1565,13 @@ hp_desired_concubines_value = {
 			culture ?= { hp_culture_gives_concubinage_trigger = yes }
 		}
 		value = hp_ai_concubines_tolerated_table
+	}
+	if = {
+		limit = {
+			hp_ai_abstemious_trigger = yes
+			hp_concubinage_costs_trigger = yes
+		}
+		value = 0
 	}
 	multiply = hp_ai_concubines_rule_factor
 	round = yes
@@ -1612,7 +1620,7 @@ hp_tolerated_spouses_tier_value = {
 }
 # Root = a ruler. How many spouses they want (the AI's measure), by rank (hp_ai_spouses_*_table): the Lawful number where
 # the faith holds polygamy lawful, or where it only tolerates it and they are Lustful; the Tolerated number where it
-# tolerates it; else 1. Scaled by the AI Spouses game rule, never below 1. Islam's four still bind (hp_allowed_more_spouses_trigger).
+# tolerates it, or where only their culture allows it (at most 4); else 1. One for the abstemious (hp_ai_abstemious_trigger) where more cost them. Scaled by the AI Spouses game rule, never below 1. Islam's four still bind (hp_allowed_more_spouses_trigger).
 hp_desired_spouses_value = {
 	value = 1
 	if = {
@@ -1630,6 +1638,21 @@ hp_desired_spouses_value = {
 	else_if = {
 		limit = { rite ?= { rite_has_parameter = hp_polygamy_tolerated } }
 		value = hp_ai_spouses_tolerated_table
+	}
+	# Only their tradition gives them any: no more than vanilla's traditions give
+	else_if = {
+		limit = {
+			culture ?= { hp_culture_gives_polygamy_trigger = yes }
+		}
+		value = hp_ai_spouses_tolerated_table
+		max = 4
+	}
+	if = {
+		limit = {
+			hp_ai_abstemious_trigger = yes
+			hp_polygamy_costs_trigger = yes
+		}
+		value = 1
 	}
 	multiply = hp_ai_spouses_rule_factor
 	round = yes

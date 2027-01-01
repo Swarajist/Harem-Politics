@@ -417,6 +417,8 @@ calyver_set_rite_default_divorce_effect = {
 # Root = rite. Game start only, so a faith that reforms away from it is never switched back.
 # Hinduism: a son born of a concubine (a dasiputra) took a share only if his father granted it (Yajnavalkya 2.133-134),
 # so Hindu rites hold Legitimization in place of vanilla's Equal Standing.
+# Norse and Slavs: Equal Standing in place of Legitimization. "They also consider the sons born of such unions legitimate" (Adam of Bremen 4.21); Vladimir,
+# a housekeeper's son, had Novgorod from his father as his brothers had their lands. Jains, who have no concubines: No Legitimization (the user's).
 calyver_set_rite_default_bastardry_effect = {
 	if = {
 		limit = {
@@ -424,6 +426,66 @@ calyver_set_rite_default_bastardry_effect = {
 			rite_has_doctrine = doctrine_bastardry_none
 		}
 		change_rite_doctrine = doctrine_bastardry_legitimization
+	}
+	else_if = {
+		limit = {
+			OR = {
+				rite_faith.religion = religion:germanic_religion
+				rite_faith.religion = religion:slavic_religion
+			}
+			rite_has_doctrine = doctrine_bastardry_legitimization
+		}
+		change_rite_doctrine = doctrine_bastardry_none
+	}
+	else_if = {
+		limit = {
+			rite_faith.religion = religion:jainism_religion
+			rite_has_doctrine = doctrine_bastardry_none
+		}
+		change_rite_doctrine = doctrine_bastardry_all
+	}
+}
+
+# No scope, once a game, at the start or in a save from before 2027-01-04. The Ethiopians get the Polygamous tradition: their Christian kings kept several
+# wives to the end of the 15th century, though their Church forbade it; vanilla leaves that place free. In a save, the non-marital children of the Norse,
+# the Slavs and the Jains follow calyver_set_rite_default_bastardry_effect too, but not where a faith was reformed
+hp_doctrine_custom_history_effect = {
+	set_global_variable = {
+		name = hp_doctrine_history_4_done
+		value = yes
+	}
+	culture:ethiopian ?= {
+		if = {
+			limit = {
+				free_tradition_slot >= 1
+				NOR = {
+					has_cultural_tradition = tradition_monogamous
+					has_cultural_tradition = tradition_polygamous
+					has_cultural_tradition = tradition_concubines
+					has_cultural_tradition = tradition_harem
+				}
+			}
+			add_culture_tradition = tradition_polygamous
+		}
+	}
+	every_religion_global = {
+		every_faith = {
+			every_faith_rite = {
+				limit = {
+					OR = {
+						rite_faith.religion = religion:jainism_religion
+						AND = {
+							rite_faith = { has_doctrine_parameter = unreformed }
+							OR = {
+								rite_faith.religion = religion:germanic_religion
+								rite_faith.religion = religion:slavic_religion
+							}
+						}
+					}
+				}
+				calyver_set_rite_default_bastardry_effect = yes
+			}
+		}
 	}
 }
 
@@ -530,10 +592,6 @@ hp_doctrine_marriage_history_effect = {
 							rite_faith.religion = religion:siberian_religion
 							rite_faith.religion = religion:magyar_religion
 						}
-						NOR = {
-							has_game_rule = calyver_expanded_concubinage
-							has_game_rule = calyver_harem_concubinage_10
-						}
 					}
 					calyver_rite_concubines_setting_effect = { KIND = tolerated HOW = change_rite_doctrine }
 				}
@@ -560,6 +618,7 @@ calyver_concubine_standing_setup_effect = {
 	}
 	hp_doctrine_history_effect = yes
 	hp_doctrine_marriage_history_effect = yes
+	hp_doctrine_custom_history_effect = yes
 	every_religion_global = {
 		every_faith = {
 			every_faith_rite = {

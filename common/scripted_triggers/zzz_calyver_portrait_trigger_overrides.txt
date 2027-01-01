@@ -1,4 +1,4 @@
-﻿# Harem Politics: vanilla portrait level triggers (00_clothing_triggers.txt, 1.21.1), overridden by key.
+﻿# Harem Politics: vanilla portrait level triggers (00_clothing_triggers.txt, 1.21.2), overridden by key.
 # A consort dressing by favor (calyver_dresses_by_favor_trigger) gets the level from calyver_favor_dress_tier,
 # in the clothes of the keeper's culture for a spouse (as vanilla dresses spouses) or a concubine of the keeper's faith,
 # and of their own culture for a concubine of another faith;
@@ -120,6 +120,11 @@ portrait_low_nobles_trigger = {
 							limit = { government_is_japanese_trigger = yes }
 							NOT = { government_has_flag = government_is_japan_feudal } # Japanese bushi class always wear low/war nobility clothing
 						}
+						trigger_else_if = {
+							limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
+							tgp_japanese_high_nobility_clothing_trigger = yes
+						}
+						trigger_else = { always = yes }
 					}
 					trigger_if = { # Adventurers
 						limit = { government_has_flag = government_is_landless_adventurer }
@@ -272,6 +277,12 @@ portrait_high_nobles_trigger = {
 		}
 		calyver_favor_dress_tier >= 3
 		calyver_favor_dress_culture_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+		# In Japanese clothes the high nobility's come first in the clothes file and would keep the royal ones from ever being picked
+		NAND = {
+			calyver_favor_dress_tier >= 4
+			has_tgp_dlc_trigger = yes
+			calyver_favor_dress_culture_trigger = { CULTURE_INPUT = japanese }
+		}
 	}
 	trigger_else = {
 		trigger_if = {
@@ -400,6 +411,21 @@ portrait_royalty_trigger = {
 		}
 		calyver_favor_dress_tier >= 4
 		calyver_favor_dress_culture_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+		# In Japanese clothes, and the Byzantine ones of the later eras, the royal ones come first and would keep the imperial ones from being picked
+		NAND = {
+			calyver_favor_dress_tier >= 5
+			OR = {
+				AND = {
+					has_tgp_dlc_trigger = yes
+					calyver_favor_dress_culture_trigger = { CULTURE_INPUT = japanese }
+				}
+				AND = {
+					has_ep3_dlc_trigger = yes
+					portrait_era1_trigger = no
+					calyver_favor_dress_culture_trigger = { CULTURE_INPUT = byzantine }
+				}
+			}
+		}
 	}
 	trigger_else = {
 		trigger_if = {
@@ -542,7 +568,7 @@ portrait_imperial_trigger = {
 }
 
 # Headgear triggers with their own rank logic (a spouse took the ruler's rank here, whatever the favor).
-# A consort dressing by favor wears noble headgear by the same favor level as the clothes, from their own culture only; others as in vanilla.
+# A consort dressing by favor wears noble headgear by the same favor level and from the same culture as the clothes; others as in vanilla.
 
 portrait_high_nobles_headgear_trigger = {
 	trigger_if = {

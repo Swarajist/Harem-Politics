@@ -292,9 +292,14 @@ calyver_portrait_beggar_trigger = {
 		portrait_ep2_hajj_clothes_trigger = yes
 		portrait_ep2_ihram_clothes_trigger = yes
 		portrait_ep2_wedding_clothes_trigger = yes
-		should_be_fully_naked_portrait_trigger = yes
+		should_be_naked_trigger = yes # Or in a nightgown, where the game shows no nudity
+		has_character_flag = should_be_topless
+		has_character_flag = need_military_outfit
 		has_character_flag = peasant_outfit
 		has_character_flag = jester_outfit
+		has_court_position = court_jester_court_position
+		has_court_position = court_physician_court_position
+		has_court_position = court_musician_court_position
 	}
 }
 

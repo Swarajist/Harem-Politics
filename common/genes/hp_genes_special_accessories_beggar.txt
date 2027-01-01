@@ -39,6 +39,21 @@
 				boy = male
 				girl = female
 			}
+
+			# One or the other, by character (hp_clothes_beggar)
+			hp_beggar_dress = {
+				index = 3
+				male = {
+					1 = male_clothes_situational_western_prison_01_common
+					1 = male_clothes_situational_western_bedchamber_01_common
+				}
+				female = {
+					1 = hp_female_clothes_beggar_shift_01
+					1 = hp_female_clothes_beggar_nightgown_01
+				}
+				boy = male
+				girl = female
+			}
 		}
 	}
 }

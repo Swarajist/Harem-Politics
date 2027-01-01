@@ -50,25 +50,6 @@ calyver_polygamy_customization = {
 	}
 }
 
-calyver_concubinage_customization = {
-	categories = {
-		harem_politics faith tweaks difficulty
-	}
-
-	default = calyver_standard_concubinage
-	calyver_standard_concubinage = { # 1 spouse; 3 concubines	
-	}
-
-	calyver_expanded_concubinage = { # 1 spouse; 10 concubines
-	}
-
-	calyver_harem_concubinage = { # 4 spouses; 3 concubines
-	}
-
-	calyver_harem_concubinage_10 = { # 4 spouses; 10 concubines
-	}
-}
-
 calyver_pregnancy_customization = {
 	categories = {
 		harem_politics tweaks difficulty

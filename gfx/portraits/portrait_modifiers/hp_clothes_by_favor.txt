@@ -1,0 +1,99 @@
+﻿# Harem Politics: clothes for consorts dressing by favor (calyver_dresses_by_favor_trigger) that vanilla's file 01_clothes_base has but doesn't give them.
+# Applied after the base clothes (same priority, later file) and before everything else. Nobody else has a weight here.
+
+hp_clothes_by_favor = {
+	usage = game
+	selection_behavior = max
+	priority = 1
+
+	# A forgotten spouse. Vanilla's commoner clothes of these cultures shut out anyone married to a duke or higher, and she was left in the bedchamber gown
+	hp_favor_abbasid_commoner = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = dde_abbasid_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				calyver_dresses_by_favor_trigger = yes
+				calyver_favor_dress_tier <= 1
+				calyver_favor_dress_culture_trigger = { CULTURE_INPUT = dde_abbasid }
+			}
+		}
+	}
+
+	hp_favor_mena_commoner = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = mena_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		outfit_tags = { mena_commoner_clothes }
+		weight = {
+			base = 0
+			modifier = {
+				add = 90
+				exists = this
+				calyver_dresses_by_favor_trigger = yes
+				calyver_favor_dress_tier <= 1
+				calyver_favor_dress_culture_trigger = { CULTURE_INPUT = mena }
+				# The Berbers have commoner clothes of their own, which vanilla shuts out the same way
+				NOT = { calyver_favor_dress_culture_trigger = { CULTURE_INPUT = afr_berber } }
+			}
+		}
+	}
+
+	hp_favor_berber_commoner = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = afr_commoner_clothes
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 90
+				exists = this
+				calyver_dresses_by_favor_trigger = yes
+				calyver_favor_dress_tier <= 1
+				calyver_favor_dress_culture_trigger = { CULTURE_INPUT = afr_berber }
+			}
+		}
+	}
+
+	# A beloved woman in Japanese clothes: vanilla has an imperial robe for women, and gives all from the high nobility up the royal one
+	hp_favor_japanese_imperial_woman = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = most_clothes # The imperial template never picks this robe for a woman
+				accessory = f_clothes_sec_tgp_japanese_imp_01
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				is_female = yes
+				calyver_dresses_by_favor_trigger = yes
+				calyver_favor_dress_tier >= 5
+				has_tgp_dlc_trigger = yes
+				calyver_favor_dress_culture_trigger = { CULTURE_INPUT = japanese }
+			}
+		}
+	}
+}

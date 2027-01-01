@@ -90,35 +90,13 @@ calyver_set_rite_marriage_doctrines_effect = {
 			limit = {
 				calyver_rite_has_marriage_setting_trigger = no
 			}
-			if = {
-				limit = {
-					OR = {	
-						has_game_rule = calyver_harem_concubinage
-						has_game_rule = calyver_harem_concubinage_10
-					}
-				}
-				calyver_rite_polygamy_by_religion_effect = { LAWFUL = no HOW = change_rite_doctrine }
-			}
-			else = {
-				calyver_rite_marriage_by_faith_effect = yes
-			}
+			calyver_rite_marriage_by_faith_effect = yes
 		}
 		if = {
 			limit = {
 				calyver_rite_has_concubinage_setting_trigger = no
 			}
-			if = {
-				limit = {
-					OR = {	
-						has_game_rule = calyver_expanded_concubinage
-						has_game_rule = calyver_harem_concubinage_10
-					}
-				}
-				calyver_rite_concubines_setting_effect = { KIND = unrestricted HOW = add_rite_doctrine }
-			}
-			else = {
-				calyver_rite_concubines_by_religion_effect = { FORBID = no HOW = add_rite_doctrine }
-			}
+			calyver_rite_concubines_by_religion_effect = { FORBID = no HOW = add_rite_doctrine }
 		}
 	}
 	else_if = {

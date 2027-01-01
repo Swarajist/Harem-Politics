@@ -30,7 +30,7 @@ hp_clothes_beggar = {
 		}
 	}
 
-	hp_beggar_shift = {
+	hp_beggar_dress = {
 		dna_modifiers = {
 			accessory = {
 				mode = add
@@ -41,38 +41,14 @@ hp_clothes_beggar = {
 			accessory = {
 				mode = add
 				gene = hp_beggar_clothes
-				template = hp_beggar_shift
+				template = hp_beggar_dress
 				range = { 0 1 }
 			}
 		}
 		weight = {
 			base = 0
 			modifier = {
-				add = 50
-				calyver_portrait_beggar_trigger = yes
-			}
-		}
-	}
-
-	hp_beggar_nightgown = {
-		dna_modifiers = {
-			accessory = {
-				mode = add
-				gene = clothes
-				template = no_clothes
-				range = { 0 1 }
-			}
-			accessory = {
-				mode = add
-				gene = hp_beggar_clothes
-				template = hp_beggar_nightgown
-				range = { 0 1 }
-			}
-		}
-		weight = {
-			base = 0
-			modifier = {
-				add = 50
+				add = 100
 				calyver_portrait_beggar_trigger = yes
 			}
 		}

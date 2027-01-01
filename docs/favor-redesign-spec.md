@@ -1583,5 +1583,16 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
   `docs/doctrine-starting-values.md`. Saves are brought over once (`hp_doctrine_history_effect`, quarterly pulse).
 - "Unreformed" is asked by `has_doctrine_parameter = unreformed`: the West African faiths have an unreformed doctrine of their own, and had kept Favored Elevation.
 - Marriage and concubinage by faith: `calyver_rite_polygamy_lawful_by_faith_trigger`, `calyver_rite_polygamy_tolerated_by_faith_trigger`,
-  `calyver_rite_concubines_*_trigger`. They come under the two game rules, which only add to them. A faith that isn't named is Tolerated (it was Lawful). Saves: `hp_doctrine_marriage_history_effect`.
+  `calyver_rite_concubines_*_trigger`. They come under the polygamy game rule; the concubinage one is gone. A faith that isn't named is Tolerated (it was Lawful). Saves: `hp_doctrine_marriage_history_effect`.
 - The rabbis' ban (jewish_events.0001) ends several wives only, not concubines; its texts about concubines are retired.
+
+## 22w. Abstemious AI rulers, customs, dressing (2027-01-02, the user's)
+
+- `hp_ai_abstemious_trigger`: an AI who is Zealous, or Chaste or Content and not Lustful, wants one spouse and no concubine where more cost them
+  (`hp_polygamy_costs_trigger`, `hp_concubinage_costs_trigger`). Lustful beats Content, Zealous beats Lustful. In the 1084 save: 11,484 consorts wanted before, 11,052 after.
+- An AI whose culture alone gives polygamy wants the Tolerated number, at most 4 (it wanted one).
+- The Ethiopian culture has the Polygamous tradition; Norse and Slavs Equal Standing, Jains No Legitimization. Saves: `hp_doctrine_custom_history_effect`.
+- Dress by Favor, from Sol's review: a forgotten spouse in Muslim clothes no longer falls back to the bedchamber gown (`hp_clothes_by_favor.txt`); Japanese and later
+  Byzantine clothes show the royal and imperial levels; the beggar dress steps aside for nightgowns, armor and the physician's, musician's and jester's clothes;
+  1.21.2's Japanese branch in `portrait_low_nobles_trigger`. Hats from the keeper's culture, and vanilla clothes at another ruler's court, are meant.
+- Players are expected to use EPE and CFP. Chinese clothes are left as vanilla has them.

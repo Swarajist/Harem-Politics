@@ -54,13 +54,10 @@ calyver_favor_dress_tier = {
 		}
 	}
 	else = { # Neutral
+		value = 2
 		if = {
 			limit = { calyver_favor_dress_top_tier >= 5 }
 			value = 3
-		}
-		else_if = {
-			limit = { calyver_favor_dress_top_tier >= 3 }
-			value = 2
 		}
 	}
 	if = {

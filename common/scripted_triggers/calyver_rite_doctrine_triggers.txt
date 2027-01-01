@@ -198,6 +198,21 @@ calyver_rite_revocable_divorce_by_faith_trigger = {
 		this = rite:mantrayana
 	}
 }
+# Root = a ruler. An AI who wants one spouse and no concubine where more cost them (the Tolerated doctrines, or a culture's custom its rite forbids): the
+# Zealous always, the Chaste and the Content unless they are Lustful too
+hp_ai_abstemious_trigger = {
+	is_ai = yes
+	OR = {
+		has_trait = zealous
+		AND = {
+			OR = {
+				has_trait = chaste
+				has_trait = content
+			}
+			NOT = { has_trait = lustful }
+		}
+	}
+}
 # Root = an AI ruler. It has the concubines it wants (hp_desired_concubines_value)
 hp_ai_tolerated_concubines_enough_trigger = {
 	is_ai = yes

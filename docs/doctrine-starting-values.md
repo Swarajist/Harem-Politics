@@ -1,7 +1,7 @@
 # Starting values of our doctrines: history and suggestions
 
 2027-01-01. Built since: Affinity (section 1), marriage and concubinage (sections 2 and 3, as "Built" below says), the Zoroastrians' and Jews'
-Elevation (section 4) and the divorce with demotion (section 5), the last ones by the user's simpler rules. Section 6 is still a suggestion. "Now" is what a new game gives with the default game rules
+Elevation (section 4) and the divorce with demotion (section 5), the last ones by the user's simpler rules. Section 6 as well (2027-01-02). "Now" is what a new game gives with the default game rules
 (`calyver_rite_doctrine_effects.txt`, `calyver_concubine_standing_effects.txt`, on top of vanilla 1.21.2's faiths).
 
 How sure: **A** = a law text or chronicle of the time, read in the original or a full translation, or a rule no one
@@ -96,7 +96,8 @@ has passed by 1066 and should stand; only concubinage would change.
 - Rabbinism and Merkabah become Monogamous by the ban (jewish_events.0001, after 1000), which now leaves concubines alone
 - Mandaeism, Sabianism Tolerated, Forbidden; Dayawism Monogamy, Tolerated; Krishnaism Lawful, Forbidden, as before
 - **Left out: Insular Celtic** (the user's): a matter of culture, not of the rite, and the Gaelic culture has vanilla's Concubines tradition. **The
-  Ethiopian rite** by the same reasoning: its kings kept several wives against their Church
+  Ethiopian rite** by the same reasoning: its kings kept several wives against their Church, so the Ethiopian culture gets the Polygamous tradition
+  (`hp_doctrine_custom_history_effect`)
 - The rest as in the table. In the same save the AI would want 11,484 consorts (+2.8%)
 - Older saves are brought over once (`hp_doctrine_marriage_history_effect`); a faith that was reformed keeps what it chose.
 
@@ -147,8 +148,9 @@ without one, revocable for unreformed faiths and plain Always Allowed for reform
 |---|---|---|---|---|
 | Favored Standing | no one | no one | The Ottomans came to it after 1350, by habit and not by law; the Abbasids' slave-born caliphs were equals, not favored | A |
 | Hinduism | Legitimization | Legitimization | A slave's son takes what his father grants (Yajnavalkya 2.133-134) | A |
-| **Norse** | Legitimization | **Equal Standing** | "They also consider the sons born of such unions legitimate" (Adam of Bremen 4.21) | A |
-| **Slavic** | Legitimization | **Equal Standing** | Vladimir, a housekeeper's son, had Novgorod from his father like his brothers their lands | B |
+| **Norse** (built) | Legitimization | **Equal Standing** | "They also consider the sons born of such unions legitimate" (Adam of Bremen 4.21) | A |
+| **Slavic** (built) | Legitimization | **Equal Standing** | Vladimir, a housekeeper's son, had Novgorod from his father like his brothers their lands | B |
+| **Jainism** (built) | Equal Standing | **No Legitimization** | The user's; nothing was found for or against it, and the layman's vow has no place for a concubine | - |
 | Dayawism | Legitimization | Legitimization | Concubines' children did not inherit (Morga) | A |
 
 ## 7. Dharmashastra
@@ -160,7 +162,7 @@ them. Nothing to change.
 
 - All of it is set at game start by our own script; no vanilla faith file is overridden. New games only, unless a migration
   like `hp_doctrine_history_effect` (Affinity, divorce and the unreformed faiths' Elevation) is wanted.
-- Marriage and concubinage follow the game rules for polygamy and concubinage; a faith of its own needs to come before them.
+- Marriage and concubinage follow the polygamy game rule. The concubinage one was removed (2027-01-02): the history of each faith decides.
 - Tang Code and the Chinese histories were read on Chinese Wikisource; Drower, Adam of Bremen (Tschan), Johnson, Batchelor,
   Morga and Asser in full text; the Life of Mar Aba in Pearse's translation. Rubruck, Gongyang, Yajnavalkya, Lothar II and
   Vladimir's birth are from memory.
