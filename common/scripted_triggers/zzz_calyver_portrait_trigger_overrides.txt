@@ -411,7 +411,7 @@ portrait_royalty_trigger = {
 		}
 		calyver_favor_dress_tier >= 4
 		calyver_favor_dress_culture_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
-		# In Japanese clothes, and the Byzantine ones of the later eras, the royal ones come first and would keep the imperial ones from being picked
+		# In Japanese and Mongol clothes, and the Byzantine ones of the later eras, the royal ones come first and would keep the imperial ones from being picked
 		NAND = {
 			calyver_favor_dress_tier >= 5
 			OR = {
@@ -423,6 +423,11 @@ portrait_royalty_trigger = {
 					has_ep3_dlc_trigger = yes
 					portrait_era1_trigger = no
 					calyver_favor_dress_culture_trigger = { CULTURE_INPUT = byzantine }
+				}
+				AND = {
+					has_mpo_dlc_trigger = yes
+					calyver_favor_dress_culture_trigger = { CULTURE_INPUT = steppe }
+					NOT = { calyver_favor_dress_culture_trigger = { CULTURE_INPUT = fp3_turkic } } # They wear neither
 				}
 			}
 		}

@@ -20,10 +20,15 @@ hp_clothes_beggar = {
 				range = { 0 1 }
 			}
 		}
+		# Vanilla's, then those of Ethnicities and Portraits Expanded and the Community Flavor Pack
 		outfit_tags = {
 			beggar_rags bishop_outfit eskil_outfit hajj_clothes imaginary_friend_adult imaginary_friend_child
 			mayor_outfit mena_commoner_clothes mena_stealth military_outfit monk_outfit nightgown no_clothes
-			priest_outfit sub_saharan_high_nobility_clothes western_commoner_outfit
+			priest_outfit religious_zoroastrian_high_clothes sub_saharan_high_nobility_clothes western_commoner_outfit
+			afr_commoner_clothes butr_commoner_clothes dde_abbasid_commoner_clothes early_islamic_iranian_commoner_nobility_clothes
+			epe_han_chinese_commoner_clothes fp3_iranian_commoner_nobility_clothes indian_commoner_clothes
+			islamic_iranian_era2_3_commoner_nobility_clothes islamic_iranian_era4_commoner_nobility_clothes
+			non_islamic_western_iranian_commoner_nobility_clothes uyghur_commoner_clothes_non_dlc western_crusades_black
 		}
 		weight = {
 			base = 0
