@@ -74,7 +74,7 @@
  action_hp_no_warden_desc: "You are not employing anyone in the $hp_warden_court_position$ [court_position|E], and there are [children|E] in your [hp_household|E] who could use one.\n\n#help A $hp_warden_court_position$ looks after the care and the [education|E] of these [children|E], and helps your [consorts|E] to raise them.#!"
  action_hp_no_warden_click: "#I Click to view#!"
  # What a task costs a month; with nothing to pay its description says so in vanilla's words (COST_RESULT_NOTHING)
- HP_COST_HAREM_UPKEEP_LOW: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_low')|2]/month #weak (for each member of the [hp_household|E] and [child|E] in the [harem|E])#!"
- HP_COST_HAREM_UPKEEP_MEDIUM: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_medium')|2]/month #weak (for each member of the [hp_household|E] and [child|E] in the [harem|E])#!"
- HP_COST_HAREM_UPKEEP_HIGH: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_high')|2]/month #weak (for each member of the [hp_household|E] and [child|E] in the [harem|E])#!"
- HP_COST_HAREM_UPKEEP_LAVISH: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_lavish')|2]/month #weak (for each member of the [hp_household|E] and [child|E] in the [harem|E])#!"
+ HP_COST_HAREM_UPKEEP_LOW: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_low')|2]/month #weak (for the whole [hp_household|E])#!"
+ HP_COST_HAREM_UPKEEP_MEDIUM: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_medium')|2]/month #weak (for the whole [hp_household|E])#!"
+ HP_COST_HAREM_UPKEEP_HIGH: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_high')|2]/month #weak (for the whole [hp_household|E])#!"
+ HP_COST_HAREM_UPKEEP_LAVISH: "[gold_i][GetPlayer.MakeScope.ScriptValue('calyver_harem_upkeep_lavish')|2]/month #weak (for the whole [hp_household|E])#!"
