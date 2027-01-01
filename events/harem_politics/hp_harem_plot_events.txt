@@ -382,6 +382,13 @@ hp_harem_plot.0101 = {
 			TARGET = scope:hp_plot_blamed
 			IMPRISONER = root
 		}
+		# Taken by the prison itself (hp_consort_imprisoned)
+		if = {
+			limit = {
+				scope:hp_plot_blamed = { is_consort_of = root }
+			}
+			scope:hp_plot_blamed = { custom_tooltip = favor_big_loss_tooltip }
+		}
 		ai_chance = {
 			base = 0
 		}
@@ -450,6 +457,13 @@ hp_harem_plot.0102 = {
 		rightfully_imprison_character_effect = {
 			TARGET = scope:hp_plot_victim
 			IMPRISONER = root
+		}
+		# Taken by the prison itself (hp_consort_imprisoned)
+		if = {
+			limit = {
+				scope:hp_plot_victim = { is_consort_of = root }
+			}
+			scope:hp_plot_victim = { custom_tooltip = favor_big_loss_tooltip }
 		}
 		scope:hp_plot_victim = {
 			set_variable = {

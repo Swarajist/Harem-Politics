@@ -5369,7 +5369,16 @@ calyver_dismiss_concubine_effect = {
 				scope:actor = { hp_old_harem_asked_trigger = yes }
 				hp_old_harem_raises_child_trigger = { RULER = scope:actor }
 			}
-			custom_tooltip = hp_old_harem_dismissed_with_child_tt
+			if = {
+				limit = {
+					any_child = {
+						is_child_of = scope:actor
+						hp_old_harem_young_child_trigger = { RULER = scope:actor }
+					}
+				}
+				custom_tooltip = hp_old_harem_dismissed_with_child_tt
+			}
+			else = { custom_tooltip = hp_old_harem_dismissed_expecting_tt }
 		}
 		else_if = {
 			limit = {

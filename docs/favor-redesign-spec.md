@@ -1546,3 +1546,8 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
 - **After Sol's review** (the same day): a child sent away is Disinherited only if of the ruler's own dynasty; an ex's children by someone else go with them in any case; a concubine
   on the council with a young child is asked about like a divorced spouse; a woman marries the late ruler's consorts matrilineally; cards in the gallery say what someone
   chosen becomes. Left as they are: no event where only prisoners or blood relatives were left; a conversion to a laxer rite adds no one to an open gallery.
+- **The user's corrections** (the same day): On Tight Watch costs only Hostile Scheme potential, and is a line of its own in the favor tooltip (`hp_why_watch`, until
+  `var:hp_fav_watch_until`). Prison costs a consort significant favor however they got there (`hp_consort_imprisoned` on `on_imprison`); our own events that took it
+  already set the flag `hp_prison_favor_taken`. Demote ends friendship and love. An ex who is pregnant by the ruler is asked about too (`hp_old_harem_expects_child_trigger`):
+  they stay and raise the child, or it is born elsewhere, an heir like any other. "Take them all" needs Khans of the Steppe; choosing by hand doesn't, and is then there
+  for a single one too. Where there are several, the succession event speaks of them in the third person, and nothing in it treats them as property.

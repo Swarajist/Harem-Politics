@@ -49,3 +49,36 @@ hp_favor_player_change = {
 		hp_favor_player_change_effect = yes
 	}
 }
+
+# Root = who was imprisoned, by scope:imprisoner. A consort in her own ruler's prison loses favor, however it came to that; not twice where an event of ours
+# took it already (the flag hp_prison_favor_taken)
+on_imprison = {
+	on_actions = {
+		hp_consort_imprisoned
+	}
+}
+hp_consort_imprisoned = {
+	trigger = {
+		exists = scope:imprisoner
+		is_consort_of = scope:imprisoner
+		NOT = { has_character_flag = hp_prison_favor_taken }
+		scope:imprisoner = { can_have_four_consorts_trigger = no }
+	}
+	effect = {
+		save_scope_as = hp_imprisoned_consort
+		if = {
+			limit = {
+				scope:imprisoner = { is_ai = no }
+			}
+			scope:imprisoner = {
+				send_interface_message = {
+					type = hp_news_bad
+					title = hp_imprisoned_consort_title
+					left_icon = scope:hp_imprisoned_consort
+					scope:hp_imprisoned_consort = { calyver_favor_big_loss_effect = yes }
+				}
+			}
+		}
+		else = { calyver_favor_big_loss_effect = yes }
+	}
+}

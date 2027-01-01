@@ -212,15 +212,23 @@ hp_old_harem_young_child_trigger = {
 	is_courtier_of = $RULER$
 }
 
-# Root = a consort, or a former one, of RULER, both of them at RULER's court with a young child of theirs
+# Root = a consort, or a former one, of RULER at RULER's court, with a young child of theirs there, or expecting one
 hp_old_harem_raises_child_trigger = {
 	is_alive = yes
 	is_landed = no
 	is_courtier_of = $RULER$
-	any_child = {
-		is_child_of = $RULER$
-		hp_old_harem_young_child_trigger = { RULER = $RULER$ }
+	OR = {
+		any_child = {
+			is_child_of = $RULER$
+			hp_old_harem_young_child_trigger = { RULER = $RULER$ }
+		}
+		hp_old_harem_expects_child_trigger = { RULER = $RULER$ }
 	}
+}
+# Root = a character, pregnant, as everyone believes by RULER
+hp_old_harem_expects_child_trigger = {
+	is_pregnant = yes
+	pregnancy_assumed_father ?= $RULER$
 }
 
 # Root = a former consort of RULER's: they still mean something to each other

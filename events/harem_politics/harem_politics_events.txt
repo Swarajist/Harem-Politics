@@ -20726,6 +20726,13 @@ harem_politics.0021 = {
 				}
 			}
 		}
+		# What it costs them in favor is above
+		scope:schemer = {
+			add_character_flag = {
+				flag = hp_prison_favor_taken
+				days = 1
+			}
+		}
 		imprison = {
 			target = scope:schemer
 			type = house_arrest
@@ -22229,6 +22236,13 @@ harem_politics.0023 = {
 				opinion = -10
 			}
 			save_scope_as = recipient
+		}
+		# What it costs them in favor is above
+		scope:hua_gui_fei = {
+			add_character_flag = {
+				flag = hp_prison_favor_taken
+				days = 1
+			}
 		}
 		imprison = {
 			target = scope:hua_gui_fei
@@ -30053,6 +30067,13 @@ harem_politics.0033 = {
 						CONSORT = scope:schemer
 					}
 				}
+			}
+		}
+		# What it costs them in favor is above
+		scope:schemer = {
+			add_character_flag = {
+				flag = hp_prison_favor_taken
+				days = 1
 			}
 		}
 		imprison = {

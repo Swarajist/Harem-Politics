@@ -32,6 +32,11 @@ scripted_trigger hp_old_harem_0001_take_several_trigger = {
 		count >= 2
 	}
 }
+# There is only one of them, kin and all
+scripted_trigger hp_old_harem_0001_pick_one_trigger = {
+	hp_old_harem_0001_several_trigger = no
+	hp_old_harem_0001_take_several_trigger = no
+}
 # Among them some whom the heir's rite forbids, and some in the heir's prison
 scripted_trigger hp_old_harem_0001_take_costly_trigger = {
 	any_in_list = {
@@ -63,6 +68,15 @@ scripted_trigger hp_old_harem_0003_children_trigger = {
 	any_in_list = {
 		list = hp_old_rivals
 		any_child = { hp_old_harem_young_child_trigger = { RULER = root } }
+	}
+}
+# Nothing but a child still to be born
+scripted_trigger hp_old_harem_0002_unborn_trigger = {
+	NOT = {
+		any_in_list = {
+			list = hp_ex_children
+			always = yes
+		}
 	}
 }
 # The ex has young children at court who aren't the ruler's
@@ -99,6 +113,29 @@ hp_old_harem.0001 = {
 			}
 			desc = hp_old_harem.0001.desc
 		}
+		# What they could help with
+		triggered_desc = {
+			trigger = { hp_old_harem_0001_several_trigger = yes }
+			desc = {
+				first_valid = {
+					triggered_desc = {
+						trigger = {
+							any_in_list = {
+								list = hp_old_siblings
+								count >= 2
+							}
+						}
+						desc = hp_old_harem.0001.help_siblings
+					}
+					triggered_desc = {
+						trigger = { exists = scope:hp_old_sibling }
+						desc = hp_old_harem.0001.help_sibling
+					}
+					desc = hp_old_harem.0001.help
+				}
+			}
+		}
+
 	}
 	window = big_event_window
 	theme = family
@@ -218,7 +255,16 @@ hp_old_harem.0001 = {
 				LATE = scope:hp_late_ruler
 			}
 		}
-		# The eldest widow speaks for them, or else the eldest concubine. A second stands by, and a third
+		# The heir's little brothers and sisters, whom they could help to raise
+		every_sibling = {
+			limit = {
+				hp_old_harem_young_child_trigger = { RULER = root }
+				age < root.age
+			}
+			add_to_list = hp_old_siblings
+			save_scope_as = hp_old_sibling
+		}
+		# The eldest widow stands for them, or else the eldest concubine. A second stands by, and a third
 		ordered_in_list = {
 			list = hp_old_consorts
 			limit = { is_imprisoned = no }
@@ -357,10 +403,20 @@ hp_old_harem.0001 = {
 		}
 	}
 
-	# They are the heir's now, as far as the law of their rite allows it
+	# They are the heir's now, as far as the law of their rite allows it. To have them all at a word is for those with Khans of the Steppe
 	option = {
-		name = hp_old_harem.0001.take
-		trigger = { hp_old_harem_0001_take_trigger = yes }
+		name = {
+			trigger = { hp_old_harem_0001_several_trigger = yes }
+			text = hp_old_harem.0001.take
+		}
+		name = {
+			trigger = { hp_old_harem_0001_several_trigger = no }
+			text = hp_old_harem.0001.take_one
+		}
+		trigger = {
+			has_mpo_dlc_trigger = yes
+			hp_old_harem_0001_take_trigger = yes
+		}
 		reason = faith
 		hidden_effect = { hp_old_harem_recheck_effect = yes }
 		if = {
@@ -416,12 +472,31 @@ hp_old_harem.0001 = {
 		ai_chance = { base = 0 }
 	}
 
-	# Or some of them
+	# Or some of them. Without Khans of the Steppe it is the way to have even a single one
 	option = {
-		name = hp_old_harem.0001.pick
-		trigger = { hp_old_harem_0001_take_several_trigger = yes }
+		name = {
+			trigger = { hp_old_harem_0001_pick_one_trigger = no }
+			text = hp_old_harem.0001.pick
+		}
+		name = {
+			trigger = { hp_old_harem_0001_pick_one_trigger = yes }
+			text = hp_old_harem.0001.pick_one
+		}
+		trigger = {
+			OR = {
+				hp_old_harem_0001_take_several_trigger = yes
+				AND = {
+					has_mpo_dlc_trigger = no
+					hp_old_harem_0001_take_trigger = yes
+				}
+			}
+		}
 		reason = faith
-		custom_tooltip = hp_old_harem.0001.pick.tt
+		if = {
+			limit = { hp_old_harem_0001_pick_one_trigger = no }
+			custom_tooltip = hp_old_harem.0001.pick.tt
+		}
+		else = { custom_tooltip = hp_old_harem.0001.pick_one.tt }
 		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
 		if = {
 			limit = { hp_old_harem_0001_take_costly_trigger = yes }
@@ -534,7 +609,14 @@ hp_old_harem.0001 = {
 
 	# No one
 	option = {
-		name = hp_old_harem.0001.d
+		name = {
+			trigger = { hp_old_harem_0001_several_trigger = yes }
+			text = hp_old_harem.0001.d
+		}
+		name = {
+			trigger = { hp_old_harem_0001_several_trigger = no }
+			text = hp_old_harem.0001.d_one
+		}
 		if = {
 			limit = { hp_old_harem_0001_several_trigger = yes }
 			custom_tooltip = hp_old_harem.0001.d.tt
@@ -600,11 +682,15 @@ hp_old_harem.0001 = {
 	}
 }
 
-# Root = a player's ruler, a day after parting with scope:hp_old_ex, a consort who has a young child of theirs at court
+# Root = a player's ruler, a day after parting with scope:hp_old_ex, a consort who has a young child of theirs at court, or is expecting one
 hp_old_harem.0002 = {
 	type = character_event
 	title = {
 		first_valid = {
+			triggered_desc = {
+				trigger = { hp_old_harem_0002_unborn_trigger = yes }
+				desc = hp_old_harem.0002.t_unborn
+			}
 			triggered_desc = {
 				trigger = { hp_old_harem_0002_several_trigger = yes }
 				desc = hp_old_harem.0002.t_several
@@ -614,6 +700,10 @@ hp_old_harem.0002 = {
 	}
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = { hp_old_harem_0002_unborn_trigger = yes }
+				desc = hp_old_harem.0002.desc_unborn
+			}
 			triggered_desc = {
 				trigger = { hp_old_harem_0002_several_trigger = yes }
 				desc = hp_old_harem.0002.desc_several
@@ -632,7 +722,10 @@ hp_old_harem.0002 = {
 		character = root
 		animation = disapproval
 	}
-	lower_right_portrait = scope:hp_ex_child
+	lower_right_portrait = {
+		character = scope:hp_ex_child
+		trigger = { exists = scope:hp_ex_child }
+	}
 
 	trigger = {
 		hp_old_harem_asked_trigger = yes
@@ -664,14 +757,25 @@ hp_old_harem.0002 = {
 	# She stays, and raises them
 	option = {
 		name = {
-			trigger = { hp_old_harem_0002_several_trigger = no }
+			trigger = {
+				hp_old_harem_0002_several_trigger = no
+				hp_old_harem_0002_unborn_trigger = no
+			}
 			text = hp_old_harem.0002.a
+		}
+		name = {
+			trigger = { hp_old_harem_0002_unborn_trigger = yes }
+			text = hp_old_harem.0002.a_unborn
 		}
 		name = {
 			trigger = { hp_old_harem_0002_several_trigger = yes }
 			text = hp_old_harem.0002.a_several
 		}
 		if = {
+			limit = { hp_old_harem_0002_unborn_trigger = yes }
+			custom_tooltip = hp_old_harem.0002.a_unborn.tt
+		}
+		else_if = {
 			limit = { hp_old_harem_0002_several_trigger = no }
 			custom_tooltip = hp_old_harem.0002.a.tt
 		}
@@ -693,6 +797,7 @@ hp_old_harem.0002 = {
 
 	# She goes without them
 	option = {
+		trigger = { hp_old_harem_0002_unborn_trigger = no }
 		name = {
 			trigger = { hp_old_harem_0002_several_trigger = no }
 			text = hp_old_harem.0002.b
@@ -709,6 +814,13 @@ hp_old_harem.0002 = {
 		if = {
 			limit = { hp_old_harem_0002_others_trigger = yes }
 			custom_tooltip = hp_old_harem.0002.others.tt
+		}
+		if = {
+			limit = {
+				hp_old_harem_0002_unborn_trigger = no
+				scope:hp_old_ex = { hp_old_harem_expects_child_trigger = { RULER = root } }
+			}
+			custom_tooltip = hp_old_harem.0002.expecting.tt
 		}
 		scope:hp_old_ex = {
 			add_opinion = {
@@ -758,14 +870,25 @@ hp_old_harem.0002 = {
 	# They go together
 	option = {
 		name = {
-			trigger = { hp_old_harem_0002_several_trigger = no }
+			trigger = {
+				hp_old_harem_0002_several_trigger = no
+				hp_old_harem_0002_unborn_trigger = no
+			}
 			text = hp_old_harem.0002.c
+		}
+		name = {
+			trigger = { hp_old_harem_0002_unborn_trigger = yes }
+			text = hp_old_harem.0002.c_unborn
 		}
 		name = {
 			trigger = { hp_old_harem_0002_several_trigger = yes }
 			text = hp_old_harem.0002.c_several
 		}
 		if = {
+			limit = { hp_old_harem_0002_unborn_trigger = yes }
+			custom_tooltip = hp_old_harem.0002.c_unborn.tt
+		}
+		else_if = {
 			limit = { hp_old_harem_0002_several_trigger = no }
 			custom_tooltip = hp_old_harem.0002.c.tt
 		}
@@ -773,6 +896,13 @@ hp_old_harem.0002 = {
 		if = {
 			limit = { hp_old_harem_0002_others_trigger = yes }
 			custom_tooltip = hp_old_harem.0002.others.tt
+		}
+		if = {
+			limit = {
+				hp_old_harem_0002_unborn_trigger = no
+				scope:hp_old_ex = { hp_old_harem_expects_child_trigger = { RULER = root } }
+			}
+			custom_tooltip = hp_old_harem.0002.expecting.tt
 		}
 		scope:hp_old_ex = { hp_old_harem_parting_effect = { RULER = root } }
 		custom_tooltip = hp_old_harem.0002.not_welcome.tt
@@ -1091,7 +1221,15 @@ hp_old_harem.0004 = {
 	type = character_event
 	window = visit_settlement_window
 	title = hp_old_harem.0004.t
-	desc = hp_old_harem.0004.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hp_old_only }
+				desc = hp_old_harem.0004.desc_one
+			}
+			desc = hp_old_harem.0004.desc
+		}
+	}
 	theme = family
 	override_background = { reference = sitting_room }
 	widgets = {
@@ -1111,6 +1249,16 @@ hp_old_harem.0004 = {
 	on_trigger_fail = {
 		remove_character_flag = hp_old_picking
 		hp_old_harem_settled_effect = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { hp_old_harem_0001_take_several_trigger = no }
+			random_in_list = {
+				variable = hp_old_pick_list
+				save_scope_as = hp_old_only
+			}
+		}
 	}
 
 	# Those chosen
@@ -1160,8 +1308,15 @@ hp_old_harem.0004 = {
 
 	# No one after all
 	option = {
-		name = hp_old_harem.0004.b
-		custom_tooltip = hp_old_harem.0001.a.tt
+		name = {
+			trigger = { NOT = { exists = scope:hp_old_only } }
+			text = hp_old_harem.0004.b
+		}
+		name = {
+			trigger = { exists = scope:hp_old_only }
+			text = hp_old_harem.0004.b_one
+		}
+		custom_tooltip = hp_old_harem.0004.b.tt
 		custom_tooltip = hp_old_harem.0001.splendor_75.tt
 		hidden_effect = { hp_old_harem_let_rest_stay_effect = yes }
 		hp_old_harem_inherit_splendor_effect = { KEPT = 75 }

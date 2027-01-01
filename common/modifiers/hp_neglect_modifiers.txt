@@ -53,8 +53,6 @@ hp_neglect_bitter_modifier = {
 hp_tight_watch_modifier = {
 	icon = intrigue_negative
 	owned_hostile_scheme_success_chance_max_add = -50
-	owned_personal_scheme_success_chance_max_add = -50
-	owned_political_scheme_success_chance_max_add = -50
 }
 
 # Confined to their chambers, for what isn't worth a prison (hp_confine_effect)

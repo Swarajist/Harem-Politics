@@ -145,6 +145,18 @@ hp_why_boost = {
 		multiply = 0.5
 	}
 }
+hp_why_watch = {
+	value = 0
+	if = {
+		limit = {
+			has_character_modifier = hp_tight_watch_modifier
+			has_variable = hp_fav_points
+		}
+		value = var:hp_fav_points
+		multiply = 0.25
+		min = 0.5
+	}
+}
 hp_why_perfume = {
 	value = hp_gardener_perfume_favor_value
 	divide = 40
@@ -240,6 +252,17 @@ hp_left_perfume = {
 	if = {
 		limit = { has_variable = hp_fav_perfume_until }
 		value = var:hp_fav_perfume_until
+		subtract = current_date
+		divide = 30.4
+		min = 0
+	}
+	ceiling = yes
+}
+hp_left_watch = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_fav_watch_until }
+		value = var:hp_fav_watch_until
 		subtract = current_date
 		divide = 30.4
 		min = 0
@@ -490,6 +513,7 @@ hp_why_passing_shown = {
 				NOT = { hp_size_boost = 0 }
 				NOT = { hp_size_novelty = 0 }
 				NOT = { hp_size_perfume = 0 }
+				NOT = { hp_size_watch = 0 }
 				NOT = { hp_size_nights = 0 }
 				NOT = { hp_size_gifts = 0 }
 				NOT = { hp_size_events = 0 }
@@ -875,6 +899,33 @@ hp_size_boost = {
 	}
 	else_if = {
 		limit = { hp_why_boost <= -0.5 }
+		value = -1
+	}
+}
+hp_size_watch = {
+	value = 0
+	if = {
+		limit = { hp_why_watch >= 5 }
+		value = 3
+	}
+	else_if = {
+		limit = { hp_why_watch >= 2.5 }
+		value = 2
+	}
+	else_if = {
+		limit = { hp_why_watch >= 0.5 }
+		value = 1
+	}
+	else_if = {
+		limit = { hp_why_watch <= -5 }
+		value = -3
+	}
+	else_if = {
+		limit = { hp_why_watch <= -2.5 }
+		value = -2
+	}
+	else_if = {
+		limit = { hp_why_watch <= -0.5 }
 		value = -1
 	}
 }

@@ -258,6 +258,17 @@ hp_forgive_consort_interaction = {
 					years = 5
 				}
 				custom_tooltip = hp_tight_watch_favor_tt
+				# Until when, for the favor tooltip
+				hidden_effect = {
+					set_variable = {
+						name = hp_fav_watch_until
+						value = {
+							value = current_date
+							add = 1825
+						}
+						years = 5
+					}
+				}
 				add_opinion = {
 					target = scope:actor
 					modifier = hp_forgive_watch_opinion
@@ -295,6 +306,7 @@ hp_forgive_consort_interaction = {
 					target = scope:actor
 					modifier = hp_forgive_demote_opinion
 				}
+				hp_old_harem_end_closeness_effect = { RULER = scope:actor }
 				if = {
 					limit = {
 						NOR = {

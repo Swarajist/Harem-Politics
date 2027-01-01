@@ -1,5 +1,25 @@
 ﻿## Harem Politics: the Old Harem (hp_old_harem_triggers.txt) ##
 
+# Root = a consort, or a former one, of RULER's: no longer their friend or lover
+hp_old_harem_end_closeness_effect = {
+	if = {
+		limit = { has_relation_best_friend = $RULER$ }
+		remove_relation_best_friend = $RULER$
+	}
+	else_if = {
+		limit = { has_relation_friend = $RULER$ }
+		remove_relation_friend = $RULER$
+	}
+	if = {
+		limit = { has_relation_soulmate = $RULER$ }
+		remove_relation_soulmate = $RULER$
+	}
+	else_if = {
+		limit = { has_relation_lover = $RULER$ }
+		remove_relation_lover = $RULER$
+	}
+}
+
 # Root = one of the late ruler's consorts, or a former consort of RULER's, sent from RULER's court: to a grown child with land, else to family with land, else
 # away. CHILDREN = yes: their young children at court go with them; no: only those who aren't RULER's.
 hp_old_harem_send_away_effect = {
@@ -97,22 +117,7 @@ hp_old_harem_parting_effect = {
 	if = {
 		limit = { hp_old_harem_close_trigger = { RULER = $RULER$ } }
 		stress_impact = { base = medium_stress_impact_gain }
-		if = {
-			limit = { has_relation_best_friend = $RULER$ }
-			remove_relation_best_friend = $RULER$
-		}
-		else_if = {
-			limit = { has_relation_friend = $RULER$ }
-			remove_relation_friend = $RULER$
-		}
-		if = {
-			limit = { has_relation_soulmate = $RULER$ }
-			remove_relation_soulmate = $RULER$
-		}
-		else_if = {
-			limit = { has_relation_lover = $RULER$ }
-			remove_relation_lover = $RULER$
-		}
+		hp_old_harem_end_closeness_effect = { RULER = $RULER$ }
 	}
 	else_if = {
 		limit = {
