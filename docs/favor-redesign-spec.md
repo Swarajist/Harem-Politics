@@ -1595,7 +1595,9 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
 - Dress by Favor, from Sol's review: a forgotten spouse in Muslim clothes no longer falls back to the bedchamber gown (`hp_clothes_by_favor.txt`); Japanese and later
   Byzantine clothes show the royal and imperial levels; the beggar dress steps aside for nightgowns, armor and the physician's, musician's and jester's clothes;
   1.21.2's Japanese branch in `portrait_low_nobles_trigger`. Hats from the keeper's culture, and vanilla clothes at another ruler's court, are meant.
-- Players are expected to use EPE and CFP. Chinese clothes are left as vanilla has them.
+- Players are expected to use EPE and CFP, and nothing of ours may undo theirs. The only keys shared with them are the eight portrait level triggers: EPE changes five,
+  and with EPE loaded (`hp_epe_is_loaded_trigger`) ours follow its rules for everyone who isn't dressing by favor. After an EPE or game update, run
+  `ck3tools/hp_fabrics/epe_triggers.py` (`--write` rebuilds the EPE branches) and `conflicts.py`. Chinese clothes are left as vanilla has them.
 - Indian royalty and emperors, rulers and consorts alike, have fabrics of their own on vanilla's dresses. The `clothes` gene can't be added to without replacing its whole
   file, as EPE and CFP do. So a gene of our own (`hp_rank_fabric`) sets a tag, and the four vanilla dresses, overridden by key in `accessories/zzz_hp_indian_clothes.txt`,
   change their fabric by it. For another culture: a variation, entities on vanilla's meshes, the accessories by key, and a group like `hp_indian_fabrics`.

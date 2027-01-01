@@ -2,7 +2,8 @@
 # A consort dressing by favor (calyver_dresses_by_favor_trigger) gets the level from calyver_favor_dress_tier,
 # in the clothes of the keeper's culture for a spouse (as vanilla dresses spouses) or a concubine of the keeper's faith,
 # and of their own culture for a concubine of another faith;
-# everyone else goes through the vanilla body, unchanged, in trigger_else.
+# everyone else goes through the vanilla body, unchanged, in trigger_else. With EPE loaded, the five triggers it changes go through its body instead
+# (hp_epe_is_loaded_trigger), so nothing of EPE is undone.
 # As in vanilla, high nobility, royalty and imperial overlap: the clothes file prefers the highest outfit a culture has.
 
 portrait_commoner_trigger = {
@@ -108,6 +109,159 @@ portrait_low_nobles_trigger = {
 		}
 		calyver_favor_dress_tier = 2
 		calyver_favor_dress_culture_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	}
+	trigger_else_if = { # EPE is loaded: its own rules
+		limit = { hp_epe_is_loaded_trigger = yes }
+		trigger_if = {
+			limit = { exists = this }
+			NOT = {
+				primary_spouse ?= {
+					AND = {
+						highest_held_title_tier >= tier_duchy
+						trigger_if = {
+							limit = { government_is_japanese_trigger = yes }
+							NOT = { government_has_flag = government_is_japan_feudal }
+						}
+						trigger_else_if = {
+							limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
+							tgp_japanese_high_nobility_clothing_trigger = yes
+						}
+						trigger_else = { always = yes }
+					}
+					trigger_if = {
+						limit = { government_has_flag = government_is_landless_adventurer }
+						has_realm_law = camp_purpose_legitimists
+					}
+					trigger_if = {
+						limit = { government_has_flag = government_is_merchant }
+						company_size_large_or_huge_trigger = yes
+					}
+				}
+			}
+			NOR = {
+				portrait_imperial_trigger = {
+					CULTURE_INPUT = $CULTURE_INPUT$
+				}
+				portrait_royalty_trigger = {
+					CULTURE_INPUT = $CULTURE_INPUT$
+				}
+				portrait_high_nobles_trigger = {
+					CULTURE_INPUT = $CULTURE_INPUT$
+				}
+			}
+			OR = {
+				AND = {
+					has_no_particular_noble_roots_trigger = no
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+				AND = {
+					liege ?= { highest_held_title_tier >= tier_duchy }
+					OR = {
+						has_council_position = councillor_chancellor
+						has_council_position = councillor_steward
+					}
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+				AND = {
+					highest_held_title_tier < tier_county
+					court_owner ?= { highest_held_title_tier > tier_duchy }
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+				portrait_mayor_trigger = {
+					CULTURE_INPUT = $CULTURE_INPUT$
+				}
+				AND = {
+					government_has_flag = government_is_mercenary
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+				AND = {
+					government_has_flag = government_is_landless_adventurer
+					NOR = {
+						has_realm_law = camp_purpose_legitimists
+						liege ?= { has_realm_law = camp_purpose_legitimists }
+					}
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+				AND = {
+					government_has_flag = government_is_merchant
+					OR = {
+						company_size_large_or_huge_trigger = yes
+						liege ?= { company_size_large_or_huge_trigger = yes }
+					}
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+				AND = {
+					is_ruler = yes
+					highest_held_title_tier < tier_duchy
+					trigger_if = {
+						limit = { government_has_flag = government_is_japan_feudal }
+						is_independent_ruler = no
+					}
+					NOR = {
+						government_has_flag = government_is_herder
+						government_has_flag = government_is_merchant
+						AND = {
+							government_has_flag = government_is_republic
+							primary_title.tier > tier_barony
+						}
+						AND = {
+							is_ruler = yes
+							government_has_flag = government_is_theocracy
+						}
+					}
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+				AND = {
+					exists = primary_spouse
+					OR = {
+						is_ruler = no
+						highest_held_title_tier = tier_barony
+					}
+					primary_spouse = {
+						OR = {
+							highest_held_title_tier = tier_county
+							government_has_flag = government_is_mercenary
+							AND = {
+								government_has_flag = government_is_landless_adventurer
+								NOT = { has_realm_law = camp_purpose_legitimists }
+							}
+							trigger_if = {
+								limit = { government_has_flag = government_is_japan_feudal }
+								is_independent_ruler = no
+							}
+						}
+						NOR = {
+							AND = {
+								government_has_flag = government_is_republic
+								primary_title.tier > tier_barony
+							}
+							AND = {
+								is_ruler = yes
+								government_has_flag = government_is_theocracy
+							}
+						}
+						portrait_$CULTURE_INPUT$_clothing_spouse_trigger = yes
+					}
+				}
+				AND = {
+					OR = {
+						is_ruler = no
+						highest_held_title_tier = tier_barony
+					}
+					exists = liege
+					is_diarch = yes
+					liege = {
+						has_diarchy_active_parameter = diarchy_is_vizierate
+						highest_held_title_tier = tier_county
+						portrait_$CULTURE_INPUT$_clothing_trigger = yes
+					}
+				}
+			}
+		}
+		trigger_else = {
+			scope:highest_held_title_tier = tier_county
+			portrait_$CULTURE_INPUT$_clothing_trigger = yes
+		}
 	}
 	trigger_else = {
 		trigger_if = {
@@ -284,6 +438,142 @@ portrait_high_nobles_trigger = {
 			calyver_favor_dress_culture_trigger = { CULTURE_INPUT = japanese }
 		}
 	}
+	trigger_else_if = { # EPE is loaded: its own rules
+		limit = { hp_epe_is_loaded_trigger = yes }
+		trigger_if = {
+			limit = { exists = this }
+			OR = {
+				AND = {
+					OR = {
+						trigger_if = {
+							limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
+							tgp_japanese_high_nobility_clothing_trigger = yes
+						}
+						trigger_else = { highest_held_title_tier >= tier_duchy }
+						AND = {
+							government_has_flag = government_is_republic
+							primary_title.tier > tier_barony
+						}
+						AND = {
+							is_ruler = yes
+							government_has_flag = government_is_theocracy
+						}
+						AND = {
+							is_ruler = no
+							government_has_flag = government_is_landless_adventurer
+							liege ?= {  has_realm_law = camp_purpose_legitimists }
+						}
+						AND = {
+							government_has_flag = government_is_merchant
+							exists = liege.primary_title.var:merchant_company_creditor_capstone_unlocked
+						}
+					}
+					NOR = {
+						government_has_flag = government_is_mercenary
+						AND = {
+							government_has_flag = government_is_landless_adventurer
+							NOR = {
+								has_realm_law = camp_purpose_legitimists
+								liege ?= {  has_realm_law = camp_purpose_legitimists }
+							}
+						}
+					}
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+					trigger_if = {
+						limit = {
+							exists = primary_spouse
+						}
+						NOT = {
+							this.highest_held_title_tier < this.primary_spouse.highest_held_title_tier
+						}
+					}
+				}
+				AND = {
+					OR = {
+						is_ruler = no
+						this.highest_held_title_tier < this.primary_spouse.highest_held_title_tier
+					}
+					primary_spouse ?= {
+						OR = {
+							trigger_if = {
+								limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
+								tgp_japanese_high_nobility_clothing_trigger = yes
+							}
+							trigger_if = {
+								limit = { government_is_japanese_trigger = yes }
+						        OR = {
+							       tgp_japanese_high_nobility_clothing_family_trigger = yes
+							       tgp_is_in_ceremonial_house_trigger = yes
+						        }
+							}
+							trigger_else = { highest_held_title_tier >= tier_duchy }
+							AND = {
+								government_has_flag = government_is_republic
+								primary_title.tier > tier_barony
+							}
+							AND = {
+								is_ruler = yes
+								government_has_flag = government_is_theocracy
+							}
+						}
+						NOR = {
+							government_has_flag = government_is_mercenary
+							AND = {
+								government_has_flag = government_is_landless_adventurer
+								NOR = {
+									has_realm_law = camp_purpose_legitimists
+									liege ?= {  has_realm_law = camp_purpose_legitimists }
+								}
+							}
+						}
+						portrait_$CULTURE_INPUT$_clothing_spouse_trigger = yes
+					}
+				}
+				AND = {
+					exists = liege
+					is_diarch = yes
+					OR = {
+						is_ruler = no
+						highest_held_title_tier = tier_barony
+					}
+					liege = {
+						has_diarchy_active_parameter = diarchy_is_vizierate
+						highest_held_title_tier >= tier_duchy
+						portrait_$CULTURE_INPUT$_clothing_trigger = yes
+					}
+				}
+				AND = {
+					highest_held_title_tier <= tier_duchy
+					trigger_if = {
+						limit = { government_is_japanese_trigger = yes }
+						OR = {
+							tgp_japanese_high_nobility_clothing_family_trigger = yes
+							tgp_is_in_ceremonial_house_trigger = yes
+						}
+					}
+					trigger_else = {
+						any_close_family_member = {
+							AND = {
+								is_ruler = yes
+								highest_held_title_tier > tier_duchy
+							}
+						}
+					    NOT = {
+						     primary_spouse ?= {
+							 is_landed = yes
+						   }
+					   }
+					}
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+				has_character_flag = high_noble_clothing
+			}
+		}
+		trigger_else = {
+			scope:highest_held_title_tier >= tier_duchy
+			portrait_$CULTURE_INPUT$_clothing_trigger = yes
+		}
+	}
 	trigger_else = {
 		trigger_if = {
 			limit = { exists = this } # To check if this is an actual character
@@ -432,6 +722,86 @@ portrait_royalty_trigger = {
 			}
 		}
 	}
+	trigger_else_if = { # EPE is loaded: its own rules
+		limit = { hp_epe_is_loaded_trigger = yes }
+		trigger_if = {
+			limit = { exists = this }
+			OR = {
+				AND = {
+					is_governor = no
+					OR = {
+						tgp_portrait_liege_or_ceremonial_liege_king_trigger = yes
+						highest_held_title_tier = tier_kingdom
+					}
+					NOR = {
+						AND = {
+							government_has_flag = government_is_republic
+							primary_title.tier > tier_barony
+						}
+						AND = {
+							is_ruler = yes
+							government_has_flag = government_is_theocracy
+						}
+					}
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+					trigger_if = {
+						limit = {
+							exists = primary_spouse
+						}
+						NOT = {
+							this.highest_held_title_tier < this.primary_spouse.highest_held_title_tier
+						}
+					}
+				}
+				AND = {
+					OR = {
+						is_ruler = no
+						this.highest_held_title_tier < this.primary_spouse.highest_held_title_tier
+					}
+					primary_spouse ?= {
+						is_governor = no
+						OR = {
+							tgp_portrait_liege_or_ceremonial_liege_king_trigger = yes
+							highest_held_title_tier = tier_kingdom
+						}
+						NOR = {
+							AND = {
+								government_has_flag = government_is_republic
+								primary_title.tier > tier_barony
+							}
+							AND = {
+								is_ruler = yes
+								government_has_flag = government_is_theocracy
+							}
+						}
+						portrait_$CULTURE_INPUT$_clothing_spouse_trigger = yes
+					}
+				}
+				AND = {
+					is_diarch = yes
+					liege ?= {
+						has_diarchy_active_parameter = diarchy_is_co_rulership
+						highest_held_title_tier >= tier_kingdom
+						NOR = {
+							AND = {
+								government_has_flag = government_is_republic
+								primary_title.tier > tier_barony
+							}
+							AND = {
+								is_ruler = yes
+								government_has_flag = government_is_theocracy
+							}
+						}
+						portrait_$CULTURE_INPUT$_clothing_trigger = yes
+					}
+				}
+			}
+		}
+		trigger_else = {
+			scope:highest_held_title_tier = tier_kingdom
+			portrait_$CULTURE_INPUT$_clothing_trigger = yes
+		}
+	}
 	trigger_else = {
 		trigger_if = {
 			limit = { exists = this } # To check if this is an actual character
@@ -516,6 +886,73 @@ portrait_imperial_trigger = {
 		calyver_favor_dress_tier >= 5
 		calyver_favor_dress_culture_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
 	}
+	trigger_else_if = { # EPE is loaded: its own rules
+		limit = { hp_epe_is_loaded_trigger = yes }
+		trigger_if = {
+			limit = { exists = this }
+			OR = {
+				AND = {
+					is_governor = no
+					OR = {
+						tgp_portrait_liege_or_ceremonial_liege_emperor_trigger = yes
+						highest_held_title_tier >= tier_empire
+					}
+					NOR = {
+						AND = {
+							government_has_flag = government_is_republic
+							primary_title.tier > tier_barony
+						}
+						AND = {
+							is_ruler = yes
+							government_has_flag = government_is_theocracy
+						}
+					}
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+					trigger_if = {
+						limit = {
+							exists = primary_spouse
+						}
+						NOT = {
+							this.highest_held_title_tier < this.primary_spouse.highest_held_title_tier
+						}
+					}
+				}
+				AND = {
+					exists = primary_spouse
+					OR = {
+						is_ruler = no
+						this.highest_held_title_tier < this.primary_spouse.highest_held_title_tier
+					}
+					primary_spouse ?= {
+						is_governor = no
+						OR = {
+							tgp_portrait_liege_or_ceremonial_liege_emperor_trigger = yes
+							highest_held_title_tier >= tier_empire
+						}
+						NOR = {
+							AND = {
+								government_has_flag = government_is_republic
+								primary_title.tier > tier_barony
+							}
+							AND = {
+								is_ruler = yes
+								government_has_flag = government_is_theocracy
+							}
+						}
+						portrait_$CULTURE_INPUT$_clothing_spouse_trigger = yes
+					}
+				}
+			}
+		}
+		trigger_else = {
+			scope:highest_held_title_tier >= tier_empire
+			portrait_$CULTURE_INPUT$_clothing_trigger = yes
+		}
+		trigger_if = {
+			limit = { is_alive = no }
+			tgp_primary_title_is_ministry = no
+		}
+	}
 	trigger_else = {
 		trigger_if = {
 			limit = { exists = this } # To check if this is an actual character
@@ -584,6 +1021,155 @@ portrait_high_nobles_headgear_trigger = {
 		portrait_can_use_noble_headgear_trigger = yes
 		calyver_favor_dress_tier >= 3
 		calyver_favor_dress_culture_trigger = { CULTURE_INPUT = $CULTURE_INPUT$ }
+	}
+	trigger_else_if = { # EPE is loaded: its own rules
+		limit = { hp_epe_is_loaded_trigger = yes }
+		exists = this
+		portrait_can_use_noble_headgear_trigger = yes
+		OR = {
+			AND = {
+				OR = {
+					trigger_if = {
+						limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
+						tgp_japanese_high_nobility_clothing_trigger = yes
+					}
+					trigger_else = { highest_held_title_tier = tier_duchy }
+					AND = {
+						government_has_flag = government_is_republic
+						primary_title.tier > tier_county
+					}
+					AND = {
+						is_ruler = yes
+						government_has_flag = government_is_theocracy
+					}
+					AND = {
+						highest_held_title_tier >= tier_kingdom
+						is_governor = yes
+					}
+					AND = {
+						OR = {
+							portrait_royalty_trigger = {
+								CULTURE_INPUT = $CULTURE_INPUT$
+							}
+							portrait_imperial_trigger = {
+								CULTURE_INPUT = $CULTURE_INPUT$
+							}
+						}
+						portrait_wear_no_crown_trigger = yes
+					}
+				}
+				NOR = {
+					government_has_flag = government_is_mercenary
+					AND = {
+						government_has_flag = government_is_landless_adventurer
+						NOT = {
+							has_realm_law = camp_purpose_legitimists
+						}
+					}
+				}
+				portrait_$CULTURE_INPUT$_clothing_trigger = yes
+			}
+			AND = {
+				exists = primary_spouse
+				OR = {
+					is_ruler = no
+					highest_held_title_tier <= tier_county
+				}
+				NOR = {
+					portrait_imperial_trigger = {
+					    CULTURE_INPUT = $CULTURE_INPUT$
+				    }
+					portrait_royalty_trigger = {
+					    CULTURE_INPUT = $CULTURE_INPUT$
+				    }
+				}
+				primary_spouse = {
+					OR = {
+						trigger_if = {
+							limit = { culture = { has_clothing_gfx = japanese_clothing_gfx } }
+							tgp_japanese_high_nobility_clothing_trigger = yes
+						}
+						trigger_else = { highest_held_title_tier >= tier_duchy }
+						AND = {
+							government_has_flag = government_is_republic
+							primary_title.tier > tier_county
+						}
+						AND = {
+							is_ruler = yes
+							government_has_flag = government_is_theocracy
+						}
+						AND = {
+							highest_held_title_tier >= tier_kingdom
+							is_governor = yes
+						}
+					}
+					NOR = {
+						government_has_flag = government_is_mercenary
+						AND = {
+							government_has_flag = government_is_landless_adventurer
+							NOT = { has_realm_law = camp_purpose_legitimists }
+						}
+					}
+					portrait_$CULTURE_INPUT$_clothing_spouse_trigger = yes
+				}
+			}
+			AND = {
+				exists = liege
+				is_diarch = yes
+				OR = {
+					is_ruler = no
+					highest_held_title_tier = tier_barony
+				}
+				liege = {
+					has_diarchy_active_parameter = diarchy_is_vizierate
+					highest_held_title_tier >= tier_duchy
+					portrait_$CULTURE_INPUT$_clothing_trigger = yes
+				}
+			}
+			AND = {
+				highest_held_title_tier <= tier_duchy
+				trigger_if = {
+					limit = { government_is_japanese_trigger = yes }
+					OR = {
+						tgp_japanese_high_nobility_clothing_family_trigger = yes
+						tgp_is_in_ceremonial_house_trigger = yes
+					}
+				}
+				trigger_else = {
+					any_close_family_member = {
+						AND = {
+							is_ruler = yes
+							highest_held_title_tier > tier_duchy
+						}
+					}
+					    NOT = {
+						     primary_spouse ?= {
+							 is_landed = yes
+						   }
+					   }
+				}
+				portrait_$CULTURE_INPUT$_clothing_trigger = yes
+			}
+		}
+		NAND = {
+			exists = liege
+			is_diarch = yes
+			liege = {
+				has_diarchy_active_parameter = diarchy_is_co_rulership
+				highest_held_title_tier >= tier_kingdom
+				NOR = {
+					AND = {
+						government_has_flag = government_is_republic
+						primary_title.tier > tier_barony
+					}
+					AND = {
+						is_ruler = yes
+						government_has_flag = government_is_theocracy
+					}
+				}
+				portrait_$CULTURE_INPUT$_clothing_trigger = yes
+			}
+		}
 	}
 	trigger_else = {
 		exists = this
