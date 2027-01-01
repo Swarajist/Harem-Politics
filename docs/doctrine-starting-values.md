@@ -79,7 +79,13 @@ emperor under Lawful Polygamy (half of that under Tolerated), and as many concub
 the Slavs, the Balts and the steppe means many more consorts and children among the AI, and a slower late game. The cheaper
 way, and the one suggested for building: **Monogamy and Unrestricted for Slavs, Balts and the steppe** (one chief wife, the
 others as concubines; the steppe stays as it is), and Lawful Polygamy only for the faiths with few rulers (Khazars,
-Mandaeans, Muism, Donyi-Polo). Orisha and Akan lie between: Lawful with Tolerated concubines. Not measured.
+Mandaeans, Muism, Donyi-Polo). Orisha and Akan lie between: Lawful with Tolerated concubines.
+
+Measured on the user's autosave of 2026-12-31 (1084, from 1066; 5,033 grown rulers without mercenaries and military
+orders): the AI wants 11,167 consorts now, 11,783 by history (+5.5%), 11,473 the cheaper way (+2.7%). It has 3,106 (28%); of
+4,949 concubines wanted, 132. So a wish costs far less than it says. An 867 start has many more Slavic, Norse, Baltic and steppe
+rulers, and wasn't measured. Rabbinism is Monogamous there: the ban on polygamy (`calyver_rabbinism_lose_polygamy_check`)
+has passed by 1066 and should stand; only concubinage would change.
 
 ## 4. Concubine Elevation
 
