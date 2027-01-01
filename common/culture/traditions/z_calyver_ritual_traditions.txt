@@ -366,8 +366,10 @@ tradition_harem = {
 	
 	partners = {
 		# As many of either as one likes. Muslims keep to four spouses all the same (hp_allowed_more_spouses_trigger)
-		number_of_spouses = 999
-		number_of_consorts = 999
+		# 1000 and not 999: by it the two lines the game itself writes for the numbers know this tradition, so that only one of them unlocks the Harem
+		# (doctrine_spouse_parameter_multiple_spouses, doctrine_parameter_number_of_consorts)
+		number_of_spouses = 1000
+		number_of_consorts = 1000
 	}
 
 	parameters = {
@@ -377,7 +379,6 @@ tradition_harem = {
 		hp_tolerated_harem_free = yes
 		hp_forbidden_harem_costs = yes
 		hp_harem_upkeep_reduced = yes
-		hp_harem_keeper_eunuchs = yes
 	}
 	
 	cost = {

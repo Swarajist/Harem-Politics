@@ -1482,7 +1482,9 @@ not child by child. Vanilla's education stays as it is for everyone else, and fo
 - **After two reviews (Opus and Sol, 2027-01-01):**
   - AI rulers whose rite forbids concubines and whose culture gives them want the Tolerated number, and no more than 3 (5 in a hegemony) after the AI Concubines rule; they
     wanted more than under a Tolerated rite before.
-  - The search's modest steward is neither Diligent nor Shrewd, and the fit also takes stewardship down, so that they stay Poor.
+  - The search's modest steward is Poor by skill, but their traits may make more of them, as in vanilla's search for a physician (the user's word).
+  - Managed Harem unlocks the Harem in one line only. The game writes a line for each of its two numbers; they are 1000, by which the texts know it, and the second tells of
+    the eunuchs in the search instead. The lines on a rite that forbids it name the doctrines (Monogamous, Forbidden, Tolerated).
   - Relations also from the concubine's side: whoever has or had a parent as a concubine is a Step Father or Step Mother, their children step siblings, whoever has or had a
     sibling as one a Brother- or Sister-in-law. A player's consorts' children by others are the player's Step Daughters and Step Sons.
   - The character window leaves a regent's title to the game and adds "and Ward" or "and Guardian".
