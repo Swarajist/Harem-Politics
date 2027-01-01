@@ -69,11 +69,12 @@ widget = {
 						}
 
 						# Forbidden by the heir's rite, and so at a cost
-						text_single = {
+						icon = {
 							visible = "[Character.MakeScope.Var('hp_old_costly').IsSet]"
 							parentanchor = top|left
 							position = { 5 5 }
-							text = "@alert_icon!"
+							size = { 25 25 }
+							texture = "gfx/interface/icons/symbols/icon_alert.dds"
 							tooltip = "HP_OLD_PICK_COSTLY"
 						}
 
@@ -96,7 +97,7 @@ widget = {
 							}
 							text_single = {
 								parentanchor = hcenter
-								text = "[Character.Custom('hp_late_consort_word')]"
+								text = "[Character.Custom('hp_old_pick_role')]"
 								using = Font_Size_Small
 								max_width = 114
 								align = center

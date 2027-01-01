@@ -186,3 +186,46 @@ hp_late_consort_word = {
 		localization_key = hp_late_consort_concubine
 	}
 }
+
+# Scope: a card in the gallery of hp_old_harem.0004. Once chosen, what they become (hp_old_harem_assign_effect); until then what they were to the late ruler
+hp_old_pick_role = {
+	type = character
+
+	text = {
+		trigger = {
+			has_variable = hp_old_picked
+			var:hp_old_take ?= flag:spouse
+			is_female = yes
+		}
+		localization_key = hp_old_pick_role_wife
+	}
+	text = {
+		trigger = {
+			has_variable = hp_old_picked
+			var:hp_old_take ?= flag:spouse
+		}
+		localization_key = hp_old_pick_role_husband
+	}
+	text = {
+		trigger = {
+			has_variable = hp_old_picked
+			var:hp_old_take ?= flag:concubine
+		}
+		localization_key = hp_old_pick_role_concubine
+	}
+	text = {
+		trigger = {
+			has_variable = hp_old_harem_widow
+			is_female = yes
+		}
+		localization_key = hp_late_consort_wife
+	}
+	text = {
+		trigger = { has_variable = hp_old_harem_widow }
+		localization_key = hp_late_consort_husband
+	}
+	text = {
+		fallback = yes
+		localization_key = hp_late_consort_concubine
+	}
+}

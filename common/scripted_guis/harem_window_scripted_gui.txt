@@ -70,7 +70,6 @@ hp_hud_no_warden = {
 	is_shown = {
 		has_variable = hp_household_children
 		NOT = { employs_court_position = hp_warden_court_position }
-		hp_favor_full_system_trigger = yes
 	}
 }
 
@@ -510,16 +509,22 @@ hp_affinity_over_courtier = {
 	}
 }
 
-# Root = an heir, scope:pick = whose portrait they clicked (hp_old_harem.0004): chosen, or no longer. Not valid = they would have to marry them, and there is no room
-# for another spouse beside those chosen
+# Root = an heir, scope:pick = whose portrait they clicked (hp_old_harem.0004): chosen, or no longer. Not valid = there is no room for them beside
+# those chosen
 hp_old_pick_gui = {
 	scope = character
 	saved_scopes = { pick }
 	is_valid = {
 		OR = {
 			scope:pick = { has_variable = hp_old_picked }
-			scope:pick = { NOT = { has_variable = hp_old_must_marry } }
-			hp_old_harem_pick_marry_count < hp_old_harem_spouse_slots
+			AND = {
+				has_variable = hp_old_pick_max
+				hp_old_harem_pick_count < var:hp_old_pick_max
+				OR = {
+					scope:pick = { NOT = { has_variable = hp_old_must_marry } }
+					hp_old_harem_pick_marry_count < hp_old_harem_spouse_slots
+				}
+			}
 		}
 	}
 	effect = {
@@ -530,5 +535,7 @@ hp_old_pick_gui = {
 			}
 			else = { set_variable = hp_old_picked }
 		}
+		# What each becomes, for the cards
+		hp_old_harem_assign_effect = { PICKED = yes }
 	}
 }

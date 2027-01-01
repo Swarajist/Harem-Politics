@@ -130,6 +130,7 @@ hp_care_on_birth = {
 				}
 			}
 			hp_care_start_effect = yes
+			scope:harem_liege = { set_variable = hp_household_children } # The mark for a missing Warden, at once
 		}
 	}
 }

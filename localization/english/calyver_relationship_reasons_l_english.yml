@@ -66,3 +66,5 @@
  hp_grudge_sent_away_corresponding: "[CHARACTER.GetShortUIName|U] sent [TARGET_CHARACTER.GetShortUIName] away from court once [TARGET_CHARACTER.GetSheHe] was no longer [CHARACTER.GetHerHis] [consort|E]."
  hp_grudge_demoted: "[TARGET_CHARACTER.GetShortUIName|U] let [CHARACTER.GetShortUIName] out of prison only as a [concubine|E]."
  hp_grudge_demoted_corresponding: "[CHARACTER.GetShortUIName|U] let [TARGET_CHARACTER.GetShortUIName] out of prison only as a [concubine|E]."
+ hp_rival_sent_away: "[TARGET_CHARACTER.GetShortUIName|U] sent [CHARACTER.GetShortUIName] away from court as a child."
+ hp_rival_sent_away_corresponding: "[CHARACTER.GetShortUIName|U] sent [TARGET_CHARACTER.GetShortUIName] away from court as a child."

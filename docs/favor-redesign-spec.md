@@ -1543,3 +1543,6 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
   Each term costs 15 opinion, and Demote has an even chance of a grudge.
 - **Confined to Their Chambers** (`hp_confine_effect`, a year) instead of house arrest in six events: harem_politics.0003, .0005, .0014, .0019, .0027 and consort_events.0040.
   Prison stays for poison and a lost child (.0021, .0023), spying (.0033) and the harem plots.
+- **After Sol's review** (the same day): a child sent away is Disinherited only if of the ruler's own dynasty; an ex's children by someone else go with them in any case; a concubine
+  on the council with a young child is asked about like a divorced spouse; a woman marries the late ruler's consorts matrilineally; cards in the gallery say what someone
+  chosen becomes. Left as they are: no event where only prisoners or blood relatives were left; a conversion to a laxer rite adds no one to an open gallery.

@@ -65,6 +65,15 @@ scripted_trigger hp_old_harem_0003_children_trigger = {
 		any_child = { hp_old_harem_young_child_trigger = { RULER = root } }
 	}
 }
+# The ex has young children at court who aren't the ruler's
+scripted_trigger hp_old_harem_0002_others_trigger = {
+	scope:hp_old_ex = {
+		any_child = {
+			NOT = { is_child_of = root }
+			hp_old_harem_young_child_trigger = { RULER = root }
+		}
+	}
+}
 scripted_trigger hp_old_harem_0002_several_trigger = {
 	any_in_list = {
 		list = hp_ex_children
@@ -357,7 +366,7 @@ hp_old_harem.0001 = {
 		if = {
 			limit = {
 				hp_old_harem_0001_take_everyone_trigger = yes
-				hp_old_harem_0001_several_trigger = yes
+				hp_old_harem_0001_take_several_trigger = yes
 			}
 			custom_tooltip = hp_old_harem.0001.take_all.tt
 		}
@@ -366,6 +375,16 @@ hp_old_harem.0001 = {
 			custom_tooltip = hp_old_harem.0001.take_one.tt
 		}
 		else = { custom_tooltip = hp_old_harem.0001.take_some.tt }
+		if = {
+			limit = {
+				is_female = yes
+				any_in_list = {
+					variable = hp_old_pick_list
+					var:hp_old_take ?= flag:spouse
+				}
+			}
+			custom_tooltip = hp_old_harem.0001.matrilineal.tt
+		}
 		custom_tooltip = hp_old_harem.0001.splendor_100.tt
 		if = {
 			limit = { hp_old_harem_0001_take_prisoner_trigger = yes }
@@ -687,6 +706,10 @@ hp_old_harem.0002 = {
 			custom_tooltip = hp_old_harem.0002.b.tt
 		}
 		else = { custom_tooltip = hp_old_harem.0002.b_several.tt }
+		if = {
+			limit = { hp_old_harem_0002_others_trigger = yes }
+			custom_tooltip = hp_old_harem.0002.others.tt
+		}
 		scope:hp_old_ex = {
 			add_opinion = {
 				target = root
@@ -747,6 +770,10 @@ hp_old_harem.0002 = {
 			custom_tooltip = hp_old_harem.0002.c.tt
 		}
 		else = { custom_tooltip = hp_old_harem.0002.c_several.tt }
+		if = {
+			limit = { hp_old_harem_0002_others_trigger = yes }
+			custom_tooltip = hp_old_harem.0002.others.tt
+		}
 		scope:hp_old_ex = { hp_old_harem_parting_effect = { RULER = root } }
 		custom_tooltip = hp_old_harem.0002.not_welcome.tt
 		every_in_list = {
@@ -1090,6 +1117,16 @@ hp_old_harem.0004 = {
 	option = {
 		name = hp_old_harem.0004.a
 		custom_tooltip = hp_old_harem.0004.a.tt
+		if = {
+			limit = {
+				is_female = yes
+				any_in_list = {
+					variable = hp_old_pick_list
+					var:hp_old_take ?= flag:spouse
+				}
+			}
+			custom_tooltip = hp_old_harem.0001.matrilineal.tt
+		}
 		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
 		if = {
 			limit = { hp_old_harem_0001_take_costly_trigger = yes }

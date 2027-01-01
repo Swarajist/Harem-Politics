@@ -1545,6 +1545,12 @@ hp_old_harem_pick_order = {
 	multiply = 2.5
 	subtract = age
 }
+# and how many more concubines: few cultures set a limit one could meet
+hp_old_harem_concubine_rooms = {
+	value = max_number_of_concubines
+	subtract = number_of_concubines
+	min = 0
+}
 # Root = the heir. How many they have chosen, and how many of those they would have to marry
 hp_old_harem_pick_count = {
 	value = 0

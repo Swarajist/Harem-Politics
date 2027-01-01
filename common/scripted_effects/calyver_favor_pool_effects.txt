@@ -7,6 +7,7 @@ calyver_harem_upkeep_update_effect = {
 	if = {
 		limit = {
 			is_ai = no
+			hp_favor_full_system_trigger = yes
 			hp_household_has_children_trigger = yes
 		}
 		set_variable = hp_household_children

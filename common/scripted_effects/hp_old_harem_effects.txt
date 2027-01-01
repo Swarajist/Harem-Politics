@@ -1,7 +1,7 @@
 ﻿## Harem Politics: the Old Harem (hp_old_harem_triggers.txt) ##
 
 # Root = one of the late ruler's consorts, or a former consort of RULER's, sent from RULER's court: to a grown child with land, else to family with land, else
-# away. CHILDREN = yes: their young children at court go with them.
+# away. CHILDREN = yes: their young children at court go with them; no: only those who aren't RULER's.
 hp_old_harem_send_away_effect = {
 	save_scope_as = hp_sent_away
 	if = {
@@ -54,6 +54,15 @@ hp_old_harem_send_away_effect = {
 	}
 	# A child who stays needs someone else to raise them
 	else = {
+		# Those who aren't RULER's go along
+		every_child = {
+			limit = {
+				hp_old_harem_young_child_trigger = { RULER = $RULER$ }
+				NOT = { is_child_of = $RULER$ }
+			}
+			hp_old_harem_not_welcome_effect = { RULER = $RULER$ }
+			hp_old_harem_move_effect = yes
+		}
 		every_child = {
 			limit = {
 				hp_old_harem_young_child_trigger = { RULER = $RULER$ }
@@ -122,8 +131,12 @@ hp_old_harem_parting_effect = {
 # Root = a young child of RULER's, sent away with their other parent. They inherit nothing, and of those old enough to understand (eight, as when vanilla's
 # rulers disinherit a child) every other one is a rival
 hp_old_harem_cast_out_child_effect = {
+	# The trait keeps them from what their own dynasty leaves: no use, and a wrong, for a child of the other parent's
 	if = {
-		limit = { NOT = { has_trait = disinherited } }
+		limit = {
+			NOT = { has_trait = disinherited }
+			dynasty ?= $RULER$.dynasty
+		}
 		add_trait = disinherited
 	}
 	if = {
@@ -136,9 +149,18 @@ hp_old_harem_cast_out_child_effect = {
 		}
 		random = {
 			chance = 50
-			set_relation_rival_effect = {
-				TARGET = $RULER$
-				REASON = rival_disinherited
+			if = {
+				limit = { has_trait = disinherited }
+				set_relation_rival_effect = {
+					TARGET = $RULER$
+					REASON = rival_disinherited
+				}
+			}
+			else = {
+				set_relation_rival_effect = {
+					TARGET = $RULER$
+					REASON = hp_rival_sent_away
+				}
 			}
 		}
 	}
@@ -471,6 +493,7 @@ hp_old_harem_recheck_effect = {
 			limit = {
 				OR = {
 					scope:hp_old_taker = { hp_old_harem_taker_trigger = no }
+					NOT = { hp_old_harem_still_here_trigger = { LIEGE = scope:hp_old_taker } }
 					NOT = { hp_old_harem_lawful_trigger = { RULER = scope:hp_old_taker } }
 					NOR = {
 						hp_old_harem_can_marry_trigger = { RULER = scope:hp_old_taker }
@@ -506,6 +529,11 @@ hp_old_harem_recheck_effect = {
 		}
 	}
 	hp_old_harem_count_effect = yes
+	# In the gallery the cards say what each one chosen becomes
+	if = {
+		limit = { has_character_flag = hp_old_picking }
+		hp_old_harem_assign_effect = { PICKED = yes }
+	}
 }
 # Root = the heir. What each of hp_old_pick_list, or with PICKED = yes each one chosen, becomes: var:hp_old_take = flag:spouse or flag:concubine. They marry as many
 # as there is room for: first those who couldn't be a concubine, then the late ruler's widows, in the order of hp_old_harem_pick_order. The rest become concubines
@@ -515,6 +543,10 @@ hp_old_harem_assign_effect = {
 	set_variable = {
 		name = hp_old_slots
 		value = hp_old_harem_spouse_slots
+	}
+	set_variable = {
+		name = hp_old_rooms
+		value = hp_old_harem_concubine_rooms
 	}
 	every_in_list = {
 		variable = hp_old_pick_list
@@ -562,10 +594,19 @@ hp_old_harem_assign_effect = {
 			}
 		}
 		else_if = {
-			limit = { NOT = { has_variable = hp_old_must_marry } }
+			limit = {
+				NOT = { has_variable = hp_old_must_marry }
+				scope:hp_old_taker = { var:hp_old_rooms > 0 }
+			}
 			set_variable = {
 				name = hp_old_take
 				value = flag:concubine
+			}
+			scope:hp_old_taker = {
+				change_variable = {
+					name = hp_old_rooms
+					add = -1
+				}
 			}
 		}
 	}
@@ -679,7 +720,14 @@ hp_old_harem_take_effect = {
 			}
 			if = {
 				limit = { var:hp_old_take = flag:spouse }
-				root = { marry = scope:hp_old_taken }
+				root = {
+					# So that the children are of the ruler's house
+					if = {
+						limit = { is_female = yes }
+						marry_matrilineal = scope:hp_old_taken
+					}
+					else = { marry = scope:hp_old_taken }
+				}
 			}
 			else = {
 				root = { make_concubine = scope:hp_old_taken }
@@ -710,6 +758,7 @@ hp_old_harem_settled_effect = {
 	}
 	clear_variable_list = hp_old_pick_list
 	remove_variable = hp_old_slots
+	remove_variable = hp_old_rooms
 	remove_variable = hp_old_pick_max
 	remove_variable = hp_spl_inherited
 	remove_variable = hp_spl_own

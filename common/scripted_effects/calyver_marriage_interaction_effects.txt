@@ -5355,6 +5355,11 @@ calyver_dismiss_concubine_effect = {
 		if = {
 			limit = {
 				is_councillor_of = scope:actor
+				# Harem Politics: unless there is a young child to decide about, as after a divorce
+				NAND = {
+					scope:actor = { hp_old_harem_asked_trigger = yes }
+					hp_old_harem_raises_child_trigger = { RULER = scope:actor }
+				}
 			}
 			# Then they should remain in court
 		}
@@ -5460,10 +5465,7 @@ calyver_dismiss_concubine_effect = {
 			if = {
 				limit = {
 					hp_old_harem_asked_trigger = yes
-					scope:recipient = {
-						NOT = { is_councillor_of = scope:actor }
-						hp_old_harem_raises_child_trigger = { RULER = scope:actor }
-					}
+					scope:recipient = { hp_old_harem_raises_child_trigger = { RULER = scope:actor } }
 				}
 				scope:recipient = { save_scope_as = hp_old_ex }
 				trigger_event = {
