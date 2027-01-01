@@ -1,8 +1,12 @@
 ﻿# Harem Politics: is Ethnicities and Portraits Expanded (EPE) loaded? The portrait level triggers (zzz_calyver_portrait_trigger_overrides.txt) then follow EPE's rules
 # instead of vanilla's. The two portrait_epe_ triggers are EPE's own keys, and these two lines only stand in for them while EPE is absent: EPE's file
 # (xEPE_clothing_triggers.txt) sorts after this one, so its own replace them. EPE's two are never true together (one wants a king, the other the Roman hegemon).
-portrait_epe_crown_of_lombardy_trigger = { always = yes }
-portrait_epe_roman_imperial_trigger = { always = yes }
+portrait_epe_crown_of_lombardy_trigger = {
+	always = yes
+}
+portrait_epe_roman_imperial_trigger = {
+	always = yes
+}
 
 hp_epe_is_loaded_trigger = {
 	NAND = {
