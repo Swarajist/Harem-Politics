@@ -183,6 +183,7 @@ hp_old_harem_rivals_leave_effect = {
 		custom_tooltip = hp_old_harem.0003.leave_several.tt
 	}
 	else = { custom_tooltip = hp_old_harem.0003.leave.tt }
+	add_dread = minor_dread_gain
 	add_legitimacy_effect = { LEGITIMACY = minor_legitimacy_loss }
 	every_in_list = {
 		list = hp_old_rivals

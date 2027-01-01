@@ -2504,6 +2504,30 @@ hp_and_relation_to_me = {
 		localization_key = HP_AND_NOTHING
 	}
 }
+# As above, between what they are by marriage and their court position: "Step Daughter and Physician", "Step Daughter, Physician and Friend"
+hp_affinity_to_office = {
+	type = character
+
+	text = {
+		trigger = {
+			OR = {
+				has_relation_guardian = scope:second
+				has_relation_ward = scope:second
+				has_relation_best_friend = scope:second
+				has_relation_friend = scope:second
+				has_relation_soulmate = scope:second
+				has_relation_lover = scope:second
+				has_relation_nemesis = scope:second
+				has_relation_rival = scope:second
+			}
+		}
+		localization_key = HP_AFFINITY_COMMA
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_AFFINITY_AND
+	}
+}
 # Root = the player. The concubine's pronoun by the player's rite: "he" where women rule (Female Dominated), "he or she"
 # where the genders are equal, else "she" (Concubine Elevation doctrine texts)
 hp_concubine_subject = {

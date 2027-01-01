@@ -1,5 +1,10 @@
 ﻿## Vanilla ##
 marriage_interaction_on_accept_effect = {
+	# Harem Politics: events that marry someone save scope:actor alone (the interaction itself always has both)
+	if = {
+		limit = { NOT = { exists = scope:puppet_or_actor } }
+		scope:actor = { save_scope_as = puppet_or_actor }
+	}
 	hp_kin_partner_told_effect = yes # Harem Politics
 	#Use hook
 	if = {

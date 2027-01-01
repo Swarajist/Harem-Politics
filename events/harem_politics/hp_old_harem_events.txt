@@ -32,11 +32,6 @@ scripted_trigger hp_old_harem_0001_take_several_trigger = {
 		count >= 2
 	}
 }
-# There is only one of them, kin and all
-scripted_trigger hp_old_harem_0001_pick_one_trigger = {
-	hp_old_harem_0001_several_trigger = no
-	hp_old_harem_0001_take_several_trigger = no
-}
 # Among them some whom the heir's rite forbids, and some in the heir's prison
 scripted_trigger hp_old_harem_0001_take_costly_trigger = {
 	any_in_list = {
@@ -92,6 +87,73 @@ scripted_trigger hp_old_harem_0002_several_trigger = {
 	any_in_list = {
 		list = hp_ex_children
 		count >= 2
+	}
+}
+
+# The two ways to take them (hp_old_harem.0001), each an option with the rite for a reason, and one with being Lustful
+scripted_effect hp_old_harem_0001_take_effect = {
+	hidden_effect = { hp_old_harem_recheck_effect = yes }
+	if = {
+		limit = {
+			hp_old_harem_0001_take_everyone_trigger = yes
+			hp_old_harem_0001_take_several_trigger = yes
+		}
+		custom_tooltip = hp_old_harem.0001.take_all.tt
+	}
+	else_if = {
+		limit = { hp_old_harem_0001_take_everyone_trigger = yes }
+		custom_tooltip = hp_old_harem.0001.take_one.tt
+	}
+	else = { custom_tooltip = hp_old_harem.0001.take_some.tt }
+	if = {
+		limit = {
+			is_female = yes
+			any_in_list = {
+				variable = hp_old_pick_list
+				var:hp_old_take ?= flag:spouse
+			}
+		}
+		custom_tooltip = hp_old_harem.0001.matrilineal.tt
+	}
+	custom_tooltip = hp_old_harem.0001.splendor_100.tt
+	if = {
+		limit = { hp_old_harem_0001_take_prisoner_trigger = yes }
+		custom_tooltip = hp_old_harem.0001.released.tt
+	}
+	if = {
+		limit = { hp_old_harem_0001_take_costly_trigger = yes }
+		custom_tooltip = hp_old_harem.0001.devotion.tt
+	}
+	custom_tooltip = hp_old_harem.0001.bound.tt
+	custom_tooltip = hp_old_harem.0001.upkeep_take.tt
+	hp_old_harem_take_effect = yes
+	if = {
+		limit = { exists = scope:hp_old_ally }
+		custom_tooltip = hp_old_harem.0001.ally.tt
+	}
+	add_prestige = medium_prestige_gain
+	# All of it, unless another rite since left them no one to take
+	if = {
+		limit = { hp_old_harem_0001_take_trigger = yes }
+		hp_old_harem_inherit_splendor_effect = { KEPT = 100 }
+	}
+	else = { hp_old_harem_inherit_splendor_effect = { KEPT = 75 } }
+	# The surviving parent may have something to say about those who stay as they were
+	trigger_event = {
+		id = hp_old_harem.0003
+		days = { 20 40 }
+	}
+}
+scripted_effect hp_old_harem_0001_pick_effect = {
+	custom_tooltip = hp_old_harem.0001.pick.tt
+	custom_tooltip = hp_old_harem.0001.splendor_pick.tt
+	if = {
+		limit = { hp_old_harem_0001_take_costly_trigger = yes }
+		custom_tooltip = hp_old_harem.0001.devotion_each.tt
+	}
+	hidden_effect = {
+		add_character_flag = hp_old_picking
+		trigger_event = hp_old_harem.0004
 	}
 }
 
@@ -403,7 +465,8 @@ hp_old_harem.0001 = {
 		}
 	}
 
-	# They are the heir's now, as far as the law of their rite allows it. To have them all at a word is for those with Khans of the Steppe
+	# They are the heir's now, as far as the law of their rite allows it, or being Lustful does for whoever it forbids. To have them all at a word is for those with
+	# Khans of the Steppe
 	option = {
 		name = {
 			trigger = { hp_old_harem_0001_several_trigger = yes }
@@ -416,96 +479,50 @@ hp_old_harem.0001 = {
 		trigger = {
 			has_mpo_dlc_trigger = yes
 			hp_old_harem_0001_take_trigger = yes
+			hp_old_harem_0001_take_costly_trigger = no
 		}
 		reason = faith
-		hidden_effect = { hp_old_harem_recheck_effect = yes }
-		if = {
-			limit = {
-				hp_old_harem_0001_take_everyone_trigger = yes
-				hp_old_harem_0001_take_several_trigger = yes
-			}
-			custom_tooltip = hp_old_harem.0001.take_all.tt
+		hp_old_harem_0001_take_effect = yes
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = {
+			trigger = { hp_old_harem_0001_several_trigger = yes }
+			text = hp_old_harem.0001.take
 		}
-		else_if = {
-			limit = { hp_old_harem_0001_take_everyone_trigger = yes }
-			custom_tooltip = hp_old_harem.0001.take_one.tt
+		name = {
+			trigger = { hp_old_harem_0001_several_trigger = no }
+			text = hp_old_harem.0001.take_one
 		}
-		else = { custom_tooltip = hp_old_harem.0001.take_some.tt }
-		if = {
-			limit = {
-				is_female = yes
-				any_in_list = {
-					variable = hp_old_pick_list
-					var:hp_old_take ?= flag:spouse
-				}
-			}
-			custom_tooltip = hp_old_harem.0001.matrilineal.tt
+		trigger = {
+			has_mpo_dlc_trigger = yes
+			hp_old_harem_0001_take_trigger = yes
+			hp_old_harem_0001_take_costly_trigger = yes
 		}
-		custom_tooltip = hp_old_harem.0001.splendor_100.tt
-		if = {
-			limit = { hp_old_harem_0001_take_prisoner_trigger = yes }
-			custom_tooltip = hp_old_harem.0001.released.tt
-		}
-		if = {
-			limit = { hp_old_harem_0001_take_costly_trigger = yes }
-			custom_tooltip = hp_old_harem.0001.devotion.tt
-		}
-		custom_tooltip = hp_old_harem.0001.bound.tt
-		custom_tooltip = hp_old_harem.0001.upkeep_take.tt
-		hp_old_harem_take_effect = yes
-		if = {
-			limit = { exists = scope:hp_old_ally }
-			custom_tooltip = hp_old_harem.0001.ally.tt
-		}
-		add_prestige = medium_prestige_gain
-		# All of it, unless another rite since left them no one to take
-		if = {
-			limit = { hp_old_harem_0001_take_trigger = yes }
-			hp_old_harem_inherit_splendor_effect = { KEPT = 100 }
-		}
-		else = { hp_old_harem_inherit_splendor_effect = { KEPT = 75 } }
-		# The surviving parent may have something to say about those who stay as they were
-		trigger_event = {
-			id = hp_old_harem.0003
-			days = { 20 40 }
-		}
+		trait = lustful
+		hp_old_harem_0001_take_effect = yes
 		ai_chance = { base = 0 }
 	}
 
-	# Or some of them. Without Khans of the Steppe it is the way to have even a single one
+	# Or some of them
 	option = {
-		name = {
-			trigger = { hp_old_harem_0001_pick_one_trigger = no }
-			text = hp_old_harem.0001.pick
-		}
-		name = {
-			trigger = { hp_old_harem_0001_pick_one_trigger = yes }
-			text = hp_old_harem.0001.pick_one
-		}
+		name = hp_old_harem.0001.pick
 		trigger = {
-			OR = {
-				hp_old_harem_0001_take_several_trigger = yes
-				AND = {
-					has_mpo_dlc_trigger = no
-					hp_old_harem_0001_take_trigger = yes
-				}
-			}
+			hp_old_harem_0001_take_several_trigger = yes
+			hp_old_harem_0001_take_costly_trigger = no
 		}
 		reason = faith
-		if = {
-			limit = { hp_old_harem_0001_pick_one_trigger = no }
-			custom_tooltip = hp_old_harem.0001.pick.tt
+		hp_old_harem_0001_pick_effect = yes
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = hp_old_harem.0001.pick
+		trigger = {
+			hp_old_harem_0001_take_several_trigger = yes
+			hp_old_harem_0001_take_costly_trigger = yes
 		}
-		else = { custom_tooltip = hp_old_harem.0001.pick_one.tt }
-		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
-		if = {
-			limit = { hp_old_harem_0001_take_costly_trigger = yes }
-			custom_tooltip = hp_old_harem.0001.devotion_each.tt
-		}
-		hidden_effect = {
-			add_character_flag = hp_old_picking
-			trigger_event = hp_old_harem.0004
-		}
+		trait = lustful
+		hp_old_harem_0001_pick_effect = yes
 		ai_chance = { base = 0 }
 	}
 
@@ -1091,7 +1108,7 @@ hp_old_harem.0003 = {
 			}
 		}
 		add_tyranny = medium_tyranny_gain
-		add_dread = medium_dread_gain
+		add_dread = major_dread_gain
 		add_legitimacy_effect = { LEGITIMACY = medium_legitimacy_loss }
 		every_in_list = {
 			list = hp_old_rivals_children
@@ -1220,16 +1237,8 @@ hp_old_harem.0003 = {
 hp_old_harem.0004 = {
 	type = character_event
 	window = visit_settlement_window
-	title = hp_old_harem.0004.t
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { exists = scope:hp_old_only }
-				desc = hp_old_harem.0004.desc_one
-			}
-			desc = hp_old_harem.0004.desc
-		}
-	}
+	title = hp_old_harem.0001.t
+	desc = hp_old_harem.0004.desc
 	theme = family
 	override_background = { reference = sitting_room }
 	widgets = {
@@ -1249,16 +1258,6 @@ hp_old_harem.0004 = {
 	on_trigger_fail = {
 		remove_character_flag = hp_old_picking
 		hp_old_harem_settled_effect = yes
-	}
-
-	immediate = {
-		if = {
-			limit = { hp_old_harem_0001_take_several_trigger = no }
-			random_in_list = {
-				variable = hp_old_pick_list
-				save_scope_as = hp_old_only
-			}
-		}
 	}
 
 	# Those chosen
@@ -1308,14 +1307,7 @@ hp_old_harem.0004 = {
 
 	# No one after all
 	option = {
-		name = {
-			trigger = { NOT = { exists = scope:hp_old_only } }
-			text = hp_old_harem.0004.b
-		}
-		name = {
-			trigger = { exists = scope:hp_old_only }
-			text = hp_old_harem.0004.b_one
-		}
+		name = hp_old_harem.0004.b
 		custom_tooltip = hp_old_harem.0004.b.tt
 		custom_tooltip = hp_old_harem.0001.splendor_75.tt
 		hidden_effect = { hp_old_harem_let_rest_stay_effect = yes }

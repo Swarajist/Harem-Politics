@@ -1560,3 +1560,18 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
 - An art whose posts need a DLC doesn't name them without it (`hp_art_*_suits`): swordplay, board games, verse, storytelling.
 - Garlic is harvested without Legends of the Dead too: smallpox is in the base game. harem_politics.0006 blames the Warden where there is no Tutor.
 - Left: the osmanthus soup (harem_politics.0051) can't be made safer by a Food Taster without Royal Court; it can be refused.
+
+## 22u. The twelfth round (2027-01-01, the user's)
+
+- Sending the ruler's mother's rivals away gives minor dread (10), killing them major dread (30) (`hp_old_harem.0003`).
+- Taking the late ruler's consorts: each of "take" and "pick" is two options, one with the faith's icon and one with the
+  Lustful trait's, by `hp_old_harem_0001_take_costly_trigger`; only one of them is ever shown. "Pick" needs several people.
+- A player's harem has favor whomever the ruler is attracted to (`calyver_has_favor_harem_trigger`, `hp_harem_sole_consort`).
+  It used to need two consorts of a gender they are attracted to, so inherited consorts had no favor bars.
+- Kin by marriage and by concubinage come before the court position ("Your Half Sister, Step Daughter and Personal
+  Physician"): RELATION_COURT_POSITION writes them itself (`hp_affinity_before_office_trigger`). The engine lists court
+  positions newest first and scripted relations last; where the line can't be rebuilt with certainty (two court positions,
+  a councillor, several relations) the game's own order stays.
+- Without Royal Court the soup of `harem_politics` is never poisoned (there is no Master Cook to hold responsible). No second posts
+  for swordplay, board games and poetry: a missing feature, not a broken one.
+- `marriage_interaction_on_accept_effect` saves `scope:puppet_or_actor` itself when an event calls it (Bride Show and others didn't).

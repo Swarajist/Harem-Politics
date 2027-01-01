@@ -169,7 +169,6 @@ hp_harem_sole_consort = {
 			NOT = { has_game_rule = consort_favor_off }
 			hp_accepts_harems = yes
 			is_landed_or_landless_administrative = yes
-			is_attracted_to_gender_of = root
 			calyver_has_favor_harem_trigger = no
 		}
 	}
@@ -190,6 +189,16 @@ hp_harem_has_guardian = {
 	scope = character
 	saved_scopes = { liege }
 	is_shown = { num_of_relation_guardian > 0 }
+}
+
+# Root = a ruler, scope:holder = someone with a court position of theirs (RELATION_COURT_POSITION, localization/replace)
+hp_affinity_before_office = {
+	scope = character
+	saved_scopes = { holder }
+	is_shown = {
+		exists = scope:holder
+		hp_affinity_before_office_trigger = { OTHER = scope:holder }
+	}
 }
 
 # Root = a child under 16, scope:liege = the player. The Harem Education rule leaves no guardian to the ruler: the Household shows no guardian

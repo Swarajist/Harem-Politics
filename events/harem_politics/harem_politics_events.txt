@@ -41509,6 +41509,8 @@ scripted_trigger yang_shufei_trigger = {
 	# }
 }
 scripted_trigger yang_shufei_murder_trigger = {
+	# Not without Royal Court: there is no Food Taster then to guard against it
+	has_ep1_court_positions_dlc_trigger = yes
 	can_have_imperial_consorts_trigger = yes
 	scope:yang_shufei = {
 		harem_politics_evil_consort_trigger = yes

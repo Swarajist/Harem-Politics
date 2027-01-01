@@ -82,7 +82,7 @@
  HP_SPL_BD_LEGACY_VALUE: "@hp_splendor_icon! #underline [GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_term')|+=0]#!"
  HP_SPL_BD_TOLERATED_CONCUBINAGE_VALUE: "@hp_splendor_icon! [GetPlayer.MakeScope.ScriptValue('hp_spl_tolerated_concubinage')|+=0]"
  HP_SPL_BD_TOLERATED_POLYGAMY_VALUE: "@hp_splendor_icon! [GetPlayer.MakeScope.ScriptValue('hp_spl_tolerated_polygamy')|+=0]"
- HP_SPL_KIN_NAME: "[Character.GetUIName] #weak ([Character.GetRelationToString( GetPlayer )])#!"
+ HP_SPL_KIN_NAME: "[Character.GetUIName] #weak ([Character.GetRelationToString( GetPlayer )]#!#weak )#!"
  HP_SPL_KIN_OTHERS: "Other Kin ([GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_others_count')|0])"
  HP_SPL_KIN_OTHERS_VALUE: "[GetPlayer.MakeScope.ScriptValue('hp_spl_legacy_others')|+=0]"
 

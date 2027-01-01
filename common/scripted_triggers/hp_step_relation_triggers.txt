@@ -25,6 +25,124 @@ hp_has_affinity_relation_trigger = {
 		has_relation_hp_concubine_in_law = $OTHER$
 	}
 }
+# Root = a ruler, OTHER = someone with a court position of theirs. The game lists kin by marriage or concubinage last, after the position; RELATION_COURT_POSITION
+# (localization/replace) names them before it, and hides what follows. So only where nothing else would be hidden with it: one position, no other part in the realm,
+# and no relation but those hp_and_relation_to_me can name
+hp_affinity_before_office_trigger = {
+	hp_has_affinity_relation_trigger = { OTHER = $OTHER$ }
+	$OTHER$ = {
+		is_imprisoned = no
+		is_hostage = no
+		is_knight = no
+		NOR = {
+			is_councillor_of = prev
+			is_diarch_of_target = prev
+		}
+	}
+	NOR = {
+		player_heir ?= $OTHER$
+		has_relation_grudge = $OTHER$
+		has_relation_mentor = $OTHER$
+		has_relation_student = $OTHER$
+		has_relation_bully = $OTHER$
+		has_relation_victim = $OTHER$
+		has_relation_crush = $OTHER$
+		has_relation_favorite_child = $OTHER$
+		has_relation_blood_brother = $OTHER$
+		has_relation_disciple = $OTHER$
+		has_relation_elder = $OTHER$
+		has_relation_creditor = $OTHER$
+		has_relation_debtor = $OTHER$
+		calc_true_if = {
+			amount >= 2
+			has_relation_guardian = $OTHER$
+			has_relation_ward = $OTHER$
+			has_relation_best_friend = $OTHER$
+			has_relation_friend = $OTHER$
+			has_relation_soulmate = $OTHER$
+			has_relation_lover = $OTHER$
+			has_relation_nemesis = $OTHER$
+			has_relation_rival = $OTHER$
+		}
+	}
+	$OTHER$ = { hp_several_offices_trigger = no }
+}
+# Root = a character. Has two court positions or more, the hidden ones of the Head and the Keeper left out
+hp_several_offices_trigger = {
+	calc_true_if = {
+		amount >= 2
+		has_court_position = akolouthos_court_position
+		has_court_position = antiquarian_court_position
+		has_court_position = bailiff_court_position
+		has_court_position = bodyguard_court_position
+		has_court_position = bookmaker_court_position
+		has_court_position = boyan_court_position
+		has_court_position = cave_hermit_court_position
+		has_court_position = champion_court_position
+		has_court_position = charioteer_court_position
+		has_court_position = cherbi_court_position
+		has_court_position = chief_eunuch_court_position
+		has_court_position = chief_qadi_court_position
+		has_court_position = chronicler_court_position
+		has_court_position = court_artificer_court_position
+		has_court_position = court_astrologer_court_position
+		has_court_position = court_brahmin_court_position
+		has_court_position = court_brewmaster_court_position
+		has_court_position = court_gardener_court_position
+		has_court_position = court_guru_court_position
+		has_court_position = court_jester_court_position
+		has_court_position = court_musician_court_position
+		has_court_position = court_physician_court_position
+		has_court_position = court_poet_court_position
+		has_court_position = court_scholar_court_position
+		has_court_position = court_tutor_court_position
+		has_court_position = cultural_emissary_court_position
+		has_court_position = cupbearer_court_position
+		has_court_position = eparch_court_position
+		has_court_position = executioner_court_position
+		has_court_position = favored_minister_court_position
+		has_court_position = fire_dragon_engineer_court_position
+		has_court_position = fixer_court_position
+		has_court_position = food_taster_court_position
+		has_court_position = foreign_emissary_court_position
+		has_court_position = garuda_court_position
+		has_court_position = grand_consort_court_position
+		has_court_position = grand_guardian_court_position
+		has_court_position = grand_mentor_court_position
+		has_court_position = grand_preceptor_court_position
+		has_court_position = high_almoner_court_position
+		has_court_position = hp_court_artist_court_position
+		has_court_position = hp_entertainments_court_position
+		has_court_position = hp_harem_head_court_position
+		has_court_position = hp_harem_keeper_court_position
+		has_court_position = hp_royal_cook_court_position
+		has_court_position = hp_warden_court_position
+		has_court_position = imperial_concubine_court_position
+		has_court_position = keeper_of_swans_court_position
+		has_court_position = keeper_of_the_harem_court_position
+		has_court_position = keeper_of_the_horses_court_position
+		has_court_position = khlon_glan_court_position
+		has_court_position = lady_in_waiting_court_position
+		has_court_position = market_agent_court_position
+		has_court_position = master_assassin_court_position
+		has_court_position = master_of_horse_court_position
+		has_court_position = master_of_hunt_court_position
+		has_court_position = minister_bureaucrat_court_position
+		has_court_position = partner_court_position
+		has_court_position = pure_consort_court_position
+		has_court_position = roman_censor_court_position
+		has_court_position = royal_architect_court_position
+		has_court_position = seneschal_court_position
+		has_court_position = siege_engineer_court_position
+		has_court_position = translator_court_position
+		has_court_position = travel_leader_court_position
+		has_court_position = virtuous_consort_court_position
+		has_court_position = wet_nurse_court_position
+		has_court_position = worthy_consort_court_position
+		has_court_position = yeke_jarquchi_court_position
+		has_court_position = yurtchi_court_position
+	}
+}
 # Root = a player. OTHER can be named as horizontal affinity of theirs: alive, not close kin by blood, never a consort of theirs, and not named already
 hp_step_relation_side_possible_trigger = {
 	$OTHER$ = { is_alive = yes }

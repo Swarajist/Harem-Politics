@@ -77,3 +77,5 @@
  HP_AND_NEMESIS: " and Nemesis"
  HP_AND_RIVAL: " and Rival"
  HP_AND_NOTHING: ""
+ HP_AFFINITY_COMMA: ", "
+ HP_AFFINITY_AND: " and "

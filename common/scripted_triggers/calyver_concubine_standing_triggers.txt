@@ -305,12 +305,11 @@ calyver_has_favor_harem_trigger = {
 	is_landed_or_landless_administrative = yes
 	save_temporary_scope_as = hp_favor_harem_liege
 	trigger_if = {
-		# A player's harem: from two adult consorts of the gender they are drawn to
+		# A player's harem: from two adult consorts, whether or not the player is drawn to them
 		limit = { is_ai = no }
 		any_consort = {
 			is_valid_for_favor_system_trigger = { HAREM_LIEGE = scope:hp_favor_harem_liege }
 			is_adult = yes
-			scope:hp_favor_harem_liege = { is_attracted_to_gender_of = prev }
 			count >= 2
 		}
 	}
