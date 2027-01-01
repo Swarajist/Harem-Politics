@@ -72,10 +72,9 @@ hp_gardener_harvest_pick_effect = {
 			}
 			hp_gardener_harvest_give_effect = { HERB = tulsi }
 		}
-		# For the ruler alone, whose lands it protects, where there are epidemics
+		# For the ruler alone, whose lands it protects. There are epidemics without Legends of the Dead too
 		10 = {
 			trigger = {
-				has_ce1_dlc_trigger = yes
 				scope:liege = {
 					is_landed = yes
 					NOT = { has_character_modifier = hp_gardener_herb_garlic_modifier }

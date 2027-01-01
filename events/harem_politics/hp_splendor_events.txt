@@ -447,7 +447,10 @@ hp_splendor.0002 = {
 		name = hp_splendor.0002.c
 		hp_harem_fete_splendor_effect = { PART = spectacle }
 		if = {
-			limit = { has_royal_court = yes }
+			limit = {
+				has_ep1_dlc_trigger = yes
+				has_royal_court = yes
+			}
 			change_current_court_grandeur = medium_court_grandeur_gain
 		}
 		stress_impact = { base = minor_stress_impact_loss }

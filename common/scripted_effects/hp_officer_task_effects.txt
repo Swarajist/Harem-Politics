@@ -1423,8 +1423,12 @@ hp_harem_masterpiece_effect = {
 		var:hp_task_head = { save_scope_as = hp_masterpiece_maker }
 	}
 	hidden_effect = { set_artifact_rarity_illustrious = yes }
+	# A court to hang it in. Kings have one by rank even without Royal Court, but nowhere to hang anything
 	if = {
-		limit = { has_royal_court = yes }
+		limit = {
+			has_royal_court = yes
+			has_dlc_feature = court_artifacts
+		}
 		hidden_effect = {
 			set_variable = {
 				name = artifact_tapestry_scene

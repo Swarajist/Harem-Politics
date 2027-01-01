@@ -1551,3 +1551,12 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
   already set the flag `hp_prison_favor_taken`. Demote ends friendship and love. An ex who is pregnant by the ruler is asked about too (`hp_old_harem_expects_child_trigger`):
   they stay and raise the child, or it is born elsewhere, an heir like any other. "Take them all" needs Khans of the Steppe; choosing by hand doesn't, and is then there
   for a single one too. Where there are several, the succession event speaks of them in the third person, and nothing in it treats them as property.
+
+## 22t. Without a DLC (2027-01-01, Sol's and Claude's reviews)
+
+- The mod works without any DLC. What depends on one is missing, not broken; a system that would break is hidden and not worked around (the user's rule).
+- `has_royal_court` is true for any king, DLC or not: ask for the DLC too. So the Masterpiece is the brooch without `court_artifacts`, the fete gives no Court Grandeur, and
+  Splendor's texts leave it out (also below king, where there is no royal court).
+- An art whose posts need a DLC doesn't name them without it (`hp_art_*_suits`): swordplay, board games, verse, storytelling.
+- Garlic is harvested without Legends of the Dead too: smallpox is in the base game. harem_politics.0006 blames the Warden where there is no Tutor.
+- Left: the osmanthus soup (harem_politics.0051) can't be made safer by a Food Taster without Royal Court; it can be refused.

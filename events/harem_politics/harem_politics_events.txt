@@ -6434,6 +6434,17 @@ harem_politics.0006 = {
 				save_scope_as = neglecting_tutor
 			}
 		}
+		else_if = { # No Tutor, as always without Royal Court: the Warden, who looks after the harem's children
+			limit = {
+				any_court_position_holder = {
+					type = hp_warden_court_position
+				}
+			}
+			random_court_position_holder = {
+				type = hp_warden_court_position
+				save_scope_as = neglecting_tutor
+			}
+		}
 		else_if = { #Wet nurse
 			limit = {
 				employs_court_position = wet_nurse_court_position
