@@ -2,8 +2,8 @@
 ## Affinity doctrines ##
 ########################
 # Never held: read first so the game meets the display parameters in this order, and lists each doctrine's points the
-# same way (what is forbidden, what is allowed). That the Cynical or Lustful
-# may ignore the lineal and vertical bans (calyver_affinity_not_waived_trigger) isn't told here
+# same way (what is forbidden, what is allowed). That the Lustful may ignore
+# the bans (calyver_affinity_not_waived_trigger) isn't told here
 doctrine_affinity_point_order = {
 	is_shown = {
 		always = no

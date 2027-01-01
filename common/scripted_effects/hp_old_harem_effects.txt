@@ -5,6 +5,10 @@
 hp_old_harem_send_away_effect = {
 	save_scope_as = hp_sent_away
 	if = {
+		limit = { is_imprisoned_by = $RULER$ }
+		release_from_prison = yes
+	}
+	if = {
 		limit = {
 			any_child = {
 				this != $RULER$
@@ -334,8 +338,7 @@ hp_old_harem_ends_effect = {
 
 ### An heir takes the late ruler's consorts as their own (hp_old_harem.0001 and .0004) ###
 # Root = the heir, as hp_old_harem.0001 opens, with the list hp_old_consorts. Who of them they may take goes into their variable list hp_old_pick_list, in the order of
-# hp_old_harem_pick_order, with the late ruler's consorts (LATE) of the heir's own blood, where Consanguinity allows it (var:hp_old_kin): only to be chosen one by one, and
-# without any Splendor for it, so that no one has to marry a cousin; those who
+# hp_old_harem_pick_order, with the late ruler's consorts (LATE) of the heir's own blood, where Consanguinity allows it (var:hp_old_kin); those who
 # could only be a spouse, never a concubine, have var:hp_old_must_marry. Then hp_old_harem_assign_effect, as if they took them all
 hp_old_harem_mark_effect = {
 	save_temporary_scope_as = hp_old_taker
@@ -414,6 +417,16 @@ hp_old_harem_mark_effect = {
 			hp_old_harem_unmark_effect = yes
 		}
 	}
+	# For the upkeep of all of them (hp_old_cost_take)
+	every_in_list = {
+		list = hp_old_consorts
+		add_to_list = hp_old_all
+	}
+	every_in_list = {
+		variable = hp_old_pick_list
+		limit = { has_variable = hp_old_kin }
+		add_to_list = hp_old_all
+	}
 	hp_old_harem_count_effect = yes
 }
 # Root = the heir. What each of hp_old_pick_list would become if they took them all, and how many that is at most, for the part of the Splendor
@@ -433,6 +446,15 @@ hp_old_harem_count_effect = {
 				add = 1
 			}
 		}
+	}
+	# Whom the heir's rite forbids, and who cost them Devotion
+	every_in_list = {
+		variable = hp_old_pick_list
+		if = {
+			limit = { hp_kin_partner_costs_trigger = { TAKER = scope:hp_old_taker } }
+			set_variable = hp_old_costly
+		}
+		else = { remove_variable = hp_old_costly }
 	}
 }
 # Root = the heir, whose rite may have changed since hp_old_harem.0001 opened (vanilla's Hasan-i Sabbah converts a player's al-Nizar the day after his father's death).
@@ -506,7 +528,6 @@ hp_old_harem_assign_effect = {
 				limit = { always = $PICKED$ }
 				has_variable = hp_old_picked
 			}
-			trigger_else = { NOT = { has_variable = hp_old_kin } }
 		}
 		order_by = {
 			value = hp_old_harem_pick_order
@@ -553,6 +574,7 @@ hp_old_harem_unmark_effect = {
 	remove_variable = hp_old_take
 	remove_variable = hp_old_picked
 	remove_variable = hp_old_must_marry
+	remove_variable = hp_old_costly
 	# The Family aren't of the Old Harem
 	if = {
 		limit = { has_variable = hp_old_kin }
@@ -637,11 +659,16 @@ hp_old_harem_take_effect = {
 		}
 	}
 	hidden_effect = {
+		add_character_flag = hp_old_taking
 		every_in_list = {
 			variable = hp_old_pick_list
 			limit = {
 				hp_old_harem_still_here_trigger = { LIEGE = root }
 				has_variable = hp_old_take
+			}
+			if = {
+				limit = { is_imprisoned_by = root }
+				release_from_prison = yes
 			}
 			save_temporary_scope_as = hp_old_taken
 			# Divorce, Side Chambers and setting aside ask for this (calyver_marriage_interactions.txt)
@@ -658,6 +685,7 @@ hp_old_harem_take_effect = {
 				root = { make_concubine = scope:hp_old_taken }
 			}
 		}
+		remove_character_flag = hp_old_taking
 		if = {
 			limit = {
 				exists = scope:hp_old_ally

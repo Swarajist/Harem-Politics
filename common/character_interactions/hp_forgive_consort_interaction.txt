@@ -1,0 +1,273 @@
+﻿## Harem Politics: Forgive Consort (docs/favor-redesign-spec.md section 22s) ##
+# A player lets a consort of theirs out of their prison. Vanilla's Negotiate Release stays beside it, as hiding it would take overriding the whole interaction.
+# Without terms they gain favor, and think better of the ruler. Terms take the place of the latter, and have to be agreed to, as in Negotiate Release
+hp_forgive_consort_interaction = {
+	category = interaction_category_prison
+	common_interaction = yes
+	interface_priority = 31
+	icon = forgiving
+	desc = hp_forgive_consort_interaction_desc
+	greeting = positive
+	notification_text = hp_forgive_consort_interaction_notification
+
+	ai_will_do = 0
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		scope:recipient = {
+			is_consort_of = scope:actor
+			is_imprisoned_by = scope:actor
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			custom_description = {
+				text = "currently_being_tortured"
+				NOT = { has_character_flag = is_being_tortured }
+			}
+		}
+		cannot_release_former_regent_whilst_old_regent_holds_power_trigger = {
+			PRISONER = scope:recipient
+			REGENT = scope:recipient.var:imprisoned_by_diarch
+		}
+	}
+
+	send_options_exclusive = no
+	# To everyone in the household they are at odds with
+	send_option = {
+		flag = hp_forgive_apologize
+		localization = hp_forgive_apologize
+		is_shown = {
+			scope:recipient = { hp_forgive_quarrels_trigger = { RULER = scope:actor } }
+		}
+		current_description = hp_forgive_apologize_desc
+	}
+	# They answer to the Harem Head
+	send_option = {
+		flag = hp_forgive_head
+		localization = hp_forgive_head
+		is_shown = {
+			scope:actor = {
+				hp_favor_full_system_trigger = yes
+				var:hp_auth_head_char ?= { this != scope:recipient }
+			}
+		}
+		current_description = hp_forgive_head_desc
+	}
+	# The Harem Keeper has an eye on them
+	send_option = {
+		flag = hp_forgive_watch
+		localization = hp_forgive_watch
+		is_shown = {
+			scope:actor = { hp_harem_keeper_seat_trigger = yes }
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = hp_forgive_watch_needs_tt
+				scope:actor = { employs_court_position = hp_harem_keeper_court_position }
+			}
+		}
+		current_description = hp_forgive_watch_desc
+	}
+	# A spouse becomes a concubine, where the rite knows that (demote_spouse_interaction)
+	send_option = {
+		flag = hp_forgive_demote
+		localization = hp_forgive_demote
+		is_shown = {
+			scope:recipient = {
+				is_spouse_of = scope:actor
+				is_ruler = no
+			}
+			scope:actor = {
+				hp_accepts_concubinage = yes
+				NOT = { culture = { has_cultural_parameter = cannot_divorce } }
+			}
+			scope:actor.rite ?= {
+				rite_has_parameter = divorce_side_chambers
+				NOT = { rite_has_doctrine = doctrine_divorce_disallowed }
+			}
+		}
+		is_valid = {
+			custom_description = {
+				text = take_concubine_allowed_more
+				object = scope:recipient
+				scope:actor = { allowed_more_concubines = yes }
+			}
+			scope:recipient = {
+				calyver_dharmashastra_concubine_allowed_trigger = { CHARACTER = scope:actor }
+				custom_tooltip = {
+					text = hp_old_harem_bound_tt
+					NOT = { var:hp_old_harem_bound ?= scope:actor }
+				}
+			}
+			scope:actor = {
+				custom_tooltip = {
+					text = can_not_take_ex_spouse_as_concubine_tradition
+					trigger_if = {
+						limit = { culture = { has_cultural_parameter = dishu_system } }
+						can_have_imperial_consorts_trigger = yes
+						is_independent_ruler = yes
+					}
+				}
+			}
+		}
+		current_description = hp_forgive_demote_desc
+	}
+	send_option = {
+		flag = hp_forgive_hook
+		localization = hp_forgive_hook
+		is_valid = {
+			scope:actor = {
+				can_add_hook = {
+					type = favor_hook
+					target = scope:recipient
+				}
+			}
+		}
+		current_description = hp_forgive_hook_desc
+	}
+
+	auto_accept = {
+		scope:hp_forgive_apologize = no
+		scope:hp_forgive_head = no
+		scope:hp_forgive_watch = no
+		scope:hp_forgive_demote = no
+		scope:hp_forgive_hook = no
+	}
+
+	ai_accept = {
+		base = 0
+		modifier = {
+			add = 100
+			desc = WANTS_FREEDOM_REASON
+		}
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+			min = -40
+			max = 40
+			desc = AI_OPINION_REASON
+		}
+		modifier = {
+			trigger = { scope:hp_forgive_apologize = yes }
+			add = -40
+			desc = hp_forgive_apologize_reason
+		}
+		modifier = {
+			trigger = {
+				scope:hp_forgive_apologize = yes
+				scope:recipient = { has_trait = arrogant }
+			}
+			add = -30
+			desc = hp_forgive_arrogant_reason
+		}
+		modifier = {
+			trigger = { scope:hp_forgive_head = yes }
+			add = -30
+			desc = hp_forgive_head_reason
+		}
+		modifier = {
+			trigger = {
+				scope:hp_forgive_head = yes
+				scope:actor = {
+					var:hp_auth_head_char ?= {
+						OR = {
+							has_relation_rival = scope:recipient
+							has_relation_nemesis = scope:recipient
+						}
+					}
+				}
+			}
+			add = -40
+			desc = hp_forgive_head_rival_reason
+		}
+		modifier = {
+			trigger = { scope:hp_forgive_watch = yes }
+			add = -40
+			desc = hp_forgive_watch_reason
+		}
+		modifier = {
+			trigger = { scope:hp_forgive_demote = yes }
+			add = -70
+			desc = hp_forgive_demote_reason
+		}
+		modifier = {
+			trigger = { scope:hp_forgive_hook = yes }
+			add = -30
+			desc = hp_forgive_hook_reason
+		}
+	}
+
+	on_accept = {
+		scope:actor = { save_scope_as = harem_liege }
+		hidden_effect = {
+			scope:recipient = {
+				if = {
+					limit = { has_character_modifier = allowed_to_go_outside }
+					remove_character_modifier = allowed_to_go_outside
+				}
+				if = {
+					limit = { has_character_modifier = moldy_gruel_diet }
+					remove_character_modifier = moldy_gruel_diet
+				}
+			}
+		}
+		scope:recipient = {
+			release_from_prison = yes
+			calyver_favor_moderate_gain_effect = yes
+			if = {
+				limit = {
+					scope:hp_forgive_apologize = no
+					scope:hp_forgive_head = no
+					scope:hp_forgive_watch = no
+					scope:hp_forgive_demote = no
+					scope:hp_forgive_hook = no
+				}
+				add_opinion = {
+					target = scope:actor
+					modifier = hp_forgave_me_opinion
+				}
+			}
+		}
+		if = {
+			limit = { scope:hp_forgive_apologize = yes }
+			hp_forgive_apologize_effect = yes
+		}
+		if = {
+			limit = { scope:hp_forgive_head = yes }
+			hp_forgive_head_effect = yes
+		}
+		if = {
+			limit = { scope:hp_forgive_watch = yes }
+			scope:recipient = {
+				add_character_modifier = {
+					modifier = hp_tight_watch_modifier
+					years = 5
+				}
+				custom_tooltip = hp_tight_watch_favor_tt
+			}
+		}
+		if = {
+			limit = { scope:hp_forgive_hook = yes }
+			scope:actor = {
+				add_hook = {
+					type = favor_hook
+					target = scope:recipient
+				}
+			}
+		}
+		if = {
+			limit = { scope:hp_forgive_demote = yes }
+			scope:actor = {
+				save_scope_as = secondary_actor
+				show_as_tooltip = { make_concubine = scope:recipient }
+			}
+			scope:recipient = { save_scope_as = secondary_recipient }
+			spouse_demotion_effect = {
+				ACTOR = scope:actor
+				RECIPIENT = scope:recipient
+			}
+		}
+	}
+}

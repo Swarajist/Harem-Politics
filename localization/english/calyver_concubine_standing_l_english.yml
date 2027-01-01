@@ -96,8 +96,10 @@
  hp_elevated_concubine_cannot_be_given_away: "Is not an [hp_elevated_concubine|E], who cannot be given away"
  demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Always Allowed (Revocable)#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
  hp_event_concubine_taker_mourning: "Is not in mourning"
- hp_elevated_marriage_cynical_lustful_tt: "Is [GetTrait('cynical').GetName( GetPlayer )] or [GetTrait('lustful').GetName( GetPlayer )]: Concubine Elevation lets no one else marry another ruler's [hp_elevated_concubine|E]"
- hp_elevated_concubinage_cynical_lustful_tt: "Is [GetTrait('cynical').GetName( GetPlayer )] or [GetTrait('lustful').GetName( GetPlayer )]: Concubine Elevation lets no one else take another ruler's [hp_elevated_concubine|E] as their own [concubine|E]"
+ hp_elevated_marriage_lustful_tt: "Is [GetTrait('lustful').GetName( GetPlayer )]: Concubine Elevation lets no one else marry another ruler's [hp_elevated_concubine|E]"
+ hp_elevated_concubinage_lustful_tt: "Is [GetTrait('lustful').GetName( GetPlayer )]: Concubine Elevation lets no one else take another ruler's [hp_elevated_concubine|E] as their own [concubine|E]"
+ hp_affinity_bond_told_tt: "@alert_icon! #alert_trial You can't [divorce|E] [secondary_recipient.GetFirstName] or set [secondary_recipient.GetHerHim] aside for #high 10 years#!#!"
+ hp_kin_partner_costs_told_tt: "@alert_icon! #alert_trial Your [rite|E] forbids this: you lose #high 500#! [Concept('piety_level','Devotion')|E]#!"
  hp_kin_partner_devotion_message: "A Forbidden Union"
 
  ### Doctrines that need concubines ###

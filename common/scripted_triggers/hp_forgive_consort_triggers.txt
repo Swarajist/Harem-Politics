@@ -1,0 +1,21 @@
+﻿## Harem Politics: Forgive Consort (hp_forgive_consort_interaction.txt) ##
+# Root = a consort of RULER's. At odds with someone of RULER's household
+hp_forgive_quarrels_trigger = {
+	OR = {
+		any_relation = {
+			type = rival
+			hp_forgive_of_household_trigger = { RULER = $RULER$ }
+		}
+		any_relation = {
+			type = nemesis
+			hp_forgive_of_household_trigger = { RULER = $RULER$ }
+		}
+	}
+}
+hp_forgive_of_household_trigger = {
+	is_courtier_of = $RULER$
+	OR = {
+		is_consort_of = $RULER$
+		hp_household_member_trigger = { LIEGE = $RULER$ }
+	}
+}

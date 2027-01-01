@@ -68,6 +68,15 @@ widget = {
 							onclick = "[GetScriptedGui('hp_old_pick_gui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', Character.MakeScope ).End )]"
 						}
 
+						# Forbidden by the heir's rite, and so at a cost
+						text_single = {
+							visible = "[Character.MakeScope.Var('hp_old_costly').IsSet]"
+							parentanchor = top|left
+							position = { 5 5 }
+							text = "@alert_icon!"
+							tooltip = "HP_OLD_PICK_COSTLY"
+						}
+
 						# Below the portrait, not over it
 						flowcontainer = {
 							parentanchor = top|hcenter

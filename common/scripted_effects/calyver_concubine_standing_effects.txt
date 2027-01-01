@@ -275,6 +275,7 @@ calyver_on_concubinage_standing_effect = {
 	}
 	scope:concubine = { save_scope_as = hp_kin_partner }
 	calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = yes }
+	hp_affinity_bond_effect = yes
 	scope:concubine = {
 		if = {
 			limit = { has_trait = hp_concubine_elevated }
@@ -309,8 +310,12 @@ calyver_on_marriage_standing_effect = {
 	save_scope_as = hp_kin_partner_major
 	scope:spouse = { save_scope_as = hp_kin_partner }
 	calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = no }
+	hp_affinity_bond_effect = yes
 	scope:hp_kin_partner_major = { save_scope_as = hp_kin_partner }
-	scope:spouse = { calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = no } }
+	scope:spouse = {
+		calyver_kin_partner_devotion_charge_effect = { CONCUBINAGE = no }
+		hp_affinity_bond_effect = yes
+	}
 	if = {
 		limit = { is_concubine = no }
 		calyver_end_concubinage_traits_effect = yes
@@ -542,8 +547,8 @@ calyver_event_make_concubine_effect = {
 }
 
 # Root = who has just married or taken scope:hp_kin_partner as a concubine. Where root's rite bars another keeper's
-# Elevated concubine (Concubine Elevation), or a lineal or vertical affinity relation (Affinity), taking one costs piety
-# experience: the Cynical or Lustful who may, and anyone who got there by a route that skips the bans (a liege marrying
+# Elevated concubine (Concubine Elevation), or an affinity relation (Affinity), taking one costs piety
+# experience: the Lustful who may, and anyone who got there by a route that skips the bans (a liege marrying
 # a courtier). Charged once, even when both rules apply.
 # Under concubinage root is already the keeper, so an Elevated concubine counts unless root kept her before.
 calyver_kin_partner_devotion_charge_effect = {
@@ -558,6 +563,10 @@ calyver_kin_partner_devotion_charge_effect = {
 				AND = {
 					rite ?= { rite_has_parameter = affinity_avunculate_forbidden }
 					calyver_has_avunculate_affinity_trigger = { CHARACTER = scope:hp_kin_partner }
+				}
+				AND = {
+					rite ?= { rite_has_parameter = affinity_horizontal_forbidden }
+					calyver_has_horizontal_affinity_trigger = { CHARACTER = scope:hp_kin_partner }
 				}
 				AND = {
 					rite ?= { rite_has_parameter = hp_elevated_others_forbidden }
@@ -584,7 +593,11 @@ calyver_kin_partner_devotion_charge_effect = {
 			}
 		}
 		if = {
-			limit = { is_ai = no }
+			limit = {
+				is_ai = no
+				# Taking over a whole harem they were told the sum (hp_old_harem_take_effect)
+				NOT = { has_character_flag = hp_old_taking }
+			}
 			send_interface_message = {
 				type = hp_news_bad
 				title = hp_kin_partner_devotion_message
@@ -769,5 +782,47 @@ hp_concubine_childbirth_elevation_effect = {
 				}
 			}
 		}
+	}
+}
+
+# Root = who has just married or taken scope:hp_kin_partner. A player who takes kin by marriage can't divorce them, send them to the Side Chambers or set them aside for
+# ten years (var:hp_old_harem_bound on them, which calyver_marriage_interactions.txt asks for)
+hp_affinity_bond_effect = {
+	save_temporary_scope_as = hp_bond_taker
+	if = {
+		limit = {
+			is_ai = no
+			scope:hp_kin_partner = { hp_has_affinity_trigger = { CHARACTER = scope:hp_bond_taker } }
+		}
+		scope:hp_kin_partner = {
+			set_variable = {
+				name = hp_old_harem_bound
+				value = scope:hp_bond_taker
+				years = 10
+			}
+		}
+	}
+}
+# What a player is told of it, and of the Devotion it costs, before they marry or take scope:secondary_recipient for themselves
+hp_kin_partner_told_effect = {
+	if = {
+		limit = {
+			exists = scope:secondary_recipient
+			scope:secondary_actor ?= {
+				is_ai = no
+				scope:secondary_recipient = { hp_has_affinity_trigger = { CHARACTER = scope:secondary_actor } }
+			}
+		}
+		custom_tooltip = hp_affinity_bond_told_tt
+	}
+	if = {
+		limit = {
+			exists = scope:secondary_recipient
+			scope:secondary_actor ?= {
+				is_ai = no
+				scope:secondary_recipient = { hp_kin_partner_costs_trigger = { TAKER = scope:secondary_actor } }
+			}
+		}
+		custom_tooltip = hp_kin_partner_costs_told_tt
 	}
 }

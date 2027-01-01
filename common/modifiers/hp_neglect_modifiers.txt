@@ -48,3 +48,11 @@ hp_neglect_bitter_modifier = {
 	icon = intrigue_positive
 	intrigue = 2
 }
+
+# Forgive Consort: the Harem Keeper has an eye on them. Their claim on the ruler's favor counts a quarter more (hp_fav_claim_value)
+hp_tight_watch_modifier = {
+	icon = intrigue_negative
+	owned_hostile_scheme_success_chance_max_add = -50
+	owned_personal_scheme_success_chance_max_add = -50
+	owned_political_scheme_success_chance_max_add = -50
+}

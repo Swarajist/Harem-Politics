@@ -659,6 +659,10 @@ hp_fav_claim_value = {
 			limit = { hp_favor_boosted_trigger = yes }
 			multiply = 1.5
 		}
+		if = { # Forgive Consort, on tight watch
+			limit = { has_character_modifier = hp_tight_watch_modifier }
+			multiply = 1.25
+		}
 	}
 }
 

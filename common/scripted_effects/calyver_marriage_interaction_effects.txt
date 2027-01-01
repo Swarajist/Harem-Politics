@@ -1,5 +1,6 @@
 ﻿## Vanilla ##
 marriage_interaction_on_accept_effect = {
+	hp_kin_partner_told_effect = yes # Harem Politics
 	#Use hook
 	if = {
 		limit = {
@@ -1102,6 +1103,7 @@ calyver_marriage_harem_politics_effect = {
 
 ## Vanilla ##
 concubine_on_accept_effect = {
+	hp_kin_partner_told_effect = yes # Harem Politics
 	# Harem Politics: Landed Concubines game rule. A ruler made a concubine is deposed; their titles pass to their heir.
 	scope:recipient = {
 		if = {

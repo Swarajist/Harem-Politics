@@ -64,7 +64,10 @@ hp_old_harem_married_to_trigger = {
 # LIEGE's own harem only if they were LATE's own, and LATE had a harem (hp_spl_inherited, hp_favor_hand_down_effect)
 hp_old_harem_left_behind_trigger = {
 	is_adult = yes
-	is_imprisoned = no
+	OR = {
+		is_imprisoned = no
+		is_imprisoned_by = $LIEGE$
+	}
 	is_married = no
 	is_concubine = no
 	NOT = { is_councillor_of = $LIEGE$ }
@@ -85,7 +88,10 @@ hp_old_harem_left_behind_trigger = {
 # hp_old_harem.0004 with the others
 hp_old_harem_left_behind_kin_trigger = {
 	is_adult = yes
-	is_imprisoned = no
+	OR = {
+		is_imprisoned = no
+		is_imprisoned_by = $LIEGE$
+	}
 	is_married = no
 	is_concubine = no
 	NOT = { is_councillor_of = $LIEGE$ }
@@ -247,8 +253,7 @@ hp_old_harem_taker_trigger = {
 		has_trait = devoted
 	}
 }
-# Root = one of the late ruler's consorts. RULER, the heir, may take them by the law of their rite: its Affinity doctrine first of all, and Concubine Elevation. That the
-# Cynical and the Lustful may pay to ignore these isn't counted: they can take whoever stays one by one
+# Root = one of the late ruler's consorts. RULER, the heir, may take them by the law of their rite: Affinity first of all, Consanguinity, and Concubine Elevation
 hp_old_harem_lawful_trigger = {
 	save_temporary_scope_as = hp_old_lawful
 	is_alive = yes
@@ -262,19 +267,13 @@ hp_old_harem_lawful_trigger = {
 	$RULER$ = {
 		NOT = { relation_with_character_is_incestuous_in_my_rite_trigger = { CHARACTER = scope:hp_old_lawful } }
 	}
-	NOR = {
-		AND = {
-			$RULER$.rite ?= { rite_has_parameter = affinity_direct_lineal_forbidden }
-			calyver_has_direct_lineal_affinity_trigger = { CHARACTER = $RULER$ }
-		}
-		AND = {
-			$RULER$.rite ?= { rite_has_parameter = affinity_avunculate_forbidden }
-			calyver_has_avunculate_affinity_trigger = { CHARACTER = $RULER$ }
-		}
-		AND = {
+	# The Lustful may ignore Affinity (calyver_affinity_not_waived_trigger) and Elevation, for Devotion (hp_kin_partner_costs_trigger)
+	trigger_if = {
+		limit = {
+			$RULER$ = { NOT = { has_trait = lustful } }
 			$RULER$.rite ?= { rite_has_parameter = hp_elevated_others_forbidden }
-			calyver_is_others_elevated_concubine_for_trigger = { CHARACTER = $RULER$ }
 		}
+		NOT = { calyver_is_others_elevated_concubine_for_trigger = { CHARACTER = $RULER$ } }
 	}
 }
 # Root = as above, lawful. RULER has room for another spouse (var:hp_old_slots), and a Hindu law doesn't stand in the way

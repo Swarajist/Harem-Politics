@@ -184,9 +184,9 @@ calyver_is_others_elevated_concubine_for_trigger = {
 
 # Root = a potential spouse or concubine. $CHARACTER$ = who would marry or keep them. $MODE$ = marriage or concubinage.
 # $CHARACTER$'s rite decides, each rule with its own doctrine parameter per MODE:
-#	Another keeper's Elevated concubine: Concubine Elevation. Either Concubine Elevation allows it only to the Cynical or
+#	Another keeper's Elevated concubine: Concubine Elevation. Either Concubine Elevation allows it only to the
 #		Lustful; No Elevation allows it.
-# The Cynical or Lustful lose piety experience for it on marriage or concubinage (calyver_kin_partner_devotion_charge_effect).
+# The Lustful lose piety experience for it on marriage or concubinage (calyver_kin_partner_devotion_charge_effect).
 # A parent's or child's partner is the Affinity doctrines' rule (calyver_affinity_doctrines.txt); a former spouse as a
 # concubine is Divorce's (take_concubine_ex_spouse_faith in calyver_marriage_triggers.txt).
 calyver_kin_partner_allowed_trigger = {
@@ -196,13 +196,8 @@ calyver_kin_partner_allowed_trigger = {
 			$CHARACTER$.rite ?= { rite_has_parameter = hp_elevated_others_forbidden }
 		}
 		custom_tooltip = {
-			text = hp_elevated_$MODE$_cynical_lustful_tt
-			$CHARACTER$ = {
-				OR = {
-					has_trait = cynical
-					has_trait = lustful
-				}
-			}
+			text = hp_elevated_$MODE$_lustful_tt
+			$CHARACTER$ = { has_trait = lustful }
 		}
 	}
 }
@@ -569,4 +564,25 @@ calyver_harem_visit_blocked_trigger = {
 	}
 }
 
-
+# Root = someone TAKER would marry or keep. TAKER's rite forbids it, by Affinity or by Concubine Elevation, and only a Lustful one of the two lets them: it costs
+# TAKER Devotion (calyver_kin_partner_devotion_charge_effect, which has the same rules for after the fact)
+hp_kin_partner_costs_trigger = {
+	OR = {
+		AND = {
+			$TAKER$.rite ?= { rite_has_parameter = affinity_direct_lineal_forbidden }
+			calyver_has_direct_lineal_affinity_trigger = { CHARACTER = $TAKER$ }
+		}
+		AND = {
+			$TAKER$.rite ?= { rite_has_parameter = affinity_avunculate_forbidden }
+			calyver_has_avunculate_affinity_trigger = { CHARACTER = $TAKER$ }
+		}
+		AND = {
+			$TAKER$.rite ?= { rite_has_parameter = affinity_horizontal_forbidden }
+			calyver_has_horizontal_affinity_trigger = { CHARACTER = $TAKER$ }
+		}
+		AND = {
+			$TAKER$.rite ?= { rite_has_parameter = hp_elevated_others_forbidden }
+			calyver_is_others_elevated_concubine_for_trigger = { CHARACTER = $TAKER$ }
+		}
+	}
+}

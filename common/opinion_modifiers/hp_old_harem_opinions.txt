@@ -57,3 +57,10 @@ hp_old_harem_kept_child_opinion = {
 	decaying = yes
 	years = 20
 }
+
+# A consort let out of their ruler's prison without terms (hp_forgive_consort_interaction)
+hp_forgave_me_opinion = {
+	opinion = 30
+	decaying = yes
+	years = 10
+}

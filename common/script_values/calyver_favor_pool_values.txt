@@ -1573,16 +1573,27 @@ hp_old_harem_pick_list_size = {
 		add = 1
 	}
 }
-# Root = the heir. Those chosen who bring Splendor: not their own blood
-hp_old_harem_pick_splendor_count = {
+# Root = the heir. The Devotion it costs them to take everyone, or those chosen
+hp_old_harem_devotion_all = {
 	value = 0
 	every_in_list = {
 		variable = hp_old_pick_list
 		limit = {
-			has_variable = hp_old_picked
-			NOT = { has_variable = hp_old_kin }
+			has_variable = hp_old_costly
+			has_variable = hp_old_take
 		}
-		add = 1
+		add = calyver_kin_partner_devotion_cost
+	}
+}
+hp_old_harem_devotion_picked = {
+	value = 0
+	every_in_list = {
+		variable = hp_old_pick_list
+		limit = {
+			has_variable = hp_old_costly
+			has_variable = hp_old_picked
+		}
+		add = calyver_kin_partner_devotion_cost
 	}
 }
 # Root = the heir. The part of the late ruler's Splendor they gain: 75% for letting them stay, and up to 100% the more of them they take
@@ -1594,7 +1605,7 @@ hp_old_harem_pick_percent = {
 			var:hp_old_pick_max > 0
 		}
 		add = {
-			value = hp_old_harem_pick_splendor_count
+			value = hp_old_harem_pick_count
 			multiply = 25
 			divide = var:hp_old_pick_max
 			max = 25

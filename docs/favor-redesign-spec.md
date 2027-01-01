@@ -845,15 +845,14 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Mark on the Harem's side button** (`gui/hud.gui`, 2027-01-01): no Harem Keeper (from count), or no Warden with children in the household (`hp_hud_no_keeper`,
   `hp_hud_no_warden`; asked every frame, so the children are a variable kept by `calyver_harem_upkeep_update_effect`).
 - **Taking them as one's own** (2027-01-01, the user's; vanilla's The Widow's Lot widened to everyone): the heir may take whoever the law of their rite lets them
-  (`hp_old_harem_lawful_trigger`: Affinity, Consanguinity, Elevation; the Cynical's and Lustful's paid exception isn't counted). No culture or government is asked for. So a
+  (`hp_old_harem_lawful_trigger`: Affinity, Consanguinity, Elevation; a Lustful heir ignores the first and the last for 500 Devotion each, `var:hp_old_costly`; those in the heir's own prison count). No culture or government is asked for. So a
   father's consorts only under Unrestricted Affinity, a brother's under any but Strict. "All" brings 100% of the Splendor, the only way to it along with choosing everyone.
   Choosing (`.0004`, a gallery) brings 75% and up to 25% more by the part taken of those who could be (`hp_old_harem_pick_percent`, `var:hp_old_pick_max`). Who is married and
   who becomes a concubine is settled by `hp_old_harem_assign_effect`: those who can't be a concubine first, then widows, while there is room for a spouse, each by
   `hp_old_harem_pick_order` (quality x 2.5 less age; the gallery's order too). For ten years they can't be divorced, sent to the Side Chambers or set aside
   (`var:hp_old_harem_bound` on them; not in vanilla's three divorces by approval of a house or faith head).
   The others stay in the Old Harem.
-  The late ruler's consorts of the heir's own blood, mother included, stand in the gallery too where Consanguinity allows it (`var:hp_old_kin`, the user's): never part of "all",
-  and without Splendor; not chosen, they stay Family. The law is checked again on a change of rite and on the answer (`hp_old_harem_recheck_effect`). An alliance with the strongest ruling relative of the new spouses. Vanilla's `mpo_nomad_events.1091` passes over a player who was asked.
+  The late ruler's consorts of the heir's own blood, mother included, count like the others where Consanguinity allows it (`var:hp_old_kin`); not chosen, they stay Family. The law is checked again on a change of rite and on the answer (`hp_old_harem_recheck_effect`). An alliance with the strongest ruling relative of the new spouses. Vanilla's `mpo_nomad_events.1091` passes over a player who was asked.
 - **Every heir** adds 75% of the late ruler's Splendor to their own, event or not (`hp_favor_player_change_effect`). Their own (`hp_spl_own`) is their harem's Baseline,
   measured before the late ruler's household joins it. The dead keep no variables, so Splendor, the endowment and
   the Keeper's spending are handed to `player_heir` on the ruler's `on_death` (`hp_favor_hand_down_effect`). Whoever takes over from a ruler still alive (New Destiny, a
@@ -1532,3 +1531,12 @@ Debug (2026-12-23): Change Favor or Care (`hp_debug_household_interaction`, debu
 replaces seven debug decisions. One signed value moves favor, standing or care a level or a part of one, and it gives or clears
 conditions. Outside the Four Consorts' realms harem_politics.0001 raises a former consort as 0004 does (or gives favor), and 0002 and
 the scenes that wanted a Grand Consort work without one or take the Head of the Harem.
+
+## 22s. Lustful, kin by marriage, Forgive Consort (2027-01-01, the user's)
+
+- **Lustful alone** (no longer Cynical) ignore Affinity, all three kinds now, and Elevation, for Devotion (`calyver_affinity_not_waived_trigger`, `hp_kin_partner_costs_trigger`).
+- **Ten years with kin by marriage:** a player who marries or takes any Affinity relation can't divorce them, send them to the Side Chambers or set them aside for ten
+  years (`hp_affinity_bond_effect`, `var:hp_old_harem_bound`), told beforehand with the Devotion (`hp_kin_partner_told_effect`). So taking someone of the Old Harem later is
+  no way around the event.
+- **Forgive Consort** (`hp_forgive_consort_interaction`), a player's own, for a consort in their prison: favor and opinion, or terms instead of the opinion: Apologize, Answer
+  to the Harem Head, Keep Under Watch (needs a Harem Keeper), Demote, Gain a Hook. Negotiate Release isn't hidden: that would take overriding vanilla's whole interaction.

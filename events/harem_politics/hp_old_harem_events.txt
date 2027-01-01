@@ -23,23 +23,26 @@ scripted_trigger hp_old_harem_0001_concubines_trigger = {
 scripted_trigger hp_old_harem_0001_take_trigger = {
 	any_in_list = {
 		variable = hp_old_pick_list
-		NOT = { has_variable = hp_old_kin }
+		always = yes
 	}
 }
 scripted_trigger hp_old_harem_0001_take_several_trigger = {
-	OR = {
-		any_in_list = {
-			variable = hp_old_pick_list
-			count >= 2
-		}
-		hp_old_harem_0001_take_kin_trigger = yes
-	}
-}
-# Among them some of the heir's own blood
-scripted_trigger hp_old_harem_0001_take_kin_trigger = {
 	any_in_list = {
 		variable = hp_old_pick_list
-		has_variable = hp_old_kin
+		count >= 2
+	}
+}
+# Among them some whom the heir's rite forbids, and some in the heir's prison
+scripted_trigger hp_old_harem_0001_take_costly_trigger = {
+	any_in_list = {
+		variable = hp_old_pick_list
+		has_variable = hp_old_costly
+	}
+}
+scripted_trigger hp_old_harem_0001_take_prisoner_trigger = {
+	any_in_list = {
+		variable = hp_old_pick_list
+		is_imprisoned_by = root
 	}
 }
 scripted_trigger hp_old_harem_0001_take_everyone_trigger = {
@@ -114,6 +117,7 @@ hp_old_harem.0001 = {
 		trigger_if = {
 			limit = { exists = scope:hp_late_ruler }
 			any_courtier = {
+				is_imprisoned = no
 				hp_old_harem_left_behind_trigger = {
 					LIEGE = root
 					LATE = scope:hp_late_ruler
@@ -208,6 +212,7 @@ hp_old_harem.0001 = {
 		# The eldest widow speaks for them, or else the eldest concubine. A second stands by, and a third
 		ordered_in_list = {
 			list = hp_old_consorts
+			limit = { is_imprisoned = no }
 			order_by = {
 				value = age
 				if = {
@@ -221,12 +226,16 @@ hp_old_harem.0001 = {
 			limit = {
 				any_in_list = {
 					list = hp_old_consorts
+					is_imprisoned = no
 					this != scope:hp_old_speaker
 				}
 			}
 			random_in_list = {
 				list = hp_old_consorts
-				limit = { this != scope:hp_old_speaker }
+				limit = {
+					is_imprisoned = no
+					this != scope:hp_old_speaker
+				}
 				save_scope_as = hp_old_second
 			}
 		}
@@ -239,6 +248,7 @@ hp_old_harem.0001 = {
 				exists = scope:hp_old_second
 				any_in_list = {
 					list = hp_old_consorts
+					is_imprisoned = no
 					this != scope:hp_old_speaker
 					this != scope:hp_old_second
 				}
@@ -246,6 +256,7 @@ hp_old_harem.0001 = {
 			random_in_list = {
 				list = hp_old_consorts
 				limit = {
+					is_imprisoned = no
 					this != scope:hp_old_speaker
 					this != scope:hp_old_second
 				}
@@ -332,7 +343,7 @@ hp_old_harem.0001 = {
 		}
 		hp_old_harem_cost_effect = {
 			NAME = take
-			LIST = hp_old_consorts
+			LIST = hp_old_all
 			TAKEN = yes
 		}
 	}
@@ -356,6 +367,14 @@ hp_old_harem.0001 = {
 		}
 		else = { custom_tooltip = hp_old_harem.0001.take_some.tt }
 		custom_tooltip = hp_old_harem.0001.splendor_100.tt
+		if = {
+			limit = { hp_old_harem_0001_take_prisoner_trigger = yes }
+			custom_tooltip = hp_old_harem.0001.released.tt
+		}
+		if = {
+			limit = { hp_old_harem_0001_take_costly_trigger = yes }
+			custom_tooltip = hp_old_harem.0001.devotion.tt
+		}
 		custom_tooltip = hp_old_harem.0001.bound.tt
 		custom_tooltip = hp_old_harem.0001.upkeep_take.tt
 		hp_old_harem_take_effect = yes
@@ -386,8 +405,8 @@ hp_old_harem.0001 = {
 		custom_tooltip = hp_old_harem.0001.pick.tt
 		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
 		if = {
-			limit = { hp_old_harem_0001_take_kin_trigger = yes }
-			custom_tooltip = hp_old_harem.0001.splendor_kin.tt
+			limit = { hp_old_harem_0001_take_costly_trigger = yes }
+			custom_tooltip = hp_old_harem.0001.devotion_each.tt
 		}
 		hidden_effect = {
 			add_character_flag = hp_old_picking
@@ -1073,8 +1092,8 @@ hp_old_harem.0004 = {
 		custom_tooltip = hp_old_harem.0004.a.tt
 		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
 		if = {
-			limit = { hp_old_harem_0001_take_kin_trigger = yes }
-			custom_tooltip = hp_old_harem.0001.splendor_kin.tt
+			limit = { hp_old_harem_0001_take_costly_trigger = yes }
+			custom_tooltip = hp_old_harem.0001.devotion_each.tt
 		}
 		custom_tooltip = hp_old_harem.0001.bound.tt
 		if = {

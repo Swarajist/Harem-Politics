@@ -1,0 +1,63 @@
+﻿## Harem Politics: Forgive Consort (hp_forgive_consort_interaction.txt) ##
+# scope:recipient = a consort of scope:actor's, just released. They apologize to everyone in the household they are at odds with: it costs them prestige, and every
+# other quarrel ends
+hp_forgive_apologize_effect = {
+	scope:recipient = {
+		add_prestige = -200
+		custom_tooltip = hp_forgive_apologize_tt
+	}
+	hidden_effect = {
+		scope:recipient = {
+			every_relation = {
+				type = rival
+				limit = { hp_forgive_of_household_trigger = { RULER = scope:actor } }
+				add_to_list = hp_forgive_quarrels
+			}
+			every_relation = {
+				type = nemesis
+				limit = {
+					NOT = { is_in_list = hp_forgive_quarrels }
+					hp_forgive_of_household_trigger = { RULER = scope:actor }
+				}
+				add_to_list = hp_forgive_quarrels
+			}
+		}
+		every_in_list = {
+			list = hp_forgive_quarrels
+			save_scope_as = hp_forgive_other
+			random = {
+				chance = 50
+				if = {
+					limit = { has_relation_nemesis = scope:recipient }
+					remove_relation_nemesis = scope:recipient
+				}
+				if = {
+					limit = { has_relation_rival = scope:recipient }
+					remove_relation_rival = scope:recipient
+				}
+				scope:actor = {
+					send_interface_message = {
+						type = hp_news_good
+						title = hp_forgive_quarrel_over
+						left_icon = scope:recipient
+						right_icon = scope:hp_forgive_other
+					}
+				}
+			}
+		}
+	}
+}
+# scope:recipient leans toward scope:actor's Harem Head for three years, as if won over (calyver_harem_authority_win_over_effect)
+hp_forgive_head_effect = {
+	scope:recipient = { custom_tooltip = hp_auth_win_over_head_tt }
+	hidden_effect = {
+		scope:recipient = {
+			set_variable = {
+				name = hp_auth_promise
+				value = scope:actor.var:hp_auth_head_char
+				years = 3
+			}
+		}
+		scope:actor = { calyver_harem_authority_backing_effect = yes }
+	}
+}
