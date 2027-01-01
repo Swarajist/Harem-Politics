@@ -1646,42 +1646,6 @@ hp_spouses_wanted_value = {
 		subtract = 1
 	}
 }
-# Root = a character. The spouses they fall short of vanilla's expectation for their rank (DESIRED_SPOUSES_PER_TIER: a
-# baron or count 1, a duke 2, a king 3, an emperor 4), only where an Islamic faith expects them (hp_expects_spouses_trigger);
-# at most 4 (hp_too_few_spouses_refresh_effect)
-hp_too_few_spouses_value = {
-	value = 0
-	if = {
-		limit = {
-			is_ruler = yes
-			is_adult = yes
-			hp_allowed_more_spouses_trigger = yes # as in calyver_harem_too_few_spouses_trigger
-			NOT = { has_government = landless_adventurer_government }
-			hp_expects_spouses_trigger = yes
-		}
-		if = {
-			limit = { highest_held_title_tier >= tier_empire }
-			value = 4
-		}
-		else_if = {
-			limit = { highest_held_title_tier = tier_kingdom }
-			value = 3
-		}
-		else_if = {
-			limit = { highest_held_title_tier = tier_duchy }
-			value = 2
-		}
-		else_if = {
-			limit = { highest_held_title_tier >= tier_barony }
-			value = 1
-		}
-		every_spouse = {
-			subtract = 1
-		}
-	}
-	min = 0
-	max = 4
-}
 ### AI wants by rank (hp_desired_concubines_value, hp_desired_spouses_value) ###
 # Root = a ruler. Concubines wanted where they are unrestricted: baron 1, count 2, duke 4, king 8, emperor 15, hegemon 30
 hp_ai_concubines_unrestricted_table = {

@@ -279,12 +279,6 @@ hp_ai_spouses_enough_trigger = {
 	is_married = yes
 	hp_spouses_wanted_value <= 0
 }
-# Root = a character. Their faith expects spouses of their rank (Too Few Spouses, hp_too_few_spouses_value): an Islamic
-# faith (Teachings of the Prophet) whose rite allows polygamy
-hp_expects_spouses_trigger = {
-	faith = { has_doctrine = special_doctrine_is_islamic_faith }
-	rite ?= { rite_has_parameter = allows_polygamy }
-}
 # Root = a character. They can have another spouse: the game's own allowed_more_spouses, and no more than four for a Muslim. The game
 # holds them to the faith's four by itself, but not where a culture's tradition gives a number of its own (Managed Harem). A Polygamous
 # culture ignores the faith's limit

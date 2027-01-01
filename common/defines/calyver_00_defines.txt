@@ -36,7 +36,6 @@ NCharacter = {
 }
 
 NReligion = {
-	# Harem Politics: vanilla's Too Few Spouses piety is charged by script instead, only in an Islamic faith that allows
-	# polygamy (hp_too_few_spouses_refresh_effect)
+	# Harem Politics: no faith takes piety for having too few spouses
 	PIETY_LOSS_PER_MISSING_SPOUSE = 0
 }

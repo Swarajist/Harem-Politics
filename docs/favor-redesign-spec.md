@@ -885,7 +885,9 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
 - **Notifications:** the mod's have filters of their own in the message settings (`hp_harem_news`, `hp_harem_news_important`, `hp_messages.txt`); only the important ones
   pause the game: a new Harem Head, a child sick or dead, a promise to keep, a regent from the harem, courtiers or family carried off. Copies of vanilla's events keep vanilla's.
 - **Tolerated laws:** what they cost is no longer a modifier on the character but a law nobody sees, as the virtuous children's (`hp_tolerated_laws.txt`,
-  `hp_tolerated_concubines_law_N`, `hp_tolerated_spouses_law_N`; the same numbers). Rulers only. Too Few Spouses is still a modifier.
+  `hp_tolerated_concubines_law_N`, `hp_tolerated_spouses_law_N`; the same numbers). Rulers only.
+- **Concubine Elevation:** unreformed faiths have No Elevation (the user's; Favored before). Older saves are changed once, on a quarterly pulse.
+- **Too Few Spouses** is gone entirely: no piety for it in any faith, no alert, no warning in the Harem window.
 - **The Warden** can't be a consort: they aren't in the list, and one who has the post loses it.
 - **Harem traditions** (`z_calyver_ritual_traditions.txt`): Polygamous gives as many spouses as one likes, Concubines as many concubines, Managed Harem both; each unlocks the
   Harem.

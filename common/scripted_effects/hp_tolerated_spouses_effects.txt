@@ -254,38 +254,3 @@ hp_tolerated_spouses_unlaw_effect = {
 	}
 }
 
-# Root = a character. Sets their Too Few Spouses modifier (hp_too_few_spouses_N) from hp_too_few_spouses_value
-hp_too_few_spouses_refresh_effect = {
-	if = {
-		limit = { has_character_modifier = hp_too_few_spouses_1 }
-		remove_character_modifier = hp_too_few_spouses_1
-	}
-	if = {
-		limit = { has_character_modifier = hp_too_few_spouses_2 }
-		remove_character_modifier = hp_too_few_spouses_2
-	}
-	if = {
-		limit = { has_character_modifier = hp_too_few_spouses_3 }
-		remove_character_modifier = hp_too_few_spouses_3
-	}
-	if = {
-		limit = { has_character_modifier = hp_too_few_spouses_4 }
-		remove_character_modifier = hp_too_few_spouses_4
-	}
-	if = {
-		limit = { hp_too_few_spouses_value = 1 }
-		add_character_modifier = hp_too_few_spouses_1
-	}
-	else_if = {
-		limit = { hp_too_few_spouses_value = 2 }
-		add_character_modifier = hp_too_few_spouses_2
-	}
-	else_if = {
-		limit = { hp_too_few_spouses_value = 3 }
-		add_character_modifier = hp_too_few_spouses_3
-	}
-	else_if = {
-		limit = { hp_too_few_spouses_value = 4 }
-		add_character_modifier = hp_too_few_spouses_4
-	}
-}

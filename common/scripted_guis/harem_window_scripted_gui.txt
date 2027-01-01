@@ -110,14 +110,6 @@ hp_harem_dress = {
 	}
 }
 
-# The sidebar button's warning, and the spouses count in red: fewer spouses than the faith expects
-hp_harem_too_few_spouses = {
-	scope = character
-	is_shown = {
-		calyver_can_see_harem_window_trigger = yes
-		calyver_harem_too_few_spouses_trigger = yes
-	}
-}
 
 # Root = a character in the Harem window's Household, scope:liege = the player. Checks for their action buttons.
 hp_harem_is_spouse = {

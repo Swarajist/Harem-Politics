@@ -29,7 +29,6 @@
  doctrine_polygamy_lawful_name: "Lawful Polygamy"
  doctrine_polygamy_lawful_desc: "The law gives a ruler as many [spouses|E] as he can wed and keep, and the faithful think it no shame."
  doctrine_parameter_hp_polygamy_lawful: ""
- doctrine_parameter_hp_too_few_spouses: "Where polygamy is allowed, having too few [spouses|E] for one's rank costs [piety|E]"
  doctrine_parameter_hp_four_spouses_only: "[rulers|E], if allowed by [gender_law|E], can have up to #V 4#! [spouses|E] only"
 
  doctrine_polygamy_4_name: "Tetragamous"

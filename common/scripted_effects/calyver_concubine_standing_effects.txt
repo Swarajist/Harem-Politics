@@ -346,6 +346,14 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			}
 		}
 		if = {
+			# Unreformed faiths: no law raises her. On the steppe it was the mother's rank that made her sons', not the other way round, and a son took over his
+			# father's wives and concubines, which the other two doctrines forbid for one who was raised
+			limit = {
+				rite_faith = { has_doctrine = unreformed_faith_doctrine }
+			}
+			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
+		}
+		else_if = {
 			# Hinduism: a concubine bore children of lower standing and was not raised by them (Dharmashastra)
 			limit = { rite_faith.religion = religion:hinduism_religion }
 			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
@@ -413,6 +421,25 @@ calyver_set_rite_default_bastardry_effect = {
 	}
 }
 
+# No scope, once a game: unreformed faiths had Favored Elevation until 2027-01-01. Whoever was raised under it stays so
+hp_unreformed_no_elevation_effect = {
+	set_global_variable = {
+		name = hp_unreformed_no_elevation_done
+		value = yes
+	}
+	every_religion_global = {
+		every_faith = {
+			limit = { has_doctrine = unreformed_faith_doctrine }
+			every_faith_rite = {
+				if = {
+					limit = { rite_has_doctrine = doctrine_concubine_mothers_elevated_gender }
+					change_rite_doctrine = doctrine_concubine_mothers_not_elevated
+				}
+			}
+		}
+	}
+}
+
 # Gives existing concubines their trait and brings every household up to date. Runs once, at game start or on the first
 # quarterly pulse of a save that predates this feature.
 calyver_concubine_standing_setup_effect = {
@@ -420,6 +447,7 @@ calyver_concubine_standing_setup_effect = {
 		name = calyver_concubine_standing_setup_done
 		value = yes
 	}
+	hp_unreformed_no_elevation_effect = yes
 	every_religion_global = {
 		every_faith = {
 			every_faith_rite = {

@@ -1,56 +1,11 @@
-﻿action_too_few_spouses = {
-	priority = 900
+﻿# Harem Politics: vanilla's alert for too few spouses is never shown, as no faith takes piety for them (PIETY_LOSS_PER_MISSING_SPOUSE)
+action_too_few_spouses = {
 	check_create_action = {
 		if = {
-			limit = {
-				hp_accepts_polygamy = yes
-				hp_allowed_more_spouses_trigger = yes
-				is_adult = yes
-				trigger_if = {
-					limit = {
-						primary_title.tier >= 5
-					}
-					any_spouse = {
-						count < 4
-					}
-				}
-				trigger_else_if = {
-					limit = {
-						primary_title.tier >= 4
-					}
-					any_spouse = {
-						count < 3
-					}
-				}
-				trigger_else_if = {
-					limit = {
-						primary_title.tier >= 3
-					}
-					any_spouse = {
-						count < 2
-					}
-				}
-				trigger_else = {
-					any_spouse = {
-						count < 1
-					}
-				}
-				NOT = {
-					has_government = landless_adventurer_government
-				}
-				hp_expects_spouses_trigger = yes # Harem Politics: only an Islamic faith asks for spouses
-			}
+			limit = { always = no }
 			try_create_important_action = {
 				important_action_type = action_too_few_spouses
 			}
-		}
-	}
-
-	effect = {
-		open_interaction_window = {
-			interaction = marry_off_interaction
-			actor = root
-			recipient = root
 		}
 	}
 }

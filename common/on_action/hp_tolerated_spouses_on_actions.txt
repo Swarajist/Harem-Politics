@@ -1,4 +1,4 @@
-﻿## Harem Politics: Tolerated Polygamy and Too Few Spouses, kept up to date ##
+﻿## Harem Politics: Tolerated Polygamy, kept up to date ##
 
 # root = the major partner, scope:spouse = the minor partner
 on_marriage = {
@@ -43,17 +43,14 @@ hp_tolerated_costs_conversion = {
 	}
 	effect = {
 		hp_tolerated_spouses_refresh_effect = yes
-		hp_too_few_spouses_refresh_effect = yes
 		hp_tolerated_concubines_refresh_effect = yes
 	}
 }
 hp_tolerated_spouses_marriage = {
 	effect = {
 		hp_tolerated_spouses_refresh_effect = yes
-		hp_too_few_spouses_refresh_effect = yes
 		scope:spouse ?= {
 			hp_tolerated_spouses_refresh_effect = yes
-			hp_too_few_spouses_refresh_effect = yes
 		}
 	}
 }
@@ -68,6 +65,5 @@ hp_tolerated_spouses_yearly = {
 			}
 			hp_tolerated_spouses_refresh_effect = yes
 		}
-		hp_too_few_spouses_refresh_effect = yes
 	}
 }

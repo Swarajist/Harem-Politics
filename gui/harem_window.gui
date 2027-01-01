@@ -3007,8 +3007,6 @@ types harem_types {
 								expand = {}
 							}
 							hp_harem_stat = {
-								tooltip = "HP_HAREM_TOO_FEW_SPOUSES_TT"
-								tooltip_visible = "[GetScriptedGui( 'hp_harem_too_few_spouses' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								blockoverride "stat_label" { text = "HP_HAREM_STAT_SPOUSES" }
 								blockoverride "stat_value" { text = "HP_HAREM_STAT_SPOUSES_VALUE" }
 							}
