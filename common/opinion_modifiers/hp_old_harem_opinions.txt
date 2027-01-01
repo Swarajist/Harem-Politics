@@ -6,6 +6,12 @@ hp_old_harem_let_stay_opinion = {
 	decaying = yes
 	years = 10
 }
+# Taken by the heir as their own
+hp_old_harem_taken_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 10
+}
 hp_old_harem_sent_away_opinion = {
 	opinion = -30
 	decaying = yes

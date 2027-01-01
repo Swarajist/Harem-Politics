@@ -1524,3 +1524,64 @@ hp_debug_splendor_level_down_value = {
 		value = hp_splendor_threshold_6
 	}
 }
+
+### An heir takes the late ruler's consorts as their own (hp_old_harem.0001 and .0004) ###
+# Root = the heir. How many more spouses they can have: one where the rite knows no more, or as many as they like, but a Muslim four
+hp_old_harem_spouse_slots = {
+	value = 1
+	if = {
+		limit = { hp_accepts_polygamy = yes }
+		value = hp_faith_spouse_limit
+	}
+	every_spouse = {
+		subtract = 1
+	}
+	min = 0
+}
+# Root = the heir. How many they have chosen, and how many of those they would have to marry
+hp_old_harem_pick_count = {
+	value = 0
+	every_in_list = {
+		variable = hp_old_pick_list
+		limit = { has_variable = hp_old_picked }
+		add = 1
+	}
+}
+hp_old_harem_pick_marry_count = {
+	value = 0
+	every_in_list = {
+		variable = hp_old_pick_list
+		limit = {
+			has_variable = hp_old_picked
+			has_variable = hp_old_must_marry
+		}
+		add = 1
+	}
+}
+# Root = the heir. The part of the late ruler's Splendor they gain: 75% for letting them stay, and up to 100% the more of them they take
+hp_old_harem_pick_percent = {
+	value = 75
+	if = {
+		limit = {
+			has_variable = hp_old_pick_max
+			var:hp_old_pick_max > 0
+		}
+		add = {
+			value = hp_old_harem_pick_count
+			multiply = 25
+			divide = var:hp_old_pick_max
+			max = 25
+		}
+	}
+	round = yes
+}
+hp_old_harem_pick_splendor = {
+	value = 0
+	if = {
+		limit = { has_variable = hp_spl_inherited }
+		value = var:hp_spl_inherited
+		multiply = hp_old_harem_pick_percent
+		divide = 100
+		round = yes
+	}
+}

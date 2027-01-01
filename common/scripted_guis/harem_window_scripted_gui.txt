@@ -489,3 +489,26 @@ hp_affinity_over_courtier = {
 		scope:player = { hp_has_affinity_relation_trigger = { OTHER = root } }
 	}
 }
+
+# Root = an heir, scope:pick = whose portrait they clicked (hp_old_harem.0004): chosen, or no longer. Not valid = they would have to marry them, and there is no room
+# for another spouse beside those chosen
+hp_old_pick_gui = {
+	scope = character
+	saved_scopes = { pick }
+	is_valid = {
+		OR = {
+			scope:pick = { has_variable = hp_old_picked }
+			scope:pick = { NOT = { has_variable = hp_old_must_marry } }
+			hp_old_harem_pick_marry_count < hp_old_harem_spouse_slots
+		}
+	}
+	effect = {
+		scope:pick = {
+			if = {
+				limit = { has_variable = hp_old_picked }
+				remove_variable = hp_old_picked
+			}
+			else = { set_variable = hp_old_picked }
+		}
+	}
+}

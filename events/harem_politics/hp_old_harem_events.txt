@@ -19,6 +19,27 @@ scripted_trigger hp_old_harem_0001_concubines_trigger = {
 		always = yes
 	}
 }
+# Some of them may become the heir's own; two or more, to choose from; all of them
+scripted_trigger hp_old_harem_0001_take_trigger = {
+	any_in_list = {
+		variable = hp_old_pick_list
+		always = yes
+	}
+}
+scripted_trigger hp_old_harem_0001_take_several_trigger = {
+	any_in_list = {
+		variable = hp_old_pick_list
+		count >= 2
+	}
+}
+scripted_trigger hp_old_harem_0001_take_everyone_trigger = {
+	NOT = {
+		any_in_list = {
+			list = hp_old_consorts
+			NOT = { has_variable = hp_old_take }
+		}
+	}
+}
 scripted_trigger hp_old_harem_0003_several_trigger = {
 	any_in_list = {
 		list = hp_old_rivals
@@ -42,7 +63,8 @@ scripted_trigger hp_old_harem_0002_several_trigger = {
 
 # Root = a player's ruler, a day after inheriting from scope:hp_late_ruler, whoever they were to them. What becomes of the consorts left at court: the widows
 # and the concubines (hp_old_harem_left_behind_trigger). Whoever isn't kept leaves, with their young children. The fewer are kept, the less of the late
-# ruler's Splendor is added to the heir's own: 75, 50 or 25 percent. With only widows or only concubines, there is nothing between all and none. The ruler's kin by blood
+# ruler's Splendor is added to the heir's own: 75, 50 or 25 percent. All of it is only for an heir who takes as their own everyone the law of their rite lets them
+# (hp_old_harem_mark_effect): at once, or by choosing (.0004). With only widows or only concubines, there is nothing between all and none. The ruler's kin by blood
 # are Family and not asked about. Without a choice they stay.
 hp_old_harem.0001 = {
 	type = character_event
@@ -274,14 +296,83 @@ hp_old_harem.0001 = {
 				round = yes
 			}
 		}
+		set_variable = {
+			name = hp_old_spl_100
+			value = {
+				value = var:hp_spl_inherited
+				round = yes
+			}
+		}
+		set_variable = {
+			name = hp_old_spl_pick
+			value = var:hp_old_spl_75
+		}
+		# Who of them may become the heir's own
+		hp_old_harem_mark_effect = yes
+		hp_old_harem_find_ally_effect = yes
 		hp_old_harem_cost_effect = {
 			NAME = widows
 			LIST = hp_old_widows
+			TAKEN = no
 		}
 		hp_old_harem_cost_effect = {
 			NAME = all
 			LIST = hp_old_consorts
+			TAKEN = no
 		}
+		hp_old_harem_cost_effect = {
+			NAME = take
+			LIST = hp_old_consorts
+			TAKEN = yes
+		}
+	}
+
+	# They are the heir's now, as far as the law of their rite allows it
+	option = {
+		name = hp_old_harem.0001.take
+		trigger = { hp_old_harem_0001_take_trigger = yes }
+		reason = faith
+		if = {
+			limit = {
+				hp_old_harem_0001_take_everyone_trigger = yes
+				hp_old_harem_0001_several_trigger = yes
+			}
+			custom_tooltip = hp_old_harem.0001.take_all.tt
+		}
+		else_if = {
+			limit = { hp_old_harem_0001_take_everyone_trigger = yes }
+			custom_tooltip = hp_old_harem.0001.take_one.tt
+		}
+		else = { custom_tooltip = hp_old_harem.0001.take_some.tt }
+		custom_tooltip = hp_old_harem.0001.splendor_100.tt
+		custom_tooltip = hp_old_harem.0001.upkeep_take.tt
+		hp_old_harem_take_effect = yes
+		if = {
+			limit = { exists = scope:hp_old_ally }
+			custom_tooltip = hp_old_harem.0001.ally.tt
+		}
+		add_prestige = medium_prestige_gain
+		hp_old_harem_inherit_splendor_effect = { KEPT = 100 }
+		# The surviving parent may have something to say about those who stay as they were
+		trigger_event = {
+			id = hp_old_harem.0003
+			days = { 20 40 }
+		}
+		ai_chance = { base = 0 }
+	}
+
+	# Or some of them
+	option = {
+		name = hp_old_harem.0001.pick
+		trigger = { hp_old_harem_0001_take_several_trigger = yes }
+		reason = faith
+		custom_tooltip = hp_old_harem.0001.pick.tt
+		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
+		hidden_effect = {
+			add_character_flag = hp_old_picking
+			trigger_event = hp_old_harem.0004
+		}
+		ai_chance = { base = 0 }
 	}
 
 	# They all stay
@@ -441,15 +532,11 @@ hp_old_harem.0001 = {
 
 	after = {
 		hidden_effect = {
-			remove_variable = hp_spl_inherited
-			remove_variable = hp_spl_own
-			remove_variable = hp_old_spl_75
-			remove_variable = hp_old_spl_50
-			remove_variable = hp_old_spl_25
-			remove_variable = hp_old_cost_all
-			remove_variable = hp_old_cost_widows
-			calyver_harem_upkeep_update_effect = yes
-			calyver_refresh_open_harem_window_effect = yes
+			# Unless they are still to choose (hp_old_harem.0004)
+			if = {
+				limit = { NOT = { has_character_flag = hp_old_picking } }
+				hp_old_harem_settled_effect = yes
+			}
 		}
 	}
 }
@@ -927,6 +1014,84 @@ hp_old_harem.0003 = {
 		hidden_effect = {
 			calyver_harem_upkeep_update_effect = yes
 			calyver_refresh_open_harem_window_effect = yes
+		}
+	}
+}
+
+# Root = the heir, who would choose from the late ruler's consorts (hp_old_harem.0001). They stand in the gallery (hp_old_pick_list), and a click chooses one or lets them be
+# (hp_old_pick_gui). The more of them become the heir's, the more of the late ruler's Splendor: 75% and up to 100%. The rest stay in the Old Harem
+hp_old_harem.0004 = {
+	type = character_event
+	window = visit_settlement_window
+	title = hp_old_harem.0004.t
+	desc = hp_old_harem.0004.desc
+	theme = family
+	override_background = { reference = sitting_room }
+	widgets = {
+		widget = { gui = "event_window_widget_hp_event_banner_big" container = "foreground_shader_vfx_container" }
+		widget = {
+			gui = "event_window_widget_hp_old_harem_pick"
+			container = "foreground_shader_vfx_container"
+		}
+	}
+
+	trigger = {
+		any_in_list = {
+			variable = hp_old_pick_list
+			is_alive = yes
+		}
+	}
+	on_trigger_fail = {
+		remove_character_flag = hp_old_picking
+		hp_old_harem_settled_effect = yes
+	}
+
+	# Those chosen
+	option = {
+		name = hp_old_harem.0004.a
+		custom_tooltip = hp_old_harem.0004.a.tt
+		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
+		if = {
+			limit = { exists = scope:hp_old_ally }
+			custom_tooltip = hp_old_harem.0004.ally.tt
+		}
+		hidden_effect = {
+			set_variable = {
+				name = hp_old_spl_pick
+				value = hp_old_harem_pick_splendor
+			}
+			if = {
+				limit = { hp_old_harem_pick_count > 0 }
+				add_prestige = medium_prestige_gain
+			}
+			hp_old_harem_assign_effect = { PICKED = yes }
+			hp_old_harem_find_ally_effect = yes
+			hp_old_harem_take_effect = yes
+		}
+		hp_old_harem_inherit_splendor_effect = { KEPT = pick }
+		trigger_event = {
+			id = hp_old_harem.0003
+			days = { 20 40 }
+		}
+	}
+
+	# No one after all
+	option = {
+		name = hp_old_harem.0004.b
+		custom_tooltip = hp_old_harem.0001.a.tt
+		custom_tooltip = hp_old_harem.0001.splendor_75.tt
+		hidden_effect = { hp_old_harem_let_rest_stay_effect = yes }
+		hp_old_harem_inherit_splendor_effect = { KEPT = 75 }
+		trigger_event = {
+			id = hp_old_harem.0003
+			days = { 20 40 }
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			remove_character_flag = hp_old_picking
+			hp_old_harem_settled_effect = yes
 		}
 	}
 }

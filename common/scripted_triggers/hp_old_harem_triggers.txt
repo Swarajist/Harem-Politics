@@ -222,3 +222,79 @@ hp_old_harem_own_former_consort_trigger = {
 		any_former_concubinist = { this = $RULER$ }
 	}
 }
+
+### An heir takes the late ruler's consorts as their own (hp_old_harem.0001 and .0004) ###
+# Root = the heir. Could marry someone, or take a concubine, at all
+hp_old_harem_taker_trigger = {
+	is_adult = yes
+	is_imprisoned = no
+	can_marry_common_trigger = yes
+	is_eunuch_trigger = no
+	NOR = {
+		has_trait = celibate
+		has_trait = devoted
+	}
+}
+# Root = one of the late ruler's consorts. RULER, the heir, may take them by the law of their rite: its Affinity doctrine first of all, and Concubine Elevation. That the
+# Cynical and the Lustful may pay to ignore these isn't counted: they can take whoever stays one by one
+hp_old_harem_lawful_trigger = {
+	save_temporary_scope_as = hp_old_lawful
+	is_alive = yes
+	is_adult = yes
+	hp_harem_sex_trigger = { LIEGE = $RULER$ }
+	can_marry_common_trigger = yes
+	NOR = {
+		has_trait = celibate
+		has_trait = devoted
+	}
+	$RULER$ = {
+		NOT = { relation_with_character_is_incestuous_in_my_rite_trigger = { CHARACTER = scope:hp_old_lawful } }
+	}
+	NOR = {
+		AND = {
+			$RULER$.rite ?= { rite_has_parameter = affinity_direct_lineal_forbidden }
+			calyver_has_direct_lineal_affinity_trigger = { CHARACTER = $RULER$ }
+		}
+		AND = {
+			$RULER$.rite ?= { rite_has_parameter = affinity_avunculate_forbidden }
+			calyver_has_avunculate_affinity_trigger = { CHARACTER = $RULER$ }
+		}
+		AND = {
+			$RULER$.rite ?= { rite_has_parameter = hp_elevated_others_forbidden }
+			calyver_is_others_elevated_concubine_for_trigger = { CHARACTER = $RULER$ }
+		}
+	}
+}
+# Root = as above, lawful. RULER has room for another spouse (var:hp_old_slots), and a Hindu law doesn't stand in the way
+hp_old_harem_can_marry_trigger = {
+	save_temporary_scope_as = hp_old_lawful
+	$RULER$ = {
+		has_variable = hp_old_slots
+		var:hp_old_slots > 0
+		calyver_dharmashastra_marriage_allowed_trigger = { CHARACTER = scope:hp_old_lawful }
+	}
+	calyver_dharmashastra_marriage_allowed_trigger = { CHARACTER = $RULER$ }
+}
+# Root = as above, lawful. RULER may have them as a concubine. A Muslim widow is a free woman, and can't be one to a Muslim; the late ruler's concubines aren't
+hp_old_harem_can_keep_trigger = {
+	$RULER$ = { allowed_more_concubines = yes }
+	calyver_dharmashastra_concubine_allowed_trigger = { CHARACTER = $RULER$ }
+	trigger_if = {
+		limit = { has_variable = hp_old_harem_widow }
+		can_be_taken_as_muslim_concubine_trigger = {
+			CHARACTER = $RULER$
+			RECEIVER = $RULER$
+		}
+	}
+}
+# Root = a ruler who rules land, of the family of someone the heir marries: worth an alliance, as in vanilla's The Widow's Lot (mpo_nomad_events.1091)
+hp_old_harem_ally_trigger = {
+	is_ai = yes
+	is_ruler = yes
+	highest_held_title_tier >= tier_county
+	this != $RULER$
+	NOR = {
+		is_at_war_with = $RULER$
+		is_allied_to = $RULER$
+	}
+}

@@ -6762,6 +6762,8 @@ mpo_nomad_events.1091 = {
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
+		# Harem Politics: a player has been asked about all of the late ruler's consorts (hp_old_harem.0001)
+		NOT = { has_character_flag = hp_old_harem_asked }
 		scope:widow = {
 			is_married = no
 			is_betrothed = no

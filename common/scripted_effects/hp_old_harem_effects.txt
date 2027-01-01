@@ -252,7 +252,8 @@ hp_old_harem_move_effect = {
 }
 
 # Root = the player's ruler. What those in LIST and their young children at court cost each month at the household's spending (at Low if it is None, as
-# before a new ruler has a Harem Keeper), less what the Keeper saves: var:hp_old_cost_NAME (hp_old_harem.0001)
+# before a new ruler has a Harem Keeper), less what the Keeper saves: var:hp_old_cost_NAME (hp_old_harem.0001).
+# TAKEN = yes: as the ruler's own, where those they marry cost a spouse's share
 hp_old_harem_cost_effect = {
 	set_variable = {
 		name = hp_old_cost_$NAME$
@@ -260,10 +261,24 @@ hp_old_harem_cost_effect = {
 	}
 	every_in_list = {
 		list = $LIST$
-		root = {
-			change_variable = {
-				name = hp_old_cost_$NAME$
-				add = calyver_harem_upkeep_concubine
+		if = {
+			limit = {
+				always = $TAKEN$
+				var:hp_old_take ?= flag:spouse
+			}
+			root = {
+				change_variable = {
+					name = hp_old_cost_$NAME$
+					add = calyver_harem_upkeep_spouse
+				}
+			}
+		}
+		else = {
+			root = {
+				change_variable = {
+					name = hp_old_cost_$NAME$
+					add = calyver_harem_upkeep_concubine
+				}
 			}
 		}
 		every_child = {
@@ -315,4 +330,285 @@ hp_old_harem_ends_effect = {
 	remove_variable = hp_household_goes_on
 	remove_variable = hp_household_inherited
 	calyver_harem_upkeep_update_effect = yes
+}
+
+### An heir takes the late ruler's consorts as their own (hp_old_harem.0001 and .0004) ###
+# Root = the heir, as hp_old_harem.0001 opens, with the list hp_old_consorts. Who of them they may take goes into their variable list hp_old_pick_list; those who
+# could only be a spouse, never a concubine, have var:hp_old_must_marry. Then hp_old_harem_assign_effect, as if they took them all
+hp_old_harem_mark_effect = {
+	save_temporary_scope_as = hp_old_taker
+	clear_variable_list = hp_old_pick_list
+	set_variable = {
+		name = hp_old_slots
+		value = hp_old_harem_spouse_slots
+	}
+	every_in_list = {
+		list = hp_old_consorts
+		hp_old_harem_unmark_effect = yes
+	}
+	if = {
+		limit = { hp_old_harem_taker_trigger = yes }
+		every_in_list = {
+			list = hp_old_consorts
+			limit = {
+				hp_old_harem_lawful_trigger = { RULER = scope:hp_old_taker }
+				OR = {
+					hp_old_harem_can_marry_trigger = { RULER = scope:hp_old_taker }
+					hp_old_harem_can_keep_trigger = { RULER = scope:hp_old_taker }
+				}
+			}
+			save_temporary_scope_as = hp_old_marked
+			if = {
+				limit = { NOT = { hp_old_harem_can_keep_trigger = { RULER = scope:hp_old_taker } } }
+				set_variable = hp_old_must_marry
+			}
+			scope:hp_old_taker = {
+				add_to_variable_list = {
+					name = hp_old_pick_list
+					target = scope:hp_old_marked
+				}
+			}
+		}
+	}
+	hp_old_harem_assign_effect = { PICKED = no }
+	# How many they could take at most, for the part of the Splendor (hp_old_harem_pick_percent)
+	set_variable = {
+		name = hp_old_pick_max
+		value = 0
+	}
+	every_in_list = {
+		variable = hp_old_pick_list
+		limit = { has_variable = hp_old_take }
+		scope:hp_old_taker = {
+			change_variable = {
+				name = hp_old_pick_max
+				add = 1
+			}
+		}
+	}
+}
+# Root = the heir. What each of hp_old_pick_list, or with PICKED = yes each one chosen, becomes: var:hp_old_take = flag:spouse or flag:concubine. They marry as many
+# as there is room for: first those who couldn't be a concubine, then the late ruler's widows, the youngest first. The rest become concubines
+hp_old_harem_assign_effect = {
+	save_temporary_scope_as = hp_old_taker
+	set_variable = {
+		name = hp_old_slots
+		value = hp_old_harem_spouse_slots
+	}
+	every_in_list = {
+		variable = hp_old_pick_list
+		remove_variable = hp_old_take
+	}
+	ordered_in_list = {
+		variable = hp_old_pick_list
+		limit = {
+			is_alive = yes
+			trigger_if = {
+				limit = { always = $PICKED$ }
+				has_variable = hp_old_picked
+			}
+		}
+		order_by = {
+			value = 0
+			subtract = age
+			if = {
+				limit = { has_variable = hp_old_harem_widow }
+				add = 200
+			}
+			if = {
+				limit = { has_variable = hp_old_must_marry }
+				add = 1000
+			}
+		}
+		max = 200
+		check_range_bounds = no
+		if = {
+			limit = {
+				OR = {
+					has_variable = hp_old_harem_widow
+					has_variable = hp_old_must_marry
+				}
+				hp_old_harem_can_marry_trigger = { RULER = scope:hp_old_taker }
+			}
+			set_variable = {
+				name = hp_old_take
+				value = flag:spouse
+			}
+			scope:hp_old_taker = {
+				change_variable = {
+					name = hp_old_slots
+					add = -1
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_variable = hp_old_must_marry } }
+			set_variable = {
+				name = hp_old_take
+				value = flag:concubine
+			}
+		}
+	}
+}
+hp_old_harem_unmark_effect = {
+	remove_variable = hp_old_take
+	remove_variable = hp_old_picked
+	remove_variable = hp_old_must_marry
+}
+
+# Root = the heir, before any of them is married, after hp_old_harem_assign_effect. scope:hp_old_ally = the strongest ruler in the families of those they will marry,
+# and scope:hp_old_ally_kin who of them it is through
+hp_old_harem_find_ally_effect = {
+	save_temporary_scope_as = hp_old_taker
+	every_in_list = {
+		variable = hp_old_pick_list
+		limit = {
+			is_alive = yes
+			var:hp_old_take ?= flag:spouse
+		}
+		every_close_family_member = {
+			limit = {
+				hp_old_harem_ally_trigger = { RULER = scope:hp_old_taker }
+				NOT = { is_in_list = hp_old_allies }
+			}
+			add_to_list = hp_old_allies
+		}
+	}
+	# hp_old_allies may still hold the families of those who weren't chosen
+	ordered_in_list = {
+		list = hp_old_allies
+		limit = {
+			save_temporary_scope_as = hp_old_ally_maybe
+			scope:hp_old_taker = {
+				any_in_list = {
+					variable = hp_old_pick_list
+					is_alive = yes
+					var:hp_old_take ?= flag:spouse
+					is_close_family_of = scope:hp_old_ally_maybe
+				}
+			}
+		}
+		order_by = max_military_strength
+		save_scope_as = hp_old_ally
+	}
+	if = {
+		limit = { exists = scope:hp_old_ally }
+		random_in_list = {
+			variable = hp_old_pick_list
+			limit = {
+				is_alive = yes
+				var:hp_old_take ?= flag:spouse
+				is_close_family_of = scope:hp_old_ally
+			}
+			save_scope_as = hp_old_ally_kin
+		}
+	}
+}
+
+# Root = the heir. They take them, each as hp_old_harem_assign_effect says, and the others stay in the Old Harem
+hp_old_harem_take_effect = {
+	every_in_list = {
+		variable = hp_old_pick_list
+		limit = {
+			hp_old_harem_still_here_trigger = { LIEGE = root }
+			var:hp_old_take ?= flag:spouse
+		}
+		custom = hp_old_harem_custom_married
+		add_opinion = {
+			target = root
+			modifier = hp_old_harem_taken_opinion
+		}
+	}
+	every_in_list = {
+		variable = hp_old_pick_list
+		limit = {
+			hp_old_harem_still_here_trigger = { LIEGE = root }
+			var:hp_old_take ?= flag:concubine
+		}
+		custom = hp_old_harem_custom_kept
+		add_opinion = {
+			target = root
+			modifier = hp_old_harem_taken_opinion
+		}
+	}
+	hidden_effect = {
+		every_in_list = {
+			variable = hp_old_pick_list
+			limit = {
+				hp_old_harem_still_here_trigger = { LIEGE = root }
+				has_variable = hp_old_take
+			}
+			save_temporary_scope_as = hp_old_taken
+			if = {
+				limit = { var:hp_old_take = flag:spouse }
+				root = { marry = scope:hp_old_taken }
+			}
+			else = {
+				root = { make_concubine = scope:hp_old_taken }
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:hp_old_ally
+				scope:hp_old_ally_kin ?= { is_spouse_of = root }
+				scope:hp_old_ally = { hp_old_harem_ally_trigger = { RULER = root } }
+			}
+			create_alliance = {
+				target = scope:hp_old_ally
+				allied_through_owner = root
+				allied_through_target = scope:hp_old_ally_kin
+			}
+		}
+		hp_old_harem_let_rest_stay_effect = yes
+	}
+}
+
+# Root = the heir, once it is settled what becomes of the late ruler's harem
+hp_old_harem_settled_effect = {
+	every_in_list = {
+		variable = hp_old_pick_list
+		hp_old_harem_unmark_effect = yes
+	}
+	clear_variable_list = hp_old_pick_list
+	remove_variable = hp_old_slots
+	remove_variable = hp_old_pick_max
+	remove_variable = hp_spl_inherited
+	remove_variable = hp_spl_own
+	remove_variable = hp_old_spl_100
+	remove_variable = hp_old_spl_75
+	remove_variable = hp_old_spl_50
+	remove_variable = hp_old_spl_25
+	remove_variable = hp_old_spl_pick
+	remove_variable = hp_old_cost_all
+	remove_variable = hp_old_cost_widows
+	remove_variable = hp_old_cost_take
+	calyver_harem_upkeep_update_effect = yes
+	calyver_refresh_open_harem_window_effect = yes
+}
+
+# Root = the heir. Whoever of the late ruler's harem isn't theirs now stays in the Old Harem, and is glad to
+hp_old_harem_let_rest_stay_effect = {
+	every_courtier = {
+		limit = {
+			var:hp_old_harem_of ?= root
+			is_consort_of = root
+		}
+		hp_old_harem_forget_effect = yes
+	}
+	every_courtier = {
+		limit = {
+			var:hp_old_harem_of ?= root
+			hp_old_harem_still_here_trigger = { LIEGE = root }
+			NOT = {
+				has_opinion_modifier = {
+					target = root
+					modifier = hp_old_harem_let_stay_opinion
+				}
+			}
+		}
+		add_opinion = {
+			target = root
+			modifier = hp_old_harem_let_stay_opinion
+		}
+	}
 }
