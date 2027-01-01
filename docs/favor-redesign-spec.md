@@ -1582,3 +1582,6 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
 - Affinity by faith (`calyver_rite_affinity_by_faith_effect`) and the Side Chambers divorce (`calyver_rite_revocable_divorce_by_faith_trigger`) as in
   `docs/doctrine-starting-values.md`. Saves are brought over once (`hp_doctrine_history_effect`, quarterly pulse).
 - "Unreformed" is asked by `has_doctrine_parameter = unreformed`: the West African faiths have an unreformed doctrine of their own, and had kept Favored Elevation.
+- Marriage and concubinage by faith: `calyver_rite_polygamy_lawful_by_faith_trigger`, `calyver_rite_polygamy_tolerated_by_faith_trigger`,
+  `calyver_rite_concubines_*_trigger`. They come under the two game rules, which only add to them. A faith that isn't named is Tolerated (it was Lawful). Saves: `hp_doctrine_marriage_history_effect`.
+- The rabbis' ban (jewish_events.0001) ends several wives only, not concubines; its texts about concubines are retired.

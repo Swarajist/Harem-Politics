@@ -369,6 +369,11 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
 		}
 		else_if = {
+			# Judaism: no law raises a concubine for the child she bears
+			limit = { rite_faith.religion = religion:judaism_religion }
+			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
+		}
+		else_if = {
 			# Islam: any child the master acknowledged made his concubine an umm walad, a daughter as much as a son
 			limit = {
 				NOT = { rite_has_doctrine = doctrine_concubines_0 }
@@ -460,6 +465,92 @@ hp_doctrine_history_effect = {
 	}
 }
 
+# No scope, once a game: brings a save from before 2027-01-03 to the marriage and concubinage its faiths start with since then, under the game rules it was
+# begun with. A rite that holds something else than it started with has chosen it, and keeps it. Runs after hp_doctrine_history_effect, which knows nothing of
+# the concubines given here
+hp_doctrine_marriage_history_effect = {
+	set_global_variable = {
+		name = hp_doctrine_history_3_done
+		value = yes
+	}
+	every_religion_global = {
+		every_faith = {
+			every_faith_rite = {
+				limit = { hp_doctrine_marriage_history_rite_trigger = yes }
+				if = {
+					limit = {
+						calyver_rite_polygamy_lawful_by_faith_trigger = yes
+						calyver_rite_polygamy_lawful_trigger = no
+					}
+					calyver_rite_polygamy_setting_effect = { KIND = lawful HOW = change_rite_doctrine }
+				}
+				else_if = {
+					limit = {
+						calyver_rite_polygamy_lawful_by_faith_trigger = no
+						OR = {
+							AND = {
+								rite_has_doctrine = doctrine_monogamy
+								calyver_rite_polygamy_tolerated_by_faith_trigger = yes
+							}
+							AND = {
+								calyver_rite_polygamy_lawful_trigger = yes
+								NOT = { has_game_rule = calyver_expanded_polygamy }
+							}
+						}
+					}
+					calyver_rite_polygamy_setting_effect = { KIND = tolerated HOW = change_rite_doctrine }
+				}
+				if = {
+					limit = {
+						rite_has_doctrine = doctrine_concubines_0
+						calyver_rite_concubines_tolerated_by_faith_trigger = yes
+					}
+					calyver_rite_concubines_setting_effect = { KIND = tolerated HOW = change_rite_doctrine }
+				}
+				else_if = {
+					limit = {
+						rite_has_doctrine = doctrine_concubines_0
+						rite_faith.religion = religion:judaism_religion
+						calyver_rite_concubines_forbidden_by_religion_trigger = no
+						has_game_rule = calyver_harem_polygamy
+					}
+					calyver_rite_concubines_by_religion_effect = { FORBID = yes HOW = change_rite_doctrine }
+				}
+				else_if = {
+					limit = {
+						calyver_rite_concubines_tolerated_trigger = yes
+						calyver_rite_concubines_unrestricted_by_religion_trigger = yes
+					}
+					calyver_rite_concubines_setting_effect = { KIND = unrestricted HOW = change_rite_doctrine }
+				}
+				else_if = {
+					limit = {
+						calyver_rite_concubines_unrestricted_trigger = yes
+						OR = {
+							rite_faith.religion = religion:siberian_religion
+							rite_faith.religion = religion:magyar_religion
+						}
+						NOR = {
+							has_game_rule = calyver_expanded_concubinage
+							has_game_rule = calyver_harem_concubinage_10
+						}
+					}
+					calyver_rite_concubines_setting_effect = { KIND = tolerated HOW = change_rite_doctrine }
+				}
+				# Jews had Favored Elevation where a game rule gave them concubines
+				if = {
+					limit = {
+						rite_faith.religion = religion:judaism_religion
+						rite_has_doctrine = doctrine_concubine_mothers_elevated_gender
+					}
+					change_rite_doctrine = doctrine_concubine_mothers_not_elevated
+				}
+				calyver_set_rite_default_divorce_effect = yes # It needs concubines
+			}
+		}
+	}
+}
+
 # Gives existing concubines their trait and brings every household up to date. Runs once, at game start or on the first
 # quarterly pulse of a save that predates this feature.
 calyver_concubine_standing_setup_effect = {
@@ -468,6 +559,7 @@ calyver_concubine_standing_setup_effect = {
 		value = yes
 	}
 	hp_doctrine_history_effect = yes
+	hp_doctrine_marriage_history_effect = yes
 	every_religion_global = {
 		every_faith = {
 			every_faith_rite = {

@@ -31,13 +31,13 @@
 
  rule_calyver_concubinage_customization: "#V Harem Politics: #! Concubinage Customization"
  setting_calyver_standard_concubinage: "#high Standard Concubinage #!"
- setting_calyver_standard_concubinage_desc: "Concubinist faiths allow 1 spouse at the start of the game; concubinage is tolerated or unrestricted by religion."
+ setting_calyver_standard_concubinage_desc: "Concubinist faiths allow 1 spouse at the start of the game, or several where history knows of it; concubinage is tolerated or unrestricted by religion."
  setting_calyver_expanded_concubinage: "#high Expanded Concubinage"
- setting_calyver_expanded_concubinage_desc: "Concubinist faiths allow 1 spouse at the start of the game, and concubines without restriction."
+ setting_calyver_expanded_concubinage_desc: "Concubinist faiths allow 1 spouse at the start of the game, or several where history knows of it, and concubines without restriction."
  setting_calyver_harem_concubinage: "#high Managed Harem"
- setting_calyver_harem_concubinage_desc: "Concubinist faiths tolerate polygamy at the start of the game; concubinage is tolerated or unrestricted by religion."
+ setting_calyver_harem_concubinage_desc: "Concubinist faiths hold polygamy tolerated or lawful by religion at the start of the game; concubinage is tolerated or unrestricted by religion."
  setting_calyver_harem_concubinage_10: "#high Expanded Harem"
- setting_calyver_harem_concubinage_10_desc: "Concubinist faiths tolerate polygamy at the start of the game, and allow concubines without restriction."
+ setting_calyver_harem_concubinage_10_desc: "Concubinist faiths hold polygamy tolerated or lawful by religion at the start of the game, and allow concubines without restriction."
 
  rule_calyver_pregnancy_customization: "#V Harem Politics: #! Pregnancy Risk"
  setting_calyver_safe_pregnancy: "#high Stable Pregnancies #!"

@@ -111,13 +111,16 @@ calyver_rite_concubine_cap_mismatch_trigger = {
 		}
 	}
 }
-# Root is a rite. By religion, where concubinage stands at the start (calyver_set_rite_concubinage_effect): forbidden
-# for Christianity, Judaism, dualism and Jainism; unrestricted for Islam, the Chinese faiths and the steppe faiths;
-# tolerated elsewhere
+# Root is a rite. By religion, where concubinage stands at the start for a faith that vanilla gives concubines or several spouses
+# (calyver_rite_concubines_by_religion_effect, docs/doctrine-starting-values.md): forbidden for Christianity, dualism, Jainism and the Jews of whom no
+# concubines are told (the Talmud knows them, Sanhedrin 21a); unrestricted for Islam, the Chinese faiths, the steppe and its Khazars, the Norse (Adam of
+# Bremen 4.21) and Shinto; tolerated elsewhere, as wherever the evidence is thin
 calyver_rite_concubines_forbidden_by_religion_trigger = {
 	OR = {
 		rite_faith.religion = religion:christianity_religion
-		rite_faith.religion = religion:judaism_religion
+		rite_faith = faith:karaism
+		rite_faith = faith:haymanot
+		rite_faith = faith:samaritan
 		rite_faith.religion = religion:dualism_religion
 		rite_faith.religion = religion:jainism_religion
 	}
@@ -128,8 +131,18 @@ calyver_rite_concubines_unrestricted_by_religion_trigger = {
 		rite_faith.religion = religion:confucianism_religion
 		rite_faith.religion = religion:taoism_religion
 		rite_faith.religion = religion:tengrism_religion
-		rite_faith.religion = religion:magyar_religion
-		rite_faith.religion = religion:siberian_religion
+		rite_faith = faith:kabarism
+		rite_faith.religion = religion:germanic_religion
+		rite_faith.religion = religion:shintoism_religion
+	}
+}
+# Root is a rite. Faiths vanilla gives neither concubines nor several spouses, whose rulers kept concubines: the Slavs (Vladimir), the Akan, the Tagalogs
+# (Morga). What only a people's custom allowed and its Church forbade is no matter of the rite: the Irish have it from their culture's tradition
+calyver_rite_concubines_tolerated_by_faith_trigger = {
+	OR = {
+		rite_faith.religion = religion:slavic_religion
+		rite_faith.religion = religion:akom_religion
+		rite_faith = faith:dayawism
 	}
 }
 # Root is a rite. By its faith, which relations by marriage may marry at the start (calyver_rite_affinity_by_faith_effect, docs/doctrine-starting-values.md).
@@ -310,20 +323,44 @@ calyver_rite_polygamy_variant_mismatch_trigger = {
 		}
 	}
 }
-# Root is a rite. By religion, how polygamy stands at the start for a faith that practises it
-# (calyver_rite_polygamy_by_religion_effect): tolerated for Hinduism (the Dharmashastra wants a reason for a second wife;
-# not Krishnaism, whose god wed many), Judaism, Jainism, Buddhism and Shinto, whose law permits more than one wife
-# without praising it; lawful elsewhere
-calyver_rite_polygamy_tolerated_by_religion_trigger = {
+# Root is a rite. By its faith, where several spouses are well attested, and so lawful at the start (docs/doctrine-starting-values.md): the steppe, each
+# wife with a camp of her own, and its Khazars, the khagan with 25 (Ibn Fadlan); the Slavs (Samo's twelve, Mieszko's seven); the Balts, whom the Treaty of
+# Christburg had to forbid it; Krishna's queens. Islam has its own line (calyver_rite_polygamy_by_religion_effect), as some of its rites allow one only
+calyver_rite_polygamy_lawful_by_faith_trigger = {
 	OR = {
-		AND = {
-			rite_faith.religion = religion:hinduism_religion
-			NOT = { this = rite:krishnaism }
-		}
+		rite_faith.religion = religion:tengrism_religion
+		rite_faith = faith:kabarism
+		rite_faith.religion = religion:slavic_religion
+		rite_faith.religion = religion:baltic_religion
+		this = rite:krishnaism
+	}
+}
+# Root is a rite. Faiths vanilla holds to one spouse, where more were known but rare, or the evidence is thin: tolerated at the start
+calyver_rite_polygamy_tolerated_by_faith_trigger = {
+	OR = {
+		rite_faith.religion = religion:siberian_religion
+		rite_faith.religion = religion:magyar_religion
+		rite_faith.religion = religion:germanic_religion
+		rite_faith.religion = religion:west_african_orisha_religion
+		rite_faith.religion = religion:akom_religion
+		rite_faith.religion = religion:muism_religion
+		rite_faith.religion = religion:kamuyism_religion
+		rite_faith = faith:donyipoloism
+		rite_faith = faith:mandaean_faith
+	}
+}
+# Root is a rite. One whose marriage or concubinage at the start changed on 2027-01-03 (hp_doctrine_marriage_history_effect). An unreformed faith can't have
+# changed its doctrines since the start; one that was reformed chose its own, and keeps them
+hp_doctrine_marriage_history_rite_trigger = {
+	OR = {
+		rite_faith = { has_doctrine_parameter = unreformed }
 		rite_faith.religion = religion:judaism_religion
-		rite_faith.religion = religion:jainism_religion
-		rite_faith.religion = religion:buddhism_religion
 		rite_faith.religion = religion:shintoism_religion
+		rite_faith.religion = religion:muism_religion
+		rite_faith.religion = religion:yazidi_religion
+		rite_faith = faith:mandaean_faith
+		this = rite:mazdakism
+		this = rite:zurvanism
 	}
 }
 # Root = an AI character. It has the spouses it wants (hp_desired_spouses_value), so it seeks no more

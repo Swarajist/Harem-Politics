@@ -1,4 +1,5 @@
 ﻿l_english:
+ # Retired: the rabbis end polygamy only
  jewish_events.0001.concubinage.t: "The End of [ROOT.Char.GetFaith.GetAdjectiveNoTooltip] Concubinage"
  jewish_events.0001.concubinage.desc: "Throughout the centuries, it has been unclear whether or not taking concubines is permissible, but following a small council of [ROOT.Char.GetFaith.GetName]'s most influential Rabbis, it has been decided that concubinage is no longer a practice permitted by the [ROOT.Char.GetFaith.GetAdjectiveNoTooltip] faith.\n\nThe decision is motivated largely from concern that unions lacking the full sanctity and legal obligations of marriage lead to strife, and that keeping concubines can lead to domestic discord and sinful acts of jealousy within the household."
 

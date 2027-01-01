@@ -406,10 +406,7 @@ calyver_rabbinism_lose_polygamy_check = {
 				# Make sure this hasn't happened already
 				faith:rabbinic_faith = {
 					main_rite = {
-						OR = {
-							rite_has_parameter = allows_polygamy
-							rite_has_parameter = allows_concubinage
-						}
+						rite_has_parameter = allows_polygamy
 						NOR = {
 							has_variable = rabbinicism_accepted_monogamy
 							has_variable = rabbinicism_rejected_monogamy
@@ -421,10 +418,7 @@ calyver_rabbinism_lose_polygamy_check = {
 				every_faith = {
 					limit = {
 						main_rite = {
-							OR = {
-								rite_has_parameter = allows_polygamy
-								rite_has_parameter = allows_concubinage
-							}
+							rite_has_parameter = allows_polygamy
 							NOR = {
 								has_variable = rabbinicism_accepted_monogamy
 								has_variable = rabbinicism_rejected_monogamy

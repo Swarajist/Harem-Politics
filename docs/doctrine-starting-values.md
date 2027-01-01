@@ -1,7 +1,7 @@
 # Starting values of our doctrines: history and suggestions
 
-2027-01-01. Built since: Affinity (section 1) and the Side Chambers divorce (section 5, by the user's simpler rule). The rest are
-suggestions. "Now" is what a new game gives with the default game rules
+2027-01-01. Built since: Affinity (section 1), marriage and concubinage (sections 2 and 3, as "Built" below says), the Zoroastrians' and Jews'
+Elevation (section 4) and the divorce with demotion (section 5), the last ones by the user's simpler rules. Section 6 is still a suggestion. "Now" is what a new game gives with the default game rules
 (`calyver_rite_doctrine_effects.txt`, `calyver_concubine_standing_effects.txt`, on top of vanilla 1.21.2's faiths).
 
 How sure: **A** = a law text or chronicle of the time, read in the original or a full translation, or a rule no one
@@ -88,15 +88,29 @@ orders): the AI wants 11,167 consorts now, 11,783 by history (+5.5%), 11,473 the
 rulers, and wasn't measured. Rabbinism is Monogamous there: the ban on polygamy (`calyver_rabbinism_lose_polygamy_check`)
 has passed by 1066 and should stand; only concubinage would change.
 
-**The user's rule (2027-01-01), awaiting their word:** good evidence = Lawful or Unrestricted, thin evidence or rare cases = Tolerated, for
-both. That gives (marriage, concubinage):
+**Built (2027-01-01), by the user's rule:** good evidence = Lawful or Unrestricted, thin evidence or rare cases = Tolerated, for both. Marriage, concubinage:
 - Tengri and Khazars Lawful, Unrestricted; Slavic and Baltic Lawful, Tolerated
 - Norse and Shinto Tolerated, Unrestricted
-- Siberian, Magyar, Orisha, Akan, Muism, Donyi-Polo, Kamuy, Insular Celtic Tolerated, Tolerated; so too the faiths vanilla makes
-  polygamous without a source of ours (West African, Acham, Bimoism, Dab Qhuas, Satsana Phi, Shamanism, Yazidi, Mazdakism, Zurvanism) and the
-  Jews but Karaites, Samaritans and Haymanot (Rabbinism Monogamy after the ban)
-- Mandaeism, Sabianism Tolerated, Forbidden; Ethiopian rite, Dayawism Monogamy, Tolerated
-- The rest as in the table. In the same save the AI would want 11,524 consorts (+3.2%).
+- Siberian, Magyar, Orisha, Akan, Muism, Donyi-Polo, Kamuy Tolerated, Tolerated; so too the faiths vanilla makes polygamous without a source of ours
+  (West African, Acham, Bimoism, Dab Qhuas, Satsana Phi, Shamanism, Yazidi, Mazdakism, Zurvanism) and the Jews but Karaites, Samaritans and Haymanot
+- Rabbinism and Merkabah become Monogamous by the ban (jewish_events.0001, after 1000), which now leaves concubines alone
+- Mandaeism, Sabianism Tolerated, Forbidden; Dayawism Monogamy, Tolerated; Krishnaism Lawful, Forbidden, as before
+- **Left out: Insular Celtic** (the user's): a matter of culture, not of the rite, and the Gaelic culture has vanilla's Concubines tradition. **The
+  Ethiopian rite** by the same reasoning: its kings kept several wives against their Church
+- The rest as in the table. In the same save the AI would want 11,484 consorts (+2.8%)
+- Older saves are brought over once (`hp_doctrine_marriage_history_effect`); a faith that was reformed keeps what it chose.
+
+### Hinduism and Jainism, why they are as they are
+
+- **Hindu marriage, Tolerated:** the lawbooks let a man take another wife over the first (*adhivedana*) for a reason, and after a wait: a barren one in the
+  eighth year, one whose children die in the tenth, one with daughters only in the eleventh, a quarrelsome one at once (Manu 9.80-81, [38]). Apastamba allows
+  none while the first has virtue and sons. Kings had many, so not Monogamy; praise of it is nowhere, so not Lawful.
+- **Hindu concubines, Tolerated, No Elevation, Legitimization:** the kept woman (*avaruddha stri*) is known to the law and had her keep from the
+  estate ([39]), no more; a slave's son takes what his father grants (Yajnavalkya 2.133-134).
+- **Krishnaism, Lawful and Forbidden:** eight chief queens, and the women freed from Narakasura, whom he took as wives to save their honor and not as captives ([40]).
+- **Jain marriage, Tolerated:** Rishabha, who founded marriage, had two wives ([41]); nothing in the religion forbids it, and it was a fashion of the rich and the rulers ([42]).
+- **Jain concubines, Forbidden:** going to a kept woman is among the transgressions of the layman's fourth vow (Tattvartha Sutra 7.28, [43]). It is a partial
+  transgression and not a breach, so Tolerated could be argued.
 
 ## 4. Concubine Elevation
 
@@ -108,7 +122,7 @@ both. That gives (marriage, concubinage):
 | Hinduism | None | None | Dharmashastra | A |
 | Unreformed faiths | None | None | Decided 2027-01-01. History has one clear exception: a Filipino slave concubine with a child went free (Morga) | A |
 | **Zoroastrianism** (built) | Favored | **None** | The Sasanian law book asks whether a slave woman's child is free, and never raises the mother ([33]) | B |
-| **Judaism, where concubines become Tolerated** | (None) | **None** | No law raises her. Needs a line of its own, or the script gives Favored | A |
+| **Judaism, where concubines are Tolerated** (built) | (None) | **None** | No law raises her. Needs a line of its own, or the script gives Favored | A |
 | **Yazidi, if concubines are Forbidden** | Favored | **None** | Follows by itself | C |
 
 ## 5. Divorce: Allowed with Demotion (was Always Allowed (Revocable))
@@ -188,3 +202,9 @@ them. Nothing to change.
 [35]: https://en.wikipedia.org/wiki/Emperor_Xingzong_of_Liao
 [36]: https://en.wikipedia.org/wiki/Princess_Jeonghwa
 [37]: https://www.cambridge.org/core/product/54D209BF0981631624EACF70D82C124A/core-reader
+[38]: https://hindubooks.org/scriptures/manusmriti/ch9/ch9_81_90.htm
+[39]: https://future.indiankanoon.org/doc/641331/
+[40]: https://en.wikipedia.org/wiki/Junior_wives_of_Krishna
+[41]: https://en.wikipedia.org/wiki/Rishabhanatha
+[42]: https://jainqq.org/explore/007019/189
+[43]: https://jainqq.org/explore/001632/162

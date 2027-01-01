@@ -68,10 +68,18 @@ calyver_set_rite_marriage_doctrines_effect = {
 			rite_has_doctrine = doctrine_monogamy
 		}
 		if = {
+			# Straight from vanilla: one that holds a setting of ours chose its marriage doctrine
 			limit = {
 				calyver_rite_has_concubinage_setting_trigger = no
 			}
-			add_rite_doctrine = doctrine_concubines_0
+			if = {
+				limit = { calyver_rite_concubines_tolerated_by_faith_trigger = yes }
+				calyver_rite_concubines_setting_effect = { KIND = tolerated HOW = add_rite_doctrine }
+			}
+			else = {
+				add_rite_doctrine = doctrine_concubines_0
+			}
+			calyver_rite_marriage_by_faith_effect = yes
 		}
 	}
 	else_if = {
@@ -89,10 +97,10 @@ calyver_set_rite_marriage_doctrines_effect = {
 						has_game_rule = calyver_harem_concubinage_10
 					}
 				}
-				calyver_rite_polygamy_setting_effect = { KIND = tolerated HOW = change_rite_doctrine }
+				calyver_rite_polygamy_by_religion_effect = { LAWFUL = no HOW = change_rite_doctrine }
 			}
 			else = {
-				change_rite_doctrine = doctrine_monogamy
+				calyver_rite_marriage_by_faith_effect = yes
 			}
 		}
 		if = {
@@ -234,8 +242,8 @@ calyver_rite_concubines_setting_effect = {
 	}
 }
 
-# Root is a rite. Concubinage by its religion: unrestricted for Islam, the Chinese faiths and the steppe faiths;
-# forbidden for Christianity, Judaism, dualism and Jainism (only with FORBID = yes, else tolerated); tolerated elsewhere
+# Root is a rite. Concubinage by its religion (calyver_rite_concubines_unrestricted_by_religion_trigger and its like): unrestricted, forbidden (only with
+# FORBID = yes, else tolerated), or tolerated, as nearly everywhere
 calyver_rite_concubines_by_religion_effect = {
 	if = {
 		limit = { calyver_rite_concubines_unrestricted_by_religion_trigger = yes }
@@ -278,20 +286,37 @@ calyver_rite_polygamy_setting_effect = {
 	}
 }
 
-# Root is a rite of a faith that practises polygamy. Its polygamy by religion: tolerated for Hinduism (but Krishnaism),
-# Judaism, Jainism, Buddhism and Shinto (LAWFUL = yes makes every one lawful); lawful elsewhere, Islam's capped at four
+# Root is a rite that is to have polygamy. Lawful in Islam, capped at four, and where it is well attested (calyver_rite_polygamy_lawful_by_faith_trigger);
+# tolerated elsewhere: the Dharmashastra wants a reason for a second wife, Jewish, Jain and Buddhist law permits her without praise, and of other faiths too
+# little is known. LAWFUL = yes makes every one lawful
 calyver_rite_polygamy_by_religion_effect = {
 	if = {
 		limit = {
-			always = $LAWFUL$
+			OR = {
+				always = $LAWFUL$
+				rite_faith.religion = religion:islam_religion
+				calyver_rite_polygamy_lawful_by_faith_trigger = yes
+			}
 		}
 		calyver_rite_polygamy_setting_effect = { KIND = lawful HOW = $HOW$ }
 	}
-	else_if = {
-		limit = { calyver_rite_polygamy_tolerated_by_religion_trigger = yes }
+	else = {
 		calyver_rite_polygamy_setting_effect = { KIND = tolerated HOW = $HOW$ }
 	}
-	else = {
-		calyver_rite_polygamy_setting_effect = { KIND = lawful HOW = $HOW$ }
+}
+
+# Root is a rite vanilla holds to one spouse. Several where its faith's history knows them, else monogamy
+calyver_rite_marriage_by_faith_effect = {
+	if = {
+		limit = { calyver_rite_polygamy_lawful_by_faith_trigger = yes }
+		calyver_rite_polygamy_setting_effect = { KIND = lawful HOW = change_rite_doctrine }
+	}
+	else_if = {
+		limit = { calyver_rite_polygamy_tolerated_by_faith_trigger = yes }
+		calyver_rite_polygamy_setting_effect = { KIND = tolerated HOW = change_rite_doctrine }
+	}
+	else_if = {
+		limit = { NOT = { rite_has_doctrine = doctrine_monogamy } }
+		change_rite_doctrine = doctrine_monogamy
 	}
 }
