@@ -1565,6 +1565,26 @@ hp_old_harem_pick_marry_count = {
 		add = 1
 	}
 }
+# Root = the heir. How many there are to choose from
+hp_old_harem_pick_list_size = {
+	value = 0
+	every_in_list = {
+		variable = hp_old_pick_list
+		add = 1
+	}
+}
+# Root = the heir. Those chosen who bring Splendor: not their own blood
+hp_old_harem_pick_splendor_count = {
+	value = 0
+	every_in_list = {
+		variable = hp_old_pick_list
+		limit = {
+			has_variable = hp_old_picked
+			NOT = { has_variable = hp_old_kin }
+		}
+		add = 1
+	}
+}
 # Root = the heir. The part of the late ruler's Splendor they gain: 75% for letting them stay, and up to 100% the more of them they take
 hp_old_harem_pick_percent = {
 	value = 75
@@ -1574,7 +1594,7 @@ hp_old_harem_pick_percent = {
 			var:hp_old_pick_max > 0
 		}
 		add = {
-			value = hp_old_harem_pick_count
+			value = hp_old_harem_pick_splendor_count
 			multiply = 25
 			divide = var:hp_old_pick_max
 			max = 25

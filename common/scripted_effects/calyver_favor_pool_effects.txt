@@ -3,6 +3,15 @@
 # Root = a player ruler. Gives them the Harem Upkeep modifier while their household costs anything (it scales itself to
 # the cost), unless their Harem Keeper's task pays for it. Re-applied each time, so the game measures it afresh.
 calyver_harem_upkeep_update_effect = {
+	# For the mark on the Harem's button (hp_hud_no_warden)
+	if = {
+		limit = {
+			is_ai = no
+			hp_household_has_children_trigger = yes
+		}
+		set_variable = hp_household_children
+	}
+	else = { remove_variable = hp_household_children }
 	set_variable = {
 		name = hp_harem_upkeep_amount
 		value = calyver_harem_upkeep_value

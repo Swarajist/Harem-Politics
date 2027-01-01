@@ -842,6 +842,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   children under 16. As it opens, each of them gets `var:hp_old_harem_of` (whose Old Harem), `var:hp_old_harem_from` (whose consort they were) and,
   if they were married to them, `var:hp_old_harem_widow` (`hp_old_harem_stay_effect`); whoever leaves loses them (`hp_old_harem_forget_effect`). So an heir who dies
   before answering leaves the question to the next one. Whose consorts they were is a word by kinship (`hp_late_kin`: father, brother, ... predecessor).
+- **Mark on the Harem's side button** (`gui/hud.gui`, 2027-01-01): no Harem Keeper (from count), or no Warden with children in the household (`hp_hud_no_keeper`,
+  `hp_hud_no_warden`; asked every frame, so the children are a variable kept by `calyver_harem_upkeep_update_effect`).
 - **Taking them as one's own** (2027-01-01, the user's; vanilla's The Widow's Lot widened to everyone): the heir may take whoever the law of their rite lets them
   (`hp_old_harem_lawful_trigger`: Affinity, Consanguinity, Elevation; the Cynical's and Lustful's paid exception isn't counted). No culture or government is asked for. So a
   father's consorts only under Unrestricted Affinity, a brother's under any but Strict. "All" brings 100% of the Splendor, the only way to it along with choosing everyone.
@@ -850,7 +852,8 @@ A fifth household spending level above High (**Lavish**, level 4), chosen with a
   `hp_old_harem_pick_order` (quality x 2.5 less age; the gallery's order too). For ten years they can't be divorced, sent to the Side Chambers or set aside
   (`var:hp_old_harem_bound` on them; not in vanilla's three divorces by approval of a house or faith head).
   The others stay in the Old Harem.
-  The law is checked again on a change of rite and on the answer (`hp_old_harem_recheck_effect`). An alliance with the strongest ruling relative of the new spouses. Vanilla's `mpo_nomad_events.1091` passes over a player who was asked.
+  The late ruler's consorts of the heir's own blood, mother included, stand in the gallery too where Consanguinity allows it (`var:hp_old_kin`, the user's): never part of "all",
+  and without Splendor; not chosen, they stay Family. The law is checked again on a change of rite and on the answer (`hp_old_harem_recheck_effect`). An alliance with the strongest ruling relative of the new spouses. Vanilla's `mpo_nomad_events.1091` passes over a player who was asked.
 - **Every heir** adds 75% of the late ruler's Splendor to their own, event or not (`hp_favor_player_change_effect`). Their own (`hp_spl_own`) is their harem's Baseline,
   measured before the late ruler's household joins it. The dead keep no variables, so Splendor, the endowment and
   the Keeper's spending are handed to `player_heir` on the ruler's `on_death` (`hp_favor_hand_down_effect`). Whoever takes over from a ruler still alive (New Destiny, a

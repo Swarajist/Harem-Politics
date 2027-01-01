@@ -54,6 +54,26 @@ hp_hud_harem_button = {
 	}
 }
 
+# Root = the player. The mark on the button (gui/hud.gui): no Harem Keeper, or no Warden for the children. The HUD asks at every frame, so these only look at what
+# is at hand (var:hp_household_children, calyver_harem_upkeep_update_effect)
+hp_hud_no_keeper = {
+	scope = character
+	is_shown = {
+		NOT = { employs_court_position = hp_harem_keeper_court_position }
+		highest_held_title_tier >= tier_county
+		hp_harem_keeper_seat_trigger = yes
+		calyver_can_open_harem_window_trigger = yes
+	}
+}
+hp_hud_no_warden = {
+	scope = character
+	is_shown = {
+		has_variable = hp_household_children
+		NOT = { employs_court_position = hp_warden_court_position }
+		hp_favor_full_system_trigger = yes
+	}
+}
+
 # Closes the Harem window, if open (its close button, and when another main tab opens)
 hp_close_harem_window = {
 	scope = character

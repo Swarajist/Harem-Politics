@@ -334,7 +334,8 @@ hp_old_harem_ends_effect = {
 
 ### An heir takes the late ruler's consorts as their own (hp_old_harem.0001 and .0004) ###
 # Root = the heir, as hp_old_harem.0001 opens, with the list hp_old_consorts. Who of them they may take goes into their variable list hp_old_pick_list, in the order of
-# hp_old_harem_pick_order; those who
+# hp_old_harem_pick_order, with the late ruler's consorts (LATE) of the heir's own blood, where Consanguinity allows it (var:hp_old_kin): only to be chosen one by one, and
+# without any Splendor for it, so that no one has to marry a cousin; those who
 # could only be a spouse, never a concubine, have var:hp_old_must_marry. Then hp_old_harem_assign_effect, as if they took them all
 hp_old_harem_mark_effect = {
 	save_temporary_scope_as = hp_old_taker
@@ -349,9 +350,28 @@ hp_old_harem_mark_effect = {
 	}
 	if = {
 		limit = { hp_old_harem_taker_trigger = yes }
-		save_temporary_scope_as = harem_liege
-		ordered_in_list = {
+		save_scope_as = harem_liege
+		every_in_list = {
 			list = hp_old_consorts
+			add_to_list = hp_old_candidates
+		}
+		every_courtier = {
+			limit = {
+				hp_old_harem_left_behind_kin_trigger = {
+					LIEGE = scope:hp_old_taker
+					LATE = $LATE$
+				}
+			}
+			hp_old_harem_unmark_effect = yes
+			set_variable = hp_old_kin
+			if = {
+				limit = { hp_old_harem_married_to_trigger = { LATE = $LATE$ } }
+				set_variable = hp_old_harem_widow
+			}
+			add_to_list = hp_old_candidates
+		}
+		ordered_in_list = {
+			list = hp_old_candidates
 			limit = {
 				hp_old_harem_lawful_trigger = { RULER = scope:hp_old_taker }
 				OR = {
@@ -373,6 +393,25 @@ hp_old_harem_mark_effect = {
 					target = scope:hp_old_marked
 				}
 			}
+		}
+	}
+	# Nothing is asked about those who can't be taken
+	every_in_list = {
+		list = hp_old_candidates
+		limit = { has_variable = hp_old_kin }
+		save_temporary_scope_as = hp_old_marked
+		if = {
+			limit = {
+				scope:hp_old_taker = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = hp_old_pick_list
+							target = scope:hp_old_marked
+						}
+					}
+				}
+			}
+			hp_old_harem_unmark_effect = yes
 		}
 	}
 	hp_old_harem_count_effect = yes
@@ -450,7 +489,7 @@ hp_old_harem_recheck_effect = {
 # as there is room for: first those who couldn't be a concubine, then the late ruler's widows, in the order of hp_old_harem_pick_order. The rest become concubines
 hp_old_harem_assign_effect = {
 	save_temporary_scope_as = hp_old_taker
-	save_temporary_scope_as = harem_liege
+	save_scope_as = harem_liege
 	set_variable = {
 		name = hp_old_slots
 		value = hp_old_harem_spouse_slots
@@ -467,6 +506,7 @@ hp_old_harem_assign_effect = {
 				limit = { always = $PICKED$ }
 				has_variable = hp_old_picked
 			}
+			trigger_else = { NOT = { has_variable = hp_old_kin } }
 		}
 		order_by = {
 			value = hp_old_harem_pick_order
@@ -513,6 +553,12 @@ hp_old_harem_unmark_effect = {
 	remove_variable = hp_old_take
 	remove_variable = hp_old_picked
 	remove_variable = hp_old_must_marry
+	# The Family aren't of the Old Harem
+	if = {
+		limit = { has_variable = hp_old_kin }
+		remove_variable = hp_old_kin
+		remove_variable = hp_old_harem_widow
+	}
 }
 
 # Root = the heir, before any of them is married, after hp_old_harem_assign_effect. scope:hp_old_ally = the strongest ruler in the families of those they will marry,

@@ -23,13 +23,23 @@ scripted_trigger hp_old_harem_0001_concubines_trigger = {
 scripted_trigger hp_old_harem_0001_take_trigger = {
 	any_in_list = {
 		variable = hp_old_pick_list
-		always = yes
+		NOT = { has_variable = hp_old_kin }
 	}
 }
 scripted_trigger hp_old_harem_0001_take_several_trigger = {
+	OR = {
+		any_in_list = {
+			variable = hp_old_pick_list
+			count >= 2
+		}
+		hp_old_harem_0001_take_kin_trigger = yes
+	}
+}
+# Among them some of the heir's own blood
+scripted_trigger hp_old_harem_0001_take_kin_trigger = {
 	any_in_list = {
 		variable = hp_old_pick_list
-		count >= 2
+		has_variable = hp_old_kin
 	}
 }
 scripted_trigger hp_old_harem_0001_take_everyone_trigger = {
@@ -308,7 +318,7 @@ hp_old_harem.0001 = {
 			value = var:hp_old_spl_75
 		}
 		# Who of them may become the heir's own
-		hp_old_harem_mark_effect = yes
+		hp_old_harem_mark_effect = { LATE = scope:hp_late_ruler }
 		hp_old_harem_find_ally_effect = yes
 		hp_old_harem_cost_effect = {
 			NAME = widows
@@ -375,6 +385,10 @@ hp_old_harem.0001 = {
 		reason = faith
 		custom_tooltip = hp_old_harem.0001.pick.tt
 		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
+		if = {
+			limit = { hp_old_harem_0001_take_kin_trigger = yes }
+			custom_tooltip = hp_old_harem.0001.splendor_kin.tt
+		}
 		hidden_effect = {
 			add_character_flag = hp_old_picking
 			trigger_event = hp_old_harem.0004
@@ -1058,6 +1072,10 @@ hp_old_harem.0004 = {
 		name = hp_old_harem.0004.a
 		custom_tooltip = hp_old_harem.0004.a.tt
 		custom_tooltip = hp_old_harem.0001.splendor_pick.tt
+		if = {
+			limit = { hp_old_harem_0001_take_kin_trigger = yes }
+			custom_tooltip = hp_old_harem.0001.splendor_kin.tt
+		}
 		custom_tooltip = hp_old_harem.0001.bound.tt
 		if = {
 			limit = { exists = scope:hp_old_ally }

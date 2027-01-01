@@ -112,7 +112,7 @@ widget = {
 
 	# Their rite has changed, and allows no one any more
 	text_single = {
-		visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.Var('hp_old_pick_max').GetValue, '(CFixedPoint)0' )]"
+		visible = "[Not( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('hp_old_harem_pick_list_size'), '(CFixedPoint)0' ) )]"
 		parentanchor = center
 		text = "HP_OLD_PICK_NO_ONE"
 		align = center

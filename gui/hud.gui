@@ -567,6 +567,15 @@ widget = {
 						onclick = "[OpenGameView( 'factions_window' )]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_HAREM_BUTTON_TT"
+
+						# No Harem Keeper, or no Warden for the children
+						icon = {
+							visible = "[Or( GetScriptedGui( 'hp_hud_no_keeper' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui( 'hp_hud_no_warden' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+							size = { 25 25 }
+							position = { -5 0 }
+							alwaystransparent = yes
+							texture = "gfx/interface/icons/symbols/icon_warning.dds"
+						}
 					}
 				}
 
@@ -581,6 +590,15 @@ widget = {
 						onclick = "[CloseGameView( 'court_window' )]"
 						onclick = "[GetScriptedGui( 'hp_close_harem_window' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "HP_HAREM_BUTTON_TT"
+
+						# No Harem Keeper, or no Warden for the children
+						icon = {
+							visible = "[Or( GetScriptedGui( 'hp_hud_no_keeper' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui( 'hp_hud_no_warden' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+							size = { 25 25 }
+							position = { -5 0 }
+							alwaystransparent = yes
+							texture = "gfx/interface/icons/symbols/icon_warning.dds"
+						}
 					}
 				}
 

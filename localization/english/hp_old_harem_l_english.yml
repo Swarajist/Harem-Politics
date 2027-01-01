@@ -14,6 +14,7 @@
  hp_old_harem.0001.take_one.tt: "[hp_old_speaker.GetShortUIName|U] becomes your [consort|E]"
  hp_old_harem.0001.take_some.tt: "Everyone your [rite|E] lets you take becomes your [consort|E]\nThe others join your [hp_old_harem|E]"
  hp_old_harem.0001.splendor_100.tt: "You gain all of [hp_late_ruler.GetShortUINamePossessive] [harem_splendor|E]: @hp_splendor_icon! [GetPlayer.MakeScope.Var('hp_old_spl_100').GetValue|+=0]"
+ hp_old_harem.0001.splendor_kin.tt: "Your own relatives add no [harem_splendor|E]"
  hp_old_harem.0001.bound.tt: "@alert_icon! #alert_trial You can't [divorce|E] them or set them aside for #high 10 years#!#!"
  hp_old_harem_bound_tt: "You swore to care for [recipient.GetShortUIName] for 10 years"
  hp_old_harem.0001.upkeep_take.tt: "Expected upkeep: @gold_icon! #V [GetPlayer.MakeScope.Var('hp_old_cost_take').GetValue|2]#! a month[AddLocalizationIf( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('calyver_harem_spending_level'), '(CFixedPoint)0' ), 'hp_old_harem.0001.upkeep_low' )]"

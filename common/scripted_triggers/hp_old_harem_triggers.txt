@@ -81,6 +81,18 @@ hp_old_harem_left_behind_trigger = {
 		hp_old_harem_consort_of_trigger = { LATE = $LATE$ }
 	}
 }
+# Root = a courtier of LIEGE, as above, but of LIEGE's own blood: of the Family, and not asked about. Where LIEGE's Consanguinity allows it, they stand in the gallery of
+# hp_old_harem.0004 with the others
+hp_old_harem_left_behind_kin_trigger = {
+	is_adult = yes
+	is_imprisoned = no
+	is_married = no
+	is_concubine = no
+	NOT = { is_councillor_of = $LIEGE$ }
+	hp_harem_sex_trigger = { LIEGE = $LIEGE$ }
+	hp_household_family_trigger = { LIEGE = $LIEGE$ }
+	hp_old_harem_consort_of_trigger = { LATE = $LATE$ }
+}
 # Root = someone the event asks about, when the player answers. Nothing has become of them since it opened
 hp_old_harem_still_here_trigger = {
 	is_alive = yes
