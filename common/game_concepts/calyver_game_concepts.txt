@@ -181,6 +181,10 @@ hp_standing_reasons = {
 	parent = harem
 	texture = "gfx/interface/icons/event_types/type_family.dds"
 }
+hp_child_care = {
+	parent = harem
+	texture = "gfx/interface/icons/character_interactions/child.dds"
+}
 hp_parent_type = {
 	parent = harem
 	texture = "gfx/interface/icons/character_interactions/child.dds"
@@ -192,6 +196,18 @@ hp_parent_balanced = {
 hp_parent_nurturing = {
 	parent = hp_parent_type
 	texture = "gfx/interface/icons/traits/compassionate.dds"
+}
+hp_parent_protective = {
+	parent = hp_parent_type
+	texture = "gfx/interface/icons/traits/paranoid.dds"
+}
+hp_parent_strict = {
+	parent = hp_parent_type
+	texture = "gfx/interface/icons/traits/diligent.dds"
+}
+hp_parent_indulgent = {
+	parent = hp_parent_type
+	texture = "gfx/interface/icons/traits/gluttonous.dds"
 }
 hp_parent_self_serving = {
 	parent = hp_parent_type

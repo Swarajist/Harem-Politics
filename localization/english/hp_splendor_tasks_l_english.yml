@@ -189,7 +189,7 @@
  hp_warden_court_position: "Warden"
  hp_warden_court_position_desc: "The $hp_warden_court_position$ has the care of the children of the [harem|E], who need patience and a kind word as much as they need lessons."
  hp_warden_not_a_consort_tt: "Is not one of your [consorts|E]"
- hp_warden_employer_desc: "$BULLET$Tries to improve the care of $HP_CARE_LEVEL_0$ and $HP_CARE_LEVEL_1$ [children|E], and brings $HP_CARE_LEVEL_4$ ones in line (based on [aptitude|E])\n$BULLET$Finds a [guardian|E] from your court for orphans"
+ hp_warden_employer_desc: "$BULLET$Improves the [Concept('hp_child_care','care')|E] of $HP_CARE_LEVEL_0$ and $HP_CARE_LEVEL_1$ [children|E], and brings $HP_CARE_LEVEL_4$ ones in line (based on [aptitude|E])\n$BULLET$Finds a [guardian|E] from your court for orphans"
  hp_warden_wards: "$BULLET$[consorts|E] [ward|E] Limit: "
  hp_warden_wards_range: "$hp_warden_wards$#P +0#! to #P +3#! (based on [aptitude|E])"
  hp_warden_wards_terrible: "$hp_warden_wards$#V +0#!"

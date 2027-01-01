@@ -385,18 +385,7 @@ Names in the game since 2026-12-30 (the user's choice; this document and the key
 
 ### Input
 
-- **Need** is 1.0 a month.
-- **Received** is what the mother passes on (section 6).
-- The mother's monthly update adds to the child's running total; each birthday judges the year's average
-  (received ÷ need):
-
-  | Average | Level |
-  |---|---|
-  | 3.5+ | Over-pampered |
-  | 2.0+ | Pampered |
-  | 0.75–2.0 | Ordinary |
-  | Under 0.75 | Hardship |
-  | Under 0.4 | Harsh |
+Since 2027-01-01 care is a bar that slides toward a target, as favor does: section 22x. (Before: what the mother passed on against a need of 1.0, added up over the year.)
 
 ### What a level does for the year
 
@@ -1601,3 +1590,29 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
 - Indian royalty and emperors, rulers and consorts alike, have fabrics of their own on vanilla's dresses. The `clothes` gene can't be added to without replacing its whole
   file, as EPE and CFP do. So a gene of our own (`hp_rank_fabric`) sets a tag, and the four vanilla dresses, overridden by key in `accessories/zzz_hp_indian_clothes.txt`,
   change their fabric by it. For another culture: a variation, entities on vanilla's meshes, the accessories by key, and a group like `hp_indian_fabrics`.
+
+## 22x. Care by points (2027-01-01, the user's)
+
+Why: care came out of the favor pot, so spending alone decided it (a harem of ten: 81% Neglected at None, 81% Spoiled at Lavish).
+
+Each child has a **target** of 0 to 100 (`hp_care_set_target_effect`), and the bar closes 5% of the gap a month (`hp_care_move_effect`, on the favor update). Nothing resets on
+birthdays: a birthday judges where the bar stands. Bands: Neglected below 20, Overlooked below 40, Ordinary below 65, Cherished below 85, Spoiled above.
+
+| Part | Points |
+|---|---|
+| Spending, None to Lavish | 34 / 43 / 52 / 60 / 68 |
+| Nature | Nurturing +18, Balanced 0, Self-serving -12, Neglectful -24, Kingmaker +18 heirs / -15 others, Strict (Diligent, Stubborn) -8, Protective (Paranoid, Craven) +8, Indulgent (Gluttonous, Lazy) +25 |
+| The parent's favor (kin: standing; Old Harem: none) | -10 / -5 / 0 / +6 / +12 |
+| The parent's Stewardship | half a point a level from 8, -4 to +8 |
+| No parent there (dead, gone, in prison) | -8 instead of the three above |
+| The Warden, by the target so far | 4 / 8 / 12 / 16 / 20 by aptitude up from Neglected (to 30 at most) and down from Spoiled (to 75 at least), 2 / 4 / 6 / 8 / 10 up from Overlooked (to 45) |
+| A starved nursery (plot) | -30 for its year |
+
+- The first nature that fits: Kingmaker, Neglectful, Self-serving, Nurturing, Protective, Strict, Indulgent. No nature has a limit of its own (the user's; a limit as the Kingmaker's
+  specialty is to be discussed, as are second effects of the natures).
+- The favor side is untouched: what a mother claims for her children, passes on or keeps still moves her own favor (section 6), and the three new natures do there as Balanced does.
+- The Warden's push goes by the target, not by the bar, or a child lifted over a line would lose the push and slide back.
+- The ruler's visit and the room By the Children still bring care a step nearer to Ordinary on a birthday; from there the bar slides on.
+- A child starts where they are heading; one who loses or finds a parent goes on from where they stand (`hp_kept_bar` for those without, `hp_care_bar` for the rest).
+- AI harems: by the mother's tier once a year, as before.
+- Checks: `ck3tools/hp_checks/care_values.py` interprets the script values against this table.

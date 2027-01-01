@@ -73,6 +73,9 @@
  HP_WHY_NATURE_3: "[hp_parent_self_serving]"
  HP_WHY_NATURE_4: "[hp_parent_neglectful]"
  HP_WHY_NATURE_5: "[hp_parent_kingmaker]"
+ HP_WHY_NATURE_7: "[hp_parent_strict]"
+ HP_WHY_NATURE_8: "[hp_parent_protective]"
+ HP_WHY_NATURE_9: "[hp_parent_indulgent]"
 
 
  # The lists, the strongest first. Of the lasting reasons the slight ones are left out where there are many (hp_why_slight_shown)

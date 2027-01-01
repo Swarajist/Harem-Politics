@@ -448,6 +448,27 @@ hp_why_nature = {
 		localization_key = HP_WHY_NATURE_5
 	}
 	text = {
+		trigger = {
+			has_variable = hp_mother_type
+			var:hp_mother_type = 7
+		}
+		localization_key = HP_WHY_NATURE_7
+	}
+	text = {
+		trigger = {
+			has_variable = hp_mother_type
+			var:hp_mother_type = 8
+		}
+		localization_key = HP_WHY_NATURE_8
+	}
+	text = {
+		trigger = {
+			has_variable = hp_mother_type
+			var:hp_mother_type = 9
+		}
+		localization_key = HP_WHY_NATURE_9
+	}
+	text = {
 		fallback = yes
 		localization_key = HP_WHY_NATURE_2
 	}
@@ -907,5 +928,196 @@ hp_why_temper_trait = {
 	text = {
 		fallback = yes
 		localization_key = HP_WHY_TEMPER_TRAIT
+	}
+}
+
+### A child's care (HP_CARE_TT): where it is heading, and what weighs how much in it (hp_care_set_target_effect) ###
+hp_expected_care = {
+	type = character
+
+	text = {
+		trigger = { var:hp_care_target >= 85 }
+		localization_key = HP_CARE_LEVEL_4
+	}
+	text = {
+		trigger = { var:hp_care_target >= 65 }
+		localization_key = HP_CARE_LEVEL_3
+	}
+	text = {
+		trigger = { var:hp_care_target >= 40 }
+		localization_key = HP_CARE_LEVEL_2
+	}
+	text = {
+		trigger = { var:hp_care_target >= 20 }
+		localization_key = HP_CARE_LEVEL_1
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_CARE_LEVEL_0
+	}
+}
+
+hp_tri_care_expected = {
+	type = character
+
+	text = {
+		trigger = { hp_size_care_expected = 3 }
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = { hp_size_care_expected = 2 }
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = { hp_size_care_expected = 1 }
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = { hp_size_care_expected = -1 }
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		trigger = { hp_size_care_expected = -2 }
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = { hp_size_care_expected = -3 }
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_tri_care_nature = {
+	type = character
+
+	text = {
+		trigger = { var:hp_care_pts_nature >= 15 }
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = { var:hp_care_pts_nature >= 8 }
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = { var:hp_care_pts_nature > 0 }
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = { var:hp_care_pts_nature <= -15 }
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		trigger = { var:hp_care_pts_nature <= -8 }
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = { var:hp_care_pts_nature < 0 }
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_tri_care_favor = {
+	type = character
+
+	text = {
+		trigger = { var:hp_care_pts_favor >= 15 }
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = { var:hp_care_pts_favor >= 8 }
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = { var:hp_care_pts_favor > 0 }
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = { var:hp_care_pts_favor <= -15 }
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		trigger = { var:hp_care_pts_favor <= -8 }
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = { var:hp_care_pts_favor < 0 }
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_tri_care_steward = {
+	type = character
+
+	text = {
+		trigger = { var:hp_care_pts_steward >= 15 }
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = { var:hp_care_pts_steward >= 8 }
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = { var:hp_care_pts_steward > 0 }
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = { var:hp_care_pts_steward <= -15 }
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		trigger = { var:hp_care_pts_steward <= -8 }
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = { var:hp_care_pts_steward < 0 }
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
+	}
+}
+
+hp_tri_care_warden = {
+	type = character
+
+	text = {
+		trigger = { var:hp_care_pts_warden >= 15 }
+		localization_key = HP_TRI_UP_3
+	}
+	text = {
+		trigger = { var:hp_care_pts_warden >= 8 }
+		localization_key = HP_TRI_UP_2
+	}
+	text = {
+		trigger = { var:hp_care_pts_warden > 0 }
+		localization_key = HP_TRI_UP_1
+	}
+	text = {
+		trigger = { var:hp_care_pts_warden <= -15 }
+		localization_key = HP_TRI_DOWN_3
+	}
+	text = {
+		trigger = { var:hp_care_pts_warden <= -8 }
+		localization_key = HP_TRI_DOWN_2
+	}
+	text = {
+		trigger = { var:hp_care_pts_warden < 0 }
+		localization_key = HP_TRI_DOWN_1
+	}
+	text = {
+		fallback = yes
+		localization_key = HP_TRI_LEVEL
 	}
 }

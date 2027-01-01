@@ -117,8 +117,12 @@ types hp_favor_tooltip_types
 			margin_bottom = 18
 
 			hp_favor_text = {
-				visible = "[Not( Character.MakeScope.Var('hp_kept_earned').IsSet )]"
+				visible = "[And( Character.IsAdult, Not( Character.MakeScope.Var('hp_kept_earned').IsSet ) )]"
 				text = "HP_KEPT_TT_SPENDING"
+			}
+			hp_favor_text = { # An orphan
+				visible = "[Not( Character.IsAdult )]"
+				text = "HP_CARE_TT"
 			}
 			hp_favor_text = {
 				visible = "[Character.MakeScope.Var('hp_kept_earned').IsSet]"

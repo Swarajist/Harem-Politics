@@ -745,7 +745,8 @@ hp_fav_kid_need_value = {
 	min = 0.8
 	multiply = hp_fav_kid_need
 }
-# Root = a consort. 1 Nurturing, 2 Balanced, 3 Self-serving, 4 Neglectful, 5 Kingmaker (needs scope:harem_liege)
+# Root = a consort. 1 Nurturing, 2 Balanced, 3 Self-serving, 4 Neglectful, 5 Kingmaker (needs scope:harem_liege), 7 Strict, 8 Protective, 9 Indulgent (6 was the
+# Old Harem's until 2027-01-01). The first that fits
 hp_mother_type_value = {
 	value = 2
 	if = {
@@ -764,9 +765,22 @@ hp_mother_type_value = {
 		limit = { hp_mother_is_nurturing_trigger = yes }
 		value = 1
 	}
+	else_if = {
+		limit = { hp_mother_is_protective_trigger = yes }
+		value = 8
+	}
+	else_if = {
+		limit = { hp_mother_is_strict_trigger = yes }
+		value = 7
+	}
+	else_if = {
+		limit = { hp_mother_is_indulgent_trigger = yes }
+		value = 9
+	}
 }
 # Root = a consort with var:hp_mother_type. Share of the children's winnings she passes to a child (scope:hp_fav_kid);
 # a Kingmaker gives everything to those of the sex the succession favors who can inherit and a fifth to the rest
+# This is what it costs her own favor; how well the child is kept has points of its own (hp_care_nature_points)
 hp_fav_kid_pass_share = {
 	value = 0.6
 	if = {
@@ -780,10 +794,6 @@ hp_fav_kid_pass_share = {
 	else_if = {
 		limit = { var:hp_mother_type = 4 }
 		value = 0.15
-	}
-	else_if = { # In the Old Harem (hp_old_harem_children_effect), whatever their personality
-		limit = { var:hp_mother_type = 6 }
-		value = 0.75
 	}
 	else_if = {
 		limit = { var:hp_mother_type = 5 }
@@ -1029,75 +1039,6 @@ hp_fav_shown_value = {
 	add = hp_fav_buckets_value
 	min = 0
 	max = hp_fav_cap
-}
-
-### The care bar (root = a harem child with var:hp_care_received and var:hp_care_need) ###
-hp_care_ratio_value = {
-	value = 0
-	if = {
-		limit = { var:hp_care_need > 0 }
-		value = var:hp_care_received
-		divide = var:hp_care_need
-	}
-}
-# Received / need placed on the bar: Harsh 0-20 (below 0.4), Hardship 20-40 (to 0.75), Ordinary 40-65 (to 2.0),
-# Pampered 65-85 (to 3.5), Over-pampered 85-100 (to 5)
-hp_care_bar_value = {
-	value = hp_care_ratio_value
-	save_temporary_value_as = hp_care_r
-	if = {
-		limit = { scope:hp_care_r < 0.4 }
-		multiply = 50
-	}
-	else_if = {
-		limit = { scope:hp_care_r < 0.75 }
-		subtract = 0.4
-		divide = 0.35
-		multiply = 20
-		add = 20
-	}
-	else_if = {
-		limit = { scope:hp_care_r < 2 }
-		subtract = 0.75
-		divide = 1.25
-		multiply = 25
-		add = 40
-	}
-	else_if = {
-		limit = { scope:hp_care_r < 3.5 }
-		subtract = 2
-		divide = 1.5
-		multiply = 20
-		add = 65
-	}
-	else = {
-		subtract = 3.5
-		divide = 1.5
-		multiply = 15
-		add = 85
-	}
-	min = 0
-	max = 100
-	# The Warden or the ruler brought it nearer to Ordinary on their birthday (var:hp_care_eased steps, calyver_child_care_year_effect)
-	if = {
-		limit = { has_variable = hp_care_eased }
-		save_temporary_value_as = hp_care_bar_raw
-		if = {
-			limit = { scope:hp_care_bar_raw > 52 }
-			subtract = {
-				value = var:hp_care_eased
-				multiply = 22
-			}
-			min = 52
-		}
-		else = {
-			add = {
-				value = var:hp_care_eased
-				multiply = 22
-			}
-			max = 52
-		}
-	}
 }
 
 ### Neglect (root = a concubine, scope:harem_liege) ###

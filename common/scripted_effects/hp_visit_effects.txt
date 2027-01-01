@@ -1048,6 +1048,12 @@ hp_visit_even_care_effect = {
 				value = hp_care_bar_middle_value
 			}
 		}
+		else = { # It slides on from there
+			set_variable = {
+				name = hp_care_bar
+				value = hp_care_bar_middle_value
+			}
+		}
 	}
 	if = {
 		limit = { has_variable = hp_visit_nursed }

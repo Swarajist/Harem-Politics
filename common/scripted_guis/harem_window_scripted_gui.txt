@@ -210,14 +210,6 @@ hp_harem_education_by_harem = {
 		NOT = { has_game_rule = calyver_harem_education_vanilla }
 	}
 }
-# Root = a child under 16, scope:liege = the player. Their care tooltip names their mother (a harem member).
-hp_harem_care_has_mother = {
-	scope = character
-	saved_scopes = { liege }
-	is_shown = {
-		hp_is_harem_child_trigger = { LIEGE = scope:liege }
-	}
-}
 # Root = a child. The child conditions they hold, for their care tooltip
 hp_care_any_cond = {
 	scope = character
@@ -405,34 +397,6 @@ hp_harem_focus_locked = {
 	scope = character
 	is_shown = {
 		hp_harem_focus_locked_trigger = yes
-	}
-}
-# Root = a child of the household. Their parent of the harem's sex is one of its grown kin, who claims for them
-hp_harem_care_has_kin_parent = {
-	scope = character
-	is_shown = {
-		var:hp_harem_rel_parent ?= {
-			OR = {
-				has_variable = hp_kept_earned
-				AND = { # In the Old Harem
-					has_variable = hp_mother_type
-					NOT = { has_variable = favor }
-				}
-			}
-		}
-	}
-}
-# Root = as above. That parent lives in the Old Harem
-hp_harem_care_has_old_parent = {
-	scope = character
-	is_shown = {
-		var:hp_harem_rel_parent ?= {
-			has_variable = hp_mother_type
-			NOR = {
-				has_variable = hp_kept_earned
-				has_variable = favor
-			}
-		}
 	}
 }
 # Root = a grown child of scope:liege. Of the harem's sex: may live in the household while unmarried (Children tab)

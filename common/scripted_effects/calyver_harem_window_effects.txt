@@ -1529,8 +1529,8 @@ hp_harem_panel_relative_list_effect = {
 # children their other parent (hp_harem_rel_parent; hp_harem_rel_unknown without one); for other children their living mother (the parent of the harem's
 # sex), else that they are orphans (hp_harem_rel_orphan); for all but the keeper, how the household keeps them (hp_kept,
 # with its kept bar started: hp_kept_start_effect; for its grown kin the bar shows their standing) unless they are a
-# child their mother claims for (a harem child, or a child of the household's grown kin), whose care starts from her
-# standing (hp_care_start_effect).
+# child their mother claims for (a harem child, or a child of the household's grown kin), whose care starts where it
+# is heading (hp_care_start_effect).
 hp_harem_set_relative_row_effect = {
 	if = { # Alive or dead
 		limit = { is_child_of = scope:harem_liege }
@@ -1604,12 +1604,12 @@ hp_harem_set_relative_row_effect = {
 			# Before the next favor update (hp_old_harem_children_effect)
 			if = {
 				limit = {
-					NOT = { var:hp_mother_type ?= 6 }
+					NOT = { has_variable = hp_mother_type }
 					any_child = { hp_kin_child_trigger = { LIEGE = scope:harem_liege } }
 				}
 				set_variable = {
 					name = hp_mother_type
-					value = 6
+					value = hp_mother_type_value
 				}
 			}
 		}
@@ -1624,10 +1624,6 @@ hp_harem_set_relative_row_effect = {
 	}
 	else_if = {
 		limit = { hp_kin_child_trigger = { LIEGE = scope:harem_liege } }
-		if = {
-			limit = { has_variable = hp_kept_bar }
-			remove_variable = hp_kept_bar
-		}
 		hp_care_start_effect = yes
 	}
 }

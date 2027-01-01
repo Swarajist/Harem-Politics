@@ -6,7 +6,7 @@ on_birthday = {
 	}
 }
 
-# A harem child's care starts from their mother's favor at birth (hp_care_start_effect)
+# A harem child's care starts where it is heading (hp_care_start_effect)
 on_birth_child = {
 	on_actions = {
 		hp_care_on_birth

@@ -1,11 +1,9 @@
 ﻿## Harem Politics: the upbringing of harem children ##
-# Every birthday until 16, each child of a ruler's harem living at his court is judged on the year's care: for a player
-# harem, what their mother passed on against what they needed (the favor engine adds both up each month); for an AI
-# harem, their mother's tier. The level (var:hp_care_level: 0 Harsh, 1 Hardship, 2 Ordinary, 3 Pampered,
-# 4 Over-pampered) sets the year's mortality, and for a player harem follows the care bar between birthdays
-# (hp_care_follow_bar_effect) with the health that goes with it, a part of how their studies go (hp_study_care_value) and the childhood conditions
-# (hp_child_condition_effects.txt). At 16 the conditions and years leave their lifelong marks
-# (calyver_child_care_coming_of_age_effect).
+# Every birthday until 16, each child of a ruler's household living at his court is judged on their care: in a player's, where their care bar stands, which slides a
+# little each month toward a target (hp_care_move_effect, on the favor update); in an AI's, by their mother's tier. The level (var:hp_care_level: 0 Harsh, 1 Hardship,
+# 2 Ordinary, 3 Pampered, 4 Over-pampered) sets the year's mortality, and in a player's household follows the bar between birthdays (hp_care_follow_bar_effect) with
+# the health that goes with it, a part of how their studies go (hp_study_care_value) and the childhood conditions (hp_child_condition_effects.txt). At 16 the conditions
+# and years leave their lifelong marks (calyver_child_care_coming_of_age_effect).
 
 # Root = a child at scope:hp_care_liege's court, who passed hp_is_harem_child_trigger for that liege.
 calyver_child_care_year_effect = {
@@ -31,20 +29,19 @@ calyver_child_care_year_effect = {
 		else = {
 			set_variable = {
 				name = hp_care_level
-				value = scope:hp_care_liege.hp_kept_level_value
+				value = hp_care_level_ordinary
 			}
 		}
 	}
 	else_if = {
 		limit = {
 			scope:hp_care_liege = { is_ai = no }
-			has_variable = hp_care_received
-			has_variable = hp_care_need
-			var:hp_care_need > 0
+			has_variable = hp_care_bar
+			has_variable = hp_care_target # the monthly update runs
 		}
 		set_variable = {
 			name = hp_care_level
-			value = hp_care_player_level_value
+			value = hp_care_level_shown_value
 		}
 	}
 	else_if = {
@@ -63,51 +60,21 @@ calyver_child_care_year_effect = {
 			value = hp_care_level_ordinary
 		}
 	}
-	if = {
-		limit = { has_variable = hp_care_eased }
-		remove_variable = hp_care_eased
-	}
-	save_temporary_scope_value_as = {
-		name = hp_care_level_raw
-		value = var:hp_care_level
-	}
-	hp_warden_even_care_effect = yes
 	hp_visit_even_care_effect = yes
-	# Whoever brought their care nearer to Ordinary keeps it there for the year: the bar stands as many steps nearer (hp_care_bar_value)
-	if = {
-		limit = { NOT = { var:hp_care_level = scope:hp_care_level_raw } }
-		set_variable = {
-			name = hp_care_eased
-			value = {
-				value = var:hp_care_level
-				subtract = scope:hp_care_level_raw
-				abs = yes
-			}
-		}
-	}
 	set_variable = { # for their studies (hp_care_level_judged_value)
 		name = hp_care_judged
 		value = var:hp_care_level
 		days = 5
 	}
-	# The care bar shows the judged year until the engine's next update starts the new one
-	set_variable = {
-		name = hp_care_bar
-		value = hp_care_bar_middle_value
-	}
-	# A new care-year starts
+	# An AI's children have no update to move the bar
 	if = {
-		limit = { has_variable = hp_care_received }
-		set_variable = {
-			name = hp_care_received
-			value = 0
+		limit = {
+			NOT = { exists = scope:hp_care_kept }
+			NOT = { has_variable = hp_care_target }
 		}
-	}
-	if = {
-		limit = { has_variable = hp_care_need }
 		set_variable = {
-			name = hp_care_need
-			value = 0
+			name = hp_care_bar
+			value = hp_care_bar_middle_value
 		}
 	}
 	if = {
@@ -390,9 +357,12 @@ calyver_child_care_coming_of_age_effect = {
 	hp_child_conditions_clear_all_effect = yes
 	remove_variable = hp_care_level
 	remove_variable = hp_care_bar
-	remove_variable = hp_care_received
-	remove_variable = hp_care_need
-	remove_variable = hp_care_eased
+	remove_variable = hp_care_target
+	remove_variable = hp_care_parent
+	remove_variable = hp_care_pts_nature
+	remove_variable = hp_care_pts_favor
+	remove_variable = hp_care_pts_steward
+	remove_variable = hp_care_pts_warden
 	remove_variable = hp_care_hard_years
 	remove_variable = hp_care_rose_above
 	remove_variable = hp_care_focus
@@ -424,76 +394,146 @@ hp_care_strip_old_upbringing_effect = {
 	remove_variable = hp_care_spoiled_years
 	remove_variable = hp_care_this_year
 }
-### Starting values: on joining the household ###
+### A player's household: where a child's care is heading, and the way there ###
 
-# Root = a harem child of scope:harem_liege (a player's) with no care yet. Their care starts from their mother's favor
-# (as an AI harem's: Favored or Beloved Pampered, Neutral Ordinary, Unfavored Hardship, Forgotten Harsh), as the year's
-# level until the next birthday, and seeded into the care-year as one month at the middle of that level, so the bar
-# starts there and moves with what the mother passes on.
+# Root = a child in the household of scope:harem_liege, a player's. Who looks after them (var:hp_care_parent: a consort in favor's reach, one of the household's grown
+# kin or of the Old Harem, and not in prison; no one for an orphan), what that parent and the Warden make of their care, and the target it all comes to
+# (var:hp_care_target, kept for a year at most, so a child no update reaches is judged as before)
+hp_care_set_target_effect = {
+	if = {
+		limit = { has_variable = hp_care_parent }
+		remove_variable = hp_care_parent
+	}
+	save_temporary_scope_as = hp_care_child
+	random_parent = {
+		limit = {
+			is_alive = yes
+			NOT = { this = scope:harem_liege }
+			is_imprisoned = no
+			is_courtier_of = scope:harem_liege
+			OR = {
+				AND = {
+					is_consort_of = scope:harem_liege
+					has_variable = favor
+				}
+				has_variable = hp_kept_earned
+				hp_old_harem_member_trigger = { LIEGE = scope:harem_liege }
+			}
+		}
+		save_temporary_scope_as = hp_care_parent_now
+		save_temporary_scope_value_as = {
+			name = hp_care_type
+			value = hp_mother_type_value
+		}
+		scope:hp_care_child = {
+			set_variable = {
+				name = hp_care_parent
+				value = scope:hp_care_parent_now
+			}
+			set_variable = {
+				name = hp_care_pts_nature
+				value = hp_care_nature_points
+			}
+			set_variable = {
+				name = hp_care_pts_favor
+				value = scope:hp_care_parent_now.hp_care_favor_points
+			}
+			set_variable = {
+				name = hp_care_pts_steward
+				value = scope:hp_care_parent_now.hp_care_steward_points
+			}
+		}
+	}
+	save_temporary_scope_value_as = {
+		name = hp_care_raw
+		value = hp_care_raw_target_value
+	}
+	set_variable = {
+		name = hp_care_pts_warden
+		value = hp_care_warden_points
+	}
+	set_variable = {
+		name = hp_care_target
+		value = {
+			value = scope:hp_care_raw
+			add = var:hp_care_pts_warden
+			if = { # A plot against the nursery
+				limit = { has_variable = hp_care_starved }
+				add = hp_care_starved_points
+			}
+			min = 0
+			max = 100
+		}
+		years = 1
+	}
+}
+
+# Root = a child in the household of scope:harem_liege, on its favor update. Their bar (BAR: hp_care_bar, or hp_kept_bar for one without a parent there) slides toward the
+# target, and the level in force follows (LEVEL reads it off the bar)
+hp_care_move_effect = {
+	hp_care_set_target_effect = yes
+	change_variable = {
+		name = $BAR$
+		add = {
+			value = var:hp_care_target
+			subtract = var:$BAR$
+			multiply = hp_care_step_value
+		}
+	}
+	hp_care_follow_bar_effect = { LEVEL = $LEVEL$ }
+}
+
+# Root = a child a parent looks after in the household of scope:harem_liege (a player's), with no care bar yet. It starts where their care is heading, or where it stood
+# while the household itself kept them
 hp_care_start_effect = {
 	if = {
-		limit = {
-			NOT = { has_variable = hp_care_level }
-			NOT = { has_variable = hp_care_need }
-		}
-		hp_harem_child_mother_effect = { LIEGE = scope:harem_liege }
+		limit = { NOT = { has_variable = hp_care_bar } }
+		hp_care_set_target_effect = yes
 		if = {
-			limit = { exists = scope:hp_child_mother }
+			limit = { has_variable = hp_kept_bar }
 			set_variable = {
-				name = hp_care_level
-				value = hp_care_ai_level_value
-			}
-		}
-		# A child of the household's grown kin: from where their mother's kept bar stands
-		else_if = {
-			limit = {
-				any_parent = {
-					has_variable = hp_kept_bar
-					has_variable = hp_kept_earned
-					hp_harem_sex_trigger = { LIEGE = scope:harem_liege }
-				}
-			}
-			random_parent = {
-				limit = {
-					has_variable = hp_kept_bar
-					has_variable = hp_kept_earned
-					hp_harem_sex_trigger = { LIEGE = scope:harem_liege }
-				}
-				save_temporary_scope_as = hp_care_kin_parent
-			}
-			set_variable = {
-				name = hp_care_level
-				value = scope:hp_care_kin_parent.hp_kept_level_from_bar_value
+				name = hp_care_bar
+				value = var:hp_kept_bar
 			}
 		}
 		else = {
 			set_variable = {
-				name = hp_care_level
-				value = hp_care_level_ordinary
+				name = hp_care_bar
+				value = var:hp_care_target
 			}
 		}
-		set_variable = {
-			name = hp_care_need
-			value = 1
-		}
-		set_variable = {
-			name = hp_care_received
-			value = hp_care_seed_ratio_value
-		}
-		set_variable = {
-			name = hp_care_bar
-			value = hp_care_bar_middle_value
-		}
-		hp_care_childhood_modifier_effect = yes
+		hp_care_follow_bar_effect = { LEVEL = hp_care_level_shown_value }
+	}
+	if = {
+		limit = { has_variable = hp_kept_bar }
+		remove_variable = hp_kept_bar
 	}
 }
 
-# Root = one the household of scope:harem_liege keeps (no consort claims for them). Their kept bar starts in the middle
-# of Ordinary, or of Pampered for the Head of the Harem.
+# Root = one the household of scope:harem_liege keeps (no one claims for them). A child's kept bar starts where their care stood while a parent looked after them, or where
+# it is heading; others in the middle of Ordinary, the Head of the Harem of Pampered.
 hp_kept_start_effect = {
 	if = {
 		limit = { NOT = { has_variable = hp_kept_bar } }
 		if = {
+			limit = { is_adult = no }
+			if = {
+				limit = { has_variable = hp_care_bar }
+				set_variable = {
+					name = hp_kept_bar
+					value = var:hp_care_bar
+				}
+				remove_variable = hp_care_bar
+			}
+			else = {
+				hp_care_set_target_effect = yes
+				set_variable = {
+					name = hp_kept_bar
+					value = var:hp_care_target
+				}
+			}
+		}
+		else_if = {
 			limit = {
 				scope:harem_liege = {
 					OR = {
@@ -517,11 +557,19 @@ hp_kept_start_effect = {
 			}
 		}
 	}
+	# From saves before 2027-01-01: one bar is enough
+	else_if = {
+		limit = {
+			is_adult = no
+			has_variable = hp_care_bar
+		}
+		remove_variable = hp_care_bar
+	}
 }
 
 # Root = scope:harem_liege, a player's, on their favor update, after the claims are stated. Everyone the household
-# keeps whom no one claims for (orphans; kin who can't claim) has a kept bar, which moves a sixth of the way a month
-# toward where the household's spending keeps them (hp_kept_bar_value). The claimants' own bars follow their standing.
+# keeps whom no one claims for has a kept bar: the grown (kin who can't claim) move a sixth of the way a month toward where the household's spending keeps them
+# (hp_kept_bar_value), children (orphans) as the others do (hp_care_move_effect). The claimants' own bars follow their standing.
 hp_kept_update_effect = {
 	save_temporary_scope_value_as = {
 		name = hp_kept_target
@@ -551,17 +599,22 @@ hp_kept_update_effect = {
 			NOT = { hp_old_harem_member_trigger = { LIEGE = scope:harem_liege } }
 		}
 		hp_kept_start_effect = yes
-		change_variable = {
-			name = hp_kept_bar
-			add = {
-				value = scope:hp_kept_target
-				subtract = var:hp_kept_bar
-				multiply = scope:hp_kept_pull
-			}
-		}
 		if = {
 			limit = { is_adult = no }
-			hp_care_follow_bar_effect = { LEVEL = hp_kept_level_from_bar_value }
+			hp_care_move_effect = {
+				BAR = hp_kept_bar
+				LEVEL = hp_kept_level_from_bar_value
+			}
+		}
+		else = {
+			change_variable = {
+				name = hp_kept_bar
+				add = {
+					value = scope:hp_kept_target
+					subtract = var:hp_kept_bar
+					multiply = scope:hp_kept_pull
+				}
+			}
 		}
 	}
 }

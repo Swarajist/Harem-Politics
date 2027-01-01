@@ -40,7 +40,7 @@ hp_household_has_children_trigger = {
 	}
 }
 
-# Root = a consort. How she treats what she wins for her children (hp_mother_type_value)
+# Root = a consort. How she treats her children and what she wins for them (hp_mother_type_value)
 hp_mother_is_kingmaker_trigger = {
 	has_trait = ambitious
 	any_child = {
@@ -70,6 +70,24 @@ hp_mother_is_nurturing_trigger = {
 		has_trait = generous
 		has_trait = humble
 		has_trait = honest
+	}
+}
+hp_mother_is_protective_trigger = {
+	OR = {
+		has_trait = paranoid
+		has_trait = craven
+	}
+}
+hp_mother_is_strict_trigger = {
+	OR = {
+		has_trait = diligent
+		has_trait = stubborn
+	}
+}
+hp_mother_is_indulgent_trigger = {
+	OR = {
+		has_trait = gluttonous
+		has_trait = lazy
 	}
 }
 

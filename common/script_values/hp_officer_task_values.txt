@@ -231,15 +231,13 @@ hp_warden_steer_chance = {
 		}
 	}
 }
-# Scope: a ruler who has one. The chance in percent that a child's care is brought nearer to Ordinary on their birthday: 20 at terrible to 40 at excellent
-hp_warden_care_chance = {
-	value = 20
+# Scope: a ruler. How hard their Warden works at the children's care: 1 at terrible to 5 at excellent, 0 without one (hp_care_warden_points)
+hp_warden_care_steps = {
+	value = 0
 	if = {
 		limit = { exists = court_position:hp_warden_court_position }
-		add = {
-			value = court_position:hp_warden_court_position.aptitude:hp_warden_court_position
-			multiply = 5
-		}
+		value = court_position:hp_warden_court_position.aptitude:hp_warden_court_position
+		add = 1
 	}
 }
 # Scope: a ruler. Raise in Your Image: the chance in percent that a child of the household gains 1 in the skill of the ruler's education on a birthday,

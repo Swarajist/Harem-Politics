@@ -733,7 +733,7 @@ hp_plot_apply_effect = {
 	### Against children ###
 	if = {
 		limit = { scope:hp_plot_kind = flag:starve_nursery }
-		# The engine pays a starved child half its share
+		# Their care is headed lower while it lasts (hp_care_set_target_effect)
 		scope:hp_plot_victim = {
 			set_variable = {
 				name = hp_care_starved

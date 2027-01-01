@@ -52,26 +52,7 @@ hp_debug_care_level_value = {
 	min = 0
 	max = 4
 }
-# What makes the year that level: received against a need of 12, or the middle of the kept bar's part
-hp_debug_care_received_value = {
-	value = 14.4
-	if = {
-		limit = { scope:hp_debug_level = 0 }
-		value = 2.4
-	}
-	else_if = {
-		limit = { scope:hp_debug_level = 1 }
-		value = 7.2
-	}
-	else_if = {
-		limit = { scope:hp_debug_level = 3 }
-		value = 30
-	}
-	else_if = {
-		limit = { scope:hp_debug_level = 4 }
-		value = 48
-	}
-}
+# The middle of that level on the bar
 hp_debug_care_bar_value = {
 	value = 52
 	if = {

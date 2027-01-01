@@ -38,7 +38,7 @@ hp_debug_household_effect = {
 	else = { hp_debug_child_care_effect = yes }
 }
 
-# Scope: a child. A new level is judged at once, as on a birthday (without the risk of death); points only move the year's marker
+# Scope: a child. A new level is judged at once, as on a birthday (without the risk of death); points only move the marker
 hp_debug_child_care_effect = {
 	if = {
 		limit = {
@@ -63,13 +63,10 @@ hp_debug_child_care_effect = {
 			}
 		}
 		else = {
+			hp_care_set_target_effect = yes
 			set_variable = {
-				name = hp_care_need
-				value = 12
-			}
-			set_variable = {
-				name = hp_care_received
-				value = hp_debug_care_received_value
+				name = hp_care_bar
+				value = hp_debug_care_bar_value
 			}
 		}
 		add_character_flag = {
@@ -102,35 +99,23 @@ hp_debug_child_care_effect = {
 	}
 	else = {
 		if = {
-			limit = {
-				OR = {
-					NOT = { has_variable = hp_care_need }
-					NOT = { has_variable = hp_care_received }
-					var:hp_care_need <= 0
-				}
-			}
+			limit = { NOT = { has_variable = hp_care_bar } }
 			set_variable = {
-				name = hp_care_need
-				value = 12
-			}
-			set_variable = {
-				name = hp_care_received
-				value = 14.4
-			}
-		}
-		set_variable = {
-			name = hp_care_received
-			value = {
-				value = var:hp_care_need
-				multiply = 0.004
-				multiply = scope:hp_debug_change
-				add = var:hp_care_received
-				min = 0
+				name = hp_care_bar
+				value = 52
 			}
 		}
 		set_variable = {
 			name = hp_care_bar
-			value = hp_care_bar_value
+			value = {
+				value = var:hp_care_bar
+				add = {
+					value = scope:hp_debug_change
+					multiply = 0.1
+				}
+				min = 0
+				max = 100
+			}
 		}
 		hp_care_follow_bar_effect = { LEVEL = hp_care_level_shown_value }
 	}

@@ -7,31 +7,206 @@ hp_care_level_ordinary = 2
 hp_care_level_pampered = 3
 hp_care_level_overpampered = 4
 
-# A player harem's care-year: what the child received against what they needed (received / need)
-hp_care_ratio_overpampered = 3.5
-hp_care_ratio_pampered = 2.0
-hp_care_ratio_hardship = 0.75
-hp_care_ratio_harsh = 0.4
+### A player's household: the care bar (var:hp_care_bar, or var:hp_kept_bar for a child no parent looks after) slides a little each month toward a target of 0 to 100
+# (hp_care_move_effect). Its bands: Harsh below 20, Hardship below 40, Ordinary below 65, Pampered below 85, Over-pampered above.
+# The target: the household's spending, what the parent is like, their favor and their Stewardship, then the Warden. No nature has a limit of its own.
+hp_care_slide = 0.05 # of the way a month
+hp_care_orphan_points = -8 # no parent there to look after them
+hp_care_starved_points = -30 # a plot against the nursery
 
-# Root = a harem child of a player ruler, with var:hp_care_received and var:hp_care_need (need above 0).
-# The care level the year earned.
-hp_care_player_level_value = {
-	value = hp_care_level_ordinary
+# Root = the ruler
+hp_care_spending_points = {
+	value = 52
 	if = {
-		limit = { var:hp_care_received >= { value = var:hp_care_need multiply = hp_care_ratio_overpampered } }
-		value = hp_care_level_overpampered
+		limit = { calyver_harem_spending_level <= 0 }
+		value = 34
 	}
 	else_if = {
-		limit = { var:hp_care_received >= { value = var:hp_care_need multiply = hp_care_ratio_pampered } }
-		value = hp_care_level_pampered
+		limit = { calyver_harem_spending_level = 1 }
+		value = 43
 	}
 	else_if = {
-		limit = { var:hp_care_received < { value = var:hp_care_need multiply = hp_care_ratio_harsh } }
-		value = hp_care_level_harsh
+		limit = { calyver_harem_spending_level = 3 }
+		value = 60
 	}
 	else_if = {
-		limit = { var:hp_care_received < { value = var:hp_care_need multiply = hp_care_ratio_hardship } }
-		value = hp_care_level_hardship
+		limit = { calyver_harem_spending_level >= 4 }
+		value = 68
+	}
+}
+# Root = a child; scope:harem_liege; scope:hp_care_type = their parent's nature (hp_mother_type_value). A Kingmaker looks after those of the sex the succession
+# favors who can inherit, and little after the rest
+hp_care_nature_points = {
+	value = 0
+	if = {
+		limit = { scope:hp_care_type = 1 } # Nurturing
+		value = 18
+	}
+	else_if = {
+		limit = { scope:hp_care_type = 3 } # Self-serving
+		value = -12
+	}
+	else_if = {
+		limit = { scope:hp_care_type = 4 } # Neglectful
+		value = -24
+	}
+	else_if = {
+		limit = { scope:hp_care_type = 5 } # Kingmaker
+		value = -15
+		if = {
+			limit = {
+				calyver_is_succession_gender_child_of_trigger = { PARENT = scope:harem_liege }
+				character_gender_can_inherit_from_trigger = { CHARACTER = scope:harem_liege }
+			}
+			value = 18
+		}
+	}
+	else_if = {
+		limit = { scope:hp_care_type = 7 } # Strict
+		value = -8
+	}
+	else_if = {
+		limit = { scope:hp_care_type = 8 } # Protective
+		value = 8
+	}
+	else_if = {
+		limit = { scope:hp_care_type = 9 } # Indulgent
+		value = 25
+	}
+}
+# Root = a parent. Their favor, or the standing of one of the household's grown kin, on the same scale; the Old Harem has neither
+hp_care_favor_points = {
+	value = 300
+	if = {
+		limit = { has_variable = favor }
+		value = var:favor
+	}
+	else_if = {
+		limit = { has_variable = hp_kept_earned }
+		value = var:hp_kept_earned
+	}
+	save_temporary_value_as = hp_care_standing
+	value = 0
+	if = {
+		limit = { scope:hp_care_standing >= beloved_consort_lower_limit }
+		value = 12
+	}
+	else_if = {
+		limit = { scope:hp_care_standing >= favorite_consort_lower_limit }
+		value = 6
+	}
+	else_if = {
+		limit = { scope:hp_care_standing < unfavored_consort_lower_limit }
+		value = -10
+	}
+	else_if = {
+		limit = { scope:hp_care_standing < neutral_consort_lower_limit }
+		value = -5
+	}
+}
+# Root = a parent. Half a point for each level of Stewardship above or below 8
+hp_care_steward_points = {
+	value = stewardship
+	subtract = 8
+	multiply = 0.5
+	min = -4
+	max = 8
+}
+# Root = a child with the points above stored on them; scope:harem_liege. The target before the Warden
+hp_care_raw_target_value = {
+	value = scope:harem_liege.hp_care_spending_points
+	if = {
+		limit = { has_variable = hp_care_parent }
+		add = var:hp_care_pts_nature
+		add = var:hp_care_pts_favor
+		add = var:hp_care_pts_steward
+	}
+	else = { add = hp_care_orphan_points }
+	min = 0
+	max = 100
+}
+# Root = a child; scope:harem_liege; scope:hp_care_raw = the target before the Warden. What the Warden adds or takes: 4 a level of aptitude up from Harsh, 2 up from
+# Hardship, 4 down from Over-pampered, and never more than to the next level (the middle of Hardship, the lower part of Ordinary, the middle of Pampered)
+hp_care_warden_points = {
+	value = 0
+	if = {
+		limit = { scope:harem_liege.hp_warden_care_steps > 0 }
+		if = {
+			limit = { scope:hp_care_raw < 20 }
+			value = scope:harem_liege.hp_warden_care_steps
+			multiply = 4
+			max = {
+				value = 30
+				subtract = scope:hp_care_raw
+			}
+		}
+		else_if = {
+			limit = { scope:hp_care_raw < 40 }
+			value = scope:harem_liege.hp_warden_care_steps
+			multiply = 2
+			max = {
+				value = 45
+				subtract = scope:hp_care_raw
+			}
+		}
+		else_if = {
+			limit = { scope:hp_care_raw >= 85 }
+			value = scope:harem_liege.hp_warden_care_steps
+			multiply = -4
+			min = {
+				value = 75
+				subtract = scope:hp_care_raw
+			}
+		}
+	}
+}
+# scope:harem_liege on their update. The part of the way the bars move this time
+hp_care_step_value = {
+	value = scope:harem_liege.var:hp_fav_months
+	multiply = hp_care_slide
+	max = 0.25
+}
+# Root = a child. Where their bar stands, whoever looks after them
+hp_care_bar_now_value = {
+	value = 52
+	if = {
+		limit = { has_variable = hp_kept_bar }
+		value = var:hp_kept_bar
+	}
+	else_if = {
+		limit = { has_variable = hp_care_bar }
+		value = var:hp_care_bar
+	}
+}
+# Root = a child with var:hp_care_target. How far their care still has to go, from -3 to 3 (the tooltip's triangles)
+hp_size_care_expected = {
+	value = var:hp_care_target
+	subtract = hp_care_bar_now_value
+	save_temporary_value_as = hp_care_way
+	value = 0
+	if = {
+		limit = { scope:hp_care_way >= 20 }
+		value = 3
+	}
+	else_if = {
+		limit = { scope:hp_care_way >= 8 }
+		value = 2
+	}
+	else_if = {
+		limit = { scope:hp_care_way >= 2 }
+		value = 1
+	}
+	else_if = {
+		limit = { scope:hp_care_way <= -20 }
+		value = -3
+	}
+	else_if = {
+		limit = { scope:hp_care_way <= -8 }
+		value = -2
+	}
+	else_if = {
+		limit = { scope:hp_care_way <= -2 }
+		value = -1
 	}
 }
 
@@ -58,8 +233,8 @@ hp_care_ai_level_value = {
 	}
 }
 
-# Root = a child with var:hp_care_level. The middle of that level's band on the care bar, set on the birthday once the
-# year is judged (for a player harem the engine moves it again from the next update)
+# Root = a child with var:hp_care_level. The middle of that level's band on the care bar: where an AI harem's child stands after a birthday, and a player's whom
+# the ruler's visits brought a step nearer to Ordinary (hp_visit_even_care_effect)
 hp_care_bar_middle_value = {
 	value = 52
 	if = {
@@ -296,27 +471,6 @@ hp_child_personality_count_value = {
 	if = { limit = { has_trait = eccentric } add = 1 }
 	if = { limit = { has_trait = vengeful } add = 1 }
 	if = { limit = { has_trait = forgiving } add = 1 }
-}
-# Root = a child with var:hp_care_level. The received/need ratio at the middle of that level on the care bar
-# (hp_care_bar_value), used to seed a new harem child's care-year
-hp_care_seed_ratio_value = {
-	value = 1.35
-	if = {
-		limit = { var:hp_care_level = hp_care_level_overpampered }
-		value = 4.25
-	}
-	else_if = {
-		limit = { var:hp_care_level = hp_care_level_pampered }
-		value = 2.75
-	}
-	else_if = {
-		limit = { var:hp_care_level = hp_care_level_hardship }
-		value = 0.575
-	}
-	else_if = {
-		limit = { var:hp_care_level = hp_care_level_harsh }
-		value = 0.2
-	}
 }
 
 # Root = one the household keeps, with var:hp_kept_bar. The care level their kept bar stands at (the care bar's bands:
