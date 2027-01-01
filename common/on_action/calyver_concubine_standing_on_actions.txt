@@ -64,7 +64,7 @@ yearly_playable_pulse = {
 quarterly_playable_pulse = {
 	on_actions = {
 		calyver_concubine_standing_mid_game_setup
-		hp_unreformed_no_elevation_mid_game
+		hp_doctrine_history_mid_game
 	}
 }
 
@@ -151,12 +151,12 @@ calyver_concubine_standing_yearly = {
 	}
 }
 
-hp_unreformed_no_elevation_mid_game = {
+hp_doctrine_history_mid_game = {
 	trigger = {
 		has_global_variable = calyver_concubine_standing_setup_done
-		NOT = { has_global_variable = hp_unreformed_no_elevation_done }
+		NOT = { has_global_variable = hp_doctrine_history_done }
 	}
-	effect = { hp_unreformed_no_elevation_effect = yes }
+	effect = { hp_doctrine_history_effect = yes }
 }
 
 calyver_concubine_standing_mid_game_setup = {

@@ -132,6 +132,59 @@ calyver_rite_concubines_unrestricted_by_religion_trigger = {
 		rite_faith.religion = religion:siberian_religion
 	}
 }
+# Root is a rite. By its faith, which relations by marriage may marry at the start (calyver_rite_affinity_by_faith_effect, docs/doctrine-starting-values.md).
+# No taboo: the steppe, and the Khazars with it, took over stepmothers, uncles' wives and brothers' widows; so did the Qiang and the Tibetans by the Chinese
+# histories, the Persians by Mar Aba, the Prussians by the Treaty of Christburg, the Yoruba, and the kings of Pagan
+calyver_rite_no_affinity_taboo_by_faith_trigger = {
+	OR = {
+		rite_faith.religion = religion:tengrism_religion
+		rite_faith.religion = religion:magyar_religion
+		rite_faith.religion = religion:siberian_religion
+		rite_faith.religion = religion:qiangic_religion
+		rite_faith.religion = religion:bon_religion
+		rite_faith.religion = religion:zoroastrianism_religion
+		rite_faith.religion = religion:baltic_religion
+		rite_faith.religion = religion:west_african_orisha_religion
+		rite_faith = faith:kabarism
+		this = rite:lamaism
+		this = rite:ari
+	}
+}
+# Strict: Leviticus and canon law; the Karaites were stricter than other Jews
+calyver_rite_strict_affinity_by_faith_trigger = {
+	OR = {
+		rite_faith.religion = religion:christianity_religion
+		rite_faith.religion = religion:dualism_religion
+		rite_faith = faith:karaism
+	}
+}
+# Lineal: the Quran (4:22-24) forbids a father's and a son's wife, a wife's mother and daughter, and no one else by marriage; Roman law the same; the Great
+# Purification of Shinto names a woman and her mother or daughter; an Akan heir takes on his uncle's widow
+calyver_rite_lineal_affinity_by_faith_trigger = {
+	OR = {
+		rite_faith.religion = religion:islam_religion
+		rite_faith.religion = religion:hellenism_religion
+		rite_faith.religion = religion:akom_religion
+		rite_faith.religion = religion:shintoism_religion
+		rite_faith.religion = religion:utaki_religion
+		rite_faith.religion = religion:kamuyism_religion
+	}
+}
+# Root is a rite. Could a spouse be made a concubine? By the user's rule: wherever there is a hint of it, and in every unreformed faith, where no law stood
+# against it. China: Empress Guo was made Consort Jing in 1033, though the Tang Code punished it in others. Korea: Princess Jeonghwa, demoted for a
+# Mongol princess. Japan: wife and concubine were hardly told apart. The schools of Mahayana are those three countries'
+calyver_rite_revocable_divorce_by_faith_trigger = {
+	OR = {
+		rite_faith = { has_doctrine_parameter = unreformed }
+		rite_faith.religion = religion:confucianism_religion
+		rite_faith.religion = religion:taoism_religion
+		rite_faith.religion = religion:shintoism_religion
+		rite_faith.religion = religion:muism_religion
+		rite_faith = faith:mahayana_faith
+		rite_faith = faith:maitreya_faith
+		this = rite:mantrayana
+	}
+}
 # Root = an AI ruler. It has the concubines it wants (hp_desired_concubines_value)
 hp_ai_tolerated_concubines_enough_trigger = {
 	is_ai = yes

@@ -354,7 +354,7 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			# Unreformed faiths: no law raises her. On the steppe it was the mother's rank that made her sons', not the other way round, and a son took over his
 			# father's wives and concubines, which the other two doctrines forbid for one who was raised
 			limit = {
-				rite_faith = { has_doctrine = unreformed_faith_doctrine }
+				rite_faith = { has_doctrine_parameter = unreformed }
 			}
 			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
 		}
@@ -390,24 +390,15 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 }
 
 # Root = rite. Game start only, so a faith that reforms away from it is never switched back.
-# Rites that would let a spouse be set aside as a concubine get the Side Chambers divorce doctrine in place of Always Allowed.
-# Not given to:
-#	Islam: a free wife could not be reduced to a concubine. Judaism: marriage ended only by a bill of divorce.
-#	Christianity: no divorce to begin with. Confucianism and Taoism: the Tang Code punished making a wife a concubine with two years' penal servitude.
-#	Hinduism: a wife is taken from one's own station, and the Dharmashastra keeps the highborn from serving as concubines.
+# Rites whose rulers could make a spouse a concubine (calyver_rite_revocable_divorce_by_faith_trigger) get the Side Chambers divorce doctrine in place of Always
+# Allowed. The others keep Always Allowed: Islam's concubine is a slave, which a free wife can't become; a Hindu wife is of one's own station, and the
+# Dharmashastra keeps the highborn from serving as concubines; of the rest nothing is known.
 calyver_set_rite_default_divorce_effect = {
 	if = {
 		limit = {
 			rite_has_doctrine = doctrine_divorce_allowed
 			NOT = { rite_has_doctrine = doctrine_concubines_0 } # Revocable needs concubines
-			NOR = {
-				rite_faith.religion = religion:islam_religion
-				rite_faith.religion = religion:judaism_religion
-				rite_faith.religion = religion:christianity_religion
-				rite_faith.religion = religion:confucianism_religion
-				rite_faith.religion = religion:taoism_religion
-				rite_faith.religion = religion:hinduism_religion
-			}
+			calyver_rite_revocable_divorce_by_faith_trigger = yes
 		}
 		change_rite_doctrine = doctrine_divorce_side_chambers
 	}
@@ -426,18 +417,34 @@ calyver_set_rite_default_bastardry_effect = {
 	}
 }
 
-# No scope, once a game: unreformed faiths had Favored Elevation until 2027-01-01. Whoever was raised under it stays so
-hp_unreformed_no_elevation_effect = {
+# No scope, once a game: brings a save from before 2027-01-02 to the starting values that changed then. Affinity was Vertical for every faith that changed, so a
+# rite that holds another law was given it, and keeps it. Reformed faiths no longer start with the Side Chambers without a hint in their history, China's do.
+# Unreformed faiths had Favored Elevation until 2027-01-01, the West African ones until the day after; whoever was raised under it stays so
+hp_doctrine_history_effect = {
 	set_global_variable = {
-		name = hp_unreformed_no_elevation_done
+		name = hp_doctrine_history_done
 		value = yes
 	}
 	every_religion_global = {
 		every_faith = {
-			limit = { has_doctrine = unreformed_faith_doctrine }
 			every_faith_rite = {
 				if = {
-					limit = { rite_has_doctrine = doctrine_concubine_mothers_elevated_gender }
+					limit = { rite_has_doctrine = doctrine_affinity_vertical }
+					calyver_rite_affinity_by_faith_effect = { HOW = change_rite_doctrine }
+				}
+				if = {
+					limit = {
+						rite_has_doctrine = doctrine_divorce_side_chambers
+						calyver_rite_revocable_divorce_by_faith_trigger = no
+					}
+					change_rite_doctrine = doctrine_divorce_allowed
+				}
+				else = { calyver_set_rite_default_divorce_effect = yes }
+				if = {
+					limit = {
+						rite_faith = { has_doctrine_parameter = unreformed }
+						rite_has_doctrine = doctrine_concubine_mothers_elevated_gender
+					}
 					change_rite_doctrine = doctrine_concubine_mothers_not_elevated
 				}
 			}
@@ -452,7 +459,7 @@ calyver_concubine_standing_setup_effect = {
 		name = calyver_concubine_standing_setup_done
 		value = yes
 	}
-	hp_unreformed_no_elevation_effect = yes
+	hp_doctrine_history_effect = yes
 	every_religion_global = {
 		every_faith = {
 			every_faith_rite = {

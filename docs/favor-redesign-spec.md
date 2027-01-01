@@ -1576,3 +1576,9 @@ the scenes that wanted a Grand Consort work without one or take the Head of the 
   for swordplay, board games and poetry: a missing feature, not a broken one.
 - `marriage_interaction_on_accept_effect` saves `scope:puppet_or_actor` itself when an event calls it (Bride Show and others didn't).
 - The same order where they are a vassal ("Your Step Daughter and Vassal"): in the character window by HP_CHARACTER_AFFINITY, which now also takes vassals, councillors and kin by blood; the game's VASSAL text is given no character, so other lists keep the game's order unless the vassal has a court position.
+
+## 22v. Starting values of Affinity and divorce (2027-01-01, the user's)
+
+- Affinity by faith (`calyver_rite_affinity_by_faith_effect`) and the Side Chambers divorce (`calyver_rite_revocable_divorce_by_faith_trigger`) as in
+  `docs/doctrine-starting-values.md`. Saves are brought over once (`hp_doctrine_history_effect`, quarterly pulse).
+- "Unreformed" is asked by `has_doctrine_parameter = unreformed`: the West African faiths have an unreformed doctrine of their own, and had kept Favored Elevation.

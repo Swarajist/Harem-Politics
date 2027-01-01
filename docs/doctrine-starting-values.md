@@ -1,6 +1,7 @@
 # Starting values of our doctrines: history and suggestions
 
-2027-01-01. Suggestions only, nothing here is built. "Now" is what a new game gives with the default game rules
+2027-01-01. Built since: Affinity (section 1) and the Side Chambers divorce (section 5, by the user's simpler rule). The rest are
+suggestions. "Now" is what a new game gives with the default game rules
 (`calyver_rite_doctrine_effects.txt`, `calyver_concubine_standing_effects.txt`, on top of vanilla 1.21.2's faiths).
 
 How sure: **A** = a law text or chronicle of the time, read in the original or a full translation, or a rule no one
@@ -102,11 +103,19 @@ has passed by 1066 and should stand; only concubinage would change.
 
 ## 5. Divorce: Always Allowed (Revocable)
 
-Now: Buddhism, Bon, Shinto, Utaki, Muism, Yazidis and every pagan faith with concubines. **Suggested: Shinto and Utaki
-only, all others plain Always Allowed.** In Heian Japan wife and concubine were a matter of custom, and one could hardly
-be told from the other ([26]). For no one else did a source turn up by which a wife could be made a concubine; Tang Code 178
-punishes it with two years ([19]), and that holds for China's Buddhists. Sure: B for China, Japan and Korea, C elsewhere.
-It remains a choice for any faith that reforms.
+Built by the user's rule (`calyver_rite_revocable_divorce_by_faith_trigger`): revocable wherever there is the slightest hint of it;
+without one, revocable for unreformed faiths and plain Always Allowed for reformed ones. Needs concubines, as before.
+
+| Faiths | Starts with | Hint |
+|---|---|---|
+| Confucianism, Taoism | Revocable | Empress Guo of Song was made Consort Jing in December 1033 ([34]), a Liao empress a noble consort ([35]); the Tang Code punishes it in others with two years ([19]) |
+| Mahayana, Maitreya, Mantrayana | Revocable | China, Korea and Japan |
+| Muism | Revocable | Princess Jeonghwa, King Chungnyeol's first wife, lost her rank to a Mongol princess in 1274 ([36]) |
+| Shinto | Revocable | Wife and concubine hardly told apart ([26]) |
+| Unreformed faiths with concubines | Revocable | The rule; on the steppe a senior wife could be displaced ([37]) |
+| Islam | Always Allowed | A concubine is a slave, which a free wife can't become |
+| Hinduism | Always Allowed | The Vedic court had a rank for the discarded queen (*parivrikti*), but she stayed a wife, and our Dharmashastra allows lowborn concubines only |
+| Theravada, Ari, Acharya, Vajrayana, Lamaism, Bon, Utaki, Yazidi | Always Allowed | None found |
 
 ## 6. Non-Marital Children
 
@@ -126,7 +135,7 @@ them. Nothing to change.
 ## Notes for building
 
 - All of it is set at game start by our own script; no vanilla faith file is overridden. New games only, unless a migration
-  like `hp_unreformed_no_elevation_effect` is wanted.
+  like `hp_doctrine_history_effect` (Affinity, divorce and the unreformed faiths' Elevation) is wanted.
 - Marriage and concubinage follow the game rules for polygamy and concubinage; a faith of its own needs to come before them.
 - Tang Code and the Chinese histories were read on Chinese Wikisource; Drower, Adam of Bremen (Tschan), Johnson, Batchelor,
   Morga and Asser in full text; the Life of Mar Aba in Pearse's translation. Rubruck, Gongyang, Yajnavalkya, Lothar II and
@@ -165,3 +174,7 @@ them. Nothing to change.
 [31]: https://en.wikipedia.org/wiki/Umm_walad
 [32]: https://www.kingship.indologie.uni-muenchen.de/_assets/articles/dotson2009zhangdbon.pdf
 [33]: https://www.iranicaonline.org/?p=9979
+[34]: https://zh.wikipedia.org/wiki/%E9%83%AD%E7%9A%87%E5%90%8E_(%E5%AE%8B%E4%BB%81%E5%AE%97)
+[35]: https://en.wikipedia.org/wiki/Emperor_Xingzong_of_Liao
+[36]: https://en.wikipedia.org/wiki/Princess_Jeonghwa
+[37]: https://www.cambridge.org/core/product/54D209BF0981631624EACF70D82C124A/core-reader
