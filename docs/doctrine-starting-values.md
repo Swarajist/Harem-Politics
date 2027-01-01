@@ -88,6 +88,16 @@ orders): the AI wants 11,167 consorts now, 11,783 by history (+5.5%), 11,473 the
 rulers, and wasn't measured. Rabbinism is Monogamous there: the ban on polygamy (`calyver_rabbinism_lose_polygamy_check`)
 has passed by 1066 and should stand; only concubinage would change.
 
+**The user's rule (2027-01-01), awaiting their word:** good evidence = Lawful or Unrestricted, thin evidence or rare cases = Tolerated, for
+both. That gives (marriage, concubinage):
+- Tengri and Khazars Lawful, Unrestricted; Slavic and Baltic Lawful, Tolerated
+- Norse and Shinto Tolerated, Unrestricted
+- Siberian, Magyar, Orisha, Akan, Muism, Donyi-Polo, Kamuy, Insular Celtic Tolerated, Tolerated; so too the faiths vanilla makes
+  polygamous without a source of ours (West African, Acham, Bimoism, Dab Qhuas, Satsana Phi, Shamanism, Yazidi, Mazdakism, Zurvanism) and the
+  Jews but Karaites, Samaritans and Haymanot (Rabbinism Monogamy after the ban)
+- Mandaeism, Sabianism Tolerated, Forbidden; Ethiopian rite, Dayawism Monogamy, Tolerated
+- The rest as in the table. In the same save the AI would want 11,524 consorts (+3.2%).
+
 ## 4. Concubine Elevation
 
 | Faiths | Now | Suggested | Why | Sure |
@@ -97,22 +107,22 @@ has passed by 1066 and should stand; only concubinage would change.
 | Bon | Favored | Favored | The Tibetan court knew heir-bearing queens, whose family became the "uncles" (Dotson, [32]) | A |
 | Hinduism | None | None | Dharmashastra | A |
 | Unreformed faiths | None | None | Decided 2027-01-01. History has one clear exception: a Filipino slave concubine with a child went free (Morga) | A |
-| **Zoroastrianism** | Favored | **None** | The Sasanian law book asks whether a slave woman's child is free, and never raises the mother ([33]) | B |
+| **Zoroastrianism** (built) | Favored | **None** | The Sasanian law book asks whether a slave woman's child is free, and never raises the mother ([33]) | B |
 | **Judaism, where concubines become Tolerated** | (None) | **None** | No law raises her. Needs a line of its own, or the script gives Favored | A |
 | **Yazidi, if concubines are Forbidden** | Favored | **None** | Follows by itself | C |
 
-## 5. Divorce: Always Allowed (Revocable)
+## 5. Divorce: Allowed with Demotion (was Always Allowed (Revocable))
 
 Built by the user's rule (`calyver_rite_revocable_divorce_by_faith_trigger`): revocable wherever there is the slightest hint of it;
 without one, revocable for unreformed faiths and plain Always Allowed for reformed ones. Needs concubines, as before.
 
 | Faiths | Starts with | Hint |
 |---|---|---|
-| Confucianism, Taoism | Revocable | Empress Guo of Song was made Consort Jing in December 1033 ([34]), a Liao empress a noble consort ([35]); the Tang Code punishes it in others with two years ([19]) |
-| Mahayana, Maitreya, Mantrayana | Revocable | China, Korea and Japan |
-| Muism | Revocable | Princess Jeonghwa, King Chungnyeol's first wife, lost her rank to a Mongol princess in 1274 ([36]) |
-| Shinto | Revocable | Wife and concubine hardly told apart ([26]) |
-| Unreformed faiths with concubines | Revocable | The rule; on the steppe a senior wife could be displaced ([37]) |
+| Confucianism, Taoism | Allowed with Demotion | Empress Guo of Song was made Consort Jing in December 1033 ([34]), a Liao empress a noble consort ([35]); the Tang Code punishes it in others with two years ([19]) |
+| Mahayana, Maitreya, Mantrayana | Allowed with Demotion | China, Korea and Japan |
+| Muism | Allowed with Demotion | Princess Jeonghwa, King Chungnyeol's first wife, lost her rank to a Mongol princess in 1274 ([36]) |
+| Shinto | Allowed with Demotion | Wife and concubine hardly told apart ([26]) |
+| Unreformed faiths with concubines | Allowed with Demotion | The rule; on the steppe a senior wife could be displaced ([37]) |
 | Islam | Always Allowed | A concubine is a slave, which a free wife can't become |
 | Hinduism | Always Allowed | The Vedic court had a rank for the discarded queen (*parivrikti*), but she stayed a wife, and our Dharmashastra allows lowborn concubines only |
 | Theravada, Ari, Acharya, Vajrayana, Lamaism, Bon, Utaki, Yazidi | Always Allowed | None found |

@@ -364,6 +364,11 @@ calyver_set_rite_concubine_standing_doctrines_effect = {
 			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
 		}
 		else_if = {
+			# Zoroastrianism: the Sasanian law book asks whether a slave woman's child is free, and never raises the mother
+			limit = { rite_faith.religion = religion:zoroastrianism_religion }
+			add_rite_doctrine = doctrine_concubine_mothers_not_elevated
+		}
+		else_if = {
 			# Islam: any child the master acknowledged made his concubine an umm walad, a daughter as much as a son
 			limit = {
 				NOT = { rite_has_doctrine = doctrine_concubines_0 }
@@ -419,10 +424,10 @@ calyver_set_rite_default_bastardry_effect = {
 
 # No scope, once a game: brings a save from before 2027-01-02 to the starting values that changed then. Affinity was Vertical for every faith that changed, so a
 # rite that holds another law was given it, and keeps it. Reformed faiths no longer start with the Side Chambers without a hint in their history, China's do.
-# Unreformed faiths had Favored Elevation until 2027-01-01, the West African ones until the day after; whoever was raised under it stays so
+# Unreformed faiths and Zoroastrians had Favored Elevation until then; whoever was raised under it stays so
 hp_doctrine_history_effect = {
 	set_global_variable = {
-		name = hp_doctrine_history_done
+		name = hp_doctrine_history_2_done
 		value = yes
 	}
 	every_religion_global = {
@@ -442,7 +447,10 @@ hp_doctrine_history_effect = {
 				else = { calyver_set_rite_default_divorce_effect = yes }
 				if = {
 					limit = {
-						rite_faith = { has_doctrine_parameter = unreformed }
+						OR = {
+							rite_faith = { has_doctrine_parameter = unreformed }
+							rite_faith.religion = religion:zoroastrianism_religion
+						}
 						rite_has_doctrine = doctrine_concubine_mothers_elevated_gender
 					}
 					change_rite_doctrine = doctrine_concubine_mothers_not_elevated

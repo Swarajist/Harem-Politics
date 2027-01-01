@@ -5,7 +5,7 @@
 # Concubines' children: merged into vanilla's Bastardry group (zzz_calyver_bastardry_doctrines.txt).
 
 ### Divorce: a fourth option in vanilla's divorce group ###
-# Always Allowed (Revocable): divorce is always allowed (it keeps vanilla's divorce_allowed parameter), and a spouse can also be sent to the Side Chambers.
+# Allowed with Demotion (named Always Allowed (Revocable) until 2027-01-01): divorce is always allowed (it keeps vanilla's divorce_allowed parameter), and a spouse can also be sent to the Side Chambers.
 # The three vanilla options do not allow the Side Chambers.
 doctrine_divorce_side_chambers = {
 	doctrine_group_type = doctrine_divorce

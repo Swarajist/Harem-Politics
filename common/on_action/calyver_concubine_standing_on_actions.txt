@@ -154,7 +154,7 @@ calyver_concubine_standing_yearly = {
 hp_doctrine_history_mid_game = {
 	trigger = {
 		has_global_variable = calyver_concubine_standing_setup_done
-		NOT = { has_global_variable = hp_doctrine_history_done }
+		NOT = { has_global_variable = hp_doctrine_history_2_done }
 	}
 	effect = { hp_doctrine_history_effect = yes }
 }

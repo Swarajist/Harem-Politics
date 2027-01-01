@@ -12,7 +12,7 @@
  doctrine_parameter_concubine_children_junior: "Children of [concubines|E] cannot inherit unless their parents marry or no other [children|E] can inherit"
 
  ### Divorce: fourth option ###
- doctrine_divorce_side_chambers_name: "Always Allowed (Revocable)"
+ doctrine_divorce_side_chambers_name: "Allowed with Demotion"
  doctrine_divorce_side_chambers_desc: "A spouse's rank is granted by the household, and what is granted can be withdrawn. Divorce is always allowed, and a [spouse|E] who falls from favor may instead be set aside as a [concubine|E]."
  doctrine_parameter_hp_no_former_spouse_concubinage: "A former [spouse|E] cannot be made to serve as a [concubine|E]"
  doctrine_parameter_divorce_side_chambers: "A [spouse|E] can be sent to the Side Chambers to serve as a [concubine|E]"
@@ -94,7 +94,7 @@
  hp_concubine_elevated_childbirth_message_desc: "[cs_concubine.GetShortUIName] has died giving birth to your healthy child, and is raised above your other [concubines|E] in death."
  hp_concubine_elevated_message_desc: "[cs_concubine.GetShortUIName] has given you a recognized child, and is raised above your other [concubines|E]."
  hp_elevated_concubine_cannot_be_given_away: "Is not an [hp_elevated_concubine|E], who cannot be given away"
- demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Always Allowed (Revocable)#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
+ demote_spouse_marriage_inviolable: "Your [rite|E] does not have the #V Allowed with Demotion#! [divorce|E] doctrine: a [recipient.GetWifeHusband] cannot be reduced to [Concept('concubine',recipient.Custom('your_concubine_localization'))|E]"
  hp_event_concubine_taker_mourning: "Is not in mourning"
  hp_elevated_marriage_lustful_tt: "Is [GetTrait('lustful').GetName( GetPlayer )]: Concubine Elevation lets no one else marry another ruler's [hp_elevated_concubine|E]"
  hp_elevated_concubinage_lustful_tt: "Is [GetTrait('lustful').GetName( GetPlayer )]: Concubine Elevation lets no one else take another ruler's [hp_elevated_concubine|E] as their own [concubine|E]"
